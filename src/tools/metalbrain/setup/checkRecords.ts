@@ -1,3 +1,4 @@
+import { resolveRecordWriteOptions } from "#metalbrain/commands";
 import { recordKinds } from "#metalbrain/kinds/constants";
 import {
   findNamespaceViolations,
@@ -5,7 +6,7 @@ import {
   throwViolations,
 } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { resolveRecordWriteOptions } from "#tools/metalbrain/operations/resolveRecordWriteOptions.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 export async function checkRecords(config: LoadedConfig): Promise<void> {
@@ -22,7 +23,7 @@ export async function checkRecords(config: LoadedConfig): Promise<void> {
       ...(await findRecordViolations(
         config.context.filesystem,
         kind,
-        await resolveRecordWriteOptions(config, kind),
+        await resolveRecordWriteOptions(createProjectSource(config), kind),
       )),
     );
   }

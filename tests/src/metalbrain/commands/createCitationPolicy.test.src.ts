@@ -2,9 +2,10 @@ import { homedir } from "node:os";
 
 import { describe, expect, test } from "vitest";
 
+import { createCitationPolicy } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
-import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 async function createPolicy(citations = "{}") {
   const { project, git } = await createGitRepository(
@@ -22,7 +23,10 @@ async function createPolicy(citations = "{}") {
 
   const config = await loadConfig(project.root);
 
-  return { root: config.context.root, ...createCitationPolicy(config) };
+  return {
+    root: config.context.root,
+    ...createCitationPolicy(createProjectSource(config)),
+  };
 }
 
 describe("createCitationPolicy", () => {

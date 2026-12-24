@@ -1,6 +1,6 @@
 import { cache } from "@auaust/toolkit/function";
 
-import { planningSheetCommand } from "#tools/github/constants";
+import { syncCommand } from "#tools/metalbrain/constants";
 import type { ProjectSource } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
@@ -11,7 +11,7 @@ function buildSource(config: LoadedConfig): ProjectSource {
     root,
     filesystem,
     reporter,
-    sheetCommand: planningSheetCommand,
+    syncCommand,
     async formatWrites() {
       const { formatChanges } = await import("#project/sync");
 
@@ -51,6 +51,13 @@ function buildSource(config: LoadedConfig): ProjectSource {
         const { readLinkedCheckouts } = await import("#tools/pnpm");
 
         return readLinkedCheckouts(directory);
+      },
+      async listLocalFiles(own) {
+        const {
+          listLocalFilePatterns,
+        } = await import("#tools/metalbrain/operations/listLocalFilePatterns.ts");
+
+        return listLocalFilePatterns(config, own);
       },
       async locateCache(name) {
         const caches = await config.resolve("cache");

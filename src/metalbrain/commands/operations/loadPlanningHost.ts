@@ -9,7 +9,7 @@ import { issueCache, type PlanningHost } from "#metalbrain/planning";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 
 async function buildPlanningHost(source: ProjectSource): Promise<PlanningHost> {
-  const { root, reporter, sheetCommand, host } = source;
+  const { root, reporter, syncCommand, host } = source;
 
   const [
     workspace,
@@ -27,7 +27,7 @@ async function buildPlanningHost(source: ProjectSource): Promise<PlanningHost> {
     workspace,
     options: { contract, repositories },
     wordCaps,
-    sheetCommand,
+    sheetCommand: syncCommand,
     cache: located ?? join(root, "node_modules", ".cache", issueCache),
     reporter,
     git: createProjectGitReader(source),

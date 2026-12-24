@@ -39,7 +39,6 @@ export { listRemovedFiles } from "#tools/git/operations/listRemovedFiles.ts";
 export { listTreeChanges } from "#tools/git/operations/listTreeChanges.ts";
 export { listUncompletedHandovers } from "#tools/git/operations/listUncompletedHandovers.ts";
 export { listUnignoredFiles } from "#tools/git/operations/listUnignoredFiles.ts";
-export { listUnsharedPaths } from "#tools/git/operations/listUnsharedPaths.ts";
 export { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 export { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 export { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";

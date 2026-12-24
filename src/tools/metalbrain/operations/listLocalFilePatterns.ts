@@ -1,17 +1,18 @@
 import { deduplicate } from "@auaust/toolkit/array";
 
 import { resolveListOption } from "#foundation/options";
-import {
-  handoffsDirectory,
-  reportsDirectory,
-} from "#metalbrain/instructions/constants";
-import { issueDraftsDirectory } from "#metalbrain/planning";
+import { ownLocalFiles } from "#metalbrain/commands/constants";
 import { readIgnorePatterns } from "#tools/git";
 import type { LoadedConfig } from "#project/config";
 import type { Globs } from "#types";
 
+/**
+ * The files `git.local.files` keeps local to a checkout, by default the ignored
+ * ones and `own`, metalbrain's.
+ */
 export async function listLocalFilePatterns(
   config: LoadedConfig,
+  own: Globs = ownLocalFiles,
 ): Promise<Globs> {
   const git = await config.resolve("git");
 
@@ -24,12 +25,7 @@ export async function listLocalFilePatterns(
   const patterns = resolveListOption(
     git.local.files,
     () => {
-      return deduplicate([
-        ...ignored,
-        issueDraftsDirectory,
-        handoffsDirectory,
-        reportsDirectory,
-      ]);
+      return deduplicate([...ignored, ...own]);
     },
     "git.local.files",
     config.context.reporter,

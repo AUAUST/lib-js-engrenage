@@ -1,4 +1,4 @@
-import { createBriefHost } from "#metalbrain/commands";
+import { createBriefHost, createCitationPolicy } from "#metalbrain/commands";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { ClaudeProject } from "#metalbrain/claude";
 import type { LoadedConfig } from "#project/config";
@@ -9,8 +9,10 @@ import type { LoadedConfig } from "#project/config";
 export function createClaudeProject(config: LoadedConfig): ClaudeProject {
   const { root } = config.context;
 
+  const source = createProjectSource(config);
+
   return {
-    ...createBriefHost(createProjectSource(config), root),
+    ...createBriefHost(source, root),
     root,
     async loadOutputLimit() {
       const { outputLimit } = await config.resolve("agents");
@@ -18,11 +20,7 @@ export function createClaudeProject(config: LoadedConfig): ClaudeProject {
       return outputLimit;
     },
     async loadCitations() {
-      const {
-        createCitationPolicy,
-      } = await import("#tools/metalbrain/adapters/createCitationPolicy.ts");
-
-      return createCitationPolicy(config);
+      return createCitationPolicy(source);
     },
     async loadInstructions() {
       const {

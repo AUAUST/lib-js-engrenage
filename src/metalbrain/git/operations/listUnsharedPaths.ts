@@ -3,12 +3,12 @@ import { join } from "node:path";
 
 import { filter } from "@auaust/toolkit/array";
 
-import { isMissingError, pathExists } from "#foundation/filesystem";
-import { gitDirectory } from "#tools/git/constants";
-import { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";
-import { runGit } from "#tools/git/operations/runGit.ts";
-import { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";
-import { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
+import { isMissingError, pathExists } from "#metalbrain/files";
+import { gitDirectory } from "#metalbrain/git/constants";
+import { locateRepositoryRoot } from "#metalbrain/git/operations/locateRepositoryRoot.ts";
+import { runGit } from "#metalbrain/git/operations/runGit.ts";
+import { createIgnoreMatcher } from "#metalbrain/git/utils/createIgnoreMatcher.ts";
+import { normalizeInnerPath } from "#metalbrain/git/utils/normalizeInnerPath.ts";
 import type { Directory, Globs } from "#types";
 
 function splitNul(output: string): string[] {
@@ -78,10 +78,8 @@ async function listIgnored(
 
 /**
  * Those of `paths`, relative to `root`, that a checkout of the repository may
- * lack whether or not they exist in this one, as given: a path outside `root`,
- * any absolute one included, and each path git does not track that its ignore
- * rules or the .gitignore `patterns` match. Outside a repository, only `patterns`
- * tell which paths inside `root` it lacks.
+ * lack, as given: each outside `root`, and each git does not track that its ignore
+ * rules or the .gitignore `patterns` match, only `patterns` outside a repository.
  *
  * @throws {Error} When git fails.
  */

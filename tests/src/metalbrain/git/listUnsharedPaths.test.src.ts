@@ -2,9 +2,9 @@ import { symlinkSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { listUnsharedPaths } from "#metalbrain/git";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { listUnsharedPaths } from "#tools/git/operations/listUnsharedPaths.ts";
 
 function createRepository() {
   const project = createTemporaryProject({

@@ -32,9 +32,9 @@ export interface ProjectSource {
    */
   readonly reporter: Reporter;
   /**
-   * The command generating the planning sheet.
+   * The command applying a changed option to the files generated from it.
    */
-  readonly sheetCommand: string;
+  readonly syncCommand: string;
   /**
    * The answers only the program hosting metalbrain can give.
    */

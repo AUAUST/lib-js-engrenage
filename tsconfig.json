@@ -28,6 +28,9 @@
       "@auaust/engrenage/future/metalbrain/commands": [
         "./src/metalbrain/commands/entry.ts"
       ],
+      "@auaust/engrenage/future/metalbrain/commands/constants": [
+        "./src/metalbrain/commands/constants.ts"
+      ],
       "@auaust/engrenage/future/metalbrain/config": [
         "./src/metalbrain/config/entry.ts"
       ],

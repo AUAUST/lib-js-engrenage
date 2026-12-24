@@ -1,5 +1,6 @@
 import { assert, describe, expect, test, vi } from "vitest";
 
+import { createCitationPolicy } from "#metalbrain/commands";
 import { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts";
 import { checkIssues } from "#metalbrain/planning/issues/drafts/operations/checkIssues.ts";
 import { createDraft } from "#metalbrain/planning/issues/drafts/operations/createDraft.ts";
@@ -10,7 +11,7 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
-import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 function entity(name: string) {
   return {
@@ -401,7 +402,7 @@ describe("a draft citing a report file as a source", () => {
 
       const { lines, passed } = await run(
         await loadPlanningHost(config),
-        createCitationPolicy(config),
+        createCitationPolicy(createProjectSource(config)),
         ["new-x"],
         "worker",
       );

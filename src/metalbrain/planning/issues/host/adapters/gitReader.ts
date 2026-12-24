@@ -1,7 +1,7 @@
 import { parseRepository } from "#foundation/references";
+import { runGit } from "#metalbrain/git";
 import { listIssueCommits } from "#metalbrain/planning/issues/host/operations/listIssueCommits.ts";
 import { readCommit } from "#metalbrain/planning/issues/host/operations/readCommit.ts";
-import { runGit } from "#metalbrain/planning/issues/host/operations/runGit.ts";
 import type { GitReader } from "#metalbrain/planning/issues/host/ports";
 import type { Directory, File } from "#types";
 

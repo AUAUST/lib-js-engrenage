@@ -1,20 +1,20 @@
 import { isNumber } from "@auaust/toolkit";
 
-import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { RecordKind, RecordWriteOptions } from "#metalbrain/records";
-import type { LoadedConfig } from "#project/config";
 
 /**
- * What `config`'s project checks an entry of `kind` against: the word cap the
+ * What `source`'s project checks an entry of `kind` against: the word cap the
  * kind names and the project's citation policy.
  *
- * @throws {Error} When the config holds no word cap of that name.
+ * @throws {Error} When the source holds no word cap of that name.
  */
 export async function resolveRecordWriteOptions(
-  config: LoadedConfig,
+  source: ProjectSource,
   kind: RecordKind,
 ): Promise<RecordWriteOptions> {
-  const { wordCaps } = await config.resolve("agents");
+  const { wordCaps } = await source.loadAgents();
 
   const wordCap = new Map(Object.entries(wordCaps)).get(kind.wordCap);
 
@@ -24,5 +24,5 @@ export async function resolveRecordWriteOptions(
     );
   }
 
-  return { wordCap, citations: createCitationPolicy(config) };
+  return { wordCap, citations: createCitationPolicy(source) };
 }

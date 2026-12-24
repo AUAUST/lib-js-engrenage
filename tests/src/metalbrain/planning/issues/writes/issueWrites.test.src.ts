@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { isString } from "@auaust/toolkit";
 
+import { createCitationPolicy } from "#metalbrain/commands";
 import { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#metalbrain/planning/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#metalbrain/planning/issues/writes/operations/commentIssue.ts";
@@ -11,7 +12,7 @@ import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
-import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -226,7 +227,7 @@ function listWrites() {
 test("comments and closing comments citing a report file are refused before any request", async () => {
   const config = await createProject();
 
-  const citations = createCitationPolicy(config);
+  const citations = createCitationPolicy(createProjectSource(config));
 
   const body = "See `.ai/reports/run.md`.";
 

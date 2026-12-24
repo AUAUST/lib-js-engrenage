@@ -1,5 +1,5 @@
 import type { LinkedCheckout } from "#metalbrain/planning";
-import type { Directory, File } from "#types";
+import type { Directory, File, Globs } from "#types";
 
 /**
  * The answers only the program hosting metalbrain can give, each optional.
@@ -19,6 +19,11 @@ export interface HostFunctions {
   ):
     | Readonly<Record<string, LinkedCheckout>>
     | Promise<Readonly<Record<string, LinkedCheckout>>>;
+  /**
+   * Every file kept local to a checkout, in .gitignore syntax, given metalbrain's
+   * `own`. Without it, only `own`, beside what Git ignores.
+   */
+  listLocalFiles?(own: Globs): Globs | Promise<Globs>;
   /**
    * The directory keeping the cache `name`. Without it, the folder of that name
    * in `.cache`, in `node_modules`.

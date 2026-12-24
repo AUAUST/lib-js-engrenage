@@ -26,7 +26,6 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 // @barrel adapters
 export { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
 export { commandHost } from "#tools/metalbrain/adapters/commandHost.ts";
-export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 export { createClaudeProject } from "#tools/metalbrain/adapters/createClaudeProject.ts";
 export { createCommandProject } from "#tools/metalbrain/adapters/createCommandProject.ts";
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
@@ -63,7 +62,6 @@ export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissing
 export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";
 export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
-export { resolveRecordWriteOptions } from "#tools/metalbrain/operations/resolveRecordWriteOptions.ts";
 // @end
 
 // @barrel config/schemas

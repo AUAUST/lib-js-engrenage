@@ -39,18 +39,16 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return loadPlanningHost(source);
     },
     async loadCitations() {
-      const {
-        createCitationPolicy,
-      } = await import("#tools/metalbrain/adapters/createCitationPolicy.ts");
+      const { createCitationPolicy } = await import("#metalbrain/commands");
 
-      return createCitationPolicy(config);
+      return createCitationPolicy(source);
     },
     async loadRecordOptions(kind) {
       const {
         resolveRecordWriteOptions,
-      } = await import("#tools/metalbrain/operations/resolveRecordWriteOptions.ts");
+      } = await import("#metalbrain/commands");
 
-      return resolveRecordWriteOptions(config, kind);
+      return resolveRecordWriteOptions(source, kind);
     },
     async listComments() {
       const {

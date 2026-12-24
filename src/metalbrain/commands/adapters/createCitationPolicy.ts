@@ -2,14 +2,14 @@ import { homedir } from "node:os";
 
 import { filter } from "@auaust/toolkit/array";
 
-import { listCitations, type CitationPolicy } from "#metalbrain/records";
+import { ownLocalFiles } from "#metalbrain/commands/constants";
 import {
   createIgnoreMatcher,
   listUnsharedPaths,
   normalizeInnerPath,
-} from "#tools/git";
-import { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
-import type { LoadedConfig } from "#project/config";
+} from "#metalbrain/git";
+import { listCitations, type CitationPolicy } from "#metalbrain/records";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { Directory } from "#types";
 
 function isUnder(directory: Directory, path: string): boolean {
@@ -20,23 +20,23 @@ function isUnder(directory: Directory, path: string): boolean {
 }
 
 /**
- * The citation policy of `config`'s project: uncitable are the paths another
+ * The citation policy of `source`'s project: uncitable are the paths another
  * checkout may lack and the `agents.citations.transient` ones, but none of
  * `agents.citations.lasting`.
  */
-export function createCitationPolicy(config: LoadedConfig): CitationPolicy {
+export function createCitationPolicy(source: ProjectSource): CitationPolicy {
   async function findUncitablePaths(paths: readonly string[]) {
     if (paths.length === 0) {
       return [];
     }
 
     const [{ citations }, local] = await Promise.all([
-      config.resolve("agents"),
-      listLocalFilePatterns(config),
+      source.loadAgents(),
+      source.host.listLocalFiles?.(ownLocalFiles) ?? ownLocalFiles,
     ]);
 
     const unshared = new Set(
-      await listUnsharedPaths(config.context.root, paths, local),
+      await listUnsharedPaths(source.root, paths, local),
     );
 
     const isTransient = createIgnoreMatcher(citations.transient);
@@ -63,7 +63,7 @@ export function createCitationPolicy(config: LoadedConfig): CitationPolicy {
       .filter(([, path]) => {
         return (
           uncitable.has(path) ||
-          isUnder(config.context.root, path) ||
+          isUnder(source.root, path) ||
           isUnder(homedir(), path)
         );
       })
@@ -71,7 +71,7 @@ export function createCitationPolicy(config: LoadedConfig): CitationPolicy {
   }
 
   async function isLasting(path: string) {
-    const { citations } = await config.resolve("agents");
+    const { citations } = await source.loadAgents();
 
     return createIgnoreMatcher(citations.lasting)(path);
   }

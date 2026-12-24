@@ -1,4 +1,4 @@
-import { runGit } from "#metalbrain/planning/issues/host/operations/runGit.ts";
+import { runGit } from "#metalbrain/git";
 import type { Directory } from "#types";
 
 const peeledCommit = "^{commit}";
