@@ -470,3 +470,8 @@ entries:
       - data/metalbrain/shared/dispatching.md:38
     done: runs show the cost is negligible, or the level fits the batch
     created: 2026-12-24T15:22:27Z
+  - id: BL-f9a301
+    title: A main session implementing a large issue itself has no rule to split it
+    why: The implement skill bars issue edits, and the stop rules bind only dispatched agents
+    want: A large issue is split whoever implements it
+    created: 2026-12-24T21:21:17Z

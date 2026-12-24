@@ -1,6 +1,6 @@
 {
   "agent:analyser": 5946,
-  "agent:consultant": 6692,
+  "agent:consultant": 6689,
   "agent:debugger": 7395,
   "agent:gatherer": 4942,
   "agent:merger": 6596,
@@ -22,14 +22,14 @@
   "rule:typescript": 86,
   "rule:word-caps": 26,
   "skill:analysis": 5946,
-  "skill:consultant": 6692,
-  "skill:curation": 6447,
+  "skill:consultant": 6689,
+  "skill:curation": 6444,
   "skill:debugging": 7562,
   "skill:gathering": 5173,
   "skill:implement": 6875,
   "skill:instruction-writing": 6999,
   "skill:merging": 6827,
-  "skill:planning": 10689,
+  "skill:planning": 10686,
   "skill:shape": 6318,
   "skill:walking": 7545
 }

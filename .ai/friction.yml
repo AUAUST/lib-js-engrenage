@@ -303,6 +303,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-24T20:27:15Z, note: "unquoted ===== as an echo separator, and --include=*.ts"}
   - {id: FR-98ed18, at: 2026-12-24T20:31:51Z, note: zsh unquoted glob in grep options}
   - {id: FR-fdcc37, at: 2026-12-24T21:14:02Z}
+  - {id: FR-98ed18, at: 2026-12-24T21:20:54Z, note: unquoted ===== separator and unquoted --include glob}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

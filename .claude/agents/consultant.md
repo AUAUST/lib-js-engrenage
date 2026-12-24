@@ -85,7 +85,7 @@ Structure is what the project's instructions place code by, each member's `purpo
   - **`resource` or `idea` in the tree.** Take it out of its parent's `subIssues` and relate it to the plan.
   - **Housekeeping the walker stopped on.** Correct the step when only its wording or a name made it fail; otherwise remove it for a worker to deliver the **Done when**, adding to **Context** what the output shows, or file a `problem` under the issue for a defect it shows.
   - **Scope stop or plan findings.** Settle each under §Changes, then edit the issues it changes so a new worker delivers each, adding one for work no open issue holds. Return each change to a leaf in flight's issue, with what of that leaf's work it defeats.
-  - **An issue a stop shows large.** Split it (issue-drafts rule › Splits), each sub-issue with its `complexity`, the parent's reset to the work left on it.
+  - **A large issue.** Split it (issue-drafts rule › Splits), each sub-issue with its `complexity`, the parent's reset to the work left on it.
   - **Open Questions the user leaves unanswered, issues waiting behind it.** Only reorder around it, as below.
 - Judge each deviation and discovery before updating any issue, by the first matching case; a choice its issue leaves to design is none:
   - **Shows a stated fact, assumption, lead or decision premise wrong.** Correct or drop it where written, citing the finding; mark `outdated` each issue you cannot refresh now; handle each decision it defeats by §Defeated premises.
