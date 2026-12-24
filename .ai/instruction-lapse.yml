@@ -87,6 +87,7 @@ taps:
   - {id: IL-9a3a90, at: 2026-12-24T00:53:05Z, note: "sentences of host sections shortened too, against an issue no-go, and left unreported"}
   - {id: IL-9a3a90, at: 2026-12-24T01:05:05Z, note: "sentences of the same change also shortened, two when moved or renamed, unreported"}
   - {id: IL-feda62, at: 2026-12-24T01:05:16Z, note: issue read through gh}
+  - {id: IL-feda62, at: 2026-12-24T02:40:27Z, note: reading issues through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -608,3 +609,8 @@ entries:
     happened: a rule outside the consented change was removed, judged covered by others
     expected: only what the consent covers changes; growth reported instead
     created: 2026-12-24T00:48:40Z
+  - id: IL-e05324
+    subject: command arguments from memory
+    happened: passed three skills to agents skills add, which takes one
+    expected: reading the arguments from --help first
+    created: 2026-12-24T02:40:21Z

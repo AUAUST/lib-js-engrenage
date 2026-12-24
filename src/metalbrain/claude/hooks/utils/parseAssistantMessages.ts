@@ -1,3 +1,4 @@
+import { syntheticModel } from "#metalbrain/claude/hooks/constants";
 import { parseTranscriptLine } from "#metalbrain/claude/hooks/utils/parseTranscriptLine.ts";
 import {
   isFiniteNumber,
@@ -7,8 +8,6 @@ import {
   type MessageTokens,
 } from "#metalbrain/hooks";
 import type { AssistantMessage } from "#metalbrain/claude/types";
-
-const syntheticModel = "<synthetic>";
 
 function count(value: unknown): number {
   return isFiniteNumber(value) ? value : 0;

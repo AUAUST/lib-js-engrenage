@@ -1,34 +1,13 @@
-import { array, boolean, looseObject, optional, record, string } from "valibot";
+import { boolean, looseObject, optional } from "valibot";
 
 import { readJsonValue } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { claudeHooks, claudeSettingsFile } from "#metalbrain/claude/constants";
-import { matchesHookEntry } from "#metalbrain/claude/utils/matchesHookEntry.ts";
+import { hasHook } from "#metalbrain/claude/utils/hasHook.ts";
+import { readHookGroups } from "#metalbrain/claude/utils/readHookGroups.ts";
 import type { AgentCheckFinding } from "#metalbrain/runtimes";
 import type { RuntimeSettingsCheck } from "#metalbrain/runtimes/ports";
-
-// @debt duplicates the hooks schema of syncHooks
-const hooksSchema = optional(
-  record(
-    string(),
-    array(
-      looseObject({
-        matcher: optional(string()),
-        hooks: optional(
-          array(
-            looseObject({
-              command: optional(string()),
-              if: optional(string()),
-              onFailure: optional(string()),
-              async: optional(boolean()),
-            }),
-          ),
-        ),
-      }),
-    ),
-  ),
-);
 
 const claudeConfigSchema = looseObject({
   disableAllHooks: optional(boolean()),
@@ -57,21 +36,10 @@ export const checkClaudeSettings: RuntimeSettingsCheck = async (
     if (content === undefined) {
       add("conflicting", `${claudeSettingsFile}: missing required hooks`);
     } else {
-      const present = (
-        validate(
-          hooksSchema,
-          readJsonValue(content, claudeSettingsFile, ["hooks"]),
-          `${claudeSettingsFile} hooks`,
-        ) ?? {}
-      );
+      const present = readHookGroups(content, claudeSettingsFile);
 
       for (const hook of claudeHooks) {
-        const found = present[hook.event]?.some((group) => {
-          return (
-            group.matcher === hook.matcher &&
-            group.hooks?.some((entry) => matchesHookEntry(entry, hook, roots))
-          );
-        });
+        const found = hasHook(present, hook, roots);
 
         add(
           found ? "configured" : "conflicting",

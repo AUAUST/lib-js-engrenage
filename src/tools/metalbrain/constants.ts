@@ -71,6 +71,17 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
   agents: optional(string()),
   frontmatter: optional(looseObject({ load: function_() })),
   files: optional(looseObject({ load: function_() })),
+  instructions: optional(string()),
+  settings: optional(looseObject({ load: function_() })),
+  variables: optional(
+    looseObject({
+      shell: optional(string()),
+      session: optional(string()),
+      headless: optional(
+        looseObject({ prefix: string(), kept: array(string()) }),
+      ),
+    }),
+  ),
 });
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type

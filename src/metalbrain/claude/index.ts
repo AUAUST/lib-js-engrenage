@@ -18,7 +18,9 @@ export { writeClaudeSettings } from "#metalbrain/claude/operations/writeClaudeSe
 // @barrel utils
 export { createHookCommand } from "#metalbrain/claude/utils/createHookCommand.ts";
 export { findCommandFamily } from "#metalbrain/claude/utils/findCommandFamily.ts";
+export { hasHook } from "#metalbrain/claude/utils/hasHook.ts";
 export { matchesHookEntry } from "#metalbrain/claude/utils/matchesHookEntry.ts";
+export { readHookGroups } from "#metalbrain/claude/utils/readHookGroups.ts";
 export { resolveClaudeAgentTranscript } from "#metalbrain/claude/utils/resolveClaudeAgentTranscript.ts";
 // @end
 

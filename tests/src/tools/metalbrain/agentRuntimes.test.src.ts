@@ -18,3 +18,35 @@ describe("agents.preferred", () => {
     );
   });
 });
+
+describe("agents.runtimes", () => {
+  test.each([
+    ["instructions", 1],
+    ["settings", "check.ts"],
+    [
+      "variables",
+      {
+        headless: { prefix: "CURSOR" },
+      },
+    ],
+  ])("refuses a runtime whose %s is malformed", (field, value) => {
+    const { root } = createTemporaryProject();
+
+    expect(() => {
+      return createProjectConfig({
+        root,
+        raw: {
+          extensions: [
+            {
+              name: "cursor",
+              contributes: {
+                "agents.runtimes": [{ name: "cursor", [field]: value }],
+              },
+            },
+          ],
+        },
+        configFile: undefined,
+      });
+    }).toThrow(`at ${field}`);
+  });
+});

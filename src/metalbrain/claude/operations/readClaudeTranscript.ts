@@ -16,6 +16,8 @@ import { isArray, isString } from "@auaust/toolkit";
 import { defined } from "@auaust/toolkit/object";
 
 import { fastTier } from "#metalbrain/claude/constants";
+import { parseTranscriptLine } from "#metalbrain/claude/hooks";
+import { syntheticModel } from "#metalbrain/claude/hooks/constants";
 import { findCommandFamily } from "#metalbrain/claude/utils/findCommandFamily.ts";
 import {
   findModelFact,
@@ -99,8 +101,6 @@ const entrySchema = looseObject({
   ),
 });
 
-const syntheticModel = "<synthetic>";
-
 const handbackTool = "SubagentHandback";
 
 interface ResultEntry extends AgentToolResult {
@@ -122,18 +122,6 @@ function resolveTier(
   const tier = fact === undefined ? undefined : findPriceTier(fact, call);
 
   return tier?.name ?? (call.speed === fastTier ? fastTier : standardTier);
-}
-
-function parseLine(line: string): unknown {
-  try {
-    return JSON.parse(line);
-  } catch (error) {
-    if (error instanceof SyntaxError) {
-      return null;
-    }
-
-    throw error;
-  }
 }
 
 function measureContent(
@@ -170,7 +158,7 @@ export async function readClaudeTranscript(
   let briefed = false;
 
   for (const line of content.split("\n")) {
-    const value = parseLine(line);
+    const value = parseTranscriptLine(line);
 
     const compaction = safeParse(compactionSchema, value);
 

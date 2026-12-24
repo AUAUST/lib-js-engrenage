@@ -10,5 +10,10 @@ export const contextEvents: readonly string[] = [
   "SubagentStart",
 ];
 
+/**
+ * Model Claude Code names on messages it writes itself, which no model priced.
+ */
+export const syntheticModel = "<synthetic>";
+
 // @debt restates the directory `#metalbrain/instructions/constants` owns, as importing it would load `@auaust/toolkit` into the hook
 export const reportsDirectory = ".ai/reports/" satisfies Directory;

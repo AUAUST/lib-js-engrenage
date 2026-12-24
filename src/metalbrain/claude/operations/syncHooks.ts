@@ -1,43 +1,17 @@
-import { array, boolean, looseObject, optional, record, string } from "valibot";
-
 import { object } from "@auaust/toolkit";
 import { defined } from "@auaust/toolkit/object";
 
-import {
-  readJsonValue,
-  writeJsonValue,
-  type JsonIndentation,
-} from "#foundation/json";
+import { writeJsonValue, type JsonIndentation } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
-import { validate } from "#foundation/options";
 import { createHookCommand } from "#metalbrain/claude/utils/createHookCommand.ts";
+import { hasHook } from "#metalbrain/claude/utils/hasHook.ts";
 import { matchesHookEntry } from "#metalbrain/claude/utils/matchesHookEntry.ts";
+import { readHookGroups } from "#metalbrain/claude/utils/readHookGroups.ts";
 import { resolveWithin } from "#metalbrain/files";
 import type { HookDefinition } from "#metalbrain/claude/types";
 import type { HookRoots } from "#metalbrain/runtimes";
 import type { Workspace } from "#metalbrain/workspace";
 import type { File } from "#types";
-
-const hooksSchema = optional(
-  record(
-    string(),
-    array(
-      looseObject({
-        matcher: optional(string()),
-        hooks: optional(
-          array(
-            looseObject({
-              command: optional(string()),
-              if: optional(string()),
-              onFailure: optional(string()),
-              async: optional(boolean()),
-            }),
-          ),
-        ),
-      }),
-    ),
-  ),
-);
 
 export async function syncHooks(
   { root, filesystem }: Workspace,
@@ -60,13 +34,7 @@ export async function syncHooks(
   let content = (await filesystem.read(file)) ?? emptyObjectFile;
 
   function read() {
-    return (
-      validate(
-        hooksSchema,
-        readJsonValue(content, path, ["hooks"]),
-        `${file} hooks`,
-      ) ?? {}
-    );
+    return readHookGroups(content, file, path);
   }
 
   function remove(location: (string | number)[]) {
@@ -132,14 +100,7 @@ export async function syncHooks(
   for (const hook of hooks) {
     const { event, matcher, args, async, program } = hook;
 
-    const found = present[event]?.some((group) => {
-      return (
-        group.matcher === matcher &&
-        group.hooks?.some((entry) => matchesHookEntry(entry, hook, roots))
-      );
-    });
-
-    if (!found) {
+    if (!hasHook(present, hook, roots)) {
       content = writeJsonValue(
         content,
         path,

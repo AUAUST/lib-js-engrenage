@@ -8,6 +8,7 @@ import {
   readJsonValue,
   writeJsonValue,
   type JsonIndentation,
+  type JsonValue,
 } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
 import { validate } from "#foundation/options";
@@ -23,38 +24,30 @@ import type { ClaudePermissions } from "#metalbrain/claude/types";
 import type { HookRoots, SubagentCacheTtl } from "#metalbrain/runtimes";
 import type { Workspace } from "#metalbrain/workspace";
 
-async function syncAttribution(
+/**
+ * Writes the value `choose` returns for the current one, leaving the setting as
+ * found when it returns nothing.
+ */
+async function updateSetting(
   { root, filesystem }: Workspace,
-  attribution: boolean,
+  key: string,
   indentation: JsonIndentation,
+  choose: (
+    current: unknown,
+  ) => { readonly value: JsonValue | undefined } | undefined,
 ) {
   const path = resolveWithin(root, claudeSettingsFile);
-  const location = ["attribution"];
 
   const content = (
     (await filesystem.read(claudeSettingsFile)) ?? emptyObjectFile
   );
 
-  const hidden = isDeepStrictEqual(
-    readJsonValue(content, path, location),
-    claudeHiddenAttribution,
-  );
+  const chosen = choose(readJsonValue(content, path, [key]));
 
-  if (attribution && hidden) {
+  if (chosen !== undefined) {
     await filesystem.write(
       claudeSettingsFile,
-      writeJsonValue(content, path, location, undefined, indentation),
-    );
-  } else if (!attribution && !hidden) {
-    await filesystem.write(
-      claudeSettingsFile,
-      writeJsonValue(
-        content,
-        path,
-        location,
-        claudeHiddenAttribution,
-        indentation,
-      ),
+      writeJsonValue(content, path, [key], chosen.value, indentation),
     );
   }
 }
@@ -92,26 +85,6 @@ async function syncPermissions(
   }
 
   await filesystem.write(claudeSettingsFile, content);
-}
-
-async function syncSubagentCacheTtl(
-  { root, filesystem }: Workspace,
-  ttl: SubagentCacheTtl,
-  indentation: JsonIndentation,
-) {
-  const path = resolveWithin(root, claudeSettingsFile);
-  const location = ["subagentPromptCacheTtl"];
-
-  const content = (
-    (await filesystem.read(claudeSettingsFile)) ?? emptyObjectFile
-  );
-
-  if (readJsonValue(content, path, location) !== ttl) {
-    await filesystem.write(
-      claudeSettingsFile,
-      writeJsonValue(content, path, location, ttl, indentation),
-    );
-  }
 }
 
 /**
@@ -160,9 +133,22 @@ export async function writeClaudeSettings(
 
   await syncPermissions(workspace, permissions, indentation);
 
-  await syncSubagentCacheTtl(workspace, subagentCacheTtl, indentation);
+  await updateSetting(
+    workspace,
+    "subagentPromptCacheTtl",
+    indentation,
+    (current) => {
+      return current === subagentCacheTtl
+        ? undefined
+        : { value: subagentCacheTtl };
+    },
+  );
 
   if (attribution !== undefined) {
-    await syncAttribution(workspace, attribution, indentation);
+    await updateSetting(workspace, "attribution", indentation, (current) => {
+      return isDeepStrictEqual(current, claudeHiddenAttribution) === attribution
+        ? { value: attribution ? undefined : claudeHiddenAttribution }
+        : undefined;
+    });
   }
 }

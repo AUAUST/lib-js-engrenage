@@ -2469,3 +2469,8 @@ entries:
     tried: import() of the domain index, then of its own index
     stopped: extension-imports refused the first, import-layers the second; a local adapter gathers them
     created: 2026-12-24T01:42:10Z
+  - id: FR-81df4a
+    subject: trying engrenage init by hand outside the repository
+    tried: running init in a scratch project against a copy of the source
+    stopped: the new config imports dist; got past by building, packing and unpacking it with linked dependencies and a stand-in pnpm
+    created: 2026-12-24T02:35:30Z
