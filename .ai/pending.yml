@@ -1,10 +1,4 @@
 entries:
-  - id: PD-bcd69c
-    subject: engrenage release with the reshaped program tooling
-    what: Release engrenage once the user has linked it in Interscript and the defects found are fixed
-    why: "The user links first, then releases; #1319 follows the release"
-    owner: "#1282"
-    created: 2026-12-22T01:02:23Z
   - id: PD-8cd347
     subject: split interscript#749 before its dispatch
     what: "two sub-issues: engrenage upgrade with import move, then capture helpers replaced by extendo/testing"

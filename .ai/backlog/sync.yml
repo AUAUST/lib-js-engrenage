@@ -14,6 +14,7 @@ taps:
   - {id: BL-1ef275, at: 2026-12-24T03:07:34Z, note: "adding a sub-domain and a barrel export (#1362): sync needed the new exports of two barrels written by hand, and the tool-use hooks were off until it wrote the aliases"}
   - {id: BL-1ef275, at: 2026-12-24T03:39:25Z, note: "new sub-domain (#1368): aliases and barrels written by hand first, then sync ran"}
   - {id: BL-1ef275, at: 2026-12-24T05:12:06Z, note: renaming a module a loaded barrel lists (#1369) needed that barrel edited by hand}
+  - {id: BL-660c2c, at: 2026-12-24T18:06:36Z, note: new metalbrain entries reached exports only after pnpm build}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains

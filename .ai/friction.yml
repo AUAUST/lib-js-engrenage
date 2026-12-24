@@ -293,6 +293,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-24T15:56:55Z, note: unquoted packages/*/src pathspec aborted a git diff}
   - {id: FR-0a8012, at: 2026-12-24T16:19:18Z, note: relative cd persisting between shell calls}
   - {id: FR-434fc2, at: 2026-12-24T16:52:27Z, note: "run 51620047698, exit 0 with empty output"}
+  - {id: FR-610558, at: 2026-12-24T18:07:37Z, note: unquoted glob or = argument in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2569,3 +2570,18 @@ entries:
     tried: echo with a bare == separator, and grep --include=*.ts
     stopped: hook refusal and a no-match error; quoted or removed the words and reran
     created: 2026-12-24T16:23:33Z
+  - id: FR-3f367c
+    subject: planning issue check section order
+    tried: a plan's Model section placed after Decisions
+    stopped: the finding lists the order without saying where Model sections go; before Decisions passed
+    created: 2026-12-24T17:56:44Z
+  - id: FR-ceb73f
+    subject: zsh subscript in git revision path
+    tried: '"$B[^:]*" in a sed program'
+    stopped: zsh read [ as a subscript; dropped the sed
+    created: 2026-12-24T18:00:31Z
+  - id: FR-6c4db5
+    subject: backlog commands named otherwise than planning issue ones
+    tried: pnpm metalbrain backlog read <id>, as planning issue read
+    stopped: unknown command; backlog uses show
+    created: 2026-12-24T18:06:24Z

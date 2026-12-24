@@ -44,13 +44,12 @@ export const githubSection = declareSection({
     );
 
     const repositories = once(async () => {
-      const [
-        { optional },
-        { resolveRegisteredRepositories },
-        { gitReader },
-      ] = await Promise.all([
+      const {
+        resolveRegisteredRepositories,
+      } = await import("#metalbrain/planning");
+
+      const [{ optional }, { gitReader }] = await Promise.all([
         config.resolve("packageJson"),
-        import("#metalbrain/planning"),
         import("#tools/github/adapters/gitReader.ts"),
       ]);
 

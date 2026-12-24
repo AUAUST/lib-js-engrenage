@@ -1,34 +1,22 @@
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { ESLint } from "eslint";
 import { expect, test } from "vitest";
+
+import { createConfigLinter } from "#tests/helpers/createConfigLinter.ts";
 
 import eslintConfig from "../../../eslint.config.ts";
 
 const root = fileURLToPath(new URL("../../../", import.meta.url));
-const rule = "tooling/boundary-imports";
 
-const eslint = new ESLint({
-  cwd: root,
-  overrideConfigFile: true,
-  overrideConfig: [
-    ...(await eslintConfig),
-    {
-      languageOptions: {
-        parserOptions: { projectService: false },
-      },
-    },
-  ],
-  ruleFilter: ({ ruleId }) => ruleId === rule,
-});
+const lintFile = createConfigLinter(
+  root,
+  await eslintConfig,
+  "tooling/boundary-imports",
+);
 
-async function lint(directory: string, source: string) {
-  const [result] = await eslint.lintText(source, {
-    filePath: join(root, directory, "value.ts"),
-  });
-
-  return (result?.messages ?? []).map(({ message }) => message);
+function lint(directory: string, source: string) {
+  return lintFile(join(root, directory, "value.ts"), source);
 }
 
 test.each([

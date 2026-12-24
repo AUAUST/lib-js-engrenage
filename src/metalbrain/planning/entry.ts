@@ -1,4 +1,5 @@
 export {
+  checkAgentDispatch,
   checkDraftFile,
   checkGithubCommand,
   checkIssue,
@@ -42,8 +43,10 @@ export {
   splitRepository,
 } from "#metalbrain/planning";
 export type {
+  BriefHost,
   CloseReason,
   ContractNames,
+  DeclaredLabel,
   DraftSettler,
   GithubClient,
   GithubWrite,

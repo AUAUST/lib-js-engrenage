@@ -1,11 +1,21 @@
-import { boundaryImports } from "#tooling/eslint";
+import { boundaryImports, entryImports } from "#tooling/eslint";
 import { defineEslintConfig } from "#tools/eslint";
 
 const markdownPattern = String.raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
 const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"]`;
 
 const tooling = {
-  rules: { "boundary-imports": boundaryImports },
+  rules: {
+    "boundary-imports": boundaryImports,
+    "entry-imports": entryImports,
+  },
+};
+
+const metalbrainSurface = { alias: "#metalbrain", directory: "src/metalbrain" };
+
+const metalbrainProgram = {
+  alias: "#bin/metalbrain",
+  directory: "bin/metalbrain",
 };
 
 const boundaries = [
@@ -297,6 +307,31 @@ export default defineEslintConfig.at(import.meta.url)(
           };
         }),
       ],
+    },
+  },
+  {
+    files: [
+      ".config/**/*.ts",
+      "bin/**/*.ts",
+      "scripts/**/*.ts",
+      "src/**/*.ts",
+      "tooling/**/*.ts",
+    ],
+    ignores: ["bin/metalbrain/**", "src/metalbrain/**"],
+    plugins: {
+      tooling,
+    },
+    rules: {
+      "tooling/entry-imports": ["error", metalbrainSurface, metalbrainProgram],
+    },
+  },
+  {
+    files: ["bin/metalbrain/executable.ts"],
+    plugins: {
+      tooling,
+    },
+    rules: {
+      "tooling/entry-imports": ["error", metalbrainSurface],
     },
   },
   boundaries.map(({ name, directories, ignores = [], imports }) => {

@@ -17,6 +17,10 @@ const run = promisify(execFile);
 
 const packageRoot = fileURLToPath(new URL("../../", import.meta.url));
 
+const metalbrainEntries = keys(manifest.exports)
+  .filter((path) => path.startsWith("./future/metalbrain/"))
+  .map((path) => `${manifest.name}${path.slice(1)}`);
+
 const linked = [
   ...keys(manifest.dependencies),
   ...keys(manifest.peerDependencies),
@@ -93,7 +97,7 @@ export default defineEslintConfig({}, async (config) => {
 }
 
 test(
-  "the packed package runs a command, reads the hooks' data and types the config a project's lint config resolves",
+  "the packed package runs a command, reads the hooks' data, provides each metalbrain entry and types the config a project's lint config resolves",
   { timeout: workflowTimeout },
   async () => {
     const { root, installed } = await createConsumer();
@@ -109,6 +113,8 @@ test(
       { cwd: root },
     );
 
+    expect(metalbrainEntries).not.toEqual([]);
+
     await run(
       process.execPath,
       [
@@ -118,6 +124,7 @@ test(
 
 await readModelFacts();
 await readThoroughnessLimits();
+await Promise.all(${JSON.stringify(metalbrainEntries)}.map((entry) => import(entry)));
 `,
       ],
       { cwd: root },

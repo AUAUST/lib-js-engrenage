@@ -7,7 +7,7 @@ import {
 } from "#project/environments";
 import { toolchainNeeds } from "#project/languages/constants";
 import { projectMapRule } from "#project/structure/constants";
-import type { DirectoryDescription } from "#metalbrain/instructions/ports";
+import type { DirectoryDescription } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
 
 function formatCodeList(values: readonly string[]): string {

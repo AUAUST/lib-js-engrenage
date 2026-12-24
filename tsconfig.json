@@ -25,6 +25,15 @@
       "@auaust/engrenage/future/metalbrain/claude/constants": [
         "./src/metalbrain/claude/constants.ts"
       ],
+      "@auaust/engrenage/future/metalbrain/commands": [
+        "./src/metalbrain/commands/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/debt": [
+        "./src/metalbrain/debt/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/debt/constants": [
+        "./src/metalbrain/debt/constants.ts"
+      ],
       "@auaust/engrenage/future/metalbrain/facts": [
         "./src/metalbrain/facts/entry.ts"
       ],
@@ -45,6 +54,15 @@
       ],
       "@auaust/engrenage/future/metalbrain/instructions/constants": [
         "./src/metalbrain/instructions/constants.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/kinds": [
+        "./src/metalbrain/kinds/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/kinds/constants": [
+        "./src/metalbrain/kinds/constants.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/lint": [
+        "./src/metalbrain/lint/entry.ts"
       ],
       "@auaust/engrenage/future/metalbrain/planning": [
         "./src/metalbrain/planning/entry.ts"

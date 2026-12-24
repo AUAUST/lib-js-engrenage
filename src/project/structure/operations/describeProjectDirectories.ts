@@ -6,7 +6,7 @@ import { projectMapRule } from "#project/structure/constants";
 import { describeForeignNamespaces } from "#project/structure/operations/describeForeignNamespaces.ts";
 import { listMappedNamespaces } from "#project/structure/operations/listMappedNamespaces.ts";
 import { resolveTestPatterns } from "#project/structure/operations/resolveTestPatterns.ts";
-import type { DirectoryDescription } from "#metalbrain/instructions/ports";
+import type { DirectoryDescription } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
 import type { MappedNamespace } from "#project/structure/types";
 import type { Directory } from "#types";

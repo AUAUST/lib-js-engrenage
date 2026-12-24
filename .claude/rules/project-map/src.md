@@ -43,8 +43,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
 │  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
-│  ├─ commands  What metalbrain's command line asks of its host: the project its commands run in, and the answers its hooks need, types alone.
-│  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
+│  ├─ commands*  What metalbrain's command line asks of its host: the project its commands run in, and the answers its hooks need, types alone.
+│  ├─ debt*  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files*  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
 │  ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
@@ -52,8 +52,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  └─ builtins{agents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
 │  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
 │  │     └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
-│  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
-│  ├─ lint  Metalbrain's ESLint plugin: the rules holding files to the formats metalbrain defines, the packs grouping them and their types.
+│  ├─ kinds*  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
+│  ├─ lint*  Metalbrain's ESLint plugin: the rules holding files to the formats metalbrain defines, the packs grouping them and their types.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
 │  ├─ planning*{issues/{api contract drafts host labels reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, whether a brief's issues and drafts are ready, and the namespace reading, checking and writing issues.

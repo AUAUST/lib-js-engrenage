@@ -1,4 +1,4 @@
-import type { AgentRuntime } from "#metalbrain/runtimes/ports";
+import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 
 /**
