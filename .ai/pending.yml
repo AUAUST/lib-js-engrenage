@@ -17,12 +17,6 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-5cdd7d
-    subject: extendo 0.2.1 bump
-    what: "Brief the next worker on #1371 to update @auaust/extendo to 0.2.1 first, in its own commit, then #1382"
-    why: The user asked for it so the next engrenage release ships the latest extendo; the merger on the plan is still running
-    owner: "#1382"
-    created: 2026-12-24T22:37:15Z
   - id: PD-7313bc
     subject: rest of the first boundary review
     what: "Brief the merger at the close of #1382 also with the files and leads .ai/reports/merger-1371-second.md leaves: Unreviewed, changed signatures unnamed in a changeset, FR-93a7a3 and FR-0ea3d6"
