@@ -3,7 +3,6 @@ import { keys } from "@auaust/toolkit/object";
 import {
   fetchRepositoryLabels,
   requireCurrentRepository,
-  resolveCurrentRepository,
   splitRepository,
   type GithubClient,
 } from "#metalbrain/planning/issues/api";
@@ -29,7 +28,7 @@ export async function fetchLabelDiff(
   }
 
   const repository = requireCurrentRepository(
-    await resolveCurrentRepository(git, workspace.root),
+    await git.readRepository(workspace.root),
     "Reading labels",
   );
 

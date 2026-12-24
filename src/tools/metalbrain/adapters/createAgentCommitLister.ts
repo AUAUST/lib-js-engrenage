@@ -1,5 +1,5 @@
 import { renderReference } from "#foundation/references";
-import { listIssueCommits } from "#tools/git";
+import { gitReader } from "#tools/github";
 import { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
 import type { AgentCommitLister } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
@@ -19,7 +19,10 @@ export function createAgentCommitLister(
     const listed = await Promise.all(
       checkouts.map(async (checkout) => {
         // @debt reads only the history of each checkout's `HEAD`, so a run's commits on a branch not merged into it, such as an agent worktree's, count for no run
-        const commits = await listIssueCommits(checkout.root, checkout.ref);
+        const commits = await gitReader.listIssueCommits(
+          checkout.root,
+          checkout.ref,
+        );
 
         return commits.map(({ hash, authored, closes, towards }) => {
           function render(issues: typeof closes) {

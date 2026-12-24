@@ -1,4 +1,3 @@
-import { resolveCurrentRepository } from "#metalbrain/planning/issues/api/operations/resolveCurrentRepository.ts";
 import type { GitReader } from "#metalbrain/planning/issues/host";
 import type { Directory } from "#types";
 
@@ -20,7 +19,7 @@ export async function resolveOwners({
     return configured;
   }
 
-  const repository = await resolveCurrentRepository(git, root);
+  const repository = await git.readRepository(root);
 
   const owner = repository?.split("/")[0];
 

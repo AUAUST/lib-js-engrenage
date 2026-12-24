@@ -24,7 +24,7 @@ entries:
   - id: BL-1b3d98
     title: Repositories registered from package names can get a short name no reference reads
     sites:
-      - src/metalbrain/planning/issues/api/operations/resolveRegisteredRepositories.ts
+      - src/tools/github/operations/resolveRegisteredRepositories.ts
     why: a name such as `lib.js` is registered, but `<short>.<n>` reads only slugs, and the config now refuses such a name
     created: 2026-12-19T20:40:23Z
   - id: BL-caff36

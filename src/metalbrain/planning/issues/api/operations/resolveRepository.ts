@@ -2,7 +2,6 @@ import {
   findRegisteredRepository,
   parseRepository,
 } from "#foundation/references";
-import { resolveCurrentRepository } from "#metalbrain/planning/issues/api/operations/resolveCurrentRepository.ts";
 import type { GitReader } from "#metalbrain/planning/issues/host";
 import type { Directory } from "#types";
 
@@ -25,7 +24,7 @@ export async function resolveRepository(
     );
   }
 
-  const current = await resolveCurrentRepository(git, root);
+  const current = await git.readRepository(root);
 
   if (current === undefined) {
     throw new Error(

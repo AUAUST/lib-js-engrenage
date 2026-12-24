@@ -62,7 +62,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  │  ├─ api  Reach GitHub's API: token, repositories and requests.
 │  │  │  ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.
 │  │  │  ├─ drafts  Read, check and publish local issue drafts.
-│  │  │  ├─ host  What planning needs from its host: the workspace, planning options, word caps, cache directory, reporter, and the ports reading Git and settling writes.
+│  │  │  ├─ host  What planning needs from its host: the workspace, planning options, word caps, cache directory, reporter, the port settling writes, and the reader of Git.
 │  │  │  ├─ labels  Compare a repository's labels with the declared ones, sync them and prune the undeclared ones.
 │  │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.

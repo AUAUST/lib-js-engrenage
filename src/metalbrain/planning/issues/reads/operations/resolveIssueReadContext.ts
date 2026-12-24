@@ -1,6 +1,5 @@
 import {
   createGithubClient,
-  resolveCurrentRepository,
   type GithubClient,
 } from "#metalbrain/planning/issues/api";
 import type { PlanningHost } from "#metalbrain/planning/issues/host";
@@ -19,7 +18,7 @@ export async function resolveIssueReadContext(
     workspace: { root, filesystem },
   } = host;
 
-  const repository = await resolveCurrentRepository(git, root);
+  const repository = await git.readRepository(root);
 
   let created: Promise<GithubClient> | undefined;
 

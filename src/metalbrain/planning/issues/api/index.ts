@@ -4,13 +4,10 @@ export { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/
 export { fetchLinkedIssues } from "#metalbrain/planning/issues/api/operations/fetchLinkedIssues.ts";
 export { fetchRepositoryLabels } from "#metalbrain/planning/issues/api/operations/fetchRepositoryLabels.ts";
 export { readGithubSnapshot } from "#metalbrain/planning/issues/api/operations/readGithubSnapshot.ts";
-export { readManifestRepository } from "#metalbrain/planning/issues/api/operations/readManifestRepository.ts";
 export { readOriginRepository } from "#metalbrain/planning/issues/api/operations/readOriginRepository.ts";
 export { refreshGithubSnapshot } from "#metalbrain/planning/issues/api/operations/refreshGithubSnapshot.ts";
-export { resolveCurrentRepository } from "#metalbrain/planning/issues/api/operations/resolveCurrentRepository.ts";
 export { resolveGithubToken } from "#metalbrain/planning/issues/api/operations/resolveGithubToken.ts";
 export { resolveOwners } from "#metalbrain/planning/issues/api/operations/resolveOwners.ts";
-export { resolveRegisteredRepositories } from "#metalbrain/planning/issues/api/operations/resolveRegisteredRepositories.ts";
 export { resolveRepository } from "#metalbrain/planning/issues/api/operations/resolveRepository.ts";
 // @end
 

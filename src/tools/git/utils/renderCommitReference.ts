@@ -1,5 +1,4 @@
-import { renderReference } from "#foundation/references";
-import type { CommitReference } from "#tools/git/types";
+import { renderReference, type CommitReference } from "#foundation/references";
 
 /**
  * The canonical message line of a reference whose repository, when it has one,

@@ -1,5 +1,6 @@
 export {
   declarePlanningOptions,
+  parseManifestRepository,
   repositorySchema,
 } from "#metalbrain/planning/options";
 // @debt should provide a way to generate re-exports for subdomains
@@ -12,9 +13,7 @@ export {
   readGithubSnapshot,
   readOriginRepository,
   requireCurrentRepository,
-  resolveCurrentRepository,
   resolveOwners,
-  resolveRegisteredRepositories,
   resolveRepository,
   splitRepository,
   type GithubClient,
@@ -49,6 +48,7 @@ export {
   publishIssues,
   releaseIssues,
 } from "#metalbrain/planning/issues/drafts";
+export { gitReader } from "#metalbrain/planning/issues/host";
 export {
   pruneLabels,
   resolveLabels,
@@ -74,6 +74,7 @@ export {
   commentIssue,
   type CloseReason,
 } from "#metalbrain/planning/issues/writes";
+
 export type {
   DraftSettler,
   GitReader,

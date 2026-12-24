@@ -491,6 +491,7 @@
     "./future/metalbrain/claude": "./dist/future/metalbrain/claude.mjs",
     "./future/metalbrain/claude/constants": "./dist/future/metalbrain/claude/constants.mjs",
     "./future/metalbrain/commands": "./dist/future/metalbrain/commands.mjs",
+    "./future/metalbrain/config": "./dist/future/metalbrain/config.mjs",
     "./future/metalbrain/debt": "./dist/future/metalbrain/debt.mjs",
     "./future/metalbrain/debt/constants": "./dist/future/metalbrain/debt/constants.mjs",
     "./future/metalbrain/facts": "./dist/future/metalbrain/facts.mjs",

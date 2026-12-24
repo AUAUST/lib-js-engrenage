@@ -1,4 +1,3 @@
-import { resolveCurrentRepository } from "#metalbrain/planning/issues/api";
 import type { IssueCheckout } from "#metalbrain/planning/issues/contract/types";
 import type { GitReader } from "#metalbrain/planning/issues/host";
 import type { Directory } from "#types";
@@ -7,10 +6,10 @@ export async function resolveLocalCheckout(
   git: GitReader,
   root: Directory,
 ): Promise<IssueCheckout | undefined> {
-  const [repository, isCheckout] = await Promise.all([
-    resolveCurrentRepository(git, root),
-    git.isCheckout(root),
-  ]);
+  const [
+    repository,
+    isCheckout,
+  ] = await Promise.all([git.readRepository(root), git.isCheckout(root)]);
 
   if (repository === undefined || !isCheckout) {
     return;

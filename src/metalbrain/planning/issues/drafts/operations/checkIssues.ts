@@ -2,10 +2,7 @@ import { isString } from "@auaust/toolkit";
 
 import { parseStem } from "#foundation/references";
 import { describeThrown } from "#foundation/thrown";
-import {
-  createGithubClient,
-  resolveCurrentRepository,
-} from "#metalbrain/planning/issues/api";
+import { createGithubClient } from "#metalbrain/planning/issues/api";
 import {
   checkIssue,
   formatIssueCheck,
@@ -106,7 +103,7 @@ export async function checkIssues(
   const { repositories } = options;
 
   const [repository, registry, checkouts] = await Promise.all([
-    resolveCurrentRepository(git, root),
+    git.readRepository(root),
     repositories(),
     resolveIssueCheckouts(
       {

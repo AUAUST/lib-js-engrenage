@@ -33,7 +33,7 @@ entries:
   - id: BL-b02d39
     title: Manifest and remote reads treat any failure as missing
     sites:
-      - src/metalbrain/planning/issues/api/operations/readManifestRepository.ts:24
+      - src/tools/github/operations/readManifestRepository.ts:24
       - src/metalbrain/planning/issues/api/operations/readOriginRepository.ts:13
     why: an unreadable manifest reads as a missing one; any git failure as a missing `origin` remote.
     want: a missing file or remote told from a failed read.

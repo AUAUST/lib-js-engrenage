@@ -1,7 +1,10 @@
-import { readCommit } from "#tools/git/operations/readCommit.ts";
-import { runGit } from "#tools/git/operations/runGit.ts";
-import { findCommitReferences } from "#tools/git/utils/findCommitReferences.ts";
-import type { CommitReference, IssueCommit } from "#tools/git/types";
+import {
+  findCommitReferences,
+  type CommitReference,
+} from "#foundation/references";
+import { readCommit } from "#metalbrain/planning/issues/host/operations/readCommit.ts";
+import { runGit } from "#metalbrain/planning/issues/host/operations/runGit.ts";
+import type { IssueCommit } from "#metalbrain/planning/issues/host/types";
 import type { Directory } from "#types";
 
 const numberGrep = "--grep=#[1-9]";

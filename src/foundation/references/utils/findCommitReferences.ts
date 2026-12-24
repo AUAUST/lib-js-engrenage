@@ -1,7 +1,9 @@
-import { parseIssueReference } from "#foundation/references";
-import { closableIssueSource } from "#foundation/references/constants";
-import { commitKeywordSource } from "#tools/git/constants";
-import type { CommitReference } from "#tools/git/types";
+import {
+  closableIssueSource,
+  commitKeywordSource,
+} from "#foundation/references/constants";
+import { parseIssueReference } from "#foundation/references/utils/parseIssueReference.ts";
+import type { CommitReference } from "#foundation/references/types";
 
 const referencePattern = new RegExp(
   String.raw`(?<![\w-])${commitKeywordSource}:?[ \t]+(?<issue>${closableIssueSource})`,

@@ -1,11 +1,14 @@
 import { assemble } from "@auaust/toolkit/array";
 
-import { parseRepository, type ReferenceContext } from "#foundation/references";
+import {
+  parseRepository,
+  type CommitReference,
+  type ReferenceContext,
+} from "#foundation/references";
 import { commitScissors } from "#tools/git/constants";
 import { parseCommitReferenceLine } from "#tools/git/utils/parseCommitReferenceLine.ts";
 import { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 import { renderCommitReference } from "#tools/git/utils/renderCommitReference.ts";
-import type { CommitReference } from "#tools/git/types";
 
 const trailerPattern = /^[\w-]+:\s/u;
 

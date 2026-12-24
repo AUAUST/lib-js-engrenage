@@ -3,10 +3,8 @@
 export type * from "#tools/git/types/ChangedLines.ts";
 export type * from "#tools/git/types/ChangeMode.ts";
 export type * from "#tools/git/types/CommitMessage.ts";
-export type * from "#tools/git/types/CommitReference.ts";
 export type * from "#tools/git/types/GitInput.ts";
 export type * from "#tools/git/types/HandoverCommit.ts";
-export type * from "#tools/git/types/IssueCommit.ts";
 export type * from "#tools/git/types/ResolvedGit.ts";
 export type * from "#tools/git/types/StagedChanges.ts";
 export type * from "#tools/git/types/TreeHashes.ts";

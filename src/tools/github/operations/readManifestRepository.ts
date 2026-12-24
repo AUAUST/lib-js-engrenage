@@ -5,7 +5,7 @@ import { object, optional, string, union } from "valibot";
 
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { parseManifestRepository } from "#metalbrain/planning/options";
+import { parseManifestRepository } from "#metalbrain/planning";
 import type { Directory } from "#types";
 
 const manifestSchema = object({

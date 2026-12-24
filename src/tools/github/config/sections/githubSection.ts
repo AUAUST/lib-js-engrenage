@@ -2,11 +2,9 @@ import { once } from "@auaust/toolkit/function";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
-import {
-  resolveLabels,
-  resolveRegisteredRepositories,
-} from "#metalbrain/planning";
+import { resolveLabels } from "#metalbrain/planning";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
+import { resolveRegisteredRepositories } from "#tools/github/operations/resolveRegisteredRepositories.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedGithub } from "#tools/github/types";
 

@@ -4,7 +4,6 @@ import {
   checkIssueTree,
   createGithubClient,
   formatIssueTreeCheck,
-  resolveCurrentRepository,
   resolveIssueReference,
 } from "#metalbrain/planning";
 import type { CommandHost } from "#metalbrain/commands";
@@ -23,7 +22,7 @@ export default async function (
   } = await project.loadPlanning();
 
   const [current, registry, checkouts] = await Promise.all([
-    resolveCurrentRepository(git, root),
+    git.readRepository(root),
     repositories(),
     project.loadCheckouts(checkout),
   ]);

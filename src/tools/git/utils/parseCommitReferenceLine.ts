@@ -1,6 +1,8 @@
-import { parseIssueReference } from "#foundation/references";
-import { commitKeywordSource } from "#tools/git/constants";
-import type { CommitReference } from "#tools/git/types";
+import {
+  parseIssueReference,
+  type CommitReference,
+} from "#foundation/references";
+import { commitKeywordSource } from "#foundation/references/constants";
 
 const tokenPattern = new RegExp(
   String.raw`${commitKeywordSource}(?![\w./-]):?|[^\s,]+`,

@@ -27,3 +27,9 @@ export const issueUrlSource = String.raw`https?://(?:www\.)?github\.com/(${repos
  * whole match, whose captures belong to the sources above.
  */
 export const textReferenceSource = String.raw`(?<![\w/.&-]|=["']?|\]\(<?|<|\]:[ \t]*)(?:${issueUrlSource}|${qualifiedIssueSource})(?![\w#/-]|\?\w)|(?<![\w/&])#${numberSource}\b|#\{[^{}\s]*\}`;
+
+/**
+ * Matches a keyword relating a commit to an issue, in lowercase: GitHub's closing
+ * ones as the group `closes`, `toward` and `towards` as the group `towards`.
+ */
+export const commitKeywordSource = "(?:(?<closes>close[sd]?|fix(?:e[sd])?|resolve[sd]?)|(?<towards>towards?))";
