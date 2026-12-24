@@ -105,3 +105,17 @@ entries:
     why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included, and shows running progress in place
     want: Commands naming a subject report it as one, and the gate shows its wait and steps as progress
     created: 2026-12-23T17:43:34Z
+  - id: BL-f7ca50
+    title: Every host-bound metalbrain command repeats the same action loader
+    sites:
+      - bin/metalbrain/logs/index.ts
+      - bin/metalbrain/planning/issue/index.ts
+      - bin/metalbrain/backlog/index.ts
+    why: bin has no role for shared helpers
+    want: One helper loads an action module and binds the host
+    facts:
+      - 43 actions import a module then return run.bind(undefined, host), in 11 files of bin/metalbrain (c34218225)
+      - "batiment/import-effects refuses a helper in bin/metalbrain or its utils directory, imported by a group index: its evaluation is unranked (2026-12-24)"
+    leads:
+      - "Consultant on #1311, 2026-12-24: outside its Done when, so left here; the helper owner, bin or extendo, is unsettled"
+    created: 2026-12-24T04:50:26Z

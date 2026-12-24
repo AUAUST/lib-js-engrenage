@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { text } from "node:stream/consumers";
 
 import { getRunContext } from "@auaust/extendo";
 
@@ -18,9 +19,7 @@ async function readBody(
   }
 
   return file === "-"
-    ? new TextDecoder().decode(
-        Buffer.concat(await Array.fromAsync(process.stdin)),
-      )
+    ? await text(process.stdin)
     : await readFile(file, "utf-8");
 }
 

@@ -89,6 +89,8 @@ taps:
   - {id: IL-feda62, at: 2026-12-24T01:05:16Z, note: issue read through gh}
   - {id: IL-feda62, at: 2026-12-24T02:40:27Z, note: reading issues through gh}
   - {id: IL-0cf59e, at: 2026-12-24T04:06:01Z, note: formatting files by hand}
+  - {id: IL-feda62, at: 2026-12-24T04:50:20Z, note: the merger of 1311 did it once more}
+  - {id: IL-cd368b, at: 2026-12-24T04:50:23Z, note: the merger of 1311 passed its limit reading bin/metalbrain and tools whole before editing}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

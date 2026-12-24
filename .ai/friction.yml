@@ -270,6 +270,7 @@ taps:
   - {id: FR-990e2d, at: 2026-12-24T02:10:05Z}
   - {id: FR-3723a9, at: 2026-12-24T02:46:56Z, note: Word caps on issue draft entries}
   - {id: FR-fdcc37, at: 2026-12-24T04:18:18Z, note: zsh equals expansion in echo}
+  - {id: FR-98ed18, at: 2026-12-24T05:02:08Z, note: "consultant on #1311: twice, plus a separator starting with an equals sign"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -148,6 +148,7 @@ cli:
     - BL-f9b533
     - BL-97905e
     - BL-7578a5
+    - BL-f7ca50
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
