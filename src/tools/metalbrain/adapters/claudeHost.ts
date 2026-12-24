@@ -1,3 +1,4 @@
+import { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 import type { ClaudeHost } from "#metalbrain/claude";
 
 /**
@@ -10,13 +11,7 @@ export const claudeHost: ClaudeHost = {
 
     return findHookBypass(command);
   },
-  async loadBinaryTraps() {
-    const {
-      findEslintFixTrap,
-    } = await import("#tools/metalbrain/adapters/findEslintFixTrap.ts");
-
-    return [findEslintFixTrap];
-  },
+  binaryTraps: [eslintFixTrap],
   async loadReferences(root) {
     const {
       createReferenceContext,

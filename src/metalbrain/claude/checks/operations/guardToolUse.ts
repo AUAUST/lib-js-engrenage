@@ -1,5 +1,9 @@
 import { looseObject, optional, parse, string } from "valibot";
 
+import {
+  commandPathPrefix,
+  trappedPrograms,
+} from "#metalbrain/runtimes/constants";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { HookVerdict } from "#metalbrain/runtimes";
 
@@ -9,6 +13,22 @@ const payloadSchema = looseObject({
     command: optional(string()),
   }),
 });
+
+function holdsTrapWord({ binaryTraps }: ClaudeHost, command: string) {
+  const words = [
+    ...trappedPrograms,
+    ...binaryTraps.flatMap((trap) => trap.words),
+  ];
+
+  const alternatives = words.map((word) => RegExp.escape(word)).join("|");
+  const prefix = RegExp.escape(commandPathPrefix);
+
+  return (
+    new RegExp(String.raw`(?<![\w.-])(?:${alternatives})(?![\w./-])`).test(
+      command,
+    ) || new RegExp(`(?<![^\\s;&|()\`])${prefix}`).test(command)
+  );
+}
 
 async function guardBash(
   host: ClaudeHost,
@@ -27,9 +47,7 @@ async function guardBash(
     }
   }
 
-  if (
-    /(?:^|[\s;&|(])=|\bsed\b|\btimeout\b|\bnp[mx]\b|eslint:fix/.test(command)
-  ) {
+  if (holdsTrapWord(host, command)) {
     const {
       guardShell,
     } = await import("#metalbrain/claude/checks/operations/guardShell.ts");

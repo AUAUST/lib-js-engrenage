@@ -1,0 +1,20 @@
+import { readShellLiteral } from "#foundation/shell";
+import type { BinaryTrapFinder } from "#metalbrain/runtimes";
+
+/**
+ * Creates the finder of engrenage's fixing `command` run without files, which
+ * lints the whole project.
+ */
+export function createEslintFixFinder(command: string): BinaryTrapFinder {
+  return (name, [subcommand, ...files]) => {
+    if (
+      name === "engrenage" &&
+      readShellLiteral(subcommand) === command &&
+      files.every((arg) => {
+        return readShellLiteral(arg)?.startsWith("-");
+      })
+    ) {
+      return `\`pnpm engrenage ${command}\` without files lints the whole project: name the files to lint`;
+    }
+  };
+}

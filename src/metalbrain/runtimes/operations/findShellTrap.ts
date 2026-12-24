@@ -7,7 +7,14 @@ import {
   type ShellCommand,
   type ShellWord,
 } from "#foundation/shell";
-import type { BinaryTrap } from "#metalbrain/runtimes/ports";
+import {
+  commandPathPrefix,
+  metalbrainProgram,
+  type trappedPrograms,
+} from "#metalbrain/runtimes/constants";
+import type { BinaryTrapFinder } from "#metalbrain/runtimes/ports";
+
+type TrappedProgram = (typeof trappedPrograms)[number];
 
 const pnpmRunners = new Set(["exec", "run"]);
 
@@ -26,7 +33,7 @@ const pnpmValueOptions = new Set([
 ]);
 
 function findWordTrap(word: ShellWord) {
-  if (word.kind === "expansion" && word.source.startsWith("=")) {
+  if (word.kind === "expansion" && word.source.startsWith(commandPathPrefix)) {
     return `zsh expands the word \`${word.source}\`, starting with \`=\`, as a command path: quote it or reword it`;
   }
 }
@@ -52,8 +59,6 @@ function findSedTrap(args: readonly ShellWord[]) {
     return;
   }
 }
-
-const patternSignallers = new Set(["killall", "pkill"]);
 
 const killValueOptions = new Set(["-n", "-s"]);
 
@@ -135,9 +140,39 @@ function findMetalbrainTrap(args: readonly ShellWord[]) {
   }
 }
 
+function refuseNpm(program: string) {
+  return `the project runs its tools through pnpm, never \`${program}\`: run a binary as \`pnpm exec <bin>\` and a script as \`pnpm <script>\``;
+}
+
+function refusePatternSignal(program: string) {
+  return `\`${program}\` signals every process of yours its pattern matches, apps included, and BSD \`pkill\` reads options after the pattern as more patterns: signal only a process you started, with \`kill <pid>\`, or let the tool's timeout end a hung command`;
+}
+
+type ProgramTrapFinder = (
+  args: readonly ShellWord[],
+  program: string,
+) => string | undefined;
+
+const programTraps: Record<TrappedProgram, ProgramTrapFinder> = {
+  kill: findKillTrap,
+  killall: (_args, program) => refusePatternSignal(program),
+  metalbrain: findMetalbrainTrap,
+  npm: (_args, program) => refuseNpm(program),
+  npx: (_args, program) => refuseNpm(program),
+  pkill: (_args, program) => refusePatternSignal(program),
+  sed: findSedTrap,
+  timeout() {
+    return "macOS has no `timeout`: use the tool's own timeout, such as the Bash tool's `timeout` parameter";
+  },
+};
+
+const programTrapFinders = new Map<string, ProgramTrapFinder>(
+  Object.entries(programTraps),
+);
+
 function findCommandTrap(
   { words }: ShellCommand,
-  binaryTraps: readonly BinaryTrap[],
+  binaryTraps: readonly BinaryTrapFinder[],
 ) {
   for (const word of words) {
     const trap = findWordTrap(word);
@@ -150,32 +185,12 @@ function findCommandTrap(
   const [name, ...args] = words;
   const program = readShellProgram(name);
 
-  if (program === "timeout") {
-    return "macOS has no `timeout`: use the tool's own timeout, such as the Bash tool's `timeout` parameter";
-  }
-
-  if (program === "npx" || program === "npm") {
-    return `the project runs its tools through pnpm, never \`${program}\`: run a binary as \`pnpm exec <bin>\` and a script as \`pnpm <script>\``;
-  }
-
-  if (program !== undefined && patternSignallers.has(program)) {
-    return `\`${program}\` signals every process of yours its pattern matches, apps included, and BSD \`pkill\` reads options after the pattern as more patterns: signal only a process you started, with \`kill <pid>\`, or let the tool's timeout end a hung command`;
-  }
-
-  if (program === "kill") {
-    return findKillTrap(args);
-  }
-
-  if (program === "sed") {
-    return findSedTrap(args);
-  }
-
-  if (program === "metalbrain") {
-    return findMetalbrainTrap(args);
+  if (program === undefined) {
+    return;
   }
 
   if (program !== "pnpm") {
-    return;
+    return programTrapFinders.get(program)?.(args, program);
   }
 
   const binary = readPnpmBinary(args);
@@ -184,7 +199,7 @@ function findCommandTrap(
     return;
   }
 
-  if (binary.name === "metalbrain") {
+  if (binary.name === metalbrainProgram) {
     return findMetalbrainTrap(binary.args);
   }
 
@@ -205,7 +220,7 @@ function findCommandTrap(
  */
 export function findShellTrap(
   command: string,
-  binaryTraps: readonly BinaryTrap[] = [],
+  binaryTraps: readonly BinaryTrapFinder[] = [],
 ) {
   let commands;
 

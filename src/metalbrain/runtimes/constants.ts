@@ -90,6 +90,27 @@ export const metalbrainHook = {
 } as const;
 
 /**
+ * Programs metalbrain's own shell traps are on, each the word calling
+ * for its trap.
+ */
+export const trappedPrograms = [
+  "kill",
+  "killall",
+  "metalbrain",
+  "npm",
+  "npx",
+  "pkill",
+  "sed",
+  "timeout",
+] as const;
+
+/**
+ * Opening of the words zsh expands as a command path, a shell trap
+ * wherever they stand.
+ */
+export const commandPathPrefix = "=";
+
+/**
  * Entry file of a skill's directory.
  */
 export const skillFileName = "SKILL.md" satisfies File;

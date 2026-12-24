@@ -27,7 +27,11 @@ export async function guardShell(
     tool_input: { command },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const trap = findShellTrap(command, await host.loadBinaryTraps());
+  const binaryTraps = await Promise.all(
+    host.binaryTraps.map((trap) => trap.load()),
+  );
+
+  const trap = findShellTrap(command, binaryTraps);
 
   return trap === undefined ? undefined : { decision: "deny", reason: trap };
 }

@@ -386,3 +386,11 @@ entries:
     leads:
       - "After renaming the planning extension, sync removed 73 instruction lines and lowered word caps without an error (worker on #1350, 2026-12-23)."
     created: 2026-12-23T18:00:55Z
+  - id: BL-e2ac03
+    title: The lint:fix alias of engrenage eslint:fix escapes the trap refusing it without files
+    sites:
+      - src/tools/metalbrain/adapters/eslintFixTrap.ts
+    want: An alias falls into its command trap
+    facts:
+      - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
+    created: 2026-12-24T05:12:08Z

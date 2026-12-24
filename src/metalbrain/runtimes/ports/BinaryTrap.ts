@@ -1,10 +1,16 @@
-import type { ShellWord } from "#foundation/shell";
+import type { BinaryTrapFinder } from "#metalbrain/runtimes/ports/BinaryTrapFinder.ts";
 
 /**
- * Finds a shell trap of the host's own in the binary `name` a command runs through
- * pnpm with `args`, returning its fix, or `undefined` when it falls into none.
+ * A shell trap of the host's own in the binaries commands run through pnpm.
  */
-export type BinaryTrap = (
-  name: string,
-  args: readonly ShellWord[],
-) => string | undefined;
+export interface BinaryTrap {
+  /**
+   * The program names or whole arguments calling for the trap: a command holding
+   * none of them is never checked for it.
+   */
+  readonly words: readonly string[];
+  /**
+   * Loads the trap's finder, once a command holds a trap's word.
+   */
+  load(): Promise<BinaryTrapFinder>;
+}

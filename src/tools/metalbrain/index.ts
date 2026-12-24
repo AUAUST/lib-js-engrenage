@@ -32,8 +32,9 @@ export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationP
 export { createClaudeProject } from "#tools/metalbrain/adapters/createClaudeProject.ts";
 export { createCommandProject } from "#tools/metalbrain/adapters/createCommandProject.ts";
 export { createDraftSettler } from "#tools/metalbrain/adapters/createDraftSettler.ts";
+export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
-export { findEslintFixTrap } from "#tools/metalbrain/adapters/findEslintFixTrap.ts";
+export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 // @end
 
 // @barrel operations

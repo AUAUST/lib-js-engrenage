@@ -15,9 +15,10 @@ export interface ClaudeHost {
    */
   findGateBypass(command: string): Promise<string | undefined>;
   /**
-   * The shell traps of the host's own binaries.
+   * The shell traps of the host's own binaries, their words read on every
+   * shell command.
    */
-  loadBinaryTraps(): Promise<readonly BinaryTrap[]>;
+  readonly binaryTraps: readonly BinaryTrap[];
   /**
    * The context issue references resolve in at `root`.
    */
