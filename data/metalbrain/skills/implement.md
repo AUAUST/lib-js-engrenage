@@ -1,11 +1,11 @@
 ---
 title: Implementation
-description: Implement one specified change, designing the code that delivers the end state its specification states. Use only when the user invokes it or asks for a worker, or a skill you follow asks for one.
+description: Implement specified changes, designing the code that delivers the end state each specification states. Use only when the user invokes it or asks for a worker, or a skill you follow asks for one.
 ---
 
 # Implementation
 
-Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
+Implement specified changes: each specification, from your caller's brief or the user's request, states an end state and the contracts it fixes; you design the code delivering them.
 
 <!-- @extension @auaust/metalbrain/planning -->
 

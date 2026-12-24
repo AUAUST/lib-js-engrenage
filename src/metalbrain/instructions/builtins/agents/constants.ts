@@ -58,7 +58,7 @@ export const builtInAgents = freeze([
     name: "worker",
     category: "workflow",
     body: "skills/implement",
-    description: "Worker that implements one specified change (an issue, a draft, a brief or a request), designing the code that delivers its end state, and stops to report when its specification cannot hold as written or its work reaches past what the specification settles. Dispatch it only when a skill you follow or the user asks for a worker; otherwise do the work yourself.",
+    description: "Worker that implements specified changes (issues, drafts, a brief or a request), designing the code that delivers their end state, and stops to report when a specification cannot hold as written or its work reaches past what it settles. Dispatch it only when a skill you follow or the user asks for a worker; otherwise do the work yourself.",
     model: "opus",
     effort: "medium",
     thoroughness: "standard",

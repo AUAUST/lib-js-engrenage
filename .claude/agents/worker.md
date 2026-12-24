@@ -1,10 +1,10 @@
 ---
 name: worker
-description: Worker that implements one specified change (an issue, a draft, a
-  brief or a request), designing the code that delivers its end state, and stops
-  to report when its specification cannot hold as written or its work reaches
-  past what the specification settles. Dispatch it only when a skill you follow
-  or the user asks for a worker; otherwise do the work yourself.
+description: Worker that implements specified changes (issues, drafts, a brief
+  or a request), designing the code that delivers their end state, and stops to
+  report when a specification cannot hold as written or its work reaches past
+  what it settles. Dispatch it only when a skill you follow or the user asks for
+  a worker; otherwise do the work yourself.
 model: opus
 effort: medium
 hooks:
@@ -52,7 +52,7 @@ tools:
 
 # Implementation
 
-Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
+Implement specified changes: each specification, from your caller's brief or the user's request, states an end state and the contracts it fixes; you design the code delivering them.
 
 Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 

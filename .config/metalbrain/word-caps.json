@@ -4,7 +4,7 @@
   "agent:debugger": 7397,
   "agent:gatherer": 4944,
   "agent:merger": 6598,
-  "agent:planner": 9233,
+  "agent:planner": 9231,
   "agent:worker": 6877,
   "agent:writer": 7001,
   "main": 4597,
@@ -13,7 +13,7 @@
   "rule:changesets": 252,
   "rule:code-style": 125,
   "rule:debt": 157,
-  "rule:issue-drafts": 1727,
+  "rule:issue-drafts": 1725,
   "rule:issues": 233,
   "rule:modules": 162,
   "rule:prefer-toolkit": 15,
@@ -29,7 +29,7 @@
   "skill:implement": 6877,
   "skill:instruction-writing": 7001,
   "skill:merging": 6829,
-  "skill:planning": 10694,
+  "skill:planning": 10692,
   "skill:shape": 6320,
   "skill:walking": 7567
 }

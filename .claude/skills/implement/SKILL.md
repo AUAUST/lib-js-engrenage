@@ -1,8 +1,8 @@
 ---
 name: implement
-description: Implement one specified change, designing the code that delivers
-  the end state its specification states. Use only when the user invokes it or
-  asks for a worker, or a skill you follow asks for one.
+description: Implement specified changes, designing the code that delivers the
+  end state each specification states. Use only when the user invokes it or asks
+  for a worker, or a skill you follow asks for one.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # Implementation
 
-Implement one specified change: its specification, your caller's brief or the user's request, states the end state and the contracts it fixes; you design the code delivering them.
+Implement specified changes: each specification, from your caller's brief or the user's request, states an end state and the contracts it fixes; you design the code delivering them.
 
 Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
