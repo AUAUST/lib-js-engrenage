@@ -129,7 +129,7 @@ const builtins: readonly CommandDeclaration[] = [
   }),
   command({
     name: "migrations",
-    description: "Print each breaking change and migration note of a package's changelog between two of its versions, newest first.",
+    description: "Print each breaking change and migration note of a package's changelog between two of its versions, oldest first.",
     annotations: [
       helpNotes({
         consider: "After upgrading a package whose changelog follows engrenage's format: its notes state the changes the upgrade asks of the project.",

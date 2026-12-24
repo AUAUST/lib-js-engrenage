@@ -1,3 +1,4 @@
+import compare from "semver/functions/compare.js";
 import gt from "semver/functions/gt.js";
 import lte from "semver/functions/lte.js";
 import valid from "semver/functions/valid.js";
@@ -12,8 +13,9 @@ import { selectMigrationNotes } from "#tools/changesets/migrations/utils/selectM
 import type { InstalledPackage } from "#tools/changesets/migrations/types";
 
 /**
- * The releases of `installed`'s changelog after `from` up to `to`, by default its
- * version, each with its breaking changes and those holding a migration note.
+ * The releases of `installed`'s changelog after `from` up to `to`, by default
+ * its version, oldest first, each with its breaking changes and those holding
+ * a migration note.
  *
  * @throws {Error} `from` or `to` is no version, `to` is past the installed
  * version, or the changelog is missing or breaks the changelog format within
@@ -53,7 +55,11 @@ export async function listMigrationNotes(
       },
     });
 
-    return selectMigrationNotes(releases);
+    return selectMigrationNotes(
+      releases.toSorted((first, second) => {
+        return compare(first.version, second.version);
+      }),
+    );
   } catch (error) {
     if (error instanceof ChangelogFormatError) {
       throw new Error(

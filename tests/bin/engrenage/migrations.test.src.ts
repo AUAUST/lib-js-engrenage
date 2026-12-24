@@ -40,12 +40,12 @@ const changelog = [
 const notesFrom020 = [
   "Migration notes of @auaust/engrenage from 0.2.0 to 0.4.0:",
   "",
-  "## 0.4.0",
-  "- Remove! the `legacy` option (a1b2c3d4e)",
-  "",
   "## 0.3.0",
   "- Change the config file name (c3d4e5f6a)",
   "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+  "",
+  "## 0.4.0",
+  "- Remove! the `legacy` option (a1b2c3d4e)",
 ].join("\n");
 
 const changelogPath = `${engrenageDirectory}/CHANGELOG.md`;
@@ -121,7 +121,7 @@ afterEach(() => {
 });
 
 describe("engrenage migrations", { timeout: workflowTimeout }, () => {
-  test("prints each breaking change and note after --from, newest first", async () => {
+  test("prints each breaking change and note after --from, oldest first", async () => {
     createProject();
 
     const {
