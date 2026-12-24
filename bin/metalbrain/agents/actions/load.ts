@@ -1,13 +1,12 @@
-import { resolve } from "node:path";
+import { matchesGlob, resolve } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 import { fromEntries } from "@auaust/toolkit/object";
 
-import { createGlobMatcher, relativeWithin } from "#foundation/filesystem";
+import { relativeWithin } from "#metalbrain/files";
 import { formatLoads, type LoadPlan } from "#metalbrain/instructions";
-import { loadRunConfig } from "#tools/extendo";
-import { loadLoadPlans } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 import type { File } from "#types";
 
 function selectLoads(
@@ -36,7 +35,12 @@ function selectLoads(
 
   const selected = loads.filter(({ activation }) => {
     if (activation.kind === "paths") {
-      return file !== undefined && createGlobMatcher(activation.globs)(file);
+      return (
+        file !== undefined &&
+        activation.globs.some((glob) => {
+          return matchesGlob(file, glob);
+        })
+      );
     }
 
     return activation.kind === "start" || activation.name === skill;
@@ -52,20 +56,23 @@ function selectLoads(
   return selected;
 }
 
-export default async function ({
-  agent,
-  skill,
-  path,
-}: {
-  agent?: string | undefined;
-  skill?: string | undefined;
-  path?: string | undefined;
-}): Promise<void> {
+export default async function (
+  host: CommandHost,
+  {
+    agent,
+    skill,
+    path,
+  }: {
+    agent?: string | undefined;
+    skill?: string | undefined;
+    path?: string | undefined;
+  },
+): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const plans = await loadLoadPlans(config);
+  const plans = await project.loadLoadPlans();
 
   if (plans.size === 0) {
     throw new Error(
@@ -75,7 +82,7 @@ export default async function ({
 
   const file = path === undefined
     ? undefined
-    : relativeWithin(config.context.root, resolve(path));
+    : relativeWithin(project.root, resolve(path));
 
   const selected = [...plans].map(([runtime, plan]) => {
     return [

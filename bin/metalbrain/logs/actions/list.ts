@@ -7,9 +7,10 @@ import {
   pickRecordValues,
   type RecordPeriod,
 } from "#metalbrain/records";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   name: string,
   options: Readonly<Record<string, unknown>>,
   full: boolean,
@@ -21,10 +22,10 @@ export default async function (
 
   const filters = Object.entries(pickRecordValues(kind, options));
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   const entries = await listRecords(
-    config.context.filesystem,
+    project.filesystem,
     kind,
     undefined,
     period,

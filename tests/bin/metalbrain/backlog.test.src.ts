@@ -4,14 +4,16 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
+import { createBacklog } from "#bin/metalbrain/backlog";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
+import { commandHost } from "#tools/metalbrain";
 
-import backlog from "#bin/metalbrain/backlog";
+const backlog = createBacklog(commandHost);
 
 const tools = "purpose: Tools.\nentries:\n  - id: BL-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n    sites: [src/a.ts:3]\n    want: [one, two]\n";
 

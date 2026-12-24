@@ -10,17 +10,18 @@ import {
   locateRecords,
   orderRecordEntry,
 } from "#metalbrain/records";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   ids: readonly string[],
   kindName?: string,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { filesystem } = config.context;
+  const { filesystem } = project;
 
   // @debt a missed ID could be looked up in the record files' git history, telling a closed entry from one never recorded and printing its last state
   const {

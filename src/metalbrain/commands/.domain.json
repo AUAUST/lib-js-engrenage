@@ -1,0 +1,4 @@
+{
+  "specifier": "future/metalbrain/commands",
+  "purpose": "What metalbrain's command line asks of its host: the project its commands run in, and the answers its hooks need, types alone."
+}

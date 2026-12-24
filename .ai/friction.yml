@@ -269,6 +269,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-24T02:10:02Z}
   - {id: FR-990e2d, at: 2026-12-24T02:10:05Z}
   - {id: FR-3723a9, at: 2026-12-24T02:46:56Z, note: Word caps on issue draft entries}
+  - {id: FR-fdcc37, at: 2026-12-24T04:18:18Z, note: zsh equals expansion in echo}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2480,3 +2481,18 @@ entries:
     tried: "`${=c}` to split a variable in an inline loop"
     stopped: 'hook parses commands as POSIX: "invalid parameter name"; moved the loop to a script run by bash'
     created: 2026-12-24T03:39:34Z
+  - id: FR-2f4dd5
+    subject: shared session scratchpad between agents
+    tried: unpacked a HEAD archive into scratchpad base
+    stopped: an earlier agent held its 93ec274ac copy there, overwritten; reported it
+    created: 2026-12-24T04:18:10Z
+  - id: FR-e7922b
+    subject: batiment/import-effect-hints
+    tried: following its advice on a function created under @effectful loading an unranked module
+    stopped: it advises an `unranked` tag that does not exist; a named module-level loader clears it
+    created: 2026-12-24T04:37:55Z
+  - id: FR-bfa602
+    subject: batiment/import-effects on test helpers
+    tried: removing @effectful from bin/metalbrain/index.ts, linting only the edited files
+    stopped: the gate failed in tests/helpers, which may call only ranked functions; restored the tag
+    created: 2026-12-24T04:37:58Z

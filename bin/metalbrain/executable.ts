@@ -8,8 +8,8 @@ await launch(async () => {
 
   return loadEngrenageProgram("metalbrain", import.meta.url, async () => {
     const [
-      { default: metalbrain },
-      { default: hook },
+      { createMetalbrain },
+      { hookCommand },
       { dataEntry, lineEntry },
     ] = await Promise.all([
       import("#bin/metalbrain"),
@@ -17,10 +17,36 @@ await launch(async () => {
       import("@auaust/extendo/reports"),
     ]);
 
+    const metalbrain = createMetalbrain({
+      async loadCommands() {
+        const {
+          commandHost,
+        } = await import("#tools/metalbrain/adapters/commandHost.ts");
+
+        return commandHost;
+      },
+      hooks: {
+        async loadClaude() {
+          const {
+            claudeHost,
+          } = await import("#tools/metalbrain/adapters/claudeHost.ts");
+
+          return claudeHost;
+        },
+        stopGate: {
+          async checkStop(directory, run) {
+            const { gateAgentStop } = await import("#workflows/gate");
+
+            return gateAgentStop(directory, run);
+          },
+        },
+      },
+    });
+
     return {
       root: metalbrain,
       async onError(error, { args, path, reporter, report }) {
-        if (path?.[0] !== hook.name) {
+        if (path?.[0] !== hookCommand) {
           await report();
 
           const [group, command, name] = path ?? [];

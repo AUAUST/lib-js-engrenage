@@ -7,15 +7,10 @@ import {
   resolveRecordSites,
   type RecordChanges,
 } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import {
-  createCitationPolicy,
-  createReferenceContext,
-  resolveRecordWriteOptions,
-} from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   category: string,
   title: string,
   {
@@ -28,9 +23,9 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { filesystem } = config.context;
+  const { filesystem } = project;
 
   const id = await addRecord(
     filesystem,
@@ -40,16 +35,16 @@ export default async function (
       title,
       sites: await resolveRecordSites(
         filesystem,
-        createCitationPolicy(config),
+        await project.loadCitations(),
         sites,
-        createReferenceContext(config.context.root, () => config),
+        await project.loadReferences(),
       ),
       ...values,
     },
-    await resolveRecordWriteOptions(config, backlog),
+    await project.loadRecordOptions(backlog),
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 
   reporter.log(id);
 

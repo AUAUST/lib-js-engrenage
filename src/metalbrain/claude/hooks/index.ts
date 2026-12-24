@@ -2,6 +2,7 @@
 export { checkThoroughness } from "#metalbrain/claude/hooks/operations/checkThoroughness.ts";
 export { logToolCall } from "#metalbrain/claude/hooks/operations/logToolCall.ts";
 export { readFirstPrompt } from "#metalbrain/claude/hooks/operations/readFirstPrompt.ts";
+export { readHookPayload } from "#metalbrain/claude/hooks/operations/readHookPayload.ts";
 export { readIssuingMessage } from "#metalbrain/claude/hooks/operations/readIssuingMessage.ts";
 export { readLatestContext } from "#metalbrain/claude/hooks/operations/readLatestContext.ts";
 export { recordCallStart } from "#metalbrain/claude/hooks/operations/recordCallStart.ts";

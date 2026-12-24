@@ -1,11 +1,9 @@
 import { readFile } from "node:fs/promises";
-import { text } from "node:stream/consumers";
 
 import { getRunContext } from "@auaust/extendo";
 
 import { commentIssue } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 async function readBody(
   body: string | undefined,
@@ -20,7 +18,9 @@ async function readBody(
   }
 
   return file === "-"
-    ? await text(process.stdin)
+    ? new TextDecoder().decode(
+        Buffer.concat(await Array.fromAsync(process.stdin)),
+      )
     : await readFile(file, "utf-8");
 }
 
@@ -39,6 +39,7 @@ function readCommentId(edit: string | undefined): number | undefined {
 }
 
 export default async function (
+  host: CommandHost,
   reference: string,
   {
     body,
@@ -56,13 +57,13 @@ export default async function (
 
   const content = await readBody(body, bodyFile);
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const host = await loadPlanningHost(config);
+  const planning = await project.loadPlanning();
 
   const written = await commentIssue(
-    host,
-    createCitationPolicy(config),
+    planning,
+    await project.loadCitations(),
     reference,
     {
       body: content,

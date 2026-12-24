@@ -4,13 +4,9 @@ import { getRunContext } from "@auaust/extendo";
 import { empty } from "@auaust/toolkit";
 
 import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { loadAgentInputs } from "#tools/metalbrain";
+import type { CommandHost, InstructionInputs } from "#metalbrain/commands";
 
-type AgentInputs = Awaited<ReturnType<typeof loadAgentInputs>>;
-
-async function getNames(inputs: AgentInputs, name: string | undefined) {
+async function getNames(inputs: InstructionInputs, name: string | undefined) {
   if (name !== undefined) {
     return [name];
   }
@@ -67,10 +63,13 @@ async function getNames(inputs: AgentInputs, name: string | undefined) {
   process.exitCode = 130;
 }
 
-export default async function (name?: string): Promise<void> {
-  const config = await loadRunConfig();
+export default async function (
+  host: CommandHost,
+  name?: string,
+): Promise<void> {
+  const project = await host.loadProject();
 
-  const inputs = await loadAgentInputs(config);
+  const inputs = await project.loadInstructionInputs();
 
   const names = await getNames(inputs, name);
 
@@ -80,7 +79,5 @@ export default async function (name?: string): Promise<void> {
 
   await addAgentSkills(inputs, names);
 
-  await settleChanges(config, {
-    check: false,
-  });
+  await project.settle();
 }

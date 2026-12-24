@@ -1,9 +1,8 @@
 import { createDraft } from "#metalbrain/planning";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   type: string,
   options: {
     slug?: string | undefined;
@@ -12,9 +11,9 @@ export default async function (
     after?: string | undefined;
   },
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  await createDraft(await loadPlanningHost(config), type, options);
+  await createDraft(await project.loadPlanning(), type, options);
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

@@ -13,6 +13,7 @@ import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { commandHost } from "#tools/metalbrain";
 
 const friction1 = "entries:\n  - id: FR-0a0a0a\n    subject: git add\n    tried: ran it\n    stopped: it failed\n    created: 2026-11-20T00:00:00Z\n";
 
@@ -51,7 +52,7 @@ function git(root: string, ...args: string[]) {
 function addFriction(subject: string) {
   return runCommand(
     "friction",
-    defineLogGroup({ name: "friction", taps: true }),
+    defineLogGroup(commandHost, { name: "friction", taps: true }),
     "add",
     "--subject",
     subject,
@@ -68,7 +69,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "tap",
       "FR-0a0a0a",
       "--note",
@@ -77,14 +78,14 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "tap",
       "FR-0a0a0a",
     );
 
     const { messages: listed } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "list",
     );
 
@@ -95,7 +96,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     const { messages: shown } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "show",
       "FR-0a0a0a",
     );
@@ -108,7 +109,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     const { messages: counted } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "stats",
     );
 
@@ -118,7 +119,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "close",
       "FR-0a0a0a",
     );
@@ -132,7 +133,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "tap",
         "FR-0a0a0a",
         "--note",
@@ -146,7 +147,10 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
   test("refuses a note, or an entry, citing the scratchpad, tapping nothing", async () => {
     const project = createProject();
 
-    const command = defineLogGroup({ name: "friction", taps: true });
+    const command = defineLogGroup(commandHost, {
+      name: "friction",
+      taps: true,
+    });
 
     await expect(
       runCommand(
@@ -189,7 +193,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "tap",
       "FR-0a0a0a",
       "--note",
@@ -206,7 +210,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "tap",
       "FR-0a0a0a",
       "--note",

@@ -6,29 +6,28 @@ import {
   updateRecord,
   type RecordKind,
 } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { resolveRecordWriteOptions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   name: string,
   id: string,
   options: Readonly<Record<string, unknown>>,
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   const kind: RecordKind = findLogKind(name);
 
   await updateRecord(
-    config.context.filesystem,
+    project.filesystem,
     kind,
     id,
     {
       values: pickRecordValues(kind, options),
       unset: isArray(options.unset) ? options.unset.filter(isString) : [],
     },
-    await resolveRecordWriteOptions(config, kind),
+    await project.loadRecordOptions(kind),
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

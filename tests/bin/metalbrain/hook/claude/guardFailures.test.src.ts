@@ -7,28 +7,17 @@ import { runProgram } from "@auaust/extendo/engine";
 import { scenarioOutput } from "@auaust/extendo/scenarios";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
+import { writeStdin } from "#tests/helpers/writeStdin.ts";
 
-import metalbrain from "#bin/metalbrain";
-
-vi.mock("node:stream/consumers", () => {
-  return {
-    text: vi.fn(() => {
-      return Promise.resolve(
-        JSON.stringify({
-          cwd: process.cwd(),
-          tool_name: "Agent",
-          tool_input: { subagent_type: "worker", prompt: "Issue: o/r#1" },
-        }),
-      );
-    }),
-  };
-});
+const metalbrain = bindMetalbrain();
 
 afterEach(() => {
   process.exitCode = undefined;
+  vi.restoreAllMocks();
   vi.doUnmock("#metalbrain/claude/checks/operations/guardDispatch.ts");
 });
 
@@ -104,6 +93,14 @@ test("a dispatch guard failing to load reaches the fail-open handler", async () 
   vi.doMock("#metalbrain/claude/checks/operations/guardDispatch.ts", () => {
     throw new Error("guard failed to load");
   });
+
+  writeStdin(
+    JSON.stringify({
+      cwd: process.cwd(),
+      tool_name: "Agent",
+      tool_input: { subagent_type: "worker", prompt: "Issue: o/r#1" },
+    }),
+  );
 
   let failure: unknown;
 

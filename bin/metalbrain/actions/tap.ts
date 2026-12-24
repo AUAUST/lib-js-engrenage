@@ -1,25 +1,24 @@
 import { createRecordKindResolver } from "#metalbrain/kinds";
 import { tapRecords } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { resolveRecordWriteOptions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   ids: readonly string[],
   note: string | undefined,
   kindName: string,
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { filesystem } = config.context;
+  const { filesystem } = project;
 
-  const agents = await config.resolve("agents");
+  const wordCaps = await project.loadWordCaps();
 
   await tapRecords(filesystem, ids, createRecordKindResolver(kindName), {
     note,
-    noteCap: agents.wordCaps.logEntry,
-    optionsOf: (kind) => resolveRecordWriteOptions(config, kind),
+    noteCap: wordCaps.logEntry,
+    optionsOf: (kind) => project.loadRecordOptions(kind),
   });
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

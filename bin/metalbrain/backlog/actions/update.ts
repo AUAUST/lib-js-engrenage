@@ -4,15 +4,10 @@ import {
   updateRecord,
   type RecordChanges,
 } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import {
-  createCitationPolicy,
-  createReferenceContext,
-  resolveRecordWriteOptions,
-} from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   id: string,
   {
     unset,
@@ -22,26 +17,26 @@ export default async function (
     readonly unset: readonly string[];
   },
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   await updateRecord(
-    config.context.filesystem,
+    project.filesystem,
     backlog,
     id,
     {
       values: {
         ...values,
         sites: await resolveRecordSites(
-          config.context.filesystem,
-          createCitationPolicy(config),
+          project.filesystem,
+          await project.loadCitations(),
           sites,
-          createReferenceContext(config.context.root, () => config),
+          await project.loadReferences(),
         ),
       },
       unset,
     },
-    await resolveRecordWriteOptions(config, backlog),
+    await project.loadRecordOptions(backlog),
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

@@ -6,14 +6,18 @@ import { parse } from "yaml";
 import { CommandUsageError } from "@auaust/extendo";
 import { get } from "@auaust/toolkit/object";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs";
+import { listBuiltins } from "#bin/metalbrain/builtins.ts";
+import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { commandHost } from "#tools/metalbrain";
 
-import builtins from "#bin/metalbrain/builtins.ts";
+const builtins = listBuiltins(commandHost);
+
+const { search } = createLogCommands(commandHost);
 
 function createProject(files: Readonly<Record<string, string>> = {}) {
   const project = createTemporaryProject({
@@ -31,7 +35,7 @@ function createProject(files: Readonly<Record<string, string>> = {}) {
 function addFriction(subject: string) {
   return runCommand(
     "friction",
-    defineLogGroup({ name: "friction", taps: true }),
+    defineLogGroup(commandHost, { name: "friction", taps: true }),
     "add",
     "--subject",
     subject,
@@ -84,7 +88,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "add",
       "--subject",
       "git add",
@@ -120,7 +124,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "add",
         "--subject",
         "git add",
@@ -160,7 +164,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "stats",
     );
 
@@ -179,7 +183,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "update",
       id,
       "--stopped",
@@ -200,7 +204,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages: shown } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "show",
       id,
     );
@@ -221,7 +225,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "list",
     );
 
@@ -232,7 +236,7 @@ describe("metalbrain friction", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "close",
       "PD-0a0a0a",
     );
@@ -249,7 +253,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "add",
       "--subject",
       "changeset",
@@ -274,7 +278,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const listed = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "list",
       "--owner",
       "AUAUST/lib-js-engrenage#913",
@@ -287,7 +291,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const searched = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "search",
       "owner:BL-0c0c0c",
     );
@@ -309,7 +313,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "pending",
-        defineLogGroup({ name: "pending", taps: true }),
+        defineLogGroup(commandHost, { name: "pending", taps: true }),
         "add",
         "--subject",
         "a",
@@ -330,7 +334,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "update",
       "PD-0a0a0a",
       "--what",
@@ -350,7 +354,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "pending",
-        defineLogGroup({ name: "pending", taps: true }),
+        defineLogGroup(commandHost, { name: "pending", taps: true }),
         "update",
         "PD-0a0a0a",
         "--unset",
@@ -374,7 +378,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "tap",
       "PD-0b0b0b",
       "--note",
@@ -391,7 +395,7 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "list",
     );
 
@@ -401,14 +405,14 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
 
     const full = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "list",
       "--full",
     );
 
     const shown = await runCommand(
       "pending",
-      defineLogGroup({ name: "pending", taps: true }),
+      defineLogGroup(commandHost, { name: "pending", taps: true }),
       "show",
       "PD-0a0a0a,PD-0b0b0b",
     );
@@ -421,7 +425,10 @@ describe("metalbrain discarded", { timeout: binaryTimeout }, () => {
   test("add writes facts and leads, which list leaves to show", async () => {
     const project = createProject();
 
-    const discarded = defineLogGroup({ name: "discarded", taps: true });
+    const discarded = defineLogGroup(commandHost, {
+      name: "discarded",
+      taps: true,
+    });
 
     const { messages } = await runCommand(
       "discarded",
@@ -476,7 +483,7 @@ describe("metalbrain missing", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "missing",
-      defineLogGroup({ name: "missing", taps: true }),
+      defineLogGroup(commandHost, { name: "missing", taps: true }),
       "add",
       "--subject",
       "deep object merge",
@@ -505,7 +512,10 @@ describe("metalbrain missing", { timeout: binaryTimeout }, () => {
 });
 
 describe("metalbrain instruction-lapse", { timeout: binaryTimeout }, () => {
-  const lapses = defineLogGroup({ name: "instruction-lapse", taps: true });
+  const lapses = defineLogGroup(commandHost, {
+    name: "instruction-lapse",
+    taps: true,
+  });
 
   test("add writes what happened and what should have, which the search of every kind finds", async () => {
     const project = createProject();

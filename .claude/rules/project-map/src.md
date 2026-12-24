@@ -37,13 +37,13 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ references  Parse and render references to GitHub repositories, issues and local issue drafts, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
-│  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
-├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
+├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude < commands  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
 │  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
 │  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
+│  ├─ commands  What metalbrain's command line asks of its host: the project its commands run in, and the answers its hooks need, types alone.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files*  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
@@ -65,8 +65,9 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  │  └─ options  Declare the options planning acts on: whether it runs, the registered repositories and the issue contract's names.
-│  ├─ records*{matching}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
-│  │  └─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
+│  ├─ records*{matching time}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index.
+│  │  ├─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
+│  │  └─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 │  ├─ runtimes*  Agent runtimes, whatever the harness: the port a harness fills, the instruction files installed, updated, filled and checked in its directories, agent runs and their stats, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 │  └─ workspace*  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ├─ nexus/  #nexus/…  The extension registry each host instantiates with its own slots.

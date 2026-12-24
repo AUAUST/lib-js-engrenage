@@ -1,17 +1,17 @@
 import { createRecordKindResolver } from "#metalbrain/kinds";
 import { closeRecords } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   ids: readonly string[],
   kindName?: string,
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { filesystem } = config.context;
+  const { filesystem } = project;
 
   await closeRecords(filesystem, ids, createRecordKindResolver(kindName));
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

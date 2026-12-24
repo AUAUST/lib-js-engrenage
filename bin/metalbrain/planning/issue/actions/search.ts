@@ -5,20 +5,22 @@ import {
   searchIssues,
   type IssueSearchState,
 } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   query: string | undefined,
   { state, repo }: { state: IssueSearchState; repo?: string | undefined },
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const host = await loadPlanningHost(await loadRunConfig());
+  const project = await host.loadProject();
+
+  const planning = await project.loadPlanning();
 
   reporter.log(
     renderIssueSearch(
-      await searchIssues(host, {
+      await searchIssues(planning, {
         query,
         state,
         short: repo,

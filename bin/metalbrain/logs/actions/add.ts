@@ -7,20 +7,19 @@ import {
   pickRecordValues,
   type RecordKind,
 } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { resolveRecordWriteOptions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   name: string,
   options: Readonly<Record<string, unknown>>,
   keywords: readonly string[],
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { filesystem } = config.context;
+  const { filesystem } = project;
 
   const kind: RecordKind = findLogKind(name);
 
@@ -29,10 +28,10 @@ export default async function (
     kind,
     kind.name,
     pickRecordValues(kind, options),
-    await resolveRecordWriteOptions(config, kind),
+    await project.loadRecordOptions(kind),
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 
   reporter.log(id);
 

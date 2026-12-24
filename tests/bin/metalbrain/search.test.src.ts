@@ -1,12 +1,16 @@
 import { describe, expect, test } from "vitest";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs";
+import { createBacklog } from "#bin/metalbrain/backlog";
+import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { commandHost } from "#tools/metalbrain";
 
-import backlog from "#bin/metalbrain/backlog";
+const backlog = createBacklog(commandHost);
+
+const { search } = createLogCommands(commandHost);
 
 const cli = "purpose: Commands.\nentries:\n  - id: BL-0c1100\n    title: Output to a closed pipe crashes\n  - id: BL-0c1200\n    title: Program wiring copies internals\n";
 
@@ -63,7 +67,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     const lines = await readLines(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "search",
         '"git ls-files"',
       ),
@@ -103,7 +107,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     const lines = await readLines(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "search",
         "add",
         "nowhere",
@@ -123,7 +127,7 @@ describe("metalbrain search", { timeout: binaryTimeout }, () => {
     const lines = await readLines(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "search",
         "--text",
         "listed `git ls-files --others` (OR",

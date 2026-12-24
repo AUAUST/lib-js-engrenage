@@ -1,20 +1,26 @@
-import { text } from "node:stream/consumers";
-
-import { parseToolPayload, recordCallStart } from "#metalbrain/claude/hooks";
+import {
+  parseToolPayload,
+  readHookPayload,
+  recordCallStart,
+} from "#metalbrain/claude/hooks";
 import { resolveMainWorktree } from "#metalbrain/hooks";
+import type { HookHost } from "#metalbrain/commands";
 
-export default async function (check?: "guardToolUse"): Promise<void> {
+export default async function (
+  host: HookHost,
+  check?: "guardToolUse",
+): Promise<void> {
   if (check !== undefined) {
     const {
       default: hostCheck,
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
-    return hostCheck(check, "PreToolUse");
+    return hostCheck(host, check, "PreToolUse");
   }
 
   const time = Date.now();
 
-  const payload = parseToolPayload(JSON.parse(await text(process.stdin)));
+  const payload = parseToolPayload(await readHookPayload());
 
   await recordCallStart(payload, {
     root: await resolveMainWorktree(process.cwd()),

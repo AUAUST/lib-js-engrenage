@@ -1,11 +1,13 @@
 import { afterEach, expect, test, vi } from "vitest";
 
+import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { commandHost } from "#tools/metalbrain";
 
-import agents from "#bin/metalbrain/agents";
+const agents = createAgents(commandHost);
 
 afterEach(() => {
   vi.restoreAllMocks();

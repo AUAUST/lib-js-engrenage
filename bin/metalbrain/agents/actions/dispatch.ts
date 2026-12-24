@@ -4,12 +4,12 @@ import { resolve } from "node:path";
 import { getRunContext } from "@auaust/extendo";
 import { assemble } from "@auaust/toolkit/array";
 
-import { readTextFile } from "#foundation/filesystem";
-import { loadRunConfig } from "#tools/extendo";
-import { dispatchAgent } from "#tools/metalbrain";
+import { readTextFile } from "#metalbrain/files";
+import type { CommandHost } from "#metalbrain/commands";
 import type { Effort } from "#metalbrain/runtimes";
 
 export default async function (
+  host: CommandHost,
   target: string,
   {
     client,
@@ -53,19 +53,17 @@ export default async function (
     throw new Error(`${briefFile} is missing or empty`);
   }
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const {
-    session,
-    report,
-    succeeded,
-    denied,
-  } = await dispatchAgent(config, client, {
-    directory,
-    run,
-    brief,
-    effort,
-  });
+  const { session, report, succeeded, denied } = await project.dispatchAgent(
+    client,
+    {
+      directory,
+      run,
+      brief,
+      effort,
+    },
+  );
 
   reporter.log(
     assemble(

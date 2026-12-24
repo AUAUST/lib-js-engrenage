@@ -1,13 +1,17 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { releaseIssues } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (stems: readonly string[]): Promise<void> {
-  const host = await loadPlanningHost(await loadRunConfig());
+export default async function (
+  host: CommandHost,
+  stems: readonly string[],
+): Promise<void> {
+  const project = await host.loadProject();
 
-  for (const { number, released } of await releaseIssues(host, stems)) {
+  const planning = await project.loadPlanning();
+
+  for (const { number, released } of await releaseIssues(planning, stems)) {
     getRunContext().reporter.log(
       `#${number}: ${released ? "released" : "not claimed"}`,
     );

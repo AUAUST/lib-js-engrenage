@@ -3,7 +3,9 @@ import { expect, test, vi } from "vitest";
 import { CommandUsageError, program, runProgram } from "@auaust/extendo";
 import { scenarioOutput } from "@auaust/extendo/scenarios";
 
-import metalbrain from "#bin/metalbrain";
+import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
+
+const metalbrain = bindMetalbrain();
 
 test("help of an unknown command in a group names it and the group", async () => {
   vi.spyOn(process.stderr, "write").mockImplementation(() => true);

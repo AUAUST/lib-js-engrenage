@@ -6,29 +6,29 @@ import {
   renderIssueRead,
   renderIssueTree,
 } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   reference: string,
   sections: readonly string[],
   { comments, tree }: { comments: boolean; tree: boolean },
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const host = await loadPlanningHost(config);
+  const planning = await project.loadPlanning();
 
-  const { outputLimit } = await config.resolve("agents");
+  const outputLimit = await project.loadOutputLimit();
 
   reporter.log(
     tree
-      ? renderIssueTree(await readIssueTree(host, reference), {
+      ? renderIssueTree(await readIssueTree(planning, reference), {
           sections,
           comments,
         })
-      : renderIssueRead(await readIssue(host, reference), {
+      : renderIssueRead(await readIssue(planning, reference), {
           sections,
           comments,
           limit: outputLimit,

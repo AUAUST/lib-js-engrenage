@@ -12,12 +12,7 @@ import {
   readAgentRuns,
   type AgentRun,
 } from "#metalbrain/runtimes";
-import {
-  createAgentCommitLister,
-  createReferenceContext,
-  getAgentRuntimes,
-} from "#tools/metalbrain";
-import { loadValidatedConfig } from "#workflows/config";
+import type { CommandHost } from "#metalbrain/commands";
 
 function selectSince(
   runs: readonly AgentRun[],
@@ -64,6 +59,7 @@ function selectSession(
 }
 
 export default async function (
+  host: CommandHost,
   requested: string | undefined,
   {
     all,
@@ -73,19 +69,14 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadValidatedConfig(
+  const project = await host.loadProject(
     await resolveMainWorktree(process.cwd()),
-    { reporter },
   );
 
-  const resources = await config.resolve("resources");
-
-  const directory = resources.path("agents.stats");
+  const directory = await project.loadStatsDirectory();
 
   await reconcileClaudeRuns(directory, await listAgentSessions(directory), {
-    parseIssue: createIssueParser(
-      createReferenceContext(config.context.root, () => config),
-    ),
+    parseIssue: createIssueParser(await project.loadReferences()),
     warn(message) {
       reporter.warn(message);
     },
@@ -99,10 +90,7 @@ export default async function (
 
   const [facts, progress] = await Promise.all([
     readModelFacts(),
-    readAgentProgress(
-      runs,
-      createAgentCommitLister(config.context.root, config),
-    ),
+    readAgentProgress(runs, () => project.listCommits()),
   ]);
 
   if (all || outcome || since !== undefined) {
@@ -123,7 +111,7 @@ export default async function (
     return;
   }
 
-  const runtimes = await getAgentRuntimes(config);
+  const runtimes = await project.loadRuntimes();
 
   const variables = runtimes.flatMap(
     ({ variables: { session: variable } = {} }) => {

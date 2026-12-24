@@ -1,6 +1,5 @@
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { text } from "node:stream/consumers";
 
 import { literal, object, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -11,22 +10,20 @@ import { scenarioOutput } from "@auaust/extendo/scenarios";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { writeStdin } from "#tests/helpers/writeStdin.ts";
 
-import metalbrain from "#bin/metalbrain";
+const metalbrain = bindMetalbrain();
 
 const blockSchema = object({ decision: literal("block"), reason: string() });
-
-vi.mock("node:stream/consumers", () => {
-  return { text: vi.fn() };
-});
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
 function setPayload(payload: object) {
-  vi.mocked(text).mockResolvedValue(JSON.stringify(payload));
+  writeStdin(JSON.stringify(payload));
 }
 
 async function createRepository() {

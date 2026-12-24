@@ -2,15 +2,14 @@ import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
 import { listDebtMarkers } from "#metalbrain/debt";
-import { loadRunConfig } from "#tools/extendo";
-import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (): Promise<void> {
+export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();
 
-  const markers = await listDebtMarkers(
-    createProjectCommentLister(await loadRunConfig()),
-  );
+  const project = await host.loadProject();
+
+  const markers = await listDebtMarkers(() => project.listComments());
 
   const lines = markers.length === 0
     ? [lineEntry("No debt markers.")]

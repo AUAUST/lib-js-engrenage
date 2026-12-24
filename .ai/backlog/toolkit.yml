@@ -75,7 +75,7 @@ entries:
   - id: BL-583fd8
     title: Toolkit could offer point-in-time parsing of durations and ISO dates
     sites:
-      - src/foundation/time/utils/parsePointInTime.ts
+      - src/metalbrain/records/time/utils/parsePointInTime.ts
     why: Record --since/--until options parse durations and ISO dates locally; agents stats --since accepts any Date.parse text.
     want: A toolkit parser to a point in time.
     facts:

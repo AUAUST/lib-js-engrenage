@@ -1,14 +1,14 @@
 import { createBacklogCategory } from "#metalbrain/backlog";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   category: string,
   purpose: string,
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  await createBacklogCategory(config.context.filesystem, category, purpose);
+  await createBacklogCategory(project.filesystem, category, purpose);
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

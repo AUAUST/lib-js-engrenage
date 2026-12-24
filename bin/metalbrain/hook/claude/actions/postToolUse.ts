@@ -1,13 +1,14 @@
-import { text } from "node:stream/consumers";
-
 import {
   logToolCall,
   parseToolPayload,
+  readHookPayload,
   shareReport,
 } from "#metalbrain/claude/hooks";
 import { resolveMainWorktree } from "#metalbrain/hooks";
+import type { HookHost } from "#metalbrain/commands";
 
 export default async function (
+  host: HookHost,
   check?: "limitOutput" | "lintEdit",
 ): Promise<void> {
   if (check !== undefined) {
@@ -15,12 +16,12 @@ export default async function (
       default: hostCheck,
     } = await import("#bin/metalbrain/hook/claude/actions/hostCheck.ts");
 
-    return hostCheck(check, "PostToolUse");
+    return hostCheck(host, check, "PostToolUse");
   }
 
   const time = Date.now();
 
-  const payload = parseToolPayload(JSON.parse(await text(process.stdin)));
+  const payload = parseToolPayload(await readHookPayload());
 
   const project = process.cwd();
 

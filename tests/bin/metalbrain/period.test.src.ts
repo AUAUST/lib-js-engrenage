@@ -2,13 +2,17 @@ import { describe, expect, test } from "vitest";
 
 import { CommandUsageError } from "@auaust/extendo";
 
-import { defineLogGroup, search } from "#bin/metalbrain/logs";
+import { createBacklog } from "#bin/metalbrain/backlog";
+import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { commandHost } from "#tools/metalbrain";
 
-import backlog from "#bin/metalbrain/backlog";
+const backlog = createBacklog(commandHost);
+
+const { search } = createLogCommands(commandHost);
 
 function hoursAgo(hours: number) {
   return `${new Date(Date.now() - hours * 3_600_000).toISOString().slice(0, 19)}Z`;
@@ -37,7 +41,7 @@ async function readIds(promise: ReturnType<typeof runCommand>) {
   });
 }
 
-const friction = defineLogGroup({ name: "friction", taps: true });
+const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
 
 describe("metalbrain --since and --until", { timeout: binaryTimeout }, () => {
   test("backlog list keeps entries created since a duration ago, or until a date", async () => {

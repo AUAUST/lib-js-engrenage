@@ -1,23 +1,22 @@
 import { findNamedRecordKind } from "#metalbrain/kinds";
 import { mergeRecord } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { resolveRecordWriteOptions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   removed: string,
   kept: string,
   note: string | undefined,
   kindName: string,
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { wordCaps } = await config.resolve("agents");
+  const wordCaps = await project.loadWordCaps();
 
   const kind = findNamedRecordKind(kindName);
 
   await mergeRecord(
-    config.context.filesystem,
+    project.filesystem,
     kind,
     {
       removed,
@@ -26,9 +25,9 @@ export default async function (
     {
       note,
       noteCap: wordCaps.logEntry,
-      ...(await resolveRecordWriteOptions(config, kind)),
+      ...(await project.loadRecordOptions(kind)),
     },
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

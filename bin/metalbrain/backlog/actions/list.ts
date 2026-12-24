@@ -3,19 +3,20 @@ import { getRunContext } from "@auaust/extendo";
 import { backlog } from "#metalbrain/backlog/constants";
 import { formatRecordDetailTree, formatRecordTree } from "#metalbrain/kinds";
 import { listRecords, type RecordPeriod } from "#metalbrain/records";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   category: string | undefined,
   full: boolean,
   period: RecordPeriod,
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   const entries = await listRecords(
-    config.context.filesystem,
+    project.filesystem,
     backlog,
     category,
     period,

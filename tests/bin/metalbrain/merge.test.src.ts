@@ -6,6 +6,7 @@ import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { commandHost } from "#tools/metalbrain";
 
 const created = "2026-11-20T00:00:00Z";
 
@@ -52,7 +53,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "add",
       "--subject",
       "offline pnpm install",
@@ -87,7 +88,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
 
     const { messages } = await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "add",
       "--subject",
       "shell refused the command",
@@ -123,7 +124,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "tap",
       "FR-0b0b0b",
       "--note",
@@ -132,7 +133,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      defineLogGroup({ name: "friction", taps: true }),
+      defineLogGroup(commandHost, { name: "friction", taps: true }),
       "merge",
       "FR-0b0b0b",
       "FR-0a0a0a",
@@ -169,7 +170,7 @@ describe("metalbrain merge", { timeout: binaryTimeout }, () => {
     await expect(
       runCommand(
         "friction",
-        defineLogGroup({ name: "friction", taps: true }),
+        defineLogGroup(commandHost, { name: "friction", taps: true }),
         "merge",
         "FR-0b0b0b,FR-0c0c0c",
         "FR-0a0a0a",

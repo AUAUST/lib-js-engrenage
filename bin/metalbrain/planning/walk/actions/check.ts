@@ -7,25 +7,25 @@ import {
   resolveCurrentRepository,
   resolveIssueReference,
 } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { loadIssueCheckouts, loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   reference: string,
   { depth, checkout }: { depth: number; checkout: readonly string[] },
 ): Promise<void> {
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   const {
     git,
     workspace: { root },
     options: { contract: contractNames, repositories },
-  } = await loadPlanningHost(config);
+  } = await project.loadPlanning();
 
   const [current, registry, checkouts] = await Promise.all([
     resolveCurrentRepository(git, root),
     repositories(),
-    loadIssueCheckouts(config, root, checkout),
+    project.loadCheckouts(checkout),
   ]);
 
   const { repository, number } = resolveIssueReference(

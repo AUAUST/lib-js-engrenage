@@ -1,23 +1,25 @@
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
-import { loadRunConfig } from "#tools/extendo";
-import { hintInstructions, renderInstructions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function ({
-  base,
-  all,
-}: {
-  base: string;
-  all: boolean;
-}): Promise<void> {
+export default async function (
+  host: CommandHost,
+  {
+    base,
+    all,
+  }: {
+    base: string;
+    all: boolean;
+  },
+): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  await renderInstructions(config);
+  await project.renderInstructions();
 
-  const hints = await hintInstructions(config, all ? {} : { base });
+  const hints = await project.hintInstructions(all ? {} : { base });
 
   const lines = hints.length === 0
     ? [lineEntry("No hints.")]

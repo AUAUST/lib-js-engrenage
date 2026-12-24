@@ -6,14 +6,15 @@ import {
   addAgentRules,
   getMissingRuleTemplates,
 } from "#metalbrain/instructions";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { loadAgentInputs } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (name?: string): Promise<void> {
-  const config = await loadRunConfig();
+export default async function (
+  host: CommandHost,
+  name?: string,
+): Promise<void> {
+  const project = await host.loadProject();
 
-  const inputs = await loadAgentInputs(config);
+  const inputs = await project.loadInstructionInputs();
 
   let names: string[];
 
@@ -65,7 +66,5 @@ export default async function (name?: string): Promise<void> {
 
   await addAgentRules(inputs, names);
 
-  await settleChanges(config, {
-    check: false,
-  });
+  await project.settle();
 }

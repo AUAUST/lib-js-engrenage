@@ -2,16 +2,16 @@ import { getRunContext } from "@auaust/extendo";
 
 import { findLogKind } from "#metalbrain/logs/lookup";
 import { countRecords } from "#metalbrain/records";
-import { loadRunConfig } from "#tools/extendo";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (name: string): Promise<void> {
+export default async function (host: CommandHost, name: string): Promise<void> {
   const { reporter } = getRunContext();
 
   const kind = findLogKind(name);
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const counts = await countRecords(config.context.filesystem, kind);
+  const counts = await countRecords(project.filesystem, kind);
 
   for (const { value, count, recurring } of counts) {
     reporter.log(`${count} ${value}${recurring ? " (recurring)" : ""}`);

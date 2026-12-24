@@ -22,10 +22,11 @@ import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
-import metalbrain from "#bin/metalbrain";
+const metalbrain = bindMetalbrain();
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });

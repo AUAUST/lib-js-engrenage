@@ -1,19 +1,21 @@
 import { backlog } from "#metalbrain/backlog/constants";
 import { moveRecord } from "#metalbrain/records";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { resolveRecordWriteOptions } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (id: string, category: string): Promise<void> {
-  const config = await loadRunConfig();
+export default async function (
+  host: CommandHost,
+  id: string,
+  category: string,
+): Promise<void> {
+  const project = await host.loadProject();
 
   await moveRecord(
-    config.context.filesystem,
+    project.filesystem,
     backlog,
     id,
     category,
-    await resolveRecordWriteOptions(config, backlog),
+    await project.loadRecordOptions(backlog),
   );
 
-  await settleChanges(config, { check: false });
+  await project.settle();
 }

@@ -1,11 +1,10 @@
-import { text } from "node:stream/consumers";
-
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
 import {
   checkThoroughness,
   parseToolPayload,
+  readHookPayload,
   toHookOutput,
 } from "#metalbrain/claude/hooks";
 import { isThoroughnessLevel, resolveMainWorktree } from "#metalbrain/hooks";
@@ -17,7 +16,7 @@ export default async function ({ level }: { level: string }): Promise<void> {
 
   const time = Date.now();
 
-  const payload = parseToolPayload(JSON.parse(await text(process.stdin)));
+  const payload = parseToolPayload(await readHookPayload());
 
   const context = await checkThoroughness(level)(payload, {
     root: await resolveMainWorktree(process.cwd()),

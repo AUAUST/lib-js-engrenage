@@ -8,9 +8,10 @@ import { program, runProgram } from "@auaust/extendo";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
-import metalbrain from "#bin/metalbrain";
+const metalbrain = bindMetalbrain();
 
 function createProject() {
   const project = createTemporaryProject({

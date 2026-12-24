@@ -25,10 +25,12 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 
 // @barrel adapters
 export { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+export { commandHost } from "#tools/metalbrain/adapters/commandHost.ts";
 export { createAgentCommitLister } from "#tools/metalbrain/adapters/createAgentCommitLister.ts";
 export { createBriefHost } from "#tools/metalbrain/adapters/createBriefHost.ts";
 export { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
 export { createClaudeProject } from "#tools/metalbrain/adapters/createClaudeProject.ts";
+export { createCommandProject } from "#tools/metalbrain/adapters/createCommandProject.ts";
 export { createDraftSettler } from "#tools/metalbrain/adapters/createDraftSettler.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { findEslintFixTrap } from "#tools/metalbrain/adapters/findEslintFixTrap.ts";

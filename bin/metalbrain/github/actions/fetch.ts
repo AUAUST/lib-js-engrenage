@@ -1,17 +1,13 @@
 import { createGithubClient, fetchGithubSnapshot } from "#metalbrain/planning";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (): Promise<void> {
-  const config = await loadRunConfig();
+export default async function (host: CommandHost): Promise<void> {
+  const project = await host.loadProject();
 
   await fetchGithubSnapshot(
-    await loadPlanningHost(config),
+    await project.loadPlanning(),
     await createGithubClient(),
   );
 
-  await settleChanges(config, {
-    check: false,
-  });
+  await project.settle();
 }

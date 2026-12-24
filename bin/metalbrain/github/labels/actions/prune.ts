@@ -1,29 +1,27 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { createGithubClient, pruneLabels } from "#metalbrain/planning";
-import { settleChanges } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
-import { loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (): Promise<void> {
+export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const { labels } = await config.resolve("github");
+  const labels = await project.loadLabels();
 
-  const host = await loadPlanningHost(config);
+  const planning = await project.loadPlanning();
 
   const {
     deleted,
     refreshed,
-  } = await pruneLabels(host, await createGithubClient(), labels);
+  } = await pruneLabels(planning, await createGithubClient(), labels);
 
   for (const name of deleted) {
     reporter.log(`deleted ${name}`);
   }
 
   if (refreshed) {
-    await settleChanges(config, { check: false });
+    await project.settle();
   }
 }

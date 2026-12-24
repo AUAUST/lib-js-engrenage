@@ -1,10 +1,10 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { closeIssue, type CloseReason } from "#metalbrain/planning";
-import { loadRunConfig } from "#tools/extendo";
-import { createCitationPolicy, loadPlanningHost } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
+  host: CommandHost,
   reference: string,
   {
     reason,
@@ -18,11 +18,11 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const host = await loadPlanningHost(config);
+  const planning = await project.loadPlanning();
 
-  await closeIssue(host, createCitationPolicy(config), reference, {
+  await closeIssue(planning, await project.loadCitations(), reference, {
     reason,
     duplicateOf,
     comment,

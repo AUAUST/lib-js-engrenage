@@ -11,8 +11,8 @@ import {
   type RecordPeriod,
   type RecordQuery,
 } from "#metalbrain/records";
-import { loadRunConfig } from "#tools/extendo";
-import type { Filesystem } from "#foundation/filesystem";
+import type { CommandHost } from "#metalbrain/commands";
+import type { Filesystem } from "#metalbrain/files";
 
 function readQuery(words: readonly string[], text: unknown): RecordQuery {
   if (isString(text) === words.length > 0) {
@@ -106,6 +106,7 @@ async function search(
 }
 
 export default async function (
+  host: CommandHost,
   words: readonly string[],
   options: Readonly<Record<string, unknown>>,
   kindName: string | undefined,
@@ -113,10 +114,10 @@ export default async function (
 ): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
   const reports = await search(
-    config.context.filesystem,
+    project.filesystem,
     words,
     options,
     kindName,

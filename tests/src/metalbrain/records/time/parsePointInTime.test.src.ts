@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { parsePointInTime } from "#foundation/time";
+import { parsePointInTime } from "#metalbrain/records/time";
 
 const now = new Date("2026-12-05T12:00:00Z");
 

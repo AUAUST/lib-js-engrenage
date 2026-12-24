@@ -1,15 +1,14 @@
 import { getRunContext } from "@auaust/extendo";
 
 import { formatAgentCheck } from "#metalbrain/runtimes";
-import { loadRunConfig } from "#tools/extendo";
-import { checkProjectAgents } from "#tools/metalbrain";
+import type { CommandHost } from "#metalbrain/commands";
 
-export default async function (): Promise<void> {
+export default async function (host: CommandHost): Promise<void> {
   const { reporter } = getRunContext();
 
-  const config = await loadRunConfig();
+  const project = await host.loadProject();
 
-  const findings = await checkProjectAgents(config);
+  const findings = await project.checkAgents();
 
   for (const finding of findings) {
     reporter.log(formatAgentCheck(finding));
