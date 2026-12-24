@@ -2,7 +2,7 @@ import type { Filesystem } from "#metalbrain/files";
 import type { File, Globs } from "#types";
 
 /**
- * The files whose `@reference` markers engrenage fills and migrates: the
+ * The files whose `@reference` markers metalbrain fills and migrates: the
  * instruction files.
  */
 export function listReferenceFiles({

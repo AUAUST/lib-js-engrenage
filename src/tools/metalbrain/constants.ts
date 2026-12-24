@@ -112,6 +112,12 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
   readers: optional(record(string(), picklist(readNeeds))),
 });
 
+const codeReaders = freeze({
+  "skills/debugging": "always",
+  "skills/implement": "always",
+  "skills/merging": "always",
+} as const);
+
 /**
  * The instruction entries on engrenage's tools and AUAUST's code conventions.
  */
@@ -146,33 +152,21 @@ export const engrenageInstructions = freeze([
     category: "coding-style",
     default: true,
     paths: ["**/*.ts", "**/*.tsx"],
-    readers: {
-      "skills/debugging": "always",
-      "skills/implement": "always",
-      "skills/merging": "always",
-    },
+    readers: codeReaders,
   },
   {
     kind: "rule",
     name: "code-style",
     category: "coding-style",
     paths: ["**/*.ts"],
-    readers: {
-      "skills/debugging": "always",
-      "skills/implement": "always",
-      "skills/merging": "always",
-    },
+    readers: codeReaders,
   },
   {
     kind: "rule",
     name: "prefer-toolkit",
     category: "tools-dependencies",
     paths: ["**/*.ts"],
-    readers: {
-      "skills/debugging": "always",
-      "skills/implement": "always",
-      "skills/merging": "always",
-    },
+    readers: codeReaders,
   },
 ] as const satisfies readonly InstructionEntry[]);
 

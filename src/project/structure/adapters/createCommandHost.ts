@@ -9,20 +9,16 @@ import type { LoadedConfig } from "#project/config";
  * Answers what batiment's commands read of the project from its config.
  */
 export function createCommandHost(config: LoadedConfig): CommandHost {
-  function report() {
-    return reportStructure(config);
-  }
-
-  async function aliases() {
-    const scopes = await config.resolve("aliases.scopes");
-
-    return flatMap(values(scopes), ({ global, src }) => {
-      return [...global, ...src];
-    });
-  }
-
   return {
-    report,
-    aliases,
+    report() {
+      return reportStructure(config);
+    },
+    async aliases() {
+      const scopes = await config.resolve("aliases.scopes");
+
+      return flatMap(values(scopes), ({ global, src }) => {
+        return [...global, ...src];
+      });
+    },
   };
 }

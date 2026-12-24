@@ -45,7 +45,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files*  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
 │  ├─ instructions*{builtins{agents skills}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
-│  │  └─ builtins{agents skills}  The built-in instruction entries: engrenage's own sections, rules, skills and agents.
+│  │  └─ builtins{agents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
 │  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
 │  │     └─ skills  The built-in skill entries, each valuing the documents and rules its readers read.
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.

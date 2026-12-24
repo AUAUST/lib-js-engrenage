@@ -171,44 +171,33 @@ export async function createInstructionRegistry({
 
       const found = shipped.get(location);
 
-      if (!applied) {
-        if (found === undefined) {
-          return [];
+      if (applied) {
+        const first = names.get(`${kind} ${name}`);
+
+        if (first !== undefined) {
+          throw new Error(
+            `Agent ${kind} "${name}" is registered twice: by ${first} and ${origin.href}`,
+          );
         }
 
-        registeredBodies.add(location);
+        names.set(`${kind} ${name}`, origin.href);
 
-        return {
-          entry,
-          source: found.file,
-          reference: found.specifier,
-          origin,
-          active: false,
-          contributed,
-        };
-      }
-
-      const first = names.get(`${kind} ${name}`);
-
-      if (first !== undefined) {
-        throw new Error(
-          `Agent ${kind} "${name}" is registered twice: by ${first} and ${origin.href}`,
-        );
-      }
-
-      names.set(`${kind} ${name}`, origin.href);
-
-      if (
-        kind === "agent" &&
-        entry.body !== undefined &&
-        entry.readings !== undefined
-      ) {
-        throw new Error(
-          `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
-        );
+        if (
+          kind === "agent" &&
+          entry.body !== undefined &&
+          entry.readings !== undefined
+        ) {
+          throw new Error(
+            `Agent "${name}" takes the readings of the entry whose body it shares and declares none`,
+          );
+        }
       }
 
       if (found === undefined) {
+        if (!applied) {
+          return [];
+        }
+
         throw new Error(
           `Agent ${kind} "${name}" has no ./${metalbrain}/${body}.md export in ${origin.href}`,
         );
@@ -221,7 +210,11 @@ export async function createInstructionRegistry({
         source: found.file,
         reference: found.specifier,
         origin,
-        active: !inactiveSkills.has(location) && (entry.when?.(facts) ?? true),
+        active: (
+          applied &&
+          !inactiveSkills.has(location) &&
+          (entry.when?.(facts) ?? true)
+        ),
         contributed,
       };
     },
