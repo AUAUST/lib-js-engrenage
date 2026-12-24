@@ -1,20 +1,4 @@
-import {
-  check,
-  integer,
-  minLength,
-  minValue,
-  number,
-  object,
-  optional,
-  picklist,
-  pipe,
-  record,
-  regex,
-  string,
-  union,
-} from "valibot";
-
-import { keys } from "@auaust/toolkit/object";
+import { integer, minValue, number, picklist, pipe } from "valibot";
 
 import { declare, declareObject } from "#foundation/options";
 import { declarePlanningOptions } from "#metalbrain/planning";
@@ -26,12 +10,10 @@ import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";
 import type { PackageName } from "#types";
 
-function differBeyondCase(names: readonly string[]): boolean {
-  return new Set(names.map((name) => name.toLowerCase())).size === names.length;
-}
-
 const planningOptions = declarePlanningOptions({
   sheetCommand: planningSheetCommand,
+  registeredBase: "the current package and its installed same-scope dependencies, each registered under its unscoped name",
+  planningDefault: "whether `repository` in package.json names a GitHub repository",
 });
 
 export const githubSchema = declareObject(
@@ -62,32 +44,7 @@ export const githubSchema = declareObject(
       optional: { value: 1 },
     }),
     repositories: planningOptions.repositories,
-    labels: declare(
-      pipe(
-        record(
-          pipe(string(), minLength(1)),
-          union([
-            string(),
-            object({
-              description: string(),
-              color: optional(pipe(string(), regex(/^[\da-f]{6}$/iu))),
-            }),
-          ]),
-        ),
-        check((labels) => {
-          return differBeyondCase(keys(labels));
-        }, "Label names must differ beyond case, which GitHub ignores"),
-      ),
-      {
-        merge: {
-          kind: "tree",
-        },
-        description: "Labels of the current repository, by name: a description, or `{ description, color }`. `metalbrain github labels sync` applies them.",
-        optional: {
-          value: {},
-        },
-      },
-    ),
+    labels: planningOptions.labels,
     owners: planningOptions.owners,
     planning: planningOptions.planning,
     contract: planningOptions.contract,

@@ -5,11 +5,6 @@ import type { WorkflowSet } from "#tools/github/types";
 import type { Directory } from "#types";
 
 /**
- * Hex color, without `#`, of each declared label that sets none.
- */
-export const defaultLabelColor = "f1f3f6";
-
-/**
  * Where GitHub reads a repository's Actions workflows.
  */
 export const workflowsDirectory = ".github/workflows" satisfies Directory;

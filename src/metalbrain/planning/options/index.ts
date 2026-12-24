@@ -4,7 +4,9 @@ export { declarePlanningOptions } from "#metalbrain/planning/options/config/decl
 // @end
 
 // @barrel config/schemas
+export { labelsSchema } from "#metalbrain/planning/options/config/schemas/labelsSchema.ts";
 export { repositoriesSchema } from "#metalbrain/planning/options/config/schemas/repositoriesSchema.ts";
+export { repositorySchema } from "#metalbrain/planning/options/config/schemas/repositorySchema.ts";
 // @end
 
 // @barrel utils

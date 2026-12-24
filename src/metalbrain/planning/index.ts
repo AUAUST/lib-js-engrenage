@@ -1,4 +1,7 @@
-export { declarePlanningOptions } from "#metalbrain/planning/options";
+export {
+  declarePlanningOptions,
+  repositorySchema,
+} from "#metalbrain/planning/options";
 // @debt should provide a way to generate re-exports for subdomains
 export {
   createGithubClient,
@@ -48,6 +51,7 @@ export {
 } from "#metalbrain/planning/issues/drafts";
 export {
   pruneLabels,
+  resolveLabels,
   syncLabels,
   type DeclaredLabel,
 } from "#metalbrain/planning/issues/labels";

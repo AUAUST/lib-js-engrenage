@@ -2,6 +2,7 @@ import { array, boolean, nonEmpty, pipe, string } from "valibot";
 
 import { declare, unset } from "#foundation/options";
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
+import { labelsSchema } from "#metalbrain/planning/options/config/schemas/labelsSchema.ts";
 import { repositoriesSchema } from "#metalbrain/planning/options/config/schemas/repositoriesSchema.ts";
 import { parseManifestRepository } from "#metalbrain/planning/options/utils/parseManifestRepository.ts";
 
@@ -10,11 +11,25 @@ import { parseManifestRepository } from "#metalbrain/planning/options/utils/pars
  */
 export function declarePlanningOptions({
   sheetCommand,
+  registeredBase,
+  planningDefault = "off",
 }: {
   /**
    * The host's command generating the planning sheet, which the descriptions name.
    */
   readonly sheetCommand: string;
+
+  /**
+   * The repositories the host registers by itself, in the words the option's
+   * description gives them.
+   */
+  readonly registeredBase?: string;
+
+  /**
+   * When the host turns planning on by itself, in the words the option's
+   * description gives it.
+   */
+  readonly planningDefault?: string;
 }) {
   return {
     repositories: declare(repositoriesSchema, {
@@ -23,9 +38,20 @@ export function declarePlanningOptions({
       },
       description: [
         "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
-        "Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.",
+        ...(registeredBase === undefined
+          ? []
+          : [`Adds to or replaces ${registeredBase}.`]),
         "Every `--repo` option accepts a short name.",
       ],
+      optional: {
+        value: {},
+      },
+    }),
+    labels: declare(labelsSchema, {
+      merge: {
+        kind: "tree",
+      },
+      description: "Labels of the current repository, by name: a description, or `{ description, color }`. `metalbrain github labels sync` applies them.",
       optional: {
         value: {},
       },
@@ -37,7 +63,7 @@ export function declarePlanningOptions({
     planning: declare(boolean(), {
       description: "Turns GitHub planning on: the snapshot, the planning sheet and the issue skills.",
       optional: {
-        explain: "whether `repository` in package.json names a GitHub repository",
+        explain: planningDefault,
         compute(context: {
           readonly repository: string | { url: string } | undefined;
         }) {

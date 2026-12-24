@@ -1,6 +1,7 @@
-import { readFile, stat } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 
+import { findCheckout } from "#metalbrain/hooks/operations/findCheckout.ts";
 import { isMissingFile } from "#metalbrain/hooks/utils/isMissingFile.ts";
 import type { Directory } from "#types";
 
@@ -17,26 +18,6 @@ async function readText(file: string): Promise<string | undefined> {
     }
 
     throw error;
-  }
-}
-
-async function findCheckout(
-  directory: Directory,
-): Promise<{ root: Directory; linked: boolean } | undefined> {
-  for (let current = resolve(directory); ; current = dirname(current)) {
-    try {
-      const entry = await stat(join(current, gitEntry));
-
-      return { root: current, linked: entry.isFile() };
-    } catch (error) {
-      if (!isMissingFile(error)) {
-        throw error;
-      }
-    }
-
-    if (dirname(current) === current) {
-      return;
-    }
   }
 }
 

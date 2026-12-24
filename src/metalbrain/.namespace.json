@@ -11,6 +11,7 @@
     "runtimes",
     "planning",
     "claude",
+    "config",
     "lint",
     "commands"
   ]

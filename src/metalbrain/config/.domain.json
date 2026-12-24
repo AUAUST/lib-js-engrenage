@@ -1,0 +1,4 @@
+{
+  "specifier": "future/metalbrain/config",
+  "purpose": "Metalbrain's own config file: its definer, its options with their defaults, and its loading, none read from the project's other files."
+}

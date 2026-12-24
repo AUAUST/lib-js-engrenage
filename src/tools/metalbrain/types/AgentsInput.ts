@@ -102,17 +102,17 @@ export interface AgentsInput {
     logEntry?: (number | undefined)
   } | undefined)
   /**
+   * Whether `.claude/settings.json` (hooks, permissions and attribution) is kept for a project that prefers Claude.
+   * `false` leaves it alone.
+   * @default created by `engrenage init`, then kept by sync
+   */
+  claudeSettings?: (boolean | undefined)
+  /**
    * Prompt cache lifetime of subagent requests, written to Claude Code's settings.
    * `1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.
    * @default `5m`
    */
   subagentCacheTtl?: (("5m" | "1h") | undefined)
-  /**
-   * Whether `engrenage init` creates `.claude/settings.json` (hooks, permissions and attribution) for a project that prefers Claude.
-   * `false` leaves it alone.
-   * @default created by init, then kept by sync
-   */
-  claudeSettings?: (boolean | undefined)
   /**
    * The gate that fixes and checks the files an agent changed (`engrenage gate`).
    */

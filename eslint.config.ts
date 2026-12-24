@@ -67,6 +67,7 @@ const boundaries = [
     directories: ["src/metalbrain"],
     imports: [
       "#foundation/blocks",
+      "#foundation/config",
       "#foundation/data",
       "#foundation/json",
       "#foundation/markdown",
@@ -86,7 +87,6 @@ const boundaries = [
       "node:module",
       "node:path",
       "node:readline",
-      "node:url",
       "node:util",
       "valibot",
       "yaml",

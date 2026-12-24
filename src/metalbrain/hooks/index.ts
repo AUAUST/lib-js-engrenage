@@ -6,6 +6,7 @@ export {
 } from "#metalbrain/hooks/constants";
 
 // @barrel operations
+export { findCheckout } from "#metalbrain/hooks/operations/findCheckout.ts";
 export { measureThoroughness } from "#metalbrain/hooks/operations/measureThoroughness.ts";
 export { readAppendedLines } from "#metalbrain/hooks/operations/readAppendedLines.ts";
 export { readModelFacts } from "#metalbrain/hooks/operations/readModelFacts.ts";

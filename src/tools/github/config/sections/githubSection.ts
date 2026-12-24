@@ -1,11 +1,12 @@
-import { isString } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
-import { freeze, mapValues } from "@auaust/toolkit/object";
+import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
+import {
+  resolveLabels,
+  resolveRegisteredRepositories,
+} from "#metalbrain/planning";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
-import { defaultLabelColor } from "#tools/github/constants";
-import type { DeclaredLabel } from "#metalbrain/planning";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedGithub } from "#tools/github/types";
 
@@ -32,22 +33,7 @@ export const githubSection = declareSection({
       "github",
     );
 
-    const labels = freeze(
-      mapValues(declared, (label): DeclaredLabel => {
-        return isString(label)
-          ? freeze({ description: label, color: defaultLabelColor })
-          : freeze({
-              description: label.description,
-              color: label.color ?? defaultLabelColor,
-            });
-      }),
-    );
-
     const repositories = once(async () => {
-      const {
-        resolveRegisteredRepositories,
-      } = await import("#metalbrain/planning");
-
       const [{ optional }, { gitReader }] = await Promise.all([
         config.resolve("packageJson"),
         import("#tools/github/adapters/gitReader.ts"),
@@ -64,7 +50,7 @@ export const githubSection = declareSection({
 
     return freeze({
       ...resolved,
-      labels,
+      labels: resolveLabels(declared),
       repositories,
       workflowsConfigured: input?.workflows !== undefined,
     });

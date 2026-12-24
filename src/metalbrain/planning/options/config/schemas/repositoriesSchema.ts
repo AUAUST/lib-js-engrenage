@@ -1,34 +1,9 @@
-import {
-  literal,
-  pipe,
-  rawCheck,
-  rawTransform,
-  record,
-  regex,
-  string,
-  union,
-} from "valibot";
+import { literal, pipe, rawCheck, record, regex, string, union } from "valibot";
 
 import { entries } from "@auaust/toolkit/object";
 
-import { isSlug, parseRepository } from "#foundation/references";
-
-const repositorySchema = pipe(
-  string(),
-  rawTransform(({ dataset, addIssue, NEVER }): string => {
-    const repository = parseRepository(dataset.value);
-
-    if (repository === undefined) {
-      addIssue({
-        message: "Expected a GitHub repository as `owner/repo` or its URL",
-      });
-
-      return NEVER;
-    }
-
-    return repository;
-  }),
-);
+import { isSlug } from "#foundation/references";
+import { repositorySchema } from "#metalbrain/planning/options/config/schemas/repositorySchema.ts";
 
 export const repositoriesSchema = pipe(
   record(

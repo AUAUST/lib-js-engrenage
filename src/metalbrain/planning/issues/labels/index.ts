@@ -6,6 +6,7 @@ export { syncLabels } from "#metalbrain/planning/issues/labels/operations/syncLa
 
 // @barrel utils
 export { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.ts";
+export { resolveLabels } from "#metalbrain/planning/issues/labels/utils/resolveLabels.ts";
 // @end
 
 // @barrel types
