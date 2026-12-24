@@ -23,9 +23,3 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-c3a8f7
-    subject: instruction wording of project maps
-    what: "Brief one writer at the work end: agents know which project map to read, workspace maps included, the maps describing top-level namespaces and not environments; user consent quoted in .ai/handoffs/walk-1295.md › Fifth stretch"
-    why: "instruction changes go to one writer at the work end; premise: maps are keyed by namespace since #732"
-    owner: BL-d012fb
-    created: 2026-12-23T17:26:36Z

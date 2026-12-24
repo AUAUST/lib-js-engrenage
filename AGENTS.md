@@ -156,7 +156,7 @@ Settle each choice your picture lets you weigh soundly; raise one reaching past 
 
 ## Project structure
 
-Before placing code or judging, planning or changing structure, read `.claude/rules/structure.md` and, of the project maps it names, the root one and each touched environment's, which hold each member's `purpose`.
+Before placing code or judging, planning or changing structure, read `.claude/rules/structure.md` and, of the project maps it names, the root one and each touched top-level namespace's, holding each member's `purpose`.
 
 <!-- @end -->
 <!-- @reference @auaust/engrenage/metalbrain/sections/shell.md -->
