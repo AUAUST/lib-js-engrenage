@@ -276,6 +276,7 @@ taps:
   - {id: FR-1da0ed, at: 2026-12-24T06:23:01Z, note: backlog relocate refuses an entry with several moved sites}
   - {id: FR-3723a9, at: 2026-12-24T06:29:47Z, note: issue draft entry word cap}
   - {id: FR-98ed18, at: 2026-12-24T06:59:29Z, note: "unquoted --include glob in zsh, unmatched, dropped the command"}
+  - {id: FR-816674, at: 2026-12-24T07:14:25Z, note: "ESLint class in a script at 810e7c04a: crash in declareObject.ts:102; the unstable_native_nodejs_ts_config flag got past"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

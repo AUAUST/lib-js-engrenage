@@ -4,6 +4,9 @@ import type { RuleContext as ImportContext } from "eslint-plugin-import-x";
 
 import { isString } from "@auaust/toolkit";
 
+import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
+import type { RuleModule } from "#tools/eslint/types";
+
 const projectImportTypes = new Set([
   "absolute",
   "index",
@@ -12,19 +15,13 @@ const projectImportTypes = new Set([
   "sibling",
 ]);
 
-import type { RuleModule } from "#tools/eslint/types";
-
 export const noExternalNamespace: RuleModule = {
-  meta: {
-    type: "problem",
-    docs: {
-      description: "Namespace imports and exports are reserved for project modules.",
-    },
+  meta: createRuleMeta({
+    description: "Namespace imports and exports are reserved for project modules.",
     messages: {
       external: "Import named bindings from `{{ source }}`; namespace imports and exports are reserved for project modules.",
     },
-    schema: [],
-  },
+  }),
   create(context) {
     function check(node: Rule.Node, source: unknown) {
       if (

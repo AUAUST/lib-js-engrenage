@@ -2,6 +2,9 @@ import type { Rule } from "eslint";
 
 import { join } from "@auaust/toolkit/array";
 
+import type { RuleFacts } from "#tools/eslint/defaults/types";
+import type { RuleModule } from "#tools/eslint/types";
+
 const complexMessage = "Use a block body with an explicit return; concise bodies are only for a short identifier, literal, member access, negation, comparison, call, template literal, array of identifiers, literals or member accesses, or one of those asserted `as const`.";
 
 const wrappedMessage = "Use a block body with an explicit return; a concise body stays whole on the line of its `=>`.";
@@ -40,9 +43,6 @@ const complexBodies = join(
   ],
   ", ",
 );
-
-import type { RuleFacts } from "#tools/eslint/defaults/types";
-import type { RuleModule } from "#tools/eslint/types";
 
 export function noComplexConciseArrows({ format }: RuleFacts): RuleModule {
   return {

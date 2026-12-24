@@ -6,6 +6,7 @@ import { camel, isString, iterable, pascal } from "@auaust/toolkit";
 import { includes, join, last, toArray } from "@auaust/toolkit/array";
 import { split, toLowerCase } from "@auaust/toolkit/string";
 
+import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import { stateTypeAwareness } from "#tools/eslint/defaults/utils/stateTypeAwareness.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
@@ -157,8 +158,6 @@ function fixFormat(
   context: Rule.RuleContext,
 ): Rule.ReportFixer | null {
   if (
-    !("node" in descriptor) ||
-    descriptor.node.loc == null ||
     !("messageId" in descriptor) ||
     !includes(formatMessages, descriptor.messageId) ||
     !isString(descriptor.data?.name) ||
@@ -170,9 +169,7 @@ function fixFormat(
 
   const { sourceCode } = context;
 
-  const node = sourceCode.getNodeByRangeIndex(
-    sourceCode.getIndexFromLoc(descriptor.node.loc.start),
-  );
+  const node = findReportedNode(sourceCode, descriptor);
 
   if (node?.type !== "Identifier") {
     return null;

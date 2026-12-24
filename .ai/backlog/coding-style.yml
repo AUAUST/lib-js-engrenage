@@ -65,3 +65,11 @@ entries:
     leads:
       - "Reported by #1234's debugger as present before its change, 2026-12-10"
     created: 2026-12-10T22:05:01Z
+  - id: BL-c8506a
+    title: No lint rule refuses an import placed after code
+    sites:
+      - src/project/structure/utils/listModuleExtensions.ts:16
+    want: Imports open their module, enforced by lint
+    facts:
+      - Full lint passes on 810e7c04a with eight modules importing after declarations, seven of them in src/tools/eslint/defaults/rules
+    created: 2026-12-24T07:07:45Z

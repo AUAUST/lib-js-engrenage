@@ -1,5 +1,7 @@
+import { ESLint } from "eslint";
 import { describe, expect, test } from "vitest";
 
+import { defineEslintConfig } from "@auaust/engrenage/eslint";
 import { entry } from "@auaust/engrenage/roles";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
@@ -14,11 +16,11 @@ const error = 2;
 const checkedRole = '{ name: "checked", rules: { "no-console": "error", "no-alert": "error" } }';
 
 async function createLinter(
-  source_: string,
+  config: string,
   files: Readonly<Record<string, string>>,
 ) {
   const { lint } = await createProjectLinter(
-    `export default { preset: "library", src: ${source_} };\n`,
+    `export default { preset: "library", ${config} };\n`,
     files,
   );
 
@@ -43,7 +45,7 @@ async function createLinter(
 describe("rules set on namespaces and domains", () => {
   test("the innermost member setting a rule wins, each other rule still applying", async () => {
     const lint = await createLinter(
-      `{ structure: {
+      `src: { structure: {
         rules: { "no-console": "off", "no-alert": "off" },
         namespaces: { group: { domains: { feature: { rules: { "no-console": "error" } } } } },
       } }`,
@@ -88,11 +90,14 @@ describe("rules set on namespaces and domains", () => {
   test("a domain's rule wins over its role's, whose other rules still apply", async () => {
     const roles = renderCodeRoles(entry()).slice(0, -1);
 
-    const lint = await createLinter(`{ roles: ${roles}, ${checkedRole}] }`, {
-      "src/feature/.domain.json": '{ "rules": { "no-console": "warn" } }',
-      "src/feature/index.ts": "export {};\n",
-      "src/feature/checked/one.ts": "export {};\n",
-    });
+    const lint = await createLinter(
+      `src: { roles: ${roles}, ${checkedRole}] }`,
+      {
+        "src/feature/.domain.json": '{ "rules": { "no-console": "warn" } }',
+        "src/feature/index.ts": "export {};\n",
+        "src/feature/checked/one.ts": "export {};\n",
+      },
+    );
 
     expect(await lint("src/feature/checked/one.ts")).toEqual({
       console: warn,
@@ -102,7 +107,7 @@ describe("rules set on namespaces and domains", () => {
 
   test("a namespace spanning directories reaches each, one directory's own rules winning there", async () => {
     const lint = await createLinter(
-      '{ dirs: ["src", "src/lib"], structure: { rules: { "no-console": "warn" } } }',
+      'src: { dirs: ["src", "src/lib"], structure: { rules: { "no-console": "warn" } } }',
       {
         "src/.namespace.json": '{ "rules": { "no-alert": "error" } }',
         "src/feature/index.ts": "export {};\n",
@@ -118,5 +123,55 @@ describe("rules set on namespaces and domains", () => {
 
     expect((await lint("src/lib/helper/index.ts")).console).toBe(error);
     expect((await lint("src/lib/helper/index.ts")).alert).not.toBe(error);
+  });
+
+  test("another environment nested in a namespace or domain keeps out of its rules", async () => {
+    const lint = await createLinter(
+      'src: { structure: { rules: { "no-alert": "error" } } }, tests: { dirs: ["src/feature/tests"] }',
+      {
+        "src/feature/.domain.json": '{ "rules": { "no-console": "error" } }',
+        "src/feature/index.ts": "export {};\n",
+        "src/feature/tests/one.ts": "export {};\n",
+      },
+    );
+
+    expect(await lint("src/feature/index.ts")).toEqual({
+      console: error,
+      alert: error,
+    });
+
+    expect(await lint("src/feature/tests/one.ts")).toEqual({
+      console: off,
+      alert: off,
+    });
+  });
+
+  test("the lint config's own rules win over a domain's, whose other rules still apply", async () => {
+    const {
+      project,
+    } = await createProjectLinter('export default { preset: "library" };\n', {
+      "src/feature/.domain.json": '{ "rules": { "no-console": "error", "no-alert": "error" } }',
+      "src/feature/index.ts": "export {};\n",
+    });
+
+    const eslint = new ESLint({
+      cwd: project.root,
+      overrideConfigFile: true,
+      overrideConfig: await defineEslintConfig.at(project.root)(
+        {
+          typeAware: false,
+        },
+        {
+          rules: { "no-console": "off" },
+        },
+      ),
+    });
+
+    const { rules } = await eslint.calculateConfigForFile(
+      project.resolve("src/feature/index.ts"),
+    );
+
+    expect(rules["no-console"][0]).toBe(off);
+    expect(rules["no-alert"][0]).toBe(error);
   });
 });

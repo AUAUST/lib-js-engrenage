@@ -1,5 +1,7 @@
 import type { Rule } from "eslint";
 
+import type { RuleModule } from "#tools/eslint/types";
+
 const message = "Return `void` the expression instead of following it with a bare `return` in its own block.";
 
 const functionTypes = new Set([
@@ -48,8 +50,6 @@ function findStatementThenReturn(node: Rule.Node) {
     last,
   };
 }
-
-import type { RuleModule } from "#tools/eslint/types";
 
 export const preferReturnVoid: RuleModule = {
   meta: {

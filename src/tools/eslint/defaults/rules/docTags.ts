@@ -7,8 +7,10 @@ import { isJsdocBlock } from "#tools/eslint/defaults/utils/isJsdocBlock.ts";
 import { readDocumentedSignature } from "#tools/eslint/defaults/utils/readDocumentedSignature.ts";
 import { readJsdocBlock } from "#tools/eslint/defaults/utils/readJsdocBlock.ts";
 import { readOverload } from "#tools/eslint/defaults/utils/readOverload.ts";
+import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
 import type { JsdocTag } from "#foundation/jsdoc";
 import type { RuleFacts, SourceComment } from "#tools/eslint/defaults/types";
+import type { RuleModule } from "#tools/eslint/types";
 
 type Range = readonly [start: number, end: number];
 
@@ -260,18 +262,12 @@ function createChecker(
   return { visit, finish };
 }
 
-import type { RuleModule } from "#tools/eslint/types";
-
 export function docTags({ docs }: RuleFacts): RuleModule {
   return {
-    meta: {
-      type: "problem",
-      docs: {
-        description: "Doc tags are declared, well formed, used once unless `multiple`, never alongside a tag they exclude, and name the documented declaration's parameters.",
-      },
+    meta: createRuleMeta({
+      description: "Doc tags are declared, well formed, used once unless `multiple`, never alongside a tag they exclude, and name the documented declaration's parameters.",
       messages,
-      schema: [],
-    },
+    }),
     create(context) {
       const { visit, finish } = createChecker(context, docs.tags);
 

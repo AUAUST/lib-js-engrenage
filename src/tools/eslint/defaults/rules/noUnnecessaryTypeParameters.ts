@@ -19,6 +19,7 @@ import type { Rule, SourceCode } from "eslint";
 
 import { last } from "@auaust/toolkit/array";
 
+import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
 
@@ -26,15 +27,7 @@ function findTypeParameter(
   sourceCode: SourceCode,
   descriptor: ReportDescriptor,
 ) {
-  const start = "node" in descriptor ? descriptor.node.loc?.start : undefined;
-
-  if (start == null) {
-    return;
-  }
-
-  const node = sourceCode.getNodeByRangeIndex(
-    sourceCode.getIndexFromLoc(start),
-  );
+  const node = findReportedNode(sourceCode, descriptor);
 
   if (node === null) {
     return;

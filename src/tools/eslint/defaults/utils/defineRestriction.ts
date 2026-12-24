@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
 import type { RuleModule } from "#tools/eslint/types";
 
 /**
@@ -13,16 +14,10 @@ export function defineRestriction({
   message: string;
 }): RuleModule {
   return {
-    meta: {
-      type: "problem",
-      docs: {
-        description: message,
-      },
-      messages: {
-        restricted: message,
-      },
-      schema: [],
-    },
+    meta: createRuleMeta({
+      description: message,
+      messages: { restricted: message },
+    }),
     create(context) {
       return {
         [selector](node: Rule.Node) {

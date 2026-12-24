@@ -160,6 +160,7 @@ coding-style:
     - BL-68c559
     - BL-cb94e0
     - BL-9b6979
+    - BL-c8506a
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
   entries:

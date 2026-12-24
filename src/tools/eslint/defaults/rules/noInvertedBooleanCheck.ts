@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
 
@@ -14,13 +15,7 @@ function fixInvertedEquality(
   descriptor: ReportDescriptor,
   { sourceCode }: Rule.RuleContext,
 ): Rule.ReportFixer | null {
-  if (!("node" in descriptor) || descriptor.node.loc == null) {
-    return null;
-  }
-
-  const node = sourceCode.getNodeByRangeIndex(
-    sourceCode.getIndexFromLoc(descriptor.node.loc.start),
-  );
+  const node = findReportedNode(sourceCode, descriptor);
 
   if (
     node?.type !== "UnaryExpression" ||

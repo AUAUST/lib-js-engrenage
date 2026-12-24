@@ -1,5 +1,8 @@
 import type { Rule } from "eslint";
 
+import { stateTypeAwareness } from "#tools/eslint/defaults/utils/stateTypeAwareness.ts";
+import type { RuleModule } from "#tools/eslint/types";
+
 const message = "Wrap the valued return in the negated check instead of guarding it with an empty `return;`.";
 
 const negatedOperators = {
@@ -63,9 +66,6 @@ function findGuard(statement: Rule.Node | undefined) {
     negated: negatedOperators[operator],
   };
 }
-
-import { stateTypeAwareness } from "#tools/eslint/defaults/utils/stateTypeAwareness.ts";
-import type { RuleModule } from "#tools/eslint/types";
 
 const rule: RuleModule = {
   meta: {

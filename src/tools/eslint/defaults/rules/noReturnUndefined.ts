@@ -3,6 +3,8 @@ import type { Rule, Scope } from "eslint";
 
 import { isObject } from "@auaust/toolkit";
 
+import type { RuleModule } from "#tools/eslint/types";
+
 const message = "Use a bare `return;` instead of `return undefined;` in a function with a return type annotation.";
 
 function findEnclosingFunction(node: Rule.Node) {
@@ -56,8 +58,6 @@ function isGlobalUndefined(scope: Scope.Scope | null) {
 
   return true;
 }
-
-import type { RuleModule } from "#tools/eslint/types";
 
 export const noReturnUndefined: RuleModule = {
   meta: {

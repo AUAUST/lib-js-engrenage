@@ -1,26 +1,14 @@
 import type { Rule } from "eslint";
 
+import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
 
 function isOnlyCatchStatement(
   descriptor: ReportDescriptor,
-  context: Rule.RuleContext,
+  { sourceCode }: Rule.RuleContext,
 ): boolean {
-  if (
-    !("node" in descriptor) ||
-    descriptor.node.type !== "ReturnStatement" ||
-    descriptor.node.loc == null
-  ) {
-    return false;
-  }
-
-  const { sourceCode } = context;
-
-  // @debt ESLint types a report's node as a bare `JSSyntaxElement` without `parent`, so the ESTree node is found again from its start location
-  const node = sourceCode.getNodeByRangeIndex(
-    sourceCode.getIndexFromLoc(descriptor.node.loc.start),
-  );
+  const node = findReportedNode(sourceCode, descriptor);
 
   if (node?.type !== "ReturnStatement") {
     return false;

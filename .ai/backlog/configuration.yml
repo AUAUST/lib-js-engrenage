@@ -3,6 +3,7 @@ taps:
   - {id: BL-c4dc2a, at: 2026-12-09T16:10:29Z, note: "BL-09fde2 makes nexus the single owner of language identity, extensions and comment syntax"}
   - {id: BL-df8c19, at: 2026-12-17T11:20:43Z, note: electron-vite 6 supports Vite 8; vite-plugin-electron/multi-env 1.2.0 builds main/preload as Vite environments; blocked by BL-b9f815; tools/shopify preset is the precedent for an electron-app preset; see .ai/reports/electron-support-analyser.md}
   - {id: BL-d57350, at: 2026-12-22T22:41:45Z, note: "state.github and state.wordCaps now sit in .config/metalbrain, outside the state directory resource: they need a parent of their own (#1301)"}
+  - {id: BL-8d39de, at: 2026-12-24T07:14:23Z, note: "At 810e7c04a the ESLint class crashes too, in declareObject.ts:102 on an undefined declaration; passing the unstable_native_nodejs_ts_config flag to it works"}
 entries:
   - id: BL-c4dc2a
     title: Liquid and CSS are not languages engrenage knows.
