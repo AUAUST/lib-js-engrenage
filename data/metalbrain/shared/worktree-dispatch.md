@@ -13,7 +13,7 @@ The working branch: the main checkout's branch your skill commits to. An agent's
 ## Committing work
 
 1. **Bring it in.** From a worktree, cherry-pick its commits unchanged and apply its uncommitted rest, both without its changes to the agent logs' files, which conflict: re-add its new entries by §Dropping work, steps 1 and 3, and cite them by the IDs the main checkout gives them. Stash the main checkout's uncommitted records by path around this step, never other files.
-2. **Commit** the rest as your skill sets, empty when none is left.
+2. **Commit** the rest as your skill sets.
 3. **On a conflict or a refused commit**, undo the work in the main checkout as §Dropping work, step 2, keeps the worktree, then resume the agent to rebase onto the working branch's `HEAD`, its new dispatch base, or with the gate's output.
 4. **Once committed**, move its unconsumed reports into the main checkout's `.ai/reports/`, then remove its worktree.
 

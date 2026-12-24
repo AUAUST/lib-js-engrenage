@@ -50,19 +50,16 @@ Before the first `walk check` and after each compaction, read these files, the w
 - Keep up to K briefs in flight, each on a new agent, never holding issue or plan content but titles, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
-- **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit the leaves it reports closed (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work) from that commit.
-- **`Thoroughness stop: remainder`.** Make the handover commit (§Commit), send the consultant, unless ready, the leaf joining the remainder, naming both, then brief, all by `dispatching.md` › Thoroughness levels.
-- **`Thoroughness stop: split`.** Make the handover commit, then, unless the report lists one outcome, send its path to the consultant, which splits each leaf it names.
+- **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit its done leaves alone (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work).
+- **`Thoroughness stop:`.** Commit it (§Commit), then have the consultant do the splitting, from the report's path, or the readying, naming the remainder's leaf and the next, that `dispatching.md` › Handing over still needs.
 - **Light gap**, an action the instructions already decide. Resume the agent once with it; refused again, name it in the commit line and brief it to the next boundary merger, never asking the user.
 
 ## Commit
 
 1. When the closing commit will close a nested plan, first have the consultant move that plan's facts worth keeping.
-2. Commit the leaf by `worktree-dispatch.md` › Committing work: the closing commit, under the git rules, closing each leaf the report gives as closed and each segment or parent it completes but the walked issue. Run no checks before it: the commit gate runs them.
+2. Commit the leaf by `worktree-dispatch.md` › Committing work: the closing commit, under the git rules, closing each leaf the report gives as done and each segment or parent it completes but the walked issue, `Towards` each other leaf begun. Run no checks before it: the commit gate runs them.
 3. Run `walk check` and refill the pool, unless the commit closes a boundary: §Boundary reviews first.
 4. Send the user one commit line: issue · consequences · decisions and deviations; never re-send one.
-
-A handover commit: steps 2 to 4, `Towards` each leaf begun, closing only those the report gives as closed.
 
 ## Walk record
 
@@ -78,7 +75,7 @@ Apply an issue's **Housekeeping** in the walked checkout by this file, its commi
 ## After a debugger
 
 - **Fixed.** Commit it as any leaf.
-- **Written up.** Its diff, if any, as a handover commit; `walk check` routes each issue it wrote.
+- **Written up.** Commit its diff, if any, `Towards` its leaf; `walk check` routes each issue it wrote.
 - **Blocked.** Its questions to the consultant when the plan may settle them, else to the user.
 
 ## Instruction pass

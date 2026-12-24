@@ -36,9 +36,13 @@ Then what Writing › Transfer texts sets and the findings wanted back, never wh
 ## Thoroughness levels
 
 - **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`, a brief's issues taking their highest, for effort too; otherwise the agent's default. Resuming, add one only with a task of its own.
-- **Any stop.** Before holding, dropping or handing over the agent's work, commit what its report gives as done, closing it, an empty commit when checkpoints hold it whole; that commit is then the dispatch base of the rest.
-- **`Thoroughness stop: remainder`.** Never resume the agent. Commit what is coherent of the work begun as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. Make the next issue due ready, then brief one agent on the remainder first, then the rest by §Funnelling. Open with the stopped issue, if any, the report's path, the gaps your review found and where the rest is.
-- **`Thoroughness stop: split`.** A report listing one outcome splits nothing: brief the issue again with the report's path, a second such stop on it counting as `Blocked:`. Otherwise commit its work as for a remainder, then write the outcomes it lists as sub-issues of the issue each belongs to, from its findings (issue-drafts rule › Splits); briefed work left unread and outcomes no issue holds go in the next brief.
+
+## Handing over
+
+A stop ends a run, not its work: before holding, dropping or briefing any of it, commit each work the report gives as done, closing it, empty when checkpoints hold it whole. That commit is the dispatch base of the rest, which is work at hand again.
+
+- **A `Thoroughness stop:`.** Never resume the agent. Commit what is coherent of the work begun as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. Make the next issue due ready, then dispatch by §Funnelling, the work begun first, opening with its issue, if any, the report's path, the gaps your review found and where the rest is.
+- **`Thoroughness stop: split`.** Before that dispatch, write the outcomes it lists as sub-issues of the issue each belongs to, from its findings (issue-drafts rule › Splits). One outcome alone splits nothing: a second such stop on its issue counts as `Blocked:`.
 
 ## Running agents
 

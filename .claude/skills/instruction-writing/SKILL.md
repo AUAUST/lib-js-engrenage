@@ -96,7 +96,7 @@ Refines the Writing section for instructions.
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, judge from their titles which likely share a cause or code: read and do those first, one others build on before them, then others while they are adjacent or there is room, leaving the rest unread. What stops one stops only it and what builds on it: finish the others you can take up, then report the stop.
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
 
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 

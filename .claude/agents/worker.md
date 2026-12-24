@@ -112,7 +112,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed, advanced with its remainder or left unread.
+- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
 - Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
@@ -133,7 +133,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, judge from their titles which likely share a cause or code: read and do those first, one others build on before them, then others while they are adjacent or there is room, leaving the rest unread. What stops one stops only it and what builds on it: finish the others you can take up, then report the stop.
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
 
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 

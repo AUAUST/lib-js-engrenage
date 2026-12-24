@@ -284,6 +284,8 @@ taps:
   - {id: FR-97dfcb, at: 2026-12-24T12:42:37Z, note: BSD sed without word boundaries}
   - {id: FR-98ed18, at: 2026-12-24T12:51:44Z, note: zsh expands unquoted grep --include globs}
   - {id: FR-4f3361, at: 2026-12-24T13:05:20Z, note: "2026-12-24, 184efa096: crashes reading 'schema' in declareObject, from loadStructureContract"}
+  - {id: FR-7c38b3, at: 2026-12-24T15:21:21Z, note: "analyser on funnelling: two calls refused on 2026-12-24"}
+  - {id: FR-884402, at: 2026-12-24T15:21:23Z, note: same agents load loop refused again; agents load on 16 roles took over 120 s in one command}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

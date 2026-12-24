@@ -52,7 +52,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed, advanced with its remainder or left unread.
+- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
 <!-- @shared-body delivery.md -->

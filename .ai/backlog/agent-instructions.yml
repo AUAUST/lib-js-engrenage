@@ -11,6 +11,7 @@ taps:
   - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
   - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on #1363: two parallel issue reads refused"}
   - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
+  - {id: BL-edb9fb, at: 2026-12-24T15:22:30Z, note: "debugging/main-session.md now also holds rules no other source has: large changes, work meanwhile, fixes in other repositories (0612b577e)"}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
@@ -477,3 +478,15 @@ entries:
     why: Without batiment, a planner must name a domain, role and `purpose` nothing defines, so it records new structure for each item.
     want: Metalbrain texts judge and place work in a project without batiment too
     created: 2026-12-24T01:01:44Z
+  - id: BL-30f712
+    title: Hold branches assume one issue per agent, so nothing names a batch's hold branch
+    sites:
+      - data/metalbrain/skills/walking/stops.md:5
+    why: one brief now takes all ready issues
+    created: 2026-12-24T15:22:24Z
+  - id: BL-18ccc5
+    title: A mixed batch runs at its hardest issue's effort and level, an all-trivial one at the scoped limit however long
+    sites:
+      - data/metalbrain/shared/dispatching.md:38
+    done: runs show the cost is negligible, or the level fits the batch
+    created: 2026-12-24T15:22:27Z

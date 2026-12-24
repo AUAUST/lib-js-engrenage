@@ -119,7 +119,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 - Raise questions batched, with your diagnosis so far.
 - Run the full gate once before your report. Fix each failure your changes caused, and each other whose fix needs no choice of structure, contract or decision nor several ordered changes; record the rest under Backlog, investigating each only until you know it needs design.
 - Remove the backlog entries and debt markers your fix resolves.
-- Report **Fixed** with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong. Briefed several issues, report each so; one is done once Fixed.
+- Report **Fixed**, alone counting as done, with the cause, sites, invariant enforced and debt markers left, or, for work that is no defect, how its end state holds; **Written up** with the issue or entry, ready or needing planning; or `Blocked:` with a stop record and your questions; in each, the gate failures you recorded, each finding against a fact or premise your input or its ancestors state, and each assumption and lead they give: held, partly held or wrong.
 
 - Commit a checkpoint, checks passing, once a briefed work is done while another is begun or left to take up. As a subagent, commit only checkpoints, on your starting branch, `Towards` the issue they advance, never `Closes` or `snap`.
 - **A `Concurrent:` line in your brief.** It names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
@@ -136,7 +136,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 
 A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-Briefed several works, judge from their titles which likely share a cause or code: read and do those first, one others build on before them, then others while they are adjacent or there is room, leaving the rest unread. What stops one stops only it and what builds on it: finish the others you can take up, then report the stop.
+Briefed several works, read and do first those whose titles suggest a shared cause or code, one others build on before them, then others while they are adjacent or there is room. What stops one stops only it and what builds on it: finish the others you can take up, then report each as done, advanced, stopped or unread.
 
 On a thoroughness warning, or once the material shows the work you have begun, never the length of your brief, too large to finish before one:
 
