@@ -16,7 +16,7 @@ Before the first foreign dispatch, extending walking §Holds, stops and restarts
 
 ## Dispatch
 
-- **Start and resume.** By `foreign-checkouts.md` › Dispatch, with the brief walking §Dispatching or the merging skill's §Review sets, `--agent` `worker`, `debugger` or `merger`, and the effort walking §Handling table gives.
+- **Start and resume.** By `foreign-checkouts.md` › Dispatch, with the brief walking §Dispatching or the merging skill's §Review sets, `--agent` `worker`, `debugger` or `merger`, and the effort walking §Agent limits gives.
 - **Denied tools.** Each a light gap a permission refused: name it in the commit line.
 
 ## Commit

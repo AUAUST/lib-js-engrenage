@@ -16,7 +16,7 @@ Walk an issue tree in the main session as its walker: route each issue, have new
 
 The walk request sets them:
 
-- **`pool <K>` or `K = <K>`.** K leaves in flight; 1 when unset.
+- **`pool <K>` or `K = <K>`.** K briefs in flight; 1 when unset.
 - **Plan depth.** 1 by default or with `depth 0` or `depth 1`, nested plans set aside; `depth <n>`, 2 with `and direct children` or `and child plans`; `all` with `deep`, `deeply` or `traverse`.
 - **`autonomous`.** Read this file before the first `walk check` and after each compaction:
 
@@ -34,7 +34,7 @@ Handle each issue by the first matching case; every issue ordered after a set-as
 
 - **Ready, beside `orchestrator`.** Apply its **Housekeeping** (§Housekeeping).
 - **Ready, its title naming agent instructions.** Leave it for §Instruction pass, whatever agent is named.
-- **Ready.** Dispatch it by `dispatching.md` › Funnelling, the agent named beside it being the role it needs, at the effort §Agent limits gives for its `complexity`, otherwise none.
+- **Ready.** Dispatch it by `dispatching.md` › Funnelling, the agent named beside it being the role it needs.
 - **`blockers` `drafting`.** Drafted in `.ai/issues/`, set aside; otherwise ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
 - **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign with its checkout unknown.** Set aside and report.
 - **Open Planning under `Planning due:`, `outdated`, other structure findings, or a `resource` or `idea` in the tree.** Set aside; send it to the consultant.
@@ -48,7 +48,7 @@ Before the first `walk check` and after each compaction, read these files, the w
 
 `.claude/skills/walking/dispatching.md`
 
-- Keep up to K briefs in flight, each on a new agent, never holding issue or plan content but titles, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
+- Brief a new agent each time, never with issue or plan content but titles, adding `Walk: <walked issue>`, and `Concurrent: <leaf>` per leaf in flight sharing a `walk check` `Model:` section.
 - Commit a completion unreviewed: the boundary merger reviews it.
 - Send the consultant, never acting on an issue yourself, each point of a report at odds with an issue or the plan or calling for work they do not hold: one a completion names before committing it, any other before dispatching work resting on it. Accept other deviations into the walk record.
 - **Scope stop**, a report opening with `Scope stop:`. Send its path to the consultant; once handled, commit its done leaves alone (§Commit), then drop the rest (`worktree-dispatch.md` › Dropping work).
