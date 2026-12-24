@@ -4,11 +4,8 @@ import { expect, test } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
-import {
-  checkThoroughness,
-  parseToolPayload,
-  readThoroughnessLimits,
-} from "#metalbrain/runtimes";
+import { checkThoroughness, parseToolPayload } from "#metalbrain/claude/hooks";
+import { readThoroughnessLimits } from "#metalbrain/hooks";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const session = "session-1";

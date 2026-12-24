@@ -1,20 +1,15 @@
-import { flatMap } from "@auaust/toolkit/array";
-import { getOwn } from "@auaust/toolkit/object";
-
-import { agentShellVariables } from "#metalbrain/runtimes/constants";
+import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { ProjectAgents } from "#tools/metalbrain";
 
-export function listGateVariables({
-  preferred = [],
-  gate,
-}: Pick<ProjectAgents, "preferred" | "gate">): readonly string[] {
+export function listGateVariables(
+  { preferred = [], gate }: Pick<ProjectAgents, "preferred" | "gate">,
+  runtimes: readonly Pick<AgentRuntime, "name" | "variables">[],
+): readonly string[] {
   if (gate.hook === false) {
     return [];
   }
 
-  return flatMap(preferred, (agent) => {
-    const variable = getOwn(agentShellVariables, agent);
-
-    return variable === undefined ? [] : [variable];
+  return preferred.flatMap((agent) => {
+    return runtimes.find(({ name }) => name === agent)?.variables?.shell ?? [];
   });
 }

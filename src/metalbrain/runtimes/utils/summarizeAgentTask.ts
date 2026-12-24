@@ -2,8 +2,9 @@ import { defined } from "@auaust/toolkit/object";
 
 import { renderReference } from "#foundation/references";
 import { backlog } from "#metalbrain/backlog/constants";
+import { mainAgent } from "#metalbrain/hooks/constants";
 import { parseRecordId } from "#metalbrain/records";
-import { mainAgent, reportMarkers } from "#metalbrain/runtimes/constants";
+import { reportMarkers } from "#metalbrain/runtimes/constants";
 import { readBriefLines } from "#metalbrain/runtimes/utils/readBriefLines.ts";
 import type { IssueParser } from "#metalbrain/runtimes/ports";
 import type {

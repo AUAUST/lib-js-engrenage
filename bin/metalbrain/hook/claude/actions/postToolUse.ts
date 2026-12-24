@@ -3,9 +3,9 @@ import { text } from "node:stream/consumers";
 import {
   logToolCall,
   parseToolPayload,
-  resolveMainWorktree,
   shareReport,
-} from "#metalbrain/runtimes/hooks";
+} from "#metalbrain/claude/hooks";
+import { resolveMainWorktree } from "#metalbrain/hooks";
 
 export default async function (
   check?: "limitOutput" | "lintEdit",

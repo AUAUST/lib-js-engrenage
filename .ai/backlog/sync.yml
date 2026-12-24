@@ -10,6 +10,7 @@ taps:
   - {id: BL-1ef275, at: 2026-12-23T15:08:21Z, note: "Each new role alias of the domain (constants, types) fails too, and the metalbrain tool-use hooks fail to load meanwhile; seeding package.json imports by hand got past"}
   - {id: BL-1ef275, at: 2026-12-23T18:59:22Z, note: "moving a domain also blocks sync: its new barrel must be written by hand before importers resolve"}
   - {id: BL-545a6d, at: 2026-12-23T21:54:02Z, note: "new operation of project/environments imported through its index, sync refused until the barrel line was written by hand"}
+  - {id: BL-1ef275, at: 2026-12-24T01:15:46Z, note: "Met again: a constants module added later broke sync until its alias was written by hand"}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains

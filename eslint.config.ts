@@ -111,6 +111,28 @@ const boundaries = [
     ],
   },
   {
+    name: "metalbrain/claude",
+    directories: ["src/metalbrain/claude"],
+    imports: [
+      "#foundation/json",
+      "#foundation/options",
+      "#foundation/thrown",
+      "#metalbrain/files",
+      "#metalbrain/hooks",
+      "#metalbrain/instructions",
+      "#metalbrain/runtimes",
+      "#metalbrain/workspace",
+      "#types",
+      "@auaust/extendo/executables",
+      "@auaust/toolkit",
+      "node:fs",
+      "node:path",
+      "node:readline",
+      "node:util",
+      "valibot",
+    ],
+  },
+  {
     name: "grammaire",
     directories: [
       "src/foundation/blocks",

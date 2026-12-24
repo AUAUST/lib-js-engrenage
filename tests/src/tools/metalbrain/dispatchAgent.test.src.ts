@@ -5,10 +5,11 @@ import { describe, expect, test } from "vitest";
 
 import { fakeExecutables } from "@auaust/extendo/testing";
 
+import { dispatchClaudeAgent } from "#metalbrain/claude";
+import { claudeRuntime } from "#metalbrain/claude/constants";
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { dispatchClaudeAgent } from "#tools/metalbrain/claude/adapters/dispatchClaudeAgent.ts";
 import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 import { removePnpmRunEnvironment } from "#tools/pnpm";
 
@@ -159,7 +160,16 @@ describe("createDispatchEnvironment", () => {
           PNPM_HOME: "/pnpm",
           npm_config_user_agent: "pnpm",
           pnpm_config_verify_deps_before_run: "false",
+          OTHER_SESSION: "caller",
         },
+        [
+          claudeRuntime,
+          {
+            variables: {
+              headless: { prefix: "OTHER_", kept: [] },
+            },
+          },
+        ],
         removePnpmRunEnvironment,
       ),
     ).toEqual({

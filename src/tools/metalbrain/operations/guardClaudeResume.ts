@@ -1,10 +1,10 @@
 import { object, string } from "valibot";
 
 import { resolveWithin } from "#foundation/filesystem";
+import { resolveMainWorktree } from "#metalbrain/hooks";
 import {
   checkAgentResume,
   resolveHookDirectory,
-  resolveMainWorktree,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";

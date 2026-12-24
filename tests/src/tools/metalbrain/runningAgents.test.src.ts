@@ -1,10 +1,12 @@
 import { expect, test } from "vitest";
 
-import { resolveClaudeAgentTranscript } from "#metalbrain/runtimes";
+import {
+  readClaudeAgentMeta,
+  reconcileClaudeRuns,
+  resolveClaudeAgentTranscript,
+} from "#metalbrain/claude";
 import { readAgentRun } from "#metalbrain/runtimes/operations/readAgentRun.ts";
-import { readClaudeAgentMeta } from "#metalbrain/runtimes/operations/readClaudeAgentMeta.ts";
 import { readRunningAgents } from "#metalbrain/runtimes/operations/readRunningAgents.ts";
-import { reconcileClaudeRuns } from "#metalbrain/runtimes/operations/reconcileClaudeRuns.ts";
 import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { parseIssue } from "#tests/helpers/parseIssue.ts";

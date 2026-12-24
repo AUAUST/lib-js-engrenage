@@ -1,12 +1,12 @@
 import { describe, expect, test } from "vitest";
 
+import { createHookCommand } from "#metalbrain/claude";
 import {
   claudeStopHook,
   claudeThoroughnessHookArgs,
-  metalbrainHook,
-} from "#metalbrain/runtimes/constants";
+} from "#metalbrain/claude/constants";
+import { metalbrainHook } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
-import { createHookCommand } from "#metalbrain/runtimes/utils/createHookCommand.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
 import { hookRoots } from "#tools/metalbrain/constants";

@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { toFailOpenOutput } from "#metalbrain/runtimes";
+import { toFailOpenOutput } from "#metalbrain/claude/hooks";
 
 test("shows the fields of a thrown plain object", () => {
   expect(

@@ -1,6 +1,7 @@
 import { argument, command, option } from "@auaust/extendo";
 
-import type { HookEvent, HostChecks } from "#metalbrain/runtimes";
+import type { HookEvent } from "#metalbrain/claude";
+import type { HostChecks } from "#metalbrain/runtimes";
 
 export default command({
   name: "claude",

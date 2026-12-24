@@ -1,25 +1,26 @@
 import { entries, record } from "@auaust/toolkit/object";
 
-import { claudeVariables } from "#metalbrain/runtimes/constants";
-
-// @debt lists the Claude variables by hand instead of reading each from its `agents.runtimes` contribution, so a contributed runtime's session variables leak into the run
-const clientVariables = [claudeVariables];
+import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 
 /**
- * The environment of a headless agent run: the caller's, without what its client
- * set for its session or `removeHostEnvironment` removes, either leaking into
- * the run's identity, effort and binaries.
+ * The environment of a headless agent run: the caller's, without the session
+ * variables of any of `runtimes` or what `removeHostEnvironment` removes, which
+ * would leak into the run.
  */
 export function createDispatchEnvironment(
   environment: NodeJS.ProcessEnv,
+  runtimes: readonly Pick<AgentRuntime, "variables">[],
   removeHostEnvironment: (environment: NodeJS.ProcessEnv) => NodeJS.ProcessEnv,
 ): NodeJS.ProcessEnv {
   return record(
     entries(removeHostEnvironment(environment)).filter(([name]) => {
-      return !clientVariables.some(({ prefix, kept }) => {
+      return !runtimes.some(({ variables }) => {
+        const dropped = variables?.headless;
+
         return (
-          name.startsWith(prefix) &&
-          !kept.some((configured: string) => configured === name)
+          dropped !== undefined &&
+          name.startsWith(dropped.prefix) &&
+          !dropped.kept.includes(name)
         );
       });
     }),

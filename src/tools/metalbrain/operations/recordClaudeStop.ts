@@ -2,14 +2,9 @@ import { join } from "node:path";
 
 import { object, optional, string } from "valibot";
 
-import {
-  mainAgent,
-  reconcileClaudeRuns,
-  recordClaudeRun,
-  statsDirectory,
-  validateHookPayload,
-  type HookContext,
-} from "#metalbrain/runtimes";
+import { reconcileClaudeRuns, recordClaudeRun } from "#metalbrain/claude";
+import { mainAgent, statsDirectory, type HookContext } from "#metalbrain/hooks";
+import { validateHookPayload } from "#metalbrain/runtimes";
 import { loadValidatedConfig } from "#project/config";
 import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";

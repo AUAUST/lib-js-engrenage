@@ -2,8 +2,10 @@ import type { Lazy } from "#foundation/modules";
 import type { AgentDispatcher } from "#metalbrain/runtimes/ports/AgentDispatcher.ts";
 import type { RuntimeFiles } from "#metalbrain/runtimes/ports/RuntimeFiles.ts";
 import type { RuntimeFrontmatter } from "#metalbrain/runtimes/ports/RuntimeFrontmatter.ts";
+import type { RuntimeSettingsCheck } from "#metalbrain/runtimes/ports/RuntimeSettingsCheck.ts";
+import type { RuntimeVariables } from "#metalbrain/runtimes/types";
 import type { EntryShape } from "#nexus/extensions";
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
 
 /**
  * An agent client a project contributes to the `agents.runtimes` slot: how to
@@ -45,4 +47,19 @@ export interface AgentRuntime extends EntryShape {
    * plan covers the runtime.
    */
   readonly files?: Lazy<RuntimeFiles>;
+  /**
+   * Instructions file the runtime reads first, which `agents check` requires
+   * beside `AGENTS.md`.
+   */
+  readonly instructions?: File;
+  /**
+   * Checks the runtime's settings; without it, `agents check` reports
+   * nothing on them.
+   */
+  readonly settings?: Lazy<RuntimeSettingsCheck>;
+  /**
+   * Variables the runtime's client sets; without one, the hooks, stats or headless
+   * runs reading it treat the client as setting none.
+   */
+  readonly variables?: RuntimeVariables;
 }

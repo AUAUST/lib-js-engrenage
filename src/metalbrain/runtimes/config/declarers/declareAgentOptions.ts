@@ -58,20 +58,20 @@ export function declareAgentOptions() {
     attribution: declare(boolean(), {
       description: [
         "Whether agents credit themselves in commits and pull requests.",
-        "It selects the `attribution` or `no-attribution` rule file and the Claude `attribution` setting.",
+        "It selects the `attribution` or `no-attribution` rule file and the attribution setting of each runtime having one.",
       ],
       optional: unset("none, so neither is managed"),
     }),
     subagentCacheTtl: declare(picklist(subagentCacheTtls), {
       description: [
-        "Prompt cache lifetime of subagent requests, written to Claude's `subagentPromptCacheTtl` setting.",
+        "Prompt cache lifetime of subagent requests, written to the settings of each runtime having one for it.",
         "`1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.",
       ],
       optional: { value: defaultSubagentCacheTtl },
     }),
     outputLimit: declare(limitSchema, {
       description: [
-        "Characters of a shell command's output past which the Claude PostToolUse hook asks the agent to bound its output.",
+        "Characters of a shell command's output past which a hook asks the agent to bound its output.",
         "An output stays in context and is read again by every later call of the session.",
       ],
       optional: { value: defaultOutputLimit },

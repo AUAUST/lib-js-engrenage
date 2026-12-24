@@ -5,11 +5,10 @@ import { dataEntry, lineEntry } from "@auaust/extendo/reports";
 
 import {
   checkThoroughness,
-  isThoroughnessLevel,
   parseToolPayload,
-  resolveMainWorktree,
   toHookOutput,
-} from "#metalbrain/runtimes/hooks";
+} from "#metalbrain/claude/hooks";
+import { isThoroughnessLevel, resolveMainWorktree } from "#metalbrain/hooks";
 
 export default async function ({ level }: { level: string }): Promise<void> {
   if (!isThoroughnessLevel(level)) {

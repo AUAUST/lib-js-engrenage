@@ -9,3 +9,4 @@ export type * from "#metalbrain/runtimes/ports/HostChecks.ts";
 export type * from "#metalbrain/runtimes/ports/IssueParser.ts";
 export type * from "#metalbrain/runtimes/ports/RuntimeFiles.ts";
 export type * from "#metalbrain/runtimes/ports/RuntimeFrontmatter.ts";
+export type * from "#metalbrain/runtimes/ports/RuntimeSettingsCheck.ts";

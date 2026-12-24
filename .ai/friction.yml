@@ -265,6 +265,7 @@ taps:
   - {id: FR-3723a9, at: 2026-12-23T23:04:36Z, note: a consent quoting its full question takes 32 of the 40 words}
   - {id: FR-98ed18, at: 2026-12-23T23:32:32Z, note: unquoted glob in a grep option refused by zsh}
   - {id: FR-fdcc37, at: 2026-12-24T01:05:36Z}
+  - {id: FR-6f1205, at: 2026-12-24T01:28:23Z, note: bare pnpm exec eslint crash}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2451,3 +2452,18 @@ entries:
     tried: echo of equals signs between outputs in a long command
     stopped: whole command refused; split and rewritten
     created: 2026-12-24T01:05:08Z
+  - id: FR-14b095
+    subject: zsh separators and globs in read commands
+    tried: echo ====== between files, unquoted --include=*.ts
+    stopped: a hook refused the first, zsh found no match for the second; reran quoted
+    created: 2026-12-24T01:06:18Z
+  - id: FR-6b6961
+    subject: backlog relocate refuses an entry with two moved sites
+    tried: relocating each moved site of one entry
+    stopped: each was refused for the other stale site; got past with a placeholder file at one old path
+    created: 2026-12-24T01:15:43Z
+  - id: FR-119ad2
+    subject: extension loading another domain's adapters
+    tried: import() of the domain index, then of its own index
+    stopped: extension-imports refused the first, import-layers the second; a local adapter gathers them
+    created: 2026-12-24T01:42:10Z

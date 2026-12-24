@@ -1,4 +1,4 @@
-import type { ThoroughnessState } from "#metalbrain/runtimes/types/ThoroughnessState.ts";
+import type { ThoroughnessState } from "#metalbrain/hooks";
 
 /**
  * What an agent run's stats keep of its thoroughness state once it ends.

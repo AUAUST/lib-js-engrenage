@@ -9,11 +9,11 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
-const hookCore = "#metalbrain/runtimes/hooks";
+const hookCores = ["#metalbrain/hooks", "#metalbrain/claude/hooks"];
 
 const followedAliases = [
   "#bin/metalbrain",
-  hookCore,
+  ...hookCores,
   "#metalbrain/runtimes/constants",
 ];
 
@@ -130,12 +130,12 @@ test("the hook's module graph loads only its domain, the program tooling and Nod
 });
 
 // @debt asserts which modules load, an implementation detail, instead of behaviour (BL-9f2b2c)
-test("the call-log and budget actions load only the hook core, the run's reporting and Node builtins", () => {
+test("the call-log and budget actions load only the hook cores, the run's reporting and Node builtins", () => {
   const { outside } = listOutsideImports(
     ["postToolUse", "preToolUse", "thoroughness"].map((action) => {
       return resolveSource(`#bin/metalbrain/hook/claude/actions/${action}.ts`);
     }),
-    ["#bin/metalbrain/hook", hookCore],
+    ["#bin/metalbrain/hook", ...hookCores],
     ["node:", "@auaust/extendo"],
   );
 

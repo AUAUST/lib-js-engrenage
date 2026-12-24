@@ -3,7 +3,8 @@ import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 import { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";
-import type { AgentGroupEntry, ModelFacts } from "#metalbrain/runtimes/types";
+import type { ModelFacts } from "#metalbrain/hooks";
+import type { AgentGroupEntry } from "#metalbrain/runtimes/types";
 
 export function formatAgentGroups(
   label: string,

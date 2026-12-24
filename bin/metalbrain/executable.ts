@@ -44,7 +44,7 @@ await launch(async () => {
           return;
         }
 
-        const { toFailOpenOutput } = await import("#metalbrain/runtimes/hooks");
+        const { toFailOpenOutput } = await import("#metalbrain/claude/hooks");
 
         const output = toFailOpenOutput([metalbrain.name, ...args], error);
 

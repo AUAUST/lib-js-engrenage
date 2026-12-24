@@ -39,11 +39,14 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  ├─ time  Read points in time from durations back from a reference time and from ISO 8601 dates and date-times.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
-├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
+├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
+│  ├─ claude*{hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, and the runs recorded from its transcripts, over metalbrain's public surface and its own cheap hook core.
+│  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
 │  ├─ files*  The port through which metalbrain reads and writes the project's files, and the path helpers it needs.
+│  ├─ hooks*  The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply.
 │  ├─ instructions*{builtins{agents skills}}  The instruction registry of sections, rules, skills and agents built-ins and extensions register, and the instruction files: parse them, resolve their references and render their fragments and generated frontmatter, and hint at mechanical defects in their prose.
 │  │  └─ builtins{agents skills}  The built-in instruction entries: metalbrain's own sections, rules, skills and agents.
 │  │     ├─ agents  The built-in agent entries, each naming the skill body it shares.
@@ -62,8 +65,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  └─ options  Declare the options planning acts on: whether it runs, the registered repositories and the issue contract's names.
 │  ├─ records*{matching}  The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, and the generated index.
 │  │  └─ matching  Match and rank text against queries: the query tree, swappable matchers and field-weighted ranking.
-│  ├─ runtimes*{hooks}  Agent runtimes: the Claude runtime's constants and transcripts, agent runs and their stats, hook settings sync and checks, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
-│  │  └─ hooks  The cheap hook core: log each tool call with its duration, output size and dollar cost, share the reports agents write in worktrees, warn subagents past their thoroughness limit and write hook outputs, loading only Node builtins and the model facts so hooks fire cheaply.
+│  ├─ runtimes*  Agent runtimes, whatever the harness: the port a harness fills, agent runs and their stats, the check of synced agent files, dispatch environments, hook payload checks and the ports hosts fill, over the cheap hook core.
 │  └─ workspace*  The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there.
 ├─ nexus/  #nexus/…  The extension registry each host instantiates with its own slots.
 │  └─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
@@ -100,7 +102,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude* planning}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]
-│  │  ├─ claude*  Engrenage's Claude glue: its runtime, headless dispatch included, init steps and settings sync.
+│  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its runtime, init steps, settings sync target and permission list.
 │  │  └─ planning  Engrenage's planning glue: the GitHub snapshot it owns, the planning sheet and the skills gated on `github.planning`.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.

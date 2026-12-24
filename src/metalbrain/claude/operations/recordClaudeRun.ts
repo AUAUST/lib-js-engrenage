@@ -1,0 +1,113 @@
+import { parseJson } from "#foundation/json";
+import { describeThrown } from "#foundation/thrown";
+import { readClaudeTranscript } from "#metalbrain/claude/operations/readClaudeTranscript.ts";
+import { isMissingError, readTextFile, resolveWithin } from "#metalbrain/files";
+import { parseThoroughnessState } from "#metalbrain/hooks";
+import { thoroughnessExtension } from "#metalbrain/hooks/constants";
+import {
+  summarizeAgentCalls,
+  summarizeAgentTask,
+  writeAgentRun,
+  type AgentRun,
+  type AgentRunThoroughness,
+  type IssueParser,
+} from "#metalbrain/runtimes";
+import type { Directory, File } from "#types";
+
+async function readRunThoroughness(
+  directory: Directory,
+  { session, agent }: Pick<AgentRun, "session" | "agent">,
+  warn: ((message: string) => void) | undefined,
+): Promise<{ thoroughness?: AgentRunThoroughness }> {
+  const path = resolveWithin(
+    directory,
+    session,
+    `${agent}${thoroughnessExtension}`,
+  );
+
+  const content = await readTextFile(path);
+
+  if (content === undefined) {
+    return {};
+  }
+
+  try {
+    const {
+      level,
+      limit,
+      notice,
+      notices,
+      warnings,
+    } = parseThoroughnessState(parseJson(content, path));
+
+    return {
+      thoroughness: {
+        level,
+        limit,
+        ...(notice === undefined ? {} : { notice }),
+        notices,
+        warnings,
+      },
+    };
+  } catch (error) {
+    warn?.(
+      `${path}: recorded the run without its thoroughness: ${describeThrown(error)}`,
+    );
+
+    return {};
+  }
+}
+
+/**
+ * Records the run of `run`'s agent from its transcript, with its thoroughness
+ * state when its file is valid and the issues it can locate; `warn` receives
+ * why any was left out.
+ */
+export async function recordClaudeRun(
+  directory: Directory,
+  run: Pick<AgentRun, "runtime" | "session" | "agent" | "role">,
+  transcript: File,
+  {
+    parseIssue,
+    warn,
+    ...options
+  }: {
+    parseIssue: IssueParser;
+    warn?: ((message: string) => void) | undefined;
+    stopped?: boolean;
+  },
+): Promise<AgentRun | undefined> {
+  // @debt Claude Code fires SubagentStop for agents it never writes a transcript for, which agents is unknown, so a missing transcript is skipped instead of identified
+  const read = await readClaudeTranscript(transcript).catch(
+    (error: unknown) => {
+      if (isMissingError(error)) {
+        return;
+      }
+
+      throw error;
+    },
+  );
+
+  async function parseKnownIssue(value: string) {
+    try {
+      return await parseIssue(value);
+    } catch (error) {
+      warn?.(
+        `${transcript}: recorded the run without its issue \`${value}\`: ${describeThrown(error)}`,
+      );
+    }
+  }
+
+  return read === undefined
+    ? undefined
+    : writeAgentRun(
+        directory,
+        {
+          ...run,
+          ...summarizeAgentCalls(read),
+          ...(await summarizeAgentTask(run, read, parseKnownIssue)),
+          ...(await readRunThoroughness(directory, run, warn)),
+        },
+        options,
+      );
+}

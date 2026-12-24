@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { shareReport } from "#metalbrain/runtimes/hooks";
+import { shareReport } from "#metalbrain/claude/hooks";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 

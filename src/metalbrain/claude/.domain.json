@@ -1,0 +1,4 @@
+{
+  "specifier": "future/metalbrain/claude",
+  "purpose": "Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, and the runs recorded from its transcripts, over metalbrain's public surface and its own cheap hook core."
+}

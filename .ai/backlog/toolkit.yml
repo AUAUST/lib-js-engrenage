@@ -103,9 +103,9 @@ entries:
   - id: BL-33bc93
     title: Toolkit entry for guards loadable from node builtins only
     sites:
-      - src/metalbrain/runtimes/hooks/utils/isText.ts:1
-      - src/metalbrain/runtimes/hooks/utils/isRecord.ts:1
-      - src/metalbrain/runtimes/hooks/utils/isFiniteNumber.ts:1
+      - src/metalbrain/hooks/utils/isText.ts:1
+      - src/metalbrain/hooks/utils/isRecord.ts:1
+      - src/metalbrain/hooks/utils/isFiniteNumber.ts:1
     why: The hook restates isString, isObject and isFinite so it loads only Node builtins.
     want: A toolkit entry whose guards the hook can import without loading the rest.
     leads:

@@ -1,8 +1,7 @@
 import {
-  claudeAgentsDir,
   claudeFile,
+  claudeRuntime,
   claudeSettingsFile,
-  claudeSkillsDir,
   claudeTarget,
 } from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
@@ -33,35 +32,41 @@ export default {
   contributes: {
     "agents.runtimes": [
       {
-        name: "claude",
-        title: "Claude",
-        skills: claudeSkillsDir,
-        agents: claudeAgentsDir,
+        ...claudeRuntime,
         frontmatter: {
           async load() {
             const {
-              claudeFrontmatter,
-            } = await import("#tools/metalbrain/claude/adapters/claudeFrontmatter.ts");
+              claudeParts,
+            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
 
-            return claudeFrontmatter;
+            return claudeParts.frontmatter;
           },
         },
         files: {
           async load() {
             const {
-              listClaudeFiles,
-            } = await import("#tools/metalbrain/claude/adapters/listClaudeFiles.ts");
+              claudeParts,
+            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
 
-            return listClaudeFiles;
+            return claudeParts.files;
+          },
+        },
+        settings: {
+          async load() {
+            const {
+              claudeParts,
+            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
+
+            return claudeParts.settings;
           },
         },
         dispatcher: {
           async load() {
             const {
-              dispatchClaudeAgent,
-            } = await import("#tools/metalbrain/claude/adapters/dispatchClaudeAgent.ts");
+              claudeParts,
+            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
 
-            return dispatchClaudeAgent;
+            return claudeParts.dispatcher;
           },
         },
       },

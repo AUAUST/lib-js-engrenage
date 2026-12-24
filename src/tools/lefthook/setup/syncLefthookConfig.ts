@@ -19,6 +19,7 @@ import {
 import { findLefthookFile } from "#tools/lefthook/operations/findLefthookFile.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
+import { getAgentRuntimes } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 
 function listAnchored(node: unknown): Set<Node> {
@@ -84,7 +85,10 @@ export async function syncLefthookConfig(config: LoadedConfig) {
     return;
   }
 
-  const variables = listGateVariables(await resolve("agents"));
+  const variables = listGateVariables(
+    await resolve("agents"),
+    await getAgentRuntimes(config),
+  );
 
   const document = parseDocument(content);
 

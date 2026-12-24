@@ -2,13 +2,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 
 import { expect, test } from "vitest";
 
-import { findModelFact, readModelFacts } from "#metalbrain/runtimes";
+import {
+  findCommandFamily,
+  readClaudeTranscript,
+  recordClaudeRun,
+} from "#metalbrain/claude";
+import { findModelFact, readModelFacts } from "#metalbrain/hooks";
 import { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
-import { readClaudeTranscript } from "#metalbrain/runtimes/operations/readClaudeTranscript.ts";
-import { recordClaudeRun } from "#metalbrain/runtimes/operations/recordClaudeRun.ts";
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
-import { findCommandFamily } from "#metalbrain/runtimes/utils/findCommandFamily.ts";
 import { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggregate.ts";
 import { formatAgentOutcomes } from "#metalbrain/runtimes/utils/formatAgentOutcomes.ts";
 import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";

@@ -185,4 +185,4 @@ export {
 export { recordFiles } from "#metalbrain/kinds/constants";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export { statsDirectory } from "#metalbrain/runtimes/constants";
+export { statsDirectory } from "#metalbrain/hooks/constants";

@@ -1,10 +1,7 @@
 import { text } from "node:stream/consumers";
 
-import {
-  parseToolPayload,
-  recordCallStart,
-  resolveMainWorktree,
-} from "#metalbrain/runtimes/hooks";
+import { parseToolPayload, recordCallStart } from "#metalbrain/claude/hooks";
+import { resolveMainWorktree } from "#metalbrain/hooks";
 
 export default async function (check?: "guardToolUse"): Promise<void> {
   if (check !== undefined) {

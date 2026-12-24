@@ -59,6 +59,7 @@ export async function dispatchAgent(
     ...dispatch,
     environment: createDispatchEnvironment(
       process.env,
+      runtimes.map(({ entry }) => entry),
       removePnpmRunEnvironment,
     ),
   });

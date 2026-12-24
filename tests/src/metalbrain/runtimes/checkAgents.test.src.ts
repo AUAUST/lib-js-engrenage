@@ -161,3 +161,21 @@ test("reports each preferred agent whose hook synchronization the project turns 
     expect.objectContaining({ agent: "claude" }),
   ]);
 });
+
+test("requires none of Claude's files of a contributed runtime stating no settings check", async () => {
+  const project = createTemporaryProject({
+    "package.json": '{"type":"module"}',
+    "engrenage.config.ts": 'export default { agents: { preferred: ["fixture"] }, extensions: [{ name: "fixture", contributes: { "agents.runtimes": [{ name: "fixture" }] } }] };',
+    "AGENTS.md": "Instructions",
+  });
+
+  const messages = (
+    await checkInstalledAgents(await loadConfig(project.root))
+  ).map(({ message }) => message);
+
+  expect(messages).toContain("AGENTS.md: present");
+
+  expect(
+    messages.filter((message) => /CLAUDE\.md|\.claude\//u.test(message)),
+  ).toEqual([]);
+});

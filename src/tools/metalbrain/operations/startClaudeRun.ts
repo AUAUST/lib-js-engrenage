@@ -2,13 +2,9 @@ import { join } from "node:path";
 
 import { object, optional, string } from "valibot";
 
-import {
-  resolveClaudeAgentTranscript,
-  startAgentRun,
-  statsDirectory,
-  validateHookPayload,
-  type HookContext,
-} from "#metalbrain/runtimes";
+import { resolveClaudeAgentTranscript } from "#metalbrain/claude";
+import { statsDirectory, type HookContext } from "#metalbrain/hooks";
+import { startAgentRun, validateHookPayload } from "#metalbrain/runtimes";
 
 const payloadSchema = object({
   session_id: string(),

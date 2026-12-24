@@ -1,0 +1,4 @@
+{
+  "specifier": "future/metalbrain/hooks",
+  "purpose": "The cheap core any harness's hooks share: thoroughness limits and warnings, model facts and prices, and the main worktree lookup, loading only Node builtins and the facts it ships so hooks fire cheaply."
+}

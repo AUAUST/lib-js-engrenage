@@ -1,11 +1,11 @@
 import { round } from "@auaust/toolkit/math";
 
 import { formatMarkdownTable } from "#foundation/markdown";
+import { mainAgent, type ModelFacts } from "#metalbrain/hooks";
 import {
   agentProgressNote,
   tokenWeights,
 } from "#metalbrain/runtimes/constants";
-import { mainAgent } from "#metalbrain/runtimes/hooks";
 import { formatAgentCost } from "#metalbrain/runtimes/utils/formatAgentCost.ts";
 import { formatAgentProgress } from "#metalbrain/runtimes/utils/formatAgentProgress.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
@@ -17,7 +17,6 @@ import type {
   AgentResultTotals,
   AgentRun,
   AgentTokens,
-  ModelFacts,
 } from "#metalbrain/runtimes/types";
 
 const largestResultCount = 10;

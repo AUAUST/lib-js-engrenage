@@ -114,7 +114,7 @@ test(
       [
         "--input-type=module",
         "--eval",
-        `import { readModelFacts, readThoroughnessLimits } from "${manifest.name}/future/metalbrain/runtimes";
+        `import { readModelFacts, readThoroughnessLimits } from "${manifest.name}/future/metalbrain/hooks";
 
 await readModelFacts();
 await readThoroughnessLimits();

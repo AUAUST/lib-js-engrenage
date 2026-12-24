@@ -1,11 +1,8 @@
 import { agentProgressNote } from "#metalbrain/runtimes/constants";
 import { formatAgentGroups } from "#metalbrain/runtimes/utils/formatAgentGroups.ts";
 import { formatAgentLimits } from "#metalbrain/runtimes/utils/formatAgentLimits.ts";
-import type {
-  AgentProgress,
-  AgentRun,
-  ModelFacts,
-} from "#metalbrain/runtimes/types";
+import type { ModelFacts } from "#metalbrain/hooks";
+import type { AgentProgress, AgentRun } from "#metalbrain/runtimes/types";
 
 export function formatAgentAggregate(
   runs: readonly AgentRun[],

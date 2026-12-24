@@ -14,9 +14,9 @@ import {
 } from "valibot";
 
 import { closedObjectSchema } from "#foundation/options";
+import { thoroughnessLevels } from "#metalbrain/hooks";
 import { readNeeds } from "#metalbrain/instructions/constants";
 import { efforts } from "#metalbrain/runtimes/constants";
-import { thoroughnessLevels } from "#metalbrain/runtimes/hooks";
 
 const effortSchema = picklist(efforts);
 

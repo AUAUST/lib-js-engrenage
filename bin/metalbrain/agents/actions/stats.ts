@@ -1,5 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { reconcileClaudeRuns } from "#metalbrain/claude";
+import { readModelFacts, resolveMainWorktree } from "#metalbrain/hooks";
 import {
   formatAgentAggregate,
   formatAgentOutcomes,
@@ -7,16 +9,13 @@ import {
   listAgentSessions,
   readAgentProgress,
   readAgentRuns,
-  readModelFacts,
-  reconcileClaudeRuns,
-  resolveMainWorktree,
   type AgentRun,
 } from "#metalbrain/runtimes";
-import { claudeSessionVariable } from "#metalbrain/runtimes/constants";
 import {
   createAgentCommitLister,
   createIssueParser,
   createReferenceContext,
+  getAgentRuntimes,
 } from "#tools/metalbrain";
 import { loadValidatedConfig } from "#workflows/config";
 
@@ -41,7 +40,7 @@ function selectSince(
 
 function selectSession(
   runs: readonly AgentRun[],
-  requested: string | undefined,
+  current: string | undefined,
 ): { session: string; selected: readonly AgentRun[] } {
   const latest = runs
     .toSorted((left, right) => {
@@ -49,7 +48,7 @@ function selectSession(
     })
     .at(0)?.session;
 
-  const session = requested ?? process.env[claudeSessionVariable] ?? latest;
+  const session = current ?? latest;
 
   const selected = runs.filter((run) => run.session === session);
 
@@ -124,7 +123,21 @@ export default async function (
     return;
   }
 
-  const { session, selected } = selectSession(runs, requested);
+  const runtimes = await getAgentRuntimes(config);
+
+  const variables = runtimes.flatMap(
+    ({ variables: { session: variable } = {} }) => {
+      return variable ?? [];
+    },
+  );
+
+  const { session, selected } = selectSession(
+    runs,
+    requested ??
+      variables
+        .map((variable) => process.env[variable])
+        .find((value) => value !== undefined),
+  );
 
   reporter.log(
     `Session ${session}\n\n${formatAgentRuns(selected, facts, progress)}`,

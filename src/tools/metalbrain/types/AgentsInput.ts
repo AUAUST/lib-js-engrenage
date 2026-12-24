@@ -29,18 +29,18 @@ export interface AgentsInput {
   snippetsDir?: (string | undefined)
   /**
    * Whether agents credit themselves in commits and pull requests.
-   * It selects the `attribution` or `no-attribution` rule file and the Claude `attribution` setting.
+   * It selects the `attribution` or `no-attribution` rule file and the attribution setting of each runtime having one.
    * @default none, so neither is managed
    */
   attribution?: (boolean | undefined)
   /**
-   * Prompt cache lifetime of subagent requests, written to Claude's `subagentPromptCacheTtl` setting.
+   * Prompt cache lifetime of subagent requests, written to the settings of each runtime having one for it.
    * `1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.
    * @default `5m`
    */
   subagentCacheTtl?: (("5m" | "1h") | undefined)
   /**
-   * Characters of a shell command's output past which the Claude PostToolUse hook asks the agent to bound its output.
+   * Characters of a shell command's output past which a hook asks the agent to bound its output.
    * An output stays in context and is read again by every later call of the session.
    * @default 10000
    */

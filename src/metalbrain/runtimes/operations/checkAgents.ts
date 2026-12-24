@@ -2,6 +2,7 @@ import { posix } from "node:path";
 
 import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
 
+import { loadLazy } from "#foundation/modules";
 import {
   formatReferenceMarker,
   listStaleSkillFiles,
@@ -11,8 +12,7 @@ import {
   type InstructionRegistry,
 } from "#metalbrain/instructions";
 import { agentsFile } from "#metalbrain/instructions/constants";
-import { claudeFile, skillFileName } from "#metalbrain/runtimes/constants";
-import { checkAgentHooks } from "#metalbrain/runtimes/operations/checkAgentHooks.ts";
+import { skillFileName } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 import type { AgentRuntime } from "#metalbrain/runtimes/ports";
@@ -66,8 +66,14 @@ export async function checkAgents({
   });
 
   for (const agent of agents) {
-    // @debt requires Claude's CLAUDE.md of every runtime; the `agents.runtimes` contribution could name the file each reads
-    for (const required of [agentsFile, claudeFile]) {
+    const contributed = runtimes.filter(({ name }) => name === agent);
+
+    for (const required of [
+      agentsFile,
+      ...contributed.flatMap(({ instructions: file }) => {
+        return file ?? [];
+      }),
+    ]) {
       const present = await filesystem.exists(required);
 
       add(
@@ -77,8 +83,7 @@ export async function checkAgents({
       );
     }
 
-    const directories = runtimes
-      .filter(({ name }) => name === agent)
+    const directories = contributed
       .flatMap((runtime) => [runtime.skills, runtime.agents])
       .filter((directory) => directory !== undefined);
 
@@ -145,7 +150,17 @@ export async function checkAgents({
       }
     }
 
-    findings.push(...(await checkAgentHooks(filesystem, agent, roots)));
+    for (const { settings } of contributed) {
+      if (settings === undefined) {
+        continue;
+      }
+
+      const check = await loadLazy(settings);
+
+      for (const { status, message } of await check(filesystem, roots)) {
+        add(agent, status, message);
+      }
+    }
 
     try {
       const {

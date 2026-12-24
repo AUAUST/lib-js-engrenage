@@ -19,6 +19,12 @@
       "@auaust/engrenage/future/metalbrain/backlog/constants": [
         "./src/metalbrain/backlog/constants.ts"
       ],
+      "@auaust/engrenage/future/metalbrain/claude": [
+        "./src/metalbrain/claude/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/claude/constants": [
+        "./src/metalbrain/claude/constants.ts"
+      ],
       "@auaust/engrenage/future/metalbrain/facts": [
         "./src/metalbrain/facts/entry.ts"
       ],
@@ -27,6 +33,12 @@
       ],
       "@auaust/engrenage/future/metalbrain/files": [
         "./src/metalbrain/files/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/hooks": [
+        "./src/metalbrain/hooks/entry.ts"
+      ],
+      "@auaust/engrenage/future/metalbrain/hooks/constants": [
+        "./src/metalbrain/hooks/constants.ts"
       ],
       "@auaust/engrenage/future/metalbrain/instructions": [
         "./src/metalbrain/instructions/entry.ts"
