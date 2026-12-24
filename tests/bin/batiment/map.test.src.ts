@@ -144,7 +144,14 @@ describe("batiment map", () => {
   test("fails the check on an unclassified directory of a strict environment", async () => {
     createProject("{}");
 
-    await runDefinition(batiment, "map", "--check");
+    const { messages } = await runDefinition(batiment, "map", "--check");
+
+    expect(messages).toContainEqual(
+      expect.objectContaining({
+        level: "error",
+        text: expect.stringContaining("src/mystery"),
+      }),
+    );
 
     expect(process.exitCode).toBe(1);
   });

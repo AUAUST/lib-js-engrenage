@@ -52,7 +52,9 @@ export default async function ({
   );
 
   for (const diagnostic of report.diagnostics) {
-    if (printedCodes.has(diagnostic.code)) {
+    const blocks = check && diagnostic.severity === "error";
+
+    if (printedCodes.has(diagnostic.code) && !blocks) {
       continue;
     }
 
