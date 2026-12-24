@@ -3,6 +3,7 @@ import { posix } from "node:path";
 import { filterMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
+import { rootScope } from "#batiment/scopes/constants";
 import {
   collectStructureNodes,
   getRootDirectory,
@@ -134,15 +135,19 @@ async function planEnvironment(
 }
 
 /**
- * The barrels of the scope `config` resolves, `structure` its walk.
+ * The barrels of the scope `config` resolves, `structure` its walk, whose paths
+ * start at the project root.
  */
 export async function planBarrels(
   config: ConfigResolver,
   structure: ResolvedStructure,
 ): Promise<readonly BarrelPlan[]> {
-  const { filesystem } = config.context;
-
-  const isModule = await createModuleMatcher(config);
+  const [
+    {
+      context: { filesystem },
+    },
+    isModule,
+  ] = await Promise.all([config.context.scope(rootScope), createModuleMatcher(config)]);
 
   const plans = await Promise.all(
     filterMap(values(structure), (environment) => {

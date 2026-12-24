@@ -138,6 +138,22 @@ describe("workspaces", () => {
     ).toMatchObject({ private: true });
   });
 
+  test("writes the types barrel of a workspace's domain", async () => {
+    const project = createTemporaryProject({
+      ...files,
+      "extensions/action-b/src/greet/index.ts": "",
+      "extensions/action-b/src/greet/types/Greeting.ts": "export type Greeting = string;\n",
+    });
+
+    mockCwd(project.root);
+
+    await runDefinition(engrenage, "sync", "barrels");
+
+    expect(
+      project.read("extensions/action-b/src/greet/types/index.ts"),
+    ).toContain('export type * from "#greet/types/Greeting.ts";');
+  });
+
   test("removes a stale barrel its workspace's structure no longer plans", async () => {
     const project = createTemporaryProject({
       ...files,
