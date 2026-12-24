@@ -13,9 +13,9 @@ Examine the material your request or brief names by the analysis method in these
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-As the main session, read this file before you start:
+Before your first dispatch, read this file:
 
-<!-- @skill-file main-session.md -->
+<!-- @shared-file dispatching.md -->
 <!-- @end -->
 
 <!-- @shared-body design.md -->

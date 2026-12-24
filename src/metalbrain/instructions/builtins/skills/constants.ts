@@ -42,7 +42,6 @@ export const builtInSkills = freeze([
     readings: {
       ...analysisMethod,
       "shared/compatibility": "condition",
-      "skills/analysis/main-session": "sessions",
       "shared/dispatching": "condition",
       "rules/issues": "condition",
     },

@@ -10,19 +10,19 @@ const engrenage = "@auaust/engrenage/metalbrain";
 
 const method = `${engrenage}/shared/request-analysis.md`;
 
-const mainSession = `${engrenage}/skills/analysis/main-session.md`;
+const mainSession = `${engrenage}/skills/debugging/main-session.md`;
 
-const installedMethod = ".claude/skills/analysis/request-analysis.md";
+const installedMethod = ".claude/skills/debugging/request-analysis.md";
 
-const installedMainSession = ".claude/skills/analysis/main-session.md";
+const installedMainSession = ".claude/skills/debugging/main-session.md";
 
 function reference(name: string, body: string) {
   return `<!-- @reference ${name} -->\n\n${body}\n\n<!-- @end -->\n`;
 }
 
 const body = reference(
-  `${engrenage}/skills/analysis.md`,
-  `# Analysis\n\nRead \`${installedMethod}\` and \`${installedMainSession}\`.\n\n## Method\n\nThree more words.`,
+  `${engrenage}/skills/debugging.md`,
+  `# Debugging\n\nRead \`${installedMethod}\` and \`${installedMainSession}\`.\n\n## Method\n\nThree more words.`,
 );
 
 async function plan(files: Record<string, string> = {}, extensions = "[]") {
@@ -34,10 +34,10 @@ async function plan(files: Record<string, string> = {}, extensions = "[]") {
       "## Analysis\n\nFollow `.claude/shared/request-analysis.md`.",
     )}`,
     ".claude/shared/request-analysis.md": reference(method, "One two."),
-    ".claude/skills/analysis/SKILL.md": `---\nname: analysis\n---\n\n${body}`,
+    ".claude/skills/debugging/SKILL.md": `---\nname: debugging\n---\n\n${body}`,
     [installedMethod]: reference(method, "One two."),
     [installedMainSession]: reference(mainSession, "Sessions only."),
-    ".claude/agents/analyser.md": `---\nname: analyser\n---\n\n${body}`,
+    ".claude/agents/debugger.md": `---\nname: debugger\n---\n\n${body}`,
     ...files,
   });
 
@@ -54,16 +54,19 @@ describe("loadLoadPlans", () => {
 
     expect(
       loads.filter(({ activation, source }) => {
-        return activation.kind === "skill" && source.endsWith("analysis.md");
+        return (
+          activation.kind === "skill" &&
+          /(debugging|request-analysis)\.md$/v.test(source)
+        );
       }),
     ).toMatchObject([
       {
-        section: ["Analysis"],
+        section: ["Debugging"],
         words: 6,
         need: "always",
       },
       {
-        section: ["Analysis", "Method"],
+        section: ["Debugging", "Method"],
         words: 5,
         need: "always",
       },
@@ -98,7 +101,7 @@ describe("loadLoadPlans", () => {
     expect(loads.filter(({ source }) => source === mainSession)).toMatchObject([
       {
         reader: "session",
-        activation: { kind: "skill", name: "analysis" },
+        activation: { kind: "skill", name: "debugging" },
         need: "always",
       },
     ]);
@@ -122,11 +125,11 @@ describe("loadLoadPlans", () => {
 
   test("lists no load for a declared document the rendered text no longer links", async () => {
     const loads = await plan({
-      ".claude/skills/analysis/SKILL.md": reference(
-        `${engrenage}/skills/analysis.md`,
-        "# Analysis",
+      ".claude/skills/debugging/SKILL.md": reference(
+        `${engrenage}/skills/debugging.md`,
+        "# Debugging",
       ),
-      ".claude/agents/analyser.md": "",
+      ".claude/agents/debugger.md": "",
     });
 
     expect(loads.some(({ source }) => source === mainSession)).toBe(false);
@@ -171,12 +174,12 @@ describe("loadLoadPlans", () => {
           }),
           "shared/terms.md": "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
           ".claude/rules/terms.md": `---\npaths: [legal/**]\n---\n\n${reference(terms, "Terms.")}`,
-          ".claude/skills/analysis/SKILL.md": reference(
-            `${engrenage}/skills/analysis.md`,
+          ".claude/skills/debugging/SKILL.md": reference(
+            `${engrenage}/skills/debugging.md`,
             "Read `.claude/rules/terms.md`.",
           ),
         },
-        `[{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/analysis": "${need}" } }] } }]`,
+        `[{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/debugging": "${need}" } }] } }]`,
       );
 
       return loads

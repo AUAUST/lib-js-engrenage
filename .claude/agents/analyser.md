@@ -48,9 +48,9 @@ Examine the material your request or brief names by the analysis method in these
 
 `.claude/skills/analysis/request-analysis.md`
 
-As the main session, read this file before you start:
+Before your first dispatch, read this file:
 
-`.claude/skills/analysis/main-session.md`
+`.claude/skills/analysis/dispatching.md`
 
 ## Design criteria
 

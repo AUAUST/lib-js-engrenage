@@ -11,7 +11,6 @@ taps:
   - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
   - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on #1363: two parallel issue reads refused"}
   - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
-  - {id: BL-edb9fb, at: 2026-12-24T15:22:30Z, note: "debugging/main-session.md now also holds rules no other source has: large changes, work meanwhile, fixes in other repositories (0612b577e)"}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
@@ -420,15 +419,6 @@ entries:
       - "Reduction writer, 2026-12-20: Shell saves about 140 words per role once hooks refuse every trap; unquoted globs still reach zsh (IL-9ec1ee)"
       - "Reduction writer, 2026-12-20: target needs agent-records and Precedence cut to about 120 words each, against IL-2fa194, IL-da143d, IL-c283cf, IL-8cc30e"
     created: 2026-12-20T14:39:17Z
-  - id: BL-edb9fb
-    title: Main-session files of the analysis and debugging skills mostly repeat Implementation › Delegation
-    sites:
-      - data/metalbrain/skills/analysis/main-session.md
-      - data/metalbrain/skills/debugging/main-session.md
-    want: Both files gone, every project still reaching dispatching.md
-    facts:
-      - The Analysis section names only the shape skill copy of dispatching.md, where that file exists (data/metalbrain/sections/analysis.md)
-    created: 2026-12-20T14:39:20Z
   - id: BL-1c47fc
     title: A dispatched agent with no briefed issue cannot commit checkpoints
     why: checkpoints must be Towards a briefed issue; rolling-wave agents self-size batches
