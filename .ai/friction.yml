@@ -308,6 +308,7 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-24T22:39:40Z, note: "No other gate running: syncWorkspaceFile and runTool each timed out on their first test, passed alone"}
   - {id: FR-9bc30a, at: 2026-12-24T23:09:52Z, note: "hashTrees.test.src.ts failed the commit gate at load 19-24 once, then passed alone and on retry"}
   - {id: FR-9bc30a, at: 2026-12-24T23:15:26Z, note: "batiment structure.test.src timed out the commit gate at load 25, passed alone in 3.5 s"}
+  - {id: FR-610558, at: 2026-12-24T23:42:39Z, note: unquoted --include glob in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2624,3 +2625,8 @@ entries:
     tried: gate --worktree on a change to metalbrain's config and hooks
     stopped: one test of listLocalFilePatterns.test.src.ts failed, then passed alone and on a second gate; cause unread, a timeout under load suspected
     created: 2026-12-24T22:11:43Z
+  - id: FR-8024d9
+    subject: fixture project without installed engrenage
+    tried: running metalbrain sync in a temporary project holding a rule reference
+    stopped: blocks stayed unfilled until linkPackage put the package in node_modules
+    created: 2026-12-24T23:42:33Z
