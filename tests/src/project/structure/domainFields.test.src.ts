@@ -227,7 +227,7 @@ describe("fields extensions add to domains and namespaces", () => {
     expect(src?.roles).toHaveProperty("pages.audience", "partners");
   });
 
-  test("a namespace takes the fields contributed to namespaces, its metafile winning, a domain it holds taking none", async () => {
+  test("a namespace takes the fields contributed to namespaces, its metafile winning, an inferred one keeping the default, a domain it holds taking none", async () => {
     const { src } = await createConfig({
       fields: [createField("namespace")],
       src: {
@@ -241,6 +241,7 @@ describe("fields extensions add to domains and namespaces", () => {
       files: {
         "src/group/.namespace.json": '{ "audience": "partners" }',
         "src/group/member/index.ts": "",
+        "src/inferred/member/index.ts": "",
       },
     }).resolve("structure");
 
@@ -257,6 +258,7 @@ describe("fields extensions add to domains and namespaces", () => {
       ".": "staff",
       "src/group": "partners",
       "src/group/member": undefined,
+      "src/inferred": "public",
     });
   });
 

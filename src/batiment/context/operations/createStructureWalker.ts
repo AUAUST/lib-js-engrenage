@@ -171,7 +171,10 @@ export function createStructureWalker({
       return node(
         "namespace",
         "inferred",
-        await straysOf(path, parent.scopes),
+        {
+          ...describeNamespace(undefined, structureContract.namespace, path),
+          ...(await straysOf(path, parent.scopes)),
+        },
         children === undefined ? {} : { children },
       );
     }

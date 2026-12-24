@@ -61,6 +61,7 @@ export { readLayoutContext } from "#project/environments/operations/readLayoutCo
 export { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces.ts";
 export { readSelectedLanguage } from "#project/environments/operations/readSelectedLanguage.ts";
 export { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
+export { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 export { readTestsExtension } from "#project/environments/operations/readTestsExtension.ts";
 export { resolveBinExecutables } from "#project/environments/operations/resolveBinExecutables.ts";
 export { resolveDirectoryEnvironment } from "#project/environments/operations/resolveDirectoryEnvironment.ts";

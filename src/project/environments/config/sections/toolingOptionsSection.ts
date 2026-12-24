@@ -1,5 +1,6 @@
 import { declareSection, type OutputOf } from "#foundation/options";
 import { toolingSchema } from "#project/environments/config/schemas/toolingSchema.ts";
+import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import type { ConfigResolver } from "#project/config";
 
 export const toolingOptionsSection = declareSection({
@@ -10,11 +11,7 @@ export const toolingOptionsSection = declareSection({
   ): Promise<OutputOf<typeof toolingSchema>> {
     return toolingSchema.resolve(
       input,
-      {
-        roleContract: await config.resolve("roles.contract"),
-        structureContract: await config.resolve("structure.contract"),
-        reporter: config.context.reporter,
-      },
+      await readStructureContext(config),
       "tooling",
     );
   },

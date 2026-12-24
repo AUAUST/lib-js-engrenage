@@ -1,6 +1,7 @@
 import { declareSection, type OutputOf } from "#foundation/options";
 import { scriptsSchema } from "#project/environments/config/schemas/scriptsSchema.ts";
 import { readLayoutContext } from "#project/environments/operations/readLayoutContext.ts";
+import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import type { ConfigResolver } from "#project/config";
 
 export const scriptsOptionsSection = declareSection({
@@ -13,9 +14,7 @@ export const scriptsOptionsSection = declareSection({
       input,
       {
         ...(await readLayoutContext(config)),
-        roleContract: await config.resolve("roles.contract"),
-        structureContract: await config.resolve("structure.contract"),
-        reporter: config.context.reporter,
+        ...(await readStructureContext(config)),
       },
       "scripts",
     );

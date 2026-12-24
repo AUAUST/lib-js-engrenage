@@ -1,5 +1,6 @@
 import { declareSection, type OutputOf } from "#foundation/options";
 import { testsSchema } from "#project/environments/config/schemas/testsSchema.ts";
+import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import type { ConfigResolver } from "#project/config";
 
 export const testsOptionsSection = declareSection({
@@ -14,9 +15,7 @@ export const testsOptionsSection = declareSection({
       input,
       {
         published,
-        roleContract: await config.resolve("roles.contract"),
-        structureContract: await config.resolve("structure.contract"),
-        reporter: config.context.reporter,
+        ...(await readStructureContext(config)),
       },
       "tests",
     );
