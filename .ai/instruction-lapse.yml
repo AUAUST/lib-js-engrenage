@@ -95,6 +95,7 @@ taps:
   - {id: IL-e40497, at: 2026-12-24T15:09:09Z, note: Echoed =====FOREIGN unquoted as a separator; hook denied it}
   - {id: IL-feda62, at: 2026-12-24T16:19:16Z, note: issue read with gh instead of metalbrain}
   - {id: IL-feda62, at: 2026-12-24T16:23:40Z, note: issue read through gh}
+  - {id: IL-feda62, at: 2026-12-24T21:39:28Z, note: worker ran gh issue view twice}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
