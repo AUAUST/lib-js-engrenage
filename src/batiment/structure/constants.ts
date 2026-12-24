@@ -1,7 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
 
 import type { ImportCategory, ImportRelation } from "#batiment/structure/types";
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
 
 export const fallbackLayer = "*";
 
@@ -9,6 +9,11 @@ export const fallbackLayer = "*";
  * The project root, as a root-relative directory.
  */
 export const projectRoot = "." satisfies Directory;
+
+/**
+ * Empty file that only makes Git keep the directory holding it.
+ */
+export const directoryPlaceholder = ".gitkeep" satisfies File;
 
 export const importRelations = freeze({
   "own-roles": "its own roles and files, excluding its index and entry",

@@ -706,6 +706,16 @@ describe("files outside any role", () => {
     ]);
   });
 
+  test("are not reported when they only make git keep their directory", async () => {
+    expect(
+      await listUnclassifiedFiles({
+        "src/.gitkeep": "",
+        "src/zone/.gitkeep": "",
+        "src/feature/.gitkeep": "",
+      }),
+    ).toEqual([]);
+  });
+
   test("are not reported when git ignores them, a directory holding only such files yielding no node", async () => {
     const { project } = await createGitRepository(
       {

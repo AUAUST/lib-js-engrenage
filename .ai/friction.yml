@@ -282,6 +282,7 @@ taps:
   - {id: FR-da01ad, at: 2026-12-24T07:33:18Z}
   - {id: FR-da01ad, at: 2026-12-24T12:17:23Z, note: reading GitHub issues with gh}
   - {id: FR-97dfcb, at: 2026-12-24T12:42:37Z, note: BSD sed without word boundaries}
+  - {id: FR-98ed18, at: 2026-12-24T12:51:44Z, note: zsh expands unquoted grep --include globs}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

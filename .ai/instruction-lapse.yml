@@ -623,3 +623,8 @@ entries:
     happened: Printed whole directories of source, the project map and issue text at once, passing the thoroughness limit before the first edit
     expected: Search and line ranges limited to what the next edit needs
     created: 2026-12-24T03:07:43Z
+  - id: IL-0c0bfc
+    subject: code written only to move consumers off a former release
+    happened: dispatched a debugger to make migrations and link refuse the former state directory; the user corrected it
+    expected: a migration note, code only when cheap and worth more maintained
+    created: 2026-12-24T12:46:51Z
