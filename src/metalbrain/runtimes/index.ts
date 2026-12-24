@@ -51,6 +51,7 @@ export { parseAgentRun } from "#metalbrain/runtimes/utils/parseAgentRun.ts";
 export { parseAgentRunFile } from "#metalbrain/runtimes/utils/parseAgentRunFile.ts";
 export { priceAgentUsage } from "#metalbrain/runtimes/utils/priceAgentUsage.ts";
 export { readBriefLines } from "#metalbrain/runtimes/utils/readBriefLines.ts";
+export { removePnpmRunEnvironment } from "#metalbrain/runtimes/utils/removePnpmRunEnvironment.ts";
 export { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 export { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
 export { resolveHookDirectory } from "#metalbrain/runtimes/utils/resolveHookDirectory.ts";

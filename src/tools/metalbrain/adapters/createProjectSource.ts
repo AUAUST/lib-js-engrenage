@@ -22,6 +22,21 @@ function buildSource(config: LoadedConfig): ProjectSource {
     async flushWrites() {
       await filesystem.flush();
     },
+    async settleWrites() {
+      const { settleChanges } = await import("#project/sync");
+
+      await settleChanges(config, { check: false });
+    },
+    async renderInstructions() {
+      const {
+        renderInstructions,
+      } = await import("#tools/metalbrain/operations/renderInstructions.ts");
+
+      await renderInstructions(config);
+    },
+    describeOption(name) {
+      return `\`agents.${name}\` in the engrenage config`;
+    },
     async loadAgents() {
       return config.resolve("agents");
     },
@@ -76,6 +91,20 @@ function buildSource(config: LoadedConfig): ProjectSource {
         const format = await loadInstructionFormatter(config);
 
         return format(content, file);
+      },
+      async listComments() {
+        const {
+          createProjectCommentLister,
+        } = await import("#tools/metalbrain/adapters/createProjectCommentLister.ts");
+
+        return createProjectCommentLister(config)();
+      },
+      async lintEdit(file) {
+        const {
+          lintEditedFile,
+        } = await import("#tools/metalbrain/operations/lintEditedFile.ts");
+
+        return lintEditedFile(config, file);
       },
       async listLinkedCheckouts(directory) {
         const { readLinkedCheckouts } = await import("#tools/pnpm");

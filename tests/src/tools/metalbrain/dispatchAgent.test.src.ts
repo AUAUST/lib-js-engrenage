@@ -7,11 +7,11 @@ import { fakeExecutables } from "@auaust/extendo/testing";
 
 import { dispatchClaudeAgent } from "#metalbrain/claude";
 import { claudeRuntime } from "#metalbrain/claude/constants";
+import { dispatchAgent } from "#metalbrain/commands";
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
-import { removePnpmRunEnvironment } from "#tools/pnpm";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 function createClient(name: string, output: string) {
   const project = createTemporaryProject();
@@ -170,7 +170,6 @@ describe("createDispatchEnvironment", () => {
             },
           },
         ],
-        removePnpmRunEnvironment,
       ),
     ).toEqual({
       PATH: "/usr/bin",
@@ -196,7 +195,7 @@ describe("dispatchAgent", () => {
     });
 
     await expect(
-      dispatchAgent(config, "claude", {
+      dispatchAgent(createProjectSource(config), "claude", {
         directory: checkout.root,
         run: { agent: "worker" },
         brief: "Do the thing.\nIssue: AUAUST/repo#1\nThoroughness: scoped",
@@ -205,7 +204,7 @@ describe("dispatchAgent", () => {
     ).rejects.toThrow("move the `Issue:` line to the first line");
 
     await expect(
-      dispatchAgent(config, "claude", {
+      dispatchAgent(createProjectSource(config), "claude", {
         directory: checkout.root,
         run: { agent: "analyser" },
         brief: "Weigh the options.",
@@ -225,7 +224,7 @@ describe("dispatchAgent", () => {
     });
 
     await expect(
-      dispatchAgent(config, "gemini", {
+      dispatchAgent(createProjectSource(config), "gemini", {
         directory: checkout.root,
         run: { agent: "worker" },
         brief: "Issue: AUAUST/repo#1",

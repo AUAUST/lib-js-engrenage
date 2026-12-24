@@ -1,4 +1,4 @@
-import type { ClaudeHost, StopGate } from "#metalbrain/claude";
+import type { ClaudeHost } from "#metalbrain/claude";
 
 /**
  * What metalbrain's hooks ask their host, apart from its commands' one as hooks
@@ -9,8 +9,4 @@ export interface HookHost {
    * The answers to the Claude Code hook checks, loaded once a check runs.
    */
   loadClaude(): Promise<ClaudeHost>;
-  /**
-   * Decides whether a gated agent may stop.
-   */
-  readonly stopGate: StopGate;
 }

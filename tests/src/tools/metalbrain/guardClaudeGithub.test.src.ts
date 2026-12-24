@@ -2,8 +2,10 @@ import { describe, expect, test } from "vitest";
 
 import { guardGithub } from "#metalbrain/claude/checks/operations/guardGithub.ts";
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+
+const { claudeHost } = createEngrenageHosts();
 
 test("loads the config of the project holding a shell inside a dependency", async () => {
   const dependency = "node_modules/.pnpm/x/node_modules/@auaust/engrenage";

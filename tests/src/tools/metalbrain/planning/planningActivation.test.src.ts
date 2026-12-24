@@ -126,6 +126,19 @@ describe("GitHub planning activation", () => {
     });
   });
 
+  test("leaves out the planning sheet's rule the project refuses, keeping planning's instructions", async () => {
+    const config = createConfig({
+      planning: true,
+      extensions: [
+        {
+          "@auaust/metalbrain/planning": { "agents.rules": false },
+        },
+      ],
+    });
+
+    expect(await describePlanning(config)).toEqual({ ...on, sheet: false });
+  });
+
   test("follows github.planning over the repository", async () => {
     expect(await describePlanning(createConfig({ planning: true }))).toEqual(
       on,

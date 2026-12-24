@@ -81,6 +81,8 @@ export const mainSharedFiles = freeze([
  * under the same name.
  */
 export const builtInFillers = freeze([
+  "compass",
+  "planning-sheet",
   "word-caps",
   "agent-limits",
   "owners",

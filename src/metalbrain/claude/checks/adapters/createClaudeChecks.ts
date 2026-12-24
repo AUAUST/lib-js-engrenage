@@ -1,14 +1,11 @@
-import type { ClaudeHost, StopGate } from "#metalbrain/claude/ports";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { HostChecks } from "#metalbrain/runtimes";
 
 /**
- * The checks Claude Code's hook events run over `host`, each loading its code
- * when called, `stopGate` answering whether a gated run may stop.
+ * The checks Claude Code's hook events run over `host`, each loading its
+ * code when called.
  */
-export function createClaudeChecks(
-  host: ClaudeHost,
-  stopGate: StopGate,
-): HostChecks {
+export function createClaudeChecks(host: ClaudeHost): HostChecks {
   return {
     async startRun(payload, context) {
       const {
@@ -55,7 +52,7 @@ export function createClaudeChecks(
         gateStop,
       } = await import("#metalbrain/claude/checks/operations/gateStop.ts");
 
-      return gateStop(host, stopGate, payload);
+      return gateStop(host, payload);
     },
   };
 }

@@ -1,7 +1,10 @@
 export {
+  checkProjectAgents,
   createAgentCommitLister,
   createBriefHost,
   createCitationPolicy,
+  createClaudeHost,
+  createCommandHost,
   createReferenceContext,
   hintInstructions,
   isProjectFile,
@@ -22,4 +25,6 @@ export type {
   CommandProject,
   InstructionInputs,
   ProjectSource,
+  SourceAgents,
+  SourceProvider,
 } from "#metalbrain/commands";

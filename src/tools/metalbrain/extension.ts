@@ -3,7 +3,6 @@ import {
   agentRuntimeEntry,
   agentsPackageSource,
   agentsTarget,
-  compassFiller,
   engrenageInstructions,
   instructionEntry,
   recordFiles,
@@ -23,9 +22,9 @@ import type { File } from "#types";
 
 /**
  * Owns the `agents` config key and slots, the `debt` line marker, the instruction
- * and record files, the generated rules, the stats directory, the word caps and
- * the `reference` directive. Syncs and checks agent files, and contributes the
- * `@compass` filler, engrenage's own instructions and metalbrain's lint plugin.
+ * and record files, the generated rules, the stats directory, the word caps
+ * and the `reference` directive. Syncs and checks agent files, and contributes
+ * engrenage's own instructions and metalbrain's lint plugin.
  */
 export default {
   name: "@auaust/metalbrain",
@@ -157,18 +156,6 @@ export default {
       },
     ],
     "agents.instructions": engrenageInstructions,
-    "agents.fillers": [
-      {
-        name: compassFiller,
-        async load() {
-          const {
-            fillCompass,
-          } = await import("#tools/metalbrain/operations/fillCompass.ts");
-
-          return fillCompass;
-        },
-      },
-    ],
     "sync.targets": [
       {
         name: agentsTarget,

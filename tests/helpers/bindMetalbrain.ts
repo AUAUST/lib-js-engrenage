@@ -1,16 +1,13 @@
 import { createMetalbrain } from "#bin/metalbrain";
-import { claudeHost, commandHost } from "#tools/metalbrain";
-import { gateAgentStop } from "#workflows/gate";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 
 /**
- * The `metalbrain` program over engrenage's hosts, as its executable binds it.
+ * The `metalbrain` program over engrenage's projects, as its executable binds it.
  */
 export function bindMetalbrain() {
+  const { provider } = createEngrenageHosts();
+
   return createMetalbrain({
-    loadCommands: () => Promise.resolve(commandHost),
-    hooks: {
-      loadClaude: () => Promise.resolve(claudeHost),
-      stopGate: { checkStop: gateAgentStop },
-    },
+    loadProvider: () => Promise.resolve(provider),
   });
 }

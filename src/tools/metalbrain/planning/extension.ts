@@ -30,18 +30,6 @@ export default {
   },
   contributes: {
     "agents.instructions": planningInstructions,
-    "agents.fillers": [
-      {
-        name: planningSheetRule,
-        async load() {
-          const {
-            loadPlanningSheet,
-          } = await import("#tools/metalbrain/planning/operations/loadPlanningSheet.ts");
-
-          return loadPlanningSheet;
-        },
-      },
-    ],
     "agents.rules": [
       {
         name: planningSheetRule,

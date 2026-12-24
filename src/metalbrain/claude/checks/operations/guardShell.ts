@@ -8,6 +8,7 @@ import {
 import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
+  cwd: string(),
   tool_input: object({
     command: string(),
   }),
@@ -24,12 +25,15 @@ export async function guardShell(
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
+    cwd,
     tool_input: { command },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const binaryTraps = await Promise.all(
-    host.binaryTraps.map((trap) => trap.load()),
-  );
+  const guards = await host.loadGuards(cwd);
+
+  const traps = (await guards.listBinaryTraps?.()) ?? [];
+
+  const binaryTraps = await Promise.all(traps.map((trap) => trap.load()));
 
   const trap = findShellTrap(command, binaryTraps);
 

@@ -2,12 +2,18 @@
 export { createAgentCommitLister } from "#metalbrain/commands/adapters/createAgentCommitLister.ts";
 export { createBriefHost } from "#metalbrain/commands/adapters/createBriefHost.ts";
 export { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
+export { createClaudeHost } from "#metalbrain/commands/adapters/createClaudeHost.ts";
+export { createClaudeProject } from "#metalbrain/commands/adapters/createClaudeProject.ts";
+export { createCommandHost } from "#metalbrain/commands/adapters/createCommandHost.ts";
+export { createCommandProject } from "#metalbrain/commands/adapters/createCommandProject.ts";
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 // @end
 
 // @barrel operations
+export { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
+export { dispatchAgent } from "#metalbrain/commands/operations/dispatchAgent.ts";
 export { hintInstructions } from "#metalbrain/commands/operations/hintInstructions.ts";
 export { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 export { listFeatures } from "#metalbrain/commands/operations/listFeatures.ts";
@@ -18,6 +24,7 @@ export { loadInstructionRegistry } from "#metalbrain/commands/operations/loadIns
 export { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";
 export { loadLoadPlans } from "#metalbrain/commands/operations/loadLoadPlans.ts";
 export { loadMetalbrainFacts } from "#metalbrain/commands/operations/loadMetalbrainFacts.ts";
+export { loadOwnFillers } from "#metalbrain/commands/operations/loadOwnFillers.ts";
 export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";

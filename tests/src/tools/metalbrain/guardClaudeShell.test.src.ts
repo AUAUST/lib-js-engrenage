@@ -1,11 +1,14 @@
 import { expect, test, vi } from "vitest";
 
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
-import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import type { BinaryTrapFinder } from "#metalbrain/runtimes";
+
+const { claudeHost } = createEngrenageHosts();
 
 function guard(command: string, host = claudeHost) {
   return guardToolUse(host, {
+    cwd: process.cwd(),
     tool_name: "Bash",
     tool_input: { command },
   });
@@ -54,7 +57,13 @@ test("denies a trap its host states for its own program", async () => {
   await expect(
     guard("pnpm skiff sail", {
       ...claudeHost,
-      binaryTraps: [createSkiffTrap()],
+      loadGuards: () => {
+        return Promise.resolve({
+          listBinaryTraps: () => {
+            return [createSkiffTrap()];
+          },
+        });
+      },
     }),
   ).resolves.toEqual({ decision: "deny", reason: "skiff needs a harbour" });
 });
@@ -64,7 +73,10 @@ test("loads no trap for a command holding no trap's word", async () => {
 
   await guard(
     "FOO=1 pnpm vitest --timeout=5 src/metalbrain/a.ts ~/.npm skiffs",
-    { ...claudeHost, binaryTraps: [trap] },
+    {
+      ...claudeHost,
+      loadGuards: () => Promise.resolve({ listBinaryTraps: () => [trap] }),
+    },
   );
 
   expect(trap.load).not.toHaveBeenCalled();

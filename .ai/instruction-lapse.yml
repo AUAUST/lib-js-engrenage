@@ -641,3 +641,8 @@ entries:
     happened: deleted a module, then ran engrenage sync, which failed on the stale barrel, though the brief named that trap
     expected: copies kept and barrel edited before the first sync
     created: 2026-12-24T20:07:38Z
+  - id: IL-427553
+    subject: breaking export change without a migration note
+    happened: a worker changed the arguments of two functions 0.32.0 exports and listed it as a plain change in a patch changeset
+    expected: a breaking entry with its migration, checked against the last release
+    created: 2026-12-24T20:29:45Z

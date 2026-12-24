@@ -19,6 +19,6 @@ export type {
   ClaudeProject,
   HookDefinition,
   HookEvent,
-  StopGate,
+  HookGuards,
   SubagentCacheTtl,
 } from "#metalbrain/claude";

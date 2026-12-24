@@ -24,22 +24,16 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 // @end
 
 // @barrel adapters
-export { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
-export { commandHost } from "#tools/metalbrain/adapters/commandHost.ts";
-export { createClaudeProject } from "#tools/metalbrain/adapters/createClaudeProject.ts";
-export { createCommandProject } from "#tools/metalbrain/adapters/createCommandProject.ts";
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { lintPlugin } from "#tools/metalbrain/adapters/lintPlugin.ts";
 // @end
 
 // @barrel operations
-export { checkProjectAgents } from "#tools/metalbrain/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
-export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
-export { fillCompass } from "#tools/metalbrain/operations/fillCompass.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";

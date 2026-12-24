@@ -11,6 +11,7 @@ import {
   loadPlanningHost,
 } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
@@ -122,4 +123,44 @@ test("names a host's directives among the known ones, refusing metalbrain's own"
       },
     }),
   ).rejects.toThrow("@owners");
+});
+
+test("fills the Compass and the planning sheet itself, the sheet's directive known only with planning", async () => {
+  async function loadRenderer(options: string) {
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": `export default ${options};`,
+    });
+
+    const source = createProjectSource(
+      await loadConfig(project.root, { reporter: createTestReporter() }),
+    );
+
+    return loadFragmentRenderer({
+      ...source,
+      host: {},
+    });
+  }
+
+  const unset = await loadRenderer("{ github: { planning: false } }");
+
+  await expect(
+    unset.render("<!-- @compass -->\n<!-- @end -->", "note.md"),
+  ).resolves.toContain(
+    "set it as `agents.compass` in the engrenage config, then run `pnpm engrenage sync`",
+  );
+
+  const sheet = "<!-- @planning-sheet -->\n<!-- @end -->";
+
+  await expect(unset.render(sheet, "note.md")).rejects.toThrow(/compass/u);
+
+  const set = await loadRenderer(
+    '{ agents: { compass: "Sells boats." }, github: { planning: true } }',
+  );
+
+  await expect(
+    set.render("<!-- @compass -->\n<!-- @end -->", "note.md"),
+  ).resolves.toContain("Sells boats.");
+
+  await expect(set.render(sheet, "note.md")).resolves.toContain("Repositories");
 });

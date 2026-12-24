@@ -2,22 +2,23 @@ import { object, string } from "valibot";
 
 import { ShellSyntaxError } from "#foundation/shell";
 import { validateHookPayload, type HookVerdict } from "#metalbrain/runtimes";
-import type { ClaudeHost } from "#metalbrain/claude/ports";
+import type { ClaudeHost, HookGuards } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
+  cwd: string(),
   tool_input: object({
     command: string(),
   }),
 });
 
 async function findDenial(
-  host: ClaudeHost,
+  { findGateBypass }: HookGuards,
   command: string,
 ): Promise<string | undefined> {
   let bypass;
 
   try {
-    bypass = await host.findGateBypass(command);
+    bypass = await findGateBypass?.(command);
   } catch (error) {
     if (!(error instanceof ShellSyntaxError)) {
       throw error;
@@ -40,10 +41,11 @@ export async function guardGit(
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
+    cwd,
     tool_input: { command },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const reason = await findDenial(host, command);
+  const reason = await findDenial(await host.loadGuards(cwd), command);
 
   return reason === undefined ? undefined : { decision: "deny", reason };
 }

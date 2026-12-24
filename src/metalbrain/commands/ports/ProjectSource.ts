@@ -1,11 +1,13 @@
 import type { Reporter } from "@auaust/extendo/reports";
 
+import type { HookGuards } from "#metalbrain/claude";
+import type { SourceAgents } from "#metalbrain/commands/types";
 import type { HostFunctions } from "#metalbrain/config";
 import type { MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { ContributedInstruction } from "#metalbrain/instructions";
 import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
-import type { AgentRuntime, ResolvedAgents } from "#metalbrain/runtimes";
+import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Directory, Globs } from "#types";
 
 /**
@@ -30,6 +32,15 @@ export interface ProjectSource {
    */
   flushWrites(): Promise<void>;
   /**
+   * Formats the pending writes, applies them and reports them.
+   */
+  settleWrites(): Promise<void>;
+  /**
+   * Renders the agent files from their sources, writing those it changes. Without
+   * it, `agents hints` fails.
+   */
+  renderInstructions?(): Promise<void>;
+  /**
    * Where answers report what they skip or warn of.
    */
   readonly reporter: Reporter;
@@ -42,13 +53,18 @@ export interface ProjectSource {
    */
   readonly textPackage: MetalbrainPackage;
   /**
-   * The answers only the program hosting metalbrain can give.
+   * The answers only the program hosting metalbrain can give, its hooks' guards
+   * coming from `SourceProvider`.
    */
-  readonly host: HostFunctions;
+  readonly host: Omit<HostFunctions, keyof HookGuards>;
+  /**
+   * Where the project sets the agent option `name`, as messages say it.
+   */
+  describeOption(name: keyof SourceAgents): string;
   /**
    * The options on agents, their defaults applied.
    */
-  loadAgents(): Promise<ResolvedAgents>;
+  loadAgents(): Promise<SourceAgents>;
   /**
    * The options on GitHub, their defaults applied; `repository`, as `owner/repo`,
    * is the one at `root`, `undefined` when nothing states it, and `owners` are

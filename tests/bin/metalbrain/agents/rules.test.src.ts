@@ -8,9 +8,11 @@ import { defineProperty, ownDescriptor } from "@auaust/toolkit/object";
 import { createRules } from "#bin/metalbrain/agents/rules";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
-import { commandHost } from "#tools/metalbrain";
+
+const { commandHost } = createEngrenageHosts();
 
 const rules = createRules(commandHost);
 

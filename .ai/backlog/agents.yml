@@ -65,7 +65,7 @@ entries:
   - id: BL-f067b2
     title: Dispatch and resume checks read the wrong names
     sites:
-      - src/tools/metalbrain/operations/dispatchAgent.ts:40
+      - src/metalbrain/commands/operations/dispatchAgent.ts:40
       - src/metalbrain/runtimes/operations/checkAgentResume.ts:30
     why: briefs are checked against the caller's contract names, not the target checkout's; a recipient that is no agent id resolves by role name, so other names escape the resume limit.
     want: the target's contract names; recipients resolved to agent ids.

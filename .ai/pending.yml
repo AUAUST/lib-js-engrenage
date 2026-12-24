@@ -29,3 +29,9 @@ entries:
     why: "waits on #1381, #1373, #1382 and #1380"
     owner: "#1371"
     created: 2026-12-24T20:19:23Z
+  - id: PD-6c1415
+    subject: extensions key of engrenage's own instructions
+    what: Have a consultant settle the extensions key of engrenage's own instructions
+    why: "must be settled before #1382 starts"
+    owner: "#1382"
+    created: 2026-12-24T20:32:13Z

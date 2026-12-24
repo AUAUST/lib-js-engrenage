@@ -18,9 +18,11 @@ import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { parseIssue } from "#tests/helpers/parseIssue.ts";
-import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+
+const { claudeHost } = createEngrenageHosts();
 
 const usage = {
   input_tokens: 2,

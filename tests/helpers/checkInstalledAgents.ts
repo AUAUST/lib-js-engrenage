@@ -1,7 +1,8 @@
 import type { ExecutableAnswer } from "@auaust/extendo/executables";
 
+import { checkProjectAgents } from "#metalbrain/commands";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
-import { checkProjectAgents } from "#tools/metalbrain/operations/checkProjectAgents.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -12,5 +13,7 @@ export async function checkInstalledAgents(
   config: LoadedConfig,
   answer?: ExecutableAnswer,
 ) {
-  return withClaudeVersion(() => checkProjectAgents(config), answer);
+  return withClaudeVersion(() => {
+    return checkProjectAgents(createProjectSource(config));
+  }, answer);
 }

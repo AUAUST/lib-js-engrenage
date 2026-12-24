@@ -1,6 +1,6 @@
 import type { ReferenceContext } from "#foundation/references";
 import type { ClaudeProject } from "#metalbrain/claude/ports/ClaudeProject.ts";
-import type { BinaryTrap } from "#metalbrain/runtimes";
+import type { HookGuards } from "#metalbrain/claude/ports/HookGuards.ts";
 import type { Directory } from "#types";
 
 /**
@@ -9,16 +9,10 @@ import type { Directory } from "#types";
  */
 export interface ClaudeHost {
   /**
-   * The part of a shell command skipping the commit gate, or `undefined`.
-   *
-   * @throws {ShellSyntaxError} When the command is not valid shell.
+   * The guards the host gives the project holding `directory`, which may
+   * lie in a dependency.
    */
-  findGateBypass(command: string): Promise<string | undefined>;
-  /**
-   * The shell traps of the host's own binaries, their words read on every
-   * shell command.
-   */
-  readonly binaryTraps: readonly BinaryTrap[];
+  loadGuards(directory: Directory): Promise<HookGuards>;
   /**
    * The context issue references resolve in at `root`.
    */

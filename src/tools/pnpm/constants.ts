@@ -60,21 +60,6 @@ export const invocationDirectoryVariable = "INIT_CWD";
  */
 export const scriptDirectoryVariable = "PNPM_SCRIPT_SRC_DIR";
 
-// @debt observed from pnpm 12 runs, not from a documented list of what pnpm sets for the binaries it runs
-/**
- * What pnpm adds to the environment of a binary it runs: variable prefixes,
- * variable names, and the path segments of its `PATH` entries.
- */
-export const pnpmRunVariables = freeze({
-  prefixes: ["npm_", "pnpm_"],
-  names: [
-    invocationDirectoryVariable,
-    "PNPM_PACKAGE_NAME",
-    scriptDirectoryVariable,
-  ],
-  binaries: ["node_modules", ".bin"],
-} as const);
-
 /**
  * State file recording the local checkouts linked in place of installed packages.
  */

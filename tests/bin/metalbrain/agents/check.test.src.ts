@@ -2,9 +2,11 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
-import { commandHost } from "#tools/metalbrain";
+
+const { commandHost } = createEngrenageHosts();
 
 const agents = createAgents(commandHost);
 

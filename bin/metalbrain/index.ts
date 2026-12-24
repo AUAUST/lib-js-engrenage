@@ -1,45 +1,60 @@
 import {
   command,
+  getRunContext,
   type CommandDeclaration,
   type RunFailure,
 } from "@auaust/extendo";
 
 import { createHook, hookCommand } from "#bin/metalbrain/hook";
-import type { CommandHost, HookHost } from "#metalbrain/commands";
+import type { SourceProvider } from "#metalbrain/commands";
 
 const programName = "metalbrain";
 
 async function loadBuiltins(
-  loadCommands: () => Promise<CommandHost>,
+  loadProvider: () => Promise<SourceProvider>,
 ): Promise<readonly CommandDeclaration[]> {
-  const [{ listBuiltins }, host] = await Promise.all([
-    import("#bin/metalbrain/builtins.ts"),
-    loadCommands(),
-  ]);
+  const [{ listBuiltins }, { createCommandHost }, provider] = await Promise.all(
+    [
+      import("#bin/metalbrain/builtins.ts"),
+      import("#metalbrain/commands/adapters/createCommandHost.ts"),
+      loadProvider(),
+    ],
+  );
 
-  return listBuiltins(host);
+  return listBuiltins(
+    createCommandHost(provider, () => {
+      return getRunContext().reporter;
+    }),
+  );
 }
 
 /**
- * Declares metalbrain's program, whose commands and hooks each ask their host
- * only once they run.
+ * Declares metalbrain's program, whose commands and hooks each ask `loadProvider`
+ * for the project only once they run.
  *
  * @effectful
  */
 export function createMetalbrain({
-  loadCommands,
-  hooks,
+  loadProvider,
 }: {
-  loadCommands(): Promise<CommandHost>;
-  hooks: HookHost;
+  loadProvider(): Promise<SourceProvider>;
 }): CommandDeclaration {
   return command({
     name: programName,
     description: "Run agent tooling: dispatch, planning, GitHub metadata, records and hooks.",
     subcommands: [
-      createHook(hooks),
+      createHook({
+        async loadClaude() {
+          const [{ createClaudeHost }, provider] = await Promise.all([
+            import("#metalbrain/commands/adapters/createClaudeHost.ts"),
+            loadProvider(),
+          ]);
+
+          return createClaudeHost(provider);
+        },
+      }),
       () => {
-        return loadBuiltins(loadCommands);
+        return loadBuiltins(loadProvider);
       },
     ],
   });

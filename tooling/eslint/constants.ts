@@ -150,6 +150,8 @@ export const boundaries: readonly {
     name: "metalbrain/commands",
     directories: ["src/metalbrain/commands"],
     imports: [
+      "#foundation/blocks",
+      "#foundation/modules",
       "#foundation/references",
       "#metalbrain/claude",
       "#metalbrain/config",
@@ -157,6 +159,7 @@ export const boundaries: readonly {
       "#metalbrain/facts",
       "#metalbrain/files",
       "#metalbrain/git",
+      "#metalbrain/hooks",
       "#metalbrain/instructions",
       "#metalbrain/planning",
       "#metalbrain/records",

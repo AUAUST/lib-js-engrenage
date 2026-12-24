@@ -34,17 +34,6 @@ export const agentsTarget = "agents";
 export const wordCapsFile = `${metalbrainStateDirectory}/${wordCapsFileName}` satisfies File;
 
 /**
- * Filler of each `@compass` marker: the project's `agents.compass`, or a
- * request to write one.
- */
-export const compassFiller = "compass";
-
-/**
- * Text filling the Compass block when the config sets no `agents.compass`.
- */
-export const missingCompass = "The project states no Compass yet. In the main session, before acting on the first request, draft with the user a paragraph stating what the project does, set it as `agents.compass` in the engrenage config, then run `pnpm engrenage sync`.";
-
-/**
  * Command applying a changed option to the project's instruction files.
  */
 export const syncCommand = "engrenage sync";

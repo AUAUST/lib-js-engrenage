@@ -1,4 +1,6 @@
 import type { BlockFillers } from "#foundation/blocks";
+import type { HookGuards } from "#metalbrain/claude";
+import type { SourceComment } from "#metalbrain/debt";
 import type {
   DirectoryDescription,
   GeneratedRule,
@@ -17,7 +19,17 @@ interface HostRuleGenerator {
 /**
  * The answers only the program hosting metalbrain can give, each optional.
  */
-export interface HostFunctions {
+export interface HostFunctions extends HookGuards {
+  /**
+   * The comments of the project's handwritten sources. Without it, `debt`
+   * fails, naming it.
+   */
+  listComments?(): readonly SourceComment[] | Promise<readonly SourceComment[]>;
+  /**
+   * The lint reports of an edited `file`, an absolute path, no fix settles, or
+   * `undefined`. Without it, there is none.
+   */
+  lintEdit?(file: File): string | undefined | Promise<string | undefined>;
   /**
    * `content` formatted as the project's `file` is. Without it, content is
    * written as it is.

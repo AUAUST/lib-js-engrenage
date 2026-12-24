@@ -10,28 +10,18 @@ await launch(async () => {
     const { createMetalbrain, reportFailure } = await import("#bin/metalbrain");
 
     const root = createMetalbrain({
-      async loadCommands() {
+      async loadProvider() {
         const {
-          commandHost,
-        } = await import("#tools/metalbrain/adapters/commandHost.ts");
+          createSourceProvider,
+        } = await import("#tools/metalbrain/adapters/createSourceProvider.ts");
 
-        return commandHost;
-      },
-      hooks: {
-        async loadClaude() {
-          const {
-            claudeHost,
-          } = await import("#tools/metalbrain/adapters/claudeHost.ts");
-
-          return claudeHost;
-        },
-        stopGate: {
+        return createSourceProvider({
           async checkStop(directory, run) {
             const { gateAgentStop } = await import("#workflows/gate");
 
             return gateAgentStop(directory, run);
           },
-        },
+        });
       },
     });
 

@@ -7,11 +7,13 @@ import { parse } from "yaml";
 import { createBacklog } from "#bin/metalbrain/backlog";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { commandHost } from "#tools/metalbrain";
+
+const { commandHost } = createEngrenageHosts();
 
 const backlog = createBacklog(commandHost);
 

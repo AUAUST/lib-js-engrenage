@@ -1,3 +1,5 @@
+import { freeze } from "@auaust/toolkit/object";
+
 import type { AgentTokens } from "#metalbrain/runtimes/types";
 import type { File } from "#types";
 
@@ -120,3 +122,14 @@ export const skillFrontmatterKeys = ["name", "description"] as const;
  * progress figures.
  */
 export const agentProgressNote = "Progress: each issue a local commit closes (`Closes`) or advances (`Towards`) goes to the latest run briefed on it that started before the commit's author date, a commit its dispatcher made after it included; a stalled run passed its first thoroughness warning with none.";
+
+// @debt observed from pnpm 12 runs, not from a documented list of what pnpm sets for the binaries it runs
+/**
+ * What pnpm adds to the environment of a binary it runs: variable prefixes,
+ * variable names, and the path segments of its `PATH` entries.
+ */
+export const pnpmRunVariables = freeze({
+  prefixes: ["npm_", "pnpm_"],
+  names: ["INIT_CWD", "PNPM_PACKAGE_NAME", "PNPM_SCRIPT_SRC_DIR"],
+  binaries: ["node_modules", ".bin"],
+} as const);

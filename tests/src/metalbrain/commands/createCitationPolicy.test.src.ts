@@ -1,11 +1,15 @@
 import { homedir } from "node:os";
 
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { createCitationPolicy } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { workflowTimeout } from "#tests/constants.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+
+// @debt fixed budget for cold module loading under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 async function createPolicy(citations = "{}") {
   const { project, git } = await createGitRepository(

@@ -6,8 +6,10 @@ import { checkIssue } from "#metalbrain/planning/issues/contract/operations/chec
 import { checkDraftFile } from "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+
+const { claudeHost } = createEngrenageHosts();
 
 vi.mock("#metalbrain/planning/issues/contract/operations/checkIssue.ts", () => {
   return {

@@ -11,9 +11,11 @@ import { findRecordViolations } from "#metalbrain/records";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
-import { commandHost } from "#tools/metalbrain";
+
+const { commandHost } = createEngrenageHosts();
 
 const frictionLog = defineLogGroup(commandHost, {
   name: "friction",

@@ -1,5 +1,6 @@
+import { checkProjectAgents } from "#metalbrain/commands";
 import { formatAgentCheck, type AgentCheckFinding } from "#metalbrain/runtimes";
-import { checkProjectAgents } from "#tools/metalbrain/operations/checkProjectAgents.ts";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 const levels = {
@@ -15,7 +16,7 @@ const levels = {
  * config's reporter, warning on those needing action.
  */
 export async function reportAgentChecks(config: LoadedConfig) {
-  const findings = await checkProjectAgents(config);
+  const findings = await checkProjectAgents(createProjectSource(config));
 
   const { reporter } = config.context;
 

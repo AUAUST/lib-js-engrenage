@@ -301,6 +301,7 @@ taps:
   - {id: FR-10397a, at: 2026-12-24T20:07:47Z, note: "also when deleting a module: the old barrel line fails sync at load"}
   - {id: FR-98ed18, at: 2026-12-24T20:19:32Z, note: unquoted glob or = argument in zsh}
   - {id: FR-98ed18, at: 2026-12-24T20:27:15Z, note: "unquoted ===== as an echo separator, and --include=*.ts"}
+  - {id: FR-98ed18, at: 2026-12-24T20:31:51Z, note: zsh unquoted glob in grep options}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

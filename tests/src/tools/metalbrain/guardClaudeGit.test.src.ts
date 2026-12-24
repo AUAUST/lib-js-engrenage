@@ -1,10 +1,13 @@
 import { expect, test } from "vitest";
 
 import { guardGit } from "#metalbrain/claude/checks/operations/guardGit.ts";
-import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
+import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+
+const { claudeHost } = createEngrenageHosts();
 
 function guard(command: string) {
   return guardGit(claudeHost, {
+    cwd: process.cwd(),
     tool_input: { command },
   });
 }

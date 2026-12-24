@@ -8,7 +8,7 @@ import type { HookHost } from "#metalbrain/commands";
 import type { HostCheck, HostChecks } from "#metalbrain/runtimes";
 
 async function loadHostCheck(
-  { loadClaude, stopGate }: HookHost,
+  { loadClaude }: HookHost,
   check: keyof HostChecks,
 ): Promise<HostCheck> {
   const [
@@ -16,7 +16,7 @@ async function loadHostCheck(
     claude,
   ] = await Promise.all([import("#metalbrain/claude/checks"), loadClaude()]);
 
-  return createClaudeChecks(claude, stopGate)[check];
+  return createClaudeChecks(claude)[check];
 }
 
 export default async function (

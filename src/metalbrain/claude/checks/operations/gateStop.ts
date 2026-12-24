@@ -7,7 +7,7 @@ import {
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import type { ClaudeHost, StopGate } from "#metalbrain/claude/ports";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 import type { Directory } from "#types";
 
 const payloadSchema = looseObject({
@@ -32,12 +32,11 @@ async function isGatedAgent(
 }
 
 /**
- * Stop and SubagentStop from a gated agent's frontmatter: refuses a stop
- * `stopGate` refuses. A main session stops freely unless it runs a gated agent.
+ * Stop and SubagentStop from a gated agent's frontmatter: refuses a stop its
+ * host refuses. A main session stops freely unless it runs a gated agent.
  */
 export async function gateStop(
   host: ClaudeHost,
-  stopGate: StopGate,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -56,7 +55,9 @@ export async function gateStop(
     return;
   }
 
-  const reason = await stopGate.checkStop(directory, {
+  const { checkStop } = await host.loadGuards(directory);
+
+  const reason = await checkStop?.(directory, {
     runtime: "claude",
     session,
     agent: agent ?? mainAgent,

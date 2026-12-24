@@ -1,19 +1,18 @@
 import { map } from "@auaust/toolkit/array";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
+import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 import { checkAgents, type AgentCheckFinding } from "#metalbrain/runtimes";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
-import type { LoadedConfig } from "#project/config";
+import type { ProjectSource } from "#metalbrain/commands/ports";
+import type { File } from "#types";
 
 /**
  * What metalbrain finds in the integration of the project's preferred agents,
  * after each one `agents.claudeSettings` leaves without hook synchronization.
  */
 export async function checkProjectAgents(
-  config: LoadedConfig,
+  source: ProjectSource,
 ): Promise<readonly AgentCheckFinding[]> {
-  const { claudeSettings, preferred = [] } = await config.resolve("agents");
+  const { claudeSettings, preferred = [] } = await source.loadAgents();
 
   const disabled = claudeSettings === false ? preferred : [];
 
@@ -22,12 +21,14 @@ export async function checkProjectAgents(
       return {
         agent,
         status: "disabled",
-        message: `${agent} hook synchronization is disabled in engrenage config`,
+        message: `${agent} hook synchronization is disabled by ${source.describeOption("claudeSettings")}`,
       };
     }),
     ...(await checkAgents({
-      ...(await loadInstructionInputs(createProjectSource(config))),
-      format: await loadInstructionFormatter(config),
+      ...(await loadInstructionInputs(source)),
+      async format(content: string, file: File) {
+        return (await source.host.format?.(content, file)) ?? content;
+      },
     })),
   ];
 }

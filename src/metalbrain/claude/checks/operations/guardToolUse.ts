@@ -5,16 +5,17 @@ import {
   trappedPrograms,
 } from "#metalbrain/runtimes/constants";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
-import type { HookVerdict } from "#metalbrain/runtimes";
+import type { BinaryTrap, HookVerdict } from "#metalbrain/runtimes";
 
 const payloadSchema = looseObject({
+  cwd: string(),
   tool_name: string(),
   tool_input: looseObject({
     command: optional(string()),
   }),
 });
 
-function holdsTrapWord({ binaryTraps }: ClaudeHost, command: string) {
+function holdsTrapWord(binaryTraps: readonly BinaryTrap[], command: string) {
   const words = [
     ...trappedPrograms,
     ...binaryTraps.flatMap((trap) => trap.words),
@@ -33,7 +34,7 @@ function holdsTrapWord({ binaryTraps }: ClaudeHost, command: string) {
 async function guardBash(
   host: ClaudeHost,
   payload: unknown,
-  command: string,
+  { cwd, command }: { readonly cwd: string; readonly command: string },
 ): Promise<HookVerdict | undefined> {
   if (/\bgit\b/.test(command)) {
     const {
@@ -47,7 +48,9 @@ async function guardBash(
     }
   }
 
-  if (holdsTrapWord(host, command)) {
+  const { listBinaryTraps } = await host.loadGuards(cwd);
+
+  if (holdsTrapWord((await listBinaryTraps?.()) ?? [], command)) {
     const {
       guardShell,
     } = await import("#metalbrain/claude/checks/operations/guardShell.ts");
@@ -80,12 +83,13 @@ export async function guardToolUse(
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
+    cwd,
     tool_name: tool,
     tool_input: { command = "" },
   } = parse(payloadSchema, payload);
 
   if (tool === "Bash") {
-    return guardBash(host, payload, command);
+    return guardBash(host, payload, { cwd, command });
   }
 
   if (tool === "Agent" || tool === "Task") {
