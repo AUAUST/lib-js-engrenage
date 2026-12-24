@@ -42,7 +42,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 ├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
 │  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
-│  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice and the recording of runs, over a host answering facts, each loaded only when called.
+│  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice, the recording of runs and the choice of the stops gated, over a host answering facts and gating stops, each loaded only when called.
 │  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
@@ -55,12 +55,13 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
-│  ├─ planning*{issues/{api contract drafts host reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, whether a brief's issues and drafts are ready, and the namespace reading, checking and writing issues.
-│  │  ├─ issues/  host < api < contract < reads < writes < drafts  GitHub issues: what planning needs from its host, API access, the issue contract, issue reads, direct writes and local drafts.
+│  ├─ planning*{issues/{api contract drafts host labels reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, whether a brief's issues and drafts are ready, and the namespace reading, checking and writing issues.
+│  │  ├─ issues/  host < api < labels < contract < reads < writes < drafts  GitHub issues: what planning needs from its host, API access, repository labels, the issue contract, issue reads, direct writes and local drafts.
 │  │  │  ├─ api  Reach GitHub's API: token, repositories and requests.
 │  │  │  ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.
 │  │  │  ├─ drafts  Read, check and publish local issue drafts.
 │  │  │  ├─ host  What planning needs from its host: the workspace, planning options, word caps, cache directory, reporter, and the ports reading Git and settling writes.
+│  │  │  ├─ labels  Compare a repository's labels with the declared ones, sync them and prune the undeclared ones.
 │  │  │  ├─ reads  Read issues of registered repositories: the local cache, its freshness, gists, sections and searches.
 │  │  │  └─ writes  Write issues of registered repositories outside drafts: comments and closing.
 │  │  └─ options  Declare the options planning acts on: whether it runs, the registered repositories and the issue contract's names.
@@ -99,7 +100,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
 │  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.
-│  ├─ github*  Generate GitHub repository workflows; holds the GitHub issue namespace.
+│  ├─ github*  Own the `github` config section, generate GitHub repository workflows and answer planning's Git reads.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{claude* planning}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.

@@ -5,7 +5,7 @@ export { checkProject } from "#workflows/gate/operations/checkProject.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
 export { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";
-export { gateClaudeStop } from "#workflows/gate/operations/gateClaudeStop.ts";
+export { gateAgentStop } from "#workflows/gate/operations/gateAgentStop.ts";
 export { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
 export { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 export { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";

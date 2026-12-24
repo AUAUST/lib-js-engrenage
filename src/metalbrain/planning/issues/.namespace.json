@@ -1,4 +1,4 @@
 {
-  "purpose": "GitHub issues: what planning needs from its host, API access, the issue contract, issue reads, direct writes and local drafts.",
-  "layers": ["host", "api", "contract", "reads", "writes", "drafts"]
+  "purpose": "GitHub issues: what planning needs from its host, API access, repository labels, the issue contract, issue reads, direct writes and local drafts.",
+  "layers": ["host", "api", "labels", "contract", "reads", "writes", "drafts"]
 }

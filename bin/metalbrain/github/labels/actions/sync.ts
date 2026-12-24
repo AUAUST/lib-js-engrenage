@@ -1,9 +1,8 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { createGithubClient } from "#metalbrain/planning";
+import { createGithubClient, syncLabels } from "#metalbrain/planning";
 import { settleChanges } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
-import { syncLabels } from "#tools/github";
 import { loadPlanningHost } from "#tools/metalbrain";
 
 export default async function ({ check }: { check: boolean }): Promise<void> {
@@ -11,12 +10,14 @@ export default async function ({ check }: { check: boolean }): Promise<void> {
 
   const config = await loadRunConfig();
 
+  const { labels } = await config.resolve("github");
+
   const host = await loadPlanningHost(config);
 
   const {
     diff: { create, update, extra },
     refreshed,
-  } = await syncLabels(config, host, await createGithubClient(), { check });
+  } = await syncLabels(host, await createGithubClient(), labels, { check });
 
   if (check) {
     for (const { name } of create) {

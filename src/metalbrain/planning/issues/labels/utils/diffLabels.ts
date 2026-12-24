@@ -1,15 +1,15 @@
 import { entries, keys } from "@auaust/toolkit/object";
 
-import type { RepositoryLabel } from "#metalbrain/planning";
+import type { RepositoryLabel } from "#metalbrain/planning/issues/api";
 import type {
-  Label,
+  DeclaredLabel,
   LabelDiff,
   LabelUpdate,
   NamedLabel,
-} from "#tools/github/types";
+} from "#metalbrain/planning/issues/labels/types";
 
 export function diffLabels(
-  desired: Readonly<Record<string, Label>>,
+  desired: Readonly<Record<string, DeclaredLabel>>,
   existing: readonly Pick<RepositoryLabel, "name" | "description" | "color">[],
 ): LabelDiff {
   const byName = new Map(

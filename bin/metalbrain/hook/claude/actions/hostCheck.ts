@@ -10,18 +10,20 @@ import type { HostCheck, HostChecks } from "#metalbrain/runtimes";
 
 // @debt engrenage's stop gate and host answers are bound in metalbrain's hook runner, because the gate runs in workflows/gate above tools/metalbrain's adapter; a host the executable binds would keep the runner host-agnostic
 async function loadHostCheck(check: keyof HostChecks): Promise<HostCheck> {
-  if (check === "gateStop") {
-    const { gateClaudeStop } = await import("#workflows/gate");
-
-    return gateClaudeStop;
-  }
-
   const [{ createClaudeChecks }, { claudeHost }] = await Promise.all([
     import("#metalbrain/claude/checks"),
     import("#tools/metalbrain/adapters/claudeHost.ts"),
   ]);
 
-  return createClaudeChecks(claudeHost)[check];
+  const checks = createClaudeChecks(claudeHost, {
+    async checkStop(directory, run) {
+      const { gateAgentStop } = await import("#workflows/gate");
+
+      return gateAgentStop(directory, run);
+    },
+  });
+
+  return checks[check];
 }
 
 export default async function (

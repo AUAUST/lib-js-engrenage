@@ -163,6 +163,8 @@
     "#metalbrain/planning/issues/host",
     "#metalbrain/planning/issues/host/ports",
     "#metalbrain/planning/issues/host/types",
+    "#metalbrain/planning/issues/labels",
+    "#metalbrain/planning/issues/labels/types",
     "#metalbrain/planning/issues/reads",
     "#metalbrain/planning/issues/reads/apis",
     "#metalbrain/planning/issues/reads/constants",

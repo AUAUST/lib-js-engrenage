@@ -1,17 +1,20 @@
-import { fetchLabelDiff } from "#tools/github/operations/fetchLabelDiff.ts";
-import { refreshGithubSnapshot } from "#tools/github/operations/refreshGithubSnapshot.ts";
-import type { GithubClient, PlanningHost } from "#metalbrain/planning";
-import type { LoadedConfig } from "#project/config";
+import {
+  refreshGithubSnapshot,
+  type GithubClient,
+} from "#metalbrain/planning/issues/api";
+import { fetchLabelDiff } from "#metalbrain/planning/issues/labels/operations/fetchLabelDiff.ts";
+import type { PlanningHost } from "#metalbrain/planning/issues/host";
+import type { DeclaredLabel } from "#metalbrain/planning/issues/labels/types";
 
 export async function pruneLabels(
-  config: LoadedConfig,
   host: PlanningHost,
   client: GithubClient,
+  declared: Readonly<Record<string, DeclaredLabel>>,
 ): Promise<{
   readonly deleted: readonly string[];
   readonly refreshed: boolean;
 }> {
-  const { route, diff } = await fetchLabelDiff(config, client);
+  const { route, diff } = await fetchLabelDiff(host, client, declared);
 
   if (diff.extra.length === 0) {
     return { deleted: diff.extra, refreshed: false };

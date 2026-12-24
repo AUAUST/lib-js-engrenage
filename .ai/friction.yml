@@ -2475,3 +2475,8 @@ entries:
     tried: running init in a scratch project against a copy of the source
     stopped: the new config imports dist; got past by building, packing and unpacking it with linked dependencies and a stand-in pnpm
     created: 2026-12-24T02:35:30Z
+  - id: FR-eb4aa9
+    subject: shell guard on zsh word splitting
+    tried: "`${=c}` to split a variable in an inline loop"
+    stopped: 'hook parses commands as POSIX: "invalid parameter name"; moved the loop to a script run by bash'
+    created: 2026-12-24T03:39:34Z

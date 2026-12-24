@@ -6,29 +6,30 @@ import {
   resolveCurrentRepository,
   splitRepository,
   type GithubClient,
-} from "#metalbrain/planning";
-import { gitReader } from "#tools/github/adapters/gitReader.ts";
-import { diffLabels } from "#tools/github/utils/diffLabels.ts";
-import type { LoadedConfig } from "#project/config";
-import type { LabelDiff } from "#tools/github/types";
+} from "#metalbrain/planning/issues/api";
+import { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.ts";
+import type { PlanningHost } from "#metalbrain/planning/issues/host";
+import type {
+  DeclaredLabel,
+  LabelDiff,
+} from "#metalbrain/planning/issues/labels/types";
 
 export async function fetchLabelDiff(
-  config: LoadedConfig,
+  { git, workspace }: PlanningHost,
   client: GithubClient,
+  declared: Readonly<Record<string, DeclaredLabel>>,
 ): Promise<{
   readonly route: { readonly owner: string; readonly repo: string };
   readonly diff: LabelDiff;
 }> {
-  const { labels } = await config.resolve("github");
-
-  if (keys(labels).length === 0) {
+  if (keys(declared).length === 0) {
     throw new Error(
       "github.labels is empty: declare the repository's labels first",
     );
   }
 
   const repository = requireCurrentRepository(
-    await resolveCurrentRepository(gitReader, config.context.root),
+    await resolveCurrentRepository(git, workspace.root),
     "Reading labels",
   );
 
@@ -36,6 +37,6 @@ export async function fetchLabelDiff(
 
   return {
     route: splitRepository(repository),
-    diff: diffLabels(labels, existing),
+    diff: diffLabels(declared, existing),
   };
 }

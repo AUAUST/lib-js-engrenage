@@ -7,9 +7,8 @@ import {
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import { loadValidatedConfig, type LoadedConfig } from "#project/config";
-import { loadInstructionRegistry } from "#tools/metalbrain";
-import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
+import type { ClaudeHost, StopGate } from "#metalbrain/claude/ports";
+import type { Directory } from "#types";
 
 const payloadSchema = looseObject({
   session_id: string(),
@@ -19,12 +18,13 @@ const payloadSchema = looseObject({
 });
 
 async function isGatedAgent(
-  config: LoadedConfig,
+  host: ClaudeHost,
+  directory: Directory,
   name: string,
 ): Promise<boolean> {
-  const definitions = getAgentDefinitions(
-    await loadInstructionRegistry(config),
-  );
+  const project = await host.loadProject(directory);
+
+  const definitions = getAgentDefinitions(await project.loadInstructions());
 
   return definitions.some(({ entry }) => {
     return entry.name === name && entry.gate === true;
@@ -32,11 +32,12 @@ async function isGatedAgent(
 }
 
 /**
- * Stop and SubagentStop from a gated agent's frontmatter: refuses the agent's
- * first stop on a tree failing the worktree gate. A main session stops freely
- * unless it runs a gated agent.
+ * Stop and SubagentStop from a gated agent's frontmatter: refuses a stop
+ * `stopGate` refuses. A main session stops freely unless it runs a gated agent.
  */
-export async function gateClaudeStop(
+export async function gateStop(
+  host: ClaudeHost,
+  stopGate: StopGate,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -46,21 +47,16 @@ export async function gateClaudeStop(
     cwd,
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  if (agent === undefined && role === undefined) {
-    return;
-  }
-
-  const config = await loadValidatedConfig(resolveHookDirectory(cwd));
+  const directory = resolveHookDirectory(cwd);
 
   if (
     agent === undefined &&
-    role !== undefined &&
-    !(await isGatedAgent(config, role))
+    (role === undefined || !(await isGatedAgent(host, directory, role)))
   ) {
     return;
   }
 
-  const reason = await checkAgentStop(config, {
+  const reason = await stopGate.checkStop(directory, {
     runtime: "claude",
     session,
     agent: agent ?? mainAgent,

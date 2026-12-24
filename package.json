@@ -205,6 +205,8 @@
     "#metalbrain/planning/issues/host": "./src/metalbrain/planning/issues/host/index.ts",
     "#metalbrain/planning/issues/host/ports": "./src/metalbrain/planning/issues/host/ports/index.ts",
     "#metalbrain/planning/issues/host/types": "./src/metalbrain/planning/issues/host/types/index.ts",
+    "#metalbrain/planning/issues/labels": "./src/metalbrain/planning/issues/labels/index.ts",
+    "#metalbrain/planning/issues/labels/types": "./src/metalbrain/planning/issues/labels/types/index.ts",
     "#metalbrain/planning/issues/reads": "./src/metalbrain/planning/issues/reads/index.ts",
     "#metalbrain/planning/issues/reads/apis": "./src/metalbrain/planning/issues/reads/apis/index.ts",
     "#metalbrain/planning/issues/reads/constants": "./src/metalbrain/planning/issues/reads/constants.ts",

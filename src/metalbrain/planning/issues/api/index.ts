@@ -6,6 +6,7 @@ export { fetchRepositoryLabels } from "#metalbrain/planning/issues/api/operation
 export { readGithubSnapshot } from "#metalbrain/planning/issues/api/operations/readGithubSnapshot.ts";
 export { readManifestRepository } from "#metalbrain/planning/issues/api/operations/readManifestRepository.ts";
 export { readOriginRepository } from "#metalbrain/planning/issues/api/operations/readOriginRepository.ts";
+export { refreshGithubSnapshot } from "#metalbrain/planning/issues/api/operations/refreshGithubSnapshot.ts";
 export { resolveCurrentRepository } from "#metalbrain/planning/issues/api/operations/resolveCurrentRepository.ts";
 export { resolveGithubToken } from "#metalbrain/planning/issues/api/operations/resolveGithubToken.ts";
 export { resolveRegisteredRepositories } from "#metalbrain/planning/issues/api/operations/resolveRegisteredRepositories.ts";

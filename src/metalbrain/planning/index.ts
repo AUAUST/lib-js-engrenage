@@ -46,6 +46,11 @@ export {
   releaseIssues,
 } from "#metalbrain/planning/issues/drafts";
 export {
+  pruneLabels,
+  syncLabels,
+  type DeclaredLabel,
+} from "#metalbrain/planning/issues/labels";
+export {
   readIssue,
   readIssueTree,
   renderIssueRead,

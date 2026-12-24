@@ -5,8 +5,9 @@ import { freeze, mapValues } from "@auaust/toolkit/object";
 import { declareSection } from "#foundation/options";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
 import { defaultLabelColor } from "#tools/github/constants";
+import type { DeclaredLabel } from "#metalbrain/planning";
 import type { ConfigResolver } from "#project/config";
-import type { Label, ResolvedGithub } from "#tools/github/types";
+import type { ResolvedGithub } from "#tools/github/types";
 
 export const githubSection = declareSection({
   declaration: githubSchema,
@@ -32,7 +33,7 @@ export const githubSection = declareSection({
     );
 
     const labels = freeze(
-      mapValues(declared, (label): Label => {
+      mapValues(declared, (label): DeclaredLabel => {
         return isString(label)
           ? freeze({ description: label, color: defaultLabelColor })
           : freeze({

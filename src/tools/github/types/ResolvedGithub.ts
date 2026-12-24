@@ -1,5 +1,4 @@
-import type { ContractNames } from "#metalbrain/planning";
-import type { Label } from "#tools/github/types/Label.ts";
+import type { ContractNames, DeclaredLabel } from "#metalbrain/planning";
 import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 
 /**
@@ -13,6 +12,6 @@ export interface ResolvedGithub {
   readonly planning: boolean;
   readonly workflowsConfigured: boolean;
   readonly contract: ContractNames;
-  readonly labels: Readonly<Record<string, Label>>;
+  readonly labels: Readonly<Record<string, DeclaredLabel>>;
   repositories(): Promise<ReadonlyMap<string, string>>;
 }

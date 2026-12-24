@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { pruneLabels } from "#metalbrain/planning/issues/labels/operations/pruneLabels.ts";
+import { syncLabels } from "#metalbrain/planning/issues/labels/operations/syncLabels.ts";
+import { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.ts";
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
-import { pruneLabels } from "#tools/github/operations/pruneLabels.ts";
-import { syncLabels } from "#tools/github/operations/syncLabels.ts";
-import { diffLabels } from "#tools/github/utils/diffLabels.ts";
 import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
 
 const client = await createTestGithubClient();
@@ -29,7 +29,9 @@ async function loadLabelsProject(labels: Record<string, string>) {
     configFile: undefined,
   });
 
-  return [config, await loadPlanningHost(config)] as const;
+  const { labels: declared } = await config.resolve("github");
+
+  return [await loadPlanningHost(config), client, declared] as const;
 }
 
 function stubFetch() {
@@ -116,13 +118,9 @@ describe("syncLabels", () => {
   test("sends no write with check", async () => {
     const fetch = stubFetch();
 
-    await syncLabels(
-      ...(await loadLabelsProject({ CLI: "Commands." })),
-      client,
-      {
-        check: true,
-      },
-    );
+    await syncLabels(...(await loadLabelsProject({ CLI: "Commands." })), {
+      check: true,
+    });
 
     expect(methods(fetch)).toEqual(["GET"]);
   });
@@ -132,7 +130,6 @@ describe("syncLabels", () => {
 
     const { refreshed } = await syncLabels(
       ...(await loadLabelsProject({ CLI: "Commands.", New: "New." })),
-      client,
       { check: false },
     );
 
@@ -147,7 +144,7 @@ describe("syncLabels", () => {
     await expect(
       loadLabelsProject({ CLI: "Commands.", cli: "Commands." }).then(
         (project) => {
-          return syncLabels(...project, client, { check: true });
+          return syncLabels(...project, { check: true });
         },
       ),
     ).rejects.toThrow("Label names must differ beyond case");
@@ -159,12 +156,12 @@ describe("syncLabels", () => {
     const fetch = stubFetch();
 
     await expect(
-      syncLabels(...(await loadLabelsProject({})), client, { check: true }),
+      syncLabels(...(await loadLabelsProject({})), { check: true }),
     ).rejects.toThrow("github.labels is empty");
 
-    await expect(
-      pruneLabels(...(await loadLabelsProject({})), client),
-    ).rejects.toThrow("github.labels is empty");
+    await expect(pruneLabels(...(await loadLabelsProject({})))).rejects.toThrow(
+      "github.labels is empty",
+    );
 
     expect(fetch).not.toHaveBeenCalled();
   });
