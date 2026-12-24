@@ -11,3 +11,5 @@
   Migrate: import `SubagentCacheTtl` from `@auaust/engrenage/future/metalbrain/claude` instead of `future/metalbrain/runtimes`.
 - Change! `subagentCacheTtls` and `defaultSubagentCacheTtl` from `future/metalbrain/runtimes/constants` to `future/metalbrain/claude/constants`
   Migrate: import them from there.
+- Change! `ResolvedAgents` of `future/metalbrain/runtimes` to leave out `subagentCacheTtl`
+  Migrate: read it from the `agents` section of the loaded config.

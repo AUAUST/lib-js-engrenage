@@ -1,15 +1,7 @@
-import { object, string } from "valibot";
-
 import { ShellSyntaxError } from "#foundation/shell";
-import { validateHookPayload, type HookVerdict } from "#metalbrain/runtimes";
+import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
 import type { ClaudeHost, HookGuards } from "#metalbrain/claude/ports";
-
-const payloadSchema = object({
-  cwd: string(),
-  tool_input: object({
-    command: string(),
-  }),
-});
+import type { HookVerdict } from "#metalbrain/runtimes";
 
 async function findDenial(
   { findGateBypass }: HookGuards,
@@ -40,10 +32,7 @@ export async function guardGit(
   host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
-  const {
-    cwd,
-    tool_input: { command },
-  } = validateHookPayload(payloadSchema, payload, "Claude Code");
+  const { cwd, command } = validateBashPayload(payload);
 
   const reason = await findDenial(await host.loadGuards(cwd), command);
 

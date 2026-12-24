@@ -1,20 +1,9 @@
 import type { BlockFillers } from "#foundation/blocks";
 import type { HookGuards } from "#metalbrain/claude";
+import type { HostRuleGenerator } from "#metalbrain/config/ports/HostRuleGenerator.ts";
 import type { SourceComment } from "#metalbrain/debt";
-import type {
-  DirectoryDescription,
-  GeneratedRule,
-} from "#metalbrain/instructions";
 import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory, File, Globs } from "#types";
-
-interface HostRuleGenerator {
-  readonly name: string;
-  readonly package?: string | undefined;
-  generate(
-    directory: Directory,
-  ): Promise<readonly (DirectoryDescription | GeneratedRule)[]>;
-}
 
 /**
  * The answers only the program hosting metalbrain can give, each optional.

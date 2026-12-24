@@ -305,6 +305,7 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-24T21:14:02Z}
   - {id: FR-98ed18, at: 2026-12-24T21:20:54Z, note: unquoted ===== separator and unquoted --include glob}
   - {id: FR-10397a, at: 2026-12-24T21:56:05Z, note: moving formatSyncResult and filterAgents broke sync and the hooks until barrels were edited by hand}
+  - {id: FR-9bc30a, at: 2026-12-24T22:39:40Z, note: "No other gate running: syncWorkspaceFile and runTool each timed out on their first test, passed alone"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -1,20 +1,8 @@
-import { object, string } from "valibot";
-
+import { validateBashPayload } from "#metalbrain/claude/checks/operations/validateBashPayload.ts";
 import { resolveHookDirectory } from "#metalbrain/hooks";
 import { checkGithubCommand, measureGithubCommand } from "#metalbrain/planning";
-import {
-  findWordCapVerdict,
-  validateHookPayload,
-  type HookVerdict,
-} from "#metalbrain/runtimes";
+import { findWordCapVerdict, type HookVerdict } from "#metalbrain/runtimes";
 import type { ClaudeHost } from "#metalbrain/claude/ports";
-
-const payloadSchema = object({
-  cwd: string(),
-  tool_input: object({
-    command: string(),
-  }),
-});
 
 /**
  * PreToolUse on a Bash command naming `gh` and issues: denies it for what
@@ -24,10 +12,7 @@ export async function guardGithub(
   host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
-  const {
-    cwd,
-    tool_input: { command },
-  } = validateHookPayload(payloadSchema, payload, "Claude Code");
+  const { cwd, command } = validateBashPayload(payload);
 
   const project = await host.loadProject(resolveHookDirectory(cwd));
 

@@ -4,6 +4,7 @@ taps:
   - {id: BL-1de1b3, at: 2026-12-05T21:41:55Z, note: "Environment tsconfigs moving into their directories: #1171"}
   - {id: BL-f2ab97, at: 2026-12-05T21:41:55Z, note: "Environment tsconfigs moving into their directories: #1171"}
   - {id: BL-1de1b3, at: 2026-12-05T22:03:40Z, note: "#1171 replaces stubs with environment tsconfigs in their directories; a published workspace shipping an environment directory still ships its tsconfig.json, which extends an unpublished root tsconfig"}
+  - {id: BL-537ace, at: 2026-12-24T22:30:50Z, note: "A non-exported port interface broke pnpm build from #1373 on, with every gate passing"}
 entries:
   - id: BL-540ba1
     title: Generate the `src.apis` declarations at build time instead of committing them.
