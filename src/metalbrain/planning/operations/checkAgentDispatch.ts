@@ -1,20 +1,20 @@
 import { describeThrown } from "#foundation/thrown";
-import { findBriefLevel, thoroughnessLevels } from "#metalbrain/hooks";
 import {
-  checkDraftFile,
-  checkIssue,
   createGithubClient,
-  isBlockingFinding,
   isMissingResource,
+} from "#metalbrain/planning/issues/api";
+import {
+  checkIssue,
+  isBlockingFinding,
   type IssueAudience,
-} from "#metalbrain/planning";
-import { readBriefLines } from "#metalbrain/runtimes";
-import { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
-import { loadIssueCheckouts } from "#tools/metalbrain/operations/loadIssueCheckouts.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
-import { createIssueParser } from "#tools/metalbrain/utils/createIssueParser.ts";
-import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types";
+} from "#metalbrain/planning/issues/contract";
+import { checkDraftFile } from "#metalbrain/planning/issues/drafts";
+import {
+  checkBriefLevel,
+  createIssueParser,
+  readBriefLines,
+} from "#metalbrain/runtimes";
+import type { BriefHost } from "#metalbrain/planning/ports";
 
 const workLinePattern = /^[ \t]*(Issue|Draft):/gm;
 
@@ -52,21 +52,15 @@ async function explainReadFailure(
     : `${reason}; \`${repository}\` is not a registered repository: ${registered.join(", ") || "none"}`;
 }
 
-async function createIssueChecker(
-  config: LoadedConfig,
-  role: IssueAudience,
-  root: Directory,
-) {
+async function createIssueChecker(host: BriefHost, role: IssueAudience) {
   const {
     options: { contract: contractNames, repositories },
-  } = await loadPlanningHost(config);
+  } = await host.loadPlanning();
 
-  const checkouts = await loadIssueCheckouts(config, root);
+  const checkouts = await host.loadCheckouts();
 
   // @debt short names resolve against the caller's registry, while the stop hook of an agent dispatched to another checkout reads that checkout's
-  const parseIssue = createIssueParser(
-    createReferenceContext(root, () => config),
-  );
+  const parseIssue = createIssueParser(await host.loadReferences());
 
   return async (value: string): Promise<string | undefined> => {
     let issue;
@@ -120,15 +114,11 @@ async function createIssueChecker(
 }
 
 async function checkBriefedDraft(
-  config: LoadedConfig,
+  host: BriefHost,
   role: IssueAudience,
   value: string,
 ): Promise<string | undefined> {
-  const findings = await checkDraftFile(
-    await loadPlanningHost(config),
-    value,
-    role,
-  );
+  const findings = await checkDraftFile(await host.loadPlanning(), value, role);
 
   return findings.length === 0
     ? undefined
@@ -145,13 +135,14 @@ async function checkBriefedDraft(
  * naming either elsewhere.
  */
 export async function checkAgentDispatch(
-  config: LoadedConfig,
+  host: BriefHost,
   role: string,
   brief: string,
-  root: Directory,
 ): Promise<string | undefined> {
-  if (findBriefLevel(brief) === undefined) {
-    return `add a \`Thoroughness: <level>\` line to the brief, after its other \`<Name>:\` lines, naming one of: ${thoroughnessLevels.join(", ")}`;
+  const unleveled = checkBriefLevel(brief);
+
+  if (unleveled !== undefined) {
+    return unleveled;
   }
 
   if (role !== "worker" && role !== "debugger") {
@@ -182,13 +173,13 @@ export async function checkAgentDispatch(
 
   const checkBriefedIssue = issues.length === 0
     ? undefined
-    : await createIssueChecker(config, role, root);
+    : await createIssueChecker(host, role);
 
   const reasons = await Promise.all([
     ...issues.map((value) => {
       return checkBriefedIssue?.(value);
     }),
-    ...drafts.map((value) => checkBriefedDraft(config, role, value)),
+    ...drafts.map((value) => checkBriefedDraft(host, role, value)),
   ]);
 
   const denials = reasons.filter((reason) => reason !== undefined);

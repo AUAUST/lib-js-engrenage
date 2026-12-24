@@ -31,7 +31,9 @@ export type * from "#metalbrain/runtimes/types";
 
 // @barrel utils
 export { attributeAgentCommits } from "#metalbrain/runtimes/utils/attributeAgentCommits.ts";
+export { checkBriefLevel } from "#metalbrain/runtimes/utils/checkBriefLevel.ts";
 export { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
+export { createIssueParser } from "#metalbrain/runtimes/utils/createIssueParser.ts";
 export { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
 export { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
 export { formatAgentAggregate } from "#metalbrain/runtimes/utils/formatAgentAggregate.ts";
@@ -65,4 +67,8 @@ export type * from "#metalbrain/runtimes/ports";
 export { agentSchema } from "#metalbrain/runtimes/config/schemas/agentSchema.ts";
 export { limitSchema } from "#metalbrain/runtimes/config/schemas/limitSchema.ts";
 export { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSchema.ts";
+// @end
+
+// @barrel adapters
+export { createFragmentRenderer } from "#metalbrain/runtimes/adapters/createFragmentRenderer.ts";
 // @end

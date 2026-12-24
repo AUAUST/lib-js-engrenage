@@ -1,11 +1,12 @@
 import { RequestError } from "@octokit/request-error";
 import { beforeEach, expect, test, vi } from "vitest";
 
+import { guardDispatch } from "#metalbrain/claude/checks/operations/guardDispatch.ts";
 import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { guardClaudeDispatch } from "#tools/metalbrain/operations/guardClaudeDispatch.ts";
+import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
 
 vi.mock("#metalbrain/planning/issues/contract/operations/checkIssue.ts", () => {
   return {
@@ -31,7 +32,7 @@ const ready = {
 };
 
 function guard(cwd: string, agent: string, prompt: string, isolation?: string) {
-  return guardClaudeDispatch({
+  return guardDispatch(claudeHost, {
     cwd,
     tool_input: {
       subagent_type: agent,

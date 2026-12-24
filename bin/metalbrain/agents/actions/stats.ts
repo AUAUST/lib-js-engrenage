@@ -3,6 +3,7 @@ import { getRunContext } from "@auaust/extendo";
 import { reconcileClaudeRuns } from "#metalbrain/claude";
 import { readModelFacts, resolveMainWorktree } from "#metalbrain/hooks";
 import {
+  createIssueParser,
   formatAgentAggregate,
   formatAgentOutcomes,
   formatAgentRuns,
@@ -13,7 +14,6 @@ import {
 } from "#metalbrain/runtimes";
 import {
   createAgentCommitLister,
-  createIssueParser,
   createReferenceContext,
   getAgentRuntimes,
 } from "#tools/metalbrain";

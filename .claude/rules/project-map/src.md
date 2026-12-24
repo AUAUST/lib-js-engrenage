@@ -41,7 +41,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
 ├─ metalbrain/  #metalbrain/…  files < workspace < facts < records < * < instructions < runtimes < planning < claude  The agent layer the `metalbrain` commands serve: the facts instructions render from, agent records and their kinds, instruction files, runtime hooks and issue planning.  [debt: An agent layer of its own, beyond the agent setup engrenage syncs, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ backlog*  The backlog record kind: its declaration, its categories and how its entries list.
-│  ├─ claude*{hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, and the runs recorded from its transcripts, over metalbrain's public surface and its own cheap hook core.
+│  ├─ claude*{checks hooks}  Metalbrain's Claude Code harness: the runtime it contributes, its files and frontmatter, headless client, settings sync and check, the runs recorded from its transcripts, and the hook checks with the port their host answers, over metalbrain's public surface and its own cheap hook core.
+│  │  ├─ checks  The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice and the recording of runs, over a host answering facts, each loaded only when called.
 │  │  └─ hooks  Claude Code's cheap hook core: read its payloads and transcripts, log each tool call, share the reports agents write in worktrees, check subagents' thoroughness and write hook outputs, loading only Node builtins, metalbrain's hook core and the facts it ships.
 │  ├─ debt  The debt record: the `@debt` marker a comment opens with, the statement it states, and the listing of a project's markers from the comments its host reads.
 │  ├─ facts*  The manifest instructions render from: the config values agents need, word caps and output limit, and the sources of instruction fragments.
@@ -54,7 +55,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ kinds  Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds.
 │  ├─ logs{lookup}  The friction, discarded, pending, missing and instruction-lapse record kinds, each one YAML file, over the cheap kind lookup.
 │  │  └─ lookup  Find a log kind by name from its declaration alone, so command declarations read the kinds without loading the record core.
-│  ├─ planning*{issues/{api contract drafts host reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, and the namespace reading, checking and writing issues.
+│  ├─ planning*{issues/{api contract drafts host reads writes} options}  Plan work as GitHub issues: the planning sheet, the instructions of planning agents, the options it acts on, whether a brief's issues and drafts are ready, and the namespace reading, checking and writing issues.
 │  │  ├─ issues/  host < api < contract < reads < writes < drafts  GitHub issues: what planning needs from its host, API access, the issue contract, issue reads, direct writes and local drafts.
 │  │  │  ├─ api  Reach GitHub's API: token, repositories and requests.
 │  │  │  ├─ contract  Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes.
@@ -101,7 +102,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ github*  Generate GitHub repository workflows; holds the GitHub issue namespace.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
-│  ├─ metalbrain*{claude* planning}  Engrenage's wrapper around metalbrain: the agents config section, init steps, sync targets and the host checks agent hooks call.  [debt: Wraps metalbrain beyond the agent setup engrenage syncs, such as the host checks agent hooks call, only because metalbrain lives here by an earlier decision outside engrenage's Compass.]
+│  ├─ metalbrain*{claude* planning}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.
 │  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its runtime, init steps, settings sync target and permission list.
 │  │  └─ planning  Engrenage's planning glue: the GitHub snapshot it owns, the planning sheet and the skills gated on `github.planning`.
 │  ├─ pnpm*  Configure package management and dependency policies.

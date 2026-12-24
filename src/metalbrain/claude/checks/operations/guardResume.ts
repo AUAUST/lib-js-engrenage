@@ -1,15 +1,15 @@
+import { join } from "node:path";
+
 import { object, string } from "valibot";
 
-import { resolveWithin } from "#foundation/filesystem";
-import { resolveMainWorktree } from "#metalbrain/hooks";
+import { resolveMainWorktree, statsDirectory } from "#metalbrain/hooks";
 import {
   checkAgentResume,
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import { loadValidatedConfig } from "#project/config";
-import { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
   cwd: string(),
@@ -23,7 +23,8 @@ const payloadSchema = object({
  * PreToolUse on SendMessage: denies resuming a subagent past its
  * thoroughness ceiling.
  */
-export async function guardClaudeResume(
+export async function guardResume(
+  host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -32,19 +33,14 @@ export async function guardClaudeResume(
     tool_input: { to: recipient },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const config = await loadValidatedConfig(
+  const project = await host.loadProject(
     await resolveMainWorktree(resolveHookDirectory(cwd)),
   );
 
-  const [resources, instructions] = await Promise.all([
-    config.resolve("resources"),
-    loadInstructionRegistry(config),
-  ]);
-
   const reason = await checkAgentResume(
     {
-      directory: resolveWithin(resources.path("agents.stats"), session),
-      instructions,
+      directory: join(project.root, statsDirectory, session),
+      instructions: await project.loadInstructions(),
     },
     recipient,
   );

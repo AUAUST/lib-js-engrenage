@@ -268,6 +268,7 @@ taps:
   - {id: FR-6f1205, at: 2026-12-24T01:28:23Z, note: bare pnpm exec eslint crash}
   - {id: FR-7db798, at: 2026-12-24T02:10:02Z}
   - {id: FR-990e2d, at: 2026-12-24T02:10:05Z}
+  - {id: FR-3723a9, at: 2026-12-24T02:46:56Z, note: Word caps on issue draft entries}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

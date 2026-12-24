@@ -1,16 +1,13 @@
 import { object, string } from "valibot";
 
-import { checkGithubCommand } from "#metalbrain/planning";
+import { checkGithubCommand, measureGithubCommand } from "#metalbrain/planning";
 import {
   findWordCapVerdict,
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import { loadValidatedConfig } from "#project/config";
-import { createCitationPolicy } from "#tools/metalbrain/adapters/createCitationPolicy.ts";
-import { loadPlanningHost } from "#tools/metalbrain/operations/loadPlanningHost.ts";
-import { measureGithubCommand } from "#tools/metalbrain/operations/measureGithubCommand.ts";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
   cwd: string(),
@@ -23,7 +20,8 @@ const payloadSchema = object({
  * PreToolUse on a Bash command naming `gh` and issues: denies it for what
  * planning's issue gate finds, else judges the written text against the word caps.
  */
-export async function guardClaudeGithub(
+export async function guardGithub(
+  host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -31,15 +29,15 @@ export async function guardClaudeGithub(
     tool_input: { command },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const config = await loadValidatedConfig(resolveHookDirectory(cwd));
+  const project = await host.loadProject(resolveHookDirectory(cwd));
 
-  const host = await loadPlanningHost(config);
+  const planning = await project.loadPlanning();
 
   const reason = await checkGithubCommand(
-    host,
+    planning,
     command,
     cwd,
-    createCitationPolicy(config),
+    await project.loadCitations(),
   );
 
   if (reason !== undefined) {
@@ -49,7 +47,7 @@ export async function guardClaudeGithub(
     };
   }
 
-  const { wordCaps } = host;
+  const { wordCaps } = planning;
 
   return findWordCapVerdict(
     await measureGithubCommand(command, cwd, wordCaps),

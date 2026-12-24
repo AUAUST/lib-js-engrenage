@@ -11,6 +11,7 @@ taps:
   - {id: BL-1ef275, at: 2026-12-23T18:59:22Z, note: "moving a domain also blocks sync: its new barrel must be written by hand before importers resolve"}
   - {id: BL-545a6d, at: 2026-12-23T21:54:02Z, note: "new operation of project/environments imported through its index, sync refused until the barrel line was written by hand"}
   - {id: BL-1ef275, at: 2026-12-24T01:15:46Z, note: "Met again: a constants module added later broke sync until its alias was written by hand"}
+  - {id: BL-1ef275, at: 2026-12-24T03:07:34Z, note: "adding a sub-domain and a barrel export (#1362): sync needed the new exports of two barrels written by hand, and the tool-use hooks were off until it wrote the aliases"}
 entries:
   - id: BL-b3b18e
     title: Built-in `generate` targets run before extension ones, so one sync does not settle extension-generated domains

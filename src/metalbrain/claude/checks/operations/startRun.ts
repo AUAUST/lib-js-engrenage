@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { object, optional, string } from "valibot";
 
-import { resolveClaudeAgentTranscript } from "#metalbrain/claude";
+import { resolveClaudeAgentTranscript } from "#metalbrain/claude/utils/resolveClaudeAgentTranscript.ts";
 import { statsDirectory, type HookContext } from "#metalbrain/hooks";
 import { startAgentRun, validateHookPayload } from "#metalbrain/runtimes";
 
@@ -18,7 +18,7 @@ const payloadSchema = object({
  * SubagentStart: marks the started subagent as running under the agent stats
  * until its next stop.
  */
-export async function startClaudeRun(
+export async function startRun(
   payload: unknown,
   { root }: HookContext,
 ): Promise<void> {

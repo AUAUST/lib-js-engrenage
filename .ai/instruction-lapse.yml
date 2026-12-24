@@ -614,3 +614,8 @@ entries:
     happened: passed three skills to agents skills add, which takes one
     expected: reading the arguments from --help first
     created: 2026-12-24T02:40:21Z
+  - id: IL-cd368b
+    subject: reading whole files in batches
+    happened: Printed whole directories of source, the project map and issue text at once, passing the thoroughness limit before the first edit
+    expected: Search and line ranges limited to what the next edit needs
+    created: 2026-12-24T03:07:43Z

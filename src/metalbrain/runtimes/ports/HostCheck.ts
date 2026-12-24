@@ -2,7 +2,7 @@ import type { HookContext } from "#metalbrain/hooks";
 import type { HookVerdict } from "#metalbrain/runtimes/types";
 
 /**
- * Host code a hook event runs on the runtime's raw hook `payload`, `context.root`
+ * Code a hook event runs on the runtime's raw hook `payload`, `context.root`
  * being the main worktree's counterpart of the project the hook runs in. The
  * hook renders the verdict it returns in the runtime's output format.
  */

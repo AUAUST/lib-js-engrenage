@@ -34,3 +34,7 @@ export { claudeFrontmatter } from "#metalbrain/claude/adapters/claudeFrontmatter
 export { dispatchClaudeAgent } from "#metalbrain/claude/adapters/dispatchClaudeAgent.ts";
 export { listClaudeFiles } from "#metalbrain/claude/adapters/listClaudeFiles.ts";
 // @end
+
+// @barrel ports
+export type * from "#metalbrain/claude/ports";
+// @end

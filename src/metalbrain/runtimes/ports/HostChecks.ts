@@ -1,9 +1,10 @@
 import type { HostCheck } from "#metalbrain/runtimes/ports/HostCheck.ts";
 
 /**
- * The host code metalbrain's hook events call, filled by the host. Hook commands
- * load the host's checks only on the events calling one, and each check loads
- * its own code when called, so the other events keep the hook's cold start.
+ * The checks metalbrain's hook events call, filled by the runtime's harness but
+ * the stop gate, which the host fills. Hook commands load the checks only on
+ * the events calling one, and each check loads its own code when called, so the
+ * other events keep the hook's cold start.
  */
 export interface HostChecks {
   /**

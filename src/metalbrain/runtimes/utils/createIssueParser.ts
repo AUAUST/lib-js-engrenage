@@ -3,7 +3,7 @@ import {
   parseIssueReference,
   type ReferenceContext,
 } from "#foundation/references";
-import type { IssueParser } from "#metalbrain/runtimes";
+import type { IssueParser } from "#metalbrain/runtimes/ports";
 
 /**
  * Reads the issue of a brief's `Issue:` line, in any form one takes.

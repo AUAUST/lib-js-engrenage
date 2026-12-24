@@ -1,4 +1,4 @@
-import { createIssueParser } from "#tools/metalbrain";
+import { createIssueParser } from "#metalbrain/runtimes";
 
 /**
  * The parser of a brief's `Issue:` lines in `acme/project`, which registers

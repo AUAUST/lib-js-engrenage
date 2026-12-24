@@ -25,6 +25,7 @@ export {
   formatIssueCheck,
   formatIssueTreeCheck,
   isBlockingFinding,
+  measureGithubCommand,
   measureIssueWrite,
   parseGithubCommand,
   readGithubBody,
@@ -33,6 +34,7 @@ export {
   type ContractNames,
   type GithubWrite,
   type IssueAudience,
+  type IssueCheckout,
   type LinkedCheckout,
 } from "#metalbrain/planning/issues/contract";
 export {
@@ -69,6 +71,11 @@ export type {
 } from "#metalbrain/planning/issues/host";
 
 // @barrel operations
+export { checkAgentDispatch } from "#metalbrain/planning/operations/checkAgentDispatch.ts";
 export { fillPlanningSheet } from "#metalbrain/planning/operations/fillPlanningSheet.ts";
 export { generatePlanningSheetRules } from "#metalbrain/planning/operations/generatePlanningSheetRules.ts";
+// @end
+
+// @barrel ports
+export type * from "#metalbrain/planning/ports";
 // @end

@@ -9,6 +9,7 @@ export { fetchIssueTree } from "#metalbrain/planning/issues/contract/operations/
 export { findAncestors } from "#metalbrain/planning/issues/contract/operations/findAncestors.ts";
 export { findMissingReferences } from "#metalbrain/planning/issues/contract/operations/findMissingReferences.ts";
 export { listLocalCommits } from "#metalbrain/planning/issues/contract/operations/listLocalCommits.ts";
+export { measureGithubCommand } from "#metalbrain/planning/issues/contract/operations/measureGithubCommand.ts";
 export { parseDirectIssueCalls } from "#metalbrain/planning/issues/contract/operations/parseDirectIssueCalls.ts";
 export { parseGithubCommand } from "#metalbrain/planning/issues/contract/operations/parseGithubCommand.ts";
 export { readGithubBody } from "#metalbrain/planning/issues/contract/operations/readGithubBody.ts";

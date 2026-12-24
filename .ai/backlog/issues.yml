@@ -245,7 +245,7 @@ entries:
       - src/metalbrain/records/operations/resolveRecordSite.ts
       - src/metalbrain/planning/issues/contract/operations/listLocalCommits.ts
       - src/metalbrain/planning/issues/contract/operations/checkIssueTree.ts
-      - src/tools/metalbrain/operations/checkAgentDispatch.ts
+      - src/metalbrain/planning/operations/checkAgentDispatch.ts
     want: One helper per lookup, reused at each site
     facts:
       - "`resolveRepository` and `resolveIssue` of `resolveRecordSite.ts` repeat the full-name-or-registry lookup of `locateIssue`"

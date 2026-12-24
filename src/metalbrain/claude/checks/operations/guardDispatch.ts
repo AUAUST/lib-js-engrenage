@@ -3,14 +3,14 @@ import { normalize } from "node:path";
 import { object, optional, string } from "valibot";
 
 import { reportsDirectory } from "#metalbrain/instructions/constants";
+import { checkAgentDispatch } from "#metalbrain/planning";
 import {
   readBriefLines,
   resolveHookDirectory,
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import { loadValidatedConfig } from "#project/config";
-import { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
   cwd: string(),
@@ -35,7 +35,8 @@ function checkIsolatedReport(brief: string): string | undefined {
  * PreToolUse on Agent and Task: denies a dispatch whose brief or issue is not
  * ready for its agent, or whose worktree agent could not share its report.
  */
-export async function guardClaudeDispatch(
+export async function guardDispatch(
+  host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -51,14 +52,9 @@ export async function guardClaudeDispatch(
     return { decision: "deny", reason: unshared };
   }
 
-  const config = await loadValidatedConfig(resolveHookDirectory(cwd));
+  const project = await host.loadProject(resolveHookDirectory(cwd));
 
-  const reason = await checkAgentDispatch(
-    config,
-    agent,
-    prompt,
-    config.context.root,
-  );
+  const reason = await checkAgentDispatch(project, agent, prompt);
 
   return reason === undefined ? undefined : { decision: "deny", reason };
 }

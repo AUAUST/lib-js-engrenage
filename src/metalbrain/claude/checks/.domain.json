@@ -1,0 +1,3 @@
+{
+  "purpose": "The checks Claude Code's hook events run beyond the cheap hook core: the guards of tool calls, the output limit, the lint notice and the recording of runs, over a host answering facts, each loaded only when called."
+}

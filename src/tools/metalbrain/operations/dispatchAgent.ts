@@ -1,10 +1,11 @@
 import { loadLazy } from "#foundation/modules";
+import { checkAgentDispatch } from "#metalbrain/planning";
 import {
   createDispatchEnvironment,
   type AgentDispatch,
   type AgentReport,
 } from "#metalbrain/runtimes";
-import { checkAgentDispatch } from "#tools/metalbrain/operations/checkAgentDispatch.ts";
+import { createBriefHost } from "#tools/metalbrain/adapters/createBriefHost.ts";
 import { removePnpmRunEnvironment } from "#tools/pnpm";
 import type { LoadedConfig } from "#project/config";
 
@@ -42,10 +43,9 @@ export async function dispatchAgent(
   if ("agent" in dispatch.run) {
     // @debt checks the brief against the caller's issue contract names, while the target checkout's own config may name them differently
     const reason = await checkAgentDispatch(
-      config,
+      createBriefHost(config, dispatch.directory),
       dispatch.run.agent,
       dispatch.brief,
-      dispatch.directory,
     );
 
     if (reason !== undefined) {

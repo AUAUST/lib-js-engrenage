@@ -7,6 +7,7 @@ import {
   readClaudeTranscript,
   recordClaudeRun,
 } from "#metalbrain/claude";
+import { recordRun } from "#metalbrain/claude/checks/operations/recordRun.ts";
 import { findModelFact, readModelFacts } from "#metalbrain/hooks";
 import { readAgentProgress } from "#metalbrain/runtimes/operations/readAgentProgress.ts";
 import { readAgentRuns } from "#metalbrain/runtimes/operations/readAgentRuns.ts";
@@ -19,7 +20,7 @@ import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCa
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { parseIssue } from "#tests/helpers/parseIssue.ts";
-import { recordClaudeStop } from "#tools/metalbrain";
+import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
 
 const usage = {
   input_tokens: 2,
@@ -498,7 +499,8 @@ test("a stop records the same issue whichever form its brief used", async () => 
   });
 
   for (const index of forms.keys()) {
-    await recordClaudeStop(
+    await recordRun(
+      claudeHost,
       {
         session_id: "session",
         transcript_path: project.resolve("main.jsonl"),

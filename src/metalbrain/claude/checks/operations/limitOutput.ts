@@ -6,7 +6,7 @@ import {
   validateHookPayload,
   type HookVerdict,
 } from "#metalbrain/runtimes";
-import { loadValidatedConfig } from "#project/config";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = looseObject({
   cwd: string(),
@@ -19,7 +19,8 @@ const payloadSchema = looseObject({
 /**
  * PostToolUse on Bash: notices a shell output past `agents.outputLimit`.
  */
-export async function limitClaudeOutput(
+export async function limitOutput(
+  host: ClaudeHost,
   payload: unknown,
 ): Promise<HookVerdict | undefined> {
   const {
@@ -27,11 +28,12 @@ export async function limitClaudeOutput(
     tool_response: { stdout, stderr },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const config = await loadValidatedConfig(resolveHookDirectory(cwd));
+  const project = await host.loadProject(resolveHookDirectory(cwd));
 
-  const { outputLimit } = await config.resolve("agents");
-
-  const context = findOutputOverrun(`${stdout}${stderr}`, outputLimit);
+  const context = findOutputOverrun(
+    `${stdout}${stderr}`,
+    await project.loadOutputLimit(),
+  );
 
   return context === undefined ? undefined : { decision: "context", context };
 }

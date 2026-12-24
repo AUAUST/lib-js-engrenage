@@ -29,7 +29,7 @@ vi.mock("node:stream/consumers", () => {
 
 afterEach(() => {
   process.exitCode = undefined;
-  vi.doUnmock("#tools/metalbrain/operations/guardClaudeDispatch.ts");
+  vi.doUnmock("#metalbrain/claude/checks/operations/guardDispatch.ts");
 });
 
 function runGuard(input: string, cwd?: string) {
@@ -101,7 +101,7 @@ test(
 );
 
 test("a dispatch guard failing to load reaches the fail-open handler", async () => {
-  vi.doMock("#tools/metalbrain/operations/guardClaudeDispatch.ts", () => {
+  vi.doMock("#metalbrain/claude/checks/operations/guardDispatch.ts", () => {
     throw new Error("guard failed to load");
   });
 

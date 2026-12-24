@@ -2,7 +2,7 @@ import { object, string } from "valibot";
 
 import { ShellSyntaxError } from "#foundation/shell";
 import { validateHookPayload, type HookVerdict } from "#metalbrain/runtimes";
-import { findHookBypass } from "#tools/git";
+import type { ClaudeHost } from "#metalbrain/claude/ports";
 
 const payloadSchema = object({
   tool_input: object({
@@ -10,11 +10,14 @@ const payloadSchema = object({
   }),
 });
 
-function findDenial(command: string): string | undefined {
+async function findDenial(
+  host: ClaudeHost,
+  command: string,
+): Promise<string | undefined> {
   let bypass;
 
   try {
-    bypass = findHookBypass(command);
+    bypass = await host.findGateBypass(command);
   } catch (error) {
     if (!(error instanceof ShellSyntaxError)) {
       throw error;
@@ -32,12 +35,15 @@ function findDenial(command: string): string | undefined {
  * PreToolUse on Bash: denies a command that is not valid shell or bypasses
  * the commit gate.
  */
-export function guardClaudeGit(payload: unknown): HookVerdict | undefined {
+export async function guardGit(
+  host: ClaudeHost,
+  payload: unknown,
+): Promise<HookVerdict | undefined> {
   const {
     tool_input: { command },
   } = validateHookPayload(payloadSchema, payload, "Claude Code");
 
-  const reason = findDenial(command);
+  const reason = await findDenial(host, command);
 
   return reason === undefined ? undefined : { decision: "deny", reason };
 }

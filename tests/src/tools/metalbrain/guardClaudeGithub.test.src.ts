@@ -1,8 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { guardGithub } from "#metalbrain/claude/checks/operations/guardGithub.ts";
+import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { guardClaudeGithub } from "#tools/metalbrain/operations/guardClaudeGithub.ts";
-import { guardClaudeToolUse } from "#tools/metalbrain/operations/guardClaudeToolUse.ts";
+import { claudeHost } from "#tools/metalbrain/adapters/claudeHost.ts";
 
 test("loads the config of the project holding a shell inside a dependency", async () => {
   const dependency = "node_modules/.pnpm/x/node_modules/@auaust/engrenage";
@@ -14,7 +15,7 @@ test("loads the config of the project holding a shell inside a dependency", asyn
     [`${dependency}/engrenage.config.ts`]: "export default { unknown: true };",
   });
 
-  const verdict = await guardClaudeGithub({
+  const verdict = await guardGithub(claudeHost, {
     cwd: project.resolve(dependency),
     tool_input: { command: "gh issue create --title x" },
   });
@@ -31,7 +32,7 @@ test("routes `gh api` issue reads to the issue gate", async () => {
     "engrenage.config.ts": "export default {};",
   });
 
-  const verdict = await guardClaudeToolUse({
+  const verdict = await guardToolUse(claudeHost, {
     tool_name: "Bash",
     cwd: project.root,
     tool_input: { command: "gh api repos/o/r/issues/5/sub_issues" },
@@ -56,7 +57,7 @@ describe("a bypassed comment edit by id through `gh api`", () => {
       "short.md": words(20),
     });
 
-    return guardClaudeGithub({
+    return guardGithub(claudeHost, {
       cwd: project.root,
       tool_input: {
         command: `METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 ${body}`,

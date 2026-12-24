@@ -1,11 +1,9 @@
 import { ShellSyntaxError } from "#foundation/shell";
-import {
-  measureIssueWrite,
-  parseGithubCommand,
-  readGithubBody,
-  type GithubWrite,
-} from "#metalbrain/planning";
+import { parseGithubCommand } from "#metalbrain/planning/issues/contract/operations/parseGithubCommand.ts";
+import { readGithubBody } from "#metalbrain/planning/issues/contract/operations/readGithubBody.ts";
+import { measureIssueWrite } from "#metalbrain/planning/issues/contract/utils/measureIssueWrite.ts";
 import type { WordCaps } from "#metalbrain/facts";
+import type { GithubWrite } from "#metalbrain/planning/issues/contract/types";
 import type { WordCapFinding } from "#metalbrain/records";
 import type { Directory } from "#types";
 
