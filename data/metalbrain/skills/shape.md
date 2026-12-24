@@ -26,22 +26,13 @@ Weigh requests, leads, options and findings by these files and §Design criteria
 
 ## Agents
 
-Keep your context for the discussion and its decisions. Read yourself only the diffs you review, the backlog, the structure a draft (issue-drafts rule › Owners) or an architecture review needs, and the report parts you act on, at the lines they name; dispatch, unasked, every other reading and investigation. Probe only what a pending decision needs; otherwise go on with a provisional choice.
+Keep your context for the discussion and its decisions. Read yourself only the diffs you review, the backlog, the structure a draft (issue-drafts rule › Owners) or an architecture review needs, and the report parts you act on, at the lines they name; dispatch, unasked, every other reading, investigation and change, by `dispatching.md` › Funnelling. Probe, through a worker, only what a pending decision needs; otherwise go on with a provisional choice.
 
-K = 1: one worker, debugger or writer in flight, gatherers and read-only analysers beside it by `dispatching.md` › Parallel agents. The user's `pool <K>` or `K = <K>` sets K, `gatherers <K>` caps the gatherers in flight, `sequential` or `no pool` runs one agent at a time.
+**Your own edits**: local files and, while no agent changes files in the main checkout, each change taking no choice. Record a finding outside the session's Compass yourself, under the agent-records rule and Backlog.
 
-| Need                                                                  | Dispatch                                                            |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Locate strings or files, or search some domains, files or the web     | Gatherer, on the smallest, fastest model your runtime lets you pass |
-| Connect findings                                                      | Analyser briefed read-only, at low or medium effort                 |
-| A probe or a specified change                                         | Worker                                                              |
-| Wrong behavior within the session's Compass                           | Debugger, as soon as it is found                                    |
-| Agent instructions                                                    | Writer, at work's end                                               |
-| A finding outside the session's Compass, or a change taking no choice | Yourself, under the agent-records rule and Backlog                  |
-
-- Choose the cheapest agent, effort and thoroughness level fitting each dispatch; a gatherer or analyser at high effort only on the user's request.
+- K, counting workers, debuggers and writers, is 1. The user's `pool <K>` or `K = <K>` sets it, `gatherers <K>` caps the gatherers in flight, `sequential` or `no pool` runs one agent at a time.
+- Run a gatherer on the smallest, fastest model your runtime lets you pass, and an analyser read-only at low or medium effort; either at high effort only on the user's request.
 - For each new topic, read the backlog categories covering it and have a gatherer locate the agent records on its subject, before weighing which it eases, worsens or takes up.
-- Edit only local files and, while no agent changes files in the main checkout, those the last row's changes need.
 - A gatherer's report missing what you asked: dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
 
 <!-- @extension @auaust/metalbrain/planning -->
@@ -62,9 +53,8 @@ Before the first dispatch of an agent changing files, and after each compaction,
 <!-- @shared-file worktree-dispatch.md -->
 <!-- @end -->
 
-- Dispatch every agent in the background and keep the discussion going; an agent building on another's work once that work is committed. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
-- Dispatch an issue with a `complexity` at the effort §Agent limits gives it, any other work at its agent's default, passed as `--effort` in a foreign checkout.
-- Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when the last row of §Agents covers it; otherwise tell the user what it blocked.
+- Dispatch every agent in the background and keep the discussion going. Run gatherers and read-only analysers in the main checkout, outside that lifecycle.
+- Each tool on a `Denied:` line, and each action an agent reports refused, is undone: do it yourself when it is among your own edits (§Agents); otherwise tell the user what it blocked.
 - A report opening with `Scope stop:` or `Linked defect:`: hold the work it stopped (§Holding) and bring its findings into the discussion.
 
 For work in another registered repository, once the user confirmed the location under Analysis, read this file too:
@@ -79,14 +69,14 @@ Review each returned diff by this file, from `git diff --stat` against its dispa
 <!-- @shared-file review.md -->
 <!-- @end -->
 
-- Close each work finding the last row of §Agents lets you change, `@debt` markers included, between `worktree-dispatch.md` › Committing work, steps 1 and 2; resume the agent with every other work finding in one message; bring each plan finding into the discussion. Handle findings outside the brief by §Agents.
+- Close each work finding your own edits can, `@debt` markers included, between `worktree-dispatch.md` › Committing work, steps 1 and 2; resume the agent with every other work finding in one message; bring each plan finding into the discussion. Handle findings outside the brief by §Agents.
 
 ## Commit
 
 Commit each agent's work by `worktree-dispatch.md` › Committing work, its step 2 being one commit under the git rules through the commit gate, then tell the user its consequences in one line.
 
 - Run the project's gate on the uncommitted work before committing only when the commit holds several agents' work, or an agent's with your own edits, in place of its checks before delivery.
-- The commit gate failing on what §Agents lets you change: fix it and commit again, in place of step 3; send any other failure back to the agent by step 3.
+- The commit gate failing on what your own edits can fix: fix it and commit again, in place of step 3; send any other failure back to the agent by step 3.
 
 ## Holding
 
