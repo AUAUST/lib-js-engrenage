@@ -1,5 +1,298 @@
 # @auaust/engrenage
 
+## 0.32.0
+
+### Minor Changes
+
+- Change! the state files of `.engrenage/` to sit in `.config/engrenage/`, and `github.json` and `word-caps.json` in `.config/metalbrain/`; sync fails, naming each move, while `.engrenage/` holds one, `engrenage link` ignores the links recorded there and `engrenage migrations` needs `--from <version>` (fa2645efd)
+  - Migrate:
+    1. Before any `pnpm engrenage sync` or `link`, run `mkdir -p .config/engrenage .config/metalbrain`.
+    2. Run `find .engrenage -name github.json -exec mv {} .config/metalbrain/ ';'`.
+    3. Run `find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'`.
+    4. Run `find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'`.
+    5. Run `rm -r .engrenage`.
+- Change! backlog sites naming a file of `.engrenage/` to fail sync once it moved (fa2645efd)
+  - Migrate: For each site sync names, run `pnpm metalbrain backlog relocate <old path> <new path>`, such as `.engrenage/sync.json .config/engrenage/sync.json`.
+- Add agents of their own to the `agents.instructions` slot, as entries of kind `agent` whose body is `./metalbrain/agents/<name>.md` or, through `body`, another entry's (976d87977)
+- Add `frontmatter` to the `agents.runtimes` slot, stating how a runtime writes the settings of its skill and agent files (976d87977)
+- Change! a skill entry of the `agents.instructions` slot to define no agent, its `agent` field being ignored (976d87977)
+  - Migrate: Before syncing, which removes agent files no entry registers, move each skill entry's `agent` to an entry beside it, `{ kind: "agent", category: <the skill's>, body: "skills/<skill>", ...agent }`.
+- Add `future/metalbrain/claude`, metalbrain's Claude Code harness (a191e2fac)
+- Add `future/metalbrain/hooks`, the cheap core any harness's hooks share (a191e2fac)
+- Add the `instructions`, `settings` and `variables` fields of an agent runtime: the instructions file it reads first, the check of its settings, and the variables of its shells, sessions and headless runs (a191e2fac)
+- Fix `agents check` requiring `CLAUDE.md` and Claude's hooks of a preferred runtime other than Claude (a191e2fac)
+- Change! the Claude Code exports of `future/metalbrain/runtimes` to live in `future/metalbrain/claude` (a191e2fac)
+  - Migrate: Import `checkThoroughness`, `findCommandFamily`, `logToolCall`, `parseToolPayload`, `recordCallStart`, `resolveClaudeAgentTranscript`, `toHookOutput`, `HookDefinition` and `HookEvent` from `@auaust/engrenage/future/metalbrain/claude`.
+- Change! the `claude…` constants of `future/metalbrain/runtimes/constants`, except `claudePermissions`, and its `hookEvents` to live in `future/metalbrain/claude/constants` (a191e2fac)
+  - Migrate: Import them, and `fastTier`, from `@auaust/engrenage/future/metalbrain/claude/constants`.
+- Change! the hook core of `future/metalbrain/runtimes` to live in `future/metalbrain/hooks` (a191e2fac)
+  - Migrate: Import `findModelFact`, `findPriceTier`, `isThoroughnessLevel`, `parseThoroughnessState`, `readModelFacts`, `readThoroughnessLimits`, `thoroughnessExtension`, `thoroughnessLevels` and `ModelFacts` from `@auaust/engrenage/future/metalbrain/hooks`, and the constants `mainAgent`, `statsDirectory`, `thoroughnessExtension` and `thoroughnessLevels` from `@auaust/engrenage/future/metalbrain/hooks/constants`.
+- Remove! `agentShellVariables` from `future/metalbrain/runtimes/constants` (a191e2fac)
+  - Migrate: Read `variables.shell` of the runtime, `claudeRuntime` in `@auaust/engrenage/future/metalbrain/claude/constants` for Claude Code.
+- Add `.config/engrenage.ts` as the config `engrenage init` creates, type-checked and linted with the tooling environment, whose `files` now default to `.config/*.ts` too; `engrenage.config.ts` stays accepted (3478ea5f8)
+- Change! a project holding its config both at its root and in `.config/` to fail, naming the files, instead of ignoring the one in `.config/` (3478ea5f8)
+  - Migrate: delete the config you do not use
+- Change! `engrenageConfigFile` and `files.engrenageConfig` of `@auaust/engrenage/constants` to `.config/engrenage.ts`, the path `init` creates, instead of a stem without extension (3478ea5f8)
+  - Migrate: replace uses of the stem with the path of your config file
+- Change type-aware lint rules to cover the tooling environment too, root config files included, each needing a tsconfig that includes it (3478ea5f8)
+- Fix a config read while it is refreshed being cached with its former content, and bound the configs kept in memory (3478ea5f8)
+- Fix the lint commands reading a `.config/eslint.config.*` ESLint itself ignores (3478ea5f8)
+- Fix a config held as `.config/engrenage.config.*` taking `.config/` as the project root when loaded from that directory (3478ea5f8)
+- Add role, namespace and domain fields to extensions: an entry of `batiment.contributes.fields` adds an option to every role or, by its `member`, every namespace or domain, typed by augmenting `Batiment.RoleFields`, `Batiment.NamespaceFields` or `Batiment.DomainFields`, validated and defaulted; a role's `complete` finishes or refuses the value and `print` states it in the `Exports` column of project maps (b6407e6ac)
+- Change! a default or preset role setting an option no extension declares to fail, naming the role and the option, instead of dropping it (b6407e6ac)
+  - Migrate: Remove the option from the role preset, or contribute it as a role field.
+- Change! the experimental type `StructureNode` to hold a domain's `specifier`, `exports`, `internals` and `reexport` under `contributed`, `internals` staying `undefined` where the domain leaves it to `structure.internals`; the config and `.domain.json` keep setting them (b6407e6ac)
+  - Migrate: Read each from `node.contributed`, such as `node.contributed?.specifier` in place of `node.specifier`.
+- Change! config layers setting `exports` on one domain: the highest layer's value replaces the others instead of joining them (b6407e6ac)
+  - Migrate: List every export of the domain in the highest layer setting its `exports`.
+- Change the `Exports` cells of project maps to list `index` first, then export styles and `reexport` (b6407e6ac)
+- Change! what a contributed preset's `load` returns: a partial config in the config's own shape (335348622)
+  - Migrate: Nest each dotted path `load` returns: `{ "src.dirs": ["lib"] }` becomes `{ src: { dirs: ["lib"] } }`.
+- Change! the option path `config.origin` takes: an array of keys, such as `["src", "dirs"]` (335348622)
+  - Migrate: Pass `config.origin` an array of keys instead of a dotted path.
+- Change preset, workspace and root values to merge under the config as each option declares, `environments` entries per name and field (335348622)
+- Fix a workspace overriding one key of an inherited record holding dotted keys dropping its other keys (335348622)
+- Fix a `config-metafile-conflict` error on a default directory when the config only adjusts `src.dirs` (335348622)
+- Add `false` to `git.local.files`, protecting no local file (335348622)
+- Fix `git.local.files` adjustments dropping the list a preset or lower layer sets (335348622)
+- Change! engrenage's own lint rules to run as the `recommended` and `preferences` packs of the built-in extension `@auaust/engrenage`, chosen in `extensions` of the engrenage config (810e7c04a)
+- Remove! the lint options `comparisons`, `docs`, `imports`, `performance`, `promises` and `stylistic` (810e7c04a)
+  - Migrate:
+    1. `false`: turn the rules concerned, listed below, `off` in ESLint's `rules`.
+    2. `true`: remove it; where it forced a rule on, turn it on in `rules`.
+    3. To drop a whole pack, set `{ "@auaust/engrenage": { "eslint.packs": { preferences: false } } }` in `extensions`.
+- Remove! the convention names of `comparisons`, `docs` and `performance` (810e7c04a)
+  - Migrate: In ESLint's `rules`, name each convention's rule `engrenage/` and its name in kebab case, `noRuntimeTypeof` becoming `engrenage/no-runtime-typeof`; `noInvertedComparisons` becomes `engrenage/no-inverted-boolean-check`.
+- Remove! the convention names of `imports` (810e7c04a)
+  - Migrate: As above, except, under `engrenage/`:
+    1. `exportOrder`: `sort-exports`, `sort-named-exports`.
+    2. `importOrder`: `sort-imports`, `sort-named-imports`.
+    3. `noUnused`: `no-unused-imports`.
+    4. `noUnusedVariables`: `no-unused-vars`.
+    5. `nodeProtocol`: `prefer-node-protocol`; `typeImports`: `consistent-type-imports`, `no-import-type-side-effects`.
+- Remove! the convention names of `promises` (810e7c04a)
+  - Migrate: As above, except, under `engrenage/`:
+    1. `asyncCallbacks`: `no-async-iterator-callback`, `no-async-promise-finally`.
+    2. `awaitExpressions`: `no-await-expression-member`, `prefer-top-level-await`.
+    3. `promiseAggregators`: `no-await-in-promise-methods`, `no-single-promise-in-promise-methods`, `no-unsafe-promise-all-settled-values`.
+    4. `promiseConstruction`: `no-promise-executor-return`, `no-multiple-promise-resolver-calls`, `no-useless-promise-resolve-reject`, `prefer-promise-static-methods`.
+- Remove! the convention names of `stylistic` on functions, files, names and control flow (810e7c04a)
+  - Migrate: As above, except, under `engrenage/`:
+    1. `conditionals`: `no-else-return`, `no-unneeded-ternary`.
+    2. `exhaustiveSwitches`: `switch-exhaustiveness-check`; `switches`: `switch-case-braces`, `no-fallthrough`.
+    3. `fileLines`: `max-lines`; `functionLines`: `max-lines-per-function`.
+    4. `functionDeclarations`: `prefer-function-declaration`, `adjacent-overload-signatures`, `unified-signatures`.
+    5. `naming`: `naming-convention`; `voidReturns`: `no-confusing-void-expression`.
+- Remove! the convention names of `stylistic` on values and types (810e7c04a)
+  - Migrate: As above, except, under `engrenage/`:
+    1. `assertionStyle`: `consistent-type-assertions`, `no-inferrable-types`, `no-invalid-void-type`.
+    2. `assignments`: `logical-assignment-operators`, `operator-assignment`; `objects`: `object-shorthand`, `prefer-object-spread`.
+    3. `numericSeparators`: `numeric-separators-style`; `textEncodingCase`: `text-encoding-identifier-case`.
+    4. `typeChecks`: `prefer-optional-chain`, `prefer-readonly`.
+    5. `typeStyle`: `consistent-generic-constructors`, `method-signature-style`, `no-extraneous-class`, `prefer-function-type`, `prefer-type-literal-last`.
+- Change! the presets of `eslint-plugin-import-x` to follow the lint option `recommended`, with every other upstream preset, instead of `imports` (810e7c04a)
+  - Migrate: Where `imports` is `false`, set `recommended: false` to drop every upstream preset, or turn the `import-x/` rules you refuse `off` in ESLint's `rules`.
+- Remove! the slot `eslint.conventions` and `Engrenage.ConventionCategories` (810e7c04a)
+  - Migrate: Contribute an ESLint plugin holding the rules to `eslint.packs`, its `recommended` and `preferences` configs setting them, and drop augmentations of `ConventionCategories`.
+- Remove! `defineConvention`, `defineReplacement`, `defineImportReplacement`, `defineGlobalReplacement` and `delegateRule` from `@auaust/engrenage/eslint`, with the types `Convention`, `ConventionEntry`, `Delegate`, `ReportDescriptor` and `RuleOptions` (810e7c04a)
+  - Migrate: Write each rule as an ESLint rule of a plugin in `eslint.packs`; take a rule's options and reports from ESLint's own types.
+- Change upstream presets never to turn on a rule engrenage replaces, even where a project leaves its packs out (810e7c04a)
+- Add directory descriptions to what the generators of the `agents.rules` slot return: a name, the globs of the directories described and a finished Markdown text, typed as `DirectoryDescription` in `future/metalbrain/instructions` (063d1a78f)
+- Remove! the `project-map`, `environment-map` and `foreign-map` directives of instruction files (063d1a78f)
+  - Migrate: Replace each block of these directives in your instruction files with a link to the map `engrenage sync` writes: `.claude/rules/project-map.md`, or `.claude/rules/project-map/<name>.md` for one environment or foreign namespace.
+- Remove! `discovered` from roles, from `src`, `tests`, `bin` and `scripts`, and from the entries of `workspaces.globs` (0a61a0caa)
+  - Migrate: Delete each `discovered` setting; on a role whose files export defaults, set `exports: "default"`.
+- Remove! `files.discovered` from the ESLint scope references (0a61a0caa)
+  - Migrate: Where the `files` or `ignores` of a lint rule you contribute name it, name the scope of an environment instead, such as `files.src`.
+- Change! contributed environment presets with an unknown `execution` value to fail as their extension loads, naming the field, even when no environment uses them or one overrides that value (5a36b6669)
+  - Migrate: In each preset an extension contributes to `environmentPresets`, replace or remove the `execution` values the error names.
+- Change! the `EnvironmentPreset` type and `createEnvironmentPreset` to accept only the hosts, API groups and module formats engrenage knows (5a36b6669)
+  - Migrate: Replace or remove the values type checking reports.
+- Change! the `@auaust/extendo` engrenage runs on to `^0.2.0`, which fails a script or contributed command whose options share a short flag or a key, whose `conflicts` names an unknown option, whose names or flags no argument could match, or whose required argument follows an optional or variadic one (37990d412)
+  - Migrate: update `@auaust/extendo` to `^0.2.0` where your project depends on it, and apply the notes `pnpm engrenage migrations @auaust/extendo --from 0.0.1` prints.
+- Fix Python tools reporting uv as not installed when the directory they run in is missing (37990d412)
+- Remove! `format` from the `Filesystem` extensions receive; sync and every command settling changes still format the files they stage (861cc1bad)
+  - Migrate: Delete calls to `filesystem.format`.
+- Remove! `readJsonFile` and the `FileFormatter` type from `./filesystem/internals` (861cc1bad)
+  - Migrate: Replace `readJsonFile(path)` with `JSON.parse(await readFile(path, "utf-8"))`.
+- Add the `project-structure` section, contributed by `@auaust/batiment`, telling agents to read the structure rule and the existing project maps, the root one and each touched top-level namespace's, before placing code or judging, planning or changing structure (7b3e31ed5)
+- Change! metalbrain's instructions to stop naming the rules and commands of engrenage and batiment, the structure rule included (7b3e31ed5)
+  - Migrate: Where `.claude/rules/structure.md` is installed: in `AGENTS.md`, above the line referencing `sections/shell.md`, add the lines `<!-- @reference @auaust/engrenage/metalbrain/sections/project-structure.md -->` and `<!-- @end -->`.
+- Change the `environment` section to name the commands for linked repositories, code clones and another repository's checkout; every role loads 119 to 139 more words (7b3e31ed5)
+- Change the check of where a request belongs to sit in the `analysis` section instead of `environment` (7b3e31ed5)
+- Change `engrenage init` to set up a library that builds and passes `gate --all` unedited: it writes `src/entry.ts` instead of `src/index.ts`, a first test, `@types/node`, the `description`, `sideEffects`, `exports` and `repository` fields, the last from the `origin` remote, and formats every file it writes (1e1cce4c9)
+- Change `engrenage init` to write `.changeset/config.json` itself, without a terminal, instead of running `changeset init` (1e1cce4c9)
+- Change `engrenage init` to license every package `UNLICENSED`, public ones included (1e1cce4c9)
+- Remove! `publicLicense` from `@auaust/engrenage/package/constants` (1e1cce4c9)
+  - Migrate: Write the license name instead.
+- Add a `range` option to `addDevDependency` of init step contexts (1e1cce4c9)
+- Fix the gate failing before a repository's first commit (1e1cce4c9)
+- Fix a first sync formatting files that the `.prettierignore` it writes ignores (1e1cce4c9)
+- Change! `engrenage init` to make every library private by default, and to fail before writing anything on an unscoped one not stated public (49e0e6b47)
+  - Migrate: Scope the library's name, or state `"publishConfig": { "access": "public" }` in its `package.json` before running `engrenage init`.
+- Change `engrenage init` to start a missing `package.json` itself instead of running `pnpm init` (49e0e6b47)
+- Change the ESLint config to require the `repository` field of `package.json` only where the checkout has an `origin` remote (49e0e6b47)
+- Change! `mainRole` of `future/metalbrain/runtimes/constants` to live in `future/metalbrain/instructions/constants` (c54d29ab7)
+  - Migrate: Import it from `@auaust/engrenage/future/metalbrain/instructions/constants`.
+- Remove! `metalbrain/templates/compass.md`, the text a project without `agents.compass` gets staying the same (c54d29ab7)
+  - Migrate: Reference `@auaust/engrenage/metalbrain/sections/compass.md`, whose block holds that text.
+- Add `indexFile` to the languages an extension registers through batiment: the file making a directory a domain where an environment's roles name none (140ee937e)
+- Change! an environment whose roles name no index file, and which selects neither TypeScript nor JavaScript, to take no domain from an `index.ts` (140ee937e)
+  - Migrate: Give the environment an `index` role whose `file` is `index.ts`.
+- Change! `indexFile` of `NamespaceFileNames` to `undefined` where neither roles nor languages name an index file (140ee937e)
+- Change `engrenage init` to create `.config/lefthook.yml`; a `lefthook.yml` at the root stays accepted, `git mv lefthook.yml .config/lefthook.yml` moving it if you wish (95d006034)
+- Change! sync to fail on a project holding both `lefthook.yml` and `.config/lefthook.yml`, naming them, instead of ignoring the one in `.config/` (95d006034)
+  - Migrate: delete the file you do not use, lefthook reading the one at the root while both exist
+- Fix a project keeping `.config/lefthook.yml` never having its gate commands synced, and being offered a second file by `engrenage init` (95d006034)
+- Add maps to `extensions`, alone or in its lists, stating what the project takes of each library, built-in ones included, by library, slot and entry name, `*` standing for the others: `{ "@auaust/toolkit": { "sync.targets": false } }`; `false` for a whole library drops its instructions too (8ed5874a5)
+- Add `leftOut` to the extension registry, listing the contributions to a slot the project leaves out (8ed5874a5)
+- Add completion of built-in extension and slot names in those maps (8ed5874a5)
+- Change! the names of the built-in extensions holding a future library's content to its package name (8ed5874a5)
+  - Migrate: In `requires`, `isActive` calls and `@extension` directives, replace `project/structure` by `@auaust/batiment` and the prefix `tools/metalbrain` by `@auaust/metalbrain`.
+- Remove! the built-in extension `tools/agents/claude` and its export `toolsAgentsClaude` of `@auaust/engrenage/builtins` (8ed5874a5)
+  - Migrate: Use `@auaust/metalbrain/claude`, exported as `toolsMetalbrainClaude`, which registers the `claude` runtime.
+- Change! `ConfigInput["extensions"]` to accept a map beside a list (8ed5874a5)
+  - Migrate: In code reading or spreading `extensions` of a config input, handle a map, which is no list.
+- Add linking a built library declaring no executable to `engrenage link`, which now names the executable a checkout's build lacks (f67faac45)
+- Remove! `linkedExecutables` from `@auaust/engrenage/pnpm/constants` (f67faac45)
+  - Migrate: Read the executables a checkout's manifest declares instead.
+- Change! the `ResolvedAgents` type of `future/metalbrain/runtimes` to hold metalbrain's options alone, without `claudeSettings` and `gate` (99265dd0d)
+  - Migrate: Where you read `claudeSettings` or `gate` from a `ResolvedAgents`, type it as `ProjectAgents` from `@auaust/engrenage/metalbrain`.
+- Add the `ProjectAgents` type to `metalbrain`, the whole resolved `agents` config (99265dd0d)
+- Change! the `auaust/` prefix of lint rules to their owner's: `batiment/` for the `structure` category but `debt-markers`, `metalbrain/` for `debt-markers`, `engrenage/` for every other rule (823da3d93)
+  - Migrate:
+    1. In sources, lint configs, role `rules` and suppressions files, replace `auaust/` in rule names, never `@auaust/`, by the first match below.
+    2. `debt-markers`: `metalbrain/`.
+    3. `import-*`, `role-*`, `domain-content`, `index-declarations`, `module-state`, `no-misplaced-tests`, `readonly-constants`, `type-only-roles`: `batiment/`.
+    4. Others: `engrenage/`.
+- Change! the names of the config objects engrenage builds and its `info-rules` settings key from `auaust/` to `engrenage/` (823da3d93)
+  - Migrate: In lint configs reading them, replace `auaust/` by `engrenage/`.
+- Remove! the `AuaustRules` type of `@auaust/engrenage/eslint` (823da3d93)
+  - Migrate: Use `EngrenageRules`, `BatimentRules` or `MetalbrainRules`, by the prefix of the rules you name.
+- Change `engrenage sync` to rename the lint rules it wrote to `.vscode/settings.json` under `auaust/`, keeping their severities (823da3d93)
+- Add package names to `extensions`: a listed package states its rules, skills, agents and sections as plain data, `{ instructions: [...] }`, the default export of its `./agents` path, and needs no engrenage import (8986baaf1)
+- Add `packages` to list slot declarations, opening a slot to listed packages at the path and key it names or, without a key, to one entry loading the package's module (8986baaf1)
+- Fix what an extension installed staying once the config no longer lists it or it contributes it no more: sync removes its rules, skills, agents and `AGENTS.md` sections, keeping the project's own text (8986baaf1)
+- Change! `createFragmentSources` and `createMetalbrainFacts` of `future/metalbrain/facts` to take the package shipping metalbrain's own instructions (8986baaf1)
+  - Migrate: Pass `{ name, root }` of that package, `@auaust/engrenage` and its root URL, as the first argument of `createFragmentSources` and as `metalbrain` to `createMetalbrainFacts`.
+- Add `metalbrain agents load`, stating by section and contributor the words the session, an agent, a skill or a path loads, those always read apart from those read on a condition (e23419991)
+- Add `readings` to the entries of the `agents.instructions` slot, valuing each document and rule their readers read beyond the body as `always`, `sessions` or `condition` (e23419991)
+- Add `files` to the `agents.runtimes` slot, listing the instruction files a runtime loads by itself (e23419991)
+- Change! `engrenage sync` to fail when an instruction entry whose body the project holds links a document or rule its `readings` lacks, or names one nothing links (e23419991)
+  - Migrate: Give each such entry `readings: { "<path under its package's metalbrain directory, without .md>": "<always, sessions or condition>" }`, as the failure lists them.
+- Change the message of a hook whose program is missing to name that program alone; run `engrenage sync` to update your installed hook commands (1200508a2)
+- Change! the global `AgentRuntimes` interface to live in the `Metalbrain` namespace instead of `Engrenage` (1200508a2)
+  - Migrate: Where you declare an agent runtime, augment `Metalbrain.AgentRuntimes` instead of `Engrenage.AgentRuntimes`.
+- Change! `claudePermissions` to export from `metalbrain/claude/constants` instead of `future/metalbrain/runtimes/constants` (1200508a2)
+  - Migrate: Import it from `@auaust/engrenage/metalbrain/claude/constants`.
+- Add `future/metalbrain/workspace`, the `Workspace` type stating the root, files, state directory and agents metalbrain works in, and `metalbrainStateDirectory` in `future/metalbrain/workspace/constants` (07ac18f09)
+- Change! the `Agent` type to export from `future/metalbrain/workspace` instead of `future/metalbrain/runtimes` (07ac18f09)
+  - Migrate: Import `Agent` from `@auaust/engrenage/future/metalbrain/workspace`.
+- Add `future/metalbrain/planning`, issue planning behind metalbrain's own entry, with `declarePlanningOptions` declaring the options it acts on (dc28742b7)
+- Add `future/metalbrain/files`, the `Filesystem` port of metalbrain and its file helpers (dc28742b7)
+- Add the `CitationPolicy` type and `formatUncitableCitations` to `future/metalbrain/records` (dc28742b7)
+- Change! the `GithubWrite` type to export from `future/metalbrain/planning` instead of `github` (dc28742b7)
+  - Migrate: Import `GithubWrite` from `@auaust/engrenage/future/metalbrain/planning`.
+- Change! the planning extension's name to `@auaust/metalbrain/planning` instead of `tools/github/issues/planning` (dc28742b7)
+  - Migrate: Replace `tools/github/issues/planning` with `@auaust/metalbrain/planning` wherever your instruction files, such as in `@extension` blocks, or your config name the extension.
+- Add `nameScope` to list slots of extensions, the entry field within each value of which entry names are unique (dc28742b7)
+- Change the `agents.instructions` slot to accept entries of different kinds sharing a name, such as a skill and its agent (dc28742b7)
+- Change! `wordCapsFile` to export from `metalbrain/constants` instead of `metalbrain/claude/constants` (b6407e6ac)
+  - Migrate: Import it from `@auaust/engrenage/metalbrain/constants`.
+- Change! `toolsGithubIssuesPlanning` of `@auaust/engrenage/builtins` to `toolsMetalbrainPlanning` (b6407e6ac)
+  - Migrate: Import it under its new name.
+- Remove! `declarationExtension`, `everyTypescriptExtension`, `jsxFlavours`, `moduleExtensions`, `tsxExtensions` and `typescriptExtensions` from `@auaust/engrenage/typescript/constants` (b6407e6ac)
+  - Migrate: Write the extensions and JSX flavours you use instead.
+- Remove! `conventionEntry` from `eslint/constants`, `missingCompassTemplate` from `metalbrain/constants`, `agentsTemplate` from `future/metalbrain/instructions/constants` and the `SkillAgent` type from `future/metalbrain/instructions` (b6407e6ac)
+- Remove! `importConfigFile` and `writeFileAtomically` from `filesystem/internals` (b6407e6ac)
+- Remove! `Accessors`, `applyInputDefaults`, `createAccessors` and `findValueOrigin` from `options/internals` (b6407e6ac)
+- Change! the `Section` type of `extensions` to state the resolver it needs, so an extension key whose section annotates `config` with a context or key engrenage does not provide fails type checking (7532991b0)
+  - Migrate: Where an extension's section reads `config`, annotate it as `ConfigResolver`, and give a `Section<Output>` return type that type as its second argument.
+- Change the `ExtensionSections` type of `extensions` to accept any type, giving an empty record for one owning no config key (7532991b0)
+- Add the `ConfigResolver` type to `extensions`, the config an extension's section receives (7532991b0)
+- Fix `declare` giving an option with an empty object or array as its default the default's own type instead of the option's (7532991b0)
+- Change! `batiment map --check` to fail on workspaces depending on each other, on top-level namespaces granted imports of each other, and on a published package depending on an unpublished workspace outside its `devDependencies` (0070a6d32)
+  - Migrate: Run `pnpm batiment map --check`. Remove one side of each cycle listed; for a published package, move the workspace to `devDependencies` when only development needs it, otherwise publish it.
+- Fix `batiment map` printing the scope tree's warnings a second time as errors (0070a6d32)
+- Remove! the lint option `structure`: structure lint now runs as packs of `@auaust/batiment`, chosen in `extensions` of the engrenage config (025114f1f)
+  - Migrate:
+    1. `structure: false`: set `{ "@auaust/batiment": { "eslint.packs": false } }` in `extensions`.
+    2. `structure: { importLayers: false }`: turn `batiment/import-layers` off in ESLint's `rules`; likewise for any other rule.
+- Remove! `debtMarkers` from the lint option `structure`: `metalbrain/debt-markers` now runs as a pack of `@auaust/metalbrain` (025114f1f)
+  - Migrate: Where `structure` or its `debtMarkers` is `false`, set `{ "@auaust/metalbrain": { "eslint.packs": false } }` in `extensions`, or turn `metalbrain/debt-markers` off in ESLint's `rules`.
+- Remove! `boundaryMessages` from `@auaust/engrenage/eslint/constants` (025114f1f)
+- Change! the `batiment/import-workspaces` lint rule to refuse any root file importing a workspace, tests and configuration files included, and a workspace importing by path a root file outside every top-level namespace (b72974f18)
+  - Migrate: Run `pnpm engrenage eslint`. For each error of this rule, move the shared code to a top-level namespace of the root, or the importing file into the workspace.
+- Fix an import between scopes being reported a second time by the rules on imports between top-level namespaces and test variants (b72974f18)
+- Remove! `syncFiles`, `anchorGlobs` and `settlePreset` from `./blocks/internals` (d9e9ac35b)
+- Change! the `BlockSyntax` and `BlockFillers` types to export from `./blocks/internals` instead of the root entry (d9e9ac35b)
+  - Migrate: Import `BlockSyntax` and `BlockFillers` from `@auaust/engrenage/blocks/internals`.
+- Remove! the `FileSync` type from the root entry (d9e9ac35b)
+- Change! the structure checks to report each file of a top-level namespace, namespace or domain directory that matches no role, except `.gitkeep`: as `unselected-language` when its environment does not select its language, as `mislocated-file` when a role of another top-level namespace names it, otherwise as `unclassified-file`, each an error under `strict` and a warning under `loose` (0d4dd16e3)
+  - Migrate: Run `pnpm batiment map --check`, then for each file listed, move it to where a role matches it, enable the role it needs, such as `entry` for `src/entry.ts`, declare one, or delete it.
+- Change the `skip` of `Filesystem.list` to leave out matching files, not only directories (0d4dd16e3)
+- Fix the structure walk reading git-ignored files, a directory holding only such files no longer counting as a domain (0d4dd16e3)
+- Change! structure, role, boundary, effect and doc lint rules to place each workspace's files in the workspace's own top-level namespaces, domains and roles, as the root's (372d89f10)
+  - Migrate: Run `pnpm engrenage eslint` and fix the errors it reports in workspace files, such as tests to move under the environment they test (`home/tests/src/…` for `home/src/…`), or record them with `pnpm engrenage eslint:suppress`.
+- Change! `batiment map --check` and the gate to fail on import cycles between modules inside a workspace and across workspaces, reading each file only in the languages its environment selects (833f20b32)
+  - Migrate: Run `pnpm batiment map --check` and break each import cycle listed, such as by moving what both modules import to a third one.
+- Change `batiment map` to print every workspace's structure, its `--output json` facts holding each top-level namespace under its ID, such as `theme/src` (4a65f2801)
+- Change! `batiment map --check` and the gate to fail on structure errors inside a workspace, and `engrenage sync`, its check and `engrenage init` on those that stop them at the root (4a65f2801)
+  - Migrate: Run `pnpm batiment map --check` and fix what it lists, such as a missing `purpose` on the `structure` of a workspace's environment.
+- Fix `batiment map` failing its check without printing the structure errors its tree does not show, such as two members sharing an address (4a65f2801)
+- Change! word caps to count only the words your project writes, in every text a role always reads, preloaded skills, linked documents and path rules included, so shared text that grows no longer fails `engrenage sync` (754d120c8)
+  - Migrate:
+    1. Once this release's other notes are applied, delete `.config/metalbrain/word-caps.json`.
+    2. Run `pnpm engrenage sync`, which records each cap anew.
+
+### Patch Changes
+
+- Add web search to the `gatherer` agent (eaf9b6f5b)
+- Change dispatching agents to brief one agent on all the ready work of one kind, questions to an analyser and changes to a debugger or worker, never splitting it by an estimate (eaf9b6f5b)
+- Change dispatched agents to pick from the titles of their brief what goes together, to stop with a coherent first step and the phases they found once the work begun shows too large, and to finish the other works when one is stopped (eaf9b6f5b)
+- Change agents to close the finished issues of a stopped batch and brief the unread ones again (eaf9b6f5b)
+- Change the thoroughness warnings to state the rule the agents' instructions state (eaf9b6f5b)
+- Change agents to keep at most two agents in flight besides gatherers, unless the user sets another number (eaf9b6f5b)
+- Change the dispatch hook to accept issues and drafts ready for a worker in a debugger's brief naming other work too (eaf9b6f5b)
+- Change `planning walk check` to print the title of each ready issue, and to list as its followers ready issues for a worker and a debugger alike, each with its role and title (eaf9b6f5b)
+- Change resume prompts and handoffs to be written from what the agent already knows, with no lookup until they are written (eaf9b6f5b)
+- Change agents to write drafts, records, handoffs and reports whatever agents are in flight (eaf9b6f5b)
+- Change the review of a large instruction change to one writer that also applies the fixes it is confident are necessary, with no further round (eaf9b6f5b)
+- Change the consultant of a walk to handle every issue it is sent, as far as the code and settled records decide it, instead of one per free slot, and to put one leaf settling what the rest builds on first where nothing yet does (eaf9b6f5b)
+- Change curation to dispatch one analyser per stage, and planning sessions one planner on several items (eaf9b6f5b)
+- Change every role to load 62 to 266 more words, except `shape`, which loads 73 fewer (eaf9b6f5b)
+- Fix a failed `pnpm view` hiding what pnpm printed: the error shows it (7fa684061)
+- Change debugging main sessions to dispatch unasked each change far costlier to make than to brief and review, settling the next steps while its agent runs, and to ask before applying a fix in another repository's checkout (0612b577e)
+- Change the `debugging` skill to load 110 more words in main sessions (0612b577e)
+- Add the `tsconfig` role, matching the tsconfigs of `src`, `tests`, `bin`, `scripts` and `tooling`, the `commands` role, matching the other modules of a command group, and the `documents` role, matching the Markdown of `reference`, to the project maps (d0abb1e03)
+- Add the `commands` and `documents` role presets to `@auaust/engrenage/roles` (d0abb1e03)
+- Fix `metalbrain hook claude PreToolUse guardToolUse` letting through `kill`, `killall` and `pkill` calls and expanded `metalbrain` arguments it is meant to deny (61421216d)
+- Add `trappedPrograms` and `commandPathPrefix` to `future/metalbrain/runtimes/constants` (61421216d)
+- Fix import cycles and import lint missing the modules imported through a hand-declared `package.json` import that lists several targets, such as `["./src/*.ts", "./src/*.tsx"]` (a7c82f60e)
+- Add lint packs of listed packages: a package in `extensions` whose `./eslint` path exports an ESLint plugin has its `recommended` and `preferences` packs run in every scope, any other pack once chosen by name, as `{ "@auaust/toolkit": { "eslint.packs": { strict: true } } }` (80ae194e6)
+- Add the slot `eslint.packs`, through which an extension object contributes a plugin's packs, or a function building the plugin from each scope's config, whose packs may set rules to `info`, and states by rule the files it runs on (80ae194e6)
+- Add types for the rules of listed packages in lint configs, declared by `engrenage sync` in `.config/eslint.d.ts` (80ae194e6)
+- Add `loadedNames` to list slot declarations, and `chooseNames` to the extension registry, for slots whose entry names are known only once loaded (80ae194e6)
+- Fix `batiment map --check` failing without an error line for what its tree only marks, such as an unclassified directory (60645022d)
+- Change the migration notes `engrenage migrations` and `engrenage sync` print across several releases to run from the oldest release to the newest, the order to apply them in (be69b7d38)
+- Change the messages of `batiment/index-declarations` and `batiment/import-effects` to advise a package subpath without naming `src.exports`, the option exposing one (a6a4a703c)
+- Add an agents' gate step failing on import cycles between Python files, read with the project's Ruff (936ea14dd)
+- Add `readers` to the rule entries of the `agents.instructions` slot, stating when the readers of each skill, agent, section or rule it names read the rule, as if that entry's `readings` held it; sync fails when a rule whose body the project holds names one no entry registers (4cb3ec0b9)
+- Change the order of the sections `engrenage init` writes to a new `AGENTS.md`: `environment`, `auaust-libraries` and `verification` come last (4cb3ec0b9)
+- Add a warning, on each run, naming every linked checkout whose build is stale or unrecorded and the command rebuilding it (78c6684a4)
+- Fix a malformed build record in a linked checkout failing every run, `engrenage link --remove` included (78c6684a4)
+- Add `rules` to namespaces and domains, in the config, `.namespace.json` and `.domain.json`: ESLint rules in the form roles take, applied to every file the member holds, sub-domains included, the innermost member winning rule by rule and all of them winning over a role's; an environment without `structure` takes them in its `.namespace.json` or, where it can state its `purpose`, in `environments.<name>` (5002eb219)
+- Fix sync deleting the project's own text with a skill, agent or attribution rule file it removes: only the package's block goes, and the file once nothing else remains (9a4564714)
+- Fix removing the last of several blocks sharing one end marker dropping that marker (9a4564714)
+- Fix `engrenage sync` writing no barrel in a workspace, such as a `types` role's, and removing those already there (be82cb58e)
+- Add a project map for each top-level namespace of a workspace, `.claude/rules/project-map/<workspace>/<namespace>.md`, linked from the overview with its import rights (865f800e9)
+- Change the project map to describe import categories by top-level namespace, such as `the src namespace's files`, no longer by environment (865f800e9)
+- Change the `structure` rule to name each project map by its top-level namespace, those of workspaces included, no longer by environment (865f800e9)
+- Change the `structure` rule to state that ambient declarations are never support, in place of "between support and the environment" (865f800e9)
+- Change the project map's notation of an import alias from `#alias/…` to `<alias>…` (865f800e9)
+- Change the map of a workspace's foreign namespace to `.claude/rules/project-map/<workspace>/<namespace>.md`, apart from those of the same name in other scopes (865f800e9)
+- Fix the missing project map of a foreign namespace in a project without a structured namespace (865f800e9)
+
 ## 0.31.1
 
 ### Patch Changes
