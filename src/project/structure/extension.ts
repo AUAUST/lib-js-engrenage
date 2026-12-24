@@ -9,8 +9,8 @@ import type { Extension } from "#project/config";
  * Owns the `layouts` slot and the `structure`, `structure.options`,
  * `structure.context`, `structure.domainContract`, `aliases`, `aliases.scopes`,
  * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
- * `importGrants`, `importResolver` and `src.exports` config keys. Contributes
- * the structure rule, the project map's descriptions, the agents-only
+ * `importGrants`, `importResolver` and `src.exports` config keys. Contributes the
+ * structure section and rule, the project map's descriptions, the agents-only
  * `batiment map --check` gate step, structure lint, the configured effect doc
  * tags, and the `commands`, `programs` and `mirror` layouts.
  */

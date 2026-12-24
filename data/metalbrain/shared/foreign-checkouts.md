@@ -1,6 +1,6 @@
 # Foreign checkouts
 
-Working from your session in a foreign checkout, another registered repository's, where an agent works under that repository's instructions and gates: the directory `pnpm engrenage link` lists for it, otherwise the one the user names, asked for when they named none. Each rule here replaces the `worktree-dispatch.md` step it covers; `§…` names this file's sections.
+Working from your session in a foreign checkout, another registered repository's, where an agent works under that repository's instructions and gates: the directory it is linked at, otherwise the one the user names, asked for when they named none. Each rule here replaces the `worktree-dispatch.md` step it covers; `§…` names this file's sections.
 
 ## Linking
 
@@ -9,8 +9,6 @@ Create or remove a link only on the user's request or confirmation; list or repo
 ## Starting
 
 Before the first dispatch there, report its branch and uncommitted files and list its hold branches of the kinds your skill names, handled as in the main checkout. On its default branch, ask the user for the branch to work on, then switch to it, creating it when absent.
-
-Then, before planning commits there, run `pnpm engrenage sync --check` in it. An outdated migration record means its engrenage is newer than the one it is synced for, and its gate refuses every commit until the upgrade: plan that upgrade, with all its migration notes and checks force, as the first commit.
 
 ## Dispatch
 

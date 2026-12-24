@@ -70,7 +70,7 @@ Judge a design by these criteria, never by its size:
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
-| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                                 |
+| Ownership    | Gives each concern one owner placed by the project's structure, and each contract one authoritative, explicit definition                            |
 | Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
 | Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
@@ -87,7 +87,7 @@ Before removing or replacing a part of a package's public contract, or making it
 
 ### New structure
 
-Structure is what `.claude/rules/structure.md` places code by, each member's `purpose` and public surface included: read it first. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
+Structure is what the project's instructions place code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
@@ -111,7 +111,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 
 - **A `Leaf:` line, the defect in the current or a registered repository.** A `problem` there, `--parent <the Leaf: issue>`, `--repo <its repository>` outside the current one.
 - **The current repository.** `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
-- **A repository `pnpm engrenage link` lists.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
+- **A linked repository, one used from its local checkout.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
 - **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
 ## Finishing

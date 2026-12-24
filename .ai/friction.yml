@@ -2440,3 +2440,8 @@ entries:
     tried: syncing one temporary project twice in a test, its file rewritten on disk between
     stopped: the second loadConfig returned the first files, so sync saw no change; used a second project
     created: 2026-12-24T00:35:53Z
+  - id: FR-4b4385
+    subject: grep wrapper regex limits
+    tried: bounded quantifiers around a match, case-insensitive
+    stopped: search crashed with a regex complexity error
+    created: 2026-12-24T00:49:02Z

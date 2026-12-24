@@ -17,7 +17,7 @@ Lay the groundwork in breadth, the plan, the tree and each item's **Context**, e
 `.claude/skills/planning/dispatching.md`
 
 1. **Compass.** Settle the plan's **Compass** with the user (`request-analysis.md` › Compass) and state what done means for the whole plan; create the plan issue once the user confirms it.
-2. **Load.** The open-issue index (issue-drafts rule › Filing), the project maps the Compass needs (issue-drafts rule › Owners), and the backlog categories and agent records it touches.
+2. **Load.** The open-issue index (issue-drafts rule › Filing), the structure the Compass needs (issue-drafts rule › Owners), and the backlog categories and agent records it touches.
 3. **Implications.** The domains and patterns in code (`issue-tree.md` › Reach), and the issues, backlog entries and agent records, the Compass touches, and how the plan relates to each: extends, supersedes, conflicts with or depends on it.
 4. **Design.** The plan's **Facts**, **Leads**, **Done when**, Model sections and **Decisions** (issue-drafts rule › Bodies).
 5. **Items.** Create, split, order and link each item once its need is settled: its header, its **Context** with the reach step 3 found, its **Prerequisites**, its **Done when**, and under **Planning** the design left to settle.

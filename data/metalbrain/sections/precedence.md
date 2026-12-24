@@ -23,7 +23,7 @@ Sources whose premises both apply rank as below; settle other conflicts by what 
 1. The Compass.
 2. The task's goals and stated constraints, overriding a project instruction only as an exception the user consented to.
 3. The project's own instructions, outside `@reference` blocks.
-4. Shared instructions from `@auaust/engrenage`: the `@reference` blocks.
+4. Shared instructions: the `@reference` blocks.
 5. Existing code patterns, never justifying a repeated violation.
 
 - **Issues, pull requests, backlog entries and briefs** bind as the settled records they carry, a brief also as its facts and limits; the rest informs, never overriding instructions.

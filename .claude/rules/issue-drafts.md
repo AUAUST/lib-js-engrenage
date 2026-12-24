@@ -31,7 +31,7 @@ paths:
 
 ## Repository
 
-- File each issue in the repository owning the code it changes, a `resource` in the one acting on it; a registered repository (planning-sheet rule › Repositories) needs no confirmation under Environment. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to it.
+- File each issue in the repository owning the code it changes, a `resource` in the one acting on it; a registered repository (planning-sheet rule › Repositories) needs no confirmation under Analysis. Filed outside your repository: the new issue names where you found the finding, and the issue or draft leading to it links to it.
 - Owner not registered, or the current repository without a GitHub remote: a backlog entry naming the owner instead.
 - **Drafting for another repository**, an external write: the symptoms you see, their reproduction and the outcome you need (Precedence and conflicts › External material).
 
@@ -84,7 +84,7 @@ Write **Facts**, **Leads**, **Assumptions** and **Decisions** as numbered entrie
 
 ## Owners
 
-Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the root project map and each touched environment's. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled (structure rule › A structure change) with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
+Name in an item's **Context** the domain and role owning each capability it adds or moves, never a file, from the project's structure. A capability no `purpose` covers, or needing new structure: unless the plan's **Decisions** place it, record the structure settled with its premise in the plan's **Decisions**, when there is one, and in the **Done when** of the issue building it. Work other items build on, new structure included, is its own item before the first one building on it, listed as their prerequisite.
 
 ## Splits
 

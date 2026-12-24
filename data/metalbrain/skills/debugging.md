@@ -42,7 +42,7 @@ With `Walk:` and `Leaf:` lines in your brief, write up the reported defect, neve
 
 - **A `Leaf:` line, the defect in the current or a registered repository.** A `problem` there, `--parent <the Leaf: issue>`, `--repo <its repository>` outside the current one.
 - **The current repository.** `--parent <its parent> --after <it>`, right after your input issue; without one, last under the walked issue.
-- **A repository `pnpm engrenage link` lists.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
+- **A linked repository, one used from its local checkout.** A `problem`, `--repo <that repository> --parent <your input issue>`, never fixed in that checkout.
 - **Any other.** By `.claude/rules/issue-drafts.md` › Repository.
 
 <!-- @end -->

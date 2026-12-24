@@ -7,6 +7,7 @@ description: Thoroughness levels, prior art, formats, dependency choices and the
 
 Take the smallest step toward the ideal that meets the current need and that no later step must undo, sized by the work it takes, never by the structure it adds.
 
+- **A session's first request, and any that may belong to another repository.** Check where it belongs; elsewhere, unless it explicitly spans repositories, ask the user to confirm the location before any change, or, as a subagent, stop and report it.
 - **A premise no settled record holds.** Verify it before building on it, a request's root belief before its symptoms.
 - **A statement you may have misread, or a request you suspect rests on a wrong belief.** State your reading and the one you suspect to whoever receives your work, with any verification; until it is settled, work only on what it cannot affect.
 - **A request, draft or decision missing its premise.** Settle it before work starts, asking whoever knows it in the main session, before dispatching as a dispatcher. Dispatched, infer it and mark it inferred, unless it would shift your whole work: then stop and report it.

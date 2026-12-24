@@ -63,7 +63,7 @@ Judge a design by these criteria, never by its size:
 | Criterion    | Met when the design                                                                                                                                 |
 | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Purpose      | Places each capability and new member's `purpose` within the `purpose` or Compass of every member holding it, repository and package included       |
-| Ownership    | Gives each concern one owner placed by the structure rule, and each contract one authoritative, explicit definition                                 |
+| Ownership    | Gives each concern one owner placed by the project's structure, and each contract one authoritative, explicit definition                            |
 | Direction    | Depends only on lower layers and foundations, in no cycle, reaching a package, namespace or domain from outside only through its public surface     |
 | Roles        | Fits each module to its role's contract and effect level, keeping execution and each state's lifetime predictable                                   |
 | Simplicity   | Reads without explanation and holds no complexity its concerns do not need; several small pieces never hide a missing abstraction                   |
@@ -80,7 +80,7 @@ Before removing or replacing a part of a package's public contract, or making it
 
 ### New structure
 
-Structure is what `.claude/rules/structure.md` places code by, each member's `purpose` and public surface included: read it first. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
+Structure is what the project's instructions place code by, each member's `purpose` and public surface included. Weigh adding or changing it against placing the code in the existing structure, by the criteria above and:
 
 - **Root.** Giving a concern the owner or abstraction it lacks beats patching each site the gap shows in.
 - **Scope.** A capability outside its host's `purpose` or Compass leaks, whatever it saves now: weigh splitting it out now against leaving it, by each option's cost and dependents; a split not worth its cost yet is prepared, the capability grouped in its own namespace reached only through its public surface.
@@ -91,7 +91,7 @@ Your brief gives the commit range ending at your `Base:` commit, any files or do
 
 - Judge the files as they stand, never commit by commit: the range only locates them. Seek what each agent's work gets wrong alone and together; at a plan's close, a **Done when** clause not holding is a plan finding.
 - Start from the full gate, each failure a finding; read each reviewed file whole, searching beyond them only for twins of what they hold and for helpers they could reuse.
-- Shorten the code, its behavior kept: extract generic logic into a `utils` module, reuse a helper, or state the logic in less code; each reduction is a finding. Where the project has jscpd, run `pnpm engrenage jscpd:new <the range's first parent> --min-tokens 25` before and after your reductions, each clone a candidate.
+- Shorten the code, its behavior kept: extract generic logic into a `utils` module, reuse a helper, or state the logic in less code; each reduction is a finding. Where the project has a clone finder, list the clones added since the range's first parent before and after your reductions, each a candidate.
 - Each refused action whose trigger you confirm is a finding.
 - Files past your run: stop by §Thoroughness, naming the files reviewed and those left; review only the files your brief leaves you.
 

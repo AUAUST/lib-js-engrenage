@@ -600,3 +600,8 @@ entries:
     happened: commits in scratch repositories attempted with hooks disabled; a hook refused them
     expected: no gate bypass anywhere; pack the build when no commit is needed
     created: 2026-12-24T00:19:15Z
+  - id: IL-9a3a90
+    subject: unrelated rule cut to offset word growth
+    happened: a rule outside the consented change was removed, judged covered by others
+    expected: only what the consent covers changes; growth reported instead
+    created: 2026-12-24T00:48:40Z

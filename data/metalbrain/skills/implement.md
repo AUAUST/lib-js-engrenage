@@ -22,7 +22,7 @@ Design the code by §Design criteria, reading the specification by the request a
 <!-- @shared-file request-analysis.md -->
 <!-- @end -->
 
-- Deliver the outcome and each listed test case, placing code where the specification or the structure rule assigns its owner.
+- Deliver the outcome and each listed test case, placing code where the specification or the project's structure assigns its owner.
 - Read only what your next edit needs, by search and line range, never whole files in batches.
 - A finding against a stated fact or decision premise, only your outcome resting on it: design from what the finding supports and report the difference.
 - Your picture is the specification with what a plan above it states: settle each choice reaching no further than your outcome.
@@ -32,7 +32,7 @@ Design the code by §Design criteria, reading the specification by the request a
 
 ## Stops
 
-Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change (Environment table) other than a removal `compatibility.md` directs, or any choice past your picture;
+Stop before applying the change concerned, and report, when the specification cannot hold as written or its direction misses its end state; a reading of it you doubt, or a finding other work rests on, would change the code; a sounder way meets it with less reach; the outcome needs what it does not state: reach, a home free of architectural debt, a user-facing change other than a removal `compatibility.md` directs, or any choice past your picture;
 
 <!-- @extension @auaust/metalbrain/planning -->
 
@@ -40,7 +40,7 @@ it needs a contract change to a plan's Model section the issue does not state;
 
 <!-- @end -->
 
-or a defect in a repository `pnpm engrenage link` lists blocks it: never work around one.
+or a defect in a linked repository, one used from its local checkout, blocks it: never work around one.
 
 Open the report with `Linked defect: <repository>` and the defect, where it shows and your leads; otherwise with `Scope stop:` and what cannot hold, where, the options and the one you find sound with its premise, a missing home as the prerequisite item it needs.
 
@@ -52,7 +52,7 @@ Under a `Walk:` line, its repository counts as linked, and after either stop you
 
 ## Finishing
 
-- The change is done when its outcome holds, with the release work the Environment table requires. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
+- The change is done when its outcome holds, with the release work the project's instructions require. As a subagent, report a completion, a stop, or `Blocked:` with a stop record; briefed several issues, each as closed or advanced with its remainder.
 - Commit a checkpoint too when your next steps would spread a settled step across many files.
 
 <!-- @shared-body delivery.md -->

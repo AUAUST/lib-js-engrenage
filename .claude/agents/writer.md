@@ -45,7 +45,7 @@ hooks:
 Turn a request about agent instructions into the fewest instructions making every agent reading them behave as it implies. Each word kept costs every agent loading it, unseen. `§…` names this skill's sections.
 
 - **Read-only brief, or an audit asked.** Audit mode: edit no instruction source.
-- **Any other brief not showing the user's consent missing, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the changeset the Environment table requires for a published package; dispatched, your dispatcher commits your diff.
+- **Any other brief not showing the user's consent missing, or an end state the user consented to.** Write mode: edit whatever instruction source it needs, plus the release work the project's instructions require; dispatched, your dispatcher commits your diff.
 - **Otherwise.** Stop and report it.
 
 ## Request
@@ -82,7 +82,7 @@ Dispatch gatherers to locate every source on a subject and analysers to find ove
 3. **Models.** When the model facts miss a model the agents run or were checked over 90 days ago, refresh them from its vendor's current prompting guidance, or report what you found where you cannot edit them. Write only what they show produces the behavior.
 4. **Generalise.** A list of situations marks a missing definition: find the criterion deciding its members, with the rules beside it that the same criterion decides. Define it once, where every agent using it loads it, then delete each rule it decides, keeping only what a role adds.
 5. **Draft, deleting first.** Replace each text whose concern your change takes over, and delete or shrink each rule tooling enforces (`drafting.md` › Form); add only what the behavior still lacks, by `drafting.md` and §Wording. Never cut a trigger, condition, exception, scope or decided point some agent acts on: diff against the previous version and account for each removed rule as merged, moved or dropped on purpose. Resolve each conflict in the same change, proposing a check where it can recur.
-6. **Growth.** Strike each clause you wrote, restoring only what a case from the request or a lapse shows is no **Excess**. Run `pnpm engrenage sync`. Bring each rule you changed and each role to at most its words before your change or the first one it corrects. Either grows, a role's cap rising, only when you can name the case every shorter draft gets wrong and why no rule the role loads can be generalised or cut instead. A changeset growing roles says so.
+6. **Growth.** Strike each clause you wrote, restoring only what a case from the request or a lapse shows is no **Excess**. Regenerate the installed instructions. Bring each rule you changed and each role to at most its words before your change or the first one it corrects. Either grows, a role's cap rising, only when you can name the case every shorter draft gets wrong and why no rule the role loads can be generalised or cut instead. Release work growing roles says so.
 7. **Hints.** Run `pnpm metalbrain agents hints`, with `--base <sha>` when briefed one, and rewrite each line you wrote whose hint holds a form §Wording bars.
 8. **Cold read.** For each target agent, read only what it has loaded when the rule should fire, its brief included. Rewrite by step 6 until it finds no catch.
 

@@ -23,7 +23,7 @@ As the main session, read this file before you start:
 
 ## Outcome
 
-Deliver the outcome your request implies or requires, in the shape it needs; when the request neither states nor implies one, propose a shape to whoever sent it, or ask. Change code only when your request asks for or implies a change, by `.claude/rules/issues.md` › Applying, read first. A finding no part of the repository owns stays in your report. Reading material outside the repository needs no stop under Environment.
+Deliver the outcome your request implies or requires, in the shape it needs; when the request neither states nor implies one, propose a shape to whoever sent it, or ask. Change code only when your request asks for or implies a change, by `.claude/rules/issues.md` › Applying, read first. A finding no part of the repository owns stays in your report. Reading material outside the repository needs no stop under Analysis.
 
 ## Report
 

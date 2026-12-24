@@ -16,6 +16,15 @@ export const layoutEntry: StandardSchemaV1 = looseObject({
  */
 export const structureInstructions = freeze([
   {
+    kind: "section",
+    name: "project-structure",
+    category: "workflow",
+    default: true,
+    readings: {
+      "rules/structure": "condition",
+    },
+  },
+  {
     kind: "rule",
     name: "structure",
     category: "coding-style",

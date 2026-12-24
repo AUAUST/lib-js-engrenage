@@ -460,3 +460,9 @@ entries:
     facts:
       - Eight skills each load 361 dispatched-only words in a main session (library-split-metalbrain-model analysis, 2026-12-22)
     created: 2026-12-22T18:13:53Z
+  - id: BL-511832
+    title: No check stops metalbrain's shipped instructions from naming a rule, command or package of its host
+    sites:
+      - tests/src/metalbrain/instructions/getRegisteredTemplates.test.src.ts
+    want: A test failing on such a name in the built-in and planning entries' bodies, shared and supporting files, markers aside
+    created: 2026-12-24T00:45:03Z
