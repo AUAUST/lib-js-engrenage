@@ -23,3 +23,9 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
+  - id: PD-ac20b6
+    subject: consultant readies per free slot
+    what: Rewrite consultant.md:43 and walking.md Consultant to ready all issues up to the next boundary in tree order, if the user agrees
+    why: "waits on the user's answer: all it can, or bound to free slots"
+    owner: funnelling reduction
+    created: 2026-12-24T15:38:58Z

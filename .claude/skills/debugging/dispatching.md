@@ -41,7 +41,7 @@ Then what Writing › Transfer texts sets and the findings wanted back, never wh
 
 ## Handing over
 
-A stop ends a run, not its work: before holding, dropping or briefing any of it, commit each work the report gives as done, closing it, empty when checkpoints hold it whole. That commit is the dispatch base of the rest, which is work at hand again.
+Commit each work a report gives as done, closing it, empty when checkpoints hold it whole, before holding, dropping or briefing the rest: a stop ends a run, not its work. That commit is the rest's dispatch base, and the rest work at hand again once ready.
 
 - **A `Thoroughness stop:`.** Never resume the agent. Commit what is coherent of the work begun as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. Make the next issue due ready, then dispatch by §Funnelling, the work begun first, opening with its issue, if any, the report's path, the gaps your review found and where the rest is.
 - **`Thoroughness stop: split`.** Before that dispatch, write the outcomes it lists as sub-issues of the issue each belongs to, from its findings (issue-drafts rule › Splits). One outcome alone splits nothing: a second such stop on its issue counts as `Blocked:`.

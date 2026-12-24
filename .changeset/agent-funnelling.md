@@ -14,4 +14,4 @@
 - Change agents to write drafts, records, handoffs and reports whatever agents are in flight
 - Change the review of a large instruction change to one writer that also applies the fixes it is confident are necessary, with no further round
 - Change curation to dispatch one analyser per stage, and planning sessions one planner on several items
-- Change every role to load 58 to 294 more words
+- Change every role to load 62 to 266 more words, except `shape`, which loads 73 fewer

@@ -385,19 +385,15 @@ entries:
       - CI run 49606084121 on main, 2026-12-15, failed on syncAgentFiles test after brain commits; user reports recurring CI failures
     created: 2026-12-15T17:51:55Z
   - id: BL-597b20
-    title: Dispatch instructions predate carried issue lines, shared worktree reports and dispatching subagents
+    title: Worktree dispatch moves reports by hand, and debugging names its dispatch file only for main sessions
     sites:
-      - data/metalbrain/shared/dispatching.md
       - data/metalbrain/shared/worktree-dispatch.md
-      - data/metalbrain/skills/implement.md
       - data/metalbrain/skills/debugging.md
-      - data/metalbrain/skills/analysis.md
     why: Several passages restate what the dispatch hook now checks, or work around what it now does
-    want: "A remainder travels on its own Issue: line, which its receiver knows to complete beside the first; dispatchers move no report by hand"
+    want: Dispatchers move no report by hand; a dispatched debugger reaches its dispatch file from its skill
     facts:
-      - "A worker or debugger brief may open with several Issue: lines, each checked and attributed (checkAgentDispatch.ts)"
       - Reports written under .ai/reports/ in a worktree are copied to the dispatching project (shareReport.ts)
-      - The analyser and debugger skills name their dispatch file only for the main session (skills/debugging.md, skills/analysis.md)
+      - The debugging skill names its dispatch file only for the main session (skills/debugging/main-session.md)
     created: 2026-12-19T18:12:10Z
   - id: BL-ec4742
     title: walk check names a worker for items changing only agent instructions
