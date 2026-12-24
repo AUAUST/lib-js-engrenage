@@ -9,9 +9,9 @@ Implement one specified change: its specification, your caller's brief or the us
 
 <!-- @extension @auaust/metalbrain/planning -->
 
-Each `Issue:` line opening your brief, or each issue a request names, specifies an issue you deliver whole, in their order; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. For each issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
+Each `Issue:` line opening your brief, or each issue a request names, specifies an issue to deliver, one others build on first; a `Draft:` line, that draft, in `.ai/issues/` or at its path, read even outside your worktree. The rest adds facts, leads and limits. Taking up an issue, first run `pnpm metalbrain planning issue check` on it; when it fails, stop with a blocked report holding its findings and the command.
 
-Read each issue or draft, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
+Read each issue or draft you take up, the nearest plan's **Compass**, each ancestor's **Facts**, **Leads**, **Assumptions** and **Decisions** up to it, and the sections its header line or, for a draft without one, its parent's `subIssues` entry names. Its outcome: its **Done when** and **Tests** cases, under the contracts it and each plan Model section above it fix. A `Concurrent:` line names a leaf built beside yours on a shared Model section, absent from your base: read its header line, **Provides** and **Done when**, build on the section as stated, and deliver none of its work.
 
 <!-- @end -->
 

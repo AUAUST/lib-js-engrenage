@@ -32,16 +32,16 @@ K = 1: one worker, debugger or writer in flight, gatherers and read-only analyse
 
 | Need                                                                  | Dispatch                                                            |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Locate strings or files, or search some domains or files              | Gatherer, on the smallest, fastest model your runtime lets you pass |
+| Locate strings or files, or search some domains, files or the web     | Gatherer, on the smallest, fastest model your runtime lets you pass |
 | Connect findings                                                      | Analyser briefed read-only, at low or medium effort                 |
 | A probe or a specified change                                         | Worker                                                              |
 | Wrong behavior within the session's Compass                           | Debugger, as soon as it is found                                    |
 | Agent instructions                                                    | Writer, at work's end                                               |
 | A finding outside the session's Compass, or a change taking no choice | Yourself, under the agent-records rule and Backlog                  |
 
-- Choose the cheapest agent, effort and thoroughness level fitting each need; a gatherer or analyser at high effort only on the user's request.
+- Choose the cheapest agent, effort and thoroughness level fitting each dispatch; a gatherer or analyser at high effort only on the user's request.
 - For each new topic, read the backlog categories covering it and have a gatherer locate the agent records on its subject, before weighing which it eases, worsens or takes up.
-- Edit files only for backlog entries, agent-log entries, issue drafts and the changes the last row names, and only while no agent changes files in the main checkout.
+- Edit only local files and, while no agent changes files in the main checkout, those the last row's changes need.
 - A gatherer's report missing what you asked: dispatch one more with a narrowed prompt; past that, tell the user what is still unknown.
 
 <!-- @extension @auaust/metalbrain/planning -->

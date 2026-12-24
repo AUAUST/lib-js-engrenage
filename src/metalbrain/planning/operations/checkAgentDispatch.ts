@@ -52,7 +52,11 @@ async function explainReadFailure(
     : `${reason}; \`${repository}\` is not a registered repository: ${registered.join(", ") || "none"}`;
 }
 
-async function createIssueChecker(host: BriefHost, role: IssueAudience) {
+async function createIssueChecker(
+  host: BriefHost,
+  role: IssueAudience,
+  takesWorkerIssues: boolean,
+) {
   const {
     options: { contract: contractNames, repositories },
   } = await host.loadPlanning();
@@ -78,23 +82,33 @@ async function createIssueChecker(host: BriefHost, role: IssueAudience) {
     const subject = `${issue.repository}#${issue.number}`;
 
     try {
-      const { findings: found } = await checkIssue(
-        {
-          repository: issue.repository,
-          client: await createGithubClient(),
-          contractNames,
-        },
-        issue.number,
-        role,
-        {
-          dispatch: true,
-          checkouts,
-        },
-      );
+      const client = await createGithubClient();
 
-      const findings = found.filter(isBlockingFinding);
+      const listBlockingFindings = async (audience: IssueAudience) => {
+        const { findings } = await checkIssue(
+          {
+            repository: issue.repository,
+            client,
+            contractNames,
+          },
+          issue.number,
+          audience,
+          {
+            dispatch: true,
+            checkouts,
+          },
+        );
 
-      return findings.length === 0
+        return findings.filter(isBlockingFinding);
+      };
+
+      const findings = await listBlockingFindings(role);
+
+      const deciding = findings.length > 0 && takesWorkerIssues
+        ? await listBlockingFindings("worker")
+        : findings;
+
+      return deciding.length === 0
         ? undefined
         : formatFindings(
             subject,
@@ -131,8 +145,8 @@ async function checkBriefedDraft(
 
 /**
  * Denies a brief naming no thoroughness level, then checks each issue and local
- * draft a worker or debugger brief names on its opening lines, and denies one
- * naming either elsewhere.
+ * draft a worker or debugger brief names on its opening lines, a debugger's among
+ * several passing when ready for a worker, and denies one naming either elsewhere.
  */
 export async function checkAgentDispatch(
   host: BriefHost,
@@ -173,7 +187,12 @@ export async function checkAgentDispatch(
 
   const checkBriefedIssue = issues.length === 0
     ? undefined
-    : await createIssueChecker(host, role);
+    : await createIssueChecker(
+        host,
+        role,
+        role === "debugger" &&
+          issues.length + readBriefLines(brief, "Backlog").length > 1,
+      );
 
   const reasons = await Promise.all([
     ...issues.map((value) => {

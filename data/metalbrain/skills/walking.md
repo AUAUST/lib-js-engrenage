@@ -31,7 +31,7 @@ Handle each issue by the first matching case; every issue ordered after a set-as
 
 - **Ready, beside `orchestrator`.** Apply its **Housekeeping** (§Housekeeping).
 - **Ready, its title naming agent instructions.** Leave it for §Instruction pass, whatever agent is named.
-- **Ready.** Dispatch the agent named beside it, at the effort §Agent limits gives for its `complexity`, otherwise none.
+- **Ready.** Dispatch it by `dispatching.md` › Funnelling, the agent named beside it being the role it needs, at the effort §Agent limits gives for its `complexity`, otherwise none.
 - **`blockers` `drafting`.** Drafted in `.ai/issues/`, set aside; otherwise ask the user whether to clear the claim, and on yes run `pnpm metalbrain planning issue release` on it.
 - **`blockers` `awaitingOthers` or `delayed`, an open blocked-by issue, or foreign with its checkout unknown.** Set aside and report.
 - **Open Planning under `Planning due:`, `outdated`, other structure findings, or a `resource` or `idea` in the tree.** Set aside; send it to the consultant.

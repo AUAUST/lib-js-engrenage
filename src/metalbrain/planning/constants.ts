@@ -100,7 +100,7 @@ export const planningInstructions = freeze([
     name: "planner",
     category: "workflow",
     body: "skills/planning",
-    description: "Planner subagent, never for direct requests. A planning session starts one to deepen an item tied to a Model-section contract.",
+    description: "Planner subagent, never for direct requests. A planning session starts one to deepen the items tied to Model-section contracts.",
     model: "opus",
     effort: "medium",
     thoroughness: "standard",

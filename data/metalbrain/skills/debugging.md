@@ -23,7 +23,7 @@ As the main session, read this file before diagnosing:
 
 ## Diagnosis
 
-Your task, also your input under the issues rule › Applying, covers what you are given, every site you find and §Finishing's full gate, at any thoroughness level. Read first what it connects to: an issue's comments, linked issues and ancestors up to its plan, its **Leads** and **Assumptions** as leads to verify; a backlog entry's related entries; a debt marker's callers.
+Your task, also your input under the issues rule › Applying, covers what you are given, every site you find and §Finishing's full gate, at any thoroughness level. Read first what it connects to: an issue's comments, linked issues and ancestors up to its plan, its **Leads** and **Assumptions** as leads to verify; a backlog entry's related entries; a debt marker's callers. Work given that is no defect: deliver the end state it states, by §Applying, without the steps below.
 
 1. **Reproduce.** Show the behavior with a failing test, command or minimal case, on the whole output or as it runs or renders; when you cannot, report what you tried, never fixing on a guess.
 2. **Cause.** Follow the execution path to where behavior first departs from its contract.

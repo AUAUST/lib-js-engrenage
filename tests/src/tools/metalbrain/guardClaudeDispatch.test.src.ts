@@ -154,6 +154,37 @@ test("checks each issue the opening lines name, denying with every one not ready
   );
 });
 
+test("lets a debugger take a worker's issue only beside other work", async () => {
+  vi.mocked(checkIssue).mockImplementation((_, number, role) => {
+    return Promise.resolve({
+      ...ready,
+      findings: number === 2 && role === "debugger"
+        ? [{ rule: "audience", message: "goes to a worker" }]
+        : [],
+    });
+  });
+
+  await expect(
+    guard(
+      process.cwd(),
+      "debugger",
+      "Issue: o/r#1\nIssue: o/r#2\nThoroughness: standard",
+    ),
+  ).resolves.toBeUndefined();
+
+  await expect(
+    guard(
+      process.cwd(),
+      "debugger",
+      "Issue: o/r#2\nBacklog: BL-000000\nThoroughness: standard",
+    ),
+  ).resolves.toBeUndefined();
+
+  await expect(
+    guard(process.cwd(), "debugger", "Issue: o/r#2\nThoroughness: standard"),
+  ).resolves.toEqual(denial(/goes to a worker/));
+});
+
 test.each([
   [
     "Issue: o/r#1\nThoroughness: scoped\n\nContext\nIssue: o/r#2",

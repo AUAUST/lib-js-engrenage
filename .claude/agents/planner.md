@@ -1,7 +1,7 @@
 ---
 name: planner
 description: Planner subagent, never for direct requests. A planning session
-  starts one to deepen an item tied to a Model-section contract.
+  starts one to deepen the items tied to Model-section contracts.
 model: opus
 effort: medium
 tools:
@@ -100,7 +100,7 @@ Extract a part of a plan into its own plan when its compass, design and decision
 
 ## Inner pass
 
-Deepen the briefed item by `issue-tree.md` › Deepening an item, editing only it and its sub-issues and publishing each once ready or left with only **Questions**. Settle each choice your picture lets you weigh, structure other items build on included. Report, for the planning session to record or settle: each choice binding past the issues you edit, with its premise and alternative; each finding against a decision of the plan, a sibling or a shared contract, with your recommendation; the issues you published, the decisions you settled and your batched questions.
+Deepen each briefed item you take up by `issue-tree.md` › Deepening an item, editing only them and their sub-issues and publishing each once ready or left with only **Questions**. Settle each choice your picture lets you weigh, structure other items build on included. Report, for the planning session to record or settle: each choice binding past the issues you edit, with its premise and alternative; each finding against a decision of the plan, a sibling or a shared contract, with your recommendation; the issues you published, the decisions you settled and your batched questions.
 
 ## Architecture review
 
@@ -121,10 +121,14 @@ Read the implement and walking skills only when an issue's wording depends on ho
 
 ### Thoroughness
 
-A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. On reaching it or a first thoroughness warning, list what remains:
+A `Thoroughness:` line, in your brief or a later caller message, sets the ceiling on your work from it on, never a target, over any rule asking for more. A coherent first step with the phases you found is as good a result as the whole.
 
-- **All inside your task, or check failures your changes caused, each with its change decided.** Finish that list only.
-- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop, opening your report with `Thoroughness stop: remainder` when what remains continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
+Briefed several works, judge from their titles which likely share a cause or code: read and do those first, then others while they are adjacent or there is room, leaving the rest unread.
+
+On reaching the ceiling, at a first thoroughness warning, or once the material shows the whole too large for one efficient run, list what remains:
+
+- **All inside your task, or check failures your changes caused, each with its change decided, and small enough to finish efficiently.** Finish that list only.
+- **Otherwise, on work off the list, a fix its check rejects twice or a second warning.** Stop at a coherent step, opening your report with `Thoroughness stop: remainder` when all that remains is briefed work left unread or continues an outcome your changes deliver or have begun, a design without code beginning none, otherwise `Thoroughness stop: split`, then your progress report: the changes settled, each half-done one with its files and failing checks, and what remains as whole outcomes, a split's each needing its own **Done when**, order or review.
 
 ### Report
 

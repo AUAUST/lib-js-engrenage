@@ -10,7 +10,7 @@
 
 ## Outer pass
 
-Lay the groundwork in breadth, the plan, the tree and each item's **Context**, enough for a planner or the walk's consultant to deepen each item alone. Keep your context for the design and the user: send the wide reading and record sweeps of steps 2 and 3 to gatherers and analysers, unasked, by this file:
+Lay the groundwork in breadth, the plan, the tree and each item's **Context**, enough for a planner or the walk's consultant to deepen each item alone. Keep your context for the design and the user: send the wide reading and record sweeps of steps 2 and 3 to gatherers and an analyser, unasked, by this file:
 
 <!-- @shared-file dispatching.md -->
 <!-- @end -->
@@ -38,6 +38,6 @@ Then handle each item by the first matching row, and report each as ready, with 
 
 Once the plan has no **Planning** or **Questions** and the user confirmed its **Compass**, each item states its **Context** and what is left under **Planning**, and every draft is published:
 
-1. Dispatch a new `planner` per item §Waves sends to one, in the background and in the main checkout, briefed `inner` with its `Issue:` line and the plan's reference; side by side only as `dispatching.md` › Parallel agents allows agents costing an analyser's run, at most K when the user sets `pool <K>`, the next as each reports. A segment whose members share their design is one item; group no other items, refining `dispatching.md` › Briefs: every turn re-reads a planner's whole context.
+1. Dispatch a new `planner` on the items §Waves sends to one, by `dispatching.md` › Funnelling, in the background and in the main checkout, briefed `inner` with an `Issue:` line per item and the plan's reference; `pool <K>` from the user sets the inner planners in flight.
 2. Settle the inner planners' questions and plan findings yourself (planning §Decisions and questions), raising to the user only those past your picture, and resume every inner planner whose item a decision, answer or plan change affects, each resume counting as a planner in flight.
 3. Once every inner planner has reported, review the items they deepened under `issue-tree.md` › Readiness.

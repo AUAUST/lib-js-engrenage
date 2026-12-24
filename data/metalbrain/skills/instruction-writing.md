@@ -43,7 +43,7 @@ Audit mode:
 <!-- @skill-file audit.md -->
 <!-- @end -->
 
-Dispatch gatherers to locate every source on a subject and analysers to find overlaps and conflicts between sources, unasked, wherever that costs less than reading them yourself; derive and write each rule yourself.
+Dispatch gatherers to locate every source on a subject and an analyser to find overlaps and conflicts between sources, unasked, wherever that costs less than reading them yourself; derive and write each rule yourself.
 
 1. **Inventory.** Find every source agents reach on the subject, hook and lint messages and fragment sources included, and each fact's owner. Read the instruction-lapse entries on the subject and those your brief names: each is a case the result must serve. Read whole each file you edit or audit, and each file it includes.
 2. **Diagnose.** List each catch and each gap: a case no rule covers, a rule one of two parallel sources lacks, a term two sources define differently. Audit mode: finish by `audit.md` and stop.

@@ -11,7 +11,9 @@ const agentTools = freeze([
   "ToolSearch",
 ] as const);
 
-const researchTools = freeze([...agentTools, "WebSearch", "WebFetch"] as const);
+const webTools = freeze(["WebSearch", "WebFetch"] as const);
+
+const researchTools = freeze([...agentTools, ...webTools] as const);
 
 const dispatchTool = "Agent";
 
@@ -21,11 +23,11 @@ export const builtInAgents = freeze([
     name: "gatherer",
     category: "workflow",
     body: "skills/gathering",
-    description: "Gatherer that locates strings and files and runs searches scoped to some domains or files, read-only, reporting the facts found. Dispatch it unasked for reading wider than what you will edit, wherever its run costs less than that reading in your own context.",
+    description: "Gatherer that locates strings and files and runs searches scoped to some domains, files or the web, read-only, reporting the facts found. Dispatch it unasked for reading wider than what you will edit, wherever its run costs less than that reading in your own context.",
     model: "sonnet",
     effort: "low",
     thoroughness: "scoped",
-    tools: ["Read", "Bash", "Edit", "Write", "Grep", "Glob"],
+    tools: ["Read", "Bash", "Edit", "Write", "Grep", "Glob", ...webTools],
   },
   {
     kind: "agent",

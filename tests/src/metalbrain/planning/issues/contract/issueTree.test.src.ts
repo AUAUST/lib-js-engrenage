@@ -412,9 +412,7 @@ describe("checkIssueTree", () => {
 
     expect(skipping.ready).toEqual([readyIssue(101, "worker", "o/r", [102])]);
 
-    expect(formatIssueTreeCheck(skipping)).toContain(
-      "Followers of #101: #102 (owner domain and contracts in flight unchecked)",
-    );
+    expect(formatIssueTreeCheck(skipping)).toContain("Followers of #101: #102");
 
     expect(blocked.ready).toEqual([readyIssue(111)]);
   });

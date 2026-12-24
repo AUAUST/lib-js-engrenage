@@ -2,11 +2,19 @@
 
 # Dispatching
 
-Your skill refines these rules.
+Your skill refines these rules. `§…` names this file's sections.
+
+## Funnelling
+
+Each dispatch takes all the work at hand, the next all that its findings leave or make ready, until nothing remains: only an agent that read the material can tell where it splits.
+
+- **One brief.** All the ready work of one repository up to the next review boundary, related or not, but a gatherer's or a writer's, goes to one agent of the role its least settled part needs. State each one's title, from which the agent picks what goes together. Never estimate its size, nor split or narrow it yourself.
+- **Issues.** In tree order, each ready alone; never withhold their agent's commits to review inside the brief.
+- **Several briefs.** Only along parts an agent's findings separate, or to share ready issues between the slots of a K the user set.
 
 ## Parallel agents
 
-Your skill's K, when set, caps the agents it counts in flight. Run agents side by side only when none needs another's findings or work, and two costing an analyser's run or more only when the user asks or a decision needs both now.
+Keep at most two of your agents in flight, whatever their tasks, gatherers aside; a number the user sets replaces two for the agents it counts, and your skill's K caps those it counts within it. Run agents side by side only when none needs another's findings or work.
 
 ## Brief content
 
@@ -30,13 +38,12 @@ Then what Writing › Transfer texts sets and the findings wanted back, never wh
 ## Thoroughness levels
 
 - **Level.** Your skill's; otherwise `standard` for work of unknown cause; otherwise `scoped` for a `trivial` issue, `standard` for another `complexity`, a brief's issues taking their highest, for effort too; otherwise the agent's default. Resuming, add one only with a task of its own.
-- **Briefs.** Never estimate an issue's size: only an agent's stop splits it, into issues, and no brief names part of one. One brief names several issues, in tree order, only when they route to one agent, are consecutive in tree order within one review boundary and one repository, are each ready alone, share an owner domain or build one on another, and provide no contract a leaf in flight outside the brief relies on; never withhold its agent's commits to review inside it.
-- **`Thoroughness stop: remainder`.** Never resume the agent. Commit what is coherent as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. To save a dispatch, make the next issue due for that role ready, then brief one agent on the remainder, then that issue, Briefs' conditions aside; on the remainder alone only when none is due or you can name what joining would hurt. Open with the stopped issue, the report's path, the gaps your review found and where the rest is.
-- **`Thoroughness stop: split`.** A report listing one outcome splits nothing: brief the issue again with the report's path, a second such stop on it counting as `Blocked:`. Otherwise commit its work as for a remainder, then write the outcomes it lists as sub-issues of the stopped issue, from its findings (issue-drafts rule › Splits); work no issue holds, as whole outcomes for later briefs.
+- **`Thoroughness stop: remainder`.** Never resume the agent. Commit what is coherent as `Towards`; leave the rest uncommitted, failing checks included, when the agent continuing it changes files there next, otherwise commit it as `snap` on your skill's hold branch, taken up without waiting for the user. Make the next issue due ready, then brief one agent on the remainder first, then the rest by §Funnelling. Open with the stopped issue, the report's path, the gaps your review found and where the rest is.
+- **`Thoroughness stop: split`.** A report listing one outcome splits nothing: brief the issue again with the report's path, a second such stop on it counting as `Blocked:`. Otherwise commit its work as for a remainder, then write the outcomes it lists as sub-issues of the stopped issue, from its findings (issue-drafts rule › Splits); work no issue holds goes in the next brief as whole outcomes.
 
 ## Running agents
 
-Let an agent you dispatched finish its brief: what arises meanwhile waits for its report, then goes to a resume or your next dispatch; a limit or instruction the user gives reaches it only when naming it. Message it only for work of its own you can name that is wasted unless it knows now; finding that only probable, propose the message to the user and send nothing without their yes.
+Let an agent you dispatched finish its brief: what arises on its work meanwhile waits for its report, then goes to a resume or your next dispatch; a limit or instruction the user gives reaches it only when naming it. Message it only for work of its own you can name that is wasted unless it knows now; finding that only probable, propose the message to the user and send nothing without their yes.
 
 ## Reports
 

@@ -2540,3 +2540,8 @@ entries:
     tried: pnpm engrenage migrations right after upgrading a 0.31 project
     stopped: it reads .config/engrenage alone and says no upgrade is recorded; got past with --from or by syncing first
     created: 2026-12-24T12:42:27Z
+  - id: FR-884402
+    subject: unquoted loop variable refused by the metalbrain hook
+    tried: agents load with an unquoted shell variable holding option and value
+    stopped: the hook refused it; passed the option literally and quoted the value
+    created: 2026-12-24T13:35:18Z

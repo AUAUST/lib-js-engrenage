@@ -172,7 +172,7 @@ export function formatIssueTreeCheck({
             .map((issue) => {
               return `Followers of ${renderReference(issue, repository)}: ${issue.followers
                 .map((follower) => renderReference(follower, repository))
-                .join(", ")} (owner domain and contracts in flight unchecked)`;
+                .join(", ")}`;
             }),
           `Next: ${renderReference(next, repository)}`,
         ],
