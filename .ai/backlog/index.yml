@@ -363,7 +363,6 @@ lefthook:
   entries:
     - BL-1548ee
     - BL-2c0fdf
-    - BL-ba691b
 machinery:
   purpose: "The planned @auaust/machinery library: swappable abstractions over system operations (filesystem, paths, parsers) shared by all AUAUST projects."
   entries:

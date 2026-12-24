@@ -118,7 +118,7 @@ export interface AgentsInput {
      */
     commands?: (string[] | undefined)
     /**
-     * Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while `lefthook.yml` exists.
+     * Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while the project has a lefthook file.
      * `false` leaves it alone.
      * @default created by init, then kept by sync
      */

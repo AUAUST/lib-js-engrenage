@@ -1,6 +1,7 @@
 import { Document } from "yaml";
 
 import { isString } from "@auaust/toolkit";
+import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { lefthook } from "#constants";
@@ -9,6 +10,7 @@ import {
   installCommand,
   lefthookFile,
 } from "#tools/lefthook/constants";
+import { listLefthookFiles } from "#tools/lefthook/operations/listLefthookFiles.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
 import { createPnpmInvocation } from "#tools/pnpm";
@@ -44,7 +46,7 @@ export function createLefthookStep(): Step {
     name: lefthookFile,
     message: `Run the commit gate with lefthook (${lefthookFile})?`,
     async isMissing(context) {
-      return !(await context.filesystem.exists(lefthookFile));
+      return !isNonEmptyArray(await listLefthookFiles(context.filesystem));
     },
     async plan(context) {
       const hooks = await renderHooks(context);

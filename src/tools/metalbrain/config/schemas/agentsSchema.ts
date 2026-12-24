@@ -21,7 +21,7 @@ export const agentsSchema = declareObject(
         }),
         hook: declare(boolean(), {
           description: [
-            "Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while `lefthook.yml` exists.",
+            "Whether `engrenage init` creates the lefthook pre-commit command that runs `engrenage gate --staged` for agent commits, and sync keeps it while the project has a lefthook file.",
             "`false` leaves it alone.",
           ],
           optional: unset("created by init, then kept by sync"),

@@ -2,12 +2,14 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { File } from "#types";
 
-// @debt `lefthook.yml` is read and written at the project root, though in a monorepo sub-package it belongs at the git root
-export const lefthookFile = "lefthook.yml" satisfies File;
+// @debt the lefthook file is read and written in the project root or its `.config/`, though in a monorepo sub-package it belongs at the git root
+export const lefthookFile = ".config/lefthook.yml" satisfies File;
+
+export const rootLefthookFile = "lefthook.yml" satisfies File;
 
 export const gateCommandName = "engrenage";
 
-// @debt the key still says "local" though the command runs every `everyone` gate step; renaming it needs sync to remove the old key from existing `lefthook.yml` files
+// @debt the key still says "local" though the command runs every `everyone` gate step; renaming it needs sync to remove the old key from existing lefthook files
 export const everyoneCommandName = "engrenage-local";
 
 // @debt hooks skip pnpm's install check because a merge, checkout or `changeset version` changes the manifests before anyone can reinstall; the gate then runs on the previous install, so dependency changes the operation brings go unchecked until the next install

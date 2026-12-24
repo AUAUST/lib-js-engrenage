@@ -302,7 +302,7 @@ describe("engrenage init", () => {
       "lefthook install && pnpm engrenage link --restore",
     );
 
-    expect(project.read("lefthook.yml")).toContain("$CLAUDECODE");
+    expect(project.read(".config/lefthook.yml")).toContain("$CLAUDECODE");
 
     expect(JSON.parse(project.read(".changeset/config.json"))).toMatchObject({
       baseBranch: "main",
@@ -510,7 +510,7 @@ describe("engrenage init", () => {
         ],
       ]);
 
-      expect(parse(project.read("lefthook.yml"))).toEqual({
+      expect(parse(project.read(".config/lefthook.yml"))).toEqual({
         "pre-commit": {
           commands: {
             "engrenage-local": {

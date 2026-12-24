@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
@@ -17,6 +19,41 @@ function createProject(
 }
 
 describe("syncLefthookConfig", () => {
+  test("syncs the file kept in `.config/`, leaving the root without one", async () => {
+    const project = createTemporaryProject({
+      "engrenage.config.ts": "export default {};\n",
+      "package.json": '{"type":"module"}',
+      ".config/lefthook.yml": "pre-commit:\n  commands: {}\n",
+    });
+
+    const config = await loadConfig(project.root);
+
+    await syncLefthookConfig(config);
+
+    await config.context.filesystem.flush();
+
+    expect(project.read(".config/lefthook.yml")).toContain("engrenage-local");
+    expect(existsSync(project.resolve("lefthook.yml"))).toBe(false);
+
+    const resources = await config.resolve("resources");
+
+    expect(resources.path("lefthook.yml")).toBe(
+      project.resolve(".config/lefthook.yml"),
+    );
+  });
+
+  test("rejects a project holding both files, naming them", async () => {
+    const project = createProject("pre-commit: {}\n");
+
+    project.write(".config/lefthook.yml", "pre-commit: {}\n");
+
+    const config = await loadConfig(project.root);
+
+    await expect(syncLefthookConfig(config)).rejects.toThrow(
+      "lefthook.yml and .config/lefthook.yml",
+    );
+  });
+
   test.each([
     "export default {};\n",
     'export default { agents: { preferred: ["claude"], gate: { hook: false } } };\n',

@@ -15,8 +15,8 @@ import {
   everyoneCommandName,
   gateCommandName,
   gateHooks,
-  lefthookFile,
 } from "#tools/lefthook/constants";
+import { findLefthookFile } from "#tools/lefthook/operations/findLefthookFile.ts";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
 import type { LoadedConfig } from "#project/config";
@@ -72,7 +72,13 @@ function inlineAliases(document: Document, sources: ReadonlySet<Node>): void {
 export async function syncLefthookConfig(config: LoadedConfig) {
   const { resolve, context } = config;
 
-  const content = await context.filesystem.read(lefthookFile);
+  const file = await findLefthookFile(context.filesystem);
+
+  if (file === undefined) {
+    return;
+  }
+
+  const content = await context.filesystem.read(file);
 
   if (content === undefined) {
     return;
@@ -83,13 +89,13 @@ export async function syncLefthookConfig(config: LoadedConfig) {
   const document = parseDocument(content);
 
   if (document.errors.length > 0) {
-    throw new Error(`Cannot read ${lefthookFile}`, {
+    throw new Error(`Cannot read ${file}`, {
       cause: document.errors[0],
     });
   }
 
   if (document.contents !== null && !isMap(document.contents)) {
-    throw new Error(`${lefthookFile} must contain a YAML mapping`);
+    throw new Error(`${file} must contain a YAML mapping`);
   }
 
   const targets = entries(gateHooks).flatMap(([hook, run]) => {
@@ -142,6 +148,6 @@ export async function syncLefthookConfig(config: LoadedConfig) {
   }
 
   if (changed) {
-    await context.filesystem.write(lefthookFile, document.toString());
+    await context.filesystem.write(file, document.toString());
   }
 }
