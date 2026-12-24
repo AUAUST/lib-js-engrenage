@@ -59,6 +59,14 @@ function linkPackages({
   linkPackage("@changesets/cli", resolve("node_modules/@changesets/cli"));
 }
 
+function listActions(calls: readonly (readonly [ExecutableCall])[]) {
+  return calls
+    .map(([call]) => call)
+    .filter(({ command, args }) => {
+      return `${command} ${args.join(" ")}` !== "git remote get-url origin";
+    });
+}
+
 function createProject(files: Record<string, string>) {
   const project = createTemporaryProject(files);
 
@@ -206,7 +214,7 @@ describe("engrenage init", () => {
       });
 
       expect(project.read("engrenage.config.ts")).toBe(config);
-      expect(respond).not.toHaveBeenCalled();
+      expect(listActions(respond.mock.calls)).toEqual([]);
       expect(process.exitCode ?? 0).toBe(0);
     },
   );
@@ -409,7 +417,7 @@ describe("engrenage init", () => {
 
     await run("init", "--yes");
 
-    expect(respond).not.toHaveBeenCalled();
+    expect(listActions(respond.mock.calls)).toEqual([]);
 
     expect(printed()).toStrictEqual([
       "Engrenage is set up, nothing is missing.",
