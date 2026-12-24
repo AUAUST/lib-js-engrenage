@@ -1,12 +1,8 @@
 import type { MetalbrainInput } from "#metalbrain/config/types";
-import type { Resolvable } from "#types";
 
 /**
- * Returns `config` unchanged, typing metalbrain's configuration; a function
- * computes it when the configuration loads.
+ * Returns `config` unchanged, typing metalbrain's configuration.
  */
-export function defineConfig(
-  config: Resolvable<MetalbrainInput>,
-): Resolvable<MetalbrainInput> {
+export function defineConfig(config: MetalbrainInput): MetalbrainInput {
   return config;
 }

@@ -1,11 +1,8 @@
-import { freeze } from "@auaust/toolkit/object";
-
 import { createConfigLoader } from "#foundation/config";
-import { validate, type WarningContext } from "#foundation/options";
-import { metalbrainSchema } from "#metalbrain/config/config/schemas/metalbrainSchema.ts";
+import { createMetalbrainConfig } from "#metalbrain/config/factories/createMetalbrainConfig.ts";
 import { findCheckout } from "#metalbrain/hooks";
-import { resolveLabels } from "#metalbrain/planning";
-import type { MetalbrainConfig } from "#metalbrain/config/types";
+import type { WarningContext } from "#foundation/options";
+import type { MetalbrainConfig } from "#metalbrain/config/apis";
 import type { Directory } from "#types";
 
 function createRootCheck(start: Directory) {
@@ -26,11 +23,11 @@ const loader = createConfigLoader({
 });
 
 /**
- * Loads metalbrain's config for `start`, an absolute path: the nearest one
- * up to the Git root, or in `start` alone outside a repository; `undefined`
- * when there is none.
+ * Loads metalbrain's config for `start`, an absolute path: the nearest one up to
+ * the Git root, or in `start` alone outside a repository; `undefined` when there
+ * is none. Its options are checked once loaded, warning through `context`.
  *
- * @throws {Error} The file fails to import or states an invalid option.
+ * @throws {Error} The file fails to import, or exports no object.
  */
 export async function loadConfig(
   start: Directory,
@@ -38,25 +35,14 @@ export async function loadConfig(
 ): Promise<MetalbrainConfig | undefined> {
   const { root, file, input } = await loader.load(start);
 
-  if (file === undefined) {
-    return;
-  }
-
-  const options = metalbrainSchema.resolve(
-    validate(metalbrainSchema.schema, input, file),
-    { ...context, repository: undefined },
-    file,
-  );
-
-  return freeze({
-    root,
-    file,
-    options: {
-      ...options,
-      github: {
-        ...options.github,
-        labels: resolveLabels(options.github.labels),
-      },
-    },
-  });
+  return file === undefined
+    ? undefined
+    : createMetalbrainConfig(
+        {
+          root,
+          file,
+          input,
+        },
+        context,
+      );
 }

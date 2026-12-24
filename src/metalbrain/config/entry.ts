@@ -3,4 +3,5 @@ export type {
   HostFunctions,
   MetalbrainConfig,
   MetalbrainInput,
+  MetalbrainOptions,
 } from "#metalbrain/config";

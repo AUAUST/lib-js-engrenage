@@ -167,6 +167,7 @@
     "#metalbrain/commands/ports": "./src/metalbrain/commands/ports/index.ts",
     "#metalbrain/commands/types": "./src/metalbrain/commands/types/index.ts",
     "#metalbrain/config": "./src/metalbrain/config/index.ts",
+    "#metalbrain/config/apis": "./src/metalbrain/config/apis/index.ts",
     "#metalbrain/config/config/defineConfig": "./src/metalbrain/config/config/defineConfig.ts",
     "#metalbrain/config/ports": "./src/metalbrain/config/ports/index.ts",
     "#metalbrain/config/types": "./src/metalbrain/config/types/index.ts",

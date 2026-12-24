@@ -1,6 +1,7 @@
 import { expect, test, vi } from "vitest";
 
-import { loadConfig } from "#metalbrain/config";
+import { defineConfig, loadConfig } from "#metalbrain/config";
+import { createMetalbrainConfig } from "#metalbrain/config/factories/createMetalbrainConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const context = {
@@ -20,23 +21,25 @@ test("fills the options a config leaves unset, ignoring `package.json`", async (
     }),
   });
 
-  expect(
-    await loadConfig(project.resolve("packages/site"), context),
-  ).toMatchObject({
+  const config = await loadConfig(project.resolve("packages/site"), context);
+
+  expect(config).toMatchObject({
     root: project.root,
     file: project.resolve(".config/metalbrain.ts"),
-    options: {
-      preferred: ["claude"],
-      compass: undefined,
-      claudeSettings: undefined,
-      github: {
-        repository: "acme/site",
-        repositories: {},
-        planning: false,
-        labels: {
-          Bug: { description: "Broken.", color: expect.any(String) },
-        },
-      },
+  });
+
+  expect(await config?.loadAgents()).toMatchObject({
+    preferred: ["claude"],
+    compass: undefined,
+    claudeSettings: undefined,
+  });
+
+  expect(await config?.loadGithub()).toMatchObject({
+    repository: "acme/site",
+    repositories: {},
+    planning: false,
+    labels: {
+      Bug: { description: "Broken.", color: expect.any(String) },
     },
   });
 });
@@ -67,12 +70,55 @@ test("searches the start directory alone outside a repository", async () => {
   expect(await loadConfig(project.resolve("source"), context)).toBeUndefined();
 });
 
-test("names the file stating an invalid option", async () => {
+test.each([
+  ['{ compas: "Sells shoes." }', /metalbrain\.ts[\s\S]*compas/u],
+  [
+    "{ host: { formatt: (content) => content } }",
+    /metalbrain\.ts[\s\S]*formatt/u,
+  ],
+  [
+    '{ host: { format: "prettier" } }',
+    /metalbrain\.ts[\s\S]*function[\s\S]*host\.format/u,
+  ],
+])("names the file and key of the invalid %s", async (input, message) => {
   const project = createTemporaryProject({
-    ".config/metalbrain.ts": 'export default { compas: "Sells shoes." };\n',
+    ".config/metalbrain.ts": `export default ${input};\n`,
   });
 
-  await expect(loadConfig(project.root, context)).rejects.toThrow(
-    /metalbrain\.ts[\s\S]*compas/u,
+  const config = await loadConfig(project.root, context);
+
+  await expect(config?.validate()).rejects.toThrow(message);
+});
+
+test("computes only the options asked for, each once", async () => {
+  const computeCompass = vi.fn(() => "Sells shoes.");
+  const computeGithub = vi.fn();
+  const format = vi.fn();
+
+  const config = createMetalbrainConfig(
+    {
+      root: "/project",
+      file: "/project/.config/metalbrain.ts",
+      input: defineConfig({
+        compass: computeCompass,
+        github: computeGithub,
+        host: { format },
+      }),
+    },
+    context,
   );
+
+  const host = await config.loadHost();
+
+  await host.format?.("content", "a.md");
+
+  expect(format).toHaveBeenCalledWith("content", "a.md");
+  expect(computeCompass).not.toHaveBeenCalled();
+
+  expect(await config.loadAgents()).toMatchObject({ compass: "Sells shoes." });
+
+  await config.loadAgents();
+
+  expect(computeCompass).toHaveBeenCalledOnce();
+  expect(computeGithub).not.toHaveBeenCalled();
 });

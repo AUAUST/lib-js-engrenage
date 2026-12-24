@@ -125,6 +125,7 @@
     "#metalbrain/commands/ports",
     "#metalbrain/commands/types",
     "#metalbrain/config",
+    "#metalbrain/config/apis",
     "#metalbrain/config/config/defineConfig",
     "#metalbrain/config/ports",
     "#metalbrain/config/types",

@@ -17,21 +17,3 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-86ca5e
-    subject: metalbrain tests reaching its internals from engrenage
-    what: "Give the next consultant on #1371 the finding: about 20 test files under tests/src/tools/metalbrain and helpers bindMetalbrain.ts and createTestGithubClient.ts import metalbrain internals; #1377 and #1379 must move or rewrite them"
-    why: "both issues are deepened later, once #1373 to #1375 land"
-    owner: "#1377, #1379"
-    created: 2026-12-24T18:12:23Z
-  - id: PD-9c50a6
-    subject: "consultant pass before #1374"
-    what: "Settle the tests of #1377 and #1379, and whether engrenage uses codeFiles outside its metalbrain adapter"
-    why: "waits on #1381, #1373, #1382 and #1380"
-    owner: "#1371"
-    created: 2026-12-24T20:19:23Z
-  - id: PD-6c1415
-    subject: extensions key of engrenage's own instructions
-    what: Have a consultant settle the extensions key of engrenage's own instructions
-    why: "must be settled before #1382 starts"
-    owner: "#1382"
-    created: 2026-12-24T20:32:13Z
