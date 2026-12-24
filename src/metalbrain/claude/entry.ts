@@ -2,6 +2,7 @@ export {
   checkClaudeSettings,
   checkThoroughness,
   claudeFrontmatter,
+  declareClaudeOptions,
   dispatchClaudeAgent,
   findCommandFamily,
   listClaudeFiles,
@@ -19,4 +20,5 @@ export type {
   HookDefinition,
   HookEvent,
   StopGate,
+  SubagentCacheTtl,
 } from "#metalbrain/claude";

@@ -1,6 +1,6 @@
-import { boolean } from "valibot";
+import { array, boolean, nonEmpty, pipe, string } from "valibot";
 
-import { declare } from "#foundation/options";
+import { declare, unset } from "#foundation/options";
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
 import { repositoriesSchema } from "#metalbrain/planning/options/config/schemas/repositoriesSchema.ts";
 import { parseManifestRepository } from "#metalbrain/planning/options/utils/parseManifestRepository.ts";
@@ -29,6 +29,10 @@ export function declarePlanningOptions({
       optional: {
         value: {},
       },
+    }),
+    owners: declare(array(pipe(string(), nonEmpty())), {
+      description: "GitHub users and organizations whose repositories agents may write to.",
+      optional: unset("the owner of the current repository"),
     }),
     planning: declare(boolean(), {
       description: "Turns GitHub planning on: the snapshot, the planning sheet and the issue skills.",

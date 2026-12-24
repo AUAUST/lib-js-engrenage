@@ -198,3 +198,8 @@ entries:
     need: telling whether a release works in Interscript before publishing
     instead: packed the build into a scratch copy of Interscript by hand, .ai/reports/analyser-release-readiness.md
     created: 2026-12-23T23:16:15Z
+  - id: MI-a5f09b
+    subject: inline instruction fillers
+    need: a rule sentence naming a config value
+    instead: fillOwners renders the whole list item, leaving a blank line in the list
+    created: 2026-12-24T18:22:38Z

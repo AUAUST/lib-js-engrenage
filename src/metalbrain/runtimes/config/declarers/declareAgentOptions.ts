@@ -21,12 +21,20 @@ import {
 import { defaultInstructionFiles } from "#metalbrain/instructions/constants";
 import { limitSchema } from "#metalbrain/runtimes/config/schemas/limitSchema.ts";
 import { preferredSchema } from "#metalbrain/runtimes/config/schemas/preferredSchema.ts";
-import {
-  defaultSubagentCacheTtl,
-  subagentCacheTtls,
-} from "#metalbrain/runtimes/constants";
 
-export function declareAgentOptions() {
+/**
+ * Declares the options agents act on whatever their runtime, for a host to
+ * compose into its config.
+ */
+export function declareAgentOptions({
+  codeFilesDefault = "none, so each rule on code loads whatever the file",
+}: {
+  /**
+   * The globs of code the host fills in when the project states none, in the
+   * words the option's description gives them.
+   */
+  readonly codeFilesDefault?: string;
+} = {}) {
   return {
     compass: declare(pipe(string(), nonEmpty()), {
       description: [
@@ -51,6 +59,13 @@ export function declareAgentOptions() {
         return toArray(input);
       },
     }),
+    codeFiles: declare(globsSchema, {
+      description: "Globs of the project's code, on whose files the rules on code load.",
+      optional: unset(codeFilesDefault),
+      adjust(input) {
+        return toArray(input);
+      },
+    }),
     snippetsDir: declare(directorySchema, {
       description: "Directory of project snippets that a non-relative `@reference` resolves to before the shared ones.",
       optional: unset("none, so only the shared ones resolve"),
@@ -61,13 +76,6 @@ export function declareAgentOptions() {
         "It selects the `attribution` or `no-attribution` rule file and the attribution setting of each runtime having one.",
       ],
       optional: unset("none, so neither is managed"),
-    }),
-    subagentCacheTtl: declare(picklist(subagentCacheTtls), {
-      description: [
-        "Prompt cache lifetime of subagent requests, written to the settings of each runtime having one for it.",
-        "`1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.",
-      ],
-      optional: { value: defaultSubagentCacheTtl },
     }),
     outputLimit: declare(limitSchema, {
       description: [

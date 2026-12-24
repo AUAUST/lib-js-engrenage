@@ -34,6 +34,11 @@ export interface GithubInput {
     })
   } | undefined)
   /**
+   * GitHub users and organizations whose repositories agents may write to.
+   * @default the owner of the current repository
+   */
+  owners?: (string[] | undefined)
+  /**
    * Turns GitHub planning on: the snapshot, the planning sheet and the issue skills.
    * @default whether `repository` in package.json names a GitHub repository
    */

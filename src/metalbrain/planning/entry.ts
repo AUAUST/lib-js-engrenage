@@ -38,6 +38,7 @@ export {
   resolveCurrentRepository,
   resolveIssueCheckouts,
   resolveIssueReference,
+  resolveOwners,
   resolveRegisteredRepositories,
   searchIssues,
   splitRepository,

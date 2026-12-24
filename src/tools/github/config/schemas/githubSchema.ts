@@ -88,6 +88,7 @@ export const githubSchema = declareObject(
         },
       },
     ),
+    owners: planningOptions.owners,
     planning: planningOptions.planning,
     contract: planningOptions.contract,
   },

@@ -17,3 +17,9 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
+  - id: PD-86ca5e
+    subject: metalbrain tests reaching its internals from engrenage
+    what: "Give the next consultant on #1371 the finding: about 20 test files under tests/src/tools/metalbrain and helpers bindMetalbrain.ts and createTestGithubClient.ts import metalbrain internals; #1377 and #1379 must move or rewrite them"
+    why: "both issues are deepened later, once #1373 to #1375 land"
+    owner: "#1377, #1379"
+    created: 2026-12-24T18:12:23Z

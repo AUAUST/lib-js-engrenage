@@ -39,6 +39,7 @@ export const sharedFilesKind = "shared";
  */
 export const preserveDirective = "@preserve";
 
+// @debt the installed rules, and the default instruction files below, sit under `.claude`, one harness's directory held by the core
 /**
  * Directory of the scoped rule files sync installs.
  */
@@ -82,6 +83,7 @@ export const mainSharedFiles = freeze([
 export const builtInFillers = freeze([
   "word-caps",
   "agent-limits",
+  "owners",
   "shared-body",
   "skill-file",
   "shared-file",

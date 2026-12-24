@@ -23,6 +23,8 @@ async function listTemplates(kind: "section" | "rule" | "skill") {
         logEntry: 1,
       },
       outputLimit: 1,
+      codeFiles: undefined,
+      owners: [],
       fragments: createFragmentSources(metalbrain, []),
     },
     contributions: [

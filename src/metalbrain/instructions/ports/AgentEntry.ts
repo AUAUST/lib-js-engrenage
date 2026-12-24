@@ -22,10 +22,6 @@ export interface AgentEntry extends InstructionMetadata {
    */
   readonly body?: string;
   /**
-   * The model the agent runs on; the runtime's default without it.
-   */
-  readonly model?: string;
-  /**
    * The agent's default reasoning effort.
    */
   readonly effort?: string;
@@ -39,13 +35,11 @@ export interface AgentEntry extends InstructionMetadata {
     readonly complex?: string;
   };
   /**
-   * The only tools the agent may use; every tool without it.
+   * What each runtime alone understands of the agent, by the runtime's name,
+   * such as its model and tools; validated by that runtime once it writes
+   * the agent's file.
    */
-  readonly tools?: readonly string[];
-  /**
-   * The tools the agent may not use.
-   */
-  readonly disallowedTools?: readonly string[];
+  readonly runtimes?: Readonly<Record<string, object>>;
   /**
    * Whether the stop gate blocks the agent's first stop on a failing tree.
    */

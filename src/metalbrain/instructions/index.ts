@@ -39,6 +39,7 @@ export { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts
 export { createInstructionFile } from "#metalbrain/instructions/utils/createInstructionFile.ts";
 export { createSkillFileFiller } from "#metalbrain/instructions/utils/createSkillFileFiller.ts";
 export { createWordCapsFiller } from "#metalbrain/instructions/utils/createWordCapsFiller.ts";
+export { fillOwners } from "#metalbrain/instructions/utils/fillOwners.ts";
 export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";

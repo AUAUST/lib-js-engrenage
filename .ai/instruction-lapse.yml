@@ -631,3 +631,8 @@ entries:
     happened: Read a no-duplication limit on project facts as covering shared code, and reversed an analysed decision on it
     expected: State the reading and its doubt before building the plan on it
     created: 2026-12-24T16:51:07Z
+  - id: IL-8a8092
+    subject: reading budget spent before editing
+    happened: four issues, the plan and two reports read whole, the token limit passed before the first edits were checked
+    expected: read only the first issue and what its edits need
+    created: 2026-12-24T18:22:40Z

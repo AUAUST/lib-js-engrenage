@@ -7,6 +7,7 @@ import {
   picklist,
   record,
   string,
+  union,
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
@@ -112,7 +113,7 @@ export const instructionEntry: StandardSchemaV1 = looseObject({
   category: string(),
   default: optional(boolean()),
   when: optional(function_()),
-  paths: optional(array(string())),
+  paths: optional(union([array(string()), function_()])),
   invocation: optional(picklist(["explicit", "implicit"])),
   description: optional(string()),
   body: optional(string()),

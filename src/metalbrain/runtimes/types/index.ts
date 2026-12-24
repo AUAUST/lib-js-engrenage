@@ -33,4 +33,3 @@ export type * from "#metalbrain/runtimes/types/ReferenceFill.ts";
 export type * from "#metalbrain/runtimes/types/ResolvedAgents.ts";
 export type * from "#metalbrain/runtimes/types/RuntimeVariables.ts";
 export type * from "#metalbrain/runtimes/types/SkillDefinition.ts";
-export type * from "#metalbrain/runtimes/types/SubagentCacheTtl.ts";

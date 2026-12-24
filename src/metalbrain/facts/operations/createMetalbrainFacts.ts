@@ -12,6 +12,8 @@ import type {
 export function createMetalbrainFacts({
   wordCaps,
   outputLimit,
+  codeFiles,
+  owners,
   metalbrain,
   extensions,
 }: Omit<MetalbrainFacts, "fragments"> & {
@@ -27,6 +29,8 @@ export function createMetalbrainFacts({
   return {
     wordCaps,
     outputLimit,
+    codeFiles,
+    owners,
     fragments: createFragmentSources(metalbrain, extensions),
   };
 }

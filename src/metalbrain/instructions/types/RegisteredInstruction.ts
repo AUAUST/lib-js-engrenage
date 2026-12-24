@@ -1,6 +1,16 @@
-import type { InstructionEntry } from "#metalbrain/instructions/ports";
+import type {
+  InstructionEntry,
+  RuleEntry,
+} from "#metalbrain/instructions/ports";
 import type { InstructionReadings } from "#metalbrain/instructions/types/InstructionReadings.ts";
 import type { File } from "#types";
+
+/**
+ * An entry whose rule globs are taken from the facts.
+ */
+type Settled<Entry extends InstructionEntry> = Entry extends RuleEntry
+  ? Omit<Entry, "paths"> & { readonly paths?: readonly string[] }
+  : Entry;
 
 /**
  * An instruction registry entry resolved to its Markdown body.
@@ -8,7 +18,7 @@ import type { File } from "#types";
 export interface RegisteredInstruction<
   Entry extends InstructionEntry = InstructionEntry,
 > {
-  readonly entry: Entry;
+  readonly entry: Settled<Entry>;
   /**
    * File of the body.
    */

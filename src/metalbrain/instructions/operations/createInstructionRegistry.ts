@@ -1,5 +1,6 @@
 import { basename } from "node:path";
 
+import { isFunction } from "@auaust/toolkit";
 import { partition } from "@auaust/toolkit/array";
 import { entries as listEntries, values } from "@auaust/toolkit/object";
 
@@ -57,6 +58,18 @@ async function listShipped(origins: readonly URL[]) {
   }
 
   return shipped;
+}
+
+function settlePaths(entry: InstructionEntry, facts: MetalbrainFacts) {
+  if (entry.kind !== "rule") {
+    return entry;
+  }
+
+  const { paths: declared, ...rule } = entry;
+
+  const paths = isFunction(declared) ? declared(facts) : declared;
+
+  return paths === undefined ? rule : { ...rule, paths };
 }
 
 function collectRuleReadings(
@@ -206,7 +219,7 @@ export async function createInstructionRegistry({
       registeredBodies.add(location);
 
       return {
-        entry,
+        entry: settlePaths(entry, facts),
         source: found.file,
         reference: found.specifier,
         origin,

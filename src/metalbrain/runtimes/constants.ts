@@ -17,11 +17,6 @@ export const metalbrainProgramSource = `bin/${metalbrainProgram}/executable.ts` 
 export const efforts = ["low", "medium", "high", "xhigh", "max"] as const;
 
 /**
- * Prompt cache lifetimes a subagent's runs may write at.
- */
-export const subagentCacheTtls = ["5m", "1h"] as const;
-
-/**
  * Cost of each token kind in units, relative to one input token.
  */
 export const tokenWeights = {
@@ -119,11 +114,6 @@ export const skillFileName = "SKILL.md" satisfies File;
  * Frontmatter of a skill for runtimes without their own keys.
  */
 export const skillFrontmatterKeys = ["name", "description"] as const;
-
-/**
- * Prompt cache lifetime of a subagent's runs when the config sets none.
- */
-export const defaultSubagentCacheTtl = "5m" as const;
 
 /**
  * How `agents stats` attributes commits to runs, stated beside its

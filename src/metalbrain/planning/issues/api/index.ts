@@ -9,6 +9,7 @@ export { readOriginRepository } from "#metalbrain/planning/issues/api/operations
 export { refreshGithubSnapshot } from "#metalbrain/planning/issues/api/operations/refreshGithubSnapshot.ts";
 export { resolveCurrentRepository } from "#metalbrain/planning/issues/api/operations/resolveCurrentRepository.ts";
 export { resolveGithubToken } from "#metalbrain/planning/issues/api/operations/resolveGithubToken.ts";
+export { resolveOwners } from "#metalbrain/planning/issues/api/operations/resolveOwners.ts";
 export { resolveRegisteredRepositories } from "#metalbrain/planning/issues/api/operations/resolveRegisteredRepositories.ts";
 export { resolveRepository } from "#metalbrain/planning/issues/api/operations/resolveRepository.ts";
 // @end

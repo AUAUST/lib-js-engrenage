@@ -4,15 +4,6 @@ import { builtInAgents } from "#metalbrain/instructions/builtins/agents/constant
 import { builtInSkills } from "#metalbrain/instructions/builtins/skills/constants";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 
-// @debt fixed globs name the languages the host's tools serve, missing code in another and loading on files outside every environment; the project map's environment paths would select it exactly, which needs facts-based rule paths
-const codePaths = freeze([
-  "**/*.ts",
-  "**/*.tsx",
-  "**/*.js",
-  "**/*.py",
-  "**/*.liquid",
-] as const);
-
 export const builtInInstructions = freeze([
   // @debt the section renders through the `@compass` filler only the host contributes
   {
@@ -129,7 +120,7 @@ export const builtInInstructions = freeze([
     name: "debt",
     category: "workflow",
     default: true,
-    paths: codePaths,
+    paths: ({ codeFiles }) => codeFiles,
   },
   {
     kind: "rule",

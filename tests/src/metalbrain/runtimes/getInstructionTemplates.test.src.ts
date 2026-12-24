@@ -99,11 +99,19 @@ describe("getInstructionTemplates", () => {
   });
 
   test("renders an ungated agent's tool allowlist and thoroughness hook alone", async () => {
-    expect(await renderFrontmatter({ tools: ["Bash", "Read"] })).toEqual({
+    expect(
+      await renderFrontmatter({
+        runtimes: {
+          claude: { tools: ["Bash", "Read"] },
+        },
+      }),
+    ).toEqual({
       name: "helper",
       description: "Helper",
       tools: ["Bash", "Read"],
-      hooks: { PreToolUse: thoroughnessHook },
+      hooks: {
+        PreToolUse: thoroughnessHook,
+      },
     });
   });
 });

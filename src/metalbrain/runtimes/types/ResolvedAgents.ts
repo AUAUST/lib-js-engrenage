@@ -1,5 +1,4 @@
 import type { WordCaps } from "#metalbrain/facts";
-import type { SubagentCacheTtl } from "#metalbrain/runtimes/types/SubagentCacheTtl.ts";
 import type { Agent } from "#metalbrain/workspace";
 import type { Directory, Globs } from "#types";
 
@@ -11,9 +10,12 @@ export interface ResolvedAgents {
   readonly compass: string | undefined;
   readonly preferred: readonly Agent[] | undefined;
   readonly instructionFiles: Globs;
+  /**
+   * The globs of the project's code, `undefined` when it states none.
+   */
+  readonly codeFiles: Globs | undefined;
   readonly snippetsDir: Directory | undefined;
   readonly attribution: boolean | undefined;
-  readonly subagentCacheTtl: SubagentCacheTtl;
   readonly outputLimit: number;
   /**
    * The paths agents may cite in lasting texts, beside those git holds for every

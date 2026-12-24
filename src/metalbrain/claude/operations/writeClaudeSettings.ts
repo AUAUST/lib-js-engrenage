@@ -20,8 +20,11 @@ import {
 } from "#metalbrain/claude/constants";
 import { syncHooks } from "#metalbrain/claude/operations/syncHooks.ts";
 import { resolveWithin } from "#metalbrain/files";
-import type { ClaudePermissions } from "#metalbrain/claude/types";
-import type { HookRoots, SubagentCacheTtl } from "#metalbrain/runtimes";
+import type {
+  ClaudePermissions,
+  SubagentCacheTtl,
+} from "#metalbrain/claude/types";
+import type { HookRoots } from "#metalbrain/runtimes";
 import type { Workspace } from "#metalbrain/workspace";
 
 /**

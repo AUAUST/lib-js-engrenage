@@ -23,6 +23,11 @@ export interface AgentsInput {
    */
   instructionFiles?: (Glob | Globs | undefined)
   /**
+   * Globs of the project's code, on whose files the rules on code load.
+   * @default the files of the languages the project uses
+   */
+  codeFiles?: (Glob | Globs | undefined)
+  /**
    * Directory of project snippets that a non-relative `@reference` resolves to before the shared ones.
    * @default none, so only the shared ones resolve
    */
@@ -33,12 +38,6 @@ export interface AgentsInput {
    * @default none, so neither is managed
    */
   attribution?: (boolean | undefined)
-  /**
-   * Prompt cache lifetime of subagent requests, written to the settings of each runtime having one for it.
-   * `1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.
-   * @default `5m`
-   */
-  subagentCacheTtl?: (("5m" | "1h") | undefined)
   /**
    * Characters of a shell command's output past which a hook asks the agent to bound its output.
    * An output stays in context and is read again by every later call of the session.
@@ -102,6 +101,12 @@ export interface AgentsInput {
      */
     logEntry?: (number | undefined)
   } | undefined)
+  /**
+   * Prompt cache lifetime of subagent requests, written to Claude Code's settings.
+   * `1h` keeps a subagent's cache across pauses over five minutes, at a higher write cost.
+   * @default `5m`
+   */
+  subagentCacheTtl?: (("5m" | "1h") | undefined)
   /**
    * Whether `engrenage init` creates `.claude/settings.json` (hooks, permissions and attribution) for a project that prefers Claude.
    * `false` leaves it alone.

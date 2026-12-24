@@ -1,3 +1,4 @@
+import type { SubagentCacheTtl } from "#metalbrain/claude";
 import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { Gate } from "#tools/metalbrain/types/Gate.ts";
 
@@ -7,5 +8,6 @@ import type { Gate } from "#tools/metalbrain/types/Gate.ts";
  */
 export interface ProjectAgents extends ResolvedAgents {
   readonly claudeSettings: boolean | undefined;
+  readonly subagentCacheTtl: SubagentCacheTtl;
   readonly gate: Gate;
 }

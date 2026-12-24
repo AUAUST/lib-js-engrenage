@@ -1,3 +1,4 @@
+import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionMetadata } from "#metalbrain/instructions/ports/InstructionMetadata.ts";
 import type { ReadNeed } from "#metalbrain/instructions/types";
 
@@ -11,9 +12,12 @@ export interface RuleEntry extends InstructionMetadata {
   readonly kind: "rule";
   /**
    * The globs the rule file applies to, written to its frontmatter; it applies
-   * to every file without them.
+   * to every file without them. A function takes them from the facts, returning
+   * none where they state none.
    */
-  readonly paths?: readonly string[];
+  readonly paths?:
+    | readonly string[]
+    | ((facts: MetalbrainFacts) => readonly string[] | undefined);
   /**
    * Each entry whose readers read the rule, by its path under a metalbrain
    * directory without `.md`, such as `skills/implement`, with when they read

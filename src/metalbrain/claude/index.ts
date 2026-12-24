@@ -15,6 +15,8 @@ export { syncHooks } from "#metalbrain/claude/operations/syncHooks.ts";
 export { writeClaudeSettings } from "#metalbrain/claude/operations/writeClaudeSettings.ts";
 // @end
 
+export { declareClaudeOptions } from "#metalbrain/claude/config/declarers/declareClaudeOptions.ts";
+
 // @barrel utils
 export { createHookCommand } from "#metalbrain/claude/utils/createHookCommand.ts";
 export { findCommandFamily } from "#metalbrain/claude/utils/findCommandFamily.ts";

@@ -101,10 +101,14 @@ export const planningInstructions = freeze([
     category: "workflow",
     body: "skills/planning",
     description: "Planner subagent, never for direct requests. A planning session starts one to deepen the items tied to Model-section contracts.",
-    model: "opus",
     effort: "medium",
     thoroughness: "standard",
-    tools: agentTools,
+    runtimes: {
+      claude: {
+        model: "opus",
+        tools: agentTools,
+      },
+    },
   },
   {
     kind: "agent",
@@ -112,11 +116,15 @@ export const planningInstructions = freeze([
     category: "workflow",
     body: "skills/consultant",
     description: "Consultant subagent, never for direct requests. The walker starts it on first need and resumes it to settle what the walk raises against the plan and edit the issues it changes.",
-    model: "opus",
     effort: "medium",
     thoroughness: "standard",
     ceiling: 100_000,
-    tools: agentTools,
+    runtimes: {
+      claude: {
+        model: "opus",
+        tools: agentTools,
+      },
+    },
   },
   {
     kind: "agent",
@@ -124,11 +132,15 @@ export const planningInstructions = freeze([
     category: "workflow",
     body: "skills/merging",
     description: "Merger that reviews the files a commit range changed, as they stand at its dispatch base, starting from the full gate, fixes its findings and shortens that code, editing only those files, the helpers it extracts from them and the `utils` modules holding them. Dispatch it only when a skill you follow or the user asks for a merger; otherwise do the work yourself.",
-    model: "opus",
     effort: "medium",
     thoroughness: "standard",
     ceiling: 100_000,
     gate: true,
-    tools: agentTools,
+    runtimes: {
+      claude: {
+        model: "opus",
+        tools: agentTools,
+      },
+    },
   },
 ] as const satisfies readonly InstructionEntry[]);

@@ -1,5 +1,6 @@
 import type { FragmentSources } from "#metalbrain/facts/types/FragmentSources.ts";
 import type { WordCaps } from "#metalbrain/facts/types/WordCaps.ts";
+import type { Globs } from "#types";
 
 /**
  * The manifest instructions render from: the config values agents need and the
@@ -15,5 +16,14 @@ export interface MetalbrainFacts {
    * to bound it.
    */
   readonly outputLimit: number;
+  /**
+   * The globs of the project's code, `undefined` when nothing states them.
+   */
+  readonly codeFiles: Globs | undefined;
+  /**
+   * The GitHub owners whose repositories agents may write to; empty when neither
+   * the project nor its repository names one.
+   */
+  readonly owners: readonly string[];
   readonly fragments: FragmentSources;
 }

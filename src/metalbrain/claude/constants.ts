@@ -210,3 +210,13 @@ export const claudeRuntime = {
     headless: claudeVariables,
   },
 } as const satisfies AgentRuntime;
+
+/**
+ * Prompt cache lifetimes a subagent's runs may write at.
+ */
+export const subagentCacheTtls = ["5m", "1h"] as const;
+
+/**
+ * Prompt cache lifetime of a subagent's runs when the config sets none.
+ */
+export const defaultSubagentCacheTtl = "5m" as const;

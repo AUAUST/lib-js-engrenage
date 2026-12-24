@@ -1,6 +1,7 @@
 import {
   createSkillFileFiller,
   createWordCapsFiller,
+  fillOwners,
   getSharedFiles,
   renderFragment,
   type FragmentConditions,
@@ -52,6 +53,7 @@ export function createFragmentRenderer({
     ...contributed,
     "word-caps": createWordCapsFiller(facts.wordCaps),
     "agent-limits": createAgentLimitsFiller(instructions),
+    "owners": () => fillOwners(facts.owners),
   };
 
   const conditions: FragmentConditions = {

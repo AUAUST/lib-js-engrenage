@@ -51,5 +51,4 @@ export type {
   RuntimeFrontmatter,
   RuntimeSettingsCheck,
   RuntimeVariables,
-  SubagentCacheTtl,
 } from "#metalbrain/runtimes";

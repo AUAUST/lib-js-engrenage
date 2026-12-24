@@ -5,5 +5,6 @@ export type * from "#metalbrain/claude/types/ClaudePermissions.ts";
 export type * from "#metalbrain/claude/types/FailOpenOutput.ts";
 export type * from "#metalbrain/claude/types/HookDefinition.ts";
 export type * from "#metalbrain/claude/types/HookEvent.ts";
+export type * from "#metalbrain/claude/types/SubagentCacheTtl.ts";
 export type * from "#metalbrain/claude/types/ToolCall.ts";
 export type * from "#metalbrain/claude/types/ToolPayload.ts";

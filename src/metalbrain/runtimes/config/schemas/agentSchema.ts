@@ -1,9 +1,9 @@
 import {
-  array,
   boolean,
   function_,
   integer,
   literal,
+  looseObject,
   minValue,
   number,
   optional,
@@ -30,7 +30,6 @@ export const agentSchema = closedObjectSchema({
   readings: optional(record(string(), picklist(readNeeds))),
   name: string(),
   description: string(),
-  model: optional(string()),
   effort: optional(effortSchema),
   // @debt the keys restate the `complexity` option meanings the GitHub issue contract owns.
   efforts: optional(
@@ -40,9 +39,7 @@ export const agentSchema = closedObjectSchema({
       complex: optional(effortSchema),
     }),
   ),
-  // @debt `tools` and `disallowedTools` name Claude Code tools, so the shared agent definition carries one runtime's vocabulary.
-  tools: optional(array(string())),
-  disallowedTools: optional(array(string())),
+  runtimes: optional(record(string(), looseObject({}))),
   gate: optional(boolean()),
   thoroughness: optional(picklist(thoroughnessLevels)),
   ceiling: optional(pipe(number(), integer(), minValue(1))),

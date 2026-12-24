@@ -10,6 +10,7 @@ export {
   readOriginRepository,
   requireCurrentRepository,
   resolveCurrentRepository,
+  resolveOwners,
   resolveRegisteredRepositories,
   resolveRepository,
   splitRepository,
