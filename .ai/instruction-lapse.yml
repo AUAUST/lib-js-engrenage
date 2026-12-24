@@ -92,6 +92,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-24T04:50:20Z, note: the merger of 1311 did it once more}
   - {id: IL-cd368b, at: 2026-12-24T04:50:23Z, note: the merger of 1311 passed its limit reading bin/metalbrain and tools whole before editing}
   - {id: IL-feda62, at: 2026-12-24T07:08:07Z, note: issues read outside the planning commands}
+  - {id: IL-e40497, at: 2026-12-24T15:09:09Z, note: Echoed =====FOREIGN unquoted as a separator; hook denied it}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

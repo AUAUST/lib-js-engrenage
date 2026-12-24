@@ -23,9 +23,3 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-b95fcc
-    subject: resume prompt for the Interscript debugger
-    what: Write it once the build is done, by .ai/handoffs/interscript-prompt-request.md
-    why: asked while the instruction fixes are in flight
-    owner: release 0.32.0
-    created: 2026-12-24T13:46:19Z

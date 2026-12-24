@@ -10,6 +10,7 @@ taps:
   - {id: BL-df9230, at: 2026-12-19T17:51:07Z, note: "Same for the structure rule: fixed globs (**/*.ts, **/*.tsx, **/*.js, **/*.py, **/*.liquid) miss other languages; the project map environment paths would select it exactly"}
   - {id: BL-9d6bf2, at: 2026-12-19T20:12:48Z}
   - {id: BL-9d6bf2, at: 2026-12-24T03:27:39Z, note: "consultant on #1363: two parallel issue reads refused"}
+  - {id: BL-c6706e, at: 2026-12-24T15:09:12Z, note: Raised the debugging skill cap by 153 words while its main sessions load about 490 dispatched-only words}
 entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
