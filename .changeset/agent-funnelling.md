@@ -13,5 +13,6 @@
 - Change resume prompts and handoffs to be written from what the agent already knows, with no lookup until they are written
 - Change agents to write drafts, records, handoffs and reports whatever agents are in flight
 - Change the review of a large instruction change to one writer that also applies the fixes it is confident are necessary, with no further round
+- Change the consultant of a walk to handle every issue it is sent, as far as the code and settled records decide it, instead of one per free slot, and to put one leaf settling what the rest builds on first where nothing yet does
 - Change curation to dispatch one analyser per stage, and planning sessions one planner on several items
 - Change every role to load 62 to 266 more words, except `shape`, which loads 73 fewer
