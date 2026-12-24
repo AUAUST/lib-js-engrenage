@@ -1,16 +1,16 @@
+import { listChangedLines, type ChangedLines } from "#metalbrain/git";
 import {
   listInstructionHints,
   type InstructionHint,
 } from "#metalbrain/instructions";
-import { listChangedLines, type ChangedLines } from "#tools/git";
-import type { LoadedConfig } from "#project/config";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { File } from "#types";
 
 async function readInstruction(
-  config: LoadedConfig,
+  source: ProjectSource,
   file: File,
 ): Promise<string> {
-  const content = await config.context.filesystem.read(file);
+  const content = await source.filesystem.read(file);
 
   if (content == null) {
     throw new Error(`${file}: listed by the instruction glob but unreadable`);
@@ -25,20 +25,27 @@ async function readInstruction(
  * tree changed against the commit `base`, or on every line when `base` is absent.
  */
 export async function hintInstructions(
-  config: LoadedConfig,
-  { base }: { base?: string } = {},
+  source: ProjectSource,
+  {
+    base,
+  }: {
+    /**
+     * The commit whose unchanged lines get no hint.
+     */
+    base?: string;
+  } = {},
 ): Promise<readonly InstructionHint[]> {
-  const { context } = config;
+  const { root, filesystem } = source;
 
-  const { instructionFiles } = await config.resolve("agents");
+  const { instructionFiles } = await source.loadAgents();
 
-  const files = await context.filesystem.glob(instructionFiles);
+  const files = await filesystem.glob(instructionFiles);
 
   const selected = base === undefined
     ? files.map((file): ChangedLines => {
         return { file };
       })
-    : await listChangedLines(context.root, { base, files });
+    : await listChangedLines(root, { base, files });
 
   const hints: InstructionHint[] = [];
 
@@ -46,7 +53,7 @@ export async function hintInstructions(
     return a.file.localeCompare(b.file);
   })) {
     hints.push(
-      ...listInstructionHints(file, await readInstruction(config, file), lines),
+      ...listInstructionHints(file, await readInstruction(source, file), lines),
     );
   }
 

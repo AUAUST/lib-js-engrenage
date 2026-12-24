@@ -3,9 +3,12 @@ export {
   createBriefHost,
   createCitationPolicy,
   createReferenceContext,
+  hintInstructions,
+  isProjectFile,
   loadIssueCheckouts,
   loadPlanningHost,
   loadWorkspace,
+  locateInstruction,
   resolveRecordWriteOptions,
 } from "#metalbrain/commands";
 export type {

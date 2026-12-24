@@ -42,8 +42,6 @@ export { dispatchAgent } from "#tools/metalbrain/operations/dispatchAgent.ts";
 export { fillCompass } from "#tools/metalbrain/operations/fillCompass.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
-export { hintInstructions } from "#tools/metalbrain/operations/hintInstructions.ts";
-export { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
@@ -55,7 +53,6 @@ export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstr
 export { loadInstructionRegistry } from "#tools/metalbrain/operations/loadInstructionRegistry.ts";
 export { loadLoadPlans } from "#tools/metalbrain/operations/loadLoadPlans.ts";
 export { loadMetalbrainFacts } from "#tools/metalbrain/operations/loadMetalbrainFacts.ts";
-export { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 export { renderInstructions } from "#tools/metalbrain/operations/renderInstructions.ts";
 export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
 export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";

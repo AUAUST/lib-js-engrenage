@@ -1,23 +1,23 @@
+import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import {
   locateInstruction as locate,
   type InstructionOrigin,
 } from "#metalbrain/instructions";
-import { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
-import type { LoadedConfig } from "#project/config";
+import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { File } from "#types";
 
 /**
  * Where the text of the `@reference` block naming `reference` in `file` of
- * `config`'s project comes from.
+ * `source`'s project comes from.
  */
 export async function locateInstruction(
-  config: LoadedConfig,
+  source: ProjectSource,
   reference: string,
   file: File,
 ): Promise<InstructionOrigin> {
-  const { root } = config.context;
+  const { root } = source;
 
-  const { snippetsDir } = await config.resolve("agents");
+  const { snippetsDir } = await source.loadAgents();
 
   return locate(
     {

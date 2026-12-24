@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { listChangedLines } from "#metalbrain/git/operations/listChangedLines.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
-import { listChangedLines } from "#tools/git/operations/listChangedLines.ts";
 
 describe("listChangedLines", () => {
   test("lists the lines changed against a base and untracked files as wholly new, leaving unchanged files out", async () => {

@@ -8,9 +8,12 @@ export { createProjectGitReader } from "#metalbrain/commands/adapters/createProj
 
 // @barrel operations
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
+export { hintInstructions } from "#metalbrain/commands/operations/hintInstructions.ts";
+export { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 export { loadIssueCheckouts } from "#metalbrain/commands/operations/loadIssueCheckouts.ts";
 export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
+export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";
 // @end
 

@@ -1,7 +1,8 @@
+import { locateInstruction } from "#metalbrain/commands";
 import { createLoadPlans } from "#metalbrain/runtimes";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { listGeneratedRules } from "#tools/metalbrain/operations/listGeneratedRules.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
-import { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 import type { LoadPlan } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
 
@@ -22,7 +23,7 @@ export async function loadLoadPlans(
     instructionFiles: inputs.agents.instructionFiles,
     generated,
     async locate(reference, file) {
-      return locateInstruction(config, reference, file);
+      return locateInstruction(createProjectSource(config), reference, file);
     },
   });
 }

@@ -181,6 +181,7 @@
     "#metalbrain/files/ports": "./src/metalbrain/files/ports/index.ts",
     "#metalbrain/git": "./src/metalbrain/git/index.ts",
     "#metalbrain/git/constants": "./src/metalbrain/git/constants.ts",
+    "#metalbrain/git/types": "./src/metalbrain/git/types/index.ts",
     "#metalbrain/hooks": "./src/metalbrain/hooks/index.ts",
     "#metalbrain/hooks/constants": "./src/metalbrain/hooks/constants.ts",
     "#metalbrain/hooks/types": "./src/metalbrain/hooks/types/index.ts",

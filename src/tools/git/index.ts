@@ -27,7 +27,6 @@ export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts"
 export { hashTrees } from "#tools/git/operations/hashTrees.ts";
 export { isOnMainBranch } from "#tools/git/operations/isOnMainBranch.ts";
 export { listChangedFiles } from "#tools/git/operations/listChangedFiles.ts";
-export { listChangedLines } from "#tools/git/operations/listChangedLines.ts";
 export { listCommitFiles } from "#tools/git/operations/listCommitFiles.ts";
 export { listExcludeFiles } from "#tools/git/operations/listExcludeFiles.ts";
 export { listIgnoredGlobs } from "#tools/git/operations/listIgnoredGlobs.ts";

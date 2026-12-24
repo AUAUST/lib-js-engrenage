@@ -636,3 +636,8 @@ entries:
     happened: four issues, the plan and two reports read whole, the token limit passed before the first edits were checked
     expected: read only the first issue and what its edits need
     created: 2026-12-24T18:22:40Z
+  - id: IL-19c2af
+    subject: deleting a module sync loads before updating its barrel
+    happened: deleted a module, then ran engrenage sync, which failed on the stale barrel, though the brief named that trap
+    expected: copies kept and barrel edited before the first sync
+    created: 2026-12-24T20:07:38Z

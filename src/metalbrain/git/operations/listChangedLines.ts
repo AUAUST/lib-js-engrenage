@@ -1,5 +1,5 @@
-import { runGit } from "#tools/git/operations/runGit.ts";
-import type { ChangedLines } from "#tools/git/types";
+import { runGit } from "#metalbrain/git/operations/runGit.ts";
+import type { ChangedLines } from "#metalbrain/git/types";
 import type { Directory, Files } from "#types";
 
 const targetPattern = /^\+\+\+ (.+)$/;

@@ -165,6 +165,7 @@ export const boundaries: readonly {
       "#types",
       "@auaust/extendo/reports",
       "@auaust/toolkit",
+      "node:fs",
       "node:os",
       "node:path",
     ],

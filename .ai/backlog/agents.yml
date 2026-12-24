@@ -207,7 +207,7 @@ entries:
   - id: BL-883782
     title: Instruction hints name only the generated line, not the source line it renders from
     sites:
-      - src/tools/metalbrain/operations/hintInstructions.ts:27
+      - src/metalbrain/commands/operations/hintInstructions.ts:27
     want: Each hint also names its fragment source path and line, so writers edit the source
     leads:
       - agents hints listed lines of generated .claude files, e.g. writer.md:144 (.ai/reports/1100-review-writer.md, finding 8)
@@ -215,7 +215,7 @@ entries:
   - id: BL-da6745
     title: Instruction hints cannot bound a reviewed range's end
     sites:
-      - src/tools/metalbrain/operations/hintInstructions.ts:27
+      - src/metalbrain/commands/operations/hintInstructions.ts:27
     want: An optional head ref limiting hints to lines changed in base..head
     leads:
       - hints compared the working tree against --base, so a range ending before HEAD listed later lines too (.ai/reports/1100-review-writer.md, findings 4 and 9)

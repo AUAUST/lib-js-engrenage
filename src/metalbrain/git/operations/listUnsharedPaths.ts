@@ -5,10 +5,10 @@ import { filter } from "@auaust/toolkit/array";
 
 import { isMissingError, pathExists } from "#metalbrain/files";
 import { gitDirectory } from "#metalbrain/git/constants";
-import { locateRepositoryRoot } from "#metalbrain/git/operations/locateRepositoryRoot.ts";
 import { runGit } from "#metalbrain/git/operations/runGit.ts";
 import { createIgnoreMatcher } from "#metalbrain/git/utils/createIgnoreMatcher.ts";
 import { normalizeInnerPath } from "#metalbrain/git/utils/normalizeInnerPath.ts";
+import { findCheckout } from "#metalbrain/hooks";
 import type { Directory, Globs } from "#types";
 
 function splitNul(output: string): string[] {
@@ -105,9 +105,9 @@ export async function listUnsharedPaths(
   if (inside.size > 0) {
     const decided = [...new Set(inside.values())];
 
-    const repository = await locateRepositoryRoot(root);
+    const checkout = await findCheckout(root);
 
-    const tracked = repository === undefined
+    const tracked = checkout === undefined
       ? []
       : splitNul(
           await runGit(root, [
@@ -119,7 +119,7 @@ export async function listUnsharedPaths(
           ]),
         );
 
-    const ignored = repository === undefined
+    const ignored = checkout === undefined
       ? new Set<string>()
       : await listIgnored(root, decided);
 

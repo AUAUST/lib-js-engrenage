@@ -298,6 +298,7 @@ taps:
   - {id: FR-610558, at: 2026-12-24T19:20:45Z, note: zsh globs}
   - {id: FR-db4b55, at: 2026-12-24T19:20:48Z, note: variables in metalbrain arguments}
   - {id: FR-10397a, at: 2026-12-24T19:57:06Z, note: engrenage sync loading moved modules}
+  - {id: FR-10397a, at: 2026-12-24T20:07:47Z, note: "also when deleting a module: the old barrel line fails sync at load"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

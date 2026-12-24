@@ -1,9 +1,10 @@
+import { locateInstruction } from "#metalbrain/commands";
 import { findCitationViolations } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
+import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { getAgentRuntimes } from "#tools/metalbrain/operations/getAgentRuntimes.ts";
-import { locateInstruction } from "#tools/metalbrain/operations/locateInstruction.ts";
 
 /**
  * Checks the citations of the instructions the project wrote: its text outside
@@ -46,7 +47,7 @@ export async function checkCitations(config: LoadedConfig): Promise<void> {
       runtimes,
       generated,
       async locate(reference, file) {
-        return locateInstruction(config, reference, file);
+        return locateInstruction(createProjectSource(config), reference, file);
       },
     }),
   );

@@ -5,8 +5,8 @@ import { looseObject, string } from "valibot";
 
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
+import { isProjectFile } from "#metalbrain/commands";
 import { rulesDirectory } from "#metalbrain/instructions/constants";
-import { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";

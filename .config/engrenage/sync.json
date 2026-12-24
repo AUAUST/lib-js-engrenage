@@ -139,6 +139,7 @@
     "#metalbrain/files/ports",
     "#metalbrain/git",
     "#metalbrain/git/constants",
+    "#metalbrain/git/types",
     "#metalbrain/hooks",
     "#metalbrain/hooks/constants",
     "#metalbrain/hooks/types",

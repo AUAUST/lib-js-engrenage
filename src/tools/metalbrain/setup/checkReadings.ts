@@ -1,7 +1,7 @@
+import { isProjectFile } from "#metalbrain/commands";
 import { findReadingViolations } from "#metalbrain/instructions";
 import { throwViolations } from "#metalbrain/records";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { isProjectFile } from "#tools/metalbrain/operations/isProjectFile.ts";
 import { loadAgentInputs } from "#tools/metalbrain/operations/loadAgentInputs.ts";
 import type { LoadedConfig } from "#project/config";
 

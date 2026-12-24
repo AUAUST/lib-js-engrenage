@@ -87,11 +87,9 @@ export function createCommandProject(config: LoadedConfig): CommandProject {
       return renderInstructions(config);
     },
     async hintInstructions(options) {
-      const {
-        hintInstructions,
-      } = await import("#tools/metalbrain/operations/hintInstructions.ts");
+      const { hintInstructions } = await import("#metalbrain/commands");
 
-      return hintInstructions(config, options);
+      return hintInstructions(source, options);
     },
     async loadLoadPlans() {
       const {
