@@ -20,7 +20,6 @@ export { writeGeneratedKeys } from "#project/sync/operations/writeGeneratedKeys.
 
 // @barrel utils
 export { formatSyncFailure } from "#project/sync/utils/formatSyncFailure.ts";
-export { formatSyncResult } from "#project/sync/utils/formatSyncResult.ts";
 export { readSyncFlags } from "#project/sync/utils/readSyncFlags.ts";
 export { toBlockSyntax } from "#project/sync/utils/toBlockSyntax.ts";
 // @end

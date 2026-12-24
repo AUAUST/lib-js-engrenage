@@ -9,12 +9,8 @@ import {
   listBlockingDiagnostics,
   renderStructureDiagnostic,
 } from "#batiment/structure";
-import {
-  collectChanges,
-  formatSyncFailure,
-  formatSyncResult,
-  runSync,
-} from "#project/sync";
+import { formatSyncResult } from "#foundation/filesystem";
+import { collectChanges, formatSyncFailure, runSync } from "#project/sync";
 import type { LoadedConfig } from "#project/config";
 import type { GateResult } from "#project/gate";
 

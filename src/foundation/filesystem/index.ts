@@ -3,6 +3,7 @@ export { createEntryLocator } from "#foundation/filesystem/utils/createEntryLoca
 export { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
 export { escapeGlob } from "#foundation/filesystem/utils/escapeGlob.ts";
 export { filesIn } from "#foundation/filesystem/utils/filesIn.ts";
+export { formatSyncResult } from "#foundation/filesystem/utils/formatSyncResult.ts";
 export { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
 export { isWithin } from "#foundation/filesystem/utils/isWithin.ts";
 export { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";

@@ -55,6 +55,7 @@ export { removePnpmRunEnvironment } from "#metalbrain/runtimes/utils/removePnpmR
 export { renderAgentLimits } from "#metalbrain/runtimes/utils/renderAgentLimits.ts";
 export { resolveAgentRunFile } from "#metalbrain/runtimes/utils/resolveAgentRunFile.ts";
 export { resolveHookDirectory } from "#metalbrain/runtimes/utils/resolveHookDirectory.ts";
+export { selectPreferredAgents } from "#metalbrain/runtimes/utils/selectPreferredAgents.ts";
 export { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 export { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
 export { weighAgentUsage } from "#metalbrain/runtimes/utils/weighAgentUsage.ts";

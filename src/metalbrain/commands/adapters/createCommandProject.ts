@@ -75,7 +75,7 @@ export function createCommandProject(source: ProjectSource): CommandProject {
     async renderInstructions() {
       if (source.renderInstructions === undefined) {
         throw new Error(
-          "Nothing renders the project's instruction files: its config's host states no `renderInstructions`",
+          "Nothing renders the project's agent files from their sources before this reads them: what runs metalbrain here gives it no `renderInstructions`",
         );
       }
 

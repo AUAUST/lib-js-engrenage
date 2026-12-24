@@ -14,6 +14,7 @@ export {
   preferredSchema,
   priceAgentUsage,
   resolveHookDirectory,
+  selectPreferredAgents,
   updateInstructionFiles,
   weighAgentUsage,
   writeGeneratedRules,

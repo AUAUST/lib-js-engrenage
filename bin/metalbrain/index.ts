@@ -10,6 +10,24 @@ import type { SourceProvider } from "#metalbrain/commands";
 
 const programName = "metalbrain";
 
+/**
+ * Finds each project by metalbrain's own config, else through `loadProvider`.
+ */
+async function loadConfigProvider(
+  loadProvider: () => Promise<SourceProvider>,
+): Promise<SourceProvider> {
+  const {
+    createConfigProvider,
+  } = await import("#metalbrain/commands/adapters/createConfigProvider.ts");
+
+  return createConfigProvider({
+    loadFallback: loadProvider,
+    getReporter() {
+      return getRunContext().reporter;
+    },
+  });
+}
+
 async function loadBuiltins(
   loadProvider: () => Promise<SourceProvider>,
 ): Promise<readonly CommandDeclaration[]> {
@@ -17,7 +35,7 @@ async function loadBuiltins(
     [
       import("#bin/metalbrain/builtins.ts"),
       import("#metalbrain/commands/adapters/createCommandHost.ts"),
-      loadProvider(),
+      loadConfigProvider(loadProvider),
     ],
   );
 
@@ -30,7 +48,7 @@ async function loadBuiltins(
 
 /**
  * Declares metalbrain's program, whose commands and hooks each ask `loadProvider`
- * for the project only once they run.
+ * for a project without metalbrain's own config, only once they run.
  *
  * @effectful
  */
@@ -47,7 +65,7 @@ export function createMetalbrain({
         async loadClaude() {
           const [{ createClaudeHost }, provider] = await Promise.all([
             import("#metalbrain/commands/adapters/createClaudeHost.ts"),
-            loadProvider(),
+            loadConfigProvider(loadProvider),
           ]);
 
           return createClaudeHost(provider);

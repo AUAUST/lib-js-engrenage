@@ -9,4 +9,9 @@ export interface MetalbrainPackage {
    * Root of the package, slash-terminated.
    */
   readonly root: URL;
+  /**
+   * Whether the package also ships texts nothing registers in this project, as
+   * another tool's; without it, one is an error.
+   */
+  readonly shipsOthers?: boolean;
 }

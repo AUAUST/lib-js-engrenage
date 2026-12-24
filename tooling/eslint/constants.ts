@@ -60,6 +60,7 @@ export const boundaries: readonly {
       "#foundation/blocks",
       "#foundation/config",
       "#foundation/data",
+      "#foundation/filesystem",
       "#foundation/json",
       "#foundation/markdown",
       "#foundation/modules",
@@ -151,6 +152,7 @@ export const boundaries: readonly {
     directories: ["src/metalbrain/commands"],
     imports: [
       "#foundation/blocks",
+      "#foundation/filesystem",
       "#foundation/modules",
       "#foundation/references",
       "#metalbrain/claude",
@@ -169,8 +171,11 @@ export const boundaries: readonly {
       "@auaust/extendo/reports",
       "@auaust/toolkit",
       "node:fs",
+      "node:module",
       "node:os",
       "node:path",
+      "node:url",
+      "valibot",
     ],
   },
   {

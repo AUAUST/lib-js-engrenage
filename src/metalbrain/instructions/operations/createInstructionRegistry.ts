@@ -233,9 +233,18 @@ export async function createInstructionRegistry({
     },
   );
 
+  const { metalbrain: metalbrainPackage } = facts.fragments;
+
   const unregistered = [...shipped]
     .filter(([location, { origin }]) => {
-      return checkedOrigins.has(origin) && !registeredBodies.has(location);
+      return (
+        checkedOrigins.has(origin) &&
+        !registeredBodies.has(location) &&
+        !(
+          metalbrainPackage.shipsOthers &&
+          origin === metalbrainPackage.root.href
+        )
+      );
     })
     .map(([, { specifier }]) => specifier);
 

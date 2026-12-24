@@ -60,5 +60,5 @@ export type * from "#tools/metalbrain/types";
 // @end
 
 // @barrel utils
-export { filterAgents } from "#tools/metalbrain/utils/filterAgents.ts";
+
 // @end

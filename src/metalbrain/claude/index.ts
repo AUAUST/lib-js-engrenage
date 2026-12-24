@@ -32,6 +32,7 @@ export type * from "#metalbrain/claude/types";
 
 // @barrel adapters
 export { checkClaudeSettings } from "#metalbrain/claude/adapters/checkClaudeSettings.ts";
+export { claudeAgentRuntime } from "#metalbrain/claude/adapters/claudeAgentRuntime.ts";
 export { claudeFrontmatter } from "#metalbrain/claude/adapters/claudeFrontmatter.ts";
 export { dispatchClaudeAgent } from "#metalbrain/claude/adapters/dispatchClaudeAgent.ts";
 export { listClaudeFiles } from "#metalbrain/claude/adapters/listClaudeFiles.ts";

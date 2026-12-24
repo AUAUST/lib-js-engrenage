@@ -5,10 +5,10 @@ import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { engrenage, packageJsonFile } from "#constants";
 import { readJsonValue, type JsonValue } from "#foundation/json";
+import { selectPreferredAgents } from "#metalbrain/runtimes";
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
 import { resolveTraits, type ResolvedTraits } from "#project/presets";
-import { filterAgents } from "#tools/metalbrain";
 import { createPnpmInvocation } from "#tools/pnpm";
 import type { Agent } from "#metalbrain/workspace";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
@@ -216,7 +216,10 @@ export async function createStepContext({
   }
 
   function setAgents(chosen: readonly string[]) {
-    agents = filterAgents(chosen, runtimeNames);
+    agents = selectPreferredAgents(chosen, {
+      runtimes: runtimeNames,
+      option: "agents.preferred",
+    });
   }
 
   return freeze<StepContext>({

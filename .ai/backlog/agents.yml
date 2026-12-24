@@ -16,7 +16,7 @@ entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
     sites:
-      - src/tools/metalbrain/utils/filterAgents.ts:5
+      - src/metalbrain/runtimes/utils/selectPreferredAgents.ts:5
     why: "narrowing a contributed name to `Agent` holds only while every `agents.runtimes` contribution augments `Engrenage.AgentRuntimes`. Hook matching and the duplicated github action: #598."
     want: runtime names checked against the augmentation at load.
     created: 2026-11-22T00:00:00Z

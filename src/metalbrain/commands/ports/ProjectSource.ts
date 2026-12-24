@@ -79,9 +79,10 @@ export interface ProjectSource {
     }
   >;
   /**
-   * Globs of the project's code, on whose files the rules on code load.
+   * Globs of the project's code, on whose files the rules on code load;
+   * `undefined` loads them whatever the file.
    */
-  loadCodeFiles(): Promise<Globs>;
+  loadCodeFiles(): Promise<Globs | undefined>;
   /**
    * What packages contribute: the roots of those active, and every instruction
    * contributed, inactive and left out ones included.

@@ -5,6 +5,7 @@ export {
   createCitationPolicy,
   createClaudeHost,
   createCommandHost,
+  createConfigProvider,
   createReferenceContext,
   hintInstructions,
   isProjectFile,

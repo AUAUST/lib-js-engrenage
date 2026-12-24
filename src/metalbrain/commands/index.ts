@@ -6,6 +6,8 @@ export { createClaudeHost } from "#metalbrain/commands/adapters/createClaudeHost
 export { createClaudeProject } from "#metalbrain/commands/adapters/createClaudeProject.ts";
 export { createCommandHost } from "#metalbrain/commands/adapters/createCommandHost.ts";
 export { createCommandProject } from "#metalbrain/commands/adapters/createCommandProject.ts";
+export { createConfigProvider } from "#metalbrain/commands/adapters/createConfigProvider.ts";
+export { createConfigSource } from "#metalbrain/commands/adapters/createConfigSource.ts";
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
 // @end
@@ -28,6 +30,7 @@ export { loadOwnFillers } from "#metalbrain/commands/operations/loadOwnFillers.t
 export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHost.ts";
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
+export { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";
 // @end
 
