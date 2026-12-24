@@ -105,7 +105,7 @@ export function createMetalbrainConfig(
 
     validate(schema, values, file);
 
-    await Promise.all([loadAgents(), loadGithub()]);
+    await Promise.all([loadAgents(), loadGithub(), loadExtensions()]);
   }
 
   /** @effectful */
@@ -113,10 +113,15 @@ export function createMetalbrainConfig(
     const { entries } = await loadSchema();
 
     const names = keys(entries).filter((name) => {
-      return name !== "github" && name !== "host";
+      return !["github", "extensions", "host"].includes(name);
     });
 
-    const { github: _github, host: _host, ...agents } = await resolve(names);
+    const {
+      github: _github,
+      extensions: _extensions,
+      host: _host,
+      ...agents
+    } = await resolve(names);
 
     return agents;
   });
@@ -129,6 +134,13 @@ export function createMetalbrainConfig(
     ]);
 
     return { ...github, labels: resolveLabels(github.labels) };
+  });
+
+  /** @effectful */
+  const loadExtensions = once(async () => {
+    const { extensions } = await resolve(["extensions"]);
+
+    return extensions;
   });
 
   /** @effectful */
@@ -148,6 +160,7 @@ export function createMetalbrainConfig(
     validate: validateOptions,
     loadAgents,
     loadGithub,
+    loadExtensions,
     loadHost,
   };
 }

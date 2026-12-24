@@ -324,6 +324,20 @@ describe("listed packages", () => {
       /extensions\[0\]\["tools\/eslnt"\] in .* names neither a registered extension nor an installed package; registered extensions: .*tools\/eslint/,
     ],
     [
+      "a choice naming the compass directive",
+      {
+        extensions: '{ "@auaust/metalbrain": { "agents.fillers": { compass: false } } }',
+      },
+      /extensions\[0\]\["@auaust\/metalbrain"\] names the slot "agents\.fillers" for "compass"/,
+    ],
+    [
+      "a choice naming the planning sheet directive",
+      {
+        extensions: '{ "*": { "agents.fillers": { "planning-sheet": false } } }',
+      },
+      /names "planning-sheet": no entry has that name/,
+    ],
+    [
       "a package listed beside an extension of its name",
       {
         extensions: `"${name}", { name: "${name}" }`,

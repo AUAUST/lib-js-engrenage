@@ -17,9 +17,9 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-7313bc
-    subject: rest of the first boundary review
-    what: "Brief the merger at the close of #1382 also with the files and leads .ai/reports/merger-1371-second.md leaves: Unreviewed, changed signatures unnamed in a changeset, FR-93a7a3 and FR-0ea3d6"
-    why: "Mostly tests; one later review covers them with #1382 at less cost than a third run holding the plan"
-    owner: "#1371"
-    created: 2026-12-24T22:42:39Z
+  - id: PD-8dc9df
+    subject: "consultant pass before #1391"
+    what: "Check #1391 to #1396 against the code of #1382 and #1380; settle BL-c453c5, a listed engrenage shipping texts nothing registers; give #1374 the decisions of .ai/reports/worker-extendo-1382.md: choices on two slots only, extension names mapped to the package, nested lists flattened"
+    why: "The definer rests on code #1380 still changes"
+    owner: "#1391"
+    created: 2026-12-24T23:11:17Z

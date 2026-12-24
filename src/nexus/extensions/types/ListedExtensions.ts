@@ -1,8 +1,7 @@
-import type { StatedChoice } from "#nexus/extensions";
-import type { Extension } from "#project/config/types/Extension.ts";
+import type { StatedChoice } from "#nexus/extensions/types/StatedChoice.ts";
 import type { PackageName } from "#types";
 
-export interface ListedExtensions {
+export interface ListedExtensions<Extension> {
   /**
    * The extensions and package names the config lists, flattened.
    */

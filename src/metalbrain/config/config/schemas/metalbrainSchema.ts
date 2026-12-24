@@ -1,5 +1,6 @@
 import { declare, declareObject, unset } from "#foundation/options";
 import { declareClaudeOptions } from "#metalbrain/claude";
+import { extensionsSchema } from "#metalbrain/config/config/schemas/extensionsSchema.ts";
 import { hostSchema } from "#metalbrain/config/config/schemas/hostSchema.ts";
 import { declarePlanningOptions, repositorySchema } from "#metalbrain/planning";
 import { declareAgentOptions } from "#metalbrain/runtimes";
@@ -21,6 +22,7 @@ export const metalbrainSchema = declareObject(
         optional: true,
       },
     ),
+    extensions: extensionsSchema,
     host: hostSchema,
   },
   {

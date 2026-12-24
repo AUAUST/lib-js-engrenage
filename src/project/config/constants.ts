@@ -22,11 +22,6 @@ export const globalNamePattern = freeze(
   /^(?:import\.meta|[$A-Z_a-z][\w$]*)(?:\.[$A-Z_a-z][\w$]*)*$/,
 );
 
-/**
- * An npm package name, scoped or not, without a subpath.
- */
-export const packageNamePattern = freeze(/^(?:@[\w.~-]+\/)?[\w~-][\w.~-]*$/);
-
 export const unpresettable: readonly string[] = freeze([
   "preset",
   "extensions",

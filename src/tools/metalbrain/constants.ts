@@ -1,25 +1,11 @@
-import {
-  array,
-  boolean,
-  function_,
-  looseObject,
-  optional,
-  picklist,
-  record,
-  string,
-  union,
-} from "valibot";
+import { array, function_, looseObject, optional, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
-import {
-  readNeeds,
-  wordCapsFileName,
-} from "#metalbrain/instructions/constants";
+import { wordCapsFileName } from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import type { InstructionEntry } from "#metalbrain/instructions";
-import type { PackageSource } from "#nexus/extensions";
 import type { File } from "#types";
 
 /**
@@ -71,32 +57,6 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
 export const agentLoaderEntry: StandardSchemaV1 = looseObject({
   name: string(),
   load: function_(),
-});
-
-/**
- * Where a listed package states its instructions.
- */
-export const agentsPackageSource = freeze({
-  path: "agents",
-  key: "instructions",
-} as const) satisfies PackageSource;
-
-// @debt restates the `InstructionEntry` port as a schema, typed as StandardSchemaV1 to pass batiment/readonly-constants
-/**
- * Shape of each entry contributed to the `agents.instructions` slot.
- */
-export const instructionEntry: StandardSchemaV1 = looseObject({
-  kind: picklist(["section", "rule", "skill", "agent"]),
-  name: string(),
-  category: string(),
-  default: optional(boolean()),
-  when: optional(function_()),
-  paths: optional(union([array(string()), function_()])),
-  invocation: optional(picklist(["explicit", "implicit"])),
-  description: optional(string()),
-  body: optional(string()),
-  readings: optional(record(string(), picklist(readNeeds))),
-  readers: optional(record(string(), picklist(readNeeds))),
 });
 
 const codeReaders = freeze({
@@ -173,3 +133,9 @@ export { recordFiles } from "#metalbrain/kinds/constants";
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
 export { statsDirectory } from "#metalbrain/hooks/constants";
+
+// @debt re-exported only so the extension may import it under roles/extension/extension-imports
+export {
+  agentsPackageSource,
+  instructionEntry,
+} from "#metalbrain/instructions/constants";

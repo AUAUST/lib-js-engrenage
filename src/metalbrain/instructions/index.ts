@@ -1,5 +1,6 @@
 // @barrel operations
 export { addAgentRules } from "#metalbrain/instructions/operations/addAgentRules.ts";
+export { collectContributors } from "#metalbrain/instructions/operations/collectContributors.ts";
 export { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
 export { createLoadPlan } from "#metalbrain/instructions/operations/createLoadPlan.ts";
 export { findBrokenCitations } from "#metalbrain/instructions/operations/findBrokenCitations.ts";
@@ -14,6 +15,7 @@ export { getRuleReferences } from "#metalbrain/instructions/operations/getRuleRe
 export { getRuleTemplates } from "#metalbrain/instructions/operations/getRuleTemplates.ts";
 export { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
 export { installAgentsFile } from "#metalbrain/instructions/operations/installAgentsFile.ts";
+export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
 export { locateInstruction } from "#metalbrain/instructions/operations/locateInstruction.ts";

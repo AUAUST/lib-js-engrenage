@@ -16,6 +16,7 @@ export {
   installAgentsFile,
   isSkillFileReference,
   isSupportingReference,
+  listContributedInstructions,
   listInstructionHints,
   listMentionedFiles,
   listReferenceBlocks,

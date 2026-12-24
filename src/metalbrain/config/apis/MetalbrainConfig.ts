@@ -22,17 +22,25 @@ export interface MetalbrainConfig {
    */
   validate(): Promise<void>;
   /**
-   * The options on agents, all but `github` and `host`.
+   * The options on agents, all but `github`, `extensions` and `host`.
    *
    * @throws {Error} One of them is invalid.
    */
-  loadAgents(): Promise<Omit<MetalbrainOptions, "github" | "host">>;
+  loadAgents(): Promise<
+    Omit<MetalbrainOptions, "github" | "extensions" | "host">
+  >;
   /**
    * The options on GitHub.
    *
    * @throws {Error} One of them is invalid.
    */
   loadGithub(): Promise<MetalbrainOptions["github"]>;
+  /**
+   * The packages the project lists and what it takes of each, loading none.
+   *
+   * @throws {Error} The option is malformed.
+   */
+  loadExtensions(): Promise<MetalbrainOptions["extensions"]>;
   /**
    * The answers the file gives in the host's place, calling no function.
    *

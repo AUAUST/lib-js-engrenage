@@ -131,6 +131,10 @@
       "@auaust/engrenage/metalbrain/constants": [
         "./src/tools/metalbrain/constants.ts"
       ],
+      "@auaust/engrenage/agents": ["./src/tools/metalbrain/agents/entry.ts"],
+      "@auaust/engrenage/agents/constants": [
+        "./src/tools/metalbrain/agents/constants.ts"
+      ],
       "@auaust/engrenage/metalbrain/claude": [
         "./src/tools/metalbrain/claude/entry.ts"
       ],

@@ -1,9 +1,22 @@
+import {
+  array,
+  boolean,
+  function_,
+  looseObject,
+  optional,
+  picklist,
+  record,
+  string,
+  union,
+} from "valibot";
+
 import { freeze } from "@auaust/toolkit/object";
 
 import { markdownComment } from "#foundation/markdown/constants";
 import type { BlockSyntax } from "#foundation/blocks";
 import type { WordCapKind } from "#metalbrain/facts";
 import type { InstructionKind } from "#metalbrain/instructions/types";
+import type { ListSlotDeclaration, PackageSource } from "#nexus/extensions";
 import type { Directory, File, Globs } from "#types";
 
 // @debt repeats the marker form `toBlockSyntax` derives from a comment syntax, which this layer below `project` cannot reach
@@ -160,3 +173,43 @@ export const mainRole = "main";
  * project's own words it always loads, lowered as roles shrink.
  */
 export const wordCapsFileName = "word-caps.json";
+
+/**
+ * Where a listed package states its instructions.
+ */
+export const agentsPackageSource = freeze({
+  path: "agents",
+  key: "instructions",
+} as const) satisfies PackageSource;
+
+// @debt restates the `InstructionEntry` port as a schema, typed as the slot's own `entry` to pass batiment/readonly-constants
+/**
+ * Shape of each entry contributed to the `agents.instructions` slot.
+ */
+export const instructionEntry: NonNullable<
+  ListSlotDeclaration["entry"]
+> = looseObject({
+  kind: picklist(["section", "rule", "skill", "agent"]),
+  name: string(),
+  category: string(),
+  default: optional(boolean()),
+  when: optional(function_()),
+  paths: optional(union([array(string()), function_()])),
+  invocation: optional(picklist(["explicit", "implicit"])),
+  description: optional(string()),
+  body: optional(string()),
+  readings: optional(record(string(), picklist(readNeeds))),
+  readers: optional(record(string(), picklist(readNeeds))),
+});
+
+/**
+ * The slots a config's `extensions` choose among.
+ */
+export const contributionSlots = freeze({
+  "agents.instructions": {
+    nameScope: "kind",
+    packages: agentsPackageSource,
+    entry: instructionEntry,
+  },
+  "agents.rules": {},
+} as const);

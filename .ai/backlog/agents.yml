@@ -12,6 +12,7 @@ taps:
   - {id: BL-5882b5, at: 2026-12-24T01:42:03Z, note: "removing a constants re-export turned the guards off for three commands of the #1366 move"}
   - {id: BL-65a246, at: 2026-12-24T15:38:58Z, note: "until fixed, dispatching.md keeps 'each ready alone', and walk check prints Followers no instruction explains"}
   - {id: BL-5882b5, at: 2026-12-24T19:09:23Z, note: "a constant moved from tools/git to foundation: guards off for one command, until its remaining importers were rewritten"}
+  - {id: BL-5882b5, at: 2026-12-24T23:09:55Z, note: "#1382: a new domain without its package.json alias turned the guards off for three commands"}
 entries:
   - id: BL-14f06a
     title: Agent runtime names are checked only by type narrowing
@@ -378,3 +379,11 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
+  - id: BL-c453c5
+    title: Listing engrenage fails once metalbrain runs from its own package while engrenage still ships its copy
+    sites:
+      - src/metalbrain/instructions/operations/createInstructionRegistry.ts
+      - AUAUST/lib-js-engrenage#1377
+    why: the registry refuses a package's texts no entry registers, and only metalbrain's own package may ship others
+    want: both copies of the published pair accept a config listing engrenage
+    created: 2026-12-24T23:10:00Z

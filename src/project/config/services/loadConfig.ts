@@ -4,12 +4,13 @@ import { isPlainObject, isString } from "@auaust/toolkit";
 import { flatMap } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
 
+import { findInstalledPackage } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
+import { loadListedPackage } from "#nexus/extensions";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
-import { loadPackageExtension } from "#project/config/operations/loadPackageExtension.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import type { FoundConfig } from "#foundation/config";
 import type { Extension, LoadedConfig, RawConfig } from "#project/config/types";
@@ -76,8 +77,8 @@ async function createConfig(
   for (const name of listed.filter((option) => isString(option))) {
     packages.set(
       name,
-      await loadPackageExtension(name, {
-        root,
+      await loadListedPackage(name, {
+        find: (listed) => findInstalledPackage(listed, { root, source }),
         source,
         extensions: registered,
         statement: choices.get(name)?.statement,

@@ -1,14 +1,21 @@
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { filterMap } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { createFilesystem, formatSyncResult } from "#foundation/filesystem";
 import { claudeAgentRuntime } from "#metalbrain/claude";
+import { planningFeature } from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
+import {
+  collectContributors,
+  listContributedInstructions,
+} from "#metalbrain/instructions";
+import { contributionSlots } from "#metalbrain/instructions/constants";
 import { generatePlanningSheetRules, gitReader } from "#metalbrain/planning";
 import {
   planningInstructions,
@@ -17,7 +24,11 @@ import {
 import { selectPreferredAgents } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
-import type { HostFunctions, MetalbrainConfig } from "#metalbrain/config";
+import type {
+  HostFunctions,
+  HostRuleGenerator,
+  MetalbrainConfig,
+} from "#metalbrain/config";
 
 /**
  * The project metalbrain's own `config` states, its writes staged until settled
@@ -57,24 +68,66 @@ export async function createConfigSource(
     }
   }
 
-  async function listOwnGenerators() {
-    const { planning } = await config.loadGithub();
+  /**
+   * Planning and the packages the config lists, with what it takes of each.
+   */
+  const loadContributors = once(async () => {
+    const [
+      { planning },
+      listed,
+    ] = await Promise.all([config.loadGithub(), config.loadExtensions()]);
 
-    if (!planning) {
-      return [];
-    }
+    return collectContributors<HostRuleGenerator>(
+      [
+        {
+          name: planningFeature,
+          root: textPackage.root,
+          when: planning,
+          owns: {
+            slots: contributionSlots,
+          },
+          contributes: {
+            "agents.instructions": planningInstructions,
+            "agents.rules": [
+              {
+                name: planningSheetRule,
+                generate: generatePlanningSheetRules,
+              },
+            ],
+          },
+        },
+      ],
+      {
+        root,
+        source: configFile,
+        listed,
+      },
+    );
+  });
+
+  async function listPackages() {
+    const { extensions } = await loadContributors();
+
+    return extensions.filter(({ name }) => name !== planningFeature);
+  }
+
+  async function listOwnGenerators() {
+    const registry = await loadContributors();
+
+    const contributions = await registry.contributions(
+      "agents.rules",
+      undefined,
+    );
 
     const manifest = fileURLToPath(new URL("package.json", textPackage.root));
 
-    return [
-      {
-        name: planningSheetRule,
-        package: (await isProjectFile(root, manifest))
-          ? undefined
-          : textPackage.name,
-        generate: generatePlanningSheetRules,
-      },
-    ];
+    const contributor = (await isProjectFile(root, manifest))
+      ? undefined
+      : textPackage.name;
+
+    return contributions.map(({ entry }) => {
+      return { ...entry, package: contributor };
+    });
   }
 
   function describeOption(name: SourceOption): string {
@@ -136,16 +189,15 @@ export async function createConfigSource(
       return codeFiles;
     },
     async loadContributions() {
-      const { planning } = await config.loadGithub();
+      const registry = await loadContributors();
+
+      const packages = await listPackages();
 
       return {
-        packages: [],
-        instructions: planningInstructions.map((entry) => {
-          return {
-            entry,
-            origin: textPackage.root,
-            active: planning,
-          };
+        packages: filterMap(packages, (contributor) => contributor.root),
+        instructions: await listContributedInstructions(registry, {
+          scope: undefined,
+          ownRoot: textPackage.root,
         }),
       };
     },
@@ -154,6 +206,14 @@ export async function createConfigSource(
     },
     host: {
       ...host,
+      async listFeatures() {
+        const [
+          packages,
+          hosted = [],
+        ] = await Promise.all([listPackages(), host.listFeatures?.()]);
+
+        return [...packages.map(({ name }) => name), ...hosted];
+      },
       async listRuleGenerators() {
         return [
           ...(await listOwnGenerators()),

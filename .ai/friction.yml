@@ -306,6 +306,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-24T21:20:54Z, note: unquoted ===== separator and unquoted --include glob}
   - {id: FR-10397a, at: 2026-12-24T21:56:05Z, note: moving formatSyncResult and filterAgents broke sync and the hooks until barrels were edited by hand}
   - {id: FR-9bc30a, at: 2026-12-24T22:39:40Z, note: "No other gate running: syncWorkspaceFile and runTool each timed out on their first test, passed alone"}
+  - {id: FR-9bc30a, at: 2026-12-24T23:09:52Z, note: "hashTrees.test.src.ts failed the commit gate at load 19-24 once, then passed alone and on retry"}
+  - {id: FR-9bc30a, at: 2026-12-24T23:15:26Z, note: "batiment structure.test.src timed out the commit gate at load 25, passed alone in 3.5 s"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

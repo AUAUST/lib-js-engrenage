@@ -2,6 +2,7 @@
 
 export type * from "#metalbrain/instructions/types/BrokenCitation.ts";
 export type * from "#metalbrain/instructions/types/ContributedInstruction.ts";
+export type * from "#metalbrain/instructions/types/Contributor.ts";
 export type * from "#metalbrain/instructions/types/FragmentConditions.ts";
 export type * from "#metalbrain/instructions/types/GeneratedFrontmatter.ts";
 export type * from "#metalbrain/instructions/types/HarnessFiles.ts";
@@ -11,6 +12,7 @@ export type * from "#metalbrain/instructions/types/InstructionKind.ts";
 export type * from "#metalbrain/instructions/types/InstructionOrigin.ts";
 export type * from "#metalbrain/instructions/types/InstructionReadings.ts";
 export type * from "#metalbrain/instructions/types/InstructionRegistry.ts";
+export type * from "#metalbrain/instructions/types/InstructionSlot.ts";
 export type * from "#metalbrain/instructions/types/Load.ts";
 export type * from "#metalbrain/instructions/types/LoadActivation.ts";
 export type * from "#metalbrain/instructions/types/LoadPlan.ts";

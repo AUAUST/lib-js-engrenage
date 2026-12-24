@@ -166,7 +166,9 @@ export async function loadPackageContributions(
   }
 
   if (findings.length > 0) {
-    throw new Error(`Invalid package "${name}":\n${findings.join("\n")}`);
+    throw new Error(
+      `Invalid package "${name}", to fix there or remove from \`extensions\`:\n${findings.join("\n")}`,
+    );
   }
 
   return contributes;

@@ -61,7 +61,7 @@ export function createConfigProvider({
       reporter,
     });
 
-    await source.loadAgents();
+    await Promise.all([source.loadAgents(), source.loadContributions()]);
 
     return source;
   }

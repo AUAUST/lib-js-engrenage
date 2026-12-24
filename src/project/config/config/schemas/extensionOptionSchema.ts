@@ -1,16 +1,11 @@
-import { array, lazy, pipe, regex, string, type GenericSchema } from "valibot";
+import { array, lazy, type GenericSchema } from "valibot";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 
+import { packageNameSchema } from "#nexus/extensions";
 import { extensionChoicesSchema } from "#project/config/config/schemas/extensionChoicesSchema.ts";
 import { extensionSchema } from "#project/config/config/schemas/extensionSchema.ts";
-import { packageNamePattern } from "#project/config/constants";
 import type { ExtensionOption } from "#project/config/types";
-
-const packageNameSchema = pipe(
-  string(),
-  regex(packageNamePattern, "Expected an npm package name"),
-);
 
 export const extensionOptionSchema: GenericSchema<
   unknown,

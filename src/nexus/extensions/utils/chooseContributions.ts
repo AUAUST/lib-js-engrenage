@@ -1,4 +1,4 @@
-import { isBoolean } from "@auaust/toolkit";
+import { isBoolean, isPlainObject } from "@auaust/toolkit";
 import { flatMap, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { entries, getOwn, keys, mapValues } from "@auaust/toolkit/object";
 
@@ -144,8 +144,16 @@ function checkStatement(
     const names = offered.get(slot);
 
     if (slot !== everyName && names === undefined) {
+      const named = isPlainObject(slotChoice)
+        ? keys(slotChoice).filter((key) => key !== everyName)
+        : [];
+
+      const choosing = isNonEmptyArray(named)
+        ? ` for ${formatNames(map(named, (key) => `"${key}"`))}`
+        : "";
+
       return [
-        `${statement} names the slot "${slot}", which gets no contribution there; slots: ${formatNames([...offered.keys()])}`,
+        `${statement} names the slot "${slot}"${choosing}, which gets no contribution there; slots: ${formatNames([...offered.keys()])}`,
       ];
     }
 

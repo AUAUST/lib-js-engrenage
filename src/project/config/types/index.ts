@@ -25,7 +25,6 @@ export type * from "#project/config/types/GlobalScope.ts";
 export type * from "#project/config/types/InputScope.ts";
 export type * from "#project/config/types/KeyDeclaration.ts";
 export type * from "#project/config/types/KeyScope.ts";
-export type * from "#project/config/types/ListedExtensions.ts";
 export type * from "#project/config/types/LoadedConfig.ts";
 export type * from "#project/config/types/LocatedResource.ts";
 export type * from "#project/config/types/RawConfig.ts";
