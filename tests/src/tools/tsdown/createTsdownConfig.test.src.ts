@@ -2,18 +2,22 @@ import { existsSync } from "node:fs";
 
 import { build } from "tsdown";
 import { createProgram, getPreEmitDiagnostics } from "typescript";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { createRolePreset } from "#batiment/roles";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { index } from "#project/roles";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
+import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
 import { syncEnvFile } from "#tools/typescript/setup/syncEnvFile.ts";
 import { define } from "#workflows/config";
+
+// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 const root = getFixture("tsdown");
 

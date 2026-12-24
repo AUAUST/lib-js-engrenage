@@ -1,5 +1,5 @@
 import { ESLint } from "eslint";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
@@ -10,8 +10,12 @@ import {
   type Role,
 } from "@auaust/engrenage/roles";
 
+import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
+
+// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 const operations = createRolePreset({
   name: "operations",

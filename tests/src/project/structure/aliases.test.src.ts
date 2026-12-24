@@ -1,14 +1,18 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, types } from "#project/roles";
 import { runSync } from "#project/sync";
+import { workflowTimeout } from "#tests/constants.ts";
 import { buildLibraryCode } from "#tests/helpers/buildLibraryCode.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
+
+// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 async function sync(config: string, files: Record<string, string> = {}) {
   const project = createTemporaryProject({

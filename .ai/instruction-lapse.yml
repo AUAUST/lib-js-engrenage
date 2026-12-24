@@ -93,6 +93,8 @@ taps:
   - {id: IL-cd368b, at: 2026-12-24T04:50:23Z, note: the merger of 1311 passed its limit reading bin/metalbrain and tools whole before editing}
   - {id: IL-feda62, at: 2026-12-24T07:08:07Z, note: issues read outside the planning commands}
   - {id: IL-e40497, at: 2026-12-24T15:09:09Z, note: Echoed =====FOREIGN unquoted as a separator; hook denied it}
+  - {id: IL-feda62, at: 2026-12-24T16:19:16Z, note: issue read with gh instead of metalbrain}
+  - {id: IL-feda62, at: 2026-12-24T16:23:40Z, note: issue read through gh}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -624,3 +626,8 @@ entries:
     happened: dispatched a debugger to make migrations and link refuse the former state directory; the user corrected it
     expected: a migration note, code only when cheap and worth more maintained
     created: 2026-12-24T12:46:51Z
+  - id: IL-45dd18
+    subject: user limit widened past its stated subject
+    happened: Read a no-duplication limit on project facts as covering shared code, and reversed an analysed decision on it
+    expected: State the reading and its doubt before building the plan on it
+    created: 2026-12-24T16:51:07Z

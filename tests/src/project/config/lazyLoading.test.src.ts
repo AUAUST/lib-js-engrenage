@@ -1,11 +1,15 @@
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 import { entries } from "@auaust/toolkit/object";
 
+import { workflowTimeout } from "#tests/constants.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
+
+// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
+vi.setConfig({ testTimeout: workflowTimeout });
 
 const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 

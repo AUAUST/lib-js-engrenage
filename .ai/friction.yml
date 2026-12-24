@@ -291,6 +291,8 @@ taps:
   - {id: FR-34cbae, at: 2026-12-24T15:53:12Z, note: "same rejection for set -- ${=w}"}
   - {id: FR-760dde, at: 2026-12-24T15:53:15Z, note: cd into data/metalbrain/skills kept as cwd broke a parallel call reading by relative path}
   - {id: FR-98ed18, at: 2026-12-24T15:56:55Z, note: unquoted packages/*/src pathspec aborted a git diff}
+  - {id: FR-0a8012, at: 2026-12-24T16:19:18Z, note: relative cd persisting between shell calls}
+  - {id: FR-434fc2, at: 2026-12-24T16:52:27Z, note: "run 51620047698, exit 0 with empty output"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2557,3 +2559,13 @@ entries:
     tried: pnpm metalbrain backlog show with a PD- ID
     stopped: it accepts BL- IDs only without naming the pending log; used pending show
     created: 2026-12-24T13:40:11Z
+  - id: FR-2a44f6
+    subject: zsh expands words starting with =
+    tried: Printed a separator made of equal signs with echo
+    stopped: The shell guard refused two calls; used dashes
+    created: 2026-12-24T16:19:10Z
+  - id: FR-06e68e
+    subject: zsh expansion of unquoted words
+    tried: echo with a bare == separator, and grep --include=*.ts
+    stopped: hook refusal and a no-match error; quoted or removed the words and reran
+    created: 2026-12-24T16:23:33Z
