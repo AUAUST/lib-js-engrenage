@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { relative } from "node:path";
 
-import { ESLint } from "eslint";
+import { ESLint, type Linter } from "eslint";
 import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
@@ -103,29 +103,29 @@ async function lintedPerformanceRules(
     traits: ResolvedTraits;
     dependencies?: Dependencies;
   },
-  options?: Options,
+  rules: Linter.RulesRecord = {},
 ) {
   const config = await loadConfig(root);
 
   const eslint = new ESLint({
     cwd: root,
     overrideConfigFile: true,
-    overrideConfig: await createEslintConfig(
-      overrideSections(
-        config,
-        new Map<ConfigKey, unknown>([
-          ["traits", traits],
-          [
-            "dependencies",
-            dependencies ?? (await config.resolve("dependencies")),
-          ],
-        ]),
-      ),
-      {
-        typeAware: false,
-        ...options,
-      },
-    ),
+    overrideConfig: [
+      ...(await createEslintConfig(
+        overrideSections(
+          config,
+          new Map<ConfigKey, unknown>([
+            ["traits", traits],
+            [
+              "dependencies",
+              dependencies ?? (await config.resolve("dependencies")),
+            ],
+          ]),
+        ),
+        { typeAware: false },
+      )),
+      { rules },
+    ],
   });
 
   const [result] = await eslint.lintText(performanceSource, {
@@ -451,22 +451,6 @@ export const values = [path, v, things, alias];
     ]);
   });
 
-  test("turns off single conventions and whole categories", async () => {
-    expect(
-      await lintedRules("src/restricted.ts", {
-        comparisons: {
-          noRuntimeTypeof: false,
-        },
-      }),
-    ).not.toContain("engrenage/no-runtime-typeof");
-
-    expect(
-      await lintedRules("src/restricted.ts", {
-        comparisons: false,
-      }),
-    ).toEqual([]);
-  });
-
   test("enables the performance conventions with the published trait", async () => {
     expect(
       await lintedPerformanceRules({
@@ -485,33 +469,20 @@ export const values = [path, v, things, alias];
     ]);
   });
 
-  test("lets options override the conventions of traits", async () => {
-    expect(
-      await lintedPerformanceRules(
-        {
-          traits: { published: true },
-        },
-        {
-          performance: false,
-        },
-      ),
-    ).toEqual([]);
-
+  test("registers the rules it leaves out, for ESLint's rules to turn on", async () => {
     expect(
       await lintedPerformanceRules(
         {
           traits: { published: false },
         },
         {
-          performance: {
-            noZodClassic: true,
-          },
+          "engrenage/no-zod-classic": "error",
         },
       ),
     ).toEqual(["engrenage/no-zod-classic"]);
   });
 
-  test("enables dependency-gated conventions only for declared packages, unless options force them", async () => {
+  test("enables dependency-gated conventions only for declared packages", async () => {
     const zodOnly: Dependencies = {
       hasDependency(name): name is "zod" {
         return name === "zod";
@@ -541,20 +512,6 @@ export const values = [path, v, things, alias];
         dependencies: noDependencies,
       }),
     ).toEqual([]);
-
-    expect(
-      await lintedPerformanceRules(
-        {
-          traits: { published: true },
-          dependencies: noDependencies,
-        },
-        {
-          performance: {
-            noZodClassic: true,
-          },
-        },
-      ),
-    ).toEqual(["engrenage/no-zod-classic"]);
   });
 
   test("reports test files outside the test directories", async () => {
@@ -747,7 +704,7 @@ export function tail(ready: boolean, log: () => void) {
     ]);
   });
 
-  test("reports unbraced case statements unless disabled", async () => {
+  test("reports unbraced case statements", async () => {
     const source = `export function pick(value: string): number {
   switch (value) {
     case "a":
@@ -759,28 +716,15 @@ export function tail(ready: boolean, log: () => void) {
 }
 `;
 
-    async function lintedLayoutRules(options?: Options) {
-      const eslint = await getLinter({
-        typeAware: false,
-        ...options,
-      });
+    const eslint = await getLinter({ typeAware: false });
 
-      const [result] = await eslint.lintText(source, {
-        filePath: "src/layout.ts",
-      });
+    const [result] = await eslint.lintText(source, {
+      filePath: "src/layout.ts",
+    });
 
-      return map(result?.messages ?? [], (message) => message.ruleId);
-    }
-
-    expect(await lintedLayoutRules()).toEqual(["engrenage/switch-case-braces"]);
-
-    expect(
-      await lintedLayoutRules({
-        stylistic: {
-          switches: false,
-        },
-      }),
-    ).toEqual([]);
+    expect(map(result?.messages ?? [], ({ ruleId }) => ruleId)).toEqual([
+      "engrenage/switch-case-braces",
+    ]);
   });
 
   test("wraps case statements in a block, declarations included", async () => {
@@ -1237,9 +1181,9 @@ export const longform = {
 
     expect(naming?.rules?.["engrenage/naming-convention"]).toBe("warn");
 
-    expect(naming?.settings?.[infoRulesSetting]).toEqual([
+    expect(naming?.settings?.[infoRulesSetting]).toContain(
       "engrenage/naming-convention",
-    ]);
+    );
   });
 
   test("allows unused parameters named to mark intent", async () => {
@@ -1672,21 +1616,10 @@ export async function run(): Promise<unknown> {
 
     await expect(async () => {
       return await createEslintConfig(config, {
-        comparisons: {
-          // @ts-expect-error: unknown convention
-          noTypof: false,
-        },
+        // @ts-expect-error: removed option
+        stylistic: false,
       });
-    }).rejects.toThrow("noTypof");
-
-    await expect(async () => {
-      return await createEslintConfig(config, {
-        performance: {
-          // @ts-expect-error: removed convention
-          noToolkitRoot: true,
-        },
-      });
-    }).rejects.toThrow("noToolkitRoot");
+    }).rejects.toThrow("stylistic");
   });
 
   test("exposes its contract through the local aliases", () => {

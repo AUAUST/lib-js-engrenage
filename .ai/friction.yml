@@ -272,6 +272,10 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-24T04:18:18Z, note: zsh equals expansion in echo}
   - {id: FR-98ed18, at: 2026-12-24T05:02:08Z, note: "consultant on #1311: twice, plus a separator starting with an equals sign"}
   - {id: FR-fe78d8, at: 2026-12-24T05:23:07Z, note: zsh-only parameter expansion refused by the shell guard}
+  - {id: FR-98ed18, at: 2026-12-24T06:04:36Z, note: unquoted --include glob in zsh}
+  - {id: FR-1da0ed, at: 2026-12-24T06:23:01Z, note: backlog relocate refuses an entry with several moved sites}
+  - {id: FR-3723a9, at: 2026-12-24T06:29:47Z, note: issue draft entry word cap}
+  - {id: FR-98ed18, at: 2026-12-24T06:59:29Z, note: "unquoted --include glob in zsh, unmatched, dropped the command"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2513,3 +2517,8 @@ entries:
     tried: An extension loading a value typed by the `Plugin` alias of `tools/eslint`
     stopped: TS2883 only in `pnpm build`; annotated the `load` return type in `src/tools/metalbrain/extension.ts`
     created: 2026-12-24T05:55:19Z
+  - id: FR-b345a0
+    subject: when installed on an extension contributing lint packs
+    tried: activating engrenage packs where eslint is installed
+    stopped: the condition reads declared dependencies per scope, so projects without eslint declared lost the rules; dropped it
+    created: 2026-12-24T06:22:53Z

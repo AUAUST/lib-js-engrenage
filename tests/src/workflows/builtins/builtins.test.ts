@@ -51,6 +51,7 @@ describe("builtins", () => {
       ),
     ).toEqual({
       projectStructure: "@auaust/batiment",
+      toolsEslintDefaults: "@auaust/engrenage",
       toolsMetalbrain: "@auaust/metalbrain",
       toolsMetalbrainClaude: "@auaust/metalbrain/claude",
       toolsMetalbrainPlanning: "@auaust/metalbrain/planning",

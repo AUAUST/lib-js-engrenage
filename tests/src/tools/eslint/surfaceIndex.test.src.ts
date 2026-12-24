@@ -15,7 +15,7 @@ import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
-import { getSurfaceIndex } from "#tools/eslint/utils/getSurfaceIndex.ts";
+import { getSurfaceIndex } from "#tools/eslint/defaults/utils/getSurfaceIndex.ts";
 
 const files = {
   "src/project/feature/entry.ts": 'export { shipped } from "./index";\n',

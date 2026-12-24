@@ -2,28 +2,27 @@ import { defineConfig } from "eslint/config";
 import { configs as typescriptConfigs } from "typescript-eslint";
 
 import { isArray } from "@auaust/toolkit";
-import { assemble, flatMap, map } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readSelectedLanguage } from "#project/environments";
-import { anyFile, pluginName, rolesPluginName } from "#tools/eslint/constants";
-import { createConventionRules } from "#tools/eslint/operations/createConventionRules.ts";
+import {
+  anyFile,
+  pluginName,
+  replacedRules,
+  rolesPluginName,
+} from "#tools/eslint/constants";
 import { createPackRules } from "#tools/eslint/operations/createPackRules.ts";
 import { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
-import { resolveConventionSections } from "#tools/eslint/operations/resolveConventionSections.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
-import { selectConventions } from "#tools/eslint/operations/selectConventions.ts";
-import { createConventionPlugin } from "#tools/eslint/utils/createConventionPlugin.ts";
 import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { createStructureRules } from "#tools/eslint/utils/createStructureRules.ts";
-import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
 import { typescript } from "#tools/typescript/constants";
 import type { ConfigContext, LoadedConfig } from "#project/config";
-import type { Convention } from "#tools/eslint/ports";
 import type { Config, Plugin, RoleRuleLoaders } from "#tools/eslint/types";
 import type { Directories, Directory, Glob } from "#types";
 
@@ -80,22 +79,18 @@ function confine(
 }
 
 /**
- * Builds the ESLint config objects of one scope from its own config: its plugin
- * rules, recommended rules, import presets, selected conventions, packs, role
- * rules and those of namespaces and domains, confined to its directory and
- * leaving out the `nested` scopes' directories. Rules resolve paths against
- * `context`, the project root's.
+ * Builds the ESLint config objects of one scope from its own config: its upstream
+ * presets, packs, role rules and those of namespaces and domains, confined to
+ * its directory and leaving out the `nested` scopes' directories. Rules resolve
+ * paths against `context`, the project root's.
  *
- * @throws {Error} A convention category or name in `settings` is unknown, or
- * no extension contributes a language an environment selects, or a contributed
- * plugin is refused.
+ * @throws {Error} No extension contributes a language an environment selects, or
+ * a contributed plugin is refused.
  */
 export async function createScopeRules({
   config,
   nested,
   context,
-  categories,
-  settings,
   typeAware,
   recommended,
   roleRuleLoaders,
@@ -104,10 +99,6 @@ export async function createScopeRules({
   config: LoadedConfig;
   nested: Directories;
   context: ConfigContext;
-  categories: Readonly<Record<string, Readonly<Record<string, Convention>>>>;
-  settings: Readonly<
-    Record<string, boolean | Partial<Record<string, boolean>>>
-  >;
   typeAware: boolean;
   recommended: boolean;
   roleRuleLoaders: RoleRuleLoaders;
@@ -116,86 +107,56 @@ export async function createScopeRules({
    */
   plugins: Readonly<Record<string, Plugin>>;
 }): Promise<Config[]> {
-  const [
-    scopes,
-    traits,
-    dependencies,
-    structure,
-    entities,
-    resolveImport,
-    tree,
-  ] = await Promise.all([
+  const [scopes, structure, entities, resolveImport, tree] = await Promise.all([
     resolveScopeSources(config),
-    config.resolve("traits"),
-    config.resolve("dependencies"),
     config.resolve("structure"),
     config.resolve("entities"),
     config.resolve("importResolver"),
     config.resolve("scopes"),
   ]);
 
-  const selected = selectConventions({
-    categories,
-    settings,
-    typeAware,
-    traits,
-    dependencies,
-  });
-
-  const [sections, roleRules] = await Promise.all([
-    resolveConventionSections(
-      config,
-      map(selected, ({ convention }) => convention),
-    ),
-    createRoleRules(
-      {
-        structure,
-        entities,
-        resolveImport,
-      },
-      roleRuleLoaders,
-    ),
-  ]);
+  const roleRules = await createRoleRules(
+    {
+      structure,
+      entities,
+      resolveImport,
+    },
+    roleRuleLoaders,
+  );
 
   // @debt the project-only `files` key lists the root scope's published, private and discovered files alone, so references to them, type-aware recommended rules included, reach no workspace file
   const codeFiles = resolveScope(scopes, ["files.code"]);
 
   const engrenageConfigs = defineConfig(
-    {
-      name: `${pluginName}/plugins/${config.context.scopeDir}`,
-      plugins: {
-        [pluginName]: createConventionPlugin(categories, sections, context),
-        ...(roleRules.configs.length === 0
-          ? {}
-          : { [rolesPluginName]: roleRules.plugin }),
-      },
-    },
+    roleRules.configs.length === 0
+      ? []
+      : {
+          name: `${pluginName}/plugins/${config.context.scopeDir}`,
+          plugins: { [rolesPluginName]: roleRules.plugin },
+        },
     {
       files: codeFiles,
       extends: [typescriptConfigs.base],
     },
     recommended
-      ? createRecommendedRules({
-          root: context.root,
-          scopes,
-          typeAware,
-        })
+      ? [
+          createRecommendedRules({
+            root: context.root,
+            scopes,
+            typeAware,
+          }),
+          createImportPresets({
+            codeFiles,
+            typescriptFiles: await readTypescriptFiles(config),
+            tsconfig: await config.resolve("tsconfigPath"),
+          }),
+          {
+            name: `${pluginName}/recommended/replaced`,
+            files: codeFiles,
+            rules: replacedRules,
+          },
+        ]
       : [],
-    settings.imports === false
-      ? []
-      : createImportPresets({
-          codeFiles,
-          typescriptFiles: await readTypescriptFiles(config),
-          tsconfig: await config.resolve("tsconfigPath"),
-        }),
-    resolveInfoRules(
-      createConventionRules({
-        selected,
-        sections,
-        scopes,
-        context,
-      }),
-    ),
   );
 
   const registered = record([

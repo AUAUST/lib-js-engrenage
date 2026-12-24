@@ -1,7 +1,0 @@
-import { defineReplacement } from "#tools/eslint/utils/defineReplacement.ts";
-
-export default defineReplacement({
-  selector: "BinaryExpression[operator=/^[!=]=$/]:matches([right.type='Identifier'][right.name='undefined'], [left.type='Identifier'][left.name='undefined'])",
-  target: "loose comparisons with `undefined`",
-  replacement: "`x == null`",
-});

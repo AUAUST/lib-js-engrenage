@@ -23,7 +23,7 @@ describe("defineEslintConfig", () => {
 
     const callback = vi.fn((config: LoadedConfig) => {
       return {
-        stylistic: config.context.root === root,
+        recommended: config.context.root === root,
       };
     });
 

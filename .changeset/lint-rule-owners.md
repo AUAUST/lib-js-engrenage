@@ -2,7 +2,7 @@
 "@auaust/engrenage": minor
 ---
 
-- Change! the `auaust/` prefix of lint rules to their owner's: `batiment/` for the `structure` category but `debt-markers`, `metalbrain/` for `debt-markers`, `engrenage/` for every other rule, contributed conventions included
+- Change! the `auaust/` prefix of lint rules to their owner's: `batiment/` for the `structure` category but `debt-markers`, `metalbrain/` for `debt-markers`, `engrenage/` for every other rule
   Migrate:
   1. In sources, lint configs, role `rules` and suppressions files, replace `auaust/` in rule names, never `@auaust/`, by the first match below.
   2. `debt-markers`: `metalbrain/`.

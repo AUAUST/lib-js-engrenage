@@ -15,6 +15,7 @@
 /data/schemas/*.schema.json linguist-generated
 /src/tools/eslint/types/Rules.ts linguist-generated
 /src/tools/eslint/types/rules/*.ts linguist-generated
+/src/tools/eslint/defaults/types/EngrenageRules.ts linguist-generated
 /src/batiment/typescript/lint/types/BatimentRules.ts linguist-generated
 /src/metalbrain/lint/types/MetalbrainRules.ts linguist-generated
 /src/workflows/config/types/ConfigInput.ts linguist-generated

@@ -273,9 +273,11 @@ export default defineEslintConfig.at(import.meta.url)(
         },
       },
     },
-    stylistic: {
-      functionLines: false, // @debt refactor required to cleanup
-      cognitiveComplexity: false, // @debt refactor required to cleanup
+  },
+  {
+    rules: {
+      "engrenage/cognitive-complexity": "off", // @debt refactor required to cleanup
+      "engrenage/max-lines-per-function": "off", // @debt refactor required to cleanup
     },
   },
   {

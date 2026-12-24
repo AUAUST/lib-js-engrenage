@@ -35,9 +35,9 @@ entries:
   - id: BL-68c559
     title: "Oxlint switch losses #557 and #558 do not count"
     sites:
-      - src/tools/eslint/conventions/promises/returnAwait.ts:9
-      - src/tools/eslint/conventions/stylistic/noRedundantTypes.ts:25
-      - src/tools/eslint/conventions/stylistic/noUnnecessaryTypeParameters.ts:154
+      - src/tools/eslint/defaults/operations/createUpstreamRules.ts
+      - src/tools/eslint/defaults/rules/noRedundantTypes.ts
+      - src/tools/eslint/defaults/rules/noUnnecessaryTypeParameters.ts
     why: on tsgolint these typed delegates lose their filters; 76 of 134 enabled `unicorn` rules lack a native Oxlint rule (1.94.0).
     want: "both counted in #557/#558 before planning a switch."
     created: 2026-11-22T00:00:00Z

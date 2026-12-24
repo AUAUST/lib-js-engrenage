@@ -1,5 +1,4 @@
 import {
-  conventionEntry,
   defaultSuppressionsFile,
   eslint,
   eslintIntegration,
@@ -19,11 +18,10 @@ async function loadStructureRules() {
 
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
- * Active when `eslint` is installed; owns the `eslint.conventions` and
- * `eslint.packs` slots, the suppressions file and the types of the rules packs
- * hold, contributes the `apis` role, the `rules` field of roles, namespaces and
- * domains and its VS Code integration, runs ESLint in the gate and refuses new
- * suppressions from agents.
+ * Active when `eslint` is installed; owns the `eslint.packs` slot, the
+ * suppressions file and the types of the rules packs hold, contributes the `apis`
+ * role, the `rules` field of roles, namespaces and domains and its VS Code
+ * integration, runs ESLint in the gate and refuses new suppressions from agents.
  */
 export default {
   name: "tools/eslint",
@@ -60,9 +58,6 @@ export default {
   },
   owns: {
     slots: {
-      "eslint.conventions": {
-        entry: conventionEntry,
-      },
       "eslint.packs": {
         loadedNames: true,
         packages: { path: eslint },

@@ -1,0 +1,112 @@
+import { iterable } from "@auaust/toolkit";
+
+import { defineRestriction } from "#tools/eslint/defaults/utils/defineRestriction.ts";
+import type { RuleModule } from "#tools/eslint/types";
+
+function createImportSelectors(source: string, name: string): string[] {
+  const imported = `ImportDeclaration[source.value='${source}']`;
+
+  switch (name) {
+    case "*": {
+      return [
+        `${imported} > ImportNamespaceSpecifier`,
+        `ExportAllDeclaration[source.value='${source}'][exported]`,
+      ];
+    }
+
+    case "default": {
+      return [
+        `${imported} > ImportDefaultSpecifier`,
+        `${imported} > ImportSpecifier[imported.name='default']`,
+      ];
+    }
+
+    default: {
+      return [
+        `${imported} > ImportSpecifier[imported.name='${name}']`,
+        `ExportNamedDeclaration[source.value='${source}'] > ExportSpecifier[local.name='${name}']`,
+      ];
+    }
+  }
+}
+
+function createSelector(
+  source: string,
+  imports: readonly string[] | undefined,
+): string {
+  if (imports === undefined) {
+    return iterable.join(
+      iterable.map(
+        [
+          "ImportDeclaration",
+          "ExportNamedDeclaration",
+          "ExportAllDeclaration",
+          "ImportExpression",
+        ],
+        (node) => {
+          return `${node}[source.value='${source}']`;
+        },
+      ),
+      ", ",
+    );
+  }
+
+  return iterable.join(
+    iterable.flatMap(imports, (name) => createImportSelectors(source, name)),
+    ", ",
+  );
+}
+
+function describeImport(name: string): string {
+  switch (name) {
+    case "*": {
+      return "namespace imports";
+    }
+
+    case "default": {
+      return "default imports";
+    }
+
+    default: {
+      return `\`${name}\``;
+    }
+  }
+}
+
+function createTarget(
+  source: string,
+  imports: readonly string[] | undefined,
+): string {
+  if (imports === undefined) {
+    return `\`${source}\``;
+  }
+
+  const importList = new Intl.ListFormat("en", {
+    type: "disjunction",
+  });
+
+  return `${importList.format(iterable.map(imports, describeImport))} from \`${source}\``;
+}
+
+/**
+ * Creates the rule reporting imports and re-exports from `source`, or only its
+ * listed `imports`, with a message naming `replacement`.
+ */
+export function defineImportReplacement({
+  source,
+  imports,
+  replacement,
+}: {
+  source: string;
+  /**
+   * Names to report, `default` and `*` naming default and namespace imports;
+   * every import when unset.
+   */
+  imports?: readonly string[];
+  replacement: string;
+}): RuleModule {
+  return defineRestriction({
+    selector: createSelector(source, imports),
+    message: `Use ${replacement} instead of ${createTarget(source, imports)}.`,
+  });
+}

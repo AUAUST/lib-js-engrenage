@@ -182,8 +182,8 @@ entries:
     title: Modules rule leaves unstated whether function arguments may pick fields from the type the function builds or delegates to
     sites:
       - .claude/rules/modules.md:18
-      - src/tools/eslint/utils/defineConvention.ts:54
-      - src/tools/eslint/utils/delegateRule.ts:17
+      - src/tools/eslint/defaults/operations/createDefaultsPlugin.ts
+      - src/tools/eslint/defaults/utils/replaceRule.ts
       - src/metalbrain/facts/operations/createMetalbrainFacts.ts:13
       - src/foundation/options/utils/createResolver.ts:93
     why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"

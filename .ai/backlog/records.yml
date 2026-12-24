@@ -24,17 +24,10 @@ entries:
     want: one shared step every record write action calls
     created: 2026-11-27T19:28:32Z
   - id: BL-cfc8c2
-    title: The @debt marker form has two definitions and no owner in metalbrain
+    title: Commit hints restate the @debt marker form metalbrain owns
     sites:
-      - src/workflows/gate/operations/listRelatedRecords.ts:12
-      - src/metalbrain/lint/rules/debtMarkers.ts:49
-      - src/tools/eslint/constants.ts:32
-    want: metalbrain owns the marker form and its parser; lint and commit hints read it from there
-    facts:
-      - "#916 Decisions make debt a tools/metalbrain concept"
-    leads:
-      - The debtMarkers convention and listRelatedRecords regex each parsed "@debt <statement>"; the marker constant sat in tools/eslint (code at HEAD 3df41821d)
-      - DS-2fa997 set aside eslint utils as the debt concept owner (before 2026-12-06)
+      - src/workflows/gate/operations/listRelatedRecords.ts
+    want: commit hints read the marker form from metalbrain, as lint does
     created: 2026-11-30T14:32:18Z
   - id: BL-bb0f35
     title: Issue sites take no section marker, as metalbrain has no syntax for an issue reference with a section

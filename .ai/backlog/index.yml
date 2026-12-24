@@ -207,7 +207,6 @@ eslint-conventions:
     - BL-1eadd2
     - BL-9702f1
     - BL-119303
-    - BL-58f13f
     - BL-e557f3
     - BL-30e730
     - BL-9bfaf7
@@ -525,7 +524,6 @@ structure:
     - BL-558ab7
     - BL-1a580a
     - BL-2b457a
-    - BL-e4ac8c
 sync:
   purpose: "`project/sync` target ordering and sync products."
   entries:

@@ -14,6 +14,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { eslint } from "#constants";
 import type {
   CoreRules,
+  Rules,
   TypescriptEslintRules,
   UnicornRules,
 } from "#tools/eslint/types";
@@ -26,8 +27,7 @@ import type { File, Glob } from "#types";
 export const anyFile = "**" satisfies Glob;
 
 /**
- * Prefix of engrenage's own rules, of its settings key and of the names of
- * the configs it builds.
+ * Prefix of engrenage's settings key and of the names of the configs it builds.
  */
 export const pluginName = "engrenage";
 
@@ -198,6 +198,25 @@ export const typescriptTypeAwareRules = freeze({
 } as const satisfies TypescriptEslintRules);
 
 /**
+ * Upstream rules a preset turns on and engrenage replaces with its own, kept off
+ * even where a project leaves engrenage's out.
+ */
+export const replacedRules = freeze({
+  "@typescript-eslint/adjacent-overload-signatures": "off",
+  "@typescript-eslint/await-thenable": "off",
+  "@typescript-eslint/consistent-generic-constructors": "off",
+  "@typescript-eslint/consistent-type-assertions": "off",
+  "@typescript-eslint/no-floating-promises": "off",
+  "@typescript-eslint/no-inferrable-types": "off",
+  "@typescript-eslint/no-misused-promises": "off",
+  "@typescript-eslint/no-redundant-type-constituents": "off",
+  "@typescript-eslint/prefer-function-type": "off",
+  "import-x/no-duplicates": "off",
+  "no-fallthrough": "off",
+  "prefer-const": "off",
+} as const satisfies Rules);
+
+/**
  * Unicorn rule entries the recommended config sets.
  */
 export const unicornRules = freeze({
@@ -360,16 +379,6 @@ export const packEntry: StandardSchemaV1 = looseObject({
       }),
     ),
   ),
-  load: function_(),
-});
-
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-/**
- * Validates an entry an extension contributes to the `eslint.conventions` slot.
- */
-export const conventionEntry: StandardSchemaV1 = looseObject({
-  name: string(),
-  category: string(),
   load: function_(),
 });
 

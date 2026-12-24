@@ -99,10 +99,9 @@ entries:
     done: a full pnpm engrenage vitest passes at main
     created: 2026-11-23T00:00:00Z
   - id: BL-0f2376
-    title: Five test files each derive the repository root from their own relative URL
+    title: Four test files each derive the repository root from their own relative URL
     sites:
       - tests/src/tools/eslint/boundaries.test.ts:619
-      - tests/src/tools/eslint/conventionImports.test.src.ts:11
       - tests/src/metalbrain/instructions/agentNames.test.src.ts:8
       - tests/src/project/config/lazyLoading.test.src.ts:10
       - tests/src/batiment/structure/entityIndex.test.src.ts:34

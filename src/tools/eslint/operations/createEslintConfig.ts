@@ -17,7 +17,6 @@ import { pluginName } from "#tools/eslint/constants";
 import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
 import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
 import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
-import { loadConventionCategories } from "#tools/eslint/operations/loadConventionCategories.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
 import type { LoadedConfig } from "#project/config";
@@ -33,14 +32,13 @@ const plugins: Readonly<Record<string, Plugin>> = {
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and
- * `package.json` rules, `repository` required only under an `origin` remote,
- * then each scope's recommended rules, import presets, selected conventions,
- * packs, and role, namespace and domain rules from its own config, confined to
- * its files; options switch groups off.
+ * `package.json` rules, `repository` required only under an `origin` remote, then
+ * each scope's upstream presets, packs, and role, namespace and domain rules
+ * from its own config, confined to its files; options switch groups off.
  *
- * @throws {Error} An option is invalid, a convention category or name is unknown,
- * a contributed plugin breaks the pack convention or claims a held prefix, or no
- * extension contributes a language an environment selects.
+ * @throws {Error} An option is invalid, a contributed plugin breaks the pack
+ * convention or claims a held prefix, or no extension contributes a language
+ * an environment selects.
  */
 export async function createEslintConfig(
   config: LoadedConfig,
@@ -54,15 +52,12 @@ export async function createEslintConfig(
     packageJson: packageJsonEnabled,
     typeAware,
     roleRules: roleRuleOptions,
-    ...categories
   } = validate(optionsSchema, options ?? {}, "ESLint options");
 
-  // @debt convention categories load from the root config only, so a contribution active in one workspace alone reaches no scope until activation is scoped (#754)
-  const [{ scopes }, scopeConfigs, conventionCategories] = await Promise.all([
-    config.resolve("scopes"),
-    listScopeConfigs(config),
-    loadConventionCategories(config),
-  ]);
+  const [
+    { scopes },
+    scopeConfigs,
+  ] = await Promise.all([config.resolve("scopes"), listScopeConfigs(config)]);
 
   const loaders = {
     ...roleRuleLoaders,
@@ -87,8 +82,6 @@ export async function createEslintConfig(
           ({ dir }) => dir,
         ),
         context,
-        categories: conventionCategories,
-        settings: categories,
         typeAware,
         recommended,
         roleRuleLoaders: loaders,

@@ -24,6 +24,7 @@ const ruleSourcesDirectory: Directory = "src/tools/eslint/types/rules";
  */
 const pluginTypesDirectories: ReadonlyMap<string, Directory> = new Map([
   ["batiment", "src/batiment/typescript/lint/types"],
+  ["engrenage", "src/tools/eslint/defaults/types"],
   ["metalbrain", "src/metalbrain/lint/types"],
 ]);
 

@@ -23,6 +23,7 @@ export type BuiltinExtensionName =
   | "tools/changesets"
   | "tools/changesets/migrations"
   | "tools/eslint"
+  | "@auaust/engrenage"
   | "tools/extendo"
   | "tools/git"
   | "tools/github"

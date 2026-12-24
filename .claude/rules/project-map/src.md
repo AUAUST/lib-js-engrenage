@@ -98,7 +98,8 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ changesets*{changelog* migrations}  Configure release versioning and changelogs.
 │  │  ├─ changelog*  Engrenage's changelog format: render changesets' release lines in it and parse the changeset summaries and changelogs written in it.
 │  │  └─ migrations  List the migration notes between two versions of a package from its installed changelog, and show engrenage's after sync upgrades it.
-│  ├─ eslint*{roles*}  Configure lint rules and project-aware checks.
+│  ├─ eslint*{defaults roles*}  Configure lint rules and project-aware checks.
+│  │  ├─ defaults  Engrenage's own lint rules, the project defaults it suggests: their plugin, its packs and their registration.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
 │  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.

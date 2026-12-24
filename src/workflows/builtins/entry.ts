@@ -18,6 +18,7 @@ export { default as projectTsconfig } from "#project/tsconfig/extension";
 export { default as projectWorkspaces } from "#project/workspaces/extension";
 export { default as toolsChangesets } from "#tools/changesets/extension";
 export { default as toolsChangesetsMigrations } from "#tools/changesets/migrations/extension";
+export { default as toolsEslintDefaults } from "#tools/eslint/defaults/extension";
 export { default as toolsEslint } from "#tools/eslint/extension";
 export { default as toolsExtendo } from "#tools/extendo/extension";
 export { default as toolsGit } from "#tools/git/extension";

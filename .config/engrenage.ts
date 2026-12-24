@@ -70,7 +70,6 @@ const rules = role({
   effects: { evaluation: "confined", invocation: "effectful" },
 });
 
-// @debt the modules are ESLint rule conventions, not formatting conventions, and the word collides with the `Conventions` of `project/format`
 const conventions = role({
   name: "conventions",
   purpose: "Formatting conventions, discovered by category.",
@@ -144,6 +143,7 @@ export default defineConfig({
         "data/schemas/*.schema.json",
         "src/tools/eslint/types/Rules.ts",
         "src/tools/eslint/types/rules/*.ts",
+        "src/tools/eslint/defaults/types/EngrenageRules.ts",
         "src/batiment/typescript/lint/types/BatimentRules.ts",
         "src/metalbrain/lint/types/MetalbrainRules.ts",
         "src/workflows/config/types/ConfigInput.ts",
