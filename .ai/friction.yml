@@ -329,6 +329,7 @@ taps:
   - {id: FR-e53ef2, at: 2026-12-25T04:57:17Z, note: zsh word splitting in commands}
   - {id: FR-9bc30a, at: 2026-12-25T05:24:43Z, note: "listChangedLines timed out at 5s, load 15, in a run of 121 files"}
   - {id: FR-9bc30a, at: 2026-12-25T05:44:34Z, note: listChangedLines spawned a child loading the whole engrenage config through createGitRepository; it no longer does}
+  - {id: FR-884402, at: 2026-12-25T05:46:41Z, note: metalbrain commands in a shell loop}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2695,8 +2696,3 @@ entries:
     tried: a loop passing a path variable to backlog update
     stopped: the hook refused the whole command, its unrelated steps included; wrote the path literally
     created: 2026-12-25T05:15:25Z
-  - id: FR-8ffcc8
-    subject: metalbrain commands in a shell loop
-    tried: passed an issue number as a loop variable
-    stopped: the hook refuses any shell expansion; wrote each number literally
-    created: 2026-12-25T05:44:37Z
