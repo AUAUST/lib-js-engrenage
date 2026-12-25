@@ -2,120 +2,20 @@
 agent-instructions:
   purpose: Shared agent instructions, skills and the backlog conventions.
   entries:
-    - BL-46f0f0
-    - BL-189820
-    - BL-fd105a
     - BL-2b2967
-    - BL-2ca55f
-    - BL-c953ef
-    - BL-d0ac5e
-    - BL-9cfec8
-    - BL-2130b9
     - BL-e17dbc
-    - BL-a13caf
-    - BL-9797a9
-    - BL-d80841
     - BL-54d505
     - BL-914217
-    - BL-296afd
-    - BL-77e41f
-    - BL-f2991b
-    - BL-359cd9
-    - BL-6b22ea
-    - BL-9d6bf2
-    - BL-d0f942
-    - BL-a33d47
-    - BL-530fd5
-    - BL-c5e806
-    - BL-2799d1
     - BL-0a7c43
-    - BL-89dddf
-    - BL-df9230
-    - BL-12290b
-    - BL-9f7733
-    - BL-597412
-    - BL-941270
-    - BL-259c30
-    - BL-9a3d10
-    - BL-845a01
-    - BL-77a154
-    - BL-7d07b9
-    - BL-ddc099
-    - BL-c9219e
-    - BL-b0a5bc
-    - BL-f204e8
-    - BL-c2b0f4
-    - BL-a71f4e
-    - BL-9a3f35
-    - BL-713166
-    - BL-9f6e9b
     - BL-29b167
-    - BL-597b20
-    - BL-ec4742
-    - BL-a65adb
-    - BL-1c47fc
-    - BL-a855b3
     - BL-a8da00
-    - BL-9fcc03
-    - BL-c6706e
-    - BL-87d6ae
-    - BL-30f712
-    - BL-18ccc5
-    - BL-f9a301
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
-    - BL-14f06a
-    - BL-203f27
-    - BL-dc36ed
-    - BL-d4fcea
-    - BL-c36fbb
-    - BL-8b47db
-    - BL-19804d
-    - BL-f067b2
     - BL-35c39a
-    - BL-efd122
-    - BL-8511c0
-    - BL-93956a
-    - BL-4684f6
-    - BL-821cd3
-    - BL-a03e39
-    - BL-ad6729
-    - BL-ad5beb
-    - BL-3e5c2a
-    - BL-e3a05c
     - BL-5882b5
-    - BL-9ed8dd
     - BL-a2857c
-    - BL-4d7278
-    - BL-22f523
-    - BL-e6bd3b
-    - BL-aab2db
-    - BL-559e80
-    - BL-aa2833
-    - BL-274397
-    - BL-883782
-    - BL-da6745
-    - BL-cb7d46
-    - BL-1d9675
-    - BL-29001e
-    - BL-c19525
-    - BL-eeee75
-    - BL-ceea23
-    - BL-094cd4
-    - BL-ac74f7
-    - BL-813959
-    - BL-83c0a7
-    - BL-b3a601
-    - BL-65a246
-    - BL-2815e8
-    - BL-000513
-    - BL-47e6cb
-    - BL-09cb2f
-    - BL-bacc0a
     - BL-e2ac03
-    - BL-0cd1ba
-    - BL-33c4c3
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -128,28 +28,19 @@ changesets:
     - BL-84c924
     - BL-c738b6
     - BL-7aec83
-claude-code:
-  purpose: Upstream Claude Code harness behavior.
-  entries:
-    - BL-4583ea
 cli:
   purpose: Command definitions, registration and program runs.
   entries:
     - BL-dc8e50
     - BL-ab1893
-    - BL-efac74
     - BL-58e88e
     - BL-a84f98
     - BL-c99498
     - BL-333433
     - BL-4517f1
-    - BL-207e60
-    - BL-009837
-    - BL-ea4fbf
     - BL-f9b533
     - BL-97905e
     - BL-7578a5
-    - BL-f7ca50
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -159,7 +50,6 @@ coding-style:
     - BL-4f1e5d
     - BL-68c559
     - BL-cb94e0
-    - BL-9b6979
     - BL-c8506a
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
@@ -297,7 +187,6 @@ github:
   entries:
     - BL-6b9297
     - BL-059932
-    - BL-7166af
     - BL-1b3d98
     - BL-caff36
     - BL-a85fe3
@@ -323,41 +212,11 @@ init:
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:
-    - BL-756b4f
-    - BL-cef515
-    - BL-b74b6f
     - BL-b02d39
-    - BL-e25ae9
-    - BL-978eec
-    - BL-fc8caf
-    - BL-6bd2b4
-    - BL-a20920
-    - BL-050e8b
-    - BL-4e0b2d
-    - BL-0c220f
-    - BL-5a9bcc
-    - BL-4e53c9
-    - BL-f760c2
-    - BL-073588
-    - BL-f4306f
-    - BL-fa7a6a
-    - BL-e91cc1
-    - BL-945811
-    - BL-071ccb
-    - BL-cb1518
-    - BL-39e0fb
-    - BL-e10058
     - BL-1342e2
-    - BL-74c83b
-    - BL-b67b2b
     - BL-92b142
-    - BL-87b5f1
-    - BL-9e0934
     - BL-9f6b7b
-    - BL-8be029
     - BL-d98182
-    - BL-1bb720
-    - BL-a26eb0
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
   entries:
@@ -430,15 +289,7 @@ readme:
 records:
   purpose: "Metalbrain agent records: the record kinds, their IDs and their commands."
   entries:
-    - BL-511109
-    - BL-3aa775
-    - BL-459f7b
     - BL-cfc8c2
-    - BL-bb0f35
-    - BL-60b8f0
-    - BL-cc5744
-    - BL-c0c419
-    - BL-ec0e5d
 ruff:
   purpose: Ruff, Python's linter and formatter, as engrenage's tools/ruff runs it.
   entries:
@@ -461,7 +312,6 @@ structure:
     - BL-621764
     - BL-fdac3a
     - BL-b9b869
-    - BL-b43bba
     - BL-a4b87d
     - BL-16bac4
     - BL-ea3b49
@@ -504,7 +354,6 @@ structure:
     - BL-bc816e
     - BL-130ddf
     - BL-f0b217
-    - BL-c0ec47
     - BL-34cd0b
     - BL-afe1e7
     - BL-71b640
@@ -534,7 +383,6 @@ sync:
     - BL-660c2c
     - BL-d67712
     - BL-1de2fe
-    - BL-5ad68f
     - BL-545a6d
     - BL-472b1f
     - BL-61882c
@@ -549,7 +397,6 @@ tests:
     - BL-518105
     - BL-a8de8a
     - BL-b3c1c5
-    - BL-456d16
     - BL-a279d0
     - BL-0f2376
     - BL-c2ca61
@@ -557,7 +404,6 @@ tests:
     - BL-4b97dc
     - BL-b75584
     - BL-369d3b
-    - BL-89522e
     - BL-f23098
     - BL-e92583
 toolkit:
@@ -574,10 +420,7 @@ toolkit:
     - BL-2fdd18
     - BL-41f7f9
     - BL-a132ac
-    - BL-583fd8
     - BL-cda57a
-    - BL-166885
-    - BL-33bc93
     - BL-d82d62
     - BL-ef15c5
     - BL-d47c1b
@@ -630,7 +473,6 @@ utils:
     - BL-7a7336
     - BL-2692c9
     - BL-e410b4
-    - BL-423fa9
 uv:
   purpose: uv, Python's project and toolchain runner, as engrenage's tools/uv runs it.
   entries:

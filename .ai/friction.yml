@@ -341,6 +341,7 @@ taps:
   - {id: FR-5847b4, at: 2026-12-25T09:00:41Z, note: unquoted --include glob of grep}
   - {id: FR-3723a9, at: 2026-12-25T19:42:43Z, note: issue draft entry over its word cap}
   - {id: FR-f751e2, at: 2026-12-25T21:27:44Z, note: pnpm refusing scripts until an install}
+  - {id: FR-bdddad, at: 2026-12-25T21:34:41Z, note: "help.test.src.ts of bin/metalbrain at load 14, 1.7s alone; retried"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

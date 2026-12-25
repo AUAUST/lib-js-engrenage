@@ -1,12 +1,11 @@
 purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
 entries:
   - id: BL-157177
-    title: Git reads assume a default repository layout
+    title: Commit messages are read assuming `#` as comment character
     sites:
-      - src/metalbrain/hooks/operations/resolveMainWorktree.ts:43
       - src/tools/git/utils/readCommitMessage.ts:5
-    why: the common directory is assumed to sit in the main worktree, false for submodules and separate git directories; comment lines are recognised by `#` though `core.commentChar` picks another.
-    want: the main worktree from `git worktree list`; the comment character read from config.
+    why: Comment lines are recognised by `#` though `core.commentChar` picks another
+    want: The comment character read from config
     created: 2026-11-22T00:00:00Z
   - id: BL-b5153e
     title: Agent worktree ignores sit in the editor group

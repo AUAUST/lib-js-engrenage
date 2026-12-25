@@ -87,13 +87,6 @@ entries:
     why: "friction ×3: between two loads of one root, a rewritten `engrenage.config.ts` stays cached by Node, a deleted file stays in the cached filesystem, aliases stay memoized; agents call `loadConfig.refresh` or edit through `config.context.filesystem`. Related: `BL-73c8d3`, #57."
     want: a test utility that changes a temporary project and returns a freshly loaded config.
     created: 2026-11-22T00:00:00Z
-  - id: BL-456d16
-    title: No test covers a resumed re-split logging once
-    sites:
-      - tests/src/metalbrain/planning/issues/drafts/publish.test.src.ts:809
-    why: the interrupted-publish test checked the Re-split log written once on resume through a child addition, which S.1 no longer counts as a re-split.
-    want: one case resuming a failed publish of a genuine re-split, expecting a single log line.
-    created: 2026-11-22T00:00:00Z
   - id: BL-a279d0
     title: Four tests fail on a full local run at main 611110e6
     sites:
@@ -157,13 +150,6 @@ entries:
     why: "#1315's Done when asks every test answering for a program to use extendo's double; these predate it"
     want: The three use fakeExecutables and stubUv is gone; tests checking what a started program receives may keep a real script
     created: 2026-12-23T02:22:42Z
-  - id: BL-89522e
-    title: Unlisting one package keeping the shared files of others beside a common skill is untested
-    sites:
-      - src/metalbrain/runtimes/operations/placeSkillFiles.ts
-    why: Fixed in 98a0aef6f without a regression test
-    done: A test unlists one of two packages sharing a skill directory and finds the other files kept
-    created: 2026-12-23T11:31:18Z
   - id: BL-f23098
     title: No test checks that an outside package can type a role field it contributes
     sites:

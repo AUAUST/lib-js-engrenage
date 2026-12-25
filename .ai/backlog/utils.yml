@@ -26,15 +26,3 @@ entries:
       - src/batiment/scopes/utils/createScopeFinder.ts:10
     want: One generic nearest-ancestor directory lookup both use
     created: 2026-11-29T15:17:17Z
-  - id: BL-423fa9
-    title: Markdown documents with YAML frontmatter are rendered by hand at each site
-    sites:
-      - src/metalbrain/planning/issues/reads/factories/createIssueCache.ts
-      - src/metalbrain/planning/issues/drafts/utils/renderDraft.ts
-      - src/metalbrain/commands/operations/writeInstructionFiles.ts
-      - src/metalbrain/instructions/operations/syncFrontmatter.ts
-      - src/metalbrain/instructions/utils/createInstructionFile.ts
-    want: foundation/markdown renders a frontmatter document, the counterpart of splitFrontmatter
-    leads:
-      - foundation/markdown had splitFrontmatter but no renderer; each site wrote the --- fences itself (grep, before 2026-12-06)
-    created: 2026-12-02T18:55:52Z

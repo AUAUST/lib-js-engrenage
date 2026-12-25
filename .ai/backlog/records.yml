@@ -1,65 +1,8 @@
 purpose: "Metalbrain agent records: the record kinds, their IDs and their commands."
 entries:
-  - id: BL-511109
-    title: A tap whose entry another branch closed fails the record check after a union merge, and no command removes it
-    sites:
-      - src/metalbrain/records/operations/findRecordViolations.ts:67
-      - bin/metalbrain/logs/index.ts:53
-    want: A merge leaves no orphan tap, or a command removes orphan taps
-    done: An orphan tap after a union merge no longer needs a hand edit
-    created: 2026-11-25T02:49:45Z
-  - id: BL-3aa775
-    title: Debt is recorded only as code markers, so no command lists every debt whatever its origin
-    sites:
-      - bin/metalbrain/index.ts:55
-    why: the Compass plan (#916) makes debt one concept, in code markers and namespace and domain metafiles alike
-    want: metalbrain debt lists debt from every source that states it
-    created: 2026-11-25T11:21:49Z
-  - id: BL-459f7b
-    title: Record write actions repeat the load, rename-warning and settle sequence
-    sites:
-      - bin/metalbrain/backlog/actions/move.ts:18
-      - bin/metalbrain/backlog/actions/update.ts:31
-      - bin/metalbrain/actions/tap.ts:10
-    want: one shared step every record write action calls
-    created: 2026-11-27T19:28:32Z
   - id: BL-cfc8c2
     title: Commit hints restate the @debt marker form metalbrain owns
     sites:
       - src/workflows/gate/operations/listRelatedRecords.ts
     want: commit hints read the marker form from metalbrain, as lint does
     created: 2026-11-30T14:32:18Z
-  - id: BL-bb0f35
-    title: Issue sites take no section marker, as metalbrain has no syntax for an issue reference with a section
-    sites:
-      - src/metalbrain/records/operations/resolveRecordSite.ts
-      - AUAUST/lib-js-engrenage#1129
-    want: one section syntax for issue references, shared by sites and other references
-    facts:
-      - the user made the section marker optional (#1129 Decision 2)
-    created: 2026-12-03T15:17:22Z
-  - id: BL-60b8f0
-    title: Rich output keeps backticks in record titles while field prose paints them as code
-    sites:
-      - src/metalbrain/kinds/utils/formatRecordTree.ts
-      - src/metalbrain/kinds/utils/formatRecordDetailTree.ts
-    want: Record titles use the prose label extendo offers, once it does, agent text unchanged
-    created: 2026-12-03T20:13:34Z
-  - id: BL-cc5744
-    title: add suggests merging into an entry with an unrelated subject
-    want: Suggested duplicates share the subject
-    leads:
-      - friction add for a dispatch-hook refusal suggested merge into FR-f8b6a2, about issue publish (before 2026-12-06)
-    created: 2026-12-04T10:48:19Z
-  - id: BL-c0c419
-    title: No check refuses a record, issue, handoff or reference document crediting a statement to the user
-    why: prose alone did not stop such credits, and later sessions obey them as settled
-    want: record, issue and reference document checks refuse a user or owner label joined to a date, alone in parentheses or opening a value, naming the User's words form in Precedence and conflicts
-    done: the quoted User's words form and verb forms such as "user decision" in open questions pass
-    leads:
-      - A text scan of 2026-12-20 matched 21 such labels in .ai here, every sampled one a credit
-    created: 2026-12-20T20:15:04Z
-  - id: BL-ec0e5d
-    title: "`backlog relocate` refuses an entry with two moved sites, whichever goes first"
-    want: Relocating one site succeeds, or takes several at once
-    created: 2026-12-22T03:44:57Z

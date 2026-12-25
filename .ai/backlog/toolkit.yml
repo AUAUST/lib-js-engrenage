@@ -72,15 +72,6 @@ entries:
     facts:
       - Missing log MI-32b0eb
     created: 2026-12-05T21:39:36Z
-  - id: BL-583fd8
-    title: Toolkit could offer point-in-time parsing of durations and ISO dates
-    sites:
-      - src/metalbrain/records/time/utils/parsePointInTime.ts
-    why: Record --since/--until options parse durations and ISO dates locally; agents stats --since accepts any Date.parse text.
-    want: A toolkit parser to a point in time.
-    facts:
-      - Missing log MI-8acd46; BL-cb7d46
-    created: 2026-12-05T21:39:46Z
   - id: BL-cda57a
     title: Toolkit could offer an async measure helper recording a performance measure
     sites:
@@ -89,27 +80,6 @@ entries:
     want: A measureAsync helper.
     facts:
       - Missing log MI-1d23dd
-    created: 2026-12-05T21:39:46Z
-  - id: BL-166885
-    title: Toolkit regex module for query parsing helpers
-    sites:
-      - src/metalbrain/records/matching/utils/parseQuery.ts:47
-      - src/metalbrain/records/matching/utils/parseQuery.ts:54
-    why: Two debt markers say these regex helpers belong in a toolkit regex module.
-    want: A regex module hosting them.
-    leads:
-      - Debt markers at both sites (before 2026-12-06)
-    created: 2026-12-05T21:39:46Z
-  - id: BL-33bc93
-    title: Toolkit entry for guards loadable from node builtins only
-    sites:
-      - src/metalbrain/hooks/utils/isText.ts:1
-      - src/metalbrain/hooks/utils/isRecord.ts:1
-      - src/metalbrain/hooks/utils/isFiniteNumber.ts:1
-    why: The hook restates isString, isObject and isFinite so it loads only Node builtins.
-    want: A toolkit entry whose guards the hook can import without loading the rest.
-    leads:
-      - Debt markers at each site (before 2026-12-06)
     created: 2026-12-05T21:39:46Z
   - id: BL-d82d62
     title: object.defined and array.assemble drop the contextual type of their argument, widening literals

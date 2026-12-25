@@ -24,7 +24,7 @@ entries:
     why: Markdown utilities repeat parser options, five sites render frontmatter by hand, canonicalJsdoc approximates Markdown by line prefixes and doc budgets count code spans with a private splitter.
     want: A markdown module with one parser setup, a frontmatter renderer, a code-span-aware word count and parser-based structure detection.
     facts:
-      - BL-2692c9, BL-423fa9, BL-941f37 and missing log MI-c492e7 record each gap
+      - BL-2692c9, BL-941f37 and missing log MI-c492e7 record gaps; metalbrain tracks its own frontmatter render sites in its repository (backlog move, 2026-12-25)
     created: 2026-12-05T21:39:33Z
   - id: BL-0c1548
     title: Shell parser types are trusted or flattened

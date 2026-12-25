@@ -1,7 +1,6 @@
 purpose: Command definitions, registration and program runs.
 taps:
   - {id: BL-dc8e50, at: 2026-12-05T22:42:46Z, note: "e2b143183: engrenage eslint actions now root, resolving operands from the invoking directory"}
-  - {id: BL-efac74, at: 2026-12-09T16:10:30Z, note: "BL-12ed49: split CLIs would run on extendo, built from nexus's program-building domains"}
 entries:
   - id: BL-dc8e50
     title: Tool runs and linked runs resolve against the wrong base
@@ -15,12 +14,6 @@ entries:
     title: Bare engrenage is not on PATH in consumers
     why: "Seven interscript entries; the link and devEngines cases are #964, the batiment bin #953"
     created: 2026-11-26T10:59:20Z
-  - id: BL-efac74
-    title: Split CLIs need engrenage's config, sync and tools, so their split is more than a package switch
-    sites:
-      - bin/metalbrain/index.ts:1
-    want: "Tracked by #1311; close once #1363 lands"
-    created: 2026-11-26T11:19:47Z
   - id: BL-58e88e
     title: Commands still format their own output lines
     why: "moved from #1003 Planning; waits on #1005"
@@ -36,9 +29,8 @@ entries:
     want: the scripts directories read without loading the environments barrel, and the activity check asking git only about those directories
     created: 2026-11-28T01:58:02Z
   - id: BL-c99498
-    title: Root help loads the project config to print configured values
+    title: Root help loads the project config to print sync targets and scripts
     sites:
-      - bin/metalbrain/backlog/actions/wordCapHelp.ts:1
       - bin/engrenage/actions/syncTargets.ts:1
       - src/tools/extendo/operations/scriptsSource.ts:1
     why: "root help prints every command contract, so word caps, sync targets, scripts and extension commands cost a config load: engrenage --help ~375 ms, metalbrain --help ~270 ms against ~165-180 ms before nexus"
@@ -62,27 +54,6 @@ entries:
     leads:
       - "#1131 skipped missing operands through each tool flag (DS-41782e, before 2026-12-06)"
     created: 2026-12-03T15:35:50Z
-  - id: BL-207e60
-    title: metalbrain close and show actions repeat their record prologue
-    sites:
-      - bin/metalbrain/actions/close.ts:4-17
-      - bin/metalbrain/actions/show.ts:13-27
-    want: one shared prologue for record actions taking IDs and a kind
-    leads:
-      - "jscpd in the worktree gate flagged the clone after #1136 (gate run 2026-12-03)"
-    created: 2026-12-03T17:34:56Z
-  - id: BL-009837
-    title: The planning command group description reads as covering only planned issues
-    sites:
-      - bin/metalbrain/planning/index.ts
-    leads:
-      - "Consider-line worker, 2026-12-06: the group also holds issue reads, drafts and comments for any issue"
-    created: 2026-12-06T13:13:37Z
-  - id: BL-ea4fbf
-    title: Commands do not state the procedure that applies at the moment they run, so instructions restate it
-    want: Each command help or output states the step it owns when it applies, such as backlog category choice at backlog add
-    done: AGENTS.md Backlog and similar sections drop what a command then states
-    created: 2026-12-19T17:51:10Z
   - id: BL-f9b533
     title: loadEngrenageProgram reports load failures that extendo should report at launch
     sites:
@@ -96,26 +67,9 @@ entries:
     want: the signal honoured by prompts, loads and writes
     created: 2026-11-22T00:00:00Z
   - id: BL-7578a5
-    title: Commands join subjects, positions and progress into plain report text
+    title: The gate joins its wait and steps into plain report text
     sites:
-      - bin/metalbrain/actions/debt.ts:18
-      - bin/metalbrain/agents/actions/hints.ts:25
-      - bin/metalbrain/github/labels/actions/sync.ts:42
       - src/workflows/gate/operations/runGate.ts:370
     why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included, and shows running progress in place
-    want: Commands naming a subject report it as one, and the gate shows its wait and steps as progress
+    want: The gate shows its wait and steps as progress
     created: 2026-12-23T17:43:34Z
-  - id: BL-f7ca50
-    title: Every host-bound metalbrain command repeats the same action loader
-    sites:
-      - bin/metalbrain/logs/index.ts
-      - bin/metalbrain/planning/issue/index.ts
-      - bin/metalbrain/backlog/index.ts
-    why: bin has no role for shared helpers
-    want: One helper loads an action module and binds the host
-    facts:
-      - 43 actions import a module then return run.bind(undefined, host), in 11 files of bin/metalbrain (c34218225)
-      - "batiment/import-effects refuses a helper in bin/metalbrain or its utils directory, imported by a group index: its evaluation is unranked (2026-12-24)"
-    leads:
-      - "Consultant on #1311, 2026-12-24: outside its Done when, so left here; the helper owner, bin or extendo, is unsettled"
-    created: 2026-12-24T04:50:26Z
