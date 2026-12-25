@@ -1,5 +1,4 @@
-import { map } from "@auaust/toolkit/array";
-
+import { loadAgentNames } from "#tools/metalbrain/operations/loadAgentNames.ts";
 import type { Step } from "#project/steps";
 
 export function createPreferredAgentsStep(): Step {
@@ -11,14 +10,9 @@ export function createPreferredAgentsStep(): Step {
     async plan(step) {
       const { context, multiselect, setAgents } = step;
 
-      const runtimes = await context.registry.contributions(
-        "agents.runtimes",
-        step,
-      );
-
       const chosen = await multiselect(
         "Which coding agents do you use?",
-        map(runtimes, ({ entry }) => entry.name),
+        await loadAgentNames(step),
       );
 
       setAgents(chosen);

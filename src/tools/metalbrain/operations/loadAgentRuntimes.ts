@@ -1,32 +1,38 @@
 import { map } from "@auaust/toolkit/array";
 
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { recognisedAgents } from "#tools/metalbrain/constants";
 import { declaresMetalbrain } from "#tools/metalbrain/package";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 
+type RecognisedAgent = Pick<AgentRuntime, "name" | "variables">;
+
 /**
- * The runtimes registered in `config`, those metalbrain has too as the package
- * the project declares states them.
+ * The agents engrenage recognises, a runtime registered in `config` replacing
+ * the one of its name, and one of the metalbrain package the project declares
+ * replacing either.
  */
 export async function loadAgentRuntimes(
   config: LoadedConfig,
-): Promise<readonly AgentRuntime[]> {
+): Promise<readonly RecognisedAgent[]> {
   const { registry, root } = config.context;
 
   const contributions = await registry.contributions("agents.runtimes", config);
 
-  const registered = map(contributions, ({ entry }) => entry);
+  const source = (await declaresMetalbrain(root))
+    ? await loadSyncSource(config)
+    : undefined;
 
-  if (!(await declaresMetalbrain(root))) {
-    return registered;
-  }
+  const packaged = (await source?.loadRuntimes()) ?? [];
 
-  const source = await loadSyncSource(config);
+  const agents: readonly RecognisedAgent[] = [
+    ...recognisedAgents,
+    ...map(contributions, ({ entry }) => entry),
+    ...packaged,
+  ];
 
-  const own = await source.loadRuntimes();
+  const byName = new Map(map(agents, (agent) => [agent.name, agent] as const));
 
-  return map(registered, (runtime) => {
-    return own.find(({ name }) => name === runtime.name) ?? runtime;
-  });
+  return [...byName.values()];
 }

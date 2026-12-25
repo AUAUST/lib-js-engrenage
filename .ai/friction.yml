@@ -2705,3 +2705,8 @@ entries:
     tried: printed `==` as a separator between commands
     stopped: hook refused the whole command; reran it
     created: 2026-12-25T06:13:22Z
+  - id: FR-e22ca0
+    subject: engrenage sync with a barrel missing a new export
+    tried: pnpm engrenage sync after adding an operation another domain imports
+    stopped: sync loads the barrel before regenerating it; added the export line by hand
+    created: 2026-12-25T06:30:58Z

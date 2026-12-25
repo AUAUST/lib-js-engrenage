@@ -5,7 +5,6 @@ import { map } from "@auaust/toolkit/array";
 
 import { roleGlobsSchema, roleSchema } from "#batiment/roles";
 import { domainSchema, namespaceSchema } from "#batiment/scopes";
-import { preferredSchema } from "#metalbrain/runtimes";
 import { buildToolNameSchema } from "#project/build";
 import { listBuiltinExtensions, type LoadedConfig } from "#project/config";
 import { tagDeclarationSchema } from "#project/docs";
@@ -18,6 +17,7 @@ import { renderConfigType } from "#scripts/codegen/operations/renderConfigType.t
 import { findConfigTypeImports } from "#scripts/codegen/utils/findConfigTypeImports.ts";
 import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
 import { isConfigSchema } from "#scripts/codegen/utils/isConfigSchema.ts";
+import { preferredSchema } from "#tools/metalbrain";
 import type { ConfigSchema, TypeSource } from "#scripts/codegen/types";
 import type { Directory, File } from "#types";
 

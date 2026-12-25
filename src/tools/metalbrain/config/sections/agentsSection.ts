@@ -1,11 +1,29 @@
-import { map } from "@auaust/toolkit/array";
+import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
-import { selectPreferredAgents } from "#metalbrain/runtimes";
 import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
+import { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";
+import { selectPreferredAgents } from "#tools/metalbrain/utils/selectPreferredAgents.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ProjectAgents } from "#tools/metalbrain/types";
+
+async function resolvePreferred(
+  preferred: readonly string[],
+  config: ConfigResolver,
+) {
+  const names = await listAgentNames(config);
+
+  if (!isNonEmptyArray(difference(preferred, names))) {
+    return selectPreferredAgents(preferred, names);
+  }
+
+  const {
+    loadAgentNames,
+  } = await import("#tools/metalbrain/operations/loadAgentNames.ts");
+
+  return selectPreferredAgents(preferred, await loadAgentNames(config));
+}
 
 export const agentsSection = declareSection({
   declaration: agentsSchema,
@@ -16,19 +34,10 @@ export const agentsSection = declareSection({
       "agents",
     );
 
-    const runtimes = await config.context.registry.contributions(
-      "agents.runtimes",
-      config,
-    );
-
     return freeze({
       ...agents,
       preferred: (
-        agents.preferred &&
-        selectPreferredAgents(agents.preferred, {
-          runtimes: map(runtimes, ({ entry }) => entry.name),
-          option: "agents.preferred",
-        })
+        agents.preferred && (await resolvePreferred(agents.preferred, config))
       ),
     });
   },

@@ -39,10 +39,12 @@ export { createReferenceContext } from "#tools/metalbrain/operations/createRefer
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
+export { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
 export { listInstructionPackages } from "#tools/metalbrain/operations/listInstructionPackages.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
 export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerators.ts";
+export { loadAgentNames } from "#tools/metalbrain/operations/loadAgentNames.ts";
 export { loadAgentRuntimes } from "#tools/metalbrain/operations/loadAgentRuntimes.ts";
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
@@ -58,6 +60,7 @@ export { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.
 
 // @barrel config/schemas
 export { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
+export { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
 // @end
 
 // @barrel types
@@ -65,5 +68,5 @@ export type * from "#tools/metalbrain/types";
 // @end
 
 // @barrel utils
-
+export { selectPreferredAgents } from "#tools/metalbrain/utils/selectPreferredAgents.ts";
 // @end

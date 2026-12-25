@@ -1,14 +1,13 @@
 import type { JSONPath } from "jsonc-parser";
 
-import { map } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { engrenage, packageJsonFile } from "#constants";
 import { readJsonValue, type JsonValue } from "#foundation/json";
-import { selectPreferredAgents } from "#metalbrain/runtimes";
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package";
 import { resolveTraits, type ResolvedTraits } from "#project/presets";
+import { loadAgentNames, selectPreferredAgents } from "#tools/metalbrain";
 import { createPnpmInvocation } from "#tools/pnpm";
 import type { Agent } from "#metalbrain/workspace";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
@@ -145,9 +144,7 @@ export async function createStepContext({
 
   const resolvedAgents = await config.resolve("agents");
 
-  const runtimes = await registry.contributions("agents.runtimes", config);
-
-  const runtimeNames = map(runtimes, ({ entry }) => entry.name);
+  const agentNames = await loadAgentNames(config);
 
   let agents: readonly Agent[] | undefined = resolvedAgents.preferred;
 
@@ -216,10 +213,7 @@ export async function createStepContext({
   }
 
   function setAgents(chosen: readonly string[]) {
-    agents = selectPreferredAgents(chosen, {
-      runtimes: runtimeNames,
-      option: "agents.preferred",
-    });
+    agents = selectPreferredAgents(chosen, agentNames);
   }
 
   return freeze<StepContext>({

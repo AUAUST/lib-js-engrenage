@@ -6,7 +6,7 @@ import { freeze } from "@auaust/toolkit/object";
 import { wordCapsFileName } from "#metalbrain/instructions/constants";
 import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import type { InstructionEntry } from "#metalbrain/instructions";
-import type { File } from "#types";
+import type { File, Globs } from "#types";
 
 /**
  * Sync target writing the agent instructions.
@@ -23,6 +23,28 @@ export const wordCapsFile = `${metalbrainStateDirectory}/${wordCapsFileName}` sa
  * Command applying a changed option to the project's instruction files.
  */
 export const syncCommand = "engrenage sync";
+
+/**
+ * The agents engrenage recognises by itself, each with the shell variable set
+ * in the commands it runs.
+ */
+export const recognisedAgents = freeze([
+  {
+    name: "claude",
+    variables: { shell: "CLAUDECODE" },
+  },
+] as const);
+
+/**
+ * The agent instruction files of a project stating none.
+ */
+export const defaultInstructionFiles = freeze([
+  "AGENTS.md",
+  ".claude/rules/**/*.md",
+  ".claude/skills/*/*.md",
+  ".claude/agents/*.md",
+  ".claude/shared/*.md",
+] as const) satisfies Globs;
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
