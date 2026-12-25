@@ -15,6 +15,7 @@ import {
 import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 
 const name = "@fixtures/subject";
 
@@ -82,9 +83,7 @@ function createProject({
 
 function loadSource(project: ReturnType<typeof createProject>) {
   const provider = createConfigProvider({
-    loadFallback() {
-      throw new Error("The project states metalbrain's own config");
-    },
+    loadFallback: refuseFallback,
     getReporter: createTestReporter,
   });
 

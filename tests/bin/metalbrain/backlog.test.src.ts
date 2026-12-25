@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
@@ -9,8 +8,8 @@ import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
 const { commandHost } = createOwnHosts();
@@ -271,14 +270,12 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
       'export default { preferred: ["claude"], wordCaps: { backlogEntry: 12 } };',
     );
 
-    const result = spawnSync(
-      process.execPath,
-      [getExecutable("metalbrain"), "backlog", "add", "--help"],
-      {
-        cwd: project.root,
-        encoding: "utf-8",
-      },
-    );
+    const result = runExecutable(project.root, [
+      "metalbrain",
+      "backlog",
+      "add",
+      "--help",
+    ]);
 
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("at most 12 words");
@@ -654,22 +651,15 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
   test("add into a missing category fails loudly, naming backlog create", () => {
     const project = createProject();
 
-    const result = spawnSync(
-      process.execPath,
-      [
-        getExecutable("metalbrain"),
-        "backlog",
-        "add",
-        "--category",
-        "cli",
-        "--title",
-        "A claim",
-      ],
-      {
-        cwd: project.root,
-        encoding: "utf-8",
-      },
-    );
+    const result = runExecutable(project.root, [
+      "metalbrain",
+      "backlog",
+      "add",
+      "--category",
+      "cli",
+      "--title",
+      "A claim",
+    ]);
 
     expect(result.status).toBe(1);
 

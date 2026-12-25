@@ -279,15 +279,10 @@ describe("metalbrain pending", { timeout: binaryTimeout }, () => {
       "owner:BL-0c0c0c",
     );
 
-    expect(searched.messages.map(({ text }) => text).join("\n")).toContain(id);
+    const found = searched.messages.map(({ text }) => text).join("\n");
 
-    expect(
-      searched.messages
-        .map(({ text }) => {
-          return text;
-        })
-        .join("\n"),
-    ).not.toContain("PD-0a0a0a");
+    expect(found).toContain(id);
+    expect(found).not.toContain("PD-0a0a0a");
   });
 
   test("add without --owner is a usage error, writing nothing", async () => {

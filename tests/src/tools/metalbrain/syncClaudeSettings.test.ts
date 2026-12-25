@@ -27,34 +27,23 @@ describe("syncClaudeSettings", () => {
 
     await config.context.filesystem.flush();
 
-    const expected = `{
-  // Kept by the project.
-  "permissions": {
-    "deny": [
-      "Read(**/.env)",
-      "Bash(git commit --no-verify*)",
-      "Bash(git commit -n*)",
-      "Bash(LEFTHOOK=0 *)",
-      "Bash(LEFTHOOK=false *)",
-      "Bash(git config core.hooksPath*)",
-      "Bash(git push*)"
-    ]
-  },
-  "subagentPromptCacheTtl": "5m"
-}
-`;
-
     const current = project.read(".claude/settings.json");
 
     expect(current).toContain("// Kept by the project.");
 
     const actual = JSON.parse(current.replace("// Kept by the project.", ""));
 
-    const previous = JSON.parse(
-      expected.replace("// Kept by the project.", ""),
-    );
-
-    expect(actual.permissions).toEqual(previous.permissions);
+    expect(actual.permissions).toEqual({
+      deny: [
+        "Read(**/.env)",
+        "Bash(git commit --no-verify*)",
+        "Bash(git commit -n*)",
+        "Bash(LEFTHOOK=0 *)",
+        "Bash(LEFTHOOK=false *)",
+        "Bash(git config core.hooksPath*)",
+        "Bash(git push*)",
+      ],
+    });
 
     expect(actual.hooks.PreToolUse).toEqual([
       {

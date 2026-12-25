@@ -330,6 +330,8 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-25T05:24:43Z, note: "listChangedLines timed out at 5s, load 15, in a run of 121 files"}
   - {id: FR-9bc30a, at: 2026-12-25T05:44:34Z, note: listChangedLines spawned a child loading the whole engrenage config through createGitRepository; it no longer does}
   - {id: FR-884402, at: 2026-12-25T05:46:41Z, note: metalbrain commands in a shell loop}
+  - {id: FR-4c68c6, at: 2026-12-25T05:58:46Z, note: gh issue view}
+  - {id: FR-9bc30a, at: 2026-12-25T06:03:18Z, note: "six 5 s timeouts at load 54, a build run beside the full gate; none alone at 46"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

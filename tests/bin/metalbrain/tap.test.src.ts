@@ -1,5 +1,3 @@
-import { spawnSync } from "node:child_process";
-
 import { describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
@@ -14,6 +12,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 /**
  * The log as one run of the program declares it, reading its files anew.
@@ -43,20 +42,6 @@ function createProject() {
   mockCwd(project.root);
 
   return project;
-}
-
-function git(root: string, ...args: string[]) {
-  const result = spawnSync(
-    "git",
-    ["-c", "user.name=test", "-c", "user.email=test@example.com", ...args],
-    { cwd: root, encoding: "utf-8" },
-  );
-
-  if (result.status !== 0) {
-    throw new Error(`git ${args.join(" ")}: ${result.stderr}${result.stdout}`);
-  }
-
-  return result.stdout;
 }
 
 function addFriction(subject: string) {
@@ -166,13 +151,13 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
   test("two worktrees tapping one entry and appending one at different seconds merge without conflict", async () => {
     const project = createProject();
 
-    git(project.root, "init", "-q", "-b", "main");
+    runGit(project.root, "init", "-q", "-b", "main");
 
-    git(project.root, "add", "-A");
+    runGit(project.root, "add", "-A");
 
-    git(project.root, "commit", "-qm", "base");
+    runGit(project.root, "commit", "-qm", "base");
 
-    git(project.root, "checkout", "-qb", "other");
+    runGit(project.root, "checkout", "-qb", "other");
 
     vi.useFakeTimers({
       toFake: ["Date"],
@@ -190,9 +175,9 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await addFriction("other branch");
 
-    git(project.root, "commit", "-qam", "other");
+    runGit(project.root, "commit", "-qam", "other");
 
-    git(project.root, "checkout", "-q", "main");
+    runGit(project.root, "checkout", "-q", "main");
 
     vi.setSystemTime(Date.parse("2026-11-25T10:00:05Z"));
 
@@ -207,11 +192,11 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await addFriction("main branch");
 
-    git(project.root, "commit", "-qam", "main");
+    runGit(project.root, "commit", "-qam", "main");
 
     vi.useRealTimers();
 
-    git(project.root, "merge", "-q", "other", "-m", "merge");
+    runGit(project.root, "merge", "-q", "other", "-m", "merge");
 
     const merged = parse(project.read(".ai/friction.yml"));
 
