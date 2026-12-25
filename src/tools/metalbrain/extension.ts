@@ -20,6 +20,7 @@ import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { SyncTarget } from "#project/sync";
 import type { Plugin } from "#tools/eslint";
+import type { StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
 function declareCheck(
@@ -62,6 +63,9 @@ export default {
         entry: agentLoaderEntry,
       },
       "agents.rules": {
+        entry: agentLoaderEntry,
+      },
+      "agents.stopChecks": {
         entry: agentLoaderEntry,
       },
     },
@@ -218,6 +222,7 @@ declare global {
       "agents.instructions": InstructionEntry;
       "agents.fillers": AgentFiller<LoadedConfig>;
       "agents.rules": AgentRuleGenerator<LoadedConfig>;
+      "agents.stopChecks": StopCheck;
     }
   }
 }

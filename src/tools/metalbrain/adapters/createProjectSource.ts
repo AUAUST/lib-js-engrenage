@@ -1,8 +1,6 @@
-import { filterMap } from "@auaust/toolkit/array";
 import { cache } from "@auaust/toolkit/function";
 
-import { metalbrainFeature } from "#metalbrain/commands/constants";
-import { claudePermissions } from "#tools/metalbrain/claude/constants";
+import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 import { syncCommand } from "#tools/metalbrain/constants";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { ProjectSource } from "#metalbrain/commands";
@@ -92,85 +90,7 @@ function buildSource(config: LoadedConfig): ProjectSource {
 
       return contributions.map(({ entry }) => entry);
     },
-    host: {
-      async format(content, file) {
-        const {
-          loadInstructionFormatter,
-        } = await import("#tools/metalbrain/operations/loadInstructionFormatter.ts");
-
-        const format = await loadInstructionFormatter(config);
-
-        return format(content, file);
-      },
-      async listComments() {
-        const {
-          createProjectCommentLister,
-        } = await import("#tools/metalbrain/adapters/createProjectCommentLister.ts");
-
-        return createProjectCommentLister(config)();
-      },
-      async lintEdit(file) {
-        const {
-          lintEditedFile,
-        } = await import("#tools/metalbrain/operations/lintEditedFile.ts");
-
-        return lintEditedFile(config, file);
-      },
-      async listLinkedCheckouts(directory) {
-        const { readLinkedCheckouts } = await import("#tools/pnpm");
-
-        return readLinkedCheckouts(directory);
-      },
-      async listLocalFiles(own) {
-        const {
-          listLocalFilePatterns,
-        } = await import("#tools/metalbrain/operations/listLocalFilePatterns.ts");
-
-        return listLocalFilePatterns(config, own);
-      },
-      async locateCache(name) {
-        const caches = await config.resolve("cache");
-
-        return caches.for(name);
-      },
-      async listFeatures() {
-        const {
-          listActiveExtensions,
-        } = await import("#tools/metalbrain/operations/listActiveExtensions.ts");
-
-        const active = await listActiveExtensions(config);
-
-        return active.map(({ name }) => name);
-      },
-      listDirectives() {
-        const { registry } = config.context;
-
-        return filterMap(
-          [...registry.list("directives"), ...registry.list("markers")],
-          ({ key, owner }) => {
-            return owner.name === metalbrainFeature ? undefined : key;
-          },
-        );
-      },
-      async listFillers() {
-        const { bindAgentFillers } = await import("#metalbrain/instructions");
-
-        return bindAgentFillers(
-          await config.context.registry.contributions("agents.fillers", config),
-          config,
-        );
-      },
-      async listRuleGenerators() {
-        const {
-          listRuleGenerators,
-        } = await import("#tools/metalbrain/operations/listRuleGenerators.ts");
-
-        return listRuleGenerators(config);
-      },
-      listDeniedPermissions() {
-        return claudePermissions.deny;
-      },
-    },
+    host: createHostFunctions(() => Promise.resolve(config)),
   };
 }
 

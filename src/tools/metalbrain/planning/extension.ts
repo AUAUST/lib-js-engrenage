@@ -10,6 +10,7 @@ import type { Extension, FileLocation } from "#project/config";
  */
 export default {
   name: "@auaust/metalbrain/planning",
+  // @debt a `planning` stated in `.config/metalbrain.ts` never reaches this activation, which keeps engrenage's default
   when: {
     config: "github.planning",
   },

@@ -51,8 +51,8 @@ export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
- * Shape of each entry contributed to the `agents.fillers` and `agents.rules`
- * slots: a named loader.
+ * Shape of each entry contributed to the `agents.fillers`, `agents.rules` and
+ * `agents.stopChecks` slots: a named loader.
  */
 export const agentLoaderEntry: StandardSchemaV1 = looseObject({
   name: string(),

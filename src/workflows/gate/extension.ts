@@ -3,7 +3,8 @@ import type { Extension, FileLocation } from "#project/config";
 import type { GateStage } from "#project/gate";
 
 /**
- * Owns the gate's uncommitted cache directory and the `gate.steps` slot.
+ * Owns the gate's uncommitted cache directory and the `gate.steps` slot, and
+ * keeps agents from stopping on a tree failing the worktree gate.
  */
 export default {
   name: "workflows/gate",
@@ -33,6 +34,18 @@ export default {
     },
   },
   contributes: {
+    "agents.stopChecks": [
+      {
+        name: "gate",
+        async load() {
+          const {
+            checkAgentStop,
+          } = await import("#workflows/gate/operations/checkAgentStop.ts");
+
+          return checkAgentStop;
+        },
+      },
+    ],
     "package.scripts": [
       {
         script: "ci:check",

@@ -312,6 +312,8 @@ taps:
   - {id: FR-4c68c6, at: 2026-12-24T23:48:41Z, note: gh issue view refused by hook}
   - {id: FR-117305, at: 2026-12-24T23:48:42Z, note: cd in a Bash call moves the session directory}
   - {id: FR-fdc8ce, at: 2026-12-25T00:32:48Z, note: zsh expansion of unquoted words}
+  - {id: FR-b4501d, at: 2026-12-25T00:50:49Z, note: zsh expands an unquoted glob in a command}
+  - {id: FR-990e2d, at: 2026-12-25T00:50:57Z, note: barrel loaded by the config lacks a new export}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

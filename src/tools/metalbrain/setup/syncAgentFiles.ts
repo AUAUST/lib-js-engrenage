@@ -1,5 +1,3 @@
-import { writeAgentFiles } from "#metalbrain/commands";
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -8,6 +6,12 @@ import type { LoadedConfig } from "#project/config";
  * `blocks` target fills their `@reference` blocks.
  */
 export async function syncAgentFiles(config: LoadedConfig): Promise<void> {
+  const { writeAgentFiles } = await import("#metalbrain/commands");
+
+  const {
+    loadSyncSource,
+  } = await import("#tools/metalbrain/adapters/loadSyncSource.ts");
+
   await writeAgentFiles(await loadSyncSource(config), {
     parts: ["instructions"],
   });

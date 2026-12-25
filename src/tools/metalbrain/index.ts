@@ -3,6 +3,8 @@ export {
   createClaudeStep,
 } from "#tools/metalbrain/claude";
 
+export { defineMetalbrainConfig } from "#tools/metalbrain/config/defineMetalbrainConfig";
+
 // @barrel setup
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
 export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
@@ -19,6 +21,8 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 // @barrel adapters
 export { createAgentFileCheck } from "#tools/metalbrain/adapters/createAgentFileCheck.ts";
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
+export { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
+export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
@@ -28,16 +32,20 @@ export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
 
 // @barrel operations
+export { checkStop } from "#tools/metalbrain/operations/checkStop.ts";
 export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
+export { listInstructionPackages } from "#tools/metalbrain/operations/listInstructionPackages.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
 export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerators.ts";
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
+export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 // @end

@@ -1,26 +1,11 @@
-import { dirname } from "node:path";
-import { fileURLToPath } from "node:url";
-
-import { isString } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
-import { assign } from "@auaust/toolkit/object";
 
 import { createScopeFinder } from "#batiment/scopes";
+import { createRootedDefiner, type Definer } from "#foundation/config";
 import { relativeWithin, resolve } from "#foundation/filesystem";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import type { Definer } from "#project/config/apis";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";
-
-function directoryOf(root: Directory | URL): Directory {
-  if (isString(root)) {
-    return root;
-  }
-
-  const path = fileURLToPath(root);
-
-  return root.pathname.endsWith("/") ? path : dirname(path);
-}
 
 async function loadScopeConfig(cwd: Directory): Promise<LoadedConfig> {
   const directory = resolve(cwd);
@@ -66,21 +51,5 @@ export function createDefiner<Args extends readonly unknown[], Result>(
   }
 
   // @debt an unbound definer, and Prettier's `package.json` reference, load the config of `process.cwd()`, not of the project owning the tool config file
-  /** @effectful */
-  function unbound(...args: Args): Result {
-    return define(() => loadAt(), ...args);
-  }
-
-  return assign(unbound, {
-    at(root: Directory | URL) {
-      const directory = directoryOf(root);
-
-      /** @effectful */
-      function bound(...args: Args): Result {
-        return define(() => loadAt(directory), ...args);
-      }
-
-      return bound;
-    },
-  });
+  return createRootedDefiner(define, loadAt);
 }

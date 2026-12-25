@@ -15,13 +15,7 @@ await launch(async () => {
           createSourceProvider,
         } = await import("#tools/metalbrain/adapters/createSourceProvider.ts");
 
-        return createSourceProvider({
-          async checkStop(directory, run) {
-            const { gateAgentStop } = await import("#workflows/gate");
-
-            return gateAgentStop(directory, run);
-          },
-        });
+        return createSourceProvider();
       },
     });
 

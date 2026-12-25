@@ -8,4 +8,5 @@ export type * from "#foundation/config/types";
 
 // @barrel factories
 export { createConfigLoader } from "#foundation/config/factories/createConfigLoader.ts";
+export { createRootedDefiner } from "#foundation/config/factories/createRootedDefiner.ts";
 // @end

@@ -1,5 +1,5 @@
 // @barrel apis
-export type * from "#project/config/apis";
+
 // @end
 
 // @barrel types

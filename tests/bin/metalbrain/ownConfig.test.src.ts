@@ -40,7 +40,7 @@ function createOwnProject(options: string) {
 function createProvider() {
   return createConfigProvider({
     loadFallback() {
-      return Promise.resolve(createSourceProvider({ checkStop: () => {} }));
+      return Promise.resolve(createSourceProvider());
     },
     getReporter: createTestReporter,
   });

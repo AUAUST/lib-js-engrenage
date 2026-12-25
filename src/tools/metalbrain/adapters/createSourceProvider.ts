@@ -1,27 +1,12 @@
-import { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
-import type { HookGuards } from "#metalbrain/claude";
+import { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 import type { SourceProvider } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
 /**
- * Finds the engrenage projects metalbrain runs in, each part loading its code
- * when called, `checkStop` answering whether a gated run may stop.
+ * Finds the engrenage projects metalbrain runs in, each part loading its
+ * code when called.
  */
-export function createSourceProvider({
-  checkStop,
-}: Required<Pick<HookGuards, "checkStop">>): SourceProvider {
-  const guards: HookGuards = {
-    async findGateBypass(command) {
-      const { findHookBypass } = await import("#tools/git");
-
-      return findHookBypass(command);
-    },
-    listBinaryTraps() {
-      return [eslintFixTrap];
-    },
-    checkStop,
-  };
-
+export function createSourceProvider(): SourceProvider {
   async function createSource(config: Promise<LoadedConfig>) {
     const [loaded, { createProjectSource }] = await Promise.all([
       config,
@@ -51,7 +36,7 @@ export function createSourceProvider({
       );
     },
     loadGuards() {
-      return Promise.resolve(guards);
+      return Promise.resolve(createHookGuards());
     },
     async readRepository(root) {
       const { readManifestRepository } = await import("#tools/github");

@@ -15,12 +15,19 @@ const manifestSchema = looseObject({ name: string() });
 
 /**
  * The `agents.rules` generators, each with the package of its extension, none
- * for the project's own.
+ * for the project's own, but those of the extensions named in `except`.
  */
-export async function listRuleGenerators(config: LoadedConfig) {
+export async function listRuleGenerators(
+  config: LoadedConfig,
+  { except = [] }: { readonly except?: readonly string[] } = {},
+) {
   const { registry, root } = config.context;
 
-  const contributions = await registry.contributions("agents.rules", config);
+  const contributed = await registry.contributions("agents.rules", config);
+
+  const contributions = contributed.filter(({ extension }) => {
+    return !except.includes(extension.name);
+  });
 
   return Promise.all(
     contributions.map(async ({ entry, extension }) => {
