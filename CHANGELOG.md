@@ -90,11 +90,12 @@
 - Add `engrenage metalbrain:rename`, renaming the imports and references of what `@auaust/metalbrain` holds from their names in engrenage, in a project declaring that package; sync's refusal of old references names it (d2b1ef215)
 - Deprecate! engrenage's copy of metalbrain, its `future/metalbrain` entries and texts, for `@auaust/metalbrain` (d2b1ef215)
   - Migrate:
-    1. After this release's other notes, once npm holds `@auaust/metalbrain`, install it.
-    2. Default-export `defineMetalbrainConfig.at(import.meta.url)()` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`.
-    3. Run `pnpm engrenage sync`, moving there each option it names.
+    1. After this release's other notes, default-export `defineMetalbrainConfig.at(import.meta.url)()` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`.
+    2. Run `pnpm engrenage sync`, moving there each option it names, until it passes: hooks check nothing in a project declaring the package without that config.
+    3. Run `pnpm add -D '@auaust/metalbrain@^0.1.0'`.
     4. Run `pnpm engrenage metalbrain:rename`, then `pnpm engrenage sync`.
-    5. Run `pnpm engrenage gate --worktree`, then commit.
+    5. With GitHub planning on, run `pnpm metalbrain github fetch`, then `pnpm engrenage sync`.
+    6. Run `pnpm engrenage gate --worktree`, then commit.
 - Remove! `syncAgentFiles` from `metalbrain` (8dba93be9)
   - Migrate: call `syncAgents` of `@auaust/engrenage/metalbrain` instead, which also writes the rules `agents.rules` generators return
 

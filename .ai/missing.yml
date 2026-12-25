@@ -208,3 +208,8 @@ entries:
     need: finding removed or changed exports no changeset names
     instead: a throwaway script on names, signature diffs read by hand
     created: 2026-12-24T23:30:23Z
+  - id: MI-cbb5e5
+    subject: dry run of `github labels prune`
+    need: try the command on a new config without risking deleting labels
+    instead: compared label lists, then ran it behind a preload refusing every GitHub write
+    created: 2026-12-25T23:02:48Z

@@ -100,6 +100,7 @@ taps:
   - {id: IL-69b331, at: 2026-12-25T00:09:37Z, note: merger brief without a Thoroughness line}
   - {id: IL-feda62, at: 2026-12-25T01:42:03Z, note: reading issues with gh}
   - {id: IL-0bf027, at: 2026-12-25T06:13:29Z, note: running a script without checking it is one's own}
+  - {id: IL-8c3e47, at: 2026-12-25T23:06:28Z, note: unbounded command output}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -671,3 +672,13 @@ entries:
     happened: a merger read every remaining test file before applying any reduction, and reached the second thoroughness warning with none applied
     expected: reductions applied file by file, so a stop leaves settled changes
     created: 2026-12-25T08:56:08Z
+  - id: IL-90989a
+    subject: issue read through `gh issue view`
+    happened: read three issues with `gh`, twice, before the guard sent me to `planning issue read`
+    expected: issues reached only through the `planning issue` commands
+    created: 2026-12-25T23:06:16Z
+  - id: IL-c204ce
+    subject: work continued past a failed issue check
+    happened: "the check refused #1378 for its open planning; the brief naming that state, I went on"
+    expected: stop, or a brief able to state which check failure it settles
+    created: 2026-12-25T23:06:18Z

@@ -2743,3 +2743,8 @@ entries:
     tried: gate, then echo and tail in one background command
     stopped: the notice gave the last command status, read as a pass; read the log
     created: 2026-12-25T21:29:29Z
+  - id: FR-b1f314
+    subject: hook payload shape when trying a hook by hand
+    tried: piping a PreToolUse payload to `metalbrain hook claude`
+    stopped: refused without `cwd`; added `cwd` and the common fields
+    created: 2026-12-25T23:02:51Z
