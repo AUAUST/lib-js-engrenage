@@ -8,10 +8,13 @@ import type { File } from "#types";
 /**
  * What metalbrain finds in the integration of the project's preferred agents,
  * after each one `agents.claudeSettings` leaves without hook synchronization.
+ * Formats the pending writes first, as they are compared with formatted output.
  */
 export async function checkProjectAgents(
   source: ProjectSource,
 ): Promise<readonly AgentCheckFinding[]> {
+  await source.formatWrites();
+
   const { claudeSettings, preferred = [] } = await source.loadAgents();
 
   const disabled = claudeSettings === false ? preferred : [];

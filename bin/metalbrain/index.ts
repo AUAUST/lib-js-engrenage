@@ -7,6 +7,7 @@ import {
 
 import { createHook, hookCommand } from "#bin/metalbrain/hook";
 import type { SourceProvider } from "#metalbrain/commands";
+import type { Directory } from "#types";
 
 const programName = "metalbrain";
 
@@ -14,7 +15,7 @@ const programName = "metalbrain";
  * Finds each project by metalbrain's own config, else through `loadProvider`.
  */
 async function loadConfigProvider(
-  loadProvider: () => Promise<SourceProvider>,
+  loadProvider: (directory: Directory) => Promise<SourceProvider>,
 ): Promise<SourceProvider> {
   const {
     createConfigProvider,
@@ -29,7 +30,7 @@ async function loadConfigProvider(
 }
 
 async function loadBuiltins(
-  loadProvider: () => Promise<SourceProvider>,
+  loadProvider: (directory: Directory) => Promise<SourceProvider>,
 ): Promise<readonly CommandDeclaration[]> {
   const [{ listBuiltins }, { createCommandHost }, provider] = await Promise.all(
     [
@@ -55,7 +56,7 @@ async function loadBuiltins(
 export function createMetalbrain({
   loadProvider,
 }: {
-  loadProvider(): Promise<SourceProvider>;
+  loadProvider(directory: Directory): Promise<SourceProvider>;
 }): CommandDeclaration {
   return command({
     name: programName,

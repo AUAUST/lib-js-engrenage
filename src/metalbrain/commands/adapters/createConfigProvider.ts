@@ -16,10 +16,10 @@ export function createConfigProvider({
   getReporter,
 }: {
   /**
-   * Loads what finds the projects without metalbrain's own config, called
-   * only for one of them.
+   * Loads what finds a project without metalbrain's own config, given the
+   * directory searched from.
    */
-  loadFallback(): Promise<SourceProvider>;
+  loadFallback(directory: Directory): Promise<SourceProvider>;
   /**
    * Where the projects found report, unless a caller names another place.
    */
@@ -79,10 +79,12 @@ export function createConfigProvider({
 
   return {
     async load(directory, options = {}) {
-      const config = await findConfig(directory ?? process.cwd());
+      const start = directory ?? process.cwd();
+
+      const config = await findConfig(start);
 
       if (config === undefined) {
-        const fallback = await loadFallback();
+        const fallback = await loadFallback(start);
 
         return fallback.load(directory, options);
       }
@@ -104,7 +106,7 @@ export function createConfigProvider({
         return config.loadHost();
       }
 
-      const fallback = await loadFallback();
+      const fallback = await loadFallback(directory);
 
       return fallback.loadGuards(directory);
     },
@@ -121,7 +123,7 @@ export function createConfigProvider({
         return;
       }
 
-      const fallback = await loadFallback();
+      const fallback = await loadFallback(root);
 
       return fallback.readRepository(root);
     },

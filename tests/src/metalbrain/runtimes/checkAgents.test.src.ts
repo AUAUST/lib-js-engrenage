@@ -1,3 +1,5 @@
+import { join } from "node:path";
+
 import { expect, test, vi } from "vitest";
 
 import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
@@ -5,6 +7,7 @@ import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.t
 import { workflowTimeout } from "#tests/constants.ts";
 import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
@@ -142,6 +145,31 @@ test("accepts a skill whose rendered table sync formats", async () => {
       message: expect.stringContaining(".claude/skills/walking/SKILL.md"),
     }),
   );
+});
+
+test("accepts what a sync stages before formatting it, and still reports a file it leaves conflicting", async () => {
+  const { root, filesystem } = await fixture(["implement", "walking"]);
+
+  await filesystem.write(".claude/agents/worker.md", "The project's own.\n");
+
+  await filesystem.flush();
+
+  linkPackage(
+    "@auaust/engrenage",
+    join(root, "node_modules/@auaust/engrenage"),
+  );
+
+  const source = await loadOwnSource(root);
+
+  await writeAgentFiles(source);
+
+  const findings = await checkInstalledAgents(source);
+
+  expect(findings.filter(({ status }) => status === "conflicting")).toEqual([
+    expect.objectContaining({
+      message: expect.stringContaining(".claude/agents/worker.md"),
+    }),
+  ]);
 });
 
 test("reports each preferred agent whose hook synchronization the project turns off", async () => {

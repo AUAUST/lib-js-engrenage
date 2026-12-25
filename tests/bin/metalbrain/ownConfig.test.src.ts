@@ -222,3 +222,26 @@ test("a hook's references resolve to the stated repository, at the config's root
     await (await host.loadReferences(join(root, ".ai"))).repository(),
   ).toBeUndefined();
 });
+
+test("a project without metalbrain's config is looked for with the directory searched from", async () => {
+  const { root } = createTemporaryProject({ ".git/HEAD": "" });
+
+  const loadFallback = vi.fn(refuseFallback);
+
+  const provider = createConfigProvider({
+    loadFallback,
+    getReporter: createTestReporter,
+  });
+
+  for (const read of [
+    provider.load,
+    provider.loadGuards,
+    provider.readRepository,
+  ]) {
+    loadFallback.mockClear();
+
+    await expect(read(root)).rejects.toThrow();
+
+    expect(loadFallback).toHaveBeenCalledExactlyOnceWith(root);
+  }
+});
