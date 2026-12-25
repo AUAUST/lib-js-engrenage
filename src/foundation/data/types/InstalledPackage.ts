@@ -9,6 +9,10 @@ interface PackageModule extends Lazy<unknown> {
    * Specifier the project imports the module by.
    */
   readonly specifier: string;
+  /**
+   * Loads all the module exports, `load` its default export alone.
+   */
+  loadModule(): Promise<unknown>;
 }
 
 /**

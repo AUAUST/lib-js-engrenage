@@ -50,24 +50,31 @@ export async function findInstalledPackage(
       })
     );
 
-    if (file !== undefined) {
-      return {
-        package: name,
-        specifier,
-        async load() {
-          try {
-            const loaded: unknown = await import(pathToFileURL(file).href);
-
-            return get(loaded, "default");
-          } catch (cause) {
-            throw new Error(
-              `Cannot load ${specifier}, which ${source} lists: ${describeThrown(cause)}`,
-              { cause },
-            );
-          }
-        },
-      };
+    if (file === undefined) {
+      return;
     }
+
+    const url = pathToFileURL(file).href;
+
+    async function loadModule(): Promise<unknown> {
+      try {
+        return await import(url);
+      } catch (cause) {
+        throw new Error(
+          `Cannot load ${specifier}, which ${source} lists: ${describeThrown(cause)}`,
+          { cause },
+        );
+      }
+    }
+
+    return {
+      package: name,
+      specifier,
+      loadModule,
+      async load() {
+        return get(await loadModule(), "default");
+      },
+    };
   }
 
   return {

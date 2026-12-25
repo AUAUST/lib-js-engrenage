@@ -10,6 +10,9 @@
 - Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere
 - Change `metalbrain` errors to name an option to set where the config in use states it
 - Change the `metalbrain` command, hooks included, to run the program of `@auaust/metalbrain` in a project whose `package.json` declares it, failing when it is not installed
+- Change `engrenage sync`, `gate`, `init`, the lint pack and Git hooks to run `@auaust/metalbrain` in a project whose `package.json` declares it; sync and the gate fail, naming the fix, when it is not installed, `.config/metalbrain.ts` is missing, the engrenage config holds an option of metalbrain's, or a `@reference` names `@auaust/engrenage` for a text metalbrain ships
+- Change `defineMetalbrainConfig` to refuse an extension stated inline in the engrenage config with agent instructions, which metalbrain takes from packages alone
+- Change the `engrenage init` question on `.claude/settings.json` to name the file it creates, no longer the hooks' matchers
 - Add `metalbrain` to `constants`, the name of the package `@auaust/metalbrain`
 - Add `createConfigProvider` to `future/metalbrain/commands`, finding the projects metalbrain's own config states
 - Add `metalbrain sync`, writing the agent files the project's config calls for, `--check` failing on outdated ones and `--settings` creating `.claude/settings.json`, then checking them, failing on any violation, and reporting what the project lacks

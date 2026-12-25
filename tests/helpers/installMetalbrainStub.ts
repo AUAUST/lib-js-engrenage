@@ -1,0 +1,88 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import { entries, fromEntries, keys } from "@auaust/toolkit/object";
+
+const source = new URL("../../src/metalbrain/", import.meta.url);
+
+const entryPaths = [
+  "backlog/constants",
+  "commands",
+  "commands/constants",
+  "debt/constants",
+  "instructions",
+  "instructions/constants",
+  "kinds",
+  "kinds/constants",
+  "lint",
+  "planning",
+  "records",
+  "runtimes",
+];
+
+const callsKey = "engrenage.tests.metalbrainCalls";
+
+function renderEntry(path: string, module: string, names: readonly string[]) {
+  return `import * as copy from ${JSON.stringify(module)};
+
+const calls = (globalThis[Symbol.for(${JSON.stringify(callsKey)})] ??= new Set());
+
+calls.add(${JSON.stringify(path)});
+
+function record(name, value) {
+  return typeof value !== "function" ? value : (...args) => {
+    calls.add(\`${path}:\${name}\`);
+
+    return value(...args);
+  };
+}
+
+${names
+  .map((name) => {
+    return `export const ${name} = record(${JSON.stringify(name)}, copy.${name});`;
+  })
+  .join("\n")}
+`;
+}
+
+/**
+ * Installs at `root` a stub of metalbrain's package running engrenage's copy;
+ * returns the entries loaded and, as `<entry>:<name>`, the functions called.
+ */
+export async function installMetalbrainStub(
+  root: string,
+): Promise<ReadonlySet<string>> {
+  const target = join(root, "node_modules/@auaust/metalbrain");
+
+  const files: Record<string, string> = {
+    "package.json": JSON.stringify({
+      name: "@auaust/metalbrain",
+      type: "module",
+      exports: fromEntries(
+        entryPaths.map((path) => {
+          return [`./${path}`, `./${path}.js`] as const;
+        }),
+      ),
+    }),
+  };
+
+  for (const path of entryPaths) {
+    const file = path.includes("/") ? `${path}.ts` : `${path}/entry.ts`;
+    const module = new URL(file, source).href;
+
+    const exported = (await import(module)) as object;
+
+    files[`${path}.js`] = renderEntry(path, module, keys(exported));
+  }
+
+  for (const [file, content] of entries(files)) {
+    mkdirSync(dirname(join(target, file)), { recursive: true });
+    writeFileSync(join(target, file), content);
+  }
+
+  const calls = new Set<string>();
+
+  Reflect.set(globalThis, Symbol.for(callsKey), calls);
+
+  return calls;
+}

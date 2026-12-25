@@ -1,26 +1,34 @@
 import { findLast } from "@auaust/toolkit/array";
 
-import {
-  handoffsDirectory,
-  reportsDirectory,
-} from "#metalbrain/instructions/constants";
-import { issueDraftsDirectory } from "#metalbrain/planning";
 import { listLocalFiles, listTreeChanges } from "#tools/git";
-import { recordFiles } from "#tools/metalbrain/constants";
+import { loadMetalbrain } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
+import type { Directory, Globs } from "#types";
 import type {
   GateStamp,
   PendingChanges,
   TreeIdentity,
 } from "#workflows/gate/types";
 
-const agentFiles = [
-  ...recordFiles,
-  handoffsDirectory,
-  issueDraftsDirectory,
-  reportsDirectory,
-];
+async function listAgentFiles(root: Directory): Promise<Globs> {
+  const [
+    { recordFiles },
+    { handoffsDirectory, reportsDirectory },
+    { issueDraftsDirectory },
+  ] = await Promise.all([
+    loadMetalbrain(root, "kinds/constants"),
+    loadMetalbrain(root, "instructions/constants"),
+    loadMetalbrain(root, "planning"),
+  ]);
+
+  return [
+    ...recordFiles,
+    handoffsDirectory,
+    issueDraftsDirectory,
+    reportsDirectory,
+  ];
+}
 
 /**
  * The part of `changes` left to check on the worktree `identity` names, when
@@ -58,7 +66,12 @@ export async function listPendingChanges(
 
   const git = await config.resolve("git");
 
-  const written = await listLocalFiles(git, root, agentFiles, changed);
+  const written = await listLocalFiles(
+    git,
+    root,
+    await listAgentFiles(root),
+    changed,
+  );
 
   const pending = new Set(changed);
 

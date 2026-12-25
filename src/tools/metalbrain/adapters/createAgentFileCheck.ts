@@ -1,5 +1,6 @@
-import { checkAgentFiles, type AgentFileCheck } from "#metalbrain/commands";
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadMetalbrain } from "#tools/metalbrain/package";
+import type { AgentFileCheck } from "#metalbrain/commands";
 import type { SyncRun } from "#project/sync";
 
 /**
@@ -7,6 +8,10 @@ import type { SyncRun } from "#project/sync";
  */
 export function createAgentFileCheck(check: AgentFileCheck): SyncRun {
   return async (config) => {
+    const {
+      checkAgentFiles,
+    } = await loadMetalbrain(config.context.root, "commands");
+
     const [failure] = await checkAgentFiles(await loadSyncSource(config), {
       checks: [check],
       reports: [],

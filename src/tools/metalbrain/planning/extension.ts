@@ -19,12 +19,12 @@ export default {
       "state.github": {
         title: "GitHub snapshot",
         generated: true,
-        async locate(): Promise<FileLocation> {
+        async locate(config): Promise<FileLocation> {
           const {
             locateSnapshotResource,
           } = await import("#tools/metalbrain/planning/operations/locateSnapshotResource.ts");
 
-          return locateSnapshotResource();
+          return locateSnapshotResource(config.context.root);
         },
       },
     },

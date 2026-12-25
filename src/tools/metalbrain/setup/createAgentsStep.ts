@@ -1,7 +1,6 @@
-import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
-import { installAgentsFile } from "#metalbrain/instructions";
 import { agentsFile } from "#metalbrain/instructions/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step } from "#project/steps";
 
 export function createAgentsStep(): Step {
@@ -14,6 +13,16 @@ export function createAgentsStep(): Step {
       );
     },
     async plan(context) {
+      const { root } = context.context;
+
+      const [
+        { loadInstructionInputs, writeAgentFiles },
+        { installAgentsFile },
+      ] = await Promise.all([
+        loadMetalbrain(root, "commands"),
+        loadMetalbrain(root, "instructions"),
+      ]);
+
       const source = await loadStepSource(context);
 
       await installAgentsFile(await loadInstructionInputs(source));

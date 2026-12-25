@@ -1,28 +1,48 @@
-import { engrenage } from "#constants";
-import {
-  backlog,
-  backlogRecordIndex,
-  scratchpadFile,
-  scratchpadPlaceholder,
-} from "#metalbrain/backlog/constants";
-import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
-import {
-  addAgentRules,
-  formatReferenceMarker,
-  getMissingRuleTemplates,
-} from "#metalbrain/instructions";
-import {
-  agentsFile,
-  endMarker,
-  metalbrain,
-} from "#metalbrain/instructions/constants";
-import { writeRecordIndex } from "#metalbrain/records";
-import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
+import { agentsFile } from "#metalbrain/instructions/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import type { Step } from "#project/steps";
+import { loadMetalbrain } from "#tools/metalbrain/package";
+import type { Step, StepContext } from "#project/steps";
 
-const sectionReference = `${engrenage}/${metalbrain}/sections/backlog.md`;
 const skills = ["analysis", "curation"];
+
+async function loadParts(context: StepContext) {
+  const { root } = context.context;
+
+  const [
+    constants,
+    instructionConstants,
+    commands,
+    instructions,
+    records,
+    runtimes,
+    source,
+  ] = await Promise.all([
+    loadMetalbrain(root, "backlog/constants"),
+    loadMetalbrain(root, "instructions/constants"),
+    loadMetalbrain(root, "commands"),
+    loadMetalbrain(root, "instructions"),
+    loadMetalbrain(root, "records"),
+    loadMetalbrain(root, "runtimes"),
+    loadStepSource(context),
+  ]);
+
+  const {
+    endMarker,
+    instructionDirectories,
+    metalbrain,
+  } = instructionConstants;
+
+  return {
+    ...constants,
+    ...commands,
+    ...instructions,
+    ...records,
+    ...runtimes,
+    endMarker,
+    source,
+    sectionReference: `${source.textPackage.name}/${metalbrain}/${instructionDirectories.section}/backlog.md`,
+  };
+}
 
 export function createBacklogStep(): Step {
   return {
@@ -38,6 +58,16 @@ export function createBacklogStep(): Step {
         return false;
       }
 
+      const {
+        backlogRecordIndex,
+        scratchpadFile,
+        loadInstructionInputs,
+        getMissingRuleTemplates,
+        getInstructionTemplates,
+        source,
+        sectionReference,
+      } = await loadParts(context);
+
       const instructions = await filesystem.read(agentsFile);
 
       if (
@@ -48,7 +78,7 @@ export function createBacklogStep(): Step {
         return true;
       }
 
-      const inputs = await loadInstructionInputs(await loadStepSource(context));
+      const inputs = await loadInstructionInputs(source);
 
       const [missingRules, { skills: skillTemplates }] = await Promise.all([
         getMissingRuleTemplates(inputs),
@@ -76,6 +106,22 @@ export function createBacklogStep(): Step {
     async plan(context) {
       const { filesystem } = context;
 
+      const {
+        backlog,
+        backlogRecordIndex,
+        scratchpadFile,
+        scratchpadPlaceholder,
+        endMarker,
+        loadInstructionInputs,
+        writeAgentFiles,
+        addAgentRules,
+        formatReferenceMarker,
+        writeRecordIndex,
+        addAgentSkills,
+        source,
+        sectionReference,
+      } = await loadParts(context);
+
       if (!(await filesystem.exists(backlogRecordIndex))) {
         await writeRecordIndex(filesystem, backlog);
       }
@@ -99,8 +145,6 @@ export function createBacklogStep(): Step {
           `# Scratchpad\n\n<!-- scratchpad-placeholder -->\n\n${scratchpadPlaceholder}\n`,
         );
       }
-
-      const source = await loadStepSource(context);
 
       const inputs = await loadInstructionInputs(source);
 

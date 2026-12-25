@@ -10,6 +10,7 @@ import { pathExists, readTextFile, resolve } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { gitDirectory } from "#tools/git/constants";
+import { MissingMetalbrainError } from "#tools/metalbrain/package/errors/MissingMetalbrainError.ts";
 import { declaresMetalbrain } from "#tools/metalbrain/package/operations/declaresMetalbrain.ts";
 import type { Directory, File } from "#types";
 
@@ -60,9 +61,7 @@ export async function locateDeclaredProgram(
   const content = manifest && (await readTextFile(manifest));
 
   if (manifest === undefined || content === undefined) {
-    throw new Error(
-      `${resolve(root, packageJsonFile)} declares ${metalbrain}, which is not installed: run \`pnpm install\``,
-    );
+    throw new MissingMetalbrainError(resolve(root, packageJsonFile));
   }
 
   const {

@@ -1,9 +1,9 @@
 import { includes } from "@auaust/toolkit/array";
 
-import { checkAgentFiles } from "#metalbrain/commands";
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import { claudeTarget } from "#tools/metalbrain/claude/constants";
 import { agentsTarget } from "#tools/metalbrain/constants";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { SyncDone } from "#project/sync";
 
 /**
@@ -14,6 +14,10 @@ export async function reportSyncedAgentFiles({
   config,
   targets,
 }: SyncDone): Promise<void> {
+  const {
+    checkAgentFiles,
+  } = await loadMetalbrain(config.context.root, "commands");
+
   if (includes(targets, agentsTarget)) {
     await checkAgentFiles(await loadSyncSource(config), { checks: [] });
   } else if (includes(targets, claudeTarget)) {

@@ -5,6 +5,8 @@ export {
 
 export { defineMetalbrainConfig } from "#tools/metalbrain/definer";
 
+export { loadMetalbrain } from "#tools/metalbrain/package";
+
 // @barrel setup
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
 export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
@@ -23,11 +25,11 @@ export { createAgentFileCheck } from "#tools/metalbrain/adapters/createAgentFile
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
 export { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
+export { createLintPlugin } from "#tools/metalbrain/adapters/createLintPlugin.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
-export { lintPlugin } from "#tools/metalbrain/adapters/lintPlugin.ts";
 export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
@@ -42,11 +44,13 @@ export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentR
 export { listInstructionPackages } from "#tools/metalbrain/operations/listInstructionPackages.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
 export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerators.ts";
+export { loadAgentRuntimes } from "#tools/metalbrain/operations/loadAgentRuntimes.ts";
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
+export { refuseCopyReferences } from "#tools/metalbrain/operations/refuseCopyReferences.ts";
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";

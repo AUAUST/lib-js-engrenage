@@ -19,7 +19,7 @@ import type {
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { SyncTarget } from "#project/sync";
-import type { Plugin } from "#tools/eslint";
+import type { PackPluginFactory } from "#tools/eslint";
 import type { StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
@@ -170,12 +170,12 @@ export default {
   contributes: {
     "eslint.packs": [
       {
-        async load(): Promise<Plugin> {
+        async load(): Promise<PackPluginFactory> {
           const {
-            lintPlugin,
-          } = await import("#tools/metalbrain/adapters/lintPlugin.ts");
+            createLintPlugin,
+          } = await import("#tools/metalbrain/adapters/createLintPlugin.ts");
 
-          return lintPlugin;
+          return createLintPlugin;
         },
       },
     ],

@@ -1,19 +1,39 @@
 import { filterMap, pluck } from "@auaust/toolkit/array";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
-import {
-  addAgentRules,
-  getMissingRuleTemplates,
-} from "#metalbrain/instructions";
-import { hasPreferredAgents } from "#metalbrain/runtimes";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import type { Step } from "#project/steps";
+import { loadMetalbrain } from "#tools/metalbrain/package";
+import type { Step, StepContext } from "#project/steps";
+
+async function loadParts({ context: { root } }: StepContext) {
+  const [
+    { loadInstructionInputs },
+    { addAgentRules, getMissingRuleTemplates },
+    { hasPreferredAgents },
+  ] = await Promise.all([
+    loadMetalbrain(root, "commands"),
+    loadMetalbrain(root, "instructions"),
+    loadMetalbrain(root, "runtimes"),
+  ]);
+
+  return {
+    loadInstructionInputs,
+    addAgentRules,
+    getMissingRuleTemplates,
+    hasPreferredAgents,
+  };
+}
 
 export function createAgentRulesStep(): Step {
   return {
     name: "agent rules",
     message: "Choose shared coding rules for .claude/rules/?",
     async isMissing(context) {
+      const {
+        loadInstructionInputs,
+        getMissingRuleTemplates,
+        hasPreferredAgents,
+      } = await loadParts(context);
+
       const source = await loadStepSource(context);
 
       if (!hasPreferredAgents(await source.loadAgents())) {
@@ -28,6 +48,12 @@ export function createAgentRulesStep(): Step {
     },
     async plan(context) {
       const { multiselect } = context;
+
+      const {
+        loadInstructionInputs,
+        addAgentRules,
+        getMissingRuleTemplates,
+      } = await loadParts(context);
 
       const inputs = await loadInstructionInputs(await loadStepSource(context));
 

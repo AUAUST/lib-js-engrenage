@@ -167,7 +167,7 @@ export async function runMessageGate(
     message,
     config === undefined
       ? unknownContext
-      : createReferenceContext(config.context.root, () => config),
+      : await createReferenceContext(config.context.root, () => config),
   );
 
   if (canonical !== undefined) {

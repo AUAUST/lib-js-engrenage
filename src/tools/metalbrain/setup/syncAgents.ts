@@ -5,7 +5,11 @@ import type { LoadedConfig } from "#project/config";
  * then syncs agent files as `syncAgentFiles` does.
  */
 export async function syncAgents(config: LoadedConfig) {
-  const { writeAgentFiles } = await import("#metalbrain/commands");
+  const { loadMetalbrain } = await import("#tools/metalbrain/package");
+
+  const {
+    writeAgentFiles,
+  } = await loadMetalbrain(config.context.root, "commands");
 
   const {
     loadSyncSource,

@@ -2,6 +2,7 @@ import { filterMap } from "@auaust/toolkit/array";
 
 import { metalbrainFeature } from "#metalbrain/commands/constants";
 import { claudePermissions } from "#tools/metalbrain/claude/constants";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { HookGuards } from "#metalbrain/claude";
 import type { HostFunctions } from "#metalbrain/config";
 import type { LoadedConfig } from "#project/config";
@@ -92,7 +93,9 @@ export function createHostFunctions(
     async listFillers() {
       const config = await load();
 
-      const { bindAgentFillers } = await import("#metalbrain/instructions");
+      const {
+        bindAgentFillers,
+      } = await loadMetalbrain(config.context.root, "instructions");
 
       return bindAgentFillers(
         await config.context.registry.contributions("agents.fillers", config),

@@ -1,5 +1,5 @@
-import { createReferenceContext as createContext } from "#metalbrain/commands";
 import { gitReader } from "#tools/github";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
@@ -9,10 +9,14 @@ import type { Directory } from "#types";
  * the repositories the `github` section registers, as the planning sheet lists
  * them, `loadConfig` called only once a short name needs them.
  */
-export function createReferenceContext(
+export async function createReferenceContext(
   root: Directory,
   loadConfig: () => LoadedConfig | Promise<LoadedConfig>,
-): ReferenceContext {
+): Promise<ReferenceContext> {
+  const {
+    createReferenceContext: createContext,
+  } = await loadMetalbrain(root, "commands");
+
   return createContext(gitReader, root, async () => {
     const config = await loadConfig();
 

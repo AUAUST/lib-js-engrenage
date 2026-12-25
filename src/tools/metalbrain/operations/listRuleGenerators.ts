@@ -6,8 +6,8 @@ import { looseObject, string } from "valibot";
 import { parseJson } from "#foundation/json";
 import { loadLazy } from "#foundation/modules";
 import { validate } from "#foundation/options";
-import { isProjectFile } from "#metalbrain/commands";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 
@@ -22,6 +22,8 @@ export async function listRuleGenerators(
   { except = [] }: { readonly except?: readonly string[] } = {},
 ) {
   const { registry, root } = config.context;
+
+  const { isProjectFile } = await loadMetalbrain(root, "commands");
 
   const contributed = await registry.contributions("agents.rules", config);
 

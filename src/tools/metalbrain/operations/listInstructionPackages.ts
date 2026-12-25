@@ -1,3 +1,4 @@
+import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { deduplicate, map } from "@auaust/toolkit/array";
 
 import { engrenage } from "#constants";
@@ -7,10 +8,25 @@ import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExt
 import type { ExtensionsOption } from "#metalbrain/config";
 
 /**
+ * The names of the extensions `option`, of the `extensions` key, states inline.
+ */
+function listInlineNames(option: unknown): readonly string[] {
+  if (isArray(option)) {
+    return option.flatMap(listInlineNames);
+  }
+
+  return isPlainObject(option) && isString(option["name"])
+    ? [option["name"]]
+    : [];
+}
+
+/**
  * Metalbrain's `extensions` for the project of `config`: engrenage, the packages
  * its own `extensions` lists for their instructions, and by name each entry it
  * leaves out of theirs, of planning's or of those of engrenage's own extensions,
  * the inactive ones' included.
+ *
+ * @throws {Error} The config states inline an extension contributing instructions.
  */
 export async function listInstructionPackages(
   config: LoadedConfig,
@@ -23,13 +39,24 @@ export async function listInstructionPackages(
 
   const activeNames = new Set(map(active, ({ name }) => name));
 
-  // @debt an extension the config states inline is passed on by its name too, failing as no installed package when it contributes instructions
   function packageOf(name: string): string {
     return builtins.has(name) && name !== planningFeature ? engrenage : name;
   }
 
   const registered = registry.registered("agents.instructions");
   const leftOut = registry.leftOut("agents.instructions");
+
+  const inlineNames = listInlineNames(await config.input("extensions"));
+
+  const inline = [...registered, ...leftOut].find(({ extension }) => {
+    return inlineNames.includes(extension.name);
+  });
+
+  if (inline !== undefined) {
+    throw new Error(
+      `${config.context.configFile ?? config.context.root} states the extension "${inline.extension.name}" inline with agent instructions, which metalbrain takes from packages alone: move them to a package exporting \`./agents\`, and list it`,
+    );
+  }
 
   const inactive = registered.filter(({ extension: { name } }) => {
     return name !== planningFeature && !activeNames.has(name);

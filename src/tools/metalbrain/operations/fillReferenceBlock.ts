@@ -1,11 +1,20 @@
 import { cache } from "@auaust/toolkit/function";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
-import { createReferenceFiller } from "#metalbrain/runtimes";
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
 
 async function buildFiller(config: LoadedConfig) {
+  const { root } = config.context;
+
+  const [
+    { loadInstructionInputs },
+    { createReferenceFiller },
+  ] = await Promise.all([
+    loadMetalbrain(root, "commands"),
+    loadMetalbrain(root, "runtimes"),
+  ]);
+
   return createReferenceFiller(
     await loadInstructionInputs(await loadSyncSource(config)),
   );

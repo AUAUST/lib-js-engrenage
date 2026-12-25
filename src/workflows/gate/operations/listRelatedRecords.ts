@@ -1,19 +1,18 @@
 import { renderDenseEntry } from "@auaust/extendo/reports";
 
-import { backlog } from "#metalbrain/backlog/constants";
-import { debtMarker } from "#metalbrain/debt/constants";
-import { formatRecordTree } from "#metalbrain/kinds";
-import { findSimilarRecords } from "#metalbrain/records";
 import { readStagedChanges, type CommitMessage } from "#tools/git";
+import { loadMetalbrain } from "#tools/metalbrain";
 import { commitSimilarityThreshold } from "#workflows/gate/constants";
 import type { LoadedConfig } from "#project/config";
 
 const typePrefix = /^[a-z]+:\s*/u;
 
-const debtComment = new RegExp(
-  String.raw`(?:\/\/|\/\*+|^\s*\*|#|<!--)\s*${debtMarker}\s+(\S.*?)\s*(?:\*\/|-->)?\s*$`,
-  "u",
-);
+function createDebtPattern(debtMarker: string) {
+  return new RegExp(
+    String.raw`(?:\/\/|\/\*+|^\s*\*|#|<!--)\s*${debtMarker}\s+(\S.*?)\s*(?:\*\/|-->)?\s*$`,
+    "u",
+  );
+}
 
 /**
  * The lines printing, as `formatRecordTree` makes their tree, the backlog
@@ -29,6 +28,20 @@ export async function listRelatedRecords(
   { subject }: CommitMessage,
 ): Promise<string[]> {
   const { root, filesystem } = config.context;
+
+  const [
+    { backlog },
+    { debtMarker },
+    { formatRecordTree },
+    { findSimilarRecords },
+  ] = await Promise.all([
+    loadMetalbrain(root, "backlog/constants"),
+    loadMetalbrain(root, "debt/constants"),
+    loadMetalbrain(root, "kinds"),
+    loadMetalbrain(root, "records"),
+  ]);
+
+  const debtComment = createDebtPattern(debtMarker);
 
   const { files, added } = await readStagedChanges(root);
 

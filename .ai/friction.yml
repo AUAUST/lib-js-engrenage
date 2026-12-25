@@ -323,6 +323,7 @@ taps:
   - {id: FR-35e21a, at: 2026-12-25T03:23:37Z, note: unquoted grep include glob in zsh}
   - {id: FR-fd816b, at: 2026-12-25T03:23:40Z, note: operations moved into a new sub-domain; restored the barrel by hand}
   - {id: FR-9bc30a, at: 2026-12-25T03:29:08Z, note: "gate and commit refused on two other tests, load near 40"}
+  - {id: FR-fd816b, at: 2026-12-25T04:02:55Z, note: hand-edited barrel after a new module}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2669,3 +2670,13 @@ entries:
     tried: linking engrenage from source in a project listing it
     stopped: the copied root is another package to metalbrain, so its unregistered texts fail (#1398); located ./agents through the host instead
     created: 2026-12-25T02:29:44Z
+  - id: FR-f28a0e
+    subject: issue draft header and section order
+    tried: filled new drafts and added Leads to a claimed one by script
+    stopped: check refused the ancestor chain in the header and Leads after Decisions; reworded and reordered, four check or publish runs
+    created: 2026-12-25T03:40:00Z
+  - id: FR-e83850
+    subject: nested destructuring in prettier
+    tried: nested object patterns in a destructured const
+    stopped: the formatter failed with Identifier expected while tsc and eslint passed; flattened the pattern
+    created: 2026-12-25T04:00:47Z
