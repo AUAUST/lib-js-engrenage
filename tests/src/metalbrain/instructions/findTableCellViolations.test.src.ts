@@ -1,8 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkOwnProject } from "#tests/helpers/checkOwnProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 function words(count: number) {
@@ -12,25 +10,17 @@ function words(count: number) {
 async function check(cell: string) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"] } };`,
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ".claude/rules/x.md": ["# X", "", "| A |", "| - |", `| ${cell} |`, ""].join(
       "\n",
     ),
   });
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
-
-  const [failure] = await runSync(loaded, { names: ["table-cells"] });
-
-  if (failure !== undefined) {
-    throw failure.error;
-  }
+  await checkOwnProject(project.root, "table-cells");
 }
 
-describe("checkTableCells", () => {
+describe("findTableCellViolations", () => {
   test("fails on a cell of 26 words, naming its file, line and count", async () => {
     const result = check(words(26));
 

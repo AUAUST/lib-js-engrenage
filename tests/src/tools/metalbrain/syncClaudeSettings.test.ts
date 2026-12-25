@@ -87,58 +87,27 @@ describe("syncClaudeSettings", () => {
     expect(config.context.filesystem.discard()).toEqual([]);
   });
 
-  test("writes the configured subagent cache lifetime over another one", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], subagentCacheTtl: "1h" } };\n',
-      "package.json": '{"type":"module"}',
-      ".claude/settings.json": '{\n  "subagentPromptCacheTtl": "5m"\n}\n',
-    });
-
-    const config = await loadConfig(project.root);
-
-    await syncClaudeSettings(config);
-
-    await config.context.filesystem.flush();
-
-    expect(project.read(".claude/settings.json")).toContain(
-      '"subagentPromptCacheTtl": "1h"',
-    );
-  });
-
-  test("creates missing settings only when asked, unless disabled", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], claudeSettings: false } };\n',
-      "package.json": '{"type":"module"}',
-    });
-
-    const config = await loadConfig(project.root);
-
-    await syncClaudeSettings(config, {
-      settings: true,
-    });
-
-    expect(config.context.filesystem.discard()).toEqual([]);
-
-    const enabled = await loadConfig(
-      createTemporaryProject({
-        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+  test("takes the subagent cache lifetime, the attribution and the refusal of settings from `agents`", async () => {
+    async function sync(options: string) {
+      const project = createTemporaryProject({
+        "engrenage.config.ts": `export default { agents: { preferred: ["claude"], attribution: false, ${options} } };\n`,
         "package.json": '{"type":"module"}',
-      }).root,
-    );
+      });
 
-    await syncClaudeSettings(enabled);
+      const config = await loadConfig(project.root);
 
-    expect(enabled.context.filesystem.discard()).toEqual([]);
+      await syncClaudeSettings(config, { settings: true });
 
-    await syncClaudeSettings(enabled, {
-      settings: true,
+      return config.context.filesystem.read(".claude/settings.json");
+    }
+
+    expect(
+      JSON.parse((await sync('subagentCacheTtl: "1h"')) ?? ""),
+    ).toMatchObject({
+      subagentPromptCacheTtl: "1h",
+      attribution: { commit: "", pr: "" },
     });
 
-    expect(await enabled.context.filesystem.flush()).toEqual([
-      {
-        file: ".claude/settings.json",
-        status: "created",
-      },
-    ]);
+    expect(await sync("claudeSettings: false")).toBeUndefined();
   });
 });

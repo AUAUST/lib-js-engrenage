@@ -1,14 +1,9 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { workflowTimeout } from "#tests/constants.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkAgentFiles, writeAgentFiles } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
-
-// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
-vi.setConfig({ testTimeout: workflowTimeout });
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const metalbrain = "@auaust/engrenage/metalbrain";
 
@@ -18,26 +13,25 @@ const analysisSkill = ".claude/skills/analysis/SKILL.md";
 
 async function sync(files: Record<string, string> = {}) {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-    "src/index.ts": "",
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "AGENTS.md": `# AGENTS.md\n\n<!-- @reference ${metalbrain}/sections/analysis.md -->\n<!-- @end -->\n`,
     ...files,
   });
 
-  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+  linkPackage(
+    "@auaust/engrenage",
+    project.resolve("node_modules/@auaust/engrenage"),
+  );
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
+  const source = await loadOwnSource(project.root);
 
-  const failures = await runSync(loaded, {
-    names: ["agents", "blocks", "fragment-files"],
-  });
+  await writeAgentFiles(source, { parts: ["instructions", "references"] });
 
-  expect(failures).toEqual([]);
+  expect(
+    await checkAgentFiles(source, { checks: ["fragment-files"], reports: [] }),
+  ).toEqual([]);
 
-  return loaded.context.filesystem;
+  return source.filesystem;
 }
 
 describe("main session shared files", () => {

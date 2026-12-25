@@ -1,16 +1,13 @@
 import { describe, expect, test } from "vitest";
 
 import { loadFragmentRenderer } from "#metalbrain/commands";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
-const planningConfig = 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };';
+const planningConfig = 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };';
 
 async function render(root: string, body: string) {
-  const config = await loadConfig(root);
-
-  const renderer = await loadFragmentRenderer(createProjectSource(config));
+  const renderer = await loadFragmentRenderer(await loadOwnSource(root));
 
   return renderer.render(body, "fixture.md");
 }
@@ -19,7 +16,7 @@ describe("@word-caps", () => {
   test("fails on a kind no word cap has, listing the known ones", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default {};",
+      ".config/metalbrain.mjs": "export default {};",
     });
 
     await expect(
@@ -37,7 +34,7 @@ describe("@agent-limits", () => {
   test("renders the limits of shipped agents although a skill holds its own marker", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": planningConfig,
+      ".config/metalbrain.mjs": planningConfig,
     });
 
     const limits = await render(
@@ -53,7 +50,7 @@ describe("@agent-limits", () => {
   test("renders only the named installed agents, in the order given", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": planningConfig,
+      ".config/metalbrain.mjs": planningConfig,
     });
 
     const limits = await render(
@@ -73,7 +70,7 @@ describe("@agent-limits", () => {
   test("reports no agent when no name matches an installed agent", async () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": planningConfig,
+      ".config/metalbrain.mjs": planningConfig,
     });
 
     expect(

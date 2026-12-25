@@ -1,33 +1,32 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
+import { checkAgentFiles } from "#metalbrain/commands";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const rules = "@auaust/engrenage/metalbrain/rules";
 
-async function sync(files: Record<string, string> = {}) {
+async function report(files: Record<string, string> = {}) {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };',
-    "src/index.ts": "",
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };',
     ...files,
   });
 
   const reporter = createTestReporter();
 
-  const loaded = await loadConfig(project.root, { reporter });
-
-  await runSync(loaded, { names: ["agents"] });
+  await checkAgentFiles(await loadOwnSource(project.root, reporter), {
+    checks: [],
+    reports: ["missing-rules"],
+  });
 
   return reporter.messages.filter(({ text }) => {
     return text.includes("default agent rules");
   });
 }
 
-test("hints at the missing default rules of active extensions after sync, naming the command installing them", async () => {
-  const [hint, ...rest] = await sync();
+test("hints at the missing default rules of active extensions, naming the command installing them", async () => {
+  const [hint, ...rest] = await report();
 
   expect(rest).toEqual([]);
 
@@ -40,7 +39,7 @@ test("hints at the missing default rules of active extensions after sync, naming
 
 test("stays silent once the project holds every default rule of its active extensions", async () => {
   expect(
-    await sync({
+    await report({
       ".claude/rules/github.md": `<!-- @reference ${rules}/github.md -->\n<!-- @end -->\n`,
       ".claude/rules/issue-drafts.md": `<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n`,
     }),

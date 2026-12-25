@@ -2,12 +2,9 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "@auaust/engrenage/extensions";
-import { syncAgents } from "@auaust/engrenage/metalbrain";
-import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
-
+import { writeAgentFiles } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const hidden = {
   commit: "",
@@ -23,31 +20,21 @@ function createProject(
   attribution: string,
   files: Record<string, string> = {},
 ) {
-  const project = createTemporaryProject({
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"]${attribution} } };\n`,
-    "package.json": '{"type":"module"}',
+  return createTemporaryProject({
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"]${attribution} };\n`,
     ...files,
   });
-
-  linkPackage(
-    "@auaust/engrenage",
-    project.resolve("node_modules/@auaust/engrenage"),
-  );
-
-  return project;
 }
 
 async function sync(root: string) {
-  const config = await loadConfig(root);
+  const source = await loadOwnSource(root);
 
-  await syncAgents(config);
+  await writeAgentFiles(source, { parts: ["instructions", "settings"] });
 
-  await syncClaudeSettings(config);
-
-  return config.context.filesystem;
+  return source.filesystem;
 }
 
-describe("agents.attribution", () => {
+describe("the attribution option", () => {
   test("false hides attribution in new settings and adds the no-attribution rule", async () => {
     const project = createProject(", attribution: false", {
       [attributionRule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/attribution.md -->\n<!-- @end -->\n",
@@ -70,9 +57,7 @@ describe("agents.attribution", () => {
 
     expect((await sync(project.root)).discard()).toEqual([]);
 
-    const { filesystem } = (await loadConfig(project.root)).context;
-
-    await filesystem.write(
+    project.write(
       ".claude/settings.json",
       JSON.stringify({
         model: "opus",
@@ -125,9 +110,7 @@ describe("agents.attribution", () => {
 
     const custom = { commit: "Co-Authored-By: Agent", pr: "" };
 
-    const { filesystem } = (await loadConfig(project.root)).context;
-
-    await filesystem.write(
+    project.write(
       ".claude/settings.json",
       JSON.stringify({ attribution: custom }),
     );

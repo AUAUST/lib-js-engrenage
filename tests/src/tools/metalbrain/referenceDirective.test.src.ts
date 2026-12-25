@@ -1,14 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
-import { addAgentSkills } from "#metalbrain/runtimes";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 function createProject(instructions: string, fragment = "", extensions = "[]") {
   return createTemporaryProject({
@@ -92,28 +89,4 @@ describe("reference directive", () => {
       'AGENTS.md: line 3: Unknown directive in "<!-- @referenc x -->"',
     );
   });
-
-  test.each([false, true])(
-    "gates the debugging walk text on planning: %s",
-    async (planning) => {
-      const project = createTemporaryProject({
-        "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-        "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: [] }, github: { planning: ${String(planning)} } };`,
-      });
-
-      const config = await loadConfig(project.root);
-
-      await addAgentSkills(
-        await loadInstructionInputs(createProjectSource(config)),
-        ["debugging"],
-      );
-
-      const skill = await config.context.filesystem.read(
-        ".claude/skills/debugging/SKILL.md",
-      );
-
-      expect(skill?.includes("Walk:")).toBe(planning);
-      expect(skill?.includes("**The current repository.**")).toBe(planning);
-    },
-  );
 });

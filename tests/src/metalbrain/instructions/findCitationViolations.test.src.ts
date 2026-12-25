@@ -1,8 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkOwnProject } from "#tests/helpers/checkOwnProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const skillFile = ".claude/skills/guide/SKILL.md";
@@ -55,28 +53,20 @@ async function check(files: Record<string, string>) {
       type: "module",
       repository: "github:acme/consumer",
     }),
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ...instructions,
     ...files,
   });
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
-
-  const [failure] = await runSync(loaded, { names: ["citations"] });
-
-  if (failure !== undefined) {
-    throw failure.error;
-  }
+  await checkOwnProject(project.root, "citations");
 }
 
 function cite(text: string, file: string = supportingFile) {
   return check({ [file]: `# Citing\n\n## Review\n\n${text}\n` });
 }
 
-describe("checkCitations", () => {
+describe("findCitationViolations", () => {
   test.each([
     ["a section followed by prose", "On the branch §Starting set, go."],
     ["the longest section name", "By §Starting over › Holding work, wait."],

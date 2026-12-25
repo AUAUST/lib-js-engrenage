@@ -327,6 +327,7 @@ taps:
   - {id: FR-14b095, at: 2026-12-25T04:17:35Z, note: zsh expanding unquoted words}
   - {id: FR-9bc30a, at: 2026-12-25T04:27:45Z, note: "full gate at a load near 38, its own work included: shippedDataImports and hashTrees timed out at 5 s"}
   - {id: FR-e53ef2, at: 2026-12-25T04:57:17Z, note: zsh word splitting in commands}
+  - {id: FR-9bc30a, at: 2026-12-25T05:24:43Z, note: "listChangedLines timed out at 5s, load 15, in a run of 121 files"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2688,3 +2689,8 @@ entries:
     tried: ran several commands on one command host
     stopped: its source keeps files read, a second command saw stale content; bound a new host per command
     created: 2026-12-25T04:44:42Z
+  - id: FR-752145
+    subject: shell variable refused in metalbrain arguments
+    tried: a loop passing a path variable to backlog update
+    stopped: the hook refused the whole command, its unrelated steps included; wrote the path literally
+    created: 2026-12-25T05:15:25Z

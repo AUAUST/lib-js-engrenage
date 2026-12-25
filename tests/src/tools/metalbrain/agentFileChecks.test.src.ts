@@ -1,0 +1,68 @@
+import { expect, test } from "vitest";
+
+import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { runSync } from "#project/sync";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+
+const rule = ".claude/rules/x.md";
+
+const words = Array.from({ length: 26 }, () => "word").join(" ");
+
+test.each([
+  ["citations", rule, "# X\n\nBy §Gone.\n", `${rule}:3: "`],
+  [
+    "fragment-files",
+    rule,
+    "<!-- @reference ../../notes.md -->\n<!-- @end -->\n",
+    ".ai/notes/plan.md",
+  ],
+  [
+    "readings",
+    "shared/metalbrain/skills/guide.md",
+    "---\ntitle: Guide\ndescription: Guides.\n---\n\n<!-- @skill-file steps.md -->\n<!-- @end -->\n",
+    "skills/guide/steps: linked",
+  ],
+  [
+    "records",
+    ".ai/backlog/tools.yml",
+    "purpose: Tools.\nentries:\n  - id: FR-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n",
+    "expected an ID as BL-xxxxxx",
+  ],
+  ["table-cells", rule, `| A |\n| - |\n| ${words} |\n`, "holds 26 words"],
+  [
+    "word-caps",
+    ".config/metalbrain/word-caps.json",
+    '{"main":1}',
+    "main: 2 words, 1 over its word cap of 1",
+  ],
+])(
+  "the %s target fails on what metalbrain's check finds",
+  async (name, file, content, message) => {
+    const project = createTemporaryProject({
+      "package.json": '{"name":"project","type":"module"}',
+      "engrenage.config.ts": `export default {
+        agents: { preferred: ["claude"] },
+        extensions: [{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }] } }],
+      };`,
+      "src/index.ts": "",
+      "AGENTS.md": "one two\n",
+      "notes.md": "Read `.ai/notes/plan.md` first.\n",
+      "shared/package.json": JSON.stringify({
+        name: "@fixtures/shared",
+        exports: { "./metalbrain/skills/*.md": "./metalbrain/skills/*.md" },
+      }),
+      "shared/metalbrain/skills/guide.md": "---\ntitle: Guide\ndescription: Guides.\n---\n\nGuide.\n",
+      "shared/metalbrain/skills/guide/steps.md": "Steps.\n",
+      [file]: content,
+    });
+
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
+
+    const [failure] = await runSync(config, { names: [name] });
+
+    expect(String(failure?.error)).toContain(message);
+  },
+);

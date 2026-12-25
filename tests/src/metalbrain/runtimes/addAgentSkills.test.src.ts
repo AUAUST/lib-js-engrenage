@@ -5,9 +5,9 @@ import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.t
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
-async function loadConsumer() {
+async function loadConsumer(planning = true) {
   const project = createTemporaryProject({
-    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };',
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: ${planning} } };`,
   });
 
   return loadOwnSource(project.root);
@@ -106,4 +106,20 @@ describe("addAgentSkills", () => {
       addAgentSkills(await loadInstructionInputs(source), ["planning"]),
     ).rejects.toThrow("`preferred` in `.config/metalbrain.mjs`");
   });
+
+  test.each([false, true])(
+    "gates the debugging walk text on planning: %s",
+    async (planning) => {
+      const source = await loadConsumer(planning);
+
+      await addAgentSkills(await loadInstructionInputs(source), ["debugging"]);
+
+      const skill = await source.filesystem.read(
+        ".claude/skills/debugging/SKILL.md",
+      );
+
+      expect(skill?.includes("Walk:")).toBe(planning);
+      expect(skill?.includes("**The current repository.**")).toBe(planning);
+    },
+  );
 });

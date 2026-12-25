@@ -1,9 +1,8 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkAgentFiles } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const capsFile = ".config/metalbrain/word-caps.json";
 
@@ -14,7 +13,7 @@ function reference(name: string, body: string) {
 async function check(files: Record<string, string>) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"] } };`,
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], host: { listRuleGenerators: () => [{ name: "project-map", generate: async () => [] }] } };',
     "src/index.ts": "",
     "AGENTS.md": "one two three\n",
     ".claude/rules/always.md": "four five\n",
@@ -24,24 +23,25 @@ async function check(files: Record<string, string>) {
     ...files,
   });
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
+  const source = await loadOwnSource(project.root);
+
+  const { filesystem } = source;
+
+  const [failure] = await checkAgentFiles(source, {
+    checks: ["word-caps"],
+    reports: [],
   });
-
-  const [failure] = await runSync(loaded, { names: ["word-caps"] });
-
-  const { filesystem } = loaded.context;
 
   const caps: unknown = JSON.parse((await filesystem.read(capsFile)) ?? "");
 
-  return { failure, caps };
+  return { error: failure?.error, caps };
 }
 
-describe("checkWordCaps", () => {
+describe("settleWordCaps", () => {
   test("seeds a cap per role and per authored rule with paths", async () => {
-    const { failure, caps } = await check({});
+    const { error, caps } = await check({});
 
-    expect(failure).toBeUndefined();
+    expect(error).toBeUndefined();
 
     expect(caps).toEqual({
       "agent:worker": 7,
@@ -51,7 +51,7 @@ describe("checkWordCaps", () => {
   });
 
   test("lowers a cap its role or rule went under, counting only rules without paths at start", async () => {
-    const { failure, caps } = await check({
+    const { error, caps } = await check({
       [capsFile]: JSON.stringify({
         "agent:worker": 9,
         "main": 6,
@@ -60,7 +60,7 @@ describe("checkWordCaps", () => {
       }),
     });
 
-    expect(failure).toBeUndefined();
+    expect(error).toBeUndefined();
 
     expect(caps).toEqual({
       "agent:worker": 7,
@@ -70,7 +70,7 @@ describe("checkWordCaps", () => {
   });
 
   test("fails on a role or rule over its cap, keeping the cap", async () => {
-    const { failure, caps } = await check({
+    const { error, caps } = await check({
       [capsFile]: JSON.stringify({
         "agent:worker": 6,
         "main": 5,
@@ -78,11 +78,11 @@ describe("checkWordCaps", () => {
       }),
     });
 
-    expect(String(failure?.error)).toContain(
+    expect(String(error)).toContain(
       "agent:worker: 7 words, 1 over its word cap of 6",
     );
 
-    expect(String(failure?.error)).toContain(
+    expect(String(error)).toContain(
       "rule:scoped: 4 words, 1 over its word cap of 3",
     );
 
@@ -94,11 +94,11 @@ describe("checkWordCaps", () => {
   });
 
   test("seeds a missing rule cap beside existing caps", async () => {
-    const { failure, caps } = await check({
+    const { error, caps } = await check({
       [capsFile]: JSON.stringify({ "agent:worker": 7, "main": 5 }),
     });
 
-    expect(failure).toBeUndefined();
+    expect(error).toBeUndefined();
 
     expect(caps).toEqual({
       "agent:worker": 7,
@@ -149,17 +149,15 @@ describe("checkWordCaps", () => {
       "AGENTS.md": `one two three\n\n${reference("sections/analysis", "More shared words.")}`,
     });
 
-    expect(grown.failure).toBeUndefined();
+    expect(grown.error).toBeUndefined();
     expect(grown.caps).toEqual(caps);
 
-    const { failure } = await check({
+    const { error } = await check({
       ...shared,
       "AGENTS.md": "one two three four\n",
     });
 
-    expect(String(failure?.error)).toContain(
-      "main: 6 words, 1 over its word cap of 5",
-    );
+    expect(String(error)).toContain("main: 6 words, 1 over its word cap of 5");
   });
 
   test("counts the text a package ships in its own project, a path rule its role always reads included", async () => {
@@ -169,9 +167,9 @@ describe("checkWordCaps", () => {
         type: "module",
         exports: { "./metalbrain/*": "./data/metalbrain/*" },
       }),
-      "data/metalbrain/rules/structure.md": "Place code.\n",
+      "data/metalbrain/rules/debt.md": "Place code.\n",
       "data/metalbrain/skills/implement.md": "Implement it.\n",
-      ".claude/rules/structure.md": `---\npaths:\n  - src/**\n---\n\n${reference("rules/structure", "Place code.")}`,
+      ".claude/rules/debt.md": `---\npaths:\n  - src/**\n---\n\n${reference("rules/debt", "Place code.")}`,
       ".claude/agents/worker.md": `---\nname: worker\n---\n\n${reference("skills/implement", "Implement it.")}`,
     });
 
@@ -179,7 +177,7 @@ describe("checkWordCaps", () => {
       "agent:worker": 9,
       "main": 5,
       "rule:scoped": 4,
-      "rule:structure": 2,
+      "rule:debt": 2,
     });
   });
 });

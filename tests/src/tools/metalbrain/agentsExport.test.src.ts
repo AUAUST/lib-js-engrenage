@@ -1,6 +1,8 @@
+import { pathToFileURL } from "node:url";
+
 import { expect, test } from "vitest";
 
-import { loadInstructionRegistry, readTextPackage } from "#metalbrain/commands";
+import { loadInstructionRegistry } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -11,17 +13,17 @@ test("an installed engrenage, metalbrain running from elsewhere, contributes its
     ".config/metalbrain.mjs": 'export default { extensions: ["@auaust/engrenage"] };',
   });
 
-  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+  const installed = project.resolve("node_modules/@auaust/engrenage");
+
+  linkSourcePackage(installed);
 
   const registry = await loadInstructionRegistry(
     await loadOwnSource(project.root),
   );
 
-  const { root } = await readTextPackage();
+  const { href } = pathToFileURL(`${installed}/`);
 
-  const contributed = registry.filter(({ origin }) => {
-    return origin.href !== root.href;
-  });
+  const contributed = registry.filter(({ origin }) => origin.href === href);
 
   expect(contributed.map(({ entry }) => entry.name)).toEqual(
     agentContributions.instructions.map((entry) => entry.name),

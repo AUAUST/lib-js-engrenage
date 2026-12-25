@@ -5,7 +5,6 @@ import { describe, expect, test } from "vitest";
 import { defined } from "@auaust/toolkit/object";
 
 import { loadInstructionRegistry } from "#metalbrain/commands";
-import { getAgentDefinitions, getSkillDefinitions } from "#metalbrain/runtimes";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -59,21 +58,25 @@ async function describePlanning(config: ReturnType<typeof createConfig>) {
     createProjectSource(config),
   );
 
-  const skills = await getSkillDefinitions({ instructions });
+  function listNames(kind: "skill" | "agent") {
+    return instructions
+      .filter(({ entry, active }) => {
+        return active && entry.kind === kind;
+      })
+      .map(({ entry }) => entry.name);
+  }
 
   return {
     snapshot: resources.get("state.github") !== undefined,
     sheet: await config.context.filesystem.exists(
       ".claude/rules/planning-sheet.md",
     ),
-    skills: skills
-      .map(({ name }) => name)
+    skills: listNames("skill")
       .filter((name) => {
         return ["planning", "walking", "merging"].includes(name);
       })
       .toSorted(),
-    agents: getAgentDefinitions(instructions)
-      .map(({ entry }) => entry.name)
+    agents: listNames("agent")
       .filter((name) => {
         return ["planner", "consultant", "merger"].includes(name);
       })

@@ -1,8 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkOwnProject } from "#tests/helpers/checkOwnProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 const category = "purpose: Tools.\nentries:\n";
@@ -10,24 +8,16 @@ const category = "purpose: Tools.\nentries:\n";
 async function check(entries: string) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     "src/a.ts": "",
     ".ai/backlog/tools.yml": `${category}${entries}`,
   });
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
-
-  const [failure] = await runSync(loaded, { names: ["records"] });
-
-  if (failure !== undefined) {
-    throw failure.error;
-  }
+  await checkOwnProject(project.root, "records");
 }
 
-describe("checkRecords", () => {
+describe("findRecordViolations", () => {
   test("passes an entry matching the backlog file schema", async () => {
     await expect(
       check(

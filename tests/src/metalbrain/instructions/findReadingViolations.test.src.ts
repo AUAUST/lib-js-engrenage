@@ -1,9 +1,11 @@
+import { mkdirSync, symlinkSync } from "node:fs";
+
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkOwnProject } from "#tests/helpers/checkOwnProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+
+const owned = "shared/instructions";
 
 async function check(
   directory: string,
@@ -33,50 +35,49 @@ async function check(
     ...(readers !== undefined && { readers }),
   };
 
+  const contributed = JSON.stringify({ instructions: [entry, rule] });
+
   const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": `export default {
-      agents: { preferred: ["claude"] },
-      ${active ? "" : "github: { planning: false },"}
-      extensions: [{ name: "fixture", ${active ? "" : 'when: { config: "github.planning" },'} root: new URL("./${directory}/", import.meta.url), contributes: { "agents.instructions": ${JSON.stringify([entry, rule])} } }],
-    };`,
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ${active ? '["@fixtures/instructions"]' : "[]"} };`,
     [`${directory}/package.json`]: JSON.stringify({
       name: "@fixtures/instructions",
+      type: "module",
       exports: {
+        "./agents": "./agents.js",
         "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
         "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
       },
     }),
+    [`${directory}/agents.js`]: `export default ${contributed};`,
     [`${directory}/metalbrain/skills/guide.md`]: `---\ntitle: Guide\ndescription: Guides.\n---\n\n${body}\n`,
     [`${directory}/metalbrain/rules/terms.md`]: "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
     [`${directory}/metalbrain/skills/guide/steps.md`]: "Steps.\n",
   });
 
-  const config = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
+  if (directory === owned) {
+    mkdirSync(project.resolve("node_modules/@fixtures"), { recursive: true });
 
-  const [failure] = await runSync(config, { names: ["readings"] });
-
-  if (failure !== undefined) {
-    throw failure.error;
+    symlinkSync(
+      project.resolve(directory),
+      project.resolve("node_modules/@fixtures/instructions"),
+    );
   }
+
+  await checkOwnProject(project.root, "readings");
 }
 
 const link = "<!-- @skill-file steps.md -->\n<!-- @end -->";
 
 const steps = { "skills/guide/steps": "condition" };
 
-const owned = "shared/instructions";
-
-describe("checkReadings", () => {
+describe("findReadingViolations", () => {
   test("fails on a document a project's own entry links undeclared, naming both", async () => {
     await expect(check(owned, { body: link })).rejects.toThrow(
       /skills\/guide\.md: skills\/guide\/steps: linked/u,
     );
   });
 
-  test("passes the same entry while its extension is inactive", async () => {
+  test("passes the same entry while its package is unlisted", async () => {
     await expect(
       check(owned, { body: link, active: false }),
     ).resolves.toBeUndefined();

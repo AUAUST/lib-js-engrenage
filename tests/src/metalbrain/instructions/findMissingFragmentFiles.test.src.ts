@@ -1,14 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { runSync } from "#project/sync";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { checkOwnProject } from "#tests/helpers/checkOwnProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 async function check(
   body: string,
   files: Record<string, string> = {},
-  config = `{ agents: { preferred: ["claude"] } }`,
+  config = `{ preferred: ["claude"] }`,
 ) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
@@ -16,7 +14,7 @@ async function check(
       type: "module",
       repository: "github:acme/consumer",
     }),
-    "engrenage.config.ts": `export default ${config};`,
+    ".config/metalbrain.mjs": `export default ${config};`,
     "src/index.ts": "",
     "notes.md": body,
     "AGENTS.md": [
@@ -32,18 +30,10 @@ async function check(
     ...files,
   });
 
-  const loaded = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
-
-  const [failure] = await runSync(loaded, { names: ["fragment-files"] });
-
-  if (failure !== undefined) {
-    throw failure.error;
-  }
+  await checkOwnProject(project.root, "fragment-files");
 }
 
-describe("checkFragmentFiles", () => {
+describe("findMissingFragmentFiles", () => {
   test("fails on a missing mentioned file, naming the reference and the path, and passes once it exists", async () => {
     const body = "Read `.ai/notes/plan.md` first.";
 
@@ -77,7 +67,7 @@ describe("checkFragmentFiles", () => {
       check(
         "Read `.claude/rules/issue-drafts.md` first.",
         {},
-        `{ agents: { preferred: ["claude"] }, github: { planning: true } }`,
+        `{ preferred: ["claude"], github: { repository: "acme/consumer", planning: true } }`,
       ),
     ).rejects.toThrow(
       ".claude/rules/issue-drafts.md, the default rule pnpm metalbrain agents rules add issue-drafts installs",

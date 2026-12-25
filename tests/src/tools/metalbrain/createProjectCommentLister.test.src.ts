@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { listDebtMarkers } from "#metalbrain/debt";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
@@ -24,30 +23,34 @@ describe("createProjectCommentLister", { timeout: binaryTimeout }, () => {
 
     const lister = createProjectCommentLister(await loadConfig(project.root));
 
-    expect(await listDebtMarkers(lister)).toEqual([
+    const comments = await lister();
+
+    expect(
+      comments.toSorted((a, b) => a.file.localeCompare(b.file)),
+    ).toMatchObject([
       {
         file: "config.yml",
         line: 1,
         column: 1,
-        statement: "yaml marker",
+        text: expect.stringContaining("@debt yaml marker"),
       },
       {
         file: "scripts/probe.py",
         line: 1,
         column: 13,
-        statement: "python marker",
+        text: expect.stringContaining("@debt python marker"),
       },
       {
         file: "snippets/card.liquid",
         line: 2,
         column: 3,
-        statement: "liquid marker",
+        text: expect.stringContaining("@debt liquid marker"),
       },
       {
         file: "styles/site.css",
         line: 1,
         column: 1,
-        statement: "css marker",
+        text: expect.stringContaining("@debt css marker"),
       },
     ]);
   });

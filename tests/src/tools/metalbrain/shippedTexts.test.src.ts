@@ -47,3 +47,18 @@ describe("metalbrain's texts", () => {
     expect(naming.flat()).toEqual([]);
   });
 });
+
+test("engrenage's own texts write its commands in their runnable pnpm form", async () => {
+  const naming = await Promise.all(
+    [...contributed].map(async (file) => {
+      const content = await readFile(join(directory, file), "utf-8");
+
+      return [...content.matchAll(/(?<!pnpm )`engrenage [a-z]/gu)].map(
+        ([command]) => `${file}: ${command}`,
+      );
+    }),
+  );
+
+  expect(naming).not.toHaveLength(0);
+  expect(naming.flat()).toEqual([]);
+});

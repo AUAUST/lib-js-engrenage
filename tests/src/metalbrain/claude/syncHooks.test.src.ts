@@ -3,10 +3,9 @@ import { chmodSync, realpathSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
-import { loadConfig } from "@auaust/engrenage/extensions";
-import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
-
+import { writeAgentFiles } from "#metalbrain/commands";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const fakeProgram = "#!/bin/sh\npwd\nprintf '%s\\n' \"$@\"\n";
 
@@ -15,15 +14,15 @@ const former = "pnpm --silent metalbrain hook claude";
 async function createCommand(): Promise<string> {
   const project = createTemporaryProject({
     "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     ".claude/settings.json": "{}",
   });
 
-  const config = await loadConfig(project.root);
+  const source = await loadOwnSource(project.root);
 
-  await syncClaudeSettings(config);
+  await writeAgentFiles(source, { parts: ["settings"] });
 
-  await config.context.filesystem.flush();
+  await source.filesystem.flush();
 
   const { hooks } = JSON.parse(project.read(".claude/settings.json"));
 
@@ -181,7 +180,7 @@ test("the generated command asks for an install without bin or source", async ()
 
 test("sync replaces the old entries with one per event, keeping the user's, idempotently", async () => {
   const project = createTemporaryProject({
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "package.json": '{"type":"module"}',
     ".claude/settings.json": JSON.stringify({
       hooks: {
@@ -245,11 +244,11 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
     }),
   });
 
-  const config = await loadConfig(project.root);
+  const source = await loadOwnSource(project.root);
 
-  await syncClaudeSettings(config);
+  await writeAgentFiles(source, { parts: ["settings"] });
 
-  await config.context.filesystem.flush();
+  await source.filesystem.flush();
 
   const { hooks } = JSON.parse(project.read(".claude/settings.json"));
 
@@ -276,24 +275,24 @@ test("sync replaces the old entries with one per event, keeping the user's, idem
     expect(owned, event).toHaveLength(count);
   }
 
-  await syncClaudeSettings(config);
+  await writeAgentFiles(source, { parts: ["settings"] });
 
-  expect(config.context.filesystem.discard()).toEqual([]);
+  expect(source.filesystem.discard()).toEqual([]);
 });
 
 test("sync replaces each hook command holding the former message", async () => {
   async function sync(settings: string) {
     const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+      ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
       "package.json": '{"type":"module"}',
       ".claude/settings.json": settings,
     });
 
-    const config = await loadConfig(project.root);
+    const source = await loadOwnSource(project.root);
 
-    await syncClaudeSettings(config);
+    await writeAgentFiles(source, { parts: ["settings"] });
 
-    await config.context.filesystem.flush();
+    await source.filesystem.flush();
 
     return project.read(".claude/settings.json");
   }

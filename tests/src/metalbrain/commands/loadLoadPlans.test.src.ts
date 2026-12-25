@@ -2,10 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { loadLoadPlans } from "#metalbrain/commands";
 import { countLoadWords } from "#metalbrain/instructions";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const engrenage = "@auaust/engrenage/metalbrain";
 
@@ -28,8 +26,7 @@ const body = reference(
 
 async function plan(files: Record<string, string> = {}, extensions = "[]") {
   const project = createTemporaryProject({
-    "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"] }, extensions: ${extensions} };`,
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ${extensions} };`,
     "AGENTS.md": `Own words here.\n\n${reference(
       `${engrenage}/sections/analysis.md`,
       "## Analysis\n\nFollow `.claude/shared/request-analysis.md`.",
@@ -42,11 +39,9 @@ async function plan(files: Record<string, string> = {}, extensions = "[]") {
     ...files,
   });
 
-  const config = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
+  const plans = await loadLoadPlans(await loadOwnSource(project.root));
 
-  return (await loadLoadPlans(createProjectSource(config))).get("claude") ?? [];
+  return plans.get("claude") ?? [];
 }
 
 describe("loadLoadPlans", () => {
@@ -137,10 +132,10 @@ describe("loadLoadPlans", () => {
   });
 
   test("loads an installed rule valued `always` at its reader's start and on its paths", async () => {
-    const structure = `${engrenage}/rules/structure.md`;
+    const debt = `${engrenage}/rules/debt.md`;
 
     const loads = await plan({
-      ".claude/rules/structure.md": `---\npaths:\n  - "**/*.ts"\n---\n\n${reference(structure, "Place code.")}`,
+      ".claude/rules/debt.md": `---\npaths:\n  - "**/*.ts"\n---\n\n${reference(debt, "Place code.")}`,
       ".claude/agents/worker.md": reference(
         `${engrenage}/skills/implement.md`,
         "Implement.",
@@ -149,7 +144,7 @@ describe("loadLoadPlans", () => {
 
     expect(
       loads.filter(({ reader, source }) => {
-        return reader === "agent:worker" && source === structure;
+        return reader === "agent:worker" && source === debt;
       }),
     ).toMatchObject([
       {
@@ -169,18 +164,23 @@ describe("loadLoadPlans", () => {
     async function listNeeds(need: string) {
       const loads = await plan(
         {
-          "shared/package.json": JSON.stringify({
+          "node_modules/@fixtures/instructions/package.json": JSON.stringify({
             name: "@fixtures/instructions",
-            exports: { "./metalbrain/rules/*.md": "./*.md" },
+            type: "module",
+            exports: {
+              "./agents": "./agents.js",
+              "./metalbrain/rules/*.md": "./*.md",
+            },
           }),
-          "shared/terms.md": "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
+          "node_modules/@fixtures/instructions/agents.js": `export default { instructions: [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/debugging": "${need}" } }] };`,
+          "node_modules/@fixtures/instructions/terms.md": "---\ntitle: Terms\ndescription: Terms.\n---\n\nTerms.\n",
           ".claude/rules/terms.md": `---\npaths: [legal/**]\n---\n\n${reference(terms, "Terms.")}`,
           ".claude/skills/debugging/SKILL.md": reference(
             `${engrenage}/skills/debugging.md`,
             "Read `.claude/rules/terms.md`.",
           ),
         },
-        `[{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "rule", name: "terms", category: "fixture", readers: { "skills/debugging": "${need}" } }] } }]`,
+        '["@fixtures/instructions"]',
       );
 
       return loads
