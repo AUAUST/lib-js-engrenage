@@ -1,23 +1,53 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
-import { getFixture } from "#tests/helpers/getFixture.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 const metalbrain = bindMetalbrain();
 
+const comments = [
+  {
+    file: "scripts/probe.py",
+    line: 1,
+    column: 1,
+    text: " @debt probe marker",
+  },
+  {
+    file: "src/malformed.ts",
+    line: 1,
+    column: 1,
+    text: " @debt",
+  },
+  {
+    file: "src/malformed.ts",
+    line: 2,
+    column: 1,
+    text: " @Debt: malformed",
+  },
+  {
+    file: "src/marked.ts",
+    line: 1,
+    column: 1,
+    text: " @debt first marker in a source file",
+  },
+];
+
 beforeEach(() => {
-  mockCwd(getFixture("debt"));
+  mockCwd(
+    createTemporaryProject({
+      ".config/metalbrain.mjs": `export default { host: { listComments: () => (${JSON.stringify(comments)}) } };`,
+    }).root,
+  );
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("metalbrain debt", { timeout: binaryTimeout }, () => {
-  test("prints one line per marker of every language, ignoring malformed markers", async () => {
+describe("metalbrain debt", () => {
+  test("prints one line per marker the project's comments hold, ignoring malformed ones", async () => {
     const { messages } = await runDefinition(metalbrain, "debt");
 
     expect(messages).toStrictEqual([

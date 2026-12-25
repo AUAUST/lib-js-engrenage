@@ -11,23 +11,26 @@ import { findRecordViolations } from "#metalbrain/records";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 
-const { commandHost } = createEngrenageHosts();
-
-const frictionLog = defineLogGroup(commandHost, {
-  name: "friction",
-  taps: true,
-});
+/**
+ * The log as one run of the program declares it, reading its files anew.
+ */
+function declareFrictionLog() {
+  return defineLogGroup(createOwnHosts().commandHost, {
+    name: "friction",
+    taps: true,
+  });
+}
 
 const friction1 = "entries:\n  - id: FR-0a0a0a\n    subject: git add\n    tried: ran it\n    stopped: it failed\n    created: 2026-11-20T00:00:00Z\n";
 
 function createProject() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ".gitattributes": recordFiles
       .map((file) => {
@@ -59,7 +62,7 @@ function git(root: string, ...args: string[]) {
 function addFriction(subject: string) {
   return runCommand(
     "friction",
-    frictionLog,
+    declareFrictionLog(),
     "add",
     "--subject",
     subject,
@@ -76,18 +79,18 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      frictionLog,
+      declareFrictionLog(),
       "tap",
       "FR-0a0a0a",
       "--note",
       "again",
     );
 
-    await runCommand("friction", frictionLog, "tap", "FR-0a0a0a");
+    await runCommand("friction", declareFrictionLog(), "tap", "FR-0a0a0a");
 
     const {
       messages: listed,
-    } = await runCommand("friction", frictionLog, "list");
+    } = await runCommand("friction", declareFrictionLog(), "list");
 
     expect(listed.map(({ text }) => text)).toEqual([
       "friction:",
@@ -96,7 +99,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     const {
       messages: shown,
-    } = await runCommand("friction", frictionLog, "show", "FR-0a0a0a");
+    } = await runCommand("friction", declareFrictionLog(), "show", "FR-0a0a0a");
 
     expect(shown.slice(-3).map(({ text }) => text)).toEqual([
       "  taps:",
@@ -106,13 +109,13 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     const {
       messages: counted,
-    } = await runCommand("friction", frictionLog, "stats");
+    } = await runCommand("friction", declareFrictionLog(), "stats");
 
     expect(counted.map(({ text }) => text)).toEqual(["3 git add (recurring)"]);
 
     await addFriction("zsh");
 
-    await runCommand("friction", frictionLog, "close", "FR-0a0a0a");
+    await runCommand("friction", declareFrictionLog(), "close", "FR-0a0a0a");
 
     expect(project.read(".ai/friction.yml")).not.toContain("taps");
   });
@@ -121,7 +124,14 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     const project = createProject();
 
     await expect(
-      runCommand("friction", frictionLog, "tap", "FR-0a0a0a", "--note", "a\nb"),
+      runCommand(
+        "friction",
+        declareFrictionLog(),
+        "tap",
+        "FR-0a0a0a",
+        "--note",
+        "a\nb",
+      ),
     ).rejects.toThrow("A tap note is one line of text");
 
     expect(project.read(".ai/friction.yml")).toBe(friction1);
@@ -130,15 +140,10 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
   test("refuses a note, or an entry, citing the scratchpad, tapping nothing", async () => {
     const project = createProject();
 
-    const command = defineLogGroup(commandHost, {
-      name: "friction",
-      taps: true,
-    });
-
     await expect(
       runCommand(
         "friction",
-        command,
+        declareFrictionLog(),
         "tap",
         "FR-0a0a0a",
         "--note",
@@ -154,7 +159,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
     );
 
     await expect(
-      runCommand("friction", command, "tap", "FR-0a0a0a"),
+      runCommand("friction", declareFrictionLog(), "tap", "FR-0a0a0a"),
     ).rejects.toThrow("stopped cites `.ai/scratchpad.md`,");
   });
 
@@ -176,7 +181,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      frictionLog,
+      declareFrictionLog(),
       "tap",
       "FR-0a0a0a",
       "--note",
@@ -193,7 +198,7 @@ describe("metalbrain tap", { timeout: binaryTimeout }, () => {
 
     await runCommand(
       "friction",
-      frictionLog,
+      declareFrictionLog(),
       "tap",
       "FR-0a0a0a",
       "--note",

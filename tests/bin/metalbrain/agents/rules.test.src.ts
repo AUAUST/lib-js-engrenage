@@ -8,11 +8,11 @@ import { defineProperty, ownDescriptor } from "@auaust/toolkit/object";
 import { createRules } from "#bin/metalbrain/agents/rules";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const rules = createRules(commandHost);
 
@@ -31,7 +31,7 @@ afterEach(() => {
 function createProject(files: Record<string, string> = {}) {
   const project = createTemporaryProject({
     "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "AGENTS.md": "# Project instructions\n",
     ...files,
   });
@@ -48,27 +48,24 @@ describe("agents rules", () => {
     async () => {
       const project = createProject();
 
-      await runDefinition(rules, "add", "code-style");
+      await runDefinition(rules, "add", "tests");
 
-      const installed = project.read(".claude/rules/code-style.md");
+      const installed = project.read(".claude/rules/tests.md");
 
       expect(installed).toContain(
-        "@reference @auaust/engrenage/metalbrain/rules/code-style.md",
+        "@reference @auaust/engrenage/metalbrain/rules/tests.md",
       );
 
-      expect(installed).toContain('"**/*.ts"');
+      expect(installed).toContain('"**/*.test.*"');
       expect(installed).not.toContain("category:");
 
       expect(project.read("AGENTS.md")).toBe("# Project instructions\n");
 
-      project.write(
-        ".claude/rules/code-style.md",
-        `${installed}\nProject note.\n`,
-      );
+      project.write(".claude/rules/tests.md", `${installed}\nProject note.\n`);
 
-      await runDefinition(rules, "add", "code-style");
+      await runDefinition(rules, "add", "tests");
 
-      expect(project.read(".claude/rules/code-style.md")).toBe(
+      expect(project.read(".claude/rules/tests.md")).toBe(
         `${installed}\nProject note.\n`,
       );
 
@@ -82,13 +79,13 @@ describe("agents rules", () => {
 
       await expect(
         runDefinition(rules, "add", "no-attribution"),
-      ).rejects.toThrow("agents.attribution");
+      ).rejects.toThrow("`attribution`");
     },
   );
 
   test("offers only missing rules, including non-default choices, and detects renamed references", async () => {
     const project = createProject({
-      ".claude/rules/renamed.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/code-style.md -->\n<!-- @end -->\n",
+      ".claude/rules/renamed.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/tests.md -->\n<!-- @end -->\n",
       ".claude/rules/changesets.md": "Project-owned rule\n",
     });
 
@@ -107,22 +104,13 @@ describe("agents rules", () => {
       }
     });
 
-    vi.mocked(multiselect).mockResolvedValue(["prefer-toolkit"]);
+    vi.mocked(multiselect).mockResolvedValue(["backlog"]);
 
     await runDefinition(rules);
 
     expect(multiselect).toHaveBeenCalledWith(
       expect.objectContaining({
-        initialValues: [
-          "git",
-          "word-caps",
-          "issues",
-          "agent-records",
-          "debt",
-          "tests",
-          "structure",
-          "typescript",
-        ],
+        initialValues: ["git", "word-caps", "issues", "agent-records", "debt"],
         options: [
           expect.objectContaining({
             value: "git",
@@ -142,29 +130,13 @@ describe("agents rules", () => {
           expect.objectContaining({
             value: "debt",
           }),
-          expect.objectContaining({
-            value: "tests",
-          }),
-          expect.objectContaining({
-            value: "structure",
-          }),
-          expect.objectContaining({
-            value: "typescript",
-          }),
-          expect.objectContaining({
-            value: "prefer-toolkit",
-          }),
         ],
       }),
     );
 
-    expect(project.read(".claude/rules/prefer-toolkit.md")).toContain(
-      "# Toolkit",
-    );
+    expect(project.read(".claude/rules/backlog.md")).toContain("# Backlog");
 
-    expect(existsSync(project.resolve(".claude/rules/code-style.md"))).toBe(
-      false,
-    );
+    expect(existsSync(project.resolve(".claude/rules/tests.md"))).toBe(false);
 
     expect(project.read(".claude/rules/changesets.md")).toBe(
       "Project-owned rule\n",

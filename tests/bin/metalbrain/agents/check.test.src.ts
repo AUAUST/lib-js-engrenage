@@ -2,11 +2,11 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const agents = createAgents(commandHost);
 
@@ -19,7 +19,7 @@ test("logs a configured finding without --verbose", async () => {
   mockCwd(
     createTemporaryProject({
       "package.json": "{}",
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+      ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
       "AGENTS.md": "",
     }).root,
   );

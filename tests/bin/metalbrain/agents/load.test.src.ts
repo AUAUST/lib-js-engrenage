@@ -2,11 +2,11 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const agents = createAgents(commandHost);
 
@@ -17,7 +17,7 @@ afterEach(() => {
 test("reports the loads of the reader asked for, a path's rules only when named", async () => {
   const project = createTemporaryProject({
     "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "AGENTS.md": "Two words.\n",
     ".claude/rules/code.md": "---\npaths: [src/**]\n---\n\nCode.\n",
     ".claude/agents/legal.md": "---\nname: legal\n---\n\nAdvise.\n",

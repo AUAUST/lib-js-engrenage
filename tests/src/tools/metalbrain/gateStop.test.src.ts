@@ -2,29 +2,14 @@ import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 import { literal, object, parse, string } from "valibot";
-import { afterEach, describe, expect, test, vi } from "vitest";
-
-import { program } from "@auaust/extendo";
-import { runProgram } from "@auaust/extendo/engine";
-import { scenarioOutput } from "@auaust/extendo/scenarios";
+import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
-import { writeStdin } from "#tests/helpers/writeStdin.ts";
-
-const metalbrain = bindMetalbrain();
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const blockSchema = object({ decision: literal("block"), reason: string() });
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
-
-function setPayload(payload: object) {
-  writeStdin(JSON.stringify(payload));
-}
 
 async function createRepository() {
   const repository = await createSyncedRepository(
@@ -40,41 +25,33 @@ async function createRepository() {
     ["prettier"],
   );
 
-  setPayload({
-    session_id: "session",
-    agent_id: "agent",
-    cwd: repository.project.root,
-  });
-
-  return repository;
+  return {
+    ...repository,
+    payload: {
+      session_id: "session",
+      agent_id: "agent",
+      cwd: repository.project.root,
+    },
+  };
 }
 
-async function runStop(): Promise<{ block?: string; output: string }> {
-  const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+function runStop(payload: object): { block?: string; output: string } {
+  const { status, stdout, stderr } = runExecutable(
+    process.cwd(),
+    ["metalbrain", "hook", "claude", "Stop", "gateStop"],
+    payload,
+  );
 
-  write.mockClear();
+  expect(status, stderr).toBe(0);
 
-  let failure: unknown;
-
-  await runProgram(program({ root: metalbrain }), {
-    output: scenarioOutput(),
-    argv: ["node", "metalbrain", "hook", "claude", "Stop", "gateStop"],
-    onError(error) {
-      failure = error;
-    },
-  });
-
-  expect(failure).toBeUndefined();
-
-  const output = write.mock.calls.map(([chunk]) => String(chunk)).join("");
-
-  write.mockRestore();
-
-  if (output === "") {
-    return { output };
+  if (stdout === "") {
+    return { output: stdout };
   }
 
-  return { block: parse(blockSchema, JSON.parse(output)).reason, output };
+  return {
+    block: parse(blockSchema, JSON.parse(stdout)).reason,
+    output: stdout,
+  };
 }
 
 async function hasMarker(root: string): Promise<boolean> {
@@ -87,11 +64,11 @@ async function hasMarker(root: string): Promise<boolean> {
 
 describe("stop gate", { timeout: binaryTimeout }, () => {
   test("blocks the first stop on a failing tree, lets the second through and blocks again after a change", async () => {
-    const { project } = await createRepository();
+    const { project, payload } = await createRepository();
 
     project.write("fail", "first\n");
 
-    const { block } = await runStop();
+    const { block } = runStop(payload);
 
     expect(block).toContain("test ! -f fail");
 
@@ -101,15 +78,15 @@ describe("stop gate", { timeout: binaryTimeout }, () => {
 
     expect(await hasMarker(project.root)).toBe(true);
 
-    expect((await runStop()).block).toBeUndefined();
+    expect(runStop(payload).block).toBeUndefined();
 
     project.write("fail", "second\n");
 
-    expect((await runStop()).block).toBeDefined();
+    expect(runStop(payload).block).toBeDefined();
 
     rmSync(project.resolve("fail"));
 
-    expect((await runStop()).block).toBeUndefined();
+    expect(runStop(payload).block).toBeUndefined();
     expect(await hasMarker(project.root)).toBe(false);
   });
 
@@ -120,25 +97,21 @@ describe("stop gate", { timeout: binaryTimeout }, () => {
 
     const session = { session_id: "session", cwd: project.root };
 
-    setPayload(session);
+    expect(runStop(session).block).toBeUndefined();
 
-    expect((await runStop()).block).toBeUndefined();
+    expect(
+      runStop({ ...session, agent_type: "Explore" }).block,
+    ).toBeUndefined();
 
-    setPayload({ ...session, agent_type: "Explore" });
-
-    expect((await runStop()).block).toBeUndefined();
-
-    setPayload({ ...session, agent_type: "debugger" });
-
-    expect((await runStop()).block).toBeDefined();
+    expect(runStop({ ...session, agent_type: "debugger" }).block).toBeDefined();
   });
 
   test("lets a passing tree stop at once", async () => {
-    const { project } = await createRepository();
+    const { project, payload } = await createRepository();
 
     project.write("passing", "content\n");
 
-    expect(await runStop()).toEqual({ output: "" });
+    expect(runStop(payload)).toEqual({ output: "" });
     expect(await hasMarker(project.root)).toBe(false);
   });
 });

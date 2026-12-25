@@ -2222,7 +2222,9 @@ describe("cached copies after writes", () => {
 
 describe("metalbrain planning issue publish", () => {
   test("exits 0 once every draft published, its drafts named in any reference form", async () => {
-    const root = createProject();
+    const root = createProject({
+      ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", planning: true, repositories: { toolkit: "AUAUST/toolkit" } } };',
+    });
 
     await claimPlanWithExtra(root);
 

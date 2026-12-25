@@ -7,13 +7,13 @@ import { parse } from "yaml";
 import { createBacklog } from "#bin/metalbrain/backlog";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const backlog = createBacklog(commandHost);
 
@@ -24,7 +24,7 @@ const docs = "purpose: Docs.\nentries:\n  - id: BL-0b1c2d\n    created: 2026-11-
 function createProject() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     "src/a.ts": "",
     ".ai/backlog/tools.yml": tools,
@@ -138,12 +138,8 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     const project = createProject();
 
     project.write(
-      "package.json",
-      JSON.stringify({
-        type: "module",
-        name: "project",
-        repository: "https://github.com/acme/project",
-      }),
+      ".config/metalbrain.mjs",
+      'export default { preferred: ["claude"], github: { repository: "acme/project" } };',
     );
 
     project.write("7", "");
@@ -271,8 +267,8 @@ describe("metalbrain backlog", { timeout: binaryTimeout }, () => {
     const project = createProject();
 
     project.write(
-      "engrenage.config.ts",
-      'export default { runtime: { node: 24 }, agents: { preferred: ["claude"], wordCaps: { backlogEntry: 12 } } };',
+      ".config/metalbrain.mjs",
+      'export default { preferred: ["claude"], wordCaps: { backlogEntry: 12 } };',
     );
 
     const result = spawnSync(

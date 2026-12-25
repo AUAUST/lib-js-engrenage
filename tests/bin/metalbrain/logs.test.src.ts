@@ -11,11 +11,11 @@ import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { logKinds } from "#metalbrain/logs/constants";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const friction = defineLogGroup(commandHost, { name: "friction", taps: true });
 
@@ -28,7 +28,7 @@ const { search } = createLogCommands(commandHost);
 function createProject(files: Readonly<Record<string, string>> = {}) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ...files,
   });

@@ -1,6 +1,4 @@
-import { getRunContext } from "@auaust/extendo";
-
-import { createClaudeHost, createCommandHost } from "#metalbrain/commands";
+import { createClaudeHost } from "#metalbrain/commands";
 import { createSourceProvider } from "#tools/metalbrain";
 
 /**
@@ -9,11 +7,5 @@ import { createSourceProvider } from "#tools/metalbrain";
  * @effectful
  */
 export function createEngrenageHosts() {
-  const provider = createSourceProvider();
-
-  return {
-    provider,
-    commandHost: createCommandHost(provider, () => getRunContext().reporter),
-    claudeHost: createClaudeHost(provider),
-  };
+  return { claudeHost: createClaudeHost(createSourceProvider()) };
 }

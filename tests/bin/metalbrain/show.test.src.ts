@@ -11,7 +11,7 @@ const metalbrain = bindMetalbrain();
 function createProject() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ".ai/backlog/tools.yml": "purpose: Tools.\nentries:\n  - id: BL-3fa9c1\n    title: A claim\n",
     ".ai/backlog/index.yml": "tools:\n  purpose: Tools.\n  entries: [BL-3fa9c1]\n",

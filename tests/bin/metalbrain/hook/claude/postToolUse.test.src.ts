@@ -12,7 +12,7 @@ test(
   () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { agents: { outputLimit: 10 } };",
+      ".config/metalbrain.mjs": "export default { outputLimit: 10 };",
     });
 
     const result = spawnSync(
@@ -88,7 +88,7 @@ test(
   () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { unknown: true };",
+      ".config/metalbrain.mjs": "export default { unknown: true };",
       "file.ts": "export const value = 1;\n",
     });
 

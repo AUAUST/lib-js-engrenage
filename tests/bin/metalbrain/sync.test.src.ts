@@ -6,7 +6,6 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
 
 const rule = ".claude/rules/debt.md";
 const generated = ".claude/rules/hosted.md";
@@ -118,34 +117,6 @@ test(
 );
 
 test(
-  "engrenage sync writes what metalbrain's own config states where the project has one",
-  { timeout: binaryTimeout },
-  () => {
-    const project = createProject('["claude"]', {
-      ".git/HEAD": "ref: refs/heads/main\n",
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default {};",
-      "src/index.ts": "",
-    });
-
-    runGit(project.root, "init", "--quiet");
-
-    const { status, output } = runExecutable(project.root, [
-      "engrenage",
-      "sync",
-      "agents",
-      "claude",
-      "--claude-settings",
-    ]);
-
-    expect(status, output).toBe(0);
-    expect(project.read(generated)).toContain("example.");
-    expect(project.read(rule)).toContain(`${reference}\n\n# Debt markers`);
-    expect(project.read(settings)).toContain("Bash(denied *)");
-  },
-);
-
-test(
   "agents hints renders the agent files of a project without engrenage first",
   { timeout: binaryTimeout },
   () => {
@@ -157,61 +128,5 @@ test(
     expect(output).toMatch(/\.claude\/rules\/hosted\.md:\d+/u);
     expect(existsSync(project.resolve(generated))).toBe(true);
     expect(existsSync(project.resolve(settings))).toBe(false);
-  },
-);
-
-test(
-  "leaves the directives and line markers engrenage's extensions own to engrenage",
-  { timeout: binaryTimeout },
-  () => {
-    const block = "<!-- @acme -->\n\nkept\n\n<!-- @end -->\n\n<!-- @todo later -->\n";
-
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": `export default {
-  agents: { preferred: ["claude"] },
-  extensions: [
-    {
-      name: "acme",
-      owns: {
-        directives: {
-          acme: { files: () => ["AGENTS.md"], load: () => () => "filled" },
-        },
-        markers: { todo: true },
-      },
-    },
-  ],
-};
-`,
-      "AGENTS.md": block,
-      "src/index.ts": "",
-    });
-
-    linkPackage(
-      "@auaust/engrenage",
-      project.resolve("node_modules/@auaust/engrenage"),
-    );
-
-    runGit(project.root, "init", "--quiet");
-
-    for (const args of [["agents", "hints", "--all"], ["sync"]]) {
-      const { status, output } = run(project.root, ...args);
-
-      expect(status, output).toBe(0);
-      expect(project.read("AGENTS.md")).toBe(block);
-    }
-
-    const filled = runExecutable(project.root, ["engrenage", "sync", "blocks"]);
-
-    expect(filled.status, filled.output).toBe(0);
-
-    expect(project.read("AGENTS.md")).toBe(block.replace("kept", "filled"));
-
-    project.write("AGENTS.md", `${block}\n<!-- @acne -->\n<!-- @end -->\n`);
-
-    const misspelt = run(project.root, "sync");
-
-    expect(misspelt.status).not.toBe(0);
-    expect(misspelt.output).toContain("AGENTS.md: line 9: Unknown directive");
   },
 );

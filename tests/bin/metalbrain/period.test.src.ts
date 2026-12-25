@@ -6,11 +6,11 @@ import { createBacklog } from "#bin/metalbrain/backlog";
 import { createLogCommands, defineLogGroup } from "#bin/metalbrain/logs";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runCommand } from "#tests/helpers/runCommand.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const backlog = createBacklog(commandHost);
 
@@ -23,7 +23,7 @@ function hoursAgo(hours: number) {
 function createProject() {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({ type: "module", name: "project" }),
-    "engrenage.config.ts": 'export default { runtime: { node: 24 }, agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "src/index.ts": "",
     ".ai/backlog/cli.yml": `purpose: Commands.\nentries:\n  - id: BL-0c1100\n    created: ${hoursAgo(2)}\n    title: Output to a closed pipe crashes\n  - id: BL-0c1200\n    created: ${hoursAgo(24 * 40)}\n    title: Program wiring crashes\n  - id: BL-0c1300\n    title: Undated crash\n`,
     ".ai/backlog/index.yml": "cli:\n  purpose: Commands.\n  entries: [BL-0c1100, BL-0c1200, BL-0c1300]\n",

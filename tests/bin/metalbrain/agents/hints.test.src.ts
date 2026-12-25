@@ -3,11 +3,11 @@ import { afterEach, expect, test, vi } from "vitest";
 import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
-import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
-const { commandHost } = createEngrenageHosts();
+const { commandHost } = createOwnHosts();
 
 const agents = createAgents(commandHost);
 
@@ -28,10 +28,10 @@ test(
   "hints on the lines changed against HEAD, or on every line with --all, without failing",
   { timeout: binaryTimeout },
   async () => {
-    const { project } = await createSyncedRepository(
+    const { project } = await createGitRepository(
       {
         "package.json": '{"type":"module"}',
-        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+        ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
         "AGENTS.md": "# AGENTS.md\n\nAgents usually commit.\n",
       },
       [],

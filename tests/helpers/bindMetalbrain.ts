@@ -1,13 +1,10 @@
 import { createMetalbrain } from "#bin/metalbrain";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 
 /**
- * The `metalbrain` program over engrenage's projects, as its executable binds it.
+ * The `metalbrain` program over the projects its own config states, any
+ * other failing.
  */
 export function bindMetalbrain() {
-  const { provider } = createEngrenageHosts();
-
-  return createMetalbrain({
-    loadProvider: () => Promise.resolve(provider),
-  });
+  return createMetalbrain({ loadProvider: refuseFallback });
 }

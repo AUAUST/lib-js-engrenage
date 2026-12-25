@@ -24,4 +24,5 @@ test("offers the default rules of an active extension, preselected", async () =>
 
   expect(await filesystem.exists(".claude/rules/github.md")).toBe(true);
   expect(await filesystem.exists(".claude/rules/issue-drafts.md")).toBe(true);
+  expect(await filesystem.exists(".claude/rules/typescript.md")).toBe(true);
 });

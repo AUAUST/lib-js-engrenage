@@ -10,8 +10,8 @@ import {
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
-import { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 
 function run(cwd: string, ...args: readonly string[]) {
   return runExecutable(cwd, ["metalbrain", ...args]);
@@ -39,9 +39,7 @@ function createOwnProject(options: string) {
 
 function createProvider() {
   return createConfigProvider({
-    loadFallback() {
-      return Promise.resolve(createSourceProvider());
-    },
+    loadFallback: refuseFallback,
     getReporter: createTestReporter,
   });
 }
@@ -96,24 +94,6 @@ test(
     expect(run(invalid.root, "backlog", "add", "--help").status).toBe(0);
   },
 );
-
-test("a project named by its directory runs on its own config, whichever that is", async () => {
-  const own = createOwnProject("{ outputLimit: 11 }");
-
-  const hosted = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": "export default { agents: { outputLimit: 12 } };",
-  });
-
-  const host = createHost();
-
-  const ownProject = await host.loadProject(join(own.root, ".ai"));
-
-  const hostedProject = await host.loadProject(hosted.root);
-
-  expect(await ownProject.loadOutputLimit()).toBe(11);
-  expect(await hostedProject.loadOutputLimit()).toBe(12);
-});
 
 test("a project named by its directory reports where asked", async () => {
   const { root } = createOwnProject("{}");

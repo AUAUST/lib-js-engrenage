@@ -2682,3 +2682,8 @@ entries:
     tried: nested object patterns in a destructured const
     stopped: the formatter failed with Identifier expected while tsc and eslint passed; flattened the pattern
     created: 2026-12-25T04:00:47Z
+  - id: FR-3dcb20
+    subject: metalbrain command tests
+    tried: ran several commands on one command host
+    stopped: its source keeps files read, a second command saw stale content; bound a new host per command
+    created: 2026-12-25T04:44:42Z

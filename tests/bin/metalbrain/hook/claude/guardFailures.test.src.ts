@@ -72,7 +72,7 @@ test(
   () => {
     const project = createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { unknown: true };",
+      ".config/metalbrain.mjs": "export default { unknown: true };",
     });
 
     const result = runGuard(
