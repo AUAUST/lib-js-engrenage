@@ -346,7 +346,9 @@ test(
 
     await expect(
       loadSyncSource(await loadConfig(unconfigured.root)),
-    ).rejects.toThrow("holds no .config/metalbrain.ts: create it");
+    ).rejects.toThrow(
+      "holds no .config/metalbrain.ts: create it, default-exporting `defineMetalbrainConfig.at(import.meta.url)()`",
+    );
   },
 );
 

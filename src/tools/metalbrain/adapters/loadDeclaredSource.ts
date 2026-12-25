@@ -18,7 +18,7 @@ export async function loadDeclaredSource({
 
   if (source === undefined) {
     throw new Error(
-      `${root} declares ${metalbrain} but holds no .config/metalbrain.ts: create it, exporting what \`defineMetalbrainConfig\` of @auaust/engrenage/metalbrain returns`,
+      `${root} declares ${metalbrain} but holds no .config/metalbrain.ts: create it, default-exporting \`defineMetalbrainConfig.at(import.meta.url)()\` of @auaust/engrenage/metalbrain`,
     );
   }
 
