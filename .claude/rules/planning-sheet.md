@@ -16,6 +16,7 @@ Skills and checks name issue types, fields, options and close reasons by their m
 | `engrenage` | `AUAUST/lib-js-engrenage` |
 | `extendo` | `AUAUST/lib-js-extendo` |
 | `toolkit` | `AUAUST/lib-js-toolkit` |
+| `metalbrain` | `AUAUST/lib-js-metalbrain` |
 | `interscript` | `AUAUST/clients-intscr-shopify` |
 | `admin-bureau` | `AUAUST/tools-admin-bureau` |
 
@@ -98,6 +99,42 @@ Labels are each repository's own: pick them by their description.
 | Tests | Test suites, their layout and fixtures. |
 | Typing | Type-level contracts and compiler settings: inference, precision, overloads, src/types and tsconfig. |
 
+### `metalbrain`
+
+| Label | Description |
+| --- | --- |
+| Agents | Agent runtimes: their settings, hooks, guards, dispatch, models and efforts. |
+| CLI | Commands, actions and process handling. |
+| Configuration | Metalbrain's config file, its options, and the host answering for a project. |
+| Dependencies | Dependencies and their upgrades, `@auaust/engrenage` included. |
+| Documentation | Public documentation: README, JSDoc and contract docs. |
+| Extensions | Packages contributing instructions, and the registry holding them. |
+| Foundations | The low-level modules every domain builds on: files, options, references. |
+| Instructions | Instruction content: AGENTS.md sections, rule files, skills and shared files. |
+| Linting | Lint rules and conventions, other than structure boundaries. |
+| Packaging | Build outputs, entries and exports, the emitted manifest and bundling. |
+| Planning | The issue contract, drafts, planning commands and the GitHub snapshot. |
+| Records | The backlog, agent logs and debt markers. |
+| Release | Changesets, versions, changelogs and publishing workflows. |
+| Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
+| Sync | Writing the agent files of a project and checking them. |
+| Tests | The test suites, their layout, helpers and fixtures. |
+| ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
+| ⏳️ — Delayed | Waiting for a better time to work on this. |
+| ⏳️ — High priority | The sooner the better! |
+| ⏳️ — On Hold | Blocked by something out of our reach, such as a dependency's issue. |
+| 🐛 – Bug: Medium | Something isn't working. The sooner the fix the better. |
+| 🐛 — Bug: Critical | Something isn't working, and it's really bad. |
+| 🐛 — Bug: Soft | Something isn't working but has little consequences. |
+| 🔁 — Duplicate | This will not be worked on. |
+| 🔍 — Discussion | Let's think about it twice, with twice as much brains |
+| 🔍 — Information required | Further information is requested |
+| 🗓️ — Low priority | Consider working on it when you get bored. |
+| 🚀 — Feature | An entirely new feature that should be implemented. |
+| 🚀 — Improvement | Enhancement, feature request or suggestion. |
+| 🧠 — Documentation | Improvements or additions to the documentation or wiki. |
+| 🧪 — Tests | Related to test suites, code security and quality. |
+
 ### `interscript`
 
 | Label | Description |
@@ -124,6 +161,7 @@ Labels are each repository's own: pick them by their description.
 | Theme | Liquid layouts, templates, sections, blocks, snippets, theme settings and theme CLI workflow. |
 | Typefaces | Typefaces, families, superfamilies, contributors and the collections and products holding them. |
 | Typing | tsconfig composition, type checking and declarations. |
+| python:uv | Pull requests that update python:uv code |
 
 ### `admin-bureau`
 

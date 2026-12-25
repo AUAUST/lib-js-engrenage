@@ -91,6 +91,7 @@ export default defineConfig({
     testShards: 4,
     repositories: {
       "extendo": "AUAUST/lib-js-extendo",
+      "metalbrain": "AUAUST/lib-js-metalbrain",
       "interscript": "AUAUST/clients-intscr-shopify",
       "admin-bureau": "AUAUST/tools-admin-bureau",
     },
