@@ -314,6 +314,7 @@ taps:
   - {id: FR-fdc8ce, at: 2026-12-25T00:32:48Z, note: zsh expansion of unquoted words}
   - {id: FR-b4501d, at: 2026-12-25T00:50:49Z, note: zsh expands an unquoted glob in a command}
   - {id: FR-990e2d, at: 2026-12-25T00:50:57Z, note: barrel loaded by the config lacks a new export}
+  - {id: FR-9bc30a, at: 2026-12-25T01:10:27Z, note: "two refusals at load 30-45, passed on retry"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
