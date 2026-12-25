@@ -379,3 +379,10 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
+  - id: BL-0cd1ba
+    title: A sync before init writes `AGENTS.md` records a word cap of 0 for `main`, on which the next init fails
+    why: Naming an agent in `agents.preferred`, then syncing, records caps for instruction files init has not created yet
+    want: A project naming its agents after a first init reaches a passing setup without touching its caps
+    leads:
+      - Met setting up AUAUST/lib-js-metalbrain on 0.33.0, `init` failing until `word-caps.json` was deleted (2026-12-25)
+    created: 2026-12-25T10:14:52Z

@@ -287,3 +287,12 @@ entries:
     leads:
       - "AUAUST/lib-js-extendo#1 and #2 lost it when relabelled from extendo, 2026-12-22"
     created: 2026-12-22T02:32:34Z
+  - id: BL-a26eb0
+    title: A plan cannot file its items in a sibling repository in one pass
+    why:
+      - "Checks treat every draft for another repository as an external report: Decisions and Questions are refused, though the parent is a plan of ours."
+      - From the target repository, the parent cannot be given.
+    want: A sub-issue in a registered repository of the same owner holds the sections any item holds.
+    leads:
+      - "#1377: three items took two checkouts and repeated claims, 2026-12-25."
+    created: 2026-12-25T18:51:41Z

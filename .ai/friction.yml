@@ -2720,3 +2720,8 @@ entries:
     tried: running the metalbrain suites by directory
     stopped: no test found, reported as an empty run; passed the files instead
     created: 2026-12-25T09:00:38Z
+  - id: FR-fa3507
+    subject: cross-repository issue drafts
+    tried: file steps of a plan in a sibling repository as sub-issues, with decisions and questions
+    stopped: "Decisions and Questions refused from the parent repository, header lines refused from the target: published each issue from both checkouts in turn"
+    created: 2026-12-25T18:51:28Z

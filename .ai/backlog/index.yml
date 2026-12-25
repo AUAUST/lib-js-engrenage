@@ -114,6 +114,7 @@ agents:
     - BL-09cb2f
     - BL-bacc0a
     - BL-e2ac03
+    - BL-0cd1ba
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -355,6 +356,7 @@ issues:
     - BL-8be029
     - BL-d98182
     - BL-1bb720
+    - BL-a26eb0
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
   entries:
