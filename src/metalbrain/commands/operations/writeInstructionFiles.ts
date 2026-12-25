@@ -68,6 +68,7 @@ export async function writeInstructionFiles(
   if (includes(parts, "references")) {
     await fillReferenceBlocks({
       ...inputs,
+      directives: (await source.host.listDirectives?.()) ?? [],
       warn(message) {
         source.reporter.warn(message);
       },

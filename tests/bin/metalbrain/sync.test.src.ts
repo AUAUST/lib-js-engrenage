@@ -159,3 +159,59 @@ test(
     expect(existsSync(project.resolve(settings))).toBe(false);
   },
 );
+
+test(
+  "leaves the directives and line markers engrenage's extensions own to engrenage",
+  { timeout: binaryTimeout },
+  () => {
+    const block = "<!-- @acme -->\n\nkept\n\n<!-- @end -->\n\n<!-- @todo later -->\n";
+
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": `export default {
+  agents: { preferred: ["claude"] },
+  extensions: [
+    {
+      name: "acme",
+      owns: {
+        directives: {
+          acme: { files: () => ["AGENTS.md"], load: () => () => "filled" },
+        },
+        markers: { todo: true },
+      },
+    },
+  ],
+};
+`,
+      "AGENTS.md": block,
+      "src/index.ts": "",
+    });
+
+    linkPackage(
+      "@auaust/engrenage",
+      project.resolve("node_modules/@auaust/engrenage"),
+    );
+
+    runGit(project.root, "init", "--quiet");
+
+    for (const args of [["agents", "hints", "--all"], ["sync"]]) {
+      const { status, output } = run(project.root, ...args);
+
+      expect(status, output).toBe(0);
+      expect(project.read("AGENTS.md")).toBe(block);
+    }
+
+    const filled = runExecutable(project.root, ["engrenage", "sync", "blocks"]);
+
+    expect(filled.status, filled.output).toBe(0);
+
+    expect(project.read("AGENTS.md")).toBe(block.replace("kept", "filled"));
+
+    project.write("AGENTS.md", `${block}\n<!-- @acne -->\n<!-- @end -->\n`);
+
+    const misspelt = run(project.root, "sync");
+
+    expect(misspelt.status).not.toBe(0);
+    expect(misspelt.output).toContain("AGENTS.md: line 9: Unknown directive");
+  },
+);

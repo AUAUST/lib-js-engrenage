@@ -20,6 +20,7 @@ export const hostSchema = declare(
     listLocalFiles: functionSchema<"listLocalFiles">(),
     locateCache: functionSchema<"locateCache">(),
     listFeatures: functionSchema<"listFeatures">(),
+    listDirectives: functionSchema<"listDirectives">(),
     listFillers: functionSchema<"listFillers">(),
     listRuleGenerators: functionSchema<"listRuleGenerators">(),
     listDeniedPermissions: functionSchema<"listDeniedPermissions">(),

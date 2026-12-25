@@ -133,6 +133,27 @@ describe("syncBlocks", () => {
     }).rejects.toThrow('Missing "@end" marker');
   });
 
+  test("leaves a known directive's block as it is, line markers inside included", async () => {
+    const block = "<!-- @acme -->\nkept\n<!-- @debt note -->\n<!-- @end -->\n";
+
+    const known = new Set(["acme", "debt"]);
+
+    for (const markers of ["keep", "drop"] as const) {
+      expect(
+        await syncBlocks(block, markdownBlocks, fillers, { known, markers }),
+      ).toBe(block);
+    }
+
+    await expect(async () => {
+      return await syncBlocks(
+        `${block}<!-- @end -->\n`,
+        markdownBlocks,
+        fillers,
+        { known },
+      );
+    }).rejects.toThrow('"<!-- @end -->" closes no block');
+  });
+
   test("skips known line markers, and names the line of an unknown directive", async () => {
     const content = "<!-- @reference ./first.md -->\n<!-- @end -->\n<!-- @debt note -->\n";
 

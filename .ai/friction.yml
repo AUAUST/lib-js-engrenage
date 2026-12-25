@@ -311,6 +311,7 @@ taps:
   - {id: FR-610558, at: 2026-12-24T23:42:39Z, note: unquoted --include glob in zsh}
   - {id: FR-4c68c6, at: 2026-12-24T23:48:41Z, note: gh issue view refused by hook}
   - {id: FR-117305, at: 2026-12-24T23:48:42Z, note: cd in a Bash call moves the session directory}
+  - {id: FR-fdc8ce, at: 2026-12-25T00:32:48Z, note: zsh expansion of unquoted words}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2642,3 +2643,8 @@ entries:
     tried: git init in it for engrenage sync
     stopped: git keeps the empty HEAD and refuses the repository; wrote a valid HEAD
     created: 2026-12-25T00:04:46Z
+  - id: FR-ba6cf1
+    subject: issue refs passed as a shell variable
+    tried: pass a ref list held in a variable to planning issue check and publish, in a command also writing a script
+    stopped: the hook refused the whole command, script included; rewrote it with literal refs
+    created: 2026-12-25T00:25:54Z

@@ -49,6 +49,12 @@ export interface HostFunctions extends HookGuards {
    */
   listFeatures?(): readonly string[] | Promise<readonly string[]>;
   /**
+   * The names, without `@`, of the directives and line markers others fill or
+   * own in instruction files, left as they are. Without it, any directive but
+   * metalbrain's own fails.
+   */
+  listDirectives?(): readonly string[] | Promise<readonly string[]>;
+  /**
    * The content of each directive the host fills, by its name without `@`, none
    * being one of metalbrain's own. Without it, only those are filled.
    */

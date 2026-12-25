@@ -13,6 +13,7 @@
 - Add `writeAgentFiles`, `checkAgentFiles` and `loadHostedSource` to `future/metalbrain/commands`, the two steps of that sync for a host to call over its own staged files, and the source it calls them on; `future/metalbrain/commands/constants` lists the parts, checks and reports they take, as `agentFileParts`, `agentFileChecks` and `agentFileReports`, each name typed as `AgentFilePart`, `AgentFileCheck` and `AgentFileReport`, a failed check as `AgentFileFailure`
 - Change `engrenage sync` to write and check the agent files `.config/metalbrain.ts` states where the project has one, and to name the package of a generator writing outside its rules, no longer its extension
 - Add `host.listDeniedPermissions` to `.config/metalbrain.ts`, the permissions `.claude/settings.json` denies
+- Add `host.listDirectives` to `.config/metalbrain.ts`, the directives and line markers others fill or own in instruction files, which `metalbrain sync` and `agents hints` leave as they are
 - Change `metalbrain agents hints` to run on either config, rendering the instruction files alone, without the reports and checks of `engrenage sync`
 - Add `selectPreferredAgents` to `future/metalbrain/runtimes`
 - Change `ProjectSource.loadCodeFiles` to allow answering `undefined` for rules on code to load whatever the file

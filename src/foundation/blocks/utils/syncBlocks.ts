@@ -25,7 +25,8 @@ export async function syncBlocks(
      */
     markers?: "keep" | "drop";
     /**
-     * Directives another pass fills, whose blocks are left as they are.
+     * Directives another pass fills, whose blocks are left as they are, and line
+     * markers, which open none.
      */
     known?: ReadonlySet<string>;
   } = {},
@@ -34,7 +35,7 @@ export async function syncBlocks(
 
   let result = "";
   let cursor = 0;
-  let isBlockOpen = false;
+  let open: "filled" | "kept" | undefined;
 
   for (const [index, match] of markers.entries()) {
     const { directive, args } = match;
@@ -49,32 +50,36 @@ export async function syncBlocks(
     const at = `line ${match.line}: `;
 
     if (directive === "end") {
-      if (!isBlockOpen) {
+      if (open === undefined) {
         throw new Error(`${at}"${line}" closes no block`);
       }
 
-      isBlockOpen = false;
-
-      if (mode === "drop") {
+      if (mode === "drop" && open === "filled") {
         cursor = match.index + line.length;
+      }
+
+      open = undefined;
+
+      continue;
+    }
+
+    const next = markers[index + 1];
+
+    const fill = fillers[directive];
+
+    if (fill === undefined && known.has(directive)) {
+      if (next?.directive === "end") {
+        open ??= "kept";
       }
 
       continue;
     }
-
-    if (known.has(directive)) {
-      continue;
-    }
-
-    const fill = fillers[directive];
 
     if (fill === undefined) {
       throw new Error(
         `${at}Unknown directive in "${line}"; expected one of @${[...keys(fillers), "end"].join(", @")}`,
       );
     }
-
-    const next = markers[index + 1];
 
     if (next === undefined || (mode === "drop" && next.directive !== "end")) {
       throw new Error(`${at}Missing "@end" marker after "${line}"`);
@@ -94,7 +99,7 @@ export async function syncBlocks(
 
     const filled = returned?.trim();
 
-    isBlockOpen = true;
+    open = "filled";
 
     if (filled === undefined) {
       if (mode === "drop") {

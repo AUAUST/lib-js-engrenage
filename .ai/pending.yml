@@ -17,15 +17,3 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
-  - id: PD-8dc9df
-    subject: "consultant pass before #1391"
-    what: "Check #1391 to #1396 against the code landed; settle BL-c453c5; give #1374 the decisions of .ai/reports/worker-extendo-1382.md and worker-1388-1389.md, and the latter point: init steps still install from engrenage config"
-    why: "waits on the merger of #1380"
-    owner: "#1391"
-    created: 2026-12-24T23:11:17Z
-  - id: PD-4f895e
-    subject: seven new test files unreviewed
-    what: "Brief the merger at the close of #1380 also with the seven new test files .ai/reports/merger-1371-third.md › Reviewed and left lists"
-    why: "Only overlap and shared fixtures are at stake; #1387 to #1390 add tests beside them"
-    owner: "#1380"
-    created: 2026-12-24T23:31:11Z

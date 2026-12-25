@@ -1,5 +1,7 @@
+import { filterMap } from "@auaust/toolkit/array";
 import { cache } from "@auaust/toolkit/function";
 
+import { metalbrainFeature } from "#metalbrain/commands/constants";
 import { claudePermissions } from "#tools/metalbrain/claude/constants";
 import { syncCommand } from "#tools/metalbrain/constants";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
@@ -139,6 +141,16 @@ function buildSource(config: LoadedConfig): ProjectSource {
         const active = await listActiveExtensions(config);
 
         return active.map(({ name }) => name);
+      },
+      listDirectives() {
+        const { registry } = config.context;
+
+        return filterMap(
+          [...registry.list("directives"), ...registry.list("markers")],
+          ({ key, owner }) => {
+            return owner.name === metalbrainFeature ? undefined : key;
+          },
+        );
       },
       async listFillers() {
         const { bindAgentFillers } = await import("#metalbrain/instructions");

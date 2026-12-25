@@ -13,17 +13,19 @@ import type { AgentRuntime } from "#metalbrain/runtimes/ports";
 import type { ResolvedAgents } from "#metalbrain/runtimes/types";
 import type { Workspace } from "#metalbrain/workspace";
 
-const lineMarkers = new Set([debtMarker.slice(1)]);
+const debtDirective = debtMarker.slice(1);
 
 /**
  * Fills the `@reference` blocks of a workspace's instruction files, leaving each
- * whose reference resolves to nothing as it is, once `warn` was told why.
+ * whose reference resolves to nothing as it is, once `warn` was told why, and
+ * those of the `directives` others own.
  *
- * @throws {Error} Naming the file and line, on a block of another directive, one
+ * @throws {Error} Naming the file and line, on a directive nobody owns, a block
  * left open or one naming no single reference.
  */
 export async function fillReferenceBlocks({
   warn,
+  directives,
   ...config
 }: {
   workspace: Workspace;
@@ -32,11 +34,17 @@ export async function fillReferenceBlocks({
   instructions: InstructionRegistry;
   renderer: FragmentRenderer;
   runtimes: readonly AgentRuntime[];
+  /**
+   * The names of the directives and line markers others own.
+   */
+  directives: readonly string[];
   warn(message: string): void;
 }): Promise<void> {
   const { filesystem } = config.workspace;
 
   const fill = createReferenceFiller(config);
+
+  const known = new Set([debtDirective, ...directives]);
 
   const files = await listReferenceFiles({
     filesystem,
@@ -68,7 +76,7 @@ export async function fillReferenceBlocks({
           },
         },
         {
-          known: lineMarkers,
+          known,
         },
       );
     } catch (error) {
