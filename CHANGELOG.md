@@ -19,6 +19,7 @@
 - Add `github.owners`, the GitHub users and organizations whose repositories agents may write to, the current repository's owner when unset (552d7f855)
 - Add `agents.codeFiles`, the globs of files the rules on code load for (552d7f855)
 - Change the files the `debt` rule loads for to those of the languages the project uses (552d7f855)
+  - Migrate: where `.claude/rules/debt.md` lost files you write code in, such as the `.tsx` ones a single environment turns on, list the globs in `agents.codeFiles`.
 - Change! the `model`, `tools` and `disallowedTools` of a contributed agent entry to sit under `runtimes.claude` (552d7f855)
   - Migrate: in each agent entry your packages or extensions contribute, move `model`, `tools` and `disallowedTools` into `runtimes: { claude: { … } }`.
 - Change! the `SubagentCacheTtl` type to be exported by `future/metalbrain/claude` (552d7f855)
@@ -90,8 +91,8 @@
 - Add `engrenage metalbrain:rename`, renaming the imports and references of what `@auaust/metalbrain` holds from their names in engrenage, in a project declaring that package; sync's refusal of old references names it (d2b1ef215)
 - Deprecate! engrenage's copy of metalbrain, its `future/metalbrain` entries and texts, for `@auaust/metalbrain` (d2b1ef215)
   - Migrate:
-    1. After this release's other notes, default-export `defineMetalbrainConfig.at(import.meta.url)()` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`.
-    2. Run `pnpm engrenage sync`, moving there each option it names, until it passes: hooks check nothing in a project declaring the package without that config.
+    1. After this release's other notes, default-export `defineMetalbrainConfig.at(import.meta.url)({ … })` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`, moving there in the same edit, as hooks check nothing in between, each option of the engrenage config's `agents`, without that key, but `attribution`, `gate`, `instructionFiles` and `preferred`, and of its `github` but `repositories`, `testShards` and `workflows`. Drop the types of `@auaust/engrenage` annotating them.
+    2. Run `pnpm engrenage sync` until it passes, and name the new file in your own rules and instructions citing the engrenage config for a moved option.
     3. Run `pnpm add -D '@auaust/metalbrain@^0.1.0'`.
     4. Run `pnpm engrenage metalbrain:rename`, then `pnpm engrenage sync`.
     5. With GitHub planning on, run `pnpm metalbrain github fetch`, then `pnpm engrenage sync`.

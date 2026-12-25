@@ -58,3 +58,14 @@ entries:
     leads:
       - A text scan of 2026-12-20 matched about 300 in shopify.interscript.ch, 21 here, 11 in toolkit, owner checks included
     created: 2026-12-20T20:15:07Z
+  - id: BL-53c34f
+    title: The debt rule misses the .tsx files only some environments turn on
+    sites:
+      - src/tools/metalbrain/operations/loadCodeFiles.ts
+      - src/project/environments/config/sections/environmentLanguagesSection.ts
+    want: The default of `agents.codeFiles` covers the files each environment's configured languages hold
+    facts:
+      - "`environments.languages` keeps language names alone, dropping options such as `tsx` an environment configures; source: environmentLanguagesSection.ts"
+    leads:
+      - A consumer turning tsx on in some environments lost the rule on 185 .tsx files upgrading to 0.33.1, 2026-12-26; it lists the globs by hand
+    created: 2026-12-25T23:28:34Z
