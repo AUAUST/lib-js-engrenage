@@ -43,20 +43,24 @@ const copies = {
       addAgentRules,
       bindAgentFillers,
       formatReferenceMarker,
+      formatTextReference,
       getMissingRuleTemplates,
       installAgentsFile,
       listReferenceFiles,
       listReferences,
+      readInstructionPath,
     } = await import("#metalbrain/instructions");
 
     return {
       addAgentRules,
       bindAgentFillers,
       formatReferenceMarker,
+      formatTextReference,
       getMissingRuleTemplates,
       installAgentsFile,
       listReferenceFiles,
       listReferences,
+      readInstructionPath,
     };
   },
   "instructions/constants": () => {

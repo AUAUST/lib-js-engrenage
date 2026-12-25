@@ -23,28 +23,28 @@ export async function refuseCopyReferences(
   }
 
   const [
-    { listReferences },
-    { instructionDirectories, metalbrain: texts },
+    { formatTextReference, listReferences, readInstructionPath },
+    { instructionDirectories },
   ] = await Promise.all([
     loadMetalbrain(root, "instructions"),
     loadMetalbrain(root, "instructions/constants"),
   ]);
 
-  const prefix = `${engrenage}/${texts}/`;
-
   const kept = agentContributions.instructions.map(({ kind, name }) => {
-    return `${prefix}${instructionDirectories[kind]}/${name}`;
+    return `${instructionDirectories[kind]}/${name}`;
   });
 
-  function isOutdated(reference: string) {
-    return (
-      reference.startsWith(prefix) &&
-      !kept.some((text) => {
-        return (
-          reference.startsWith(`${text}.md`) || reference.startsWith(`${text}/`)
-        );
+  function findRenamed(reference: string) {
+    const path = reference.startsWith(`${engrenage}/`)
+      ? readInstructionPath(reference)
+      : undefined;
+
+    return path === undefined ||
+      kept.some((text) => {
+        return path === text || path.startsWith(`${text}/`);
       })
-    );
+      ? undefined
+      : formatTextReference(metalbrain, `${path}.md`);
   }
 
   const files = await filesystem.glob([
@@ -57,10 +57,12 @@ export async function refuseCopyReferences(
   for (const file of new Set(files)) {
     const content = (await filesystem.read(file)) ?? "";
 
-    for (const reference of listReferences(content).filter(isOutdated)) {
-      outdated.push(
-        `${file}: \`${reference}\`, now \`${metalbrain}${reference.slice(engrenage.length)}\``,
-      );
+    for (const reference of listReferences(content)) {
+      const renamed = findRenamed(reference);
+
+      if (renamed !== undefined) {
+        outdated.push(`${file}: \`${reference}\`, now \`${renamed}\``);
+      }
     }
   }
 

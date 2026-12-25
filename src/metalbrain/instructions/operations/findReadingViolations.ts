@@ -4,15 +4,14 @@ import { basename, posix } from "node:path";
 import { partition } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
-import { listDataFiles } from "#foundation/data";
 import {
   instructionDirectories,
   mainSharedDirectory,
-  metalbrain,
   rulesDirectory,
   sharedFilesKind,
 } from "#metalbrain/instructions/constants";
 import { getSharedFiles } from "#metalbrain/instructions/operations/getSharedFiles.ts";
+import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 import { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";
@@ -83,10 +82,12 @@ export async function findReadingViolations({
       continue;
     }
 
-    for (const { file } of await listDataFiles(
+    for (const { file } of await listTextFiles(
       origin,
-      `./${metalbrain}/${instructionDirectories.skill}/*.md`,
-      { within: entry.name },
+      instructionDirectories.skill,
+      {
+        within: entry.name,
+      },
     )) {
       documents.set(toPath(path, file), {
         body: await readFile(file, "utf-8"),

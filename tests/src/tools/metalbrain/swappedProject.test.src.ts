@@ -2,6 +2,7 @@ import { rmSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
+import { listReferences } from "#metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
@@ -132,6 +133,31 @@ test(
       await step.plan(context);
     }
 
+    const { filesystem } = context;
+
+    const references: string[] = [];
+
+    for (const file of await filesystem.glob([
+      "AGENTS.md",
+      ".claude/**/*.md",
+    ])) {
+      references.push(...listReferences((await filesystem.read(file)) ?? ""));
+    }
+
+    expect(references).toEqual(
+      expect.arrayContaining([
+        "@auaust/metalbrain/sections/backlog.md",
+        "@auaust/metalbrain/rules/backlog.md",
+        "@auaust/metalbrain/skills/curation.md",
+        "@auaust/metalbrain/shared/request-analysis.md",
+        "@auaust/engrenage/metalbrain/sections/environment.md",
+      ]),
+    );
+
+    expect(references.join("\n")).not.toContain(
+      "@auaust/metalbrain/metalbrain/",
+    );
+
     expect([...calls]).toEqual(
       expect.arrayContaining([
         "commands:loadHostedSource",
@@ -179,7 +205,7 @@ test(
         {
           "AGENTS.md": "<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->\n\n<!-- @end -->\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->\n\n<!-- @end -->\n",
         },
-        "rename each: AGENTS.md: `@auaust/engrenage/metalbrain/sections/backlog.md`, now `@auaust/metalbrain/metalbrain/sections/backlog.md`",
+        "rename each: AGENTS.md: `@auaust/engrenage/metalbrain/sections/backlog.md`, now `@auaust/metalbrain/sections/backlog.md`",
       ],
     ] as const) {
       const project = createProject(files);

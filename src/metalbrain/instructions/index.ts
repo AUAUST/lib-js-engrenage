@@ -18,6 +18,7 @@ export { installAgentsFile } from "#metalbrain/instructions/operations/installAg
 export { listContributedInstructions } from "#metalbrain/instructions/operations/listContributedInstructions.ts";
 export { listReferenceFiles } from "#metalbrain/instructions/operations/listReferenceFiles.ts";
 export { listStaleSkillFiles } from "#metalbrain/instructions/operations/listStaleSkillFiles.ts";
+export { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 export { locateInstruction } from "#metalbrain/instructions/operations/locateInstruction.ts";
 export { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 export { removeFileBlocks } from "#metalbrain/instructions/operations/removeFileBlocks.ts";
@@ -45,6 +46,8 @@ export { fillOwners } from "#metalbrain/instructions/utils/fillOwners.ts";
 export { filterConditionalBlocks } from "#metalbrain/instructions/utils/filterConditionalBlocks.ts";
 export { formatLoads } from "#metalbrain/instructions/utils/formatLoads.ts";
 export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatReferenceMarker.ts";
+export { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
+export { getTextsSubpath } from "#metalbrain/instructions/utils/getTextsSubpath.ts";
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";

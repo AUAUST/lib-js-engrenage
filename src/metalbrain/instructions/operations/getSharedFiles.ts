@@ -3,23 +3,20 @@ import { basename } from "node:path";
 
 import { sort } from "@auaust/toolkit/array";
 
-import { listDataFiles } from "#foundation/data";
-import {
-  metalbrain,
-  sharedFilesKind,
-} from "#metalbrain/instructions/constants";
+import { sharedFilesKind } from "#metalbrain/instructions/constants";
+import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import type { FragmentSources } from "#metalbrain/facts";
 
 /**
  * The supporting files several skills share, shipped by the given fragment
- * sources under `metalbrain/shared/`, sorted by file name.
+ * sources, sorted by file name.
  *
  * @throws {Error} Two origins ship a shared file of the same name.
  */
 export async function getSharedFiles(fragments: FragmentSources) {
   const shipped = await Promise.all(
     fragments.origins.map((origin) => {
-      return listDataFiles(origin, `./${metalbrain}/${sharedFilesKind}/*.md`);
+      return listTextFiles(origin, sharedFilesKind);
     }),
   );
 

@@ -1,10 +1,8 @@
 import { posix } from "node:path";
 
-import {
-  metalbrain,
-  sharedFilesKind,
-} from "#metalbrain/instructions/constants";
+import { sharedFilesKind } from "#metalbrain/instructions/constants";
 import { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
+import { readInstructionPath } from "#metalbrain/instructions/utils/readInstructionPath.ts";
 
 /**
  * Whether `reference` names a file sync installs beside the skill of
@@ -14,11 +12,10 @@ export function isSkillFileReference(
   reference: string,
   skillReference: string,
 ): boolean {
-  const directory = posix.dirname(reference);
+  const path = readInstructionPath(reference);
 
   return (
     isSupportingReference(reference, skillReference) ||
-    (posix.basename(directory) === sharedFilesKind &&
-      posix.basename(posix.dirname(directory)) === metalbrain)
+    (path !== undefined && posix.dirname(path) === sharedFilesKind)
   );
 }

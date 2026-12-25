@@ -4,7 +4,7 @@ import type { EntryShape } from "#nexus/extensions";
 
 /**
  * What every instruction registry entry declares about its Markdown body, the
- * `./metalbrain/<kind>s/<name>.md` export of the package registering it.
+ * `<kind>s/<name>.md` text the package registering it exports.
  */
 export interface InstructionMetadata extends EntryShape {
   /**

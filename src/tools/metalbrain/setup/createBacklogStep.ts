@@ -26,11 +26,7 @@ async function loadParts(context: StepContext) {
     loadStepSource(context),
   ]);
 
-  const {
-    endMarker,
-    instructionDirectories,
-    metalbrain,
-  } = instructionConstants;
+  const { endMarker, instructionDirectories } = instructionConstants;
 
   return {
     ...constants,
@@ -40,7 +36,10 @@ async function loadParts(context: StepContext) {
     ...runtimes,
     endMarker,
     source,
-    sectionReference: `${source.textPackage.name}/${metalbrain}/${instructionDirectories.section}/backlog.md`,
+    sectionReference: instructions.formatTextReference(
+      source.textPackage.name,
+      `${instructionDirectories.section}/backlog.md`,
+    ),
   };
 }
 

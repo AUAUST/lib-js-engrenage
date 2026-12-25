@@ -4,12 +4,9 @@ import { isFunction } from "@auaust/toolkit";
 import { partition } from "@auaust/toolkit/array";
 import { entries as listEntries, values } from "@auaust/toolkit/object";
 
-import { listDataFiles } from "#foundation/data";
 import { builtInInstructions } from "#metalbrain/instructions/builtins";
-import {
-  instructionDirectories,
-  metalbrain,
-} from "#metalbrain/instructions/constants";
+import { instructionDirectories } from "#metalbrain/instructions/constants";
+import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import type { MetalbrainFacts } from "#metalbrain/facts";
 import type { InstructionEntry } from "#metalbrain/instructions/ports";
 import type {
@@ -43,10 +40,7 @@ async function listShipped(origins: readonly URL[]) {
 
   for (const origin of unique) {
     for (const directory of values(instructionDirectories)) {
-      const files = await listDataFiles(
-        origin,
-        `./${metalbrain}/${directory}/*.md`,
-      );
+      const files = await listTextFiles(origin, directory);
 
       for (const found of files) {
         shipped.set(
@@ -212,7 +206,7 @@ export async function createInstructionRegistry({
         }
 
         throw new Error(
-          `Agent ${kind} "${name}" has no ./${metalbrain}/${body}.md export in ${origin.href}`,
+          `Agent ${kind} "${name}" has no text ${body}.md exported by ${origin.href}`,
         );
       }
 

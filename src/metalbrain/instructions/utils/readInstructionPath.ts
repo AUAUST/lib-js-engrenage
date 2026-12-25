@@ -1,14 +1,14 @@
-import { metalbrain } from "#metalbrain/instructions/constants";
+import { formatTextReference } from "#metalbrain/instructions/utils/formatTextReference.ts";
 import { readPackageName } from "#metalbrain/instructions/utils/readPackageName.ts";
 
 const extension = ".md";
 
 /**
- * The path of the text a package specifier names under its metalbrain directory,
- * without `.md`, as `readings` names it; none for any other reference.
+ * The path of the text a package specifier names where that package exports its
+ * texts, without `.md`, as `readings` names it; none for any other reference.
  */
 export function readInstructionPath(reference: string): string | undefined {
-  const directory = `${readPackageName(reference)}/${metalbrain}/`;
+  const directory = formatTextReference(readPackageName(reference), "");
 
   return reference.startsWith(directory) && reference.endsWith(extension)
     ? reference.slice(directory.length, -extension.length)

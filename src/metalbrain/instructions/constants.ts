@@ -36,14 +36,18 @@ export const markdownBlocks = freeze({
 export const endMarker = `${markdownBlocks.open}@end${markdownBlocks.close}`;
 
 /**
- * Directory under which an origin package ships its instruction sources
- * and templates.
+ * Package of metalbrain, which exports its instruction texts at its root.
+ */
+export const metalbrainPackage = "@auaust/metalbrain";
+
+/**
+ * Directory under which any other package exports its instruction texts.
  */
 export const metalbrain = "metalbrain";
 
 /**
- * Directory, under an origin's metalbrain directory, of the supporting files
- * several skills share.
+ * Directory, among an origin's texts, of the supporting files several
+ * skills share.
  */
 export const sharedFilesKind = "shared";
 
@@ -148,8 +152,8 @@ export const defaultInstructionFiles = freeze([
 export const tableCellWords = 25;
 
 /**
- * Directory, under an origin's metalbrain directory, holding the sources of
- * each kind of instruction.
+ * Directory, among an origin's texts, holding the sources of each kind
+ * of instruction.
  */
 export const instructionDirectories = freeze({
   section: "sections",

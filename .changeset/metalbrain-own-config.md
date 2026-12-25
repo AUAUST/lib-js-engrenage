@@ -40,3 +40,5 @@
 - Add `ownFeatures` to `future/metalbrain/commands/constants`, the names `@extension` blocks know metalbrain's own features by
 - Fix a definer bound with `.at(import.meta.url)` loading the config of the working directory instead of the project holding the file
 - Change `engrenage init` to install the agent files, rules, backlog and Claude settings `.config/metalbrain.ts` states where the project has one
+- Change `future/metalbrain/instructions` to read the texts of the package `@auaust/metalbrain` at `@auaust/metalbrain/<kind>s/<name>.md`, any other package's staying at `<package>/metalbrain/<kind>s/<name>.md`
+- Add `formatTextReference` and `readInstructionPath` to `future/metalbrain/instructions`, writing and reading a reference to a package's text, and `metalbrainPackage` to `future/metalbrain/instructions/constants`

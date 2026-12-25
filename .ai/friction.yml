@@ -324,6 +324,7 @@ taps:
   - {id: FR-fd816b, at: 2026-12-25T03:23:40Z, note: operations moved into a new sub-domain; restored the barrel by hand}
   - {id: FR-9bc30a, at: 2026-12-25T03:29:08Z, note: "gate and commit refused on two other tests, load near 40"}
   - {id: FR-fd816b, at: 2026-12-25T04:02:55Z, note: hand-edited barrel after a new module}
+  - {id: FR-14b095, at: 2026-12-25T04:17:35Z, note: zsh expanding unquoted words}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

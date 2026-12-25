@@ -1,9 +1,14 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { entries, fromEntries, keys } from "@auaust/toolkit/object";
 
 const source = new URL("../../src/metalbrain/", import.meta.url);
+
+const texts = new URL("../../data/metalbrain/", import.meta.url);
+
+const textDirectories = ["sections", "rules", "skills", "shared", "templates"];
 
 const entryPaths = [
   "backlog/constants",
@@ -37,17 +42,33 @@ function record(name, value) {
   };
 }
 
+const stubbed = {
+  async loadHostedSource(...args) {
+    const source = await copy.loadHostedSource(...args);
+
+    return source && {
+      ...source,
+      textPackage: {
+        ...source.textPackage,
+        name: "@auaust/metalbrain",
+        root: new URL(".", import.meta.url),
+      },
+    };
+  },
+};
+
 ${names
   .map((name) => {
-    return `export const ${name} = record(${JSON.stringify(name)}, copy.${name});`;
+    return `export const ${name} = record(${JSON.stringify(name)}, stubbed.${name} ?? copy.${name});`;
   })
   .join("\n")}
 `;
 }
 
 /**
- * Installs at `root` a stub of metalbrain's package running engrenage's copy;
- * returns the entries loaded and, as `<entry>:<name>`, the functions called.
+ * Installs at `root` a stub of metalbrain's package running engrenage's copy on
+ * the texts it holds itself, planning's aside; returns the entries loaded and,
+ * as `<entry>:<name>`, the functions called.
  */
 export async function installMetalbrainStub(
   root: string,
@@ -58,11 +79,14 @@ export async function installMetalbrainStub(
     "package.json": JSON.stringify({
       name: "@auaust/metalbrain",
       type: "module",
-      exports: fromEntries(
-        entryPaths.map((path) => {
+      exports: fromEntries([
+        ...entryPaths.map((path) => {
           return [`./${path}`, `./${path}.js`] as const;
         }),
-      ),
+        ...textDirectories.map((directory) => {
+          return [`./${directory}/*.md`, `./texts/${directory}/*.md`] as const;
+        }),
+      ]),
     }),
   };
 
@@ -79,6 +103,8 @@ export async function installMetalbrainStub(
     mkdirSync(dirname(join(target, file)), { recursive: true });
     writeFileSync(join(target, file), content);
   }
+
+  cpSync(fileURLToPath(texts), join(target, "texts"), { recursive: true });
 
   const calls = new Set<string>();
 

@@ -3,12 +3,9 @@ import { basename } from "node:path";
 
 import { string } from "valibot";
 
-import { listDataFiles } from "#foundation/data";
 import { closedObjectSchema, validate } from "#foundation/options";
-import {
-  instructionDirectories,
-  metalbrain,
-} from "#metalbrain/instructions/constants";
+import { instructionDirectories } from "#metalbrain/instructions/constants";
+import { listTextFiles } from "#metalbrain/instructions/operations/listTextFiles.ts";
 import { parseInstruction } from "#metalbrain/instructions/operations/parseInstruction.ts";
 import type {
   AgentEntry,
@@ -66,8 +63,6 @@ export async function getRegisteredTemplates<
     return active;
   });
 
-  const subpath = `./${metalbrain}/${instructionDirectories[kind]}/*.md` as const;
-
   async function render(content: string, source: string) {
     return renderer === undefined
       ? content
@@ -89,7 +84,9 @@ export async function getRegisteredTemplates<
         );
 
         const supportingFiles = supporting
-          ? await listDataFiles(origin, subpath, { within: entry.name })
+          ? await listTextFiles(origin, instructionDirectories[kind], {
+              within: entry.name,
+            })
           : [];
 
         return {
