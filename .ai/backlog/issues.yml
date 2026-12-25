@@ -16,28 +16,8 @@ entries:
     title: Open issues name absent paths, closed blockers or carry a stale Outdated blocker
     want: Each listed issue refreshed against HEAD, or closed when obsolete
     leads:
-      - "Absent paths, survey 2026-12-09: #852 #778 #699 #313 #617 #619 #684 #105 #104 #80 #79 #386 #384"
-      - "Absent paths, survey 2026-12-09: #382 #380 #338 #375 #284 #277 #213 #496 #420 #465 #1140 #312 #1199"
-      - "Closed blockers, survey 2026-12-09: #854 #808 #901 #714 #716 #385 #339 #218 #213 #284 #375"
-      - "Outdated blocker, survey 2026-12-09: #105 #104 #80 #79 #22"
+      - "Absent paths, survey 2026-12-09: #852 #778 #699 #684 #104 #80 #79 #386 #384"
+      - "Absent paths, survey 2026-12-09: #382 #380 #338 #375 #284 #277 #213 #496 #420 #465 #1140 #617"
+      - "Closed blockers, survey 2026-12-09: #808 #714 #716 #385 #339 #218 #213 #284 #375"
+      - "Outdated blocker, survey 2026-12-09: #104 #80 #79 #22"
     created: 2026-12-10T22:16:34Z
-  - id: BL-9f6b7b
-    title: Transient GitHub API failures fail planning issue commands with no retry
-    sites:
-      - src/metalbrain/planning/issues/api/factories/createGithubClient.ts
-    want: the GitHub client retries idempotent requests on network errors and 5xx answers, through @octokit/plugin-retry
-    facts:
-      - createGithubClient plugs only paginateRest; @octokit/plugin-retry is absent from the lockfile (pnpm-lock.yaml, 2026-12-20)
-    leads:
-      - Interscript FR-fcef47 ECONNRESET and FR-5e6bbb TLS 500 on read and check passed on retry (2026-12-14 to 12-17)
-    created: 2026-12-20T16:07:25Z
-  - id: BL-d98182
-    title: Durable decisions have no home outside issue Decisions sections
-    sites:
-      - src/metalbrain/planning/issues/contract/constants.ts
-    why: Issue Decisions accumulate long-lived rules agents reread whole each time
-    want: A reference location holding durable decisions, issues citing them by link
-    done: Durable decisions live in one documented home and issue Decisions only cite them
-    leads:
-      - "clients-intscr-shopify #724 and #607 Decisions run ~1000 words, entries up to 135, read 2026-12-20"
-    created: 2026-12-20T20:32:26Z

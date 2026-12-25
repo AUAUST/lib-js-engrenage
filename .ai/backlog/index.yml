@@ -215,8 +215,6 @@ issues:
     - BL-b02d39
     - BL-1342e2
     - BL-92b142
-    - BL-9f6b7b
-    - BL-d98182
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
   entries:
