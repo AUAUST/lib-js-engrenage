@@ -5,8 +5,7 @@ import { describe, expect, test } from "vitest";
 import { defined } from "@auaust/toolkit/object";
 
 import { loadInstructionRegistry } from "#metalbrain/commands";
-import { getAgentDefinitions } from "#metalbrain/runtimes/operations/getAgentDefinitions.ts";
-import { getSkillDefinitions } from "#metalbrain/runtimes/operations/getSkillDefinitions.ts";
+import { getAgentDefinitions, getSkillDefinitions } from "#metalbrain/runtimes";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";

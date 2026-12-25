@@ -12,7 +12,6 @@ export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesSt
 export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
 export { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
 export { createPreferredAgentsStep } from "#tools/metalbrain/setup/createPreferredAgentsStep.ts";
-export { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 export { syncAgents } from "#tools/metalbrain/setup/syncAgents.ts";
 // @end
 

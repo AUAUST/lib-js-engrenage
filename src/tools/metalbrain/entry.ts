@@ -1,8 +1,4 @@
-export {
-  defineMetalbrainConfig,
-  syncAgentFiles,
-  syncAgents,
-} from "#tools/metalbrain";
+export { defineMetalbrainConfig, syncAgents } from "#tools/metalbrain";
 export type {
   AgentsInput,
   MetalbrainDefinition,

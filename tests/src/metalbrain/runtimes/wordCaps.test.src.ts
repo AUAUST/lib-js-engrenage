@@ -3,17 +3,17 @@ import { describe, expect, test } from "vitest";
 import { measureGithubCommand } from "#metalbrain/planning";
 import { findOutputOverrun } from "#metalbrain/runtimes/utils/findOutputOverrun.ts";
 import { findWordCapVerdict } from "#metalbrain/runtimes/utils/findWordCapVerdict.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const words = (count: number) => {
   return Array.from({ length: count }, () => "word").join(" ");
 };
 
 async function loadWordCaps(root: string) {
-  const config = await loadConfig(root);
+  const source = await loadOwnSource(root);
 
-  const { wordCaps } = await config.resolve("agents");
+  const { wordCaps } = await source.loadAgents();
 
   return wordCaps;
 }
@@ -21,8 +21,7 @@ async function loadWordCaps(root: string) {
 describe("word caps", () => {
   test("defaults follow the writing rules", async () => {
     const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default {};\n",
+      ".config/metalbrain.mjs": "export default {};\n",
     });
 
     expect(await loadWordCaps(project.root)).toEqual({
@@ -38,8 +37,7 @@ describe("word caps", () => {
 
   test("rejects the removed debtEntry word cap, naming the key", async () => {
     const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { agents: { wordCaps: { debtEntry: 60 } } };\n",
+      ".config/metalbrain.mjs": "export default { wordCaps: { debtEntry: 60 } };\n",
     });
 
     await expect(loadWordCaps(project.root)).rejects.toThrow("debtEntry");
@@ -47,8 +45,7 @@ describe("word caps", () => {
 
   test("measures the prose sections of a gh issue body", async () => {
     const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default {};\n",
+      ".config/metalbrain.mjs": "export default {};\n",
     });
 
     const wordCaps = await loadWordCaps(project.root);

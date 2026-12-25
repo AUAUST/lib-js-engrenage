@@ -9,9 +9,8 @@ import { dispatchClaudeAgent } from "#metalbrain/claude";
 import { claudeRuntime } from "#metalbrain/claude/constants";
 import { dispatchAgent } from "#metalbrain/commands";
 import { createDispatchEnvironment } from "#metalbrain/runtimes/utils/createDispatchEnvironment.ts";
-import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 function createClient(name: string, output: string) {
   const project = createTemporaryProject();
@@ -183,19 +182,16 @@ describe("createDispatchEnvironment", () => {
 
 describe("dispatchAgent", () => {
   test("runs the named client whatever agents.preferred lists, refusing a brief naming its issue past the first line or no thoroughness level before running anything", async () => {
-    const caller = createTemporaryProject();
-    const checkout = createTemporaryProject();
-
-    const config = createProjectConfig({
-      root: caller.root,
-      raw: {
-        agents: { preferred: [] },
-      },
-      configFile: undefined,
+    const caller = createTemporaryProject({
+      ".config/metalbrain.mjs": "export default { preferred: [] };",
     });
 
+    const checkout = createTemporaryProject();
+
+    const source = await loadOwnSource(caller.root);
+
     await expect(
-      dispatchAgent(createProjectSource(config), "claude", {
+      dispatchAgent(source, "claude", {
         directory: checkout.root,
         run: { agent: "worker" },
         brief: "Do the thing.\nIssue: AUAUST/repo#1\nThoroughness: scoped",
@@ -204,7 +200,7 @@ describe("dispatchAgent", () => {
     ).rejects.toThrow("move the `Issue:` line to the first line");
 
     await expect(
-      dispatchAgent(createProjectSource(config), "claude", {
+      dispatchAgent(source, "claude", {
         directory: checkout.root,
         run: { agent: "analyser" },
         brief: "Weigh the options.",
@@ -214,17 +210,16 @@ describe("dispatchAgent", () => {
   });
 
   test("refuses a client no active extension contributes, naming the runtimes it accepts", async () => {
-    const caller = createTemporaryProject();
-    const checkout = createTemporaryProject();
-
-    const config = createProjectConfig({
-      root: caller.root,
-      raw: {},
-      configFile: undefined,
+    const caller = createTemporaryProject({
+      ".config/metalbrain.mjs": "export default { preferred: [] };",
     });
 
+    const checkout = createTemporaryProject();
+
+    const source = await loadOwnSource(caller.root);
+
     await expect(
-      dispatchAgent(createProjectSource(config), "gemini", {
+      dispatchAgent(source, "gemini", {
         directory: checkout.root,
         run: { agent: "worker" },
         brief: "Issue: AUAUST/repo#1",

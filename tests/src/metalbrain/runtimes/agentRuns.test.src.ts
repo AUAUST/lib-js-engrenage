@@ -18,11 +18,12 @@ import { formatAgentRuns } from "#metalbrain/runtimes/utils/formatAgentRuns.ts";
 import { formatCount } from "#metalbrain/runtimes/utils/formatCount.ts";
 import { summarizeAgentCalls } from "#metalbrain/runtimes/utils/summarizeAgentCalls.ts";
 import { summarizeAgentTask } from "#metalbrain/runtimes/utils/summarizeAgentTask.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { parseIssue } from "#tests/helpers/parseIssue.ts";
 
-const { claudeHost } = createEngrenageHosts();
+const { claudeHost } = createOwnHosts(createTestReporter);
 
 const usage = {
   input_tokens: 2,
@@ -487,7 +488,7 @@ test("a stop records the same issue whichever form its brief used", async () => 
 
   const project = createTemporaryProject({
     "package.json": '{"type":"module","repository":"github:acme/tool"}',
-    "engrenage.config.ts": 'export default { github: { repositories: { tool: "acme/tool" } } };',
+    ".config/metalbrain.mjs": 'export default { github: { repository: "acme/tool", repositories: { tool: "acme/tool" } } };',
     ...Object.fromEntries(
       forms.map((form, index) => {
         const brief = {

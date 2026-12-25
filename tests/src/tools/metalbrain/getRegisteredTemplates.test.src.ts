@@ -1,8 +1,10 @@
 import { describe, expect, test } from "vitest";
 
 import { createFragmentSources } from "#metalbrain/facts";
-import { createInstructionRegistry } from "#metalbrain/instructions/operations/createInstructionRegistry.ts";
-import { getRegisteredTemplates } from "#metalbrain/instructions/operations/getRegisteredTemplates.ts";
+import {
+  createInstructionRegistry,
+  getRegisteredTemplates,
+} from "#metalbrain/instructions";
 import { planningInstructions } from "#metalbrain/planning/constants";
 import { structureInstructions } from "#project/structure/constants";
 import { engrenageInstructions } from "#tools/metalbrain/constants";

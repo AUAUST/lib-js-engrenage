@@ -6,7 +6,7 @@ import { entries, keys } from "@auaust/toolkit/object";
 
 import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentRules } from "#metalbrain/instructions";
-import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
+import { addAgentSkills } from "#metalbrain/runtimes";
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

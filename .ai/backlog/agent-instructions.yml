@@ -15,7 +15,7 @@ entries:
   - id: BL-46f0f0
     title: Attribution rule conflicts go unreported
     sites:
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:42
+      - src/tools/metalbrain/operations/writeSyncedFiles.ts
     why: a rule file at the wanted path without its reference silently drops the rule.
     want: sync reports the conflict.
     created: 2026-11-22T00:00:00Z
@@ -53,9 +53,7 @@ entries:
   - id: BL-9cfec8
     title: Instruction sync keeps or drops rules silently
     sites:
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:70
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:108
-      - src/tools/metalbrain/setup/syncAgentFiles.ts:226
+      - src/tools/metalbrain/operations/writeSyncedFiles.ts
     why: removed extensions leave rules installed; a project file at a wanted rule path keeps it out; upgrades confuse deleted and new default rules.
     want: "sync reports or fails each. Related: #699."
     created: 2026-11-22T00:00:00Z

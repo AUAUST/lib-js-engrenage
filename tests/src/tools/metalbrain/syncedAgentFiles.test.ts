@@ -4,8 +4,9 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { resolveAgentReference } from "@auaust/engrenage/future/metalbrain/instructions";
-import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
+import { syncAgents } from "@auaust/engrenage/metalbrain";
 
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 
@@ -20,7 +21,7 @@ async function resolveSections({
   return { resolve: context.path, agents: await resolve("agents") };
 }
 
-describe("syncAgentFiles", () => {
+describe("syncAgents", () => {
   test("resolves snippets, references relative to the file and package specifiers", async () => {
     const config = await loadConfig(root);
 
@@ -95,7 +96,7 @@ describe("syncAgentFiles", () => {
         ...files,
       });
 
-      return loadConfig(project.root);
+      return loadConfig(project.root, { reporter: createTestReporter() });
     }
 
     test("updates a generated description and reports it as outdated", async () => {
@@ -104,7 +105,7 @@ describe("syncAgentFiles", () => {
         false,
       );
 
-      await syncAgentFiles(config);
+      await syncAgents(config);
 
       expect(config.context.filesystem.changes()).toContainEqual({
         file: ".claude/skills/analysis/SKILL.md",
@@ -136,7 +137,7 @@ describe("syncAgentFiles", () => {
         ].join("\n"),
       });
 
-      await syncAgentFiles(config);
+      await syncAgents(config);
 
       const content = await config.context.filesystem.read(
         ".claude/agents/worker.md",
@@ -157,9 +158,11 @@ describe("fragment fillers", () => {
       "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] }, github: { planning: true } };',
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     expect(
       await config.context.filesystem.exists(".claude/rules/github.md"),
@@ -177,11 +180,13 @@ describe("fragment fillers", () => {
       ".claude/agents/planner.md": "<!-- @reference @auaust/engrenage/metalbrain/skills/planning.md -->\n<!-- @end -->\n",
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
     const { filesystem } = config.context;
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     expect(await filesystem.exists(".claude/rules/github.md")).toBe(false);
 
@@ -201,9 +206,11 @@ describe("fragment fillers", () => {
       ".claude/rules/issue-drafts.md": `Intro\n\n<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     expect(
       await config.context.filesystem.read(".claude/rules/issue-drafts.md"),
@@ -236,9 +243,11 @@ describe("fragment fillers", () => {
       ),
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     for (const file of Object.keys(files)) {
       expect(await config.context.filesystem.read(file), file).toBe(
@@ -257,11 +266,13 @@ describe("fragment fillers", () => {
       ".claude/agents/plans.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
     const { filesystem } = config.context;
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     await filesystem.flush();
 
@@ -286,11 +297,13 @@ describe("fragment fillers", () => {
       ".claude/agents/mine.md": "User owned agent\n",
     });
 
-    const config = await loadConfig(project.root);
+    const config = await loadConfig(project.root, {
+      reporter: createTestReporter(),
+    });
 
     const { filesystem } = config.context;
 
-    await syncAgentFiles(config);
+    await syncAgents(config);
 
     await filesystem.flush();
 

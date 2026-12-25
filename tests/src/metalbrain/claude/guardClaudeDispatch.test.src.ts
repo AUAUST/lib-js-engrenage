@@ -4,12 +4,11 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { guardDispatch } from "#metalbrain/claude/checks/operations/guardDispatch.ts";
 import { checkIssue } from "#metalbrain/planning/issues/contract/operations/checkIssue.ts";
 import { checkDraftFile } from "#metalbrain/planning/issues/drafts/operations/checkDraftFile.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
-import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 
-const { claudeHost } = createEngrenageHosts();
+const { claudeHost } = createOwnHosts(createTestReporter);
 
 vi.mock("#metalbrain/planning/issues/contract/operations/checkIssue.ts", () => {
   return {
@@ -63,7 +62,11 @@ function denial(reason: string | RegExp) {
   };
 }
 
+let checkout: string;
+
 beforeEach(() => {
+  checkout = installed().root;
+
   vi.mocked(checkIssue).mockReset().mockResolvedValue(ready);
 });
 
@@ -73,7 +76,7 @@ test.each([
 ])(
   "denies a brief naming its issue or draft past the first line: %s",
   async (prompt) => {
-    await expect(guard(process.cwd(), "worker", prompt)).resolves.toEqual(
+    await expect(guard(checkout, "worker", prompt)).resolves.toEqual(
       denial(/move the `(?:Issue|Draft):` line to the first line/),
     );
 
@@ -90,7 +93,7 @@ test.each([
 ])(
   "denies a %s brief naming no known thoroughness level before any other check",
   async (agent, prompt) => {
-    await expect(guard(process.cwd(), agent, prompt)).resolves.toEqual(
+    await expect(guard(checkout, agent, prompt)).resolves.toEqual(
       denial(
         "add a `Thoroughness: <level>` line to the brief, after its other `<Name>:` lines, naming one of: scoped, standard",
       ),
@@ -106,7 +109,7 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
     ["debugger", "A direct user failure. Thoroughness: standard."],
     ["worker", "Thoroughness: standard\n\nimplement it"],
   ] as const) {
-    await expect(guard(process.cwd(), agent, prompt)).resolves.toBeUndefined();
+    await expect(guard(checkout, agent, prompt)).resolves.toBeUndefined();
   }
 
   expect(checkIssue).toHaveBeenCalledTimes(1);
@@ -124,7 +127,7 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
       checkouts: expect.arrayContaining([
         {
           repository: expect.any(String),
-          root: process.cwd(),
+          root: checkout,
           ref: "HEAD",
           listCommits: expect.any(Function),
         },
@@ -136,9 +139,7 @@ test("accepts a first-line CRLF brief and bare requests", async () => {
 test("checks each issue the opening lines name, denying with every one not ready", async () => {
   const brief = "Issue: o/r#1\nIssue: o/other#2\nIssue: o/r#3\nThoroughness: scoped\nContext";
 
-  await expect(
-    guard(process.cwd(), "debugger", brief),
-  ).resolves.toBeUndefined();
+  await expect(guard(checkout, "debugger", brief)).resolves.toBeUndefined();
 
   expect(
     vi.mocked(checkIssue).mock.calls.map(([access, number, role]) => {
@@ -159,7 +160,7 @@ test("checks each issue the opening lines name, denying with every one not ready
     });
   });
 
-  const verdict = await guard(process.cwd(), "worker", brief);
+  const verdict = await guard(checkout, "worker", brief);
 
   expect(verdict).toEqual(
     denial(
@@ -180,7 +181,7 @@ test("lets a debugger take a worker's issue or draft only beside other work", as
 
   await expect(
     guard(
-      process.cwd(),
+      checkout,
       "debugger",
       "Issue: o/r#1\nIssue: o/r#2\nThoroughness: standard",
     ),
@@ -188,14 +189,14 @@ test("lets a debugger take a worker's issue or draft only beside other work", as
 
   await expect(
     guard(
-      process.cwd(),
+      checkout,
       "debugger",
       "Issue: o/r#2\nBacklog: BL-000000\nThoroughness: standard",
     ),
   ).resolves.toBeUndefined();
 
   await expect(
-    guard(process.cwd(), "debugger", "Issue: o/r#2\nThoroughness: standard"),
+    guard(checkout, "debugger", "Issue: o/r#2\nThoroughness: standard"),
   ).resolves.toEqual(denial(/goes to a worker/));
 
   const draftFindings = (_: unknown, __: string, role: string) => {
@@ -213,14 +214,14 @@ test("lets a debugger take a worker's issue or draft only beside other work", as
 
   await expect(
     guard(
-      process.cwd(),
+      checkout,
       "debugger",
       "Issue: o/r#2\nDraft: x\nThoroughness: standard",
     ),
   ).resolves.toBeUndefined();
 
   await expect(
-    guard(process.cwd(), "debugger", "Draft: x\nThoroughness: standard"),
+    guard(checkout, "debugger", "Draft: x\nThoroughness: standard"),
   ).resolves.toEqual(denial(/goes to a worker/));
 });
 
@@ -234,7 +235,7 @@ test.each([
     "write the line `Issue: two` as a reference to an issue",
   ],
 ])("denies a brief naming an issue unchecked: %s", async (prompt, reason) => {
-  await expect(guard(process.cwd(), "worker", prompt)).resolves.toEqual(
+  await expect(guard(checkout, "worker", prompt)).resolves.toEqual(
     denial(reason),
   );
 });
@@ -244,20 +245,20 @@ test("denies an isolated agent a report path its worktree cannot share", async (
     return `Report: ${path}\nThoroughness: scoped\n\nContext`;
   };
 
-  const absolute = `${process.cwd()}/.ai/reports/x.md`;
+  const absolute = `${checkout}/.ai/reports/x.md`;
 
   for (const path of [absolute, ".ai/reports/../x.md"]) {
     await expect(
-      guard(process.cwd(), "analyser", brief(path), "worktree"),
+      guard(checkout, "analyser", brief(path), "worktree"),
     ).resolves.toEqual(denial("as `Report: .ai/reports/<name>.md`"));
   }
 
   await expect(
-    guard(process.cwd(), "analyser", brief(".ai/reports/x.md"), "worktree"),
+    guard(checkout, "analyser", brief(".ai/reports/x.md"), "worktree"),
   ).resolves.toBeUndefined();
 
   await expect(
-    guard(process.cwd(), "analyser", brief(absolute)),
+    guard(checkout, "analyser", brief(absolute)),
   ).resolves.toBeUndefined();
 });
 
@@ -275,11 +276,7 @@ test("denies a brief whose issue cannot be read, naming the registered repositor
     .mockRejectedValueOnce(new Error("token missing"));
 
   await expect(
-    guard(
-      process.cwd(),
-      "worker",
-      "Issue: o/r#1\nThoroughness: scoped\nContext",
-    ),
+    guard(checkout, "worker", "Issue: o/r#1\nThoroughness: scoped\nContext"),
   ).resolves.toEqual(
     denial(
       /o\/r#1 could not be checked for a worker: Not Found; `o\/r` is not a registered repository: /,
@@ -287,49 +284,32 @@ test("denies a brief whose issue cannot be read, naming the registered repositor
   );
 
   await expect(
-    guard(
-      process.cwd(),
-      "worker",
-      "Issue: o/r#1\nThoroughness: scoped\nContext",
-    ),
+    guard(checkout, "worker", "Issue: o/r#1\nThoroughness: scoped\nContext"),
   ).resolves.toEqual(denial("token missing"));
 });
 
-async function installed(
-  github = "{}",
+function installed(
+  github = "",
+  host = "{}",
   files: Readonly<Record<string, string>> = {},
 ) {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"] }, github: ${github} };`,
+  const project = createCheckout("acme/consumer", {
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], github: { repository: "acme/consumer", ${github} }, host: ${host} };`,
     ...files,
   });
 
-  const config = await loadConfig(project.root);
-
-  return {
-    project,
-    filesystem: config.context.filesystem,
-  };
+  return project;
 }
 
 test("passes the checkouts the project links with the local one", async () => {
-  const checkout = createCheckout("acme/tool");
+  const linked = createCheckout("acme/tool");
 
-  const {
-    project,
-    filesystem,
-  } = await installed('{ repositories: { tool: "acme/tool" } }', {
-    ".config/engrenage/links.json": JSON.stringify({
-      tool: {
-        package: "tool",
-        directory: checkout.root,
-        installed: "../.pnpm/tool",
-      },
-    }),
-  });
-
-  await filesystem.flush();
+  const project = installed(
+    'repositories: { tool: "acme/tool" }',
+    `{ listLinkedCheckouts: async () => (${JSON.stringify({
+      tool: { directory: linked.root },
+    })}) }`,
+  );
 
   await guard(
     project.root,
@@ -339,24 +319,19 @@ test("passes the checkouts the project links with the local one", async () => {
 
   expect(checkIssue).toHaveBeenCalledWith(expect.anything(), 1, "worker", {
     dispatch: true,
-    checkouts: [
-      {
-        repository: "acme/tool",
-        root: checkout.root,
+    checkouts: ["acme/consumer", "acme/tool"].map((repository, index) => {
+      return {
+        repository,
+        root: [project.root, linked.root][index],
         ref: "HEAD",
         listCommits: expect.any(Function),
-      },
-    ],
+      };
+    }),
   });
 });
 
 test("checks each form of an issue the brief names", async () => {
-  const {
-    project,
-    filesystem,
-  } = await installed('{ repositories: { tool: "acme/tool" } }');
-
-  await filesystem.flush();
+  const project = installed('repositories: { tool: "acme/tool" }');
 
   await expect(
     guard(
@@ -381,12 +356,10 @@ test("checks each form of an issue the brief names", async () => {
 });
 
 test("checks a first-line draft of the checkout, denying its findings or another path", async () => {
-  const { project, filesystem } = await installed("{}", {
+  const project = installed("", "{}", {
     ".config/metalbrain/github.json": '{"repositories":{},"organizations":{}}',
     ".ai/issues/new-x.draft.md": "## Compass\n\ng\n",
   });
-
-  await filesystem.flush();
 
   for (const draft of [
     project.resolve(".ai/issues/new-x.draft.md"),

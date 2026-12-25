@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
-import { syncAgentFiles } from "@auaust/engrenage/metalbrain";
+import { syncAgents } from "@auaust/engrenage/metalbrain";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -40,7 +40,7 @@ function createProject(
 async function sync(root: string) {
   const config = await loadConfig(root);
 
-  await syncAgentFiles(config);
+  await syncAgents(config);
 
   await syncClaudeSettings(config);
 

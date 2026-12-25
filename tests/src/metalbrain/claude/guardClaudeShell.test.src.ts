@@ -1,14 +1,19 @@
 import { expect, test, vi } from "vitest";
 
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { BinaryTrapFinder } from "#metalbrain/runtimes";
 
-const { claudeHost } = createEngrenageHosts();
+const { claudeHost } = createOwnHosts(createTestReporter);
 
 function guard(command: string, host = claudeHost) {
   return guardToolUse(host, {
-    cwd: process.cwd(),
+    cwd: createTemporaryProject({
+      ".git/HEAD": "",
+      ".config/metalbrain.mjs": "export default {};",
+    }).root,
     tool_name: "Bash",
     tool_input: { command },
   });
@@ -23,12 +28,6 @@ function createSkiffTrap() {
 }
 
 test.each([
-  ["eslint:fix without files", "pnpm engrenage eslint:fix", "whole project"],
-  [
-    "eslint:fix with flags only",
-    "cd x && pnpm exec engrenage eslint:fix --cache",
-    "whole project",
-  ],
   ["npx", "npx prettier x.md", "pnpm exec <bin>"],
   ["npm", "cd x;npm run build", "pnpm <script>"],
   ["sed", "/usr/bin/sed -i 's/a/b/' x.md", "suffix"],
@@ -45,12 +44,6 @@ test.each([
     decision: "deny",
     reason: expect.stringContaining(fix),
   });
-});
-
-test("passes eslint:fix with files", async () => {
-  await expect(
-    guard("pnpm engrenage eslint:fix src/a.ts"),
-  ).resolves.toBeUndefined();
 });
 
 test("denies a trap its host states for its own program", async () => {

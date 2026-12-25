@@ -2,19 +2,21 @@ import { describe, expect, test } from "vitest";
 
 import { guardGithub } from "#metalbrain/claude/checks/operations/guardGithub.ts";
 import { guardToolUse } from "#metalbrain/claude/checks/operations/guardToolUse.ts";
-import { createEngrenageHosts } from "#tests/helpers/createEngrenageHosts.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createCheckout } from "#tests/helpers/createCheckout.ts";
+import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
-const { claudeHost } = createEngrenageHosts();
+const { claudeHost } = createOwnHosts(createTestReporter);
 
 test("loads the config of the project holding a shell inside a dependency", async () => {
   const dependency = "node_modules/.pnpm/x/node_modules/@auaust/engrenage";
 
   const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": "export default {};",
+    ".git/HEAD": "",
+    ".config/metalbrain.mjs": "export default {};",
     [`${dependency}/package.json`]: '{"type":"module"}',
-    [`${dependency}/engrenage.config.ts`]: "export default { unknown: true };",
+    [`${dependency}/.config/metalbrain.mjs`]: "export default { unknown: true };",
   });
 
   const verdict = await guardGithub(claudeHost, {
@@ -30,8 +32,8 @@ test("loads the config of the project holding a shell inside a dependency", asyn
 
 test("routes `gh api` issue reads to the issue gate", async () => {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": "export default {};",
+    ".git/HEAD": "",
+    ".config/metalbrain.mjs": "export default {};",
   });
 
   const verdict = await guardToolUse(claudeHost, {
@@ -52,9 +54,8 @@ describe("a bypassed comment edit by id through `gh api`", () => {
   };
 
   function guard(body: string) {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default { agents: { wordCaps: { mode: 'deny' } } };",
+    const project = createCheckout("acme/site", {
+      ".config/metalbrain.mjs": "export default { wordCaps: { mode: 'deny' } };",
       "long.md": words(200),
       "short.md": words(20),
     });

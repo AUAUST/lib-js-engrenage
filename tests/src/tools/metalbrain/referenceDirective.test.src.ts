@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { loadInstructionInputs } from "#metalbrain/commands";
-import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
+import { addAgentSkills } from "#metalbrain/runtimes";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";

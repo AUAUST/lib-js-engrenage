@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { loadLoadPlans } from "#metalbrain/commands";
-import { countLoadWords } from "#metalbrain/instructions/utils/countLoadWords.ts";
+import { countLoadWords } from "#metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

@@ -359,7 +359,7 @@ entries:
   - id: BL-09cb2f
     title: Sync overwrites project text added to a skill supporting file or a main session shared file it installs
     sites:
-      - src/tools/metalbrain/setup/syncAgentFiles.ts
+      - src/tools/metalbrain/operations/writeSyncedFiles.ts
     why: It writes the whole file where SKILL.md, rules and agents get only their block and frontmatter synced
     want: Text outside the block survives
     created: 2026-12-23T10:57:31Z

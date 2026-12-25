@@ -3,39 +3,31 @@ import { entries, keys } from "@auaust/toolkit/object";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 /**
- * A temporary project whose extension contributes instruction entries, shipping
- * the given bodies, each by its path without `.md`.
+ * A temporary project whose own config lists a package stating instruction
+ * entries, shipping the given bodies, each by its path without `.md`.
  */
 export function createInstructionProject({
   instructions,
   bodies,
   files = {},
-  preferred = "claude",
-  contributes = "",
 }: {
   instructions: readonly object[];
   bodies: Record<string, string>;
   files?: Record<string, string>;
-  preferred?: string;
-  contributes?: string;
 }) {
   const contributed = instructions.map((entry) => {
     return { category: "fixture", ...entry };
   });
 
   return createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": [
-      "export default {",
-      `  agents: { preferred: ["${preferred}"] },`,
-      `  extensions: [{ name: "fixture", root: new URL("./node_modules/@fixtures/instructions/", import.meta.url), contributes: { "agents.instructions": ${JSON.stringify(contributed)}, ${contributes} } }],`,
-      "};",
-    ].join("\n"),
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/instructions"] };',
     "AGENTS.md": "Instructions\n",
     "node_modules/@fixtures/instructions/package.json": JSON.stringify({
       name: "@fixtures/instructions",
-      exports: Object.fromEntries(
-        ["skills", "agents"]
+      type: "module",
+      exports: Object.fromEntries([
+        ["./agents", "./agents.js"],
+        ...["skills", "agents"]
           .filter((kind) => {
             return keys(bodies).some((name) => name.startsWith(`${kind}/`));
           })
@@ -44,8 +36,9 @@ export function createInstructionProject({
 
             return [pattern, pattern];
           }),
-      ),
+      ]),
     }),
+    "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify({ instructions: contributed })};`,
     ...Object.fromEntries(
       entries(bodies).map(([name, body]) => {
         return [

@@ -2,13 +2,11 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
+import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createReferenceFiller } from "#metalbrain/runtimes/operations/createReferenceFiller.ts";
 import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 type Project = ReturnType<typeof createInstructionProject>;
 
@@ -30,22 +28,19 @@ function block(reference: string, body: string) {
 }
 
 async function sync(project: Project) {
-  const config = await loadConfig(project.root);
+  const source = await loadOwnSource(project.root);
 
-  await syncAgentFiles(config);
+  await writeAgentFiles(source, { parts: ["instructions"] });
 
-  await config.context.filesystem.flush();
+  await source.filesystem.flush();
 }
 
 async function addGuide(project: Project) {
-  const config = await loadConfig(project.root);
+  const source = await loadOwnSource(project.root);
 
-  await addAgentSkills(
-    await loadInstructionInputs(createProjectSource(config)),
-    ["guide"],
-  );
+  await addAgentSkills(await loadInstructionInputs(source), ["guide"]);
 
-  await config.context.filesystem.flush();
+  await source.filesystem.flush();
 }
 
 describe("agent entries", () => {
@@ -68,13 +63,16 @@ describe("agent entries", () => {
       expect(content).toContain(block("agents/helper", "# Helper"));
     }
 
-    expect(
-      await fillReferenceBlock({
-        args: ["@fixtures/instructions/metalbrain/agents/helper.md"],
-        file: ".claude/agents/aide.md",
-        config: await loadConfig(project.root),
-      }),
-    ).toContain("# Helper");
+    const fill = createReferenceFiller(
+      await loadInstructionInputs(await loadOwnSource(project.root)),
+    );
+
+    await expect(
+      fill(
+        ["@fixtures/instructions/metalbrain/agents/helper.md"],
+        ".claude/agents/aide.md",
+      ),
+    ).resolves.toMatchObject({ body: expect.stringContaining("# Helper") });
 
     await sync(project);
 
@@ -143,20 +141,5 @@ describe("agent entries", () => {
 
     expect(moved).toContain("name: helper");
     expect(moved).toContain("extra: kept");
-  });
-
-  test("a contributed runtime writes its own agent frontmatter", async () => {
-    const project = createInstructionProject({
-      preferred: "fixture",
-      contributes: `"agents.runtimes": [{ name: "fixture", agents: ".fixture/agents", frontmatter: { load: async () => ({ skill: ({ name }) => ({ keys: ["name"], values: { name } }), agent: ({ name }) => ({ keys: ["id"], values: { id: name } }) }) } }]`,
-      instructions: [agent("helper")],
-      bodies: { "agents/helper": "# Helper\n" },
-    });
-
-    await sync(project);
-
-    expect(project.read(".fixture/agents/helper.md")).toBe(
-      `---\nid: helper\n---\n\n${block("agents/helper", "# Helper")}`,
-    );
   });
 });
