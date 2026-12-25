@@ -1,4 +1,5 @@
 export {
+  checkAgentFiles,
   checkProjectAgents,
   createAgentCommitLister,
   createBriefHost,
@@ -11,6 +12,7 @@ export {
   isProjectFile,
   listGeneratedRules,
   loadFragmentRenderer,
+  loadHostedSource,
   loadInstructionInputs,
   loadInstructionRegistry,
   loadIssueCheckouts,
@@ -21,9 +23,12 @@ export {
   locateInstruction,
   resolveRecordWriteOptions,
   writeAgentFiles,
-  writeSettings,
 } from "#metalbrain/commands";
 export type {
+  AgentFileCheck,
+  AgentFileFailure,
+  AgentFilePart,
+  AgentFileReport,
   CommandHost,
   CommandProject,
   InstructionInputs,

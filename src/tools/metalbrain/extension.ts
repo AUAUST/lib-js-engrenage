@@ -175,10 +175,10 @@ export default {
         stage: "check",
         async load() {
           const {
-            checkRecords,
-          } = await import("#tools/metalbrain/setup/checkRecords.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkRecords;
+          return createAgentFileCheck("records");
         },
       },
       {
@@ -187,10 +187,10 @@ export default {
         reads: ["agents.instructions"],
         async load() {
           const {
-            checkTableCells,
-          } = await import("#tools/metalbrain/setup/checkTableCells.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkTableCells;
+          return createAgentFileCheck("table-cells");
         },
       },
       {
@@ -199,10 +199,10 @@ export default {
         reads: ["agents.instructions"],
         async load() {
           const {
-            checkFragmentFiles,
-          } = await import("#tools/metalbrain/setup/checkFragmentFiles.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkFragmentFiles;
+          return createAgentFileCheck("fragment-files");
         },
       },
       {
@@ -211,10 +211,10 @@ export default {
         reads: ["agents.instructions"],
         async load() {
           const {
-            checkCitations,
-          } = await import("#tools/metalbrain/setup/checkCitations.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkCitations;
+          return createAgentFileCheck("citations");
         },
       },
       {
@@ -222,10 +222,10 @@ export default {
         stage: "check",
         async load() {
           const {
-            checkReadings,
-          } = await import("#tools/metalbrain/setup/checkReadings.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkReadings;
+          return createAgentFileCheck("readings");
         },
       },
       {
@@ -234,10 +234,10 @@ export default {
         reads: ["agents.instructions"],
         async load() {
           const {
-            checkWordCaps,
-          } = await import("#tools/metalbrain/setup/checkWordCaps.ts");
+            createAgentFileCheck,
+          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
 
-          return checkWordCaps;
+          return createAgentFileCheck("word-caps");
         },
       },
     ],
@@ -245,28 +245,10 @@ export default {
       {
         async load() {
           const {
-            reportSyncedAgentChecks,
-          } = await import("#tools/metalbrain/operations/reportSyncedAgentChecks.ts");
+            reportSyncedAgentFiles,
+          } = await import("#tools/metalbrain/operations/reportSyncedAgentFiles.ts");
 
-          return reportSyncedAgentChecks;
-        },
-      },
-      {
-        async load() {
-          const {
-            reportMissingExtensionRules,
-          } = await import("#tools/metalbrain/operations/reportMissingExtensionRules.ts");
-
-          return reportMissingExtensionRules;
-        },
-      },
-      {
-        async load() {
-          const {
-            reportMissingCompass,
-          } = await import("#tools/metalbrain/operations/reportMissingCompass.ts");
-
-          return reportMissingCompass;
+          return reportSyncedAgentFiles;
         },
       },
     ],

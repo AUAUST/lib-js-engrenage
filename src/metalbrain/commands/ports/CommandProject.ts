@@ -1,5 +1,6 @@
 import type { ReferenceContext } from "#foundation/references";
 import type {
+  AgentFileFailure,
   InstructionInputs,
   SourceOption,
 } from "#metalbrain/commands/types";
@@ -102,6 +103,11 @@ export interface CommandProject extends BriefHost {
    * harness settings when they are missing.
    */
   writeAgentFiles(options: { readonly settings: boolean }): Promise<void>;
+  /**
+   * Checks the agent files as staged, answering each check that failed, and
+   * reports what needs no failure.
+   */
+  checkAgentFiles(): Promise<readonly AgentFileFailure[]>;
   /**
    * Renders the instruction files from their sources, writing those it changes.
    */

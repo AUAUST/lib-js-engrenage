@@ -1,6 +1,7 @@
 // @barrel adapters
 export { createAgentCommitLister } from "#metalbrain/commands/adapters/createAgentCommitLister.ts";
 export { createBriefHost } from "#metalbrain/commands/adapters/createBriefHost.ts";
+export { createCheckedSource } from "#metalbrain/commands/adapters/createCheckedSource.ts";
 export { createCitationPolicy } from "#metalbrain/commands/adapters/createCitationPolicy.ts";
 export { createClaudeHost } from "#metalbrain/commands/adapters/createClaudeHost.ts";
 export { createClaudeProject } from "#metalbrain/commands/adapters/createClaudeProject.ts";
@@ -10,9 +11,11 @@ export { createConfigProvider } from "#metalbrain/commands/adapters/createConfig
 export { createConfigSource } from "#metalbrain/commands/adapters/createConfigSource.ts";
 export { createDraftSettler } from "#metalbrain/commands/adapters/createDraftSettler.ts";
 export { createProjectGitReader } from "#metalbrain/commands/adapters/createProjectGitReader.ts";
+export { loadHostedSource } from "#metalbrain/commands/adapters/loadHostedSource.ts";
 // @end
 
 // @barrel operations
+export { checkAgentFiles } from "#metalbrain/commands/operations/checkAgentFiles.ts";
 export { checkProjectAgents } from "#metalbrain/commands/operations/checkProjectAgents.ts";
 export { createReferenceContext } from "#metalbrain/commands/operations/createReferenceContext.ts";
 export { dispatchAgent } from "#metalbrain/commands/operations/dispatchAgent.ts";
@@ -31,6 +34,7 @@ export { loadPlanningHost } from "#metalbrain/commands/operations/loadPlanningHo
 export { loadWorkspace } from "#metalbrain/commands/operations/loadWorkspace.ts";
 export { locateInstruction } from "#metalbrain/commands/operations/locateInstruction.ts";
 export { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
+export { reportAgentFiles } from "#metalbrain/commands/operations/reportAgentFiles.ts";
 export { resolveRecordWriteOptions } from "#metalbrain/commands/operations/resolveRecordWriteOptions.ts";
 export { writeAgentFiles } from "#metalbrain/commands/operations/writeAgentFiles.ts";
 export { writeInstructionFiles } from "#metalbrain/commands/operations/writeInstructionFiles.ts";

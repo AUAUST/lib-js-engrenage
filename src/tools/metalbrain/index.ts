@@ -4,19 +4,12 @@ export {
 } from "#tools/metalbrain/claude";
 
 // @barrel setup
-export { checkCitations } from "#tools/metalbrain/setup/checkCitations.ts";
-export { checkFragmentFiles } from "#tools/metalbrain/setup/checkFragmentFiles.ts";
-export { checkReadings } from "#tools/metalbrain/setup/checkReadings.ts";
-export { checkRecords } from "#tools/metalbrain/setup/checkRecords.ts";
-export { checkTableCells } from "#tools/metalbrain/setup/checkTableCells.ts";
-export { checkWordCaps } from "#tools/metalbrain/setup/checkWordCaps.ts";
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
 export { createAgentsStep } from "#tools/metalbrain/setup/createAgentsStep.ts";
 export { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
 export { createPreferredAgentsStep } from "#tools/metalbrain/setup/createPreferredAgentsStep.ts";
 export { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
 export { syncAgents } from "#tools/metalbrain/setup/syncAgents.ts";
-export { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules.ts";
 // @end
 
 // @barrel config/sections
@@ -24,12 +17,14 @@ export { agentsSection } from "#tools/metalbrain/config/sections/agentsSection.t
 // @end
 
 // @barrel adapters
+export { createAgentFileCheck } from "#tools/metalbrain/adapters/createAgentFileCheck.ts";
 export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFixFinder.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { lintPlugin } from "#tools/metalbrain/adapters/lintPlugin.ts";
+export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
 
 // @barrel operations
@@ -43,10 +38,7 @@ export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerat
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
-export { reportAgentChecks } from "#tools/metalbrain/operations/reportAgentChecks.ts";
-export { reportMissingCompass } from "#tools/metalbrain/operations/reportMissingCompass.ts";
-export { reportMissingExtensionRules } from "#tools/metalbrain/operations/reportMissingExtensionRules.ts";
-export { reportSyncedAgentChecks } from "#tools/metalbrain/operations/reportSyncedAgentChecks.ts";
+export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 // @end
 

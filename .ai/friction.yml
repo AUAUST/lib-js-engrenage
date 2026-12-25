@@ -309,6 +309,8 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-24T23:09:52Z, note: "hashTrees.test.src.ts failed the commit gate at load 19-24 once, then passed alone and on retry"}
   - {id: FR-9bc30a, at: 2026-12-24T23:15:26Z, note: "batiment structure.test.src timed out the commit gate at load 25, passed alone in 3.5 s"}
   - {id: FR-610558, at: 2026-12-24T23:42:39Z, note: unquoted --include glob in zsh}
+  - {id: FR-4c68c6, at: 2026-12-24T23:48:41Z, note: gh issue view refused by hook}
+  - {id: FR-117305, at: 2026-12-24T23:48:42Z, note: cd in a Bash call moves the session directory}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2630,3 +2632,13 @@ entries:
     tried: running metalbrain sync in a temporary project holding a rule reference
     stopped: blocks stayed unfilled until linkPackage put the package in node_modules
     created: 2026-12-24T23:42:33Z
+  - id: FR-de60a7
+    subject: diff -r follows package symlinks
+    tried: comparing synced fixture trees holding a linked engrenage
+    stopped: endless recursion through node_modules; excluded it
+    created: 2026-12-25T00:04:43Z
+  - id: FR-d40842
+    subject: fixture with an empty .git/HEAD
+    tried: git init in it for engrenage sync
+    stopped: git keeps the empty HEAD and refuses the repository; wrote a valid HEAD
+    created: 2026-12-25T00:04:46Z

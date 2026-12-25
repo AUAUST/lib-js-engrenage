@@ -163,6 +163,7 @@ export const boundaries: readonly {
       "#metalbrain/git",
       "#metalbrain/hooks",
       "#metalbrain/instructions",
+      "#metalbrain/kinds",
       "#metalbrain/planning",
       "#metalbrain/records",
       "#metalbrain/runtimes",

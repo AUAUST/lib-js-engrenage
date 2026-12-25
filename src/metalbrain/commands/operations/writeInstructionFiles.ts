@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { listGeneratedRules } from "#metalbrain/commands/operations/listGeneratedRules.ts";
 import { loadInstructionInputs } from "#metalbrain/commands/operations/loadInstructionInputs.ts";
 import {
@@ -7,22 +9,16 @@ import {
   writeGeneratedRules,
 } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
+import type {
+  AgentFilePart,
+  InstructionInputs,
+} from "#metalbrain/commands/types";
 
-/**
- * Stages the instruction files `source`'s project calls for: its generated rules,
- * its installed skills, agents and rules, then their `@reference` blocks. Stages
- * nothing without a preferred agent.
- */
-export async function writeInstructionFiles(
+async function writeRules(
   source: ProjectSource,
+  inputs: InstructionInputs,
 ): Promise<void> {
-  if (!hasPreferredAgents(await source.loadAgents())) {
-    return;
-  }
-
-  const { filesystem, reporter, host } = source;
-
-  const inputs = await loadInstructionInputs(source);
+  const { filesystem, host } = source;
 
   const generators = (await host.listRuleGenerators?.()) ?? [];
 
@@ -44,13 +40,37 @@ export async function writeInstructionFiles(
       return [...rules.keys()];
     },
   });
+}
 
-  await updateInstructionFiles(inputs);
+/**
+ * Stages the `parts` that are instruction files in `source`'s project: its
+ * generated rules, its installed skills, agents and rules, then their `@reference`
+ * blocks. Stages nothing without a preferred agent.
+ */
+export async function writeInstructionFiles(
+  source: ProjectSource,
+  parts: readonly AgentFilePart[],
+): Promise<void> {
+  if (!hasPreferredAgents(await source.loadAgents())) {
+    return;
+  }
 
-  await fillReferenceBlocks({
-    ...inputs,
-    warn(message) {
-      reporter.warn(message);
-    },
-  });
+  const inputs = await loadInstructionInputs(source);
+
+  if (includes(parts, "generated-rules")) {
+    await writeRules(source, inputs);
+  }
+
+  if (includes(parts, "instructions")) {
+    await updateInstructionFiles(inputs);
+  }
+
+  if (includes(parts, "references")) {
+    await fillReferenceBlocks({
+      ...inputs,
+      warn(message) {
+        source.reporter.warn(message);
+      },
+    });
+  }
 }

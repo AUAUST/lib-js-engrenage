@@ -1,9 +1,5 @@
-import { loadInstructionInputs } from "#metalbrain/commands";
-import {
-  hasPreferredAgents,
-  updateInstructionFiles,
-} from "#metalbrain/runtimes";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { writeAgentFiles } from "#metalbrain/commands";
+import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -12,9 +8,7 @@ import type { LoadedConfig } from "#project/config";
  * `blocks` target fills their `@reference` blocks.
  */
 export async function syncAgentFiles(config: LoadedConfig): Promise<void> {
-  const inputs = await loadInstructionInputs(createProjectSource(config));
-
-  if (hasPreferredAgents(inputs.agents)) {
-    await updateInstructionFiles(inputs);
-  }
+  await writeAgentFiles(await loadSyncSource(config), {
+    parts: ["instructions"],
+  });
 }

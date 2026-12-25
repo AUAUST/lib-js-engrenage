@@ -12,7 +12,7 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { syncGeneratedRules } from "#tools/metalbrain";
+import { syncAgents } from "#tools/metalbrain";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { Resolver } from "#foundation/options";
@@ -54,7 +54,7 @@ function createConfig({
 async function describePlanning(config: ReturnType<typeof createConfig>) {
   const resources = await config.resolve("resources");
 
-  await syncGeneratedRules(config);
+  await syncAgents(config);
 
   const instructions = await loadInstructionRegistry(
     createProjectSource(config),

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 
 import { createBriefHost } from "#metalbrain/commands/adapters/createBriefHost.ts";
+import { agentFileParts } from "#metalbrain/commands/constants";
 import { statsDirectory } from "#metalbrain/hooks/constants";
 import type { CommandProject, ProjectSource } from "#metalbrain/commands/ports";
 
@@ -85,12 +86,19 @@ export function createCommandProject(source: ProjectSource): CommandProject {
 
       await writeAgentFiles(source, options);
     },
+    async checkAgentFiles() {
+      const {
+        checkAgentFiles,
+      } = await import("#metalbrain/commands/operations/checkAgentFiles.ts");
+
+      return checkAgentFiles(source);
+    },
     async renderInstructions() {
       const {
         writeInstructionFiles,
       } = await import("#metalbrain/commands/operations/writeInstructionFiles.ts");
 
-      await writeInstructionFiles(source);
+      await writeInstructionFiles(source, agentFileParts);
 
       await source.settleWrites();
     },

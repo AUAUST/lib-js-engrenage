@@ -39,3 +39,39 @@ export const claudeFeature = "@auaust/metalbrain/claude";
  * Name `@extension` blocks know planning by, while `github.planning` is on.
  */
 export const planningFeature = "@auaust/metalbrain/planning";
+
+/**
+ * The parts of the agent files metalbrain's sync writes, in the order it does.
+ */
+export const agentFileParts = freeze([
+  "generated-rules",
+  "instructions",
+  "references",
+  "settings",
+] as const);
+
+/**
+ * The checks metalbrain's sync runs on the agent files, in the order it does.
+ */
+export const agentFileChecks = freeze([
+  "records",
+  "table-cells",
+  "fragment-files",
+  "citations",
+  "readings",
+  "word-caps",
+] as const);
+
+/**
+ * What metalbrain's sync reports without failing, in the order it does.
+ */
+export const agentFileReports = freeze([
+  "integration",
+  "missing-rules",
+  "missing-compass",
+] as const);
+
+/**
+ * Command installing a default agent rule, given its name.
+ */
+export const addRuleCommand = "pnpm metalbrain agents rules add";

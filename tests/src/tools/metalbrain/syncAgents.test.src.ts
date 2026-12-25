@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { syncGeneratedRules } from "#tools/metalbrain";
+import { syncAgents } from "#tools/metalbrain";
 
 test("writes the directory description an extension contributes as given", async () => {
   const text = "# Design\n\nUse the tokens.";
@@ -26,7 +26,7 @@ test("writes the directory description an extension contributes as given", async
     reporter: createTestReporter(),
   });
 
-  await syncGeneratedRules(config);
+  await syncAgents(config);
 
   await expect(
     config.context.filesystem.read(".claude/rules/design/tokens.md"),

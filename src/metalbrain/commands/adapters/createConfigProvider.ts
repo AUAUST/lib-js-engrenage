@@ -49,21 +49,11 @@ export function createConfigProvider({
     config: MetalbrainConfig,
     reporter = getReporter(),
   ): Promise<ProjectSource> {
-    await config.validate();
+    const {
+      createCheckedSource,
+    } = await import("#metalbrain/commands/adapters/createCheckedSource.ts");
 
-    const [{ createConfigSource }, host] = await Promise.all([
-      import("#metalbrain/commands/adapters/createConfigSource.ts"),
-      config.loadHost(),
-    ]);
-
-    const source = await createConfigSource(config, {
-      host,
-      reporter,
-    });
-
-    await Promise.all([source.loadAgents(), source.loadContributions()]);
-
-    return source;
+    return createCheckedSource(config, { reporter });
   }
 
   const loadSource = cacheAsync((config: MetalbrainConfig) => {

@@ -31,7 +31,7 @@ entries:
     sites:
       - src/metalbrain/planning/issues/reads/factories/createIssueCache.ts
       - src/metalbrain/planning/issues/drafts/utils/renderDraft.ts
-      - src/tools/metalbrain/setup/syncGeneratedRules.ts
+      - src/metalbrain/commands/operations/writeInstructionFiles.ts
       - src/metalbrain/instructions/operations/syncFrontmatter.ts
       - src/metalbrain/instructions/utils/createInstructionFile.ts
     want: foundation/markdown renders a frontmatter document, the counterpart of splitFrontmatter

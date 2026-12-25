@@ -1,5 +1,5 @@
-import { writeSettings } from "#metalbrain/commands";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { writeAgentFiles } from "#metalbrain/commands";
+import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -20,5 +20,8 @@ export async function syncClaudeSettings(
     settings?: boolean;
   } = {},
 ) {
-  await writeSettings(createProjectSource(loaded), { create: settings });
+  await writeAgentFiles(await loadSyncSource(loaded), {
+    parts: ["settings"],
+    settings,
+  });
 }

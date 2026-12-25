@@ -117,11 +117,6 @@ export const engrenageInstructions = freeze([
   },
 ] as const satisfies readonly InstructionEntry[]);
 
-/**
- * Command installing a default agent rule, given its name.
- */
-export const addRuleCommand = "pnpm metalbrain agents rules add";
-
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
 export {
   markdownBlocks,

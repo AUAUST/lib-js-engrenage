@@ -7,13 +7,14 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { runGit } from "#tests/helpers/runGit.ts";
 
 const rule = ".claude/rules/debt.md";
 const generated = ".claude/rules/hosted.md";
 const settings = ".claude/settings.json";
 const reference = "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->";
 
-function createProject(preferred: string) {
+function createProject(preferred: string, files: Record<string, string> = {}) {
   const project = createTemporaryProject({
     ".git/HEAD": "",
     "AGENTS.md": "# Agents\n",
@@ -34,6 +35,7 @@ function createProject(preferred: string) {
   },
 };
 `,
+    ...files,
   });
 
   linkPackage(
@@ -90,6 +92,25 @@ test(
 );
 
 test(
+  "sync runs every check on the staged files and fails on any violation, writing nothing with --check",
+  { timeout: binaryTimeout },
+  () => {
+    const project = createProject('["claude"]', {
+      "AGENTS.md": `# Agents\n\nSee \`.claude/rules/nowhere.md\`.\n\n| A |\n| - |\n| ${"word ".repeat(26)}|\n`,
+    });
+
+    for (const args of [["--check"], []]) {
+      const { status, output } = run(project.root, "sync", ...args);
+
+      expect(status, output).toBe(1);
+      expect(output).toContain("failed: table-cells");
+      expect(output).toContain("failed: citations");
+      expect(existsSync(project.resolve(generated))).toBe(args.length === 0);
+    }
+  },
+);
+
+test(
   "sync writes nothing without a preferred agent",
   { timeout: binaryTimeout },
   () => {
@@ -100,6 +121,32 @@ test(
     expect(status, output).toBe(0);
     expect(output).not.toMatch(/created|synced/u);
     expect(existsSync(project.resolve(settings))).toBe(false);
+  },
+);
+
+test(
+  "engrenage sync writes what metalbrain's own config states where the project has one",
+  { timeout: binaryTimeout },
+  () => {
+    const project = createProject('["claude"]', {
+      ".git/HEAD": "ref: refs/heads/main\n",
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": "export default {};",
+      "src/index.ts": "",
+    });
+
+    runGit(project.root, "init", "--quiet");
+
+    const { status, stdout, stderr } = spawnSync(
+      process.execPath,
+      [getExecutable(), "sync", "agents", "claude", "--claude-settings"],
+      { cwd: project.root, encoding: "utf-8" },
+    );
+
+    expect(status, stdout + stderr).toBe(0);
+    expect(project.read(generated)).toContain("example.");
+    expect(project.read(rule)).toContain(`${reference}\n\n# Debt markers`);
+    expect(project.read(settings)).toContain("Bash(denied *)");
   },
 );
 

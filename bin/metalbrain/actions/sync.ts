@@ -1,5 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 
+import { describeThrown } from "#foundation/thrown";
 import type { CommandHost } from "#metalbrain/commands";
 
 export default async function (
@@ -16,13 +17,23 @@ export default async function (
 
   await project.writeAgentFiles({ settings });
 
+  const failures = await project.checkAgentFiles();
+
+  const outdated = check && (await project.checkWrites());
+
   if (!check) {
-    return void (await project.settle());
+    await project.settle();
   }
 
-  if (await project.checkWrites()) {
+  const { reporter } = getRunContext();
+
+  for (const { check: name, error } of failures) {
+    reporter.error(`failed: ${name}\n${describeThrown(error)}`);
+  }
+
+  if (outdated || failures.length > 0) {
     process.exitCode = 1;
-  } else {
-    getRunContext().reporter.log("Every agent file is up to date.");
+  } else if (check) {
+    reporter.log("Every agent file is up to date.");
   }
 }

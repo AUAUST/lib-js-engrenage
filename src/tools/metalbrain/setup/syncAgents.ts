@@ -1,13 +1,13 @@
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
-import { syncGeneratedRules } from "#tools/metalbrain/setup/syncGeneratedRules.ts";
+import { writeAgentFiles } from "#metalbrain/commands";
+import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import type { LoadedConfig } from "#project/config";
 
 /**
  * Writes the rules and directory descriptions `agents.rules` generators return,
- * then syncs agent files through `syncAgentFiles`.
+ * then syncs agent files as `syncAgentFiles` does.
  */
 export async function syncAgents(config: LoadedConfig) {
-  await syncGeneratedRules(config);
-
-  await syncAgentFiles(config);
+  await writeAgentFiles(await loadSyncSource(config), {
+    parts: ["generated-rules", "instructions"],
+  });
 }

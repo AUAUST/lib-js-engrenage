@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { syncGeneratedRules } from "#tools/metalbrain";
+import { syncAgents } from "#tools/metalbrain";
 
 const sheet = ".claude/rules/planning-sheet.md";
 
@@ -114,7 +114,7 @@ describe("planning sheet", () => {
   test("renders every meaning and each registered repository's labels from the snapshot", async () => {
     const { config } = await createProject();
 
-    await syncGeneratedRules(config);
+    await syncAgents(config);
 
     const content = await config.context.filesystem.read(sheet);
 
@@ -150,7 +150,7 @@ describe("planning sheet", () => {
     project.write(".claude/rules/planning-sheet/old/stale.md", "Stale.\n");
     project.write(".claude/rules/handwritten.md", "Kept.\n");
 
-    await syncGeneratedRules(config);
+    await syncAgents(config);
 
     const { filesystem } = config.context;
 
@@ -172,7 +172,7 @@ describe("planning sheet", () => {
       },
     });
 
-    await expect(syncGeneratedRules(config)).rejects.toThrow(
+    await expect(syncAgents(config)).rejects.toThrow(
       'option meaning `drafting` maps to "Work in progress"',
     );
   });
@@ -208,7 +208,7 @@ describe("planning sheet", () => {
   test("warns and renders the nameless sheet without a snapshot", async () => {
     const { config, reporter } = await createProject({ withSnapshot: false });
 
-    await syncGeneratedRules(config);
+    await syncAgents(config);
 
     const content = await config.context.filesystem.read(sheet);
 

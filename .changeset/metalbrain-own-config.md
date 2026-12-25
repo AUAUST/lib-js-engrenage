@@ -9,7 +9,9 @@
 - Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere
 - Change `metalbrain` errors to name an option to set where the config in use states it
 - Add `createConfigProvider` to `future/metalbrain/commands`, finding the projects metalbrain's own config states
-- Add `metalbrain sync`, writing the agent files the project's config calls for, `--check` failing on outdated ones and `--settings` creating `.claude/settings.json`, with its writing step `writeAgentFiles` in `future/metalbrain/commands`
+- Add `metalbrain sync`, writing the agent files the project's config calls for, `--check` failing on outdated ones and `--settings` creating `.claude/settings.json`, then checking them, failing on any violation, and reporting what the project lacks
+- Add `writeAgentFiles`, `checkAgentFiles` and `loadHostedSource` to `future/metalbrain/commands`, the two steps of that sync for a host to call over its own staged files, and the source it calls them on
+- Change `engrenage sync` to write and check the agent files `.config/metalbrain.ts` states where the project has one, and to name the package of a generator writing outside its rules, no longer its extension
 - Add `host.listDeniedPermissions` to `.config/metalbrain.ts`, the permissions `.claude/settings.json` denies
 - Change `metalbrain agents hints` to run on either config, rendering the instruction files alone, without the reports and checks of `engrenage sync`
 - Add `selectPreferredAgents` to `future/metalbrain/runtimes`
@@ -22,3 +24,5 @@
   Migrate: state in each where the project sets the option, as messages say it.
 - Change! `resolveHookDirectory` to be exported by `future/metalbrain/hooks`, no longer by `future/metalbrain/runtimes`
   Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.
+- Change! `addRuleCommand` from `metalbrain/constants` to `future/metalbrain/commands/constants`
+  Migrate: import it from `@auaust/engrenage/future/metalbrain/commands/constants`.

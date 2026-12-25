@@ -5,7 +5,11 @@ import { filterMap } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
-import { createFilesystem, formatSyncResult } from "#foundation/filesystem";
+import {
+  createFilesystem,
+  formatSyncResult,
+  type Filesystem,
+} from "#foundation/filesystem";
 import { claudeAgentRuntime } from "#metalbrain/claude";
 import { planningFeature } from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
@@ -32,14 +36,19 @@ import type {
 
 /**
  * The project metalbrain's own `config` states, its writes staged until settled
- * and reported through `reporter`, `host` holding the answers its file gives.
+ * in `filesystem`, `host` holding the answers its file gives.
  */
 export async function createConfigSource(
   config: MetalbrainConfig,
   {
     host: given,
     reporter,
-  }: { readonly host: HostFunctions; readonly reporter: Reporter },
+    filesystem = createFilesystem(config.root),
+  }: {
+    readonly host: HostFunctions;
+    readonly reporter: Reporter;
+    readonly filesystem?: Filesystem;
+  },
 ): Promise<ProjectSource> {
   const {
     findGateBypass: _findGateBypass,
@@ -49,8 +58,6 @@ export async function createConfigSource(
   } = given;
 
   const { root, file: configFile } = config;
-
-  const filesystem = createFilesystem(root);
 
   const textPackage = await readTextPackage();
 
