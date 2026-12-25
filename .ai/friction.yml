@@ -334,6 +334,7 @@ taps:
   - {id: FR-5847b4, at: 2026-12-24T15:21:21Z, note: "analyser on funnelling: two calls refused on 2026-12-24"}
   - {id: FR-5847b4, at: 2026-12-25T06:13:30Z, note: echo separator starting with = in zsh}
   - {id: FR-5847b4, at: 2026-12-25T06:19:50Z, note: separator word refused twice in a shape session}
+  - {id: FR-990e2d, at: 2026-12-25T06:33:18Z, note: engrenage sync with a barrel missing a new export}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2705,8 +2706,3 @@ entries:
     tried: printed `==` as a separator between commands
     stopped: hook refused the whole command; reran it
     created: 2026-12-25T06:13:22Z
-  - id: FR-e22ca0
-    subject: engrenage sync with a barrel missing a new export
-    tried: pnpm engrenage sync after adding an operation another domain imports
-    stopped: sync loads the barrel before regenerating it; added the export line by hand
-    created: 2026-12-25T06:30:58Z
