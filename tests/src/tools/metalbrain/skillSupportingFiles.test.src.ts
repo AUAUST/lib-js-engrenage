@@ -101,7 +101,7 @@ describe("skill supporting files", () => {
       );
     }
 
-    const findings = await checkInstalledAgents(config);
+    const findings = await checkInstalledAgents(createProjectSource(config));
 
     expect(
       findings
@@ -146,7 +146,7 @@ describe("skill supporting files", () => {
       expect(project.read(file)).toContain("`.claude/skills/guide/mode.md`");
     }
 
-    const findings = await checkInstalledAgents(config);
+    const findings = await checkInstalledAgents(createProjectSource(config));
 
     expect(
       findings

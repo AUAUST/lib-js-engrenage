@@ -9,9 +9,8 @@ import { loadInstructionInputs } from "#metalbrain/commands";
 import { hookRoots } from "#metalbrain/commands/constants";
 import { metalbrainHook } from "#metalbrain/runtimes/constants";
 import { getInstructionTemplates } from "#metalbrain/runtimes/operations/getInstructionTemplates.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { createInstructionProject } from "#tests/helpers/createInstructionProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const thoroughnessHook = [
   {
@@ -30,24 +29,34 @@ const thoroughnessHook = [
 ];
 
 async function render(agent: object) {
-  const project = createInstructionProject({
-    instructions: [
-      {
-        kind: "agent",
-        name: "helper",
-        description: "Helper",
-        ...agent,
+  const project = createTemporaryProject({
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], extensions: ["@fixtures/instructions"] };',
+    "node_modules/@fixtures/instructions/package.json": JSON.stringify({
+      name: "@fixtures/instructions",
+      type: "module",
+      exports: {
+        "./agents": "./agents.js",
+        "./metalbrain/agents/*.md": "./metalbrain/agents/*.md",
       },
-    ],
-    bodies: {
-      "agents/helper": "# Helper\n",
-    },
+    }),
+    "node_modules/@fixtures/instructions/agents.js": `export default ${JSON.stringify(
+      {
+        instructions: [
+          {
+            kind: "agent",
+            name: "helper",
+            category: "fixture",
+            description: "Helper",
+            ...agent,
+          },
+        ],
+      },
+    )};`,
+    "node_modules/@fixtures/instructions/metalbrain/agents/helper.md": "# Helper\n",
   });
 
-  const config = await loadConfig(project.root);
-
   return getInstructionTemplates(
-    await loadInstructionInputs(createProjectSource(config)),
+    await loadInstructionInputs(await loadOwnSource(project.root)),
   );
 }
 

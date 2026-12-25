@@ -2,17 +2,15 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { isString } from "@auaust/toolkit";
 
-import { createCitationPolicy } from "#metalbrain/commands";
+import { createCitationPolicy, loadPlanningHost } from "#metalbrain/commands";
 import { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
 import { closeIssue } from "#metalbrain/planning/issues/writes/operations/closeIssue.ts";
 import { commentIssue } from "#metalbrain/planning/issues/writes/operations/commentIssue.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -212,12 +210,12 @@ async function createProject(files: Record<string, string> = {}) {
     "package.json": JSON.stringify({
       name: "@auaust/app",
       type: "module",
-      repository: "github:AUAUST/app",
     }),
+    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app" } };',
     ...files,
   });
 
-  return loadConfig(project.root);
+  return loadOwnSource(project.root);
 }
 
 function listWrites() {
@@ -225,23 +223,23 @@ function listWrites() {
 }
 
 test("comments and closing comments citing a report file are refused before any request", async () => {
-  const config = await createProject();
+  const source = await createProject();
 
-  const citations = createCitationPolicy(createProjectSource(config));
+  const citations = createCitationPolicy(source);
 
   const body = "See `.ai/reports/run.md`.";
 
   const refusal = "11: the comment cites `.ai/reports/run.md`,";
 
   await expect(
-    commentIssue(await loadPlanningHost(config), citations, "11", {
+    commentIssue(await loadPlanningHost(source), citations, "11", {
       body,
       edit: undefined,
     }),
   ).rejects.toThrow(refusal);
 
   await expect(
-    closeIssue(await loadPlanningHost(config), citations, "11", {
+    closeIssue(await loadPlanningHost(source), citations, "11", {
       reason: "completed",
       duplicateOf: undefined,
       comment: body,
@@ -253,13 +251,13 @@ test("comments and closing comments citing a report file are refused before any 
 
 describe("closeIssue", () => {
   test("closes as duplicate after its comment, then serves its copy and its cached parent's as closed with no request", async () => {
-    const config = await createProject();
+    const source = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
-    await readIssue(await loadPlanningHost(config), "11");
+    await readIssue(await loadPlanningHost(source), "11");
 
-    await closeIssue(await loadPlanningHost(config), citeAnything, "11", {
+    await closeIssue(await loadPlanningHost(source), citeAnything, "11", {
       reason: "duplicate",
       duplicateOf: "12",
       comment: "Duplicate of #12",
@@ -280,7 +278,7 @@ describe("closeIssue", () => {
 
     requests = [];
 
-    const closed = await readIssue(await loadPlanningHost(config), "11");
+    const closed = await readIssue(await loadPlanningHost(source), "11");
 
     expect([closed.issue.state, closed.issue.stateReason]).toEqual([
       "closed",
@@ -293,7 +291,7 @@ describe("closeIssue", () => {
     ]);
 
     expect(
-      (await readIssue(await loadPlanningHost(config), "10")).issue.subIssues,
+      (await readIssue(await loadPlanningHost(source), "10")).issue.subIssues,
     ).toEqual([
       {
         repository: "AUAUST/app",
@@ -307,12 +305,12 @@ describe("closeIssue", () => {
   });
 
   test("refuses an issue with a local draft, writing nothing", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/11.draft.md": "---\ntitle: Issue 11\n---\n",
     });
 
     await expect(
-      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
+      closeIssue(await loadPlanningHost(source), citeAnything, "11", {
         reason: "completed",
         duplicateOf: undefined,
         comment: undefined,
@@ -323,10 +321,10 @@ describe("closeIssue", () => {
   });
 
   test("refuses --duplicate-of without the duplicate reason, and the duplicate reason without it, before any request", async () => {
-    const config = await createProject();
+    const source = await createProject();
 
     await expect(
-      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
+      closeIssue(await loadPlanningHost(source), citeAnything, "11", {
         reason: "completed",
         duplicateOf: "12",
         comment: undefined,
@@ -334,7 +332,7 @@ describe("closeIssue", () => {
     ).rejects.toThrow("--duplicate-of takes the `duplicate` reason");
 
     await expect(
-      closeIssue(await loadPlanningHost(config), citeAnything, "11", {
+      closeIssue(await loadPlanningHost(source), citeAnything, "11", {
         reason: "duplicate",
         duplicateOf: undefined,
         comment: undefined,
@@ -347,12 +345,12 @@ describe("closeIssue", () => {
 
 describe("commentIssue", () => {
   test("replaces a comment of the issue, then serves the edited comment with no request", async () => {
-    const config = await createProject();
+    const source = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "11");
+    await readIssue(await loadPlanningHost(source), "11");
 
     expect(
-      await commentIssue(await loadPlanningHost(config), citeAnything, "11", {
+      await commentIssue(await loadPlanningHost(source), citeAnything, "11", {
         body: "edited",
         edit: 5,
       }),
@@ -366,7 +364,7 @@ describe("commentIssue", () => {
     requests = [];
 
     expect(
-      (await readIssue(await loadPlanningHost(config), "11")).comments.map(
+      (await readIssue(await loadPlanningHost(source), "11")).comments.map(
         ({ id, body }) => {
           return [id, body];
         },
@@ -377,12 +375,12 @@ describe("commentIssue", () => {
   });
 
   test("fails on a comment id another issue holds, writing nothing", async () => {
-    const config = await createProject();
+    const source = await createProject();
 
     findIssue(12).comments.push({ id: 9, body: "elsewhere" });
 
     await expect(
-      commentIssue(await loadPlanningHost(config), citeAnything, "11", {
+      commentIssue(await loadPlanningHost(source), citeAnything, "11", {
         body: "edited",
         edit: 9,
       }),
@@ -394,13 +392,13 @@ describe("commentIssue", () => {
   });
 
   test("posts a comment over the comment word cap with its notice", async () => {
-    const config = await createProject();
+    const source = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "11");
+    await readIssue(await loadPlanningHost(source), "11");
 
     const {
       warnings,
-    } = await commentIssue(await loadPlanningHost(config), citeAnything, "11", {
+    } = await commentIssue(await loadPlanningHost(source), citeAnything, "11", {
       body: "w ".repeat(151),
       edit: 5,
     });

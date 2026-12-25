@@ -1,9 +1,9 @@
 import { describe, expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { writeAgentFiles } from "#metalbrain/commands";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { syncAgents } from "#tools/metalbrain";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const sheet = ".claude/rules/planning-sheet.md";
 
@@ -82,16 +82,11 @@ async function createProject({
   withSnapshot?: boolean;
 } = {}) {
   const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      name: "@auaust/app",
-      type: "module",
-      repository: "github:AUAUST/app",
-    }),
-    "engrenage.config.ts": `export default ${JSON.stringify({
-      agents: {
-        preferred: ["claude"],
-      },
+    ".config/metalbrain.mjs": `export default ${JSON.stringify({
+      preferred: ["claude"],
       github: {
+        repository: "AUAUST/app",
+        planning: true,
         repositories: { toolkit: "AUAUST/lib-js-toolkit" },
         ...github,
       },
@@ -106,17 +101,17 @@ async function createProject({
   return {
     project,
     reporter,
-    config: await loadConfig(project.root, { reporter }),
+    source: await loadOwnSource(project.root, reporter),
   };
 }
 
 describe("planning sheet", () => {
   test("renders every meaning and each registered repository's labels from the snapshot", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
-    await syncAgents(config);
+    await writeAgentFiles(source);
 
-    const content = await config.context.filesystem.read(sheet);
+    const content = await source.filesystem.read(sheet);
 
     expect(content).toMatch(/^---\npaths:\n {2}- \.ai\/issues\/\*\*\n---\n/u);
 
@@ -145,14 +140,14 @@ describe("planning sheet", () => {
   });
 
   test("removes the stale rules below its own path and keeps the others", async () => {
-    const { project, config } = await createProject();
+    const { project, source } = await createProject();
 
     project.write(".claude/rules/planning-sheet/old/stale.md", "Stale.\n");
     project.write(".claude/rules/handwritten.md", "Kept.\n");
 
-    await syncAgents(config);
+    await writeAgentFiles(source);
 
-    const { filesystem } = config.context;
+    const { filesystem } = source;
 
     await expect(
       filesystem.read(".claude/rules/planning-sheet/old/stale.md"),
@@ -164,7 +159,7 @@ describe("planning sheet", () => {
   });
 
   test("fails on a mapped name missing from the snapshot, naming the meaning", async () => {
-    const { config } = await createProject({
+    const { source } = await createProject({
       github: {
         contract: {
           options: { drafting: "Work in progress" },
@@ -172,45 +167,17 @@ describe("planning sheet", () => {
       },
     });
 
-    await expect(syncAgents(config)).rejects.toThrow(
+    await expect(writeAgentFiles(source)).rejects.toThrow(
       'option meaning `drafting` maps to "Work in progress"',
     );
   });
 
-  test("loads the contract from `github.contract`", async () => {
-    const { config } = await createProject({
-      github: {
-        contract: {
-          types: { plan: "Roadmap" },
-        },
-      },
-    });
-
-    const { contract } = await config.resolve("github");
-
-    expect(contract.types.plan).toBe("Roadmap");
-  });
-
-  test("rejects `github.protocol` as an unknown key, without naming `contract`", async () => {
-    const { config } = await createProject({
-      github: {
-        protocol: {},
-      },
-    });
-
-    const failure = config.resolve("github");
-
-    await expect(failure).rejects.toThrow('Unknown key "protocol"');
-
-    await expect(failure).rejects.not.toThrow("contract");
-  });
-
   test("warns and renders the nameless sheet without a snapshot", async () => {
-    const { config, reporter } = await createProject({ withSnapshot: false });
+    const { source, reporter } = await createProject({ withSnapshot: false });
 
-    await syncAgents(config);
+    await writeAgentFiles(source);
 
-    const content = await config.context.filesystem.read(sheet);
+    const content = await source.filesystem.read(sheet);
 
     expect(reporter.messages).toContainEqual({
       level: "warn",

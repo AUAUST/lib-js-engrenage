@@ -2,11 +2,10 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { createClaudeChecks } from "#metalbrain/claude/checks";
 import { createClaudeHost, createCommandHost } from "#metalbrain/commands";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -17,11 +16,11 @@ async function createBareProvider() {
     "package.json": '{"type":"module"}',
     "AGENTS.md": "Instructions\n",
     "src/a.ts": "// @debt a flaw\n",
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], outputLimit: 10 }, github: { planning: false } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], outputLimit: 10 };',
   });
 
   const source = {
-    ...createProjectSource(await loadConfig(project.root)),
+    ...(await loadOwnSource(project.root)),
     host: {},
   };
 

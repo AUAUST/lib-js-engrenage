@@ -2,13 +2,12 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { loadPlanningHost } from "#metalbrain/commands";
 import { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts";
 import { readGithubSnapshot } from "#metalbrain/planning/issues/api/operations/readGithubSnapshot.ts";
-import { createProjectConfig } from "#project/config";
-import { settleChanges } from "#project/sync";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 
 const client = await createTestGithubClient();
@@ -95,26 +94,21 @@ const responses: Record<string, unknown> = {
   },
 };
 
-function createRegistry(github: Readonly<Record<string, unknown>> = {}) {
+async function createRegistry(github: Readonly<Record<string, unknown>> = {}) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "@o/b",
-      repository: "github:o/b",
     }),
-  });
-
-  const config = createProjectConfig({
-    root: project.root,
-    raw: {
+    ".config/metalbrain.mjs": `export default ${JSON.stringify({
       github: {
+        repository: "o/b",
         repositories: { a: "o/a" },
         ...github,
       },
-    },
-    configFile: undefined,
+    })};`,
   });
 
-  return { project, config };
+  return { project, source: await loadOwnSource(project.root) };
 }
 
 describe("fetchGithubSnapshot", () => {
@@ -128,15 +122,15 @@ describe("fetchGithubSnapshot", () => {
       vi.fn((url: string) => respond(responses[url.replace(/\?.*$/, "")])),
     );
 
-    const { project, config } = createRegistry();
+    const { project, source } = await createRegistry();
 
-    await fetchGithubSnapshot(await loadPlanningHost(config), client);
+    await fetchGithubSnapshot(await loadPlanningHost(source), client);
 
-    await settleChanges(config, { check: false });
+    await source.settleWrites();
 
     const written = project.read(".config/metalbrain/github.json");
 
-    expect(await readGithubSnapshot(await loadPlanningHost(config))).toEqual({
+    expect(await readGithubSnapshot(await loadPlanningHost(source))).toEqual({
       repositories: {
         a: {
           repository: "o/a",
@@ -217,9 +211,9 @@ describe("fetchGithubSnapshot", () => {
       },
     });
 
-    await fetchGithubSnapshot(await loadPlanningHost(config), client);
+    await fetchGithubSnapshot(await loadPlanningHost(source), client);
 
-    expect(config.context.filesystem.changes()).toEqual([]);
+    expect(source.filesystem.changes()).toEqual([]);
 
     expect(project.read(".config/metalbrain/github.json")).toBe(written);
   });
@@ -230,11 +224,11 @@ describe("fetchGithubSnapshot", () => {
       vi.fn((url: string) => respond(responses[url.replace(/\?.*$/, "")])),
     );
 
-    const { project, config } = createRegistry({ planning: false });
+    const { project, source } = await createRegistry({ planning: false });
 
-    await fetchGithubSnapshot(await loadPlanningHost(config), client);
+    await fetchGithubSnapshot(await loadPlanningHost(source), client);
 
-    await settleChanges(config, { check: false });
+    await source.settleWrites();
 
     expect(project.read(".config/metalbrain/github.json")).toContain('"o/a"');
   });
@@ -246,10 +240,10 @@ describe("fetchGithubSnapshot", () => {
 
     vi.stubGlobal("fetch", fetch);
 
-    const { config } = createRegistry();
+    const { source } = await createRegistry();
 
     await expect(
-      fetchGithubSnapshot(await loadPlanningHost(config), client),
+      fetchGithubSnapshot(await loadPlanningHost(source), client),
     ).rejects.toThrow(
       "lacks the read:org scope: run `gh auth refresh -s read:org`",
     );
@@ -263,17 +257,13 @@ describe("fetchGithubSnapshot", () => {
     vi.stubGlobal("fetch", fetch);
 
     const project = createTemporaryProject({
-      "package.json": JSON.stringify({}),
+      ".config/metalbrain.mjs": "export default {};",
     });
 
-    const config = createProjectConfig({
-      root: project.root,
-      raw: {},
-      configFile: undefined,
-    });
+    const source = await loadOwnSource(project.root);
 
     await expect(
-      fetchGithubSnapshot(await loadPlanningHost(config), client),
+      fetchGithubSnapshot(await loadPlanningHost(source), client),
     ).rejects.toThrow("add `github.repositories`");
 
     expect(fetch).not.toHaveBeenCalled();

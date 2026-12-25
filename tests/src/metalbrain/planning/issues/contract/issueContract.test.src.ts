@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { assemble } from "@auaust/toolkit/array";
 
+import { gitReader } from "#metalbrain/planning";
 import { createGithubClient } from "#metalbrain/planning/issues/api/factories/createGithubClient.ts";
 import { checkGithubCommand } from "#metalbrain/planning/issues/contract/operations/checkGithubCommand.ts";
 import { checkGithubWrite } from "#metalbrain/planning/issues/contract/operations/checkGithubWrite.ts";
@@ -23,7 +24,6 @@ import { declareContractNames } from "#metalbrain/planning/options/config/declar
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { gitReader } from "#tools/github/adapters/gitReader.ts";
 
 vi.stubEnv("GH_TOKEN", "t");
 

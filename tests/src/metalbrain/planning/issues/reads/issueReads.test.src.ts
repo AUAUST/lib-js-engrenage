@@ -13,16 +13,16 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { isNumber } from "@auaust/toolkit";
 
+import { loadPlanningHost } from "#metalbrain/commands";
 import { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
 import { readIssueTree } from "#metalbrain/planning/issues/reads/operations/readIssueTree.ts";
 import { renderIssueGist } from "#metalbrain/planning/issues/reads/utils/renderIssueGist.ts";
 import { renderIssueRead } from "#metalbrain/planning/issues/reads/utils/renderIssueRead.ts";
 import { renderIssueTree } from "#metalbrain/planning/issues/reads/utils/renderIssueTree.ts";
 import { selectIssueSections } from "#metalbrain/planning/issues/reads/utils/selectIssueSections.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
@@ -170,16 +170,11 @@ async function createProject() {
     "package.json": JSON.stringify({
       name: "@auaust/app",
       type: "module",
-      repository: "github:AUAUST/app",
-      dependencies: { "@auaust/toolkit": "1.0.0" },
     }),
-    "node_modules/@auaust/toolkit/package.json": JSON.stringify({
-      name: "@auaust/toolkit",
-      repository: "github:AUAUST/lib-js-toolkit",
-    }),
+    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", repositories: { toolkit: "AUAUST/lib-js-toolkit" } } };',
   });
 
-  return { root: project.root, config: await loadConfig(project.root) };
+  return { root: project.root, source: await loadOwnSource(project.root) };
 }
 
 function listCommentFiles(root: string) {
@@ -194,16 +189,16 @@ function age(root: string) {
 
 describe("readIssue", () => {
   test("serves a copy younger than 5 minutes with no request, outside .ai/issues", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(read.file).toBe(copy);
 
     requests = [];
 
     expect(
-      (await readIssue(await loadPlanningHost(config), "10")).issue,
+      (await readIssue(await loadPlanningHost(source), "10")).issue,
     ).toEqual(read.issue);
 
     expect(requests).toEqual([]);
@@ -212,9 +207,9 @@ describe("readIssue", () => {
   });
 
   test("keeps an older copy every conditional request answers 304 for, resetting its age", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     const before = readFileSync(join(root, copy), "utf-8");
 
@@ -222,7 +217,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     expect(requests.toSorted()).toEqual([
       "/repos/AUAUST/app/issues/10 304",
@@ -237,9 +232,9 @@ describe("readIssue", () => {
   });
 
   test("rewrites an older copy whose sub-issue list changed while the issue answers 304", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     age(root);
 
@@ -247,7 +242,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(requests.toSorted()).toEqual([
       "/repos/AUAUST/app/issues/10 304",
@@ -262,15 +257,15 @@ describe("readIssue", () => {
   });
 
   test("leaves one complete copy after two concurrent reads of a stale issue", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     age(root);
 
     subIssues = [12, 11];
 
-    const host = await loadPlanningHost(config);
+    const host = await loadPlanningHost(source);
 
     const [
       first,
@@ -284,18 +279,18 @@ describe("readIssue", () => {
     requests = [];
 
     expect(
-      (await readIssue(await loadPlanningHost(config), "10")).issue,
+      (await readIssue(await loadPlanningHost(source), "10")).issue,
     ).toEqual(first.issue);
 
     expect(requests).toEqual([]);
   });
 
   test("prints the named sections it holds, a deeper heading by its name, and names those it lacks, failing only when it lacks them all", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     issueBody = `${issueBody}\n## Model\n\n### Vocabulary\n\n- v\n\n### Flow\n\n- f\n`;
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(selectIssueSections(read, ["Done when", "Vocabulary"])).toBe(
       "## Done when\n\n- d\n\n### Vocabulary\n\n- v",
@@ -311,11 +306,11 @@ describe("readIssue", () => {
   });
 
   test("prints the gist and the body, leaving out each section past the output limit by name", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     issueBody = `${issueBody}\n## Model\n\n${"m".repeat(200)}\n`;
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     const gist = renderIssueGist(read);
 
@@ -345,7 +340,7 @@ describe("readIssue", () => {
   });
 
   test("prints a planning log's comment by its name after the body section of that name, and lists it in the gist", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     comments = [
       { id: 1, body: "first" },
@@ -354,7 +349,7 @@ describe("readIssue", () => {
 
     issueBody = `${issueBody}\n## Re-split log\n\n- 2026-12-01 · #11: old\n`;
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(selectIssueSections(read, ["Re-split log"])).toBe(
       `## Re-split log\n\n- 2026-12-01 · #11: old\n\n${copyDirectory}/10/comments/2.md\n\nRe-split log\n\n- 2026-12-02 · #12: new`,
@@ -364,11 +359,11 @@ describe("readIssue", () => {
   });
 
   test("prints the comments after the gist and body, or after the named sections", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     comments = [{ id: 1, body: "first" }];
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     const comment = `### 1, ana, 2026-12-02T10:00:00Z\n\n${copyDirectory}/10/comments/1.md\n\nfirst`;
 
@@ -392,7 +387,7 @@ describe("readIssue", () => {
   });
 
   test("removes the file of a comment deleted on GitHub, keeping the others", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
     comments = [
       { id: 1, body: "first" },
@@ -400,7 +395,7 @@ describe("readIssue", () => {
       { id: 3, body: "third" },
     ];
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     expect(
       readFileSync(join(root, copyDirectory, "10/comments/1.md"), "utf-8"),
@@ -412,7 +407,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(requests).toContain("/repos/AUAUST/app/issues/10/comments 200");
 
@@ -427,14 +422,14 @@ describe("readIssue", () => {
   });
 
   test("leaves the copy and its comment files as one refresh after two concurrent reads of a stale issue", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
     comments = [
       { id: 1, body: "first" },
       { id: 2, body: "second" },
     ];
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     age(root);
 
@@ -443,7 +438,7 @@ describe("readIssue", () => {
       { id: 3, body: "third" },
     ];
 
-    const host = await loadPlanningHost(config);
+    const host = await loadPlanningHost(source);
 
     const [
       first,
@@ -456,7 +451,7 @@ describe("readIssue", () => {
 
     requests = [];
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(requests).toEqual([]);
 
@@ -464,11 +459,11 @@ describe("readIssue", () => {
   });
 
   test("refetches a copy holding its comments in its frontmatter", async () => {
-    const { root, config } = await createProject();
+    const { root, source } = await createProject();
 
     comments = [{ id: 1, body: "first" }];
 
-    await readIssue(await loadPlanningHost(config), "10");
+    await readIssue(await loadPlanningHost(source), "10");
 
     const content = readFileSync(join(root, copy), "utf-8").replace(
       "comments:\n  - 1",
@@ -481,7 +476,7 @@ describe("readIssue", () => {
 
     rmSync(join(root, copyDirectory, "10"), { recursive: true });
 
-    const read = await readIssue(await loadPlanningHost(config), "10");
+    const read = await readIssue(await loadPlanningHost(source), "10");
 
     expect(read.comments.map(({ id }) => id)).toEqual([1]);
 
@@ -491,13 +486,13 @@ describe("readIssue", () => {
 
 describe("readIssueTree", () => {
   test("prints a closed sub-issue as one line from its parent's copy, requesting nothing for it or below it", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     subIssues = [11, { ...renderSubIssue(12), state: "closed" }];
 
     routes = { "/repos/AUAUST/app/issues/11": renderLeaf("Open leaf") };
 
-    const tree = await readIssueTree(await loadPlanningHost(config), "10");
+    const tree = await readIssueTree(await loadPlanningHost(source), "10");
 
     expect(requests.filter((request) => request.includes("/12"))).toEqual([]);
 
@@ -516,7 +511,7 @@ describe("readIssueTree", () => {
   });
 
   test("reads a sub-issue of another registered repository from that repository", async () => {
-    const { config } = await createProject();
+    const { source } = await createProject();
 
     subIssues = [
       {
@@ -530,7 +525,7 @@ describe("readIssueTree", () => {
       "/repos/AUAUST/lib-js-toolkit/issues/11": renderLeaf("Toolkit leaf"),
     };
 
-    const tree = await readIssueTree(await loadPlanningHost(config), "10");
+    const tree = await readIssueTree(await loadPlanningHost(source), "10");
 
     const [sub] = tree.subIssues;
 

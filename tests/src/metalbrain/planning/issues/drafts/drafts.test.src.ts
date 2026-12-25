@@ -1,17 +1,15 @@
 import { assert, describe, expect, test, vi } from "vitest";
 
-import { createCitationPolicy } from "#metalbrain/commands";
+import { createCitationPolicy, loadPlanningHost } from "#metalbrain/commands";
 import { fetchGithubSnapshot } from "#metalbrain/planning/issues/api/operations/fetchGithubSnapshot.ts";
 import { checkIssues } from "#metalbrain/planning/issues/drafts/operations/checkIssues.ts";
 import { createDraft } from "#metalbrain/planning/issues/drafts/operations/createDraft.ts";
 import { publishIssues } from "#metalbrain/planning/issues/drafts/operations/publishIssues.ts";
 import { readDraft } from "#metalbrain/planning/issues/drafts/operations/readDraft.ts";
 import { splitBodySections } from "#metalbrain/planning/issues/drafts/utils/splitBodySections.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 function entity(name: string) {
   return {
@@ -153,15 +151,15 @@ async function createProject(
     "package.json": JSON.stringify({
       name: "@auaust/app",
       type: "module",
-      repository: "github:AUAUST/app",
     }),
+    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app" } };',
     ...(withSnapshot && {
       ".config/metalbrain/github.json": JSON.stringify(snapshot),
     }),
     ...drafts,
   });
 
-  return loadConfig(project.root);
+  return loadOwnSource(project.root);
 }
 
 describe("splitBodySections", () => {
@@ -189,9 +187,9 @@ describe("createDraft", () => {
   test("fetches the GitHub snapshot when the project has none", async () => {
     vi.mocked(fetchGithubSnapshot).mockClear();
 
-    const config = await createProject({}, { withSnapshot: false });
+    const source = await createProject({}, { withSnapshot: false });
 
-    expect(await createDraft(await loadPlanningHost(config), "plan", {})).toBe(
+    expect(await createDraft(await loadPlanningHost(source), "plan", {})).toBe(
       ".ai/issues/new-plan-1.draft.md",
     );
 
@@ -201,25 +199,25 @@ describe("createDraft", () => {
   test("reads an existing GitHub snapshot without fetching it", async () => {
     vi.mocked(fetchGithubSnapshot).mockClear();
 
-    const config = await createProject({});
+    const source = await createProject({});
 
-    await createDraft(await loadPlanningHost(config), "plan", {});
+    await createDraft(await loadPlanningHost(source), "plan", {});
 
     expect(fetchGithubSnapshot).not.toHaveBeenCalled();
   });
 
   test("writes a Task's pinned fields with their options and its skeleton, listed last in the parent plan", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
     });
 
-    const file = await createDraft(await loadPlanningHost(config), "task", {
+    const file = await createDraft(await loadPlanningHost(source), "task", {
       parent: "new-plan",
     });
 
     expect(file).toBe(".ai/issues/new-task-1.draft.md");
 
-    const content = await config.context.filesystem.read(file);
+    const content = await source.filesystem.read(file);
 
     expect(content).toBe(`---
 title: ""
@@ -276,7 +274,7 @@ blockedBy: []
 `);
 
     const parent = await readDraft(
-      config.context.filesystem,
+      source.filesystem,
       ".ai/issues/new-plan.draft.md",
     );
 
@@ -307,12 +305,12 @@ blockedBy: []
     ],
     ["slugs without their prefix", "plan", "first", "foo"],
   ])("takes the parent and sibling as %s", async (_, parent, after, slug) => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
     });
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", {
+      createDraft(await loadPlanningHost(source), "task", {
         parent,
         after,
         slug,
@@ -320,7 +318,7 @@ blockedBy: []
     ).resolves.toBe(".ai/issues/new-foo.draft.md");
 
     const draft = await readDraft(
-      config.context.filesystem,
+      source.filesystem,
       ".ai/issues/new-plan.draft.md",
     );
 
@@ -330,26 +328,27 @@ blockedBy: []
   });
 
   test("rejects a parent that names neither an issue nor a draft, and an all-digit slug", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
     });
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", { parent: "#{Bad}" }),
+      createDraft(await loadPlanningHost(source), "task", { parent: "#{Bad}" }),
     ).rejects.toThrow("`#{Bad}` names neither an issue");
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", { slug: "123" }),
+      createDraft(await loadPlanningHost(source), "task", { slug: "123" }),
     ).rejects.toThrow("a bare `123` names issue #123");
   });
 
   test("resolves a type by its meaning or its GitHub name, in any case", async () => {
-    const config = await createProject({
-      "engrenage.config.ts": `export default ${JSON.stringify({
+    const source = await createProject({
+      ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
           contract: {
             types: { idea: "Suggestion" },
           },
+          repository: "AUAUST/app",
         },
       })};`,
       ".config/metalbrain/github.json": JSON.stringify({
@@ -368,23 +367,23 @@ blockedBy: []
     });
 
     await expect(
-      createDraft(await loadPlanningHost(config), "Resource", {}),
+      createDraft(await loadPlanningHost(source), "Resource", {}),
     ).resolves.toBe(".ai/issues/new-resource-1.draft.md");
 
     await expect(
-      createDraft(await loadPlanningHost(config), "suggestion", {}),
+      createDraft(await loadPlanningHost(source), "suggestion", {}),
     ).resolves.toBe(".ai/issues/new-idea-1.draft.md");
 
     await expect(
-      createDraft(await loadPlanningHost(config), "Feature", {}),
+      createDraft(await loadPlanningHost(source), "Feature", {}),
     ).rejects.toThrow("idea (Suggestion)");
   });
 
   test("names the claim command when the parent has no draft", async () => {
-    const config = await createProject({});
+    const source = await createProject({});
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", { parent: "12" }),
+      createDraft(await loadPlanningHost(source), "task", { parent: "12" }),
     ).rejects.toThrow("metalbrain planning issue claim 12");
   });
 });
@@ -393,7 +392,7 @@ describe("a draft citing a report file as a source", () => {
   test.each([checkIssues, publishIssues])(
     "is refused by %o, naming the citation",
     async (run) => {
-      const config = await createProject({
+      const source = await createProject({
         ".ai/issues/new-x.draft.md": first.replace(
           "- Done.",
           "- Done after `/debugging`, per `.ai/reports/run.md:3`.",
@@ -401,8 +400,8 @@ describe("a draft citing a report file as a source", () => {
       });
 
       const { lines, passed } = await run(
-        await loadPlanningHost(config),
-        createCitationPolicy(createProjectSource(config)),
+        await loadPlanningHost(source),
+        createCitationPolicy(source),
         ["new-x"],
         "worker",
       );
@@ -420,9 +419,10 @@ describe("a draft citing a report file as a source", () => {
 
 describe("checkIssues", () => {
   test("takes a sub-issue whose owner is spelled in another case", async () => {
-    const config = await createProject({
-      "engrenage.config.ts": `export default ${JSON.stringify({
+    const source = await createProject({
+      ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
+          repository: "AUAUST/app",
           repositories: { kit: "auaust/kit", other: "acme/other" },
         },
       })};`,
@@ -433,7 +433,7 @@ describe("checkIssues", () => {
     });
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-x"],
       "worker",
@@ -445,7 +445,7 @@ describe("checkIssues", () => {
   });
 
   test("reports the quoting hint for an unquoted reference in a block list", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "type: Task",
         "type: Task\nblockedBy:\n  - #{new-foo}",
@@ -453,7 +453,7 @@ describe("checkIssues", () => {
     });
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-x"],
       "worker",
@@ -465,7 +465,7 @@ describe("checkIssues", () => {
   });
 
   test("reports the quoting hint for an unquoted reference in a flow list", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "type: Task",
         "type: Task\nblockedBy: [#{new-foo}]",
@@ -474,7 +474,7 @@ describe("checkIssues", () => {
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x"],
         "worker",
@@ -483,7 +483,7 @@ describe("checkIssues", () => {
   });
 
   test("reports the quoting hint for a value starting with a reserved character", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "title: First",
         "title: `x` first",
@@ -492,7 +492,7 @@ describe("checkIssues", () => {
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x"],
         "worker",
@@ -501,14 +501,14 @@ describe("checkIssues", () => {
   });
 
   test("reports one line per manifest, contract and reference finding of a draft", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first
         .replace("Nature: Feature", "Nature: Bogus\nDefect: Bug")
         .replace("- Done.", "- Done after #{new-missing}."),
     });
 
     const { lines, passed } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-x"],
       "worker",
@@ -530,7 +530,7 @@ describe("checkIssues", () => {
   });
 
   test("reports one finding per missing specializing field, complexity and label of a Task", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first
         .replace("labels: [Tooling]", "labels: []")
         .replace("Nature: Feature", "Nature: null")
@@ -539,7 +539,7 @@ describe("checkIssues", () => {
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x"],
         "worker",
@@ -555,7 +555,7 @@ describe("checkIssues", () => {
   });
 
   test("passes a Segment without Complexity", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-s.draft.md": `---
 title: Segment
 type: Segment
@@ -572,7 +572,7 @@ Compass: the segment
     });
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-s"],
       "worker",
@@ -582,16 +582,16 @@ Compass: the segment
   });
 
   test("fails once per empty section of a fresh Task, and passes it filled without Planning and Questions", async () => {
-    const config = await createProject({});
+    const source = await createProject({});
 
-    const { filesystem } = config.context;
+    const { filesystem } = source;
 
-    const file = await createDraft(await loadPlanningHost(config), "task", {
+    const file = await createDraft(await loadPlanningHost(source), "task", {
       slug: "fresh",
     });
 
     const empty = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-fresh"],
       "worker",
@@ -649,7 +649,7 @@ Compass: the segment
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-fresh"],
         "worker",
@@ -658,7 +658,7 @@ Compass: the segment
   });
 
   test("passes Facts and Decisions made of entries, nested lists included, and fails prose around them", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "## Done when",
         "## Facts\n\nLead.\n\n1. f, per `a`.\n   - g\n\n## Decisions\n\nx, because p.\n\n## Done when",
@@ -671,7 +671,7 @@ Compass: the segment
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x", "new-y"],
         "worker",
@@ -686,7 +686,7 @@ Compass: the segment
   });
 
   test("warns on a section over its word cap without failing the draft", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace(
         "## Context\n\nc",
         () => `## Context\n\n${"w ".repeat(121)}`,
@@ -695,7 +695,7 @@ Compass: the segment
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x"],
         "worker",
@@ -710,20 +710,20 @@ Compass: the segment
   });
 
   test("writes a fresh Problem with both Leads and Fix, each under its comment, which check reads as empty and accepts together", async () => {
-    const config = await createProject({});
+    const source = await createProject({});
 
-    const file = await createDraft(await loadPlanningHost(config), "problem", {
+    const file = await createDraft(await loadPlanningHost(source), "problem", {
       slug: "fresh",
     });
 
-    const content = await config.context.filesystem.read(file);
+    const content = await source.filesystem.read(file);
 
     expect(content).toMatch(
       /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Assumptions\n\n<!-- Assumptions only[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-fresh"],
       "worker",
@@ -753,13 +753,13 @@ Blockers:
 o
 `;
 
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-idea.draft.md": idea,
     });
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-idea"],
         "worker",
@@ -771,14 +771,14 @@ o
       passed: false,
     });
 
-    await config.context.filesystem.write(
+    await source.filesystem.write(
       ".ai/issues/new-idea.draft.md",
       `${idea}\n## Questions\n\nq\n`,
     );
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-idea"],
         "worker",
@@ -790,7 +790,7 @@ o
   });
 
   test("fails a plan whose body holds its generated Roadmap, and passes a closed set", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan.replace(
         "## Decisions",
         "## Roadmap\n\n1. #{new-first}\n\n## Decisions",
@@ -799,7 +799,7 @@ o
     });
 
     const { lines, passed } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -814,7 +814,7 @@ o
   });
 
   test("fails a header starting with a reference, naming the generated chain", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
       ".ai/issues/new-first.draft.md": first.replace(
         "Compass: the first step",
@@ -823,7 +823,7 @@ o
     });
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -835,7 +835,7 @@ o
   });
 
   test("resolves references and the parent against every local draft, failing what publish and walk check reject", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
       ".ai/issues/new-first.draft.md": first
         .replace(
@@ -848,7 +848,7 @@ o
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-first"],
         "worker",
@@ -935,13 +935,13 @@ o
   });
 
   test("prints a trivial draft leaf's merge warning without failing", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-x.draft.md": first.replace("- Checked.\n", ""),
     });
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-x"],
         "worker",
@@ -956,7 +956,7 @@ o
   });
 
   test("requires a plan's generated Roadmap through subIssues, and no Tests", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan.replace(
         /subIssues:[\s\S]*?sections: \[\]\n/,
         "",
@@ -969,7 +969,7 @@ o
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-plan"],
         "worker",
@@ -983,7 +983,7 @@ o
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-first"],
         "worker",
@@ -992,7 +992,7 @@ o
   });
 
   test("reports a cycle through subIssues and blockedBy", async () => {
-    const config = await createProject({
+    const source = await createProject({
       ".ai/issues/new-plan.draft.md": plan,
       ".ai/issues/new-first.draft.md": first.replace(
         "type: Task",
@@ -1001,7 +1001,7 @@ o
     });
 
     const { lines } = await checkIssues(
-      await loadPlanningHost(config),
+      await loadPlanningHost(source),
       citeAnything,
       ["new-plan", "new-first"],
       "worker",
@@ -1017,7 +1017,7 @@ describe("without a current repository", () => {
   async function createDetachedProject(drafts: Record<string, string>) {
     return createProject({
       "package.json": JSON.stringify({ name: "@auaust/app", type: "module" }),
-      "engrenage.config.ts": `export default ${JSON.stringify({
+      ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
           repositories: { toolkit: "AUAUST/toolkit" },
         },
@@ -1036,27 +1036,27 @@ describe("without a current repository", () => {
   }
 
   test("creates a draft only in a named repository", async () => {
-    const config = await createDetachedProject({});
+    const source = await createDetachedProject({});
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", {
+      createDraft(await loadPlanningHost(source), "task", {
         slug: "x",
         repo: "toolkit",
       }),
     ).resolves.toBe(".ai/issues/toolkit.new-x.draft.md");
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", { slug: "y" }),
+      createDraft(await loadPlanningHost(source), "task", { slug: "y" }),
     ).rejects.toThrow(
-      "A draft without --repo needs the current repository: set `repository` in package.json or add an `origin` remote; record the finding as a backlog entry naming its owner instead",
+      "A draft without --repo needs the current repository: set `github.repository` in `.config/metalbrain.mjs` or add an `origin` remote; record the finding as a backlog entry naming its owner instead",
     );
   });
 
   test("points an unknown repository to the backlog", async () => {
-    const config = await createDetachedProject({});
+    const source = await createDetachedProject({});
 
     await expect(
-      createDraft(await loadPlanningHost(config), "task", {
+      createDraft(await loadPlanningHost(source), "task", {
         slug: "x",
         repo: "unknown",
       }),
@@ -1066,14 +1066,14 @@ describe("without a current repository", () => {
   });
 
   test("checks a prefixed draft and rejects an unprefixed one for the missing current repository", async () => {
-    const config = await createDetachedProject({
+    const source = await createDetachedProject({
       ".ai/issues/toolkit.new-x.draft.md": first,
       ".ai/issues/new-y.draft.md": first,
     });
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["toolkit.new-x"],
         "worker",
@@ -1082,14 +1082,14 @@ describe("without a current repository", () => {
 
     await expect(
       checkIssues(
-        await loadPlanningHost(config),
+        await loadPlanningHost(source),
         citeAnything,
         ["new-y"],
         "worker",
       ),
     ).resolves.toEqual({
       lines: [
-        "new-y: new-y needs the current repository: set `repository` in package.json or add an `origin` remote",
+        "new-y: new-y needs the current repository: set `github.repository` in `.config/metalbrain.mjs` or add an `origin` remote",
       ],
       passed: false,
     });

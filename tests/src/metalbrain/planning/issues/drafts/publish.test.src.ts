@@ -1,6 +1,5 @@
-import { existsSync, mkdirSync, readFileSync, symlinkSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 import { format } from "prettier";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -10,6 +9,7 @@ import { runProgram } from "@auaust/extendo/engine";
 import { isString } from "@auaust/toolkit";
 import { max } from "@auaust/toolkit/math";
 
+import { loadPlanningHost } from "#metalbrain/commands";
 import { externalWritePrefix } from "#metalbrain/planning/issues/contract/constants";
 import { renderExternalWriteMarker } from "#metalbrain/planning/issues/contract/utils/renderExternalWriteMarker.ts";
 import { checkIssues } from "#metalbrain/planning/issues/drafts/operations/checkIssues.ts";
@@ -17,14 +17,13 @@ import { claimIssues } from "#metalbrain/planning/issues/drafts/operations/claim
 import { publishIssues } from "#metalbrain/planning/issues/drafts/operations/publishIssues.ts";
 import { releaseIssues } from "#metalbrain/planning/issues/drafts/operations/releaseIssues.ts";
 import { readIssue } from "#metalbrain/planning/issues/reads/operations/readIssue.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { citeAnything } from "#tests/doubles/citeAnything.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { bindMetalbrain } from "#tests/helpers/bindMetalbrain.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 const metalbrain = bindMetalbrain();
 
@@ -533,18 +532,17 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+function renderConfig(name = "app", host = "{}") {
+  return `export default { github: { repository: "AUAUST/${name}", repositories: { app: "AUAUST/app", toolkit: "AUAUST/toolkit" } }, host: ${host} };`;
+}
+
 function createProject(files: Record<string, string> = {}) {
   return createTemporaryProject({
     "package.json": JSON.stringify({
       name: "@auaust/app",
       type: "module",
-      repository: "github:AUAUST/app",
-      dependencies: { "@auaust/toolkit": "1.0.0" },
     }),
-    "node_modules/@auaust/toolkit/package.json": JSON.stringify({
-      name: "@auaust/toolkit",
-      repository: "github:AUAUST/toolkit",
-    }),
+    ".config/metalbrain.mjs": renderConfig(),
     ".config/metalbrain/github.json": JSON.stringify(snapshot),
     ...files,
   }).root;
@@ -563,7 +561,7 @@ function withResplit(draft: string, reason: string) {
 }
 
 async function loadHost(root: string) {
-  return loadPlanningHost(await loadConfig(root));
+  return loadPlanningHost(await loadOwnSource(root));
 }
 
 async function claimEdited(
@@ -625,26 +623,14 @@ async function claimPlanWithExtra(root: string, resplit?: string) {
 }
 
 function createFormattedProject() {
-  const root = createProject({
-    "package.json": JSON.stringify({
-      name: "@auaust/app",
-      type: "module",
-      repository: "github:AUAUST/app",
-      dependencies: { "@auaust/toolkit": "1.0.0" },
-      devDependencies: { prettier: "*" },
-    }),
+  const prettier = JSON.stringify(import.meta.resolve("prettier"));
+
+  return createProject({
+    ".config/metalbrain.mjs": renderConfig(
+      "app",
+      `{ format: async (content, filepath) => (await import(${prettier})).format(content, { filepath }) }`,
+    ),
   });
-
-  const prettier = join(root, "node_modules/prettier");
-
-  mkdirSync(dirname(prettier), { recursive: true });
-
-  symlinkSync(
-    dirname(fileURLToPath(import.meta.resolve("prettier/package.json"))),
-    prettier,
-  );
-
-  return root;
 }
 
 const tableBody = taskBody.replace(
@@ -1966,13 +1952,8 @@ ${planBody}
       "package.json": JSON.stringify({
         name: "@auaust/toolkit",
         type: "module",
-        repository: "github:AUAUST/toolkit",
-        dependencies: { "@auaust/app": "1.0.0" },
       }),
-      "node_modules/@auaust/app/package.json": JSON.stringify({
-        name: "@auaust/app",
-        repository: "github:AUAUST/app",
-      }),
+      ".config/metalbrain.mjs": renderConfig("toolkit"),
     });
 
     const host = await loadHost(root);
@@ -2030,8 +2011,8 @@ ${planBody}
       "package.json": JSON.stringify({
         name: "@auaust/toolkit",
         type: "module",
-        repository: "github:AUAUST/toolkit",
       }),
+      ".config/metalbrain.mjs": renderConfig("toolkit"),
     });
 
     await claimIssues(await loadHost(root), ["45"]);

@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { loadPlanningHost } from "#metalbrain/commands";
 import { pruneLabels } from "#metalbrain/planning/issues/labels/operations/pruneLabels.ts";
 import { syncLabels } from "#metalbrain/planning/issues/labels/operations/syncLabels.ts";
 import { diffLabels } from "#metalbrain/planning/issues/labels/utils/diffLabels.ts";
-import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createTestGithubClient } from "#tests/helpers/createTestGithubClient.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 
 const client = await createTestGithubClient();
@@ -17,21 +17,17 @@ async function loadLabelsProject(labels: Record<string, string>) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "@o/b",
-      repository: "github:o/b",
     }),
+    ".config/metalbrain.mjs": `export default ${JSON.stringify({
+      github: { repository: "o/b", labels },
+    })};`,
   });
 
-  const config = createProjectConfig({
-    root: project.root,
-    raw: {
-      github: { labels },
-    },
-    configFile: undefined,
-  });
+  const source = await loadOwnSource(project.root);
 
-  const { labels: declared } = await config.resolve("github");
+  const { labels: declared } = await source.loadGithub();
 
-  return [await loadPlanningHost(config), client, declared] as const;
+  return [await loadPlanningHost(source), client, declared] as const;
 }
 
 function stubFetch() {

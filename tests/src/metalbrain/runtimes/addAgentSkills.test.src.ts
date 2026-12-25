@@ -2,29 +2,24 @@ import { describe, expect, test } from "vitest";
 
 import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 async function loadConsumer() {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };',
   });
 
-  return loadConfig(project.root);
+  return loadOwnSource(project.root);
 }
 
 describe("addAgentSkills", () => {
   test("installs an explicit skill and its agent", async () => {
-    const config = await loadConsumer();
+    const source = await loadConsumer();
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["debugging"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), ["debugging"]);
 
-    expect(config.context.filesystem.changes()).toEqual(
+    expect(source.filesystem.changes()).toEqual(
       expect.arrayContaining(
         [".claude/skills/debugging/SKILL.md", ".claude/agents/debugger.md"].map(
           (file) => {
@@ -35,93 +30,80 @@ describe("addAgentSkills", () => {
     );
 
     expect(
-      await config.context.filesystem.read(".claude/skills/debugging/SKILL.md"),
+      await source.filesystem.read(".claude/skills/debugging/SKILL.md"),
     ).toContain("disable-model-invocation: true");
 
-    expect(
-      await config.context.filesystem.read(".claude/agents/debugger.md"),
-    ).toMatch(/name: debugger[\s\S]*# Debugging/);
+    expect(await source.filesystem.read(".claude/agents/debugger.md")).toMatch(
+      /name: debugger[\s\S]*# Debugging/,
+    );
   });
 
   test("writes the agent model and effort to the Claude Code agent", async () => {
-    const config = await loadConsumer();
+    const source = await loadConsumer();
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["implement"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), ["implement"]);
 
-    expect(
-      await config.context.filesystem.read(".claude/agents/worker.md"),
-    ).toMatch(
+    expect(await source.filesystem.read(".claude/agents/worker.md")).toMatch(
       /name: worker[\s\S]*model: opus\neffort: medium[\s\S]*# Implementation/,
     );
   });
 
   test("lets the curation skill be invoked implicitly", async () => {
-    const config = await loadConsumer();
+    const source = await loadConsumer();
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["curation"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), ["curation"]);
 
     expect(
-      await config.context.filesystem.read(".claude/skills/curation/SKILL.md"),
+      await source.filesystem.read(".claude/skills/curation/SKILL.md"),
     ).not.toContain("disable-model-invocation");
 
-    expect(
-      await config.context.filesystem.exists(".claude/agents/curator.md"),
-    ).toBe(false);
+    expect(await source.filesystem.exists(".claude/agents/curator.md")).toBe(
+      false,
+    );
   });
 
   test("installs agents selectively, once", async () => {
-    const config = await loadConsumer();
+    const source = await loadConsumer();
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["implement"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), ["implement"]);
 
-    expect(await config.context.filesystem.glob(".claude/agents/*.md")).toEqual(
-      [".claude/agents/worker.md"],
-    );
+    expect(await source.filesystem.glob(".claude/agents/*.md")).toEqual([
+      ".claude/agents/worker.md",
+    ]);
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["debugging", "planning", "curation"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), [
+      "debugging",
+      "planning",
+      "curation",
+    ]);
 
-    expect(await config.context.filesystem.glob(".claude/agents/*.md")).toEqual(
-      [
-        ".claude/agents/debugger.md",
-        ".claude/agents/planner.md",
-        ".claude/agents/worker.md",
-      ],
-    );
+    expect(await source.filesystem.glob(".claude/agents/*.md")).toEqual([
+      ".claude/agents/debugger.md",
+      ".claude/agents/planner.md",
+      ".claude/agents/worker.md",
+    ]);
 
-    await config.context.filesystem.flush();
+    await source.filesystem.flush();
 
-    await addAgentSkills(
-      await loadInstructionInputs(createProjectSource(config)),
-      ["implement", "debugging", "planning", "curation"],
-    );
+    await addAgentSkills(await loadInstructionInputs(source), [
+      "implement",
+      "debugging",
+      "planning",
+      "curation",
+    ]);
 
-    expect(config.context.filesystem.changes()).toEqual([]);
+    expect(source.filesystem.changes()).toEqual([]);
   });
 
   test("requires preferred agents", async () => {
     const project = createTemporaryProject({
-      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-      "engrenage.config.ts": "export default {};",
+      ".config/metalbrain.mjs": "export default {};",
     });
 
-    const config = await loadConfig(project.root);
+    const source = await loadOwnSource(project.root);
 
     await expect(
-      addAgentSkills(await loadInstructionInputs(createProjectSource(config)), [
-        "planning",
-      ]),
-    ).rejects.toThrow("agents.preferred");
+      addAgentSkills(await loadInstructionInputs(source), ["planning"]),
+    ).rejects.toThrow("`preferred` in `.config/metalbrain.mjs`");
   });
 });

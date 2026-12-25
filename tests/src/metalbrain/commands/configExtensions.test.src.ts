@@ -11,13 +11,10 @@ import {
   listGeneratedRules,
   loadInstructionInputs,
   loadInstructionRegistry,
-  readTextPackage,
 } from "#metalbrain/commands";
 import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
-import { agentContributions } from "#tools/metalbrain/agents/constants";
 
 const name = "@fixtures/subject";
 
@@ -273,28 +270,6 @@ describe("a listed package shipping a text it does not register", () => {
       '"shipsOthers" of its ./agents export must be a boolean',
     );
   });
-});
-
-test("an installed engrenage, metalbrain running from elsewhere, contributes its own instructions alone", async () => {
-  const project = createProject({ extensions: ["@auaust/engrenage"] });
-
-  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
-
-  const registry = await loadInstructionRegistry(await loadSource(project));
-
-  const { root } = await readTextPackage();
-
-  const contributed = registry.filter(({ origin }) => {
-    return origin.href !== root.href;
-  });
-
-  expect(contributed.map(({ entry }) => entry.name)).toEqual(
-    agentContributions.instructions.map((entry) => entry.name),
-  );
-});
-
-test("engrenage's `./agents` export holds its instructions as plain data", () => {
-  expect(structuredClone(agentContributions)).toEqual(agentContributions);
 });
 
 test("a listed package installed through a symlink is known by its real root", async () => {

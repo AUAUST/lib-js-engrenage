@@ -10,25 +10,20 @@ import {
   loadMetalbrainFacts,
   loadPlanningHost,
 } from "#metalbrain/commands";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
-async function loadSource(options: string, manifest: object = {}) {
+async function loadSource(options: string) {
   const project = createTemporaryProject({
-    "package.json": JSON.stringify({ type: "module", ...manifest }),
-    "engrenage.config.ts": `export default ${options};`,
+    ".config/metalbrain.mjs": `export default ${options};`,
   });
 
-  return createProjectSource(
-    await loadConfig(project.root, { reporter: createTestReporter() }),
-  );
+  return loadOwnSource(project.root);
 }
 
 test("answers planning without any host function", async () => {
   const source = {
-    ...(await loadSource("{}", { repository: "github:acme/current" })),
+    ...(await loadSource('{ github: { repository: "acme/current" } }')),
     host: {},
   };
 
@@ -48,7 +43,9 @@ test("answers planning without any host function", async () => {
 });
 
 test("keeps metalbrain's own files uncitable without `listLocalFiles`", async () => {
-  const source = await loadSource('{ git: { local: { files: ["kept.md"] } } }');
+  const source = await loadSource(
+    '{ host: { listLocalFiles: () => ["kept.md"] } }',
+  );
 
   const paths = ["kept.md", ".ai/issues/1.draft.md"];
 
@@ -66,7 +63,7 @@ test("keeps metalbrain's own files uncitable without `listLocalFiles`", async ()
 
 test("renders with metalbrain's own names and directives alone without a host's", async () => {
   const source = {
-    ...(await loadSource('{ agents: { preferred: ["claude"] } }')),
+    ...(await loadSource('{ preferred: ["claude"] }')),
     host: {},
   };
 
@@ -127,7 +124,7 @@ test("fills the Compass and the planning sheet itself, the sheet's directive kno
   await expect(
     unset.render("<!-- @compass -->\n<!-- @end -->", "note.md"),
   ).resolves.toContain(
-    "set it as `agents.compass` in the engrenage config, then run `pnpm engrenage sync`",
+    "set it as `compass` in `.config/metalbrain.mjs`, then run `pnpm metalbrain sync`",
   );
 
   const sheet = "<!-- @planning-sheet -->\n<!-- @end -->";
@@ -135,7 +132,7 @@ test("fills the Compass and the planning sheet itself, the sheet's directive kno
   await expect(unset.render(sheet, "note.md")).rejects.toThrow(/compass/u);
 
   const set = await loadRenderer(
-    '{ agents: { compass: "Sells boats." }, github: { planning: true } }',
+    '{ compass: "Sells boats.", github: { planning: true } }',
   );
 
   await expect(

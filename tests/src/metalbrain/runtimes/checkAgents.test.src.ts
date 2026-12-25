@@ -1,50 +1,42 @@
 import { expect, test, vi } from "vitest";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
+import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes/operations/addAgentSkills.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { formatChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { checkInstalledAgents } from "#tests/helpers/checkInstalledAgents.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { syncClaudeSettings } from "#tools/metalbrain/claude";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
 vi.setConfig({ testTimeout: workflowTimeout });
 
 async function fixture(skills: readonly string[] = ["implement"]) {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer","devDependencies":{"prettier":"*"}}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": `import { format } from ${JSON.stringify(import.meta.resolve("prettier"))};
+
+export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true }, host: { format: (content, filepath) => format(content, { filepath }) } };`,
     "AGENTS.md": "Instructions\n",
     "CLAUDE.md": "@AGENTS.md\n",
     ".claude/settings.json": "{}\n",
   });
 
-  linkPrettier(project.resolve("node_modules/prettier"));
+  const source = await loadOwnSource(project.root);
 
-  const config = await loadConfig(project.root);
+  await addAgentSkills(await loadInstructionInputs(source), skills);
 
-  await addAgentSkills(
-    await loadInstructionInputs(createProjectSource(config)),
-    skills,
-  );
+  await writeAgentFiles(source, { parts: ["settings"] });
 
-  await syncClaudeSettings(config);
+  await source.formatWrites();
 
-  await formatChanges(config);
+  await source.filesystem.flush();
 
-  await config.context.filesystem.flush();
-
-  return config;
+  return source;
 }
 
 test("reports generated configuration without asserting runtime trust or changing files", async () => {
-  const config = await fixture();
+  const source = await fixture();
 
-  const findings = await checkInstalledAgents(config);
+  const findings = await checkInstalledAgents(source);
 
   expect(findings.some(({ status }) => status === "conflicting")).toBe(false);
 
@@ -61,14 +53,14 @@ test("reports generated configuration without asserting runtime trust or changin
     ]),
   );
 
-  expect(config.context.filesystem.changes()).toEqual([]);
+  expect(source.filesystem.changes()).toEqual([]);
 });
 
 test("distinguishes an unavailable client from another unverified version", async () => {
-  const config = await fixture();
+  const source = await fixture();
 
   expect(
-    await checkInstalledAgents(config, { unstarted: new Error("ENOENT") }),
+    await checkInstalledAgents(source, { unstarted: new Error("ENOENT") }),
   ).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
@@ -79,7 +71,7 @@ test("distinguishes an unavailable client from another unverified version", asyn
   );
 
   expect(
-    await checkInstalledAgents(config, { stdout: "2.1.400 (Claude Code)" }),
+    await checkInstalledAgents(source, { stdout: "2.1.400 (Claude Code)" }),
   ).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
@@ -92,18 +84,17 @@ test("distinguishes an unavailable client from another unverified version", asyn
 
 test("recognizes inspected Claude capabilities while leaving effective overrides unverified", async () => {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"] };',
     "AGENTS.md": "Instructions",
     "CLAUDE.md": "@AGENTS.md",
     ".claude/settings.json": '{"disableAllHooks":true}',
   });
 
-  const config = await loadConfig(project.root);
+  const source = await loadOwnSource(project.root);
 
-  await syncClaudeSettings(config);
+  await writeAgentFiles(source, { parts: ["settings"] });
 
-  const findings = await checkInstalledAgents(config, {
+  const findings = await checkInstalledAgents(source, {
     stdout: "2.1.318 (Claude Code)",
   });
 
@@ -126,11 +117,11 @@ test("recognizes inspected Claude capabilities while leaving effective overrides
 });
 
 test("reports a missing installed skill when its agent file remains", async () => {
-  const config = await fixture();
+  const source = await fixture();
 
-  await config.context.filesystem.remove(".claude/skills/implement/SKILL.md");
+  await source.filesystem.remove(".claude/skills/implement/SKILL.md");
 
-  expect(await checkInstalledAgents(config)).toEqual(
+  expect(await checkInstalledAgents(source)).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
         status: "conflicting",
@@ -141,9 +132,9 @@ test("reports a missing installed skill when its agent file remains", async () =
 });
 
 test("accepts a skill whose rendered table sync formats", async () => {
-  const config = await fixture(["walking"]);
+  const source = await fixture(["walking"]);
 
-  const findings = await checkInstalledAgents(config);
+  const findings = await checkInstalledAgents(source);
 
   expect(findings).toContainEqual(
     expect.objectContaining({
@@ -155,31 +146,14 @@ test("accepts a skill whose rendered table sync formats", async () => {
 
 test("reports each preferred agent whose hook synchronization the project turns off", async () => {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], claudeSettings: false } };',
+    ".config/metalbrain.mjs": 'export default { preferred: ["claude"], claudeSettings: false };',
   });
 
-  const findings = await checkInstalledAgents(await loadConfig(project.root));
+  const findings = await checkInstalledAgents(
+    await loadOwnSource(project.root),
+  );
 
   expect(findings.filter(({ status }) => status === "disabled")).toEqual([
     expect.objectContaining({ agent: "claude" }),
   ]);
-});
-
-test("requires none of Claude's files of a contributed runtime stating no settings check", async () => {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["fixture"] }, extensions: [{ name: "fixture", contributes: { "agents.runtimes": [{ name: "fixture" }] } }] };',
-    "AGENTS.md": "Instructions",
-  });
-
-  const messages = (
-    await checkInstalledAgents(await loadConfig(project.root))
-  ).map(({ message }) => message);
-
-  expect(messages).toContain("AGENTS.md: present");
-
-  expect(
-    messages.filter((message) => /CLAUDE\.md|\.claude\//u.test(message)),
-  ).toEqual([]);
 });

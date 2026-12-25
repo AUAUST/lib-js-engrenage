@@ -3,7 +3,6 @@ import { expect, test } from "vitest";
 import { gitReader } from "#metalbrain/planning";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { gitReader as engrenageReader } from "#tools/github";
 
 function createCheckout(manifest: { readonly repository?: string }) {
   const { root } = createTemporaryProject({
@@ -17,18 +16,10 @@ function createCheckout(manifest: { readonly repository?: string }) {
   return root;
 }
 
-test("metalbrain reads the current repository from the origin, engrenage from package.json first", async () => {
+test("the current repository is the origin, whatever package.json states", async () => {
   const root = createCheckout({ repository: "github:manifest/app" });
 
   await expect(gitReader.readRepository(root)).resolves.toBe("origin/app");
-
-  await expect(engrenageReader.readRepository(root)).resolves.toBe(
-    "manifest/app",
-  );
-
-  await expect(
-    engrenageReader.readRepository(createCheckout({})),
-  ).resolves.toBe("origin/app");
 });
 
 test("a revision naming no commit reads as none", async () => {

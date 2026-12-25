@@ -7,14 +7,12 @@ import {
   createReferenceFiller,
   updateInstructionFiles,
 } from "#metalbrain/runtimes";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 async function createHost() {
   const { root } = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": "export default {};",
+    ".config/metalbrain.mjs": "export default {};",
     "snippets/note.md": "A note of the project.\n",
   });
 
@@ -24,7 +22,7 @@ async function createHost() {
     fragments,
     instructions,
     renderer,
-  } = await loadInstructionInputs(createProjectSource(await loadConfig(root)));
+  } = await loadInstructionInputs(await loadOwnSource(root));
 
   return {
     workspace: { ...workspace, agents: ["claude"] },
@@ -42,7 +40,7 @@ async function createHost() {
   } as const;
 }
 
-test("installs, updates and fills instruction files for a host whose engrenage config sets no agent", async () => {
+test("installs, updates and fills instruction files for a host whose config sets no agent", async () => {
   const host = await createHost();
 
   await installAgentsFile(host);

@@ -4,9 +4,8 @@ import { loadInstructionRegistry } from "#metalbrain/commands";
 import { checkAgentResume } from "#metalbrain/runtimes/operations/checkAgentResume.ts";
 import { startAgentRun } from "#metalbrain/runtimes/operations/startAgentRun.ts";
 import { writeAgentRun } from "#metalbrain/runtimes/operations/writeAgentRun.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 function usage(startContext: number, peakContext: number) {
   return {
@@ -21,15 +20,11 @@ function usage(startContext: number, peakContext: number) {
 
 async function setUp() {
   const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      name: "consumer",
-      type: "module",
-      repository: "github:acme/consumer",
-    }),
+    ".config/metalbrain.mjs": 'export default { github: { repository: "acme/consumer", planning: true } };',
   });
 
   const instructions = await loadInstructionRegistry(
-    createProjectSource(await loadConfig(project.root)),
+    await loadOwnSource(project.root),
   );
 
   const directory = project.resolve(".ai/stats");

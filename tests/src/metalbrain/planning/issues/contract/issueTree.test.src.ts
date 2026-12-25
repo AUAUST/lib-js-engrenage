@@ -1,6 +1,7 @@
 import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { gitReader } from "#metalbrain/planning";
 import { createGithubClient } from "#metalbrain/planning/issues/api/factories/createGithubClient.ts";
 import { checkIssueTree } from "#metalbrain/planning/issues/contract/operations/checkIssueTree.ts";
 import { resolveIssueCheckouts } from "#metalbrain/planning/issues/contract/operations/resolveIssueCheckouts.ts";
@@ -9,7 +10,6 @@ import { declareContractNames } from "#metalbrain/planning/options/config/declar
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
-import { gitReader } from "#tools/github/adapters/gitReader.ts";
 import type { IssueShapeAudience } from "#metalbrain/planning/issues/contract/types";
 
 vi.stubEnv("GH_TOKEN", "t");

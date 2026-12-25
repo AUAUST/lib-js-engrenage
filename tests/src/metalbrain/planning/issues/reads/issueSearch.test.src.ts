@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { loadPlanningHost } from "#metalbrain/commands";
 import { searchIssues } from "#metalbrain/planning/issues/reads/operations/searchIssues.ts";
 import { renderIssueSearch } from "#metalbrain/planning/issues/reads/utils/renderIssueSearch.ts";
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { loadPlanningHost } from "#tests/helpers/loadPlanningHost.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { respondJson } from "#tests/helpers/respondJson.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
@@ -58,16 +58,19 @@ async function search(query: string | undefined) {
     "package.json": JSON.stringify({
       name: "@auaust/app",
       type: "module",
-      repository: "github:AUAUST/app",
     }),
+    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app" } };',
   });
 
   return renderIssueSearch(
-    await searchIssues(await loadPlanningHost(await loadConfig(project.root)), {
-      query,
-      state: "open",
-      short: undefined,
-    }),
+    await searchIssues(
+      await loadPlanningHost(await loadOwnSource(project.root)),
+      {
+        query,
+        state: "open",
+        short: undefined,
+      },
+    ),
   );
 }
 
