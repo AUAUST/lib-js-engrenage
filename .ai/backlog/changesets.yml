@@ -36,3 +36,11 @@ entries:
     leads:
       - extendo excludes ci:publish in packageScripts, 0.30.1, 2026-12-22
     created: 2026-12-22T02:08:20Z
+  - id: BL-2fef63
+    title: The migrations command fails right after an upgrade, before the first sync
+    sites:
+      - src/tools/changesets/migrations/operations/readMigrationRecord.ts
+    want: It prints the notes since the version the project last synced, or its failure names the --from to pass
+    leads:
+      - A project going from 0.30.1 to 0.33.1 had to pass --from 0.30.1 until its first sync, 2026-12-26; only a 0.32.0 note mentions it
+    created: 2026-12-25T23:30:51Z

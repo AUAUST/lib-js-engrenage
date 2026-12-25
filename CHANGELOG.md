@@ -93,7 +93,7 @@
   - Migrate:
     1. After this release's other notes, default-export `defineMetalbrainConfig.at(import.meta.url)({ … })` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`, moving there in the same edit, as hooks check nothing in between, each option of the engrenage config's `agents`, without that key, but `attribution`, `gate`, `instructionFiles` and `preferred`, and of its `github` but `repositories`, `testShards` and `workflows`. Drop the types of `@auaust/engrenage` annotating them.
     2. Run `pnpm engrenage sync` until it passes, and name the new file in your own rules and instructions citing the engrenage config for a moved option.
-    3. Run `pnpm add -D '@auaust/metalbrain@^0.1.0'`.
+    3. Run `pnpm add -D '@auaust/metalbrain@^0.1.0'`. `node_modules/.bin/metalbrain` stays engrenage's, which hands over to it.
     4. Run `pnpm engrenage metalbrain:rename`, then `pnpm engrenage sync`.
     5. With GitHub planning on, run `pnpm metalbrain github fetch`, then `pnpm engrenage sync`.
     6. Run `pnpm engrenage gate --worktree`, then commit.
