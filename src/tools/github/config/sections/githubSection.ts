@@ -32,13 +32,9 @@ export const githubSection = declareSection({
     );
 
     const repositories = once(async () => {
-      const [{ optional }, { gitReader }] = await Promise.all([
-        config.resolve("packageJson"),
-        import("#tools/github/adapters/gitReader.ts"),
-      ]);
+      const { optional } = await config.resolve("packageJson");
 
       return resolveRegisteredRepositories({
-        git: gitReader,
         root: config.context.root,
         name: optional.name,
         dependencies: optional.dependencies,

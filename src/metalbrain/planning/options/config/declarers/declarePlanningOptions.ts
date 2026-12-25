@@ -11,19 +11,12 @@ import { parseManifestRepository } from "#metalbrain/planning/options/utils/pars
  */
 export function declarePlanningOptions({
   sheetCommand,
-  registeredBase,
   planningDefault = "off",
 }: {
   /**
    * The host's command generating the planning sheet, which the descriptions name.
    */
   readonly sheetCommand: string;
-
-  /**
-   * The repositories the host registers by itself, in the words the option's
-   * description gives them.
-   */
-  readonly registeredBase?: string;
 
   /**
    * When the host turns planning on by itself, in the words the option's
@@ -38,9 +31,6 @@ export function declarePlanningOptions({
       },
       description: [
         "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
-        ...(registeredBase === undefined
-          ? []
-          : [`Adds to or replaces ${registeredBase}.`]),
         "Every `--repo` option accepts a short name.",
       ],
       optional: {

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { entries } from "@auaust/toolkit/object";
 
 import { readManifestRepository } from "#tools/github/operations/readManifestRepository.ts";
-import type { GitReader } from "#metalbrain/planning";
+import { readRepository } from "#tools/github/operations/readRepository.ts";
 import type { Directory, PackageName, PackageNames } from "#types";
 
 function splitPackageName(name: PackageName) {
@@ -16,13 +16,11 @@ function splitPackageName(name: PackageName) {
 }
 
 export async function resolveRegisteredRepositories({
-  git,
   root,
   name,
   dependencies,
   configured,
 }: {
-  git: GitReader;
   root: Directory;
   name: PackageName | undefined;
   dependencies: PackageNames | undefined;
@@ -31,7 +29,7 @@ export async function resolveRegisteredRepositories({
   const repositories = new Map<string, string>();
 
   if (name !== undefined) {
-    const current = await git.readRepository(root);
+    const current = await readRepository(root);
 
     if (current !== undefined) {
       repositories.set(splitPackageName(name).unscoped, current);

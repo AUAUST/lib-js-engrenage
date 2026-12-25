@@ -105,7 +105,7 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
 │  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.
-│  ├─ github*  Own the `github` config section, generate GitHub repository workflows and answer planning's Git reads.
+│  ├─ github*  Own the `github` config section, read the repositories a project names and generate GitHub repository workflows.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
 │  ├─ metalbrain*{agents* claude* definer package planning}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.

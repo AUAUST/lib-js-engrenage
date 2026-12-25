@@ -11,6 +11,7 @@ export { githubSection } from "#tools/github/config/sections/githubSection.ts";
 // @barrel operations
 export { locateWorkflowFiles } from "#tools/github/operations/locateWorkflowFiles.ts";
 export { readManifestRepository } from "#tools/github/operations/readManifestRepository.ts";
+export { readRepository } from "#tools/github/operations/readRepository.ts";
 export { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 export { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 export { resolveRegisteredRepositories } from "#tools/github/operations/resolveRegisteredRepositories.ts";
@@ -22,6 +23,7 @@ export { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 
 // @barrel config/schemas
 export { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
+export { repositoriesSchema } from "#tools/github/config/schemas/repositoriesSchema.ts";
 // @end
 
 // @barrel types
@@ -29,5 +31,5 @@ export type * from "#tools/github/types";
 // @end
 
 // @barrel adapters
-export { gitReader } from "#tools/github/adapters/gitReader.ts";
+
 // @end

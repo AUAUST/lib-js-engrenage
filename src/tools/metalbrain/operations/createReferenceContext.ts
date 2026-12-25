@@ -1,4 +1,4 @@
-import { gitReader } from "#tools/github";
+import { readRepository } from "#tools/github";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
@@ -17,7 +17,7 @@ export async function createReferenceContext(
     createReferenceContext: createContext,
   } = await loadMetalbrain(root, "commands");
 
-  return createContext(gitReader, root, async () => {
+  return createContext({ readRepository }, root, async () => {
     const config = await loadConfig();
 
     return config.resolve("github");

@@ -1,5 +1,4 @@
-import { readOriginRepository } from "#metalbrain/planning";
-import { gitReader } from "#tools/github/adapters/gitReader.ts";
+import { readOriginRepository } from "#tools/git";
 import type { Step } from "#project/steps";
 
 const field = "repository";
@@ -14,11 +13,11 @@ export function createRepositoryStep(): Step {
       return (
         published &&
         (await readPackageJson([field])) === undefined &&
-        (await readOriginRepository(gitReader, context.root)) !== undefined
+        (await readOriginRepository(context.root)) !== undefined
       );
     },
     async plan({ context, writePackageJson }) {
-      const repository = await readOriginRepository(gitReader, context.root);
+      const repository = await readOriginRepository(context.root);
 
       if (repository === undefined) {
         return;

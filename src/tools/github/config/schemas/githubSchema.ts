@@ -2,6 +2,7 @@ import { integer, minValue, number, picklist, pipe } from "valibot";
 
 import { declare, declareObject } from "#foundation/options";
 import { declarePlanningOptions } from "#metalbrain/planning";
+import { repositoriesSchema } from "#tools/github/config/schemas/repositoriesSchema.ts";
 import {
   planningSheetCommand,
   workflowSetNames,
@@ -12,7 +13,6 @@ import type { PackageName } from "#types";
 
 const planningOptions = declarePlanningOptions({
   sheetCommand: planningSheetCommand,
-  registeredBase: "the current package and its installed same-scope dependencies, each registered under its unscoped name",
   planningDefault: "whether `repository` in package.json names a GitHub repository",
 });
 
@@ -43,7 +43,19 @@ export const githubSchema = declareObject(
       ],
       optional: { value: 1 },
     }),
-    repositories: planningOptions.repositories,
+    repositories: declare(repositoriesSchema, {
+      merge: {
+        kind: "tree",
+      },
+      description: [
+        "Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.",
+        "Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.",
+        "Every `--repo` option accepts a short name.",
+      ],
+      optional: {
+        value: {},
+      },
+    }),
     labels: planningOptions.labels,
     owners: planningOptions.owners,
     planning: planningOptions.planning,

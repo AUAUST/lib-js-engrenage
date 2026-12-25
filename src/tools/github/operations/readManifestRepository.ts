@@ -3,9 +3,11 @@ import { join } from "node:path";
 
 import { object, optional, string, union } from "valibot";
 
+import { isString } from "@auaust/toolkit/string";
+
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
-import { parseManifestRepository } from "#metalbrain/planning";
+import { parseRepository } from "#foundation/references";
 import type { Directory } from "#types";
 
 const manifestSchema = object({
@@ -28,5 +30,7 @@ export async function readManifestRepository(
 
   const { repository } = validate(manifestSchema, manifest, path);
 
-  return parseManifestRepository(repository);
+  if (repository !== undefined) {
+    return parseRepository(isString(repository) ? repository : repository.url);
+  }
 }
