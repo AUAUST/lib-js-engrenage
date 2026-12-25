@@ -54,6 +54,7 @@ export { refuseCopyReferences } from "#tools/metalbrain/operations/refuseCopyRef
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
+export { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.ts";
 // @end
 
 // @barrel config/schemas

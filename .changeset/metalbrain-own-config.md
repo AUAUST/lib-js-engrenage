@@ -42,3 +42,5 @@
 - Change `engrenage init` to install the agent files, rules, backlog and Claude settings `.config/metalbrain.ts` states where the project has one
 - Change `future/metalbrain/instructions` to read the texts of the package `@auaust/metalbrain` at `@auaust/metalbrain/<kind>s/<name>.md`, any other package's staying at `<package>/metalbrain/<kind>s/<name>.md`
 - Add `formatTextReference` and `readInstructionPath` to `future/metalbrain/instructions`, writing and reading a reference to a package's text, and `metalbrainPackage` to `future/metalbrain/instructions/constants`
+- Add `ContributingPackage` to `future/metalbrain/facts`, `listContributingPackages` to `future/metalbrain/instructions` and `shipsOthersFlag` to its `constants`, stating which packages contribute and whether each ships another's texts
+- Change `isSkillFileReference` of `future/metalbrain/instructions` to know a shared file only at the path its package exports its texts at
