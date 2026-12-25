@@ -12,6 +12,7 @@ import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { installMetalbrainStub } from "#tests/helpers/installMetalbrainStub.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
+import { syncLefthookConfig } from "#tools/lefthook";
 import {
   createAgentFileCheck,
   createAgentRulesStep,
@@ -348,6 +349,38 @@ test(
     ).rejects.toThrow("holds no .config/metalbrain.ts: create it");
   },
 );
+
+test("`agents.preferred` takes an agent the declared package alone states, and refuses one none does", async () => {
+  async function loadPreferring(name: string) {
+    const project = createProject({
+      ".config/engrenage.mjs": `export default { agents: { preferred: ["${name}"] } };\n`,
+      "lefthook.yml": "",
+    });
+
+    await installMetalbrainStub(project.root, [
+      {
+        name: "cursor",
+        variables: { shell: "CURSOR_AGENT" },
+      },
+    ]);
+
+    return { project, config: await loadConfig(project.root) };
+  }
+
+  const { project, config } = await loadPreferring("cursor");
+
+  await syncLefthookConfig(config);
+
+  await config.context.filesystem.flush();
+
+  expect(project.read("lefthook.yml")).toContain('test -n "$CURSOR_AGENT"');
+
+  const misspelt = await loadPreferring("cursr");
+
+  await expect(misspelt.config.resolve("agents")).rejects.toThrow(
+    "agents.preferred lists cursr, which no active agent runtime contributes; active runtimes: claude, cursor",
+  );
+});
 
 test("renaming fails in a project not declaring the package", async () => {
   const project = createProject({

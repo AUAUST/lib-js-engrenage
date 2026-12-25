@@ -1,5 +1,6 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { claudeRuntime } from "#metalbrain/claude/constants";
 import { gitDirectory } from "#metalbrain/git/constants";
 import {
   handoffsDirectory,
@@ -48,6 +49,12 @@ export const ownFeatures = freeze([
   claudeFeature,
   planningFeature,
 ] as const);
+
+/**
+ * The agents metalbrain has a runtime for, each with its name and the variables
+ * its client sets, for a host to read before any project's config.
+ */
+export const ownAgents = freeze([claudeRuntime] as const);
 
 /**
  * The parts of the agent files metalbrain's sync writes, in the order it does.

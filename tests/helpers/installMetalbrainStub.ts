@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 
 import { entries, fromEntries, keys } from "@auaust/toolkit/object";
 
+import type { AgentRuntime } from "#metalbrain/runtimes";
+
 const source = new URL("../../src/metalbrain/", import.meta.url);
 
 const texts = new URL("../../data/metalbrain/", import.meta.url);
@@ -25,9 +27,16 @@ const entryPaths = [
   "runtimes",
 ];
 
+type StubAgent = Pick<AgentRuntime, "name" | "variables">;
+
 const callsKey = "engrenage.tests.metalbrainCalls";
 
-function renderEntry(path: string, module: string, names: readonly string[]) {
+function renderEntry(
+  path: string,
+  module: string,
+  names: readonly string[],
+  agents: readonly StubAgent[],
+) {
   return `import * as copy from ${JSON.stringify(module)};
 
 const calls = (globalThis[Symbol.for(${JSON.stringify(callsKey)})] ??= new Set());
@@ -43,6 +52,7 @@ function record(name, value) {
 }
 
 const stubbed = {
+  ownAgents: copy.ownAgents && [...copy.ownAgents, ...${JSON.stringify(agents)}],
   async loadHostedSource(...args) {
     const source = await copy.loadHostedSource(...args);
 
@@ -66,12 +76,13 @@ ${names
 }
 
 /**
- * Installs at `root` a stub of metalbrain's package running engrenage's copy on
- * the texts it holds itself, planning's aside; returns the entries loaded and,
- * as `<entry>:<name>`, the functions called.
+ * Installs at `root` a stub of metalbrain's package: engrenage's copy with
+ * texts of its own and `agents` added. Returns the entries loaded and, as
+ * `<entry>:<name>`, the functions called.
  */
 export async function installMetalbrainStub(
   root: string,
+  agents: readonly StubAgent[] = [],
 ): Promise<ReadonlySet<string>> {
   const target = join(root, "node_modules/@auaust/metalbrain");
 
@@ -96,7 +107,7 @@ export async function installMetalbrainStub(
 
     const exported = (await import(module)) as object;
 
-    files[`${path}.js`] = renderEntry(path, module, keys(exported));
+    files[`${path}.js`] = renderEntry(path, module, keys(exported), agents);
   }
 
   for (const [file, content] of entries(files)) {

@@ -2707,3 +2707,8 @@ entries:
     tried: printed `==` as a separator between commands
     stopped: hook refused the whole command; reran it
     created: 2026-12-25T06:13:22Z
+  - id: FR-236388
+    subject: zsh glob and = expansion
+    tried: one command reading many files with a glob and a separator of = signs
+    stopped: zsh refused the unmatched glob and a hook refused the = word; reran with neither
+    created: 2026-12-25T08:35:38Z

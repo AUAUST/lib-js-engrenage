@@ -1,6 +1,7 @@
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { map } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
@@ -10,7 +11,7 @@ import {
   type Filesystem,
 } from "#foundation/filesystem";
 import { claudeAgentRuntime } from "#metalbrain/claude";
-import { planningFeature } from "#metalbrain/commands/constants";
+import { ownAgents, planningFeature } from "#metalbrain/commands/constants";
 import { isProjectFile } from "#metalbrain/commands/operations/isProjectFile.ts";
 import { readTextPackage } from "#metalbrain/commands/operations/readTextPackage.ts";
 import { registerRepositories } from "#metalbrain/commands/utils/registerRepositories.ts";
@@ -25,7 +26,7 @@ import {
   planningInstructions,
   planningSheetRule,
 } from "#metalbrain/planning/constants";
-import { selectPreferredAgents } from "#metalbrain/runtimes";
+import { selectPreferredAgents, type AgentRuntime } from "#metalbrain/runtimes";
 import type { ProjectSource } from "#metalbrain/commands/ports";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
 import type {
@@ -33,6 +34,10 @@ import type {
   HostRuleGenerator,
   MetalbrainConfig,
 } from "#metalbrain/config";
+
+const runtimes = {
+  claude: claudeAgentRuntime,
+} as const satisfies Record<(typeof ownAgents)[number]["name"], AgentRuntime>;
 
 /**
  * The project metalbrain's own `config` states, its writes staged until settled
@@ -150,7 +155,7 @@ export async function createConfigSource(
       preferred: (
         agents.preferred &&
         selectPreferredAgents(agents.preferred, {
-          runtimes: [claudeAgentRuntime.name],
+          runtimes: map(ownAgents, ({ name }) => name),
           option: describeOption("preferred"),
         })
       ),
@@ -221,7 +226,7 @@ export async function createConfigSource(
       };
     },
     loadRuntimes() {
-      return Promise.resolve([claudeAgentRuntime]);
+      return Promise.resolve(map(ownAgents, ({ name }) => runtimes[name]));
     },
     host: {
       ...host,

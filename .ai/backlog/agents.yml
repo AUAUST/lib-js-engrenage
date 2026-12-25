@@ -379,14 +379,3 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
-  - id: BL-d5ca97
-    title: A name engrenage does not recognise in `agents.preferred` hangs a project declaring metalbrain
-    sites:
-      - src/tools/metalbrain/operations/loadAgentNames.ts
-    why: The metalbrain config takes `preferred` from the engrenage config, whose `agents` section waits for the runtimes that config states
-    want: An agent only the declared package states is accepted, a misspelt one refused
-    facts:
-      - "`createCheckedSource` calls `loadAgents` before answering any source (src/metalbrain/commands/adapters/createCheckedSource.ts, 22b9b9337)"
-    leads:
-      - A test preferring `cursor` on the stub package timed out at 30 s in `config.resolve("agents")` (2026-12-25)
-    created: 2026-12-25T08:14:37Z
