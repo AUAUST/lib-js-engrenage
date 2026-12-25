@@ -342,6 +342,9 @@ taps:
   - {id: FR-3723a9, at: 2026-12-25T19:42:43Z, note: issue draft entry over its word cap}
   - {id: FR-f751e2, at: 2026-12-25T21:27:44Z, note: pnpm refusing scripts until an install}
   - {id: FR-bdddad, at: 2026-12-25T21:34:41Z, note: "help.test.src.ts of bin/metalbrain at load 14, 1.7s alone; retried"}
+  - {id: FR-eb4aa9, at: 2026-12-25T23:45:30Z, note: shell hook on zsh split flag}
+  - {id: FR-98ed18, at: 2026-12-25T23:45:30Z, note: unquoted grep --include glob}
+  - {id: FR-117305, at: 2026-12-25T23:45:30Z, note: cd kept across calls}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

@@ -1,15 +1,18 @@
-import { globSync, rmSync } from "node:fs";
+import { appendFileSync, globSync, rmSync } from "node:fs";
+import { join } from "node:path";
 
 import { expect, test } from "vitest";
 
+import { listReferences } from "@auaust/metalbrain/instructions";
 import { keys, record } from "@auaust/toolkit/object";
 
-import { listReferences } from "#metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
-import { installMetalbrainStub } from "#tests/helpers/installMetalbrainStub.ts";
+import { installMetalbrain } from "#tests/helpers/installMetalbrain.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { recordMetalbrainCalls } from "#tests/helpers/recordMetalbrainCalls.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import { syncLefthookConfig } from "#tools/lefthook";
@@ -39,7 +42,7 @@ const manifest = JSON.stringify({
   name: "@acme/fixture",
   type: "module",
   repository: "github:acme/fixture",
-  devDependencies: { "@auaust/metalbrain": "1.0.0" },
+  devDependencies: { "@auaust/metalbrain": "*" },
 });
 
 const rule = ".claude/rules/debt.md";
@@ -67,6 +70,44 @@ function createProject(files: Readonly<Record<string, string>> = {}) {
   });
 }
 
+function linkMetalbrain({ resolve }: ReturnType<typeof createProject>) {
+  linkPackage("@auaust/metalbrain", resolve("node_modules/@auaust/metalbrain"));
+}
+
+function run(root: string, ...command: Parameters<typeof runExecutable>[1]) {
+  const { status, output } = runExecutable(root, command);
+
+  expect(status, output).toBe(0);
+}
+
+test(
+  "sync fills the agent files from the declared package and leaves them settled",
+  { timeout: binaryTimeout * 3 },
+  () => {
+    const project = createProject({
+      [rule]: "<!-- @reference @auaust/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+      "CLAUDE.md": "@AGENTS.md\n",
+    });
+
+    const text = join(
+      installMetalbrain(project.root),
+      "data/metalbrain/rules/debt.md",
+    );
+
+    appendFileSync(text, "\nOnly the package's.\n");
+
+    run(project.root, "engrenage", "sync", "--claude-settings");
+
+    expect(project.read(rule)).toContain("Only the package's.");
+
+    expect(project.read(settings)).toContain(
+      "metalbrain hook claude PreToolUse",
+    );
+
+    run(project.root, "engrenage", "sync", "--check");
+  },
+);
+
 test(
   "sync, the gate, the lint pack, Git hooks and init call the declared package",
   { timeout: binaryTimeout },
@@ -76,7 +117,7 @@ test(
       ".claude/rules/planning-sheet.md": "",
     });
 
-    const calls = await installMetalbrainStub(project.root);
+    const calls = await recordMetalbrainCalls(installMetalbrain(project.root));
 
     const config = await loadConfig(project.root, {
       reporter: createTestReporter(),
@@ -204,7 +245,7 @@ test(
 test(
   "a whole swap syncs the agent files, keeping records, committed state and Claude's hooks",
   { timeout: binaryTimeout * 8 },
-  async () => {
+  () => {
     const project = createProject({
       "package.json": JSON.stringify({
         name: "@acme/fixture",
@@ -218,12 +259,6 @@ test(
     });
 
     const { root } = project;
-
-    function run(...command: Parameters<typeof runExecutable>[1]) {
-      const { status, output } = runExecutable(root, command);
-
-      expect(status, output).toBe(0);
-    }
 
     function readKept() {
       const files = [
@@ -240,9 +275,10 @@ test(
       );
     }
 
-    run("engrenage", "sync", "--claude-settings");
+    run(root, "engrenage", "sync", "--claude-settings");
 
     run(
+      root,
       "metalbrain",
       "friction",
       "add",
@@ -254,7 +290,7 @@ test(
       "it failed",
     );
 
-    run("engrenage", "sync");
+    run(root, "engrenage", "sync");
 
     const kept = readKept();
 
@@ -266,11 +302,7 @@ test(
 
     expect(kept[settings]).toContain("metalbrain hook claude PreToolUse");
 
-    await installMetalbrainStub(root);
-
-    const text = "node_modules/@auaust/metalbrain/texts/rules/debt.md";
-
-    project.write(text, `${project.read(text)}\nOnly the package's.\n`);
+    linkMetalbrain(project);
 
     project.write("package.json", manifest);
 
@@ -279,7 +311,7 @@ test(
     expect(refused.status).toBe(1);
     expect(refused.output).toContain("run `engrenage metalbrain:rename`");
 
-    run("engrenage", "metalbrain:rename");
+    run(root, "engrenage", "metalbrain:rename");
 
     expect(project.read("src/index.ts")).toBe(renamedImports);
 
@@ -291,11 +323,9 @@ test(
 
     expect(output).toContain("All good!");
 
-    run("engrenage", "sync");
+    run(root, "engrenage", "sync");
 
-    expect(project.read(rule)).toContain("Only the package's.");
-
-    run("engrenage", "sync", "--check");
+    run(root, "engrenage", "sync", "--check");
 
     expect(readKept()).toEqual(kept);
   },
@@ -327,7 +357,7 @@ test(
     ] as const) {
       const project = createProject(files);
 
-      await installMetalbrainStub(project.root);
+      linkMetalbrain(project);
 
       const config = await loadConfig(project.root);
 
@@ -342,7 +372,7 @@ test(
 
     rmSync(unconfigured.resolve(".config/metalbrain.mjs"));
 
-    await installMetalbrainStub(unconfigured.root);
+    linkMetalbrain(unconfigured);
 
     await expect(
       loadSyncSource(await loadConfig(unconfigured.root)),
@@ -352,19 +382,18 @@ test(
   },
 );
 
+const cursorPackage = {
+  "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./commands/constants":"./constants.js"}}',
+  "node_modules/@auaust/metalbrain/constants.js": 'export const ownAgents = [{ name: "cursor", variables: { shell: "CURSOR_AGENT" } }];',
+};
+
 test("`agents.preferred` takes an agent the declared package alone states, and refuses one none does", async () => {
   async function loadPreferring(name: string) {
     const project = createProject({
       ".config/engrenage.mjs": `export default { agents: { preferred: ["${name}"] } };\n`,
       "lefthook.yml": "",
+      ...cursorPackage,
     });
-
-    await installMetalbrainStub(project.root, [
-      {
-        name: "cursor",
-        variables: { shell: "CURSOR_AGENT" },
-      },
-    ]);
 
     return { project, config: await loadConfig(project.root) };
   }
@@ -394,7 +423,7 @@ test("renaming in engrenage's own project leaves the imports and paths of its co
     "tsconfig.json": paths,
   });
 
-  await installMetalbrainStub(project.root);
+  linkMetalbrain(project);
 
   const config = await loadConfig(project.root);
 
