@@ -154,7 +154,6 @@ taps:
   - {id: FR-b551a3, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
   - {id: FR-b551a3, at: 2026-12-22T01:58:12Z, note: zsh equals-word expansion}
   - {id: FR-da01ad, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
-  - {id: FR-7c38b3, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
   - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
   - {id: FR-589ee2, at: 2026-12-22T03:04:05Z, note: working directory kept between shell calls}
   - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
@@ -164,16 +163,11 @@ taps:
   - {id: FR-da01ad, at: 2026-12-22T18:13:18Z, note: reading GitHub issues with gh}
   - {id: FR-98ed18, at: 2026-12-22T18:13:43Z, note: unquoted glob in a grep option}
   - {id: FR-98ed18, at: 2026-12-22T18:48:14Z, note: zsh glob and equals expansion}
-  - {id: FR-7c38b3, at: 2026-12-22T18:48:56Z, note: zsh expands echo separators starting with =}
   - {id: FR-98ed18, at: 2026-12-22T18:49:47Z, note: zsh word splitting and unmatched globs in ad hoc scans}
-  - {id: FR-7c38b3, at: 2026-12-22T18:50:00Z, note: zsh expanding a separator word starting with =}
-  - {id: FR-7c38b3, at: 2026-12-22T18:50:14Z, note: quoted-less separator in an analyser run}
   - {id: FR-4c68c6, at: 2026-12-22T18:50:17Z, note: analyser reading three issues in a loop}
-  - {id: FR-7c38b3, at: 2026-12-22T19:11:08Z, note: zsh expands a separator word starting with =}
   - {id: FR-98ed18, at: 2026-12-22T19:12:27Z, note: unquoted glob in zsh}
   - {id: FR-9494ec, at: 2026-12-22T19:15:27Z, note: commands absent or different on macOS}
   - {id: FR-4c68c6, at: 2026-12-22T19:15:30Z, note: gh issue list refused by a hook}
-  - {id: FR-7c38b3, at: 2026-12-22T20:09:35Z, note: zsh = expansion}
   - {id: FR-4c68c6, at: 2026-12-22T20:14:08Z}
   - {id: FR-fdcc37, at: 2026-12-22T20:14:08Z}
   - {id: FR-f9f656, at: 2026-12-22T20:30:08Z, note: "metalbrain agents dispatch --brief with a variable path: refused with the whole command; literal path"}
@@ -188,8 +182,6 @@ taps:
   - {id: FR-98ed18, at: 2026-12-22T22:30:26Z, note: merger search over extendo call sites}
   - {id: FR-da01ad, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
   - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
-  - {id: FR-7c38b3, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
-  - {id: FR-7c38b3, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
   - {id: FR-7db798, at: 2026-12-22T23:14:25Z}
   - {id: FR-261b1c, at: 2026-12-23T00:26:10Z, note: sync after adding a sub-domain}
   - {id: FR-da01ad, at: 2026-12-23T00:28:02Z, note: reading an issue with gh issue view}
@@ -241,7 +233,6 @@ taps:
   - {id: FR-20928b, at: 2026-12-23T15:29:42Z, note: "node command held in a variable, then a hook refused the = split flag"}
   - {id: FR-7db798, at: 2026-12-23T16:03:37Z, note: metalbrain commands while a worker edits src}
   - {id: FR-7db798, at: 2026-12-23T16:07:23Z, note: three barrels after moving and removing modules}
-  - {id: FR-7c38b3, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
   - {id: FR-98ed18, at: 2026-12-23T16:26:25Z, note: unquoted glob in a grep option}
   - {id: FR-fdcc37, at: 2026-12-23T16:33:56Z, note: unquoted = separators in zsh}
   - {id: FR-7db798, at: 2026-12-23T16:46:03Z, note: moving a barrelled module}
@@ -256,8 +247,6 @@ taps:
   - {id: FR-10397a, at: 2026-12-23T21:11:00Z, note: sync fails when the lint config imports a new domain}
   - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
   - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
-  - {id: FR-7c38b3, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
-  - {id: FR-7c38b3, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
   - {id: FR-98ed18, at: 2026-12-23T22:27:31Z, note: zsh expands unquoted --include globs}
   - {id: FR-da01ad, at: 2026-12-23T22:39:31Z, note: gh issue view refused}
   - {id: FR-b551a3, at: 2026-12-23T22:47:06Z, note: zsh expands an unquoted word starting with an equals sign}
@@ -284,7 +273,6 @@ taps:
   - {id: FR-97dfcb, at: 2026-12-24T12:42:37Z, note: BSD sed without word boundaries}
   - {id: FR-98ed18, at: 2026-12-24T12:51:44Z, note: zsh expands unquoted grep --include globs}
   - {id: FR-4f3361, at: 2026-12-24T13:05:20Z, note: "2026-12-24, 184efa096: crashes reading 'schema' in declareObject, from loadStructureContract"}
-  - {id: FR-7c38b3, at: 2026-12-24T15:21:21Z, note: "analyser on funnelling: two calls refused on 2026-12-24"}
   - {id: FR-884402, at: 2026-12-24T15:21:23Z, note: same agents load loop refused again; agents load on 16 roles took over 120 s in one command}
   - {id: FR-fdcc37, at: 2026-12-24T15:38:57Z, note: "2026-12-24 writer session, three calls refused at once"}
   - {id: FR-98ed18, at: 2026-12-24T15:38:58Z, note: 2026-12-24 grep --include unquoted}
@@ -332,6 +320,20 @@ taps:
   - {id: FR-884402, at: 2026-12-25T05:46:41Z, note: metalbrain commands in a shell loop}
   - {id: FR-4c68c6, at: 2026-12-25T05:58:46Z, note: gh issue view}
   - {id: FR-9bc30a, at: 2026-12-25T06:03:18Z, note: "six 5 s timeouts at load 54, a build run beside the full gate; none alone at 46"}
+  - {id: FR-5847b4, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
+  - {id: FR-5847b4, at: 2026-12-22T18:48:56Z, note: zsh expands echo separators starting with =}
+  - {id: FR-5847b4, at: 2026-12-22T18:50:00Z, note: zsh expanding a separator word starting with =}
+  - {id: FR-5847b4, at: 2026-12-22T18:50:14Z, note: quoted-less separator in an analyser run}
+  - {id: FR-5847b4, at: 2026-12-22T19:11:08Z, note: zsh expands a separator word starting with =}
+  - {id: FR-5847b4, at: 2026-12-22T20:09:35Z, note: zsh = expansion}
+  - {id: FR-5847b4, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
+  - {id: FR-5847b4, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
+  - {id: FR-5847b4, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
+  - {id: FR-5847b4, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
+  - {id: FR-5847b4, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
+  - {id: FR-5847b4, at: 2026-12-24T15:21:21Z, note: "analyser on funnelling: two calls refused on 2026-12-24"}
+  - {id: FR-5847b4, at: 2026-12-25T06:13:30Z, note: echo separator starting with = in zsh}
+  - {id: FR-5847b4, at: 2026-12-25T06:19:50Z, note: separator word refused twice in a shape session}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -1933,11 +1935,6 @@ entries:
     tried: fed it paths under a linked directory, and a link with a trailing slash
     stopped: fatal error failing the whole batch; cut each path at its first link
     created: 2026-12-19T19:03:19Z
-  - id: FR-7c38b3
-    subject: echo separator starting with = in zsh
-    tried: echo =====1258 between file excerpts
-    stopped: the shell hook refused the whole command
-    created: 2026-12-19T19:25:44Z
   - id: FR-be39f6
     subject: planning issue check default audience
     tried: check on drafts of Problem issues without Fix
@@ -2698,3 +2695,13 @@ entries:
     tried: a loop passing a path variable to backlog update
     stopped: the hook refused the whole command, its unrelated steps included; wrote the path literally
     created: 2026-12-25T05:15:25Z
+  - id: FR-9aaeed
+    subject: scratchpad shared between agents
+    tried: ran a script named fix.py right after the call writing it was refused
+    stopped: another agent had left a fix.py there; it overwrote tests/helpers/checkOwnProject.ts, restored from HEAD; now a directory of my own
+    created: 2026-12-25T06:13:20Z
+  - id: FR-5847b4
+    subject: zsh expands an echoed word starting with =
+    tried: printed `==` as a separator between commands
+    stopped: hook refused the whole command; reran it
+    created: 2026-12-25T06:13:22Z

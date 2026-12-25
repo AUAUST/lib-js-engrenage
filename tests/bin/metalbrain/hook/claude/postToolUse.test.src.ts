@@ -1,11 +1,17 @@
-import { spawnSync } from "node:child_process";
-
 import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
+
+function runHook(root: string, check: string, payload: object) {
+  return runExecutable(
+    root,
+    ["metalbrain", "hook", "claude", "PostToolUse", check],
+    { cwd: root, ...payload },
+  );
+}
 
 test(
   "the output limit notices a shell output past it",
@@ -15,26 +21,11 @@ test(
       ".config/metalbrain.mjs": "export default { outputLimit: 10 };",
     });
 
-    const result = spawnSync(
-      process.execPath,
-      [
-        getExecutable("metalbrain"),
-        "hook",
-        "claude",
-        "PostToolUse",
-        "limitOutput",
-      ],
-      {
-        cwd: project.root,
-        input: JSON.stringify({
-          cwd: project.root,
-          tool_name: "Bash",
-          tool_input: { command: "cat big.log" },
-          tool_response: { stdout: "x".repeat(20), stderr: "" },
-        }),
-        encoding: "utf-8",
-      },
-    );
+    const result = runHook(project.root, "limitOutput", {
+      tool_name: "Bash",
+      tool_input: { command: "cat big.log" },
+      tool_response: { stdout: "x".repeat(20), stderr: "" },
+    });
 
     expect(result.status, result.stderr).toBe(0);
 
@@ -48,41 +39,6 @@ test(
   binaryTimeout,
 );
 
-function runLint(root: string, file: string) {
-  return spawnSync(
-    process.execPath,
-    [getExecutable("metalbrain"), "hook", "claude", "PostToolUse", "lintEdit"],
-    {
-      cwd: root,
-      input: JSON.stringify({
-        cwd: root,
-        tool_name: "Edit",
-        tool_input: { file_path: file },
-      }),
-      encoding: "utf-8",
-    },
-  );
-}
-
-test(
-  "the lint check prints nothing for an ignored file",
-  () => {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "node_modules/ignored.ts": "const leftover = 1;\n",
-    });
-
-    const result = runLint(
-      project.root,
-      project.resolve("node_modules/ignored.ts"),
-    );
-
-    expect(result.status, result.stderr).toBe(0);
-    expect(result.stdout).toBe("");
-  },
-  binaryTimeout,
-);
-
 test(
   "a lint check failing on the config reaches the session as a notice",
   () => {
@@ -92,7 +48,10 @@ test(
       "file.ts": "export const value = 1;\n",
     });
 
-    const result = runLint(project.root, project.resolve("file.ts"));
+    const result = runHook(project.root, "lintEdit", {
+      tool_name: "Edit",
+      tool_input: { file_path: project.resolve("file.ts") },
+    });
 
     expect(result.status, result.stderr).toBe(0);
 

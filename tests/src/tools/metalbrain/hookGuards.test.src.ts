@@ -113,3 +113,28 @@ test(
   },
   binaryTimeout * 2,
 );
+
+test(
+  "the lint check of an edit prints nothing for an ignored file",
+  () => {
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": "export default {};",
+      "node_modules/ignored.ts": "const leftover = 1;\n",
+    });
+
+    const { status, stdout, stderr } = runExecutable(
+      project.root,
+      ["metalbrain", "hook", "claude", "PostToolUse", "lintEdit"],
+      {
+        cwd: project.root,
+        tool_name: "Edit",
+        tool_input: { file_path: project.resolve("node_modules/ignored.ts") },
+      },
+    );
+
+    expect(status, stderr).toBe(0);
+    expect(stdout).toBe("");
+  },
+  binaryTimeout,
+);
