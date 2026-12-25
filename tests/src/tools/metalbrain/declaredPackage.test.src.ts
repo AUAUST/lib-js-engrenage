@@ -7,6 +7,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
+import { loadMetalbrain } from "#tools/metalbrain/package";
 
 const declaration = '{"devDependencies":{"@auaust/metalbrain":"1.0.0"}}';
 
@@ -47,6 +48,70 @@ test(
     }
   },
   binaryTimeout * 3,
+);
+
+const repository = {
+  name: "@auaust/metalbrain",
+  type: "module",
+  bin: { metalbrain: "./bin/metalbrain/executable.ts" },
+  exports: { "./kinds/constants": "./own.js" },
+};
+
+const repositorySource = {
+  ".git/HEAD": "",
+  "bin/metalbrain/executable.ts": 'console.log("own source");',
+  "own.js": 'export const origin = "own source";',
+};
+
+test(
+  "the package's own repository runs the release it declares, not its source",
+  async () => {
+    const project = createTemporaryProject({
+      ...repositorySource,
+      ...installed,
+      "package.json": JSON.stringify({
+        ...repository,
+        devDependencies: { "@auaust/metalbrain": "^1.0.0" },
+      }),
+      "node_modules/@auaust/metalbrain/package.json": JSON.stringify({
+        ...repository,
+        bin: { metalbrain: "./bin/program.js" },
+        exports: { "./kinds/constants": "./release.js" },
+      }),
+      "node_modules/@auaust/metalbrain/release.js": 'export const origin = "release";',
+    });
+
+    const {
+      stdout,
+      stderr,
+    } = runExecutable(project.root, ["metalbrain", "sync"], {});
+
+    expect(JSON.parse(stdout), stderr).toMatchObject({ args: ["sync"] });
+
+    expect(await loadMetalbrain(project.root, "kinds/constants")).toMatchObject(
+      { origin: "release" },
+    );
+  },
+  binaryTimeout,
+);
+
+test(
+  "the package's own repository runs engrenage's copy while it declares none",
+  () => {
+    const project = createTemporaryProject({
+      ...repositorySource,
+      "package.json": JSON.stringify(repository),
+    });
+
+    const {
+      status,
+      stdout,
+    } = runExecutable(project.root, ["metalbrain", "backlog", "add", "--help"]);
+
+    expect(status).toBe(0);
+    expect(stdout).toContain("Usage: metalbrain");
+  },
+  binaryTimeout,
 );
 
 test(

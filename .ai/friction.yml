@@ -2725,3 +2725,13 @@ entries:
     tried: file steps of a plan in a sibling repository as sub-issues, with decisions and questions
     stopped: "Decisions and Questions refused from the parent repository, header lines refused from the target: published each issue from both checkouts in turn"
     created: 2026-12-25T18:51:28Z
+  - id: FR-32bdb8
+    subject: NODE_PATH inherited from another checkout
+    tried: running the full gate
+    stopped: two unrelated tests failed; reproduced them on the base commit, then unset the variable
+    created: 2026-12-25T19:39:40Z
+  - id: FR-f5e2de
+    subject: scratch project config edited by text replacement
+    tried: trying a new config option in a copy of a repository
+    stopped: the edit landed in another section, then twice; placed it by hand and reran
+    created: 2026-12-25T19:39:43Z

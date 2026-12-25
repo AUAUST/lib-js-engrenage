@@ -56,7 +56,9 @@ export async function locateDeclaredProgram(
     return;
   }
 
-  const manifest = findInstalledManifest(root, metalbrain);
+  const manifest = findInstalledManifest(root, metalbrain, {
+    selfReference: false,
+  });
 
   const content = manifest && (await readTextFile(manifest));
 

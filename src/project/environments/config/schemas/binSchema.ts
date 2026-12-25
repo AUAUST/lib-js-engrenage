@@ -1,4 +1,4 @@
-import { record, string } from "valibot";
+import { boolean, record, string } from "valibot";
 
 import { omitRolesSchema, rolesSchema } from "#batiment/roles";
 import { declareLayout } from "#batiment/scopes";
@@ -25,6 +25,13 @@ export const binSchema = declareObject(
       ],
       optional: unset("the entry files found in the bin directories"),
     }),
+    selfLink: declare(boolean(), {
+      description: [
+        "Whether sync writes the package's `link:.` dependency on itself, through which its own repository runs its commands from source.",
+        "`false` removes that link and leaves any other declaration of the package, so the repository runs the commands its dependencies provide, its own published release included.",
+      ],
+      optional: { value: true },
+    }),
   },
   {
     description: [
@@ -36,6 +43,7 @@ export const binSchema = declareObject(
       value: {
         ...disabledCodeEnvironment,
         entries: undefined,
+        selfLink: true,
       },
     },
   },

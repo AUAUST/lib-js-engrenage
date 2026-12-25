@@ -138,7 +138,11 @@ export async function loadMetalbrain(
 
   const source = resolve(root, packageJsonFile);
 
-  const installed = await findInstalledPackage(metalbrain, { root, source });
+  const installed = await findInstalledPackage(metalbrain, {
+    root,
+    source,
+    selfReference: false,
+  });
 
   if (installed === undefined) {
     throw new MissingMetalbrainError(source);

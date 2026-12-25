@@ -77,4 +77,10 @@ export interface BinInput {
   entries?: ({
     [k: string]: string
   } | undefined)
+  /**
+   * Whether sync writes the package's `link:.` dependency on itself, through which its own repository runs its commands from source.
+   * `false` removes that link and leaves any other declaration of the package, so the repository runs the commands its dependencies provide, its own published release included.
+   * @default true
+   */
+  selfLink?: (boolean | undefined)
 }

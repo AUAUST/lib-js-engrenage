@@ -3,12 +3,13 @@ import { posix } from "node:path";
 import { assemble, toArray } from "@auaust/toolkit/array";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
-import { entries, getOwn } from "@auaust/toolkit/object";
+import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
 import { noRoles } from "#batiment/roles/constants";
 import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
 import { findDirectories } from "#foundation/filesystem";
+import { readJsonValue, writeJsonValue } from "#foundation/json";
 import {
   listNamespaceEnvironments,
   resolveBinExecutables,
@@ -31,7 +32,7 @@ import { listTsconfigTargets } from "#tools/typescript";
 import type { Runtime } from "#project/baseline";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
-import type { PackageName } from "#types";
+import type { File, PackageName } from "#types";
 
 const privateFields = ["publishConfig", "exports"] as const;
 
@@ -64,33 +65,15 @@ async function createEnginesFields(
 }
 
 /**
- * Each bin command pointing at its source executable, which the package's
- * self-link runs in its own repository, its built file in `publishConfig.bin`,
- * and the self-link.
+ * Each bin command pointing at its source executable, and its built file in
+ * `publishConfig.bin`.
  */
 function createBinFields(
-  name: PackageName | undefined,
   executables: Readonly<Record<string, BinExecutable>>,
   outDir: string,
 ): PackageField[] {
-  const commands = entries(executables);
-
-  if (commands.length === 0) {
-    return [];
-  }
-
-  if (name === undefined) {
-    throw new Error(
-      `The bin commands ${commands
-        .map(([command]) => {
-          return `'${command}'`;
-        })
-        .join(", ")} need a package name for the package to link itself`,
-    );
-  }
-
-  return [
-    ...commands.flatMap(([command, executable]): PackageField[] => {
+  return entries(executables).flatMap(
+    ([command, executable]): PackageField[] => {
       return [
         {
           location: ["bin", command],
@@ -101,9 +84,47 @@ function createBinFields(
           value: resolveCommandFile(executable, outDir),
         },
       ];
-    }),
-    { location: ["devDependencies", name], value: selfLinkSpecifier },
-  ];
+    },
+  );
+}
+
+/**
+ * The self-link through which the package's repository runs its `commands`
+ * from source.
+ *
+ * @throws {Error} The package has commands but no name.
+ */
+function createSelfLinkFields(
+  name: PackageName | undefined,
+  commands: readonly string[],
+): PackageField[] {
+  if (commands.length === 0) {
+    return [];
+  }
+
+  if (name === undefined) {
+    throw new Error(
+      `The bin commands ${commands
+        .map((command) => {
+          return `'${command}'`;
+        })
+        .join(", ")} need a package name for the package to link itself`,
+    );
+  }
+
+  return [{ location: ["devDependencies", name], value: selfLinkSpecifier }];
+}
+
+function removeSelfLink(
+  content: string,
+  path: File,
+  name: PackageName,
+): string {
+  const location = ["devDependencies", name];
+
+  return readJsonValue(content, path, location) === selfLinkSpecifier
+    ? writeJsonValue(content, path, location, undefined, jsonIndentation)
+    : content;
 }
 
 async function createPublishedFields(
@@ -157,7 +178,8 @@ async function createPublishedFields(
 
   return [
     { location: ["files"], value: files },
-    ...createBinFields(name, executables, directory),
+    ...createBinFields(executables, directory),
+    ...(bin.selfLink ? createSelfLinkFields(name, keys(executables)) : []),
   ];
 }
 
@@ -206,7 +228,11 @@ export async function syncPackageJson(config: LoadedConfig) {
 
   const root = context.root;
 
-  const traits = await config.resolve("traits");
+  const [traits, name, bin] = await Promise.all([
+    config.resolve("traits"),
+    config.resolve("name"),
+    config.resolve("bin"),
+  ]);
 
   const fields = await createFields(config, traits);
 
@@ -240,6 +266,10 @@ export async function syncPackageJson(config: LoadedConfig) {
           }
         }
 
+        const base = name === undefined || bin.selfLink
+          ? content
+          : removeSelfLink(content, path, name);
+
         return fields.reduce((current, { location, value }) => {
           return writePackageJsonValue(
             current,
@@ -248,7 +278,7 @@ export async function syncPackageJson(config: LoadedConfig) {
             value,
             jsonIndentation,
           );
-        }, content);
+        }, base);
       },
     },
   ]);

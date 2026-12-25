@@ -14,6 +14,7 @@ export const binSection = declareSection({
       composer.compose(
         {
           entries: option.entries,
+          selfLink: option.selfLink,
         },
         composer.values(await resolveEnvironment(config, option, "bin")),
       ),

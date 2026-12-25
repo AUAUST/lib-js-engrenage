@@ -115,6 +115,7 @@ agents:
     - BL-bacc0a
     - BL-e2ac03
     - BL-0cd1ba
+    - BL-33c4c3
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -402,6 +403,7 @@ pnpm:
     - BL-eaa159
     - BL-4063ba
     - BL-af1c7f
+    - BL-c44ee1
 prettier:
   purpose: "The Prettier tool domain: layout plugin, layout conventions and formatting runs."
   entries:
@@ -557,6 +559,7 @@ tests:
     - BL-369d3b
     - BL-89522e
     - BL-f23098
+    - BL-e92583
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

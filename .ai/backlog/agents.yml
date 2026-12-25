@@ -386,3 +386,13 @@ entries:
     leads:
       - Met setting up AUAUST/lib-js-metalbrain on 0.33.0, `init` failing until `word-caps.json` was deleted (2026-12-25)
     created: 2026-12-25T10:14:52Z
+  - id: BL-33c4c3
+    title: Without installed dependencies, hooks run `bin/metalbrain/executable.ts` even where `bin.selfLink` is off
+    sites:
+      - src/metalbrain/claude/utils/createHookCommand.ts
+      - src/metalbrain/runtimes/constants.ts
+    why: The self link already puts that source among the installed binaries
+    want: A repository kept off its own commands never runs them; an uninstalled one is told to install
+    leads:
+      - "Removing the fallback changes the hook commands of every project, and both copies of metalbrain must agree (read in createHookCommand and #1377, 2026-12-25)"
+    created: 2026-12-25T19:40:39Z

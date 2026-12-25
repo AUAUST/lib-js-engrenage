@@ -139,6 +139,33 @@ describe("syncPackageJson", () => {
     ]);
   });
 
+  test.for([
+    ["removes the self-link an earlier sync wrote", "link:.", undefined],
+    ["keeps a declared release of the package", "^1.0.0", "^1.0.0"],
+    ["adds no declaration of the package", undefined, undefined],
+  ] as const)("without `bin.selfLink`, %s", async ([, declared, expected]) => {
+    const { manifest } = await sync(
+      library.replace("build: {", "bin: { selfLink: false }, build: {"),
+      {
+        name: "pkg",
+        devDependencies: { other: "1.0.0", pkg: declared },
+      },
+      {
+        "bin/cli.ts": "",
+      },
+    );
+
+    const { bin, publishConfig, devDependencies } = await manifest();
+
+    expect(bin).toEqual({ cli: "./bin/cli.ts" });
+    expect(publishConfig.bin).toEqual({ cli: "./dist/bin/cli.mjs" });
+
+    expect(devDependencies).toEqual({
+      other: "1.0.0",
+      ...(expected !== undefined && { pkg: expected }),
+    });
+  });
+
   test("refuses bin commands without a package name", async () => {
     await expect(sync(library, {}, { "bin/cli.ts": "" })).rejects.toThrow(
       "need a package name",
