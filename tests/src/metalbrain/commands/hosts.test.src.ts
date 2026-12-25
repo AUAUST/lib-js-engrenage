@@ -20,24 +20,22 @@ async function createBareProvider() {
     "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], outputLimit: 10 }, github: { planning: false } };',
   });
 
-  const source = createProjectSource(await loadConfig(project.root));
-
-  const bare = {
-    ...source,
+  const source = {
+    ...createProjectSource(await loadConfig(project.root)),
     host: {},
   };
 
   return {
     root: source.root,
     provider: {
-      load: () => Promise.resolve(bare),
+      load: () => Promise.resolve(source),
       loadGuards: () => Promise.resolve({}),
       readRepository: () => Promise.resolve("acme/app"),
     },
   };
 }
 
-test("answers every command without any host function, but listing comments and rendering instructions", async () => {
+test("answers every command without any host function but listing comments", async () => {
   const { root, provider } = await createBareProvider();
 
   const host = createCommandHost(provider, createTestReporter);

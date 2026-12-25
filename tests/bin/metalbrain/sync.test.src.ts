@@ -1,12 +1,11 @@
-import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
 const rule = ".claude/rules/debt.md";
@@ -47,13 +46,7 @@ function createProject(preferred: string, files: Record<string, string> = {}) {
 }
 
 function run(cwd: string, ...args: readonly string[]) {
-  const { status, stdout, stderr } = spawnSync(
-    process.execPath,
-    [getExecutable("metalbrain"), ...args],
-    { cwd, encoding: "utf-8" },
-  );
-
-  return { status, output: stdout + stderr };
+  return runExecutable(cwd, ["metalbrain", ...args]);
 }
 
 test(
@@ -137,13 +130,15 @@ test(
 
     runGit(project.root, "init", "--quiet");
 
-    const { status, stdout, stderr } = spawnSync(
-      process.execPath,
-      [getExecutable(), "sync", "agents", "claude", "--claude-settings"],
-      { cwd: project.root, encoding: "utf-8" },
-    );
+    const { status, output } = runExecutable(project.root, [
+      "engrenage",
+      "sync",
+      "agents",
+      "claude",
+      "--claude-settings",
+    ]);
 
-    expect(status, stdout + stderr).toBe(0);
+    expect(status, output).toBe(0);
     expect(project.read(generated)).toContain("example.");
     expect(project.read(rule)).toContain(`${reference}\n\n# Debt markers`);
     expect(project.read(settings)).toContain("Bash(denied *)");

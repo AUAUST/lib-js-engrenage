@@ -10,6 +10,7 @@ import {
   statsDirectory,
   wordCapsFile,
 } from "#tools/metalbrain/constants";
+import type { AgentFileCheck } from "#metalbrain/commands";
 import type {
   AgentFiller,
   AgentRuleGenerator,
@@ -17,8 +18,27 @@ import type {
 } from "#metalbrain/instructions";
 import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
+import type { SyncTarget } from "#project/sync";
 import type { Plugin } from "#tools/eslint";
 import type { File } from "#types";
+
+function declareCheck(
+  name: AgentFileCheck,
+  reads: readonly string[] = [],
+): SyncTarget {
+  return {
+    name,
+    stage: "check",
+    reads,
+    async load() {
+      const {
+        createAgentFileCheck,
+      } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
+
+      return createAgentFileCheck(name);
+    },
+  };
+}
 
 /**
  * Owns the `agents` config key and slots, the `debt` line marker, the instruction
@@ -170,76 +190,12 @@ export default {
           return syncAgents;
         },
       },
-      {
-        name: "records",
-        stage: "check",
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("records");
-        },
-      },
-      {
-        name: "table-cells",
-        stage: "check",
-        reads: ["agents.instructions"],
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("table-cells");
-        },
-      },
-      {
-        name: "fragment-files",
-        stage: "check",
-        reads: ["agents.instructions"],
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("fragment-files");
-        },
-      },
-      {
-        name: "citations",
-        stage: "check",
-        reads: ["agents.instructions"],
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("citations");
-        },
-      },
-      {
-        name: "readings",
-        stage: "check",
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("readings");
-        },
-      },
-      {
-        name: "word-caps",
-        stage: "check",
-        reads: ["agents.instructions"],
-        async load() {
-          const {
-            createAgentFileCheck,
-          } = await import("#tools/metalbrain/adapters/createAgentFileCheck.ts");
-
-          return createAgentFileCheck("word-caps");
-        },
-      },
+      declareCheck("records"),
+      declareCheck("table-cells", ["agents.instructions"]),
+      declareCheck("fragment-files", ["agents.instructions"]),
+      declareCheck("citations", ["agents.instructions"]),
+      declareCheck("readings"),
+      declareCheck("word-caps", ["agents.instructions"]),
     ],
     "sync.done": [
       {

@@ -1,4 +1,3 @@
-import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 import { expect, test, vi } from "vitest";
@@ -11,34 +10,21 @@ import {
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 
 function run(cwd: string, ...args: readonly string[]) {
-  return spawnSync(process.execPath, [getExecutable("metalbrain"), ...args], {
-    cwd,
-    encoding: "utf-8",
-  });
+  return runExecutable(cwd, ["metalbrain", ...args]);
 }
 
 function runShellGuard(cwd: string, command: string) {
-  return spawnSync(
-    process.execPath,
-    [
-      getExecutable("metalbrain"),
-      "hook",
-      "claude",
-      "PreToolUse",
-      "guardToolUse",
-    ],
+  return runExecutable(
+    cwd,
+    ["metalbrain", "hook", "claude", "PreToolUse", "guardToolUse"],
     {
       cwd,
-      encoding: "utf-8",
-      input: JSON.stringify({
-        cwd,
-        tool_name: "Bash",
-        tool_input: { command },
-      }),
+      tool_name: "Bash",
+      tool_input: { command },
     },
   );
 }
@@ -82,7 +68,7 @@ test(
       "Tools of the project",
     );
 
-    expect(result.status, result.stdout + result.stderr).toBe(0);
+    expect(result.status, result.output).toBe(0);
     expect(result.stdout).toContain("created: .ai/backlog/tooling.yml");
     expect(result.stderr).not.toContain("engrenage");
 
@@ -101,8 +87,8 @@ test(
     const debt = run(project.root, "debt");
 
     expect(debt.status).not.toBe(0);
-    expect(debt.stdout + debt.stderr).toContain("`host.listComments`");
-    expect(debt.stdout + debt.stderr).not.toContain("engrenage config");
+    expect(debt.output).toContain("`host.listComments`");
+    expect(debt.output).not.toContain("engrenage config");
 
     const invalid = createOwnProject('{ host: { format: "prettier" } }');
 

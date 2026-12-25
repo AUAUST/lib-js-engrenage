@@ -15,16 +15,20 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
-test("answers planning without any host function", async () => {
+async function loadSource(options: string, manifest: object = {}) {
   const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/current"}',
-    "engrenage.config.ts": "export default {};",
+    "package.json": JSON.stringify({ type: "module", ...manifest }),
+    "engrenage.config.ts": `export default ${options};`,
   });
 
-  const config = await loadConfig(project.root);
+  return createProjectSource(
+    await loadConfig(project.root, { reporter: createTestReporter() }),
+  );
+}
 
+test("answers planning without any host function", async () => {
   const source = {
-    ...createProjectSource(config),
+    ...(await loadSource("{}", { repository: "github:acme/current" })),
     host: {},
   };
 
@@ -44,12 +48,7 @@ test("answers planning without any host function", async () => {
 });
 
 test("keeps metalbrain's own files uncitable without `listLocalFiles`", async () => {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { git: { local: { files: ["kept.md"] } } };',
-  });
-
-  const source = createProjectSource(await loadConfig(project.root));
+  const source = await loadSource('{ git: { local: { files: ["kept.md"] } } }');
 
   const paths = ["kept.md", ".ai/issues/1.draft.md"];
 
@@ -66,13 +65,8 @@ test("keeps metalbrain's own files uncitable without `listLocalFiles`", async ()
 });
 
 test("renders with metalbrain's own names and directives alone without a host's", async () => {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-  });
-
   const source = {
-    ...createProjectSource(await loadConfig(project.root)),
+    ...(await loadSource('{ agents: { preferred: ["claude"] } }')),
     host: {},
   };
 
@@ -93,12 +87,7 @@ test("renders with metalbrain's own names and directives alone without a host's"
 });
 
 test("names a host's directives among the known ones, refusing metalbrain's own", async () => {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": "export default {};",
-  });
-
-  const source = createProjectSource(await loadConfig(project.root));
+  const source = await loadSource("{}");
 
   const { render } = await loadFragmentRenderer({
     ...source,
@@ -127,17 +116,8 @@ test("names a host's directives among the known ones, refusing metalbrain's own"
 
 test("fills the Compass and the planning sheet itself, the sheet's directive known only with planning", async () => {
   async function loadRenderer(options: string) {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": `export default ${options};`,
-    });
-
-    const source = createProjectSource(
-      await loadConfig(project.root, { reporter: createTestReporter() }),
-    );
-
     return loadFragmentRenderer({
-      ...source,
+      ...(await loadSource(options)),
       host: {},
     });
   }

@@ -1,11 +1,11 @@
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const transcript = JSON.stringify({
   type: "assistant",
@@ -19,15 +19,7 @@ const transcript = JSON.stringify({
 });
 
 function runHook(cwd: string, event: string, payload: object) {
-  return spawnSync(
-    process.execPath,
-    [getExecutable("metalbrain"), "hook", "claude", event],
-    {
-      cwd,
-      input: JSON.stringify(payload),
-      encoding: "utf-8",
-    },
-  );
+  return runExecutable(cwd, ["metalbrain", "hook", "claude", event], payload);
 }
 
 function git(cwd: string, ...args: string[]) {

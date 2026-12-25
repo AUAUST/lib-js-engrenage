@@ -97,6 +97,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-24T16:23:40Z, note: issue read through gh}
   - {id: IL-feda62, at: 2026-12-24T21:39:28Z, note: worker ran gh issue view twice}
   - {id: IL-427553, at: 2026-12-24T23:30:20Z, note: public signature change without changeset}
+  - {id: IL-69b331, at: 2026-12-25T00:09:37Z, note: merger brief without a Thoroughness line}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -648,3 +649,8 @@ entries:
     happened: a worker changed the arguments of two functions 0.32.0 exports and listed it as a plain change in a patch changeset
     expected: a breaking entry with its migration, checked against the last release
     created: 2026-12-24T20:29:45Z
+  - id: IL-e7c2bb
+    subject: done-when clause reported as held despite a known failing case
+    happened: a worker reported agents hints giving the same hints as before while noting it fails on directives of extensions
+    expected: the clause reported as not holding in that case, for its dispatcher to route
+    created: 2026-12-25T00:17:56Z

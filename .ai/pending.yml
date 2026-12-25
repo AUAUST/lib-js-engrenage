@@ -19,8 +19,8 @@ entries:
     created: 2026-12-23T08:29:26Z
   - id: PD-8dc9df
     subject: "consultant pass before #1391"
-    what: "Check #1391 to #1396 against the code of #1382 and #1380; settle BL-c453c5, a listed engrenage shipping texts nothing registers; give #1374 the decisions of .ai/reports/worker-extendo-1382.md: choices on two slots only, extension names mapped to the package, nested lists flattened"
-    why: "The definer rests on code #1380 still changes"
+    what: "Check #1391 to #1396 against the code landed; settle BL-c453c5; give #1374 the decisions of .ai/reports/worker-extendo-1382.md and worker-1388-1389.md, and the latter point: init steps still install from engrenage config"
+    why: "waits on the merger of #1380"
     owner: "#1391"
     created: 2026-12-24T23:11:17Z
   - id: PD-4f895e
