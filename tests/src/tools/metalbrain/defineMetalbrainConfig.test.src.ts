@@ -7,37 +7,27 @@ import { loadConfig } from "#metalbrain/config";
 import { loadConfig as loadProjectConfig } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPackage } from "#tests/helpers/linkPackage.ts";
-import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
+import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 
 function createProject(engrenageConfig: string, options?: string) {
-  const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      name: "@acme/fixture",
-      repository: "github:acme/fixture",
-      devDependencies: { "@changesets/cli": "*" },
-    }),
-    "node_modules/@changesets/cli/package.json": JSON.stringify({
-      name: "@changesets/cli",
-      version: "2.0.0",
-    }),
-    ".config/engrenage.mjs": `export default ${engrenageConfig};\n`,
-    ".config/metalbrain.mjs": renderHostedConfig(options),
-  });
-
-  runGit(project.root, "init");
-
-  linkPackage(
-    "@auaust/engrenage",
-    project.resolve("node_modules/@auaust/engrenage"),
+  return createHostedProject(
+    {
+      "package.json": JSON.stringify({
+        name: "@acme/fixture",
+        repository: "github:acme/fixture",
+        devDependencies: { "@changesets/cli": "*" },
+      }),
+      "node_modules/@changesets/cli/package.json": JSON.stringify({
+        name: "@changesets/cli",
+        version: "2.0.0",
+      }),
+      ".config/engrenage.mjs": `export default ${engrenageConfig};\n`,
+    },
+    options,
   );
-
-  return project;
 }
 
 async function loadSource(project: ReturnType<typeof createProject>) {

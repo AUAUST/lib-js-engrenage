@@ -655,3 +655,8 @@ entries:
     happened: a worker reported agents hints giving the same hints as before while noting it fails on directives of extensions
     expected: the clause reported as not holding in that case, for its dispatcher to route
     created: 2026-12-25T00:17:56Z
+  - id: IL-cef2cb
+    subject: files changed during a running full gate
+    happened: a probe test added and removed while the full gate ran failed it
+    expected: no file changes until the gate ends
+    created: 2026-12-25T02:54:03Z

@@ -1,27 +1,19 @@
 import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPackage } from "#tests/helpers/linkPackage.ts";
-import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
+import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { createAgentsStep, createClaudeSettingsStep } from "#tools/metalbrain";
 import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 async function createContext(options: string) {
-  const project = createTemporaryProject({
-    "package.json": '{"name":"@acme/fixture","type":"module","repository":"github:acme/fixture"}',
-    ".config/engrenage.mjs": "export default {};\n",
-    ".config/metalbrain.mjs": renderHostedConfig(options),
-    "CLAUDE.md": "@AGENTS.md\n",
-  });
-
-  runGit(project.root, "init");
-
-  linkPackage(
-    "@auaust/engrenage",
-    project.resolve("node_modules/@auaust/engrenage"),
+  const project = createHostedProject(
+    {
+      "package.json": '{"name":"@acme/fixture","type":"module","repository":"github:acme/fixture"}',
+      ".config/engrenage.mjs": "export default {};\n",
+      "CLAUDE.md": "@AGENTS.md\n",
+    },
+    options,
   );
 
   const context = await createStepContext({

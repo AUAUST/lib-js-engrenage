@@ -7,7 +7,10 @@ import { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 import type { MetalbrainInput } from "#metalbrain/config";
 import type { LoadedConfig } from "#project/config";
-import type { MetalbrainDefinition } from "#tools/metalbrain/types";
+import type {
+  MetalbrainDefinition,
+  ProjectAgents,
+} from "#tools/metalbrain/types";
 
 /**
  * Returns metalbrain's configuration, `options` beside what engrenage's config
@@ -41,10 +44,12 @@ function defineMetalbrainConfigAt(
     return config;
   });
 
-  async function loadAgents() {
-    const config = await load();
+  function readAgents<Value>(read: (agents: ProjectAgents) => Value) {
+    return async () => {
+      const config = await load();
 
-    return config.resolve("agents");
+      return read(await config.resolve("agents"));
+    };
   }
 
   return {
@@ -56,21 +61,11 @@ function defineMetalbrainConfigAt(
       return loadCodeFiles(await load());
     },
     ...options,
-    async preferred() {
-      const { preferred } = await loadAgents();
-
+    preferred: readAgents(({ preferred }) => {
       return preferred && [...preferred];
-    },
-    async attribution() {
-      const { attribution } = await loadAgents();
-
-      return attribution;
-    },
-    async instructionFiles() {
-      const { instructionFiles } = await loadAgents();
-
-      return instructionFiles;
-    },
+    }),
+    attribution: readAgents(({ attribution }) => attribution),
+    instructionFiles: readAgents(({ instructionFiles }) => instructionFiles),
     async github() {
       const {
         loadGithubOptions,

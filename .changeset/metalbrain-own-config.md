@@ -28,8 +28,7 @@
   Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.
 - Change! `addRuleCommand` from `metalbrain/constants` to `future/metalbrain/commands/constants`
   Migrate: import it from `@auaust/engrenage/future/metalbrain/commands/constants`.
-- Change! `agentsPackageSource` and `instructionEntry` from `metalbrain/constants` to `future/metalbrain/instructions/constants`
-  Migrate: import them from `@auaust/engrenage/future/metalbrain/instructions/constants`.
+- Add `agentsPackageSource` and `instructionEntry` to `future/metalbrain/instructions/constants`, which `metalbrain/constants` still exports
 - Add `defineMetalbrainConfig` to `@auaust/engrenage/metalbrain`, giving `.config/metalbrain.ts` what the engrenage config states and engrenage's answers as its `host`, beside metalbrain's own options, typed `MetalbrainDefinition`; it fails on an option of metalbrain's still set in the engrenage config, naming its new place
 - Add the `agents.stopChecks` slot, whose entries answer why an agent run may not stop yet
 - Add `ownFeatures` to `future/metalbrain/commands/constants`, the names `@extension` blocks know metalbrain's own features by

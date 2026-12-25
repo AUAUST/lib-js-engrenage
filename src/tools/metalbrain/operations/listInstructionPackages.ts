@@ -23,6 +23,7 @@ export async function listInstructionPackages(
 
   const activeNames = new Set(map(active, ({ name }) => name));
 
+  // @debt an extension the config states inline is passed on by its name too, failing as no installed package when it contributes instructions
   function packageOf(name: string): string {
     return builtins.has(name) && name !== planningFeature ? engrenage : name;
   }

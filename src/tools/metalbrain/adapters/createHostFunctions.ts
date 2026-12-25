@@ -25,33 +25,27 @@ export function createHostFunctions(
 ): Required<Omit<HostFunctions, keyof HookGuards>> {
   return {
     async format(content, file) {
-      const config = await load();
-
       const {
         loadInstructionFormatter,
       } = await import("#tools/metalbrain/operations/loadInstructionFormatter.ts");
 
-      const format = await loadInstructionFormatter(config);
+      const format = await loadInstructionFormatter(await load());
 
       return format(content, file);
     },
     async listComments() {
-      const config = await load();
-
       const {
         createProjectCommentLister,
       } = await import("#tools/metalbrain/adapters/createProjectCommentLister.ts");
 
-      return createProjectCommentLister(config)();
+      return createProjectCommentLister(await load())();
     },
     async lintEdit(file) {
-      const config = await load();
-
       const {
         lintEditedFile,
       } = await import("#tools/metalbrain/operations/lintEditedFile.ts");
 
-      return lintEditedFile(config, file);
+      return lintEditedFile(await load(), file);
     },
     async listLinkedCheckouts(directory) {
       const { readLinkedCheckouts } = await import("#tools/pnpm");
@@ -59,13 +53,11 @@ export function createHostFunctions(
       return readLinkedCheckouts(directory);
     },
     async listLocalFiles(own) {
-      const config = await load();
-
       const {
         listLocalFilePatterns,
       } = await import("#tools/metalbrain/operations/listLocalFilePatterns.ts");
 
-      return listLocalFilePatterns(config, own);
+      return listLocalFilePatterns(await load(), own);
     },
     async locateCache(name) {
       const config = await load();
@@ -75,13 +67,11 @@ export function createHostFunctions(
       return caches.for(name);
     },
     async listFeatures() {
-      const config = await load();
-
       const {
         listActiveExtensions,
       } = await import("#tools/metalbrain/operations/listActiveExtensions.ts");
 
-      const active = await listActiveExtensions(config);
+      const active = await listActiveExtensions(await load());
 
       return active
         .map(({ name }) => name)
@@ -110,22 +100,18 @@ export function createHostFunctions(
       );
     },
     async listRuleGenerators() {
-      const config = await load();
-
       const {
         listRuleGenerators,
       } = await import("#tools/metalbrain/operations/listRuleGenerators.ts");
 
-      return listRuleGenerators(config, { except });
+      return listRuleGenerators(await load(), { except });
     },
     async locateExport(name, path) {
-      const config = await load();
-
       const {
         locateOwnExport,
       } = await import("#tools/metalbrain/operations/locateOwnExport.ts");
 
-      return locateOwnExport(config, name, path);
+      return locateOwnExport(await load(), name, path);
     },
     listDeniedPermissions() {
       return claudePermissions.deny;

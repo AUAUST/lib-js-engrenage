@@ -1258,3 +1258,10 @@ entries:
     facts:
       - "ESLint 10.13.0, Vite 8.3.5, Vitest 5.0.5 and tsdown 0.23.7 never look in `.config`, only taking `--config`. Source: their installed code."
     created: 2026-12-23T23:38:42Z
+  - id: DS-02603a
+    subject: removing syncAgentFiles
+    need: drop a public function no source calls
+    reason: its replacement also writes generated rules, failing the tests built on it
+    facts:
+      - Calling syncAgents instead fails 16 tests of four files under tests/src/tools/metalbrain, on the missing GitHub snapshot (run at 3f34b71a8).
+    created: 2026-12-25T02:54:00Z
