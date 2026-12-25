@@ -1,5 +1,107 @@
 # @auaust/engrenage
 
+## 0.33.0
+
+### Minor Changes
+
+- Add `gitReader` to `future/metalbrain/planning`, answering planning's Git reads without a host, the current repository being the one `origin` names (ec90c6ffa)
+- Change! the current repository to be given by a `GitReader`'s `readRepository`, `resolveCurrentRepository` and `resolveRegisteredRepositories` leaving `future/metalbrain/planning` (ec90c6ffa)
+  - Migrate: call `readRepository(root)` of `gitReader`, from `future/metalbrain/planning`; read the registered repositories from the `github` section of the loaded config.
+- Remove! `commitKeywordSource` from `git/constants` (ec90c6ffa)
+  - Migrate: state the pattern where you need it.
+- Add `github.owners`, the GitHub users and organizations whose repositories agents may write to, the current repository's owner when unset (552d7f855)
+- Add `agents.codeFiles`, the globs of files the rules on code load for (552d7f855)
+- Change the files the `debt` rule loads for to those of the languages the project uses (552d7f855)
+- Change! the `model`, `tools` and `disallowedTools` of a contributed agent entry to sit under `runtimes.claude` (552d7f855)
+  - Migrate: in each agent entry your packages or extensions contribute, move `model`, `tools` and `disallowedTools` into `runtimes: { claude: { … } }`.
+- Change! the `SubagentCacheTtl` type to be exported by `future/metalbrain/claude` (552d7f855)
+  - Migrate: import `SubagentCacheTtl` from `@auaust/engrenage/future/metalbrain/claude` instead of `future/metalbrain/runtimes`.
+- Change! `subagentCacheTtls` and `defaultSubagentCacheTtl` from `future/metalbrain/runtimes/constants` to `future/metalbrain/claude/constants` (552d7f855)
+  - Migrate: import them from there.
+- Change! `ResolvedAgents` of `future/metalbrain/runtimes` to leave out `subagentCacheTtl` (552d7f855)
+  - Migrate: read it from the `agents` section of the loaded config.
+- Change! `paths` of `RuleEntry` in `future/metalbrain/instructions` to also take a function answering the globs from the project's facts (552d7f855)
+  - Migrate: where you read `paths` of a contributed entry, call it when it is a function; a `RegisteredInstruction` holds the globs already answered.
+- Change `declarePlanningOptions` of `future/metalbrain/planning` to declare `labels` and `owners`, and to take as `planningDefault` when the host turns planning on by itself (552d7f855)
+- Add `future/metalbrain/config`, defining and loading `.config/metalbrain.ts`, its `host` key taking the answers only a host can give and every other one a value or a function computing it (b351502e0)
+- Add `extensions` to `.config/metalbrain.ts`, listing the packages contributing instructions through their `./agents` export and what the project takes of each (b351502e0)
+- Add `shipsOthers` to a package's `./agents` export: `true` lets it ship texts it does not register, as another package's, none of which is offered, its shared files included; `FragmentSources.unchecked` of `future/metalbrain/facts` holds the roots of such packages (b351502e0)
+- Add `@auaust/engrenage/agents`, stating engrenage's own instructions for a `.config/metalbrain.ts` listing `@auaust/engrenage` (b351502e0)
+- Change the errors on a listed package or an `extensions` choice to state the fix and each entry named in a slot getting none (b351502e0)
+- Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere (b351502e0)
+- Change `metalbrain` errors to name an option to set where the config in use states it (b351502e0)
+- Change the `metalbrain` command, hooks included, to run the program of `@auaust/metalbrain` in a project whose `package.json` declares it, failing when it is not installed (b351502e0)
+- Change `engrenage sync`, `gate`, `init`, the lint pack and Git hooks to run `@auaust/metalbrain` in a project whose `package.json` declares it; sync and the gate fail, naming the fix, when it is not installed, `.config/metalbrain.ts` is missing, the engrenage config holds an option of metalbrain's, or a `@reference` names `@auaust/engrenage` for a text metalbrain ships (b351502e0)
+- Change `defineMetalbrainConfig` to refuse an extension stated inline in the engrenage config with agent instructions, which metalbrain takes from packages alone (b351502e0)
+- Change the `engrenage init` question on `.claude/settings.json` to name the file it creates, no longer the hooks' matchers (b351502e0)
+- Add `metalbrain` to `constants`, the name of the package `@auaust/metalbrain` (b351502e0)
+- Add `createConfigProvider` to `future/metalbrain/commands`, finding the projects metalbrain's own config states (b351502e0)
+- Add `metalbrain sync`, writing the agent files the project's config calls for, `--check` failing on outdated ones and `--settings` creating `.claude/settings.json`, then checking them, failing on any violation, and reporting what the project lacks (b351502e0)
+- Add `writeAgentFiles`, `checkAgentFiles` and `loadHostedSource` to `future/metalbrain/commands`, the two steps of that sync for a host to call over its own staged files, and the source it calls them on; `future/metalbrain/commands/constants` lists the parts, checks and reports they take, as `agentFileParts`, `agentFileChecks` and `agentFileReports`, each name typed as `AgentFilePart`, `AgentFileCheck` and `AgentFileReport`, a failed check as `AgentFileFailure` (b351502e0)
+- Change `engrenage sync` to write and check the agent files `.config/metalbrain.ts` states where the project has one, and to name the package of a generator writing outside its rules, no longer its extension (b351502e0)
+- Add `host.listDeniedPermissions` to `.config/metalbrain.ts`, the permissions `.claude/settings.json` denies (b351502e0)
+- Add `host.locateExport` to `.config/metalbrain.ts`, the module to load in place of the one a listed package exports, by which a package listing itself through `defineMetalbrainConfig` contributes from its source, without a build (b351502e0)
+- Add `host.listDirectives` to `.config/metalbrain.ts`, the directives and line markers others fill or own in instruction files, which `metalbrain sync` and `agents hints` leave as they are (b351502e0)
+- Change `metalbrain agents hints` to run on either config, rendering the instruction files alone, without the reports and checks of `engrenage sync` (b351502e0)
+- Add `selectPreferredAgents` to `future/metalbrain/runtimes` (b351502e0)
+- Change `ProjectSource.loadCodeFiles` to allow answering `undefined` for rules on code to load whatever the file (b351502e0)
+- Remove! `defaultLabelColor` from `github/constants` (b351502e0)
+  - Migrate: read a label's color from the loaded config, which fills it in.
+- Change! `requireCurrentRepository` of `future/metalbrain/planning` to take `{ option, hint }`, and `formatUncitableCitations` of `future/metalbrain/records` the option listing lasting paths (b351502e0)
+  - Migrate: pass where the project states its repository as `option`, the former third argument as `hint`, and `citations.lastingOption` to `formatUncitableCitations`.
+- Change! `PlanningHost`, and the host `checkGithubCommand` takes, to require `repositoryOption`, `CitationPolicy` to require `lastingOption`, and the operations of `future/metalbrain/runtimes` reading skill templates to require `describeOption` (b351502e0)
+  - Migrate: state in each where the project sets the option, as messages say it.
+- Change! `resolveHookDirectory` to be exported by `future/metalbrain/hooks`, no longer by `future/metalbrain/runtimes` (b351502e0)
+  - Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.
+- Change! `addRuleCommand` from `metalbrain/constants` to `future/metalbrain/commands/constants` (b351502e0)
+  - Migrate: import it from `@auaust/engrenage/future/metalbrain/commands/constants`.
+- Add `agentsPackageSource` and `instructionEntry` to `future/metalbrain/instructions/constants`, which `metalbrain/constants` still exports (b351502e0)
+- Add `defineMetalbrainConfig` to `@auaust/engrenage/metalbrain`, giving `.config/metalbrain.ts` what the engrenage config states and engrenage's answers as its `host`, beside metalbrain's own options, typed `MetalbrainDefinition`; it fails on an option of metalbrain's still set in the engrenage config, naming its new place (b351502e0)
+- Add the `agents.stopChecks` slot, whose entries answer why an agent run may not stop yet (b351502e0)
+- Add `ownFeatures` to `future/metalbrain/commands/constants`, the names `@extension` blocks know metalbrain's own features by (b351502e0)
+- Fix a definer bound with `.at(import.meta.url)` loading the config of the working directory instead of the project holding the file (b351502e0)
+- Change `engrenage init` to install the agent files, rules, backlog and Claude settings `.config/metalbrain.ts` states where the project has one (b351502e0)
+- Change `future/metalbrain/instructions` to read the texts of the package `@auaust/metalbrain` at `@auaust/metalbrain/<kind>s/<name>.md`, any other package's staying at `<package>/metalbrain/<kind>s/<name>.md` (b351502e0)
+- Add `formatTextReference` and `readInstructionPath` to `future/metalbrain/instructions`, writing and reading a reference to a package's text, and `metalbrainPackage` to `future/metalbrain/instructions/constants` (b351502e0)
+- Add `ContributingPackage` to `future/metalbrain/facts`, `listContributingPackages` to `future/metalbrain/instructions` and `shipsOthersFlag` to its `constants`, stating which packages contribute and whether each ships another's texts (b351502e0)
+- Change `isSkillFileReference` of `future/metalbrain/instructions` to know a shared file only at the path its package exports its texts at (b351502e0)
+- Add `ProjectSource`, `createAgentCommitLister`, `createBriefHost`, `createCitationPolicy`, `createReferenceContext`, `hintInstructions`, `isProjectFile`, `listGeneratedRules`, `loadFragmentRenderer`, `loadInstructionInputs`, `loadInstructionRegistry`, `loadLoadPlans`, `loadMetalbrainFacts`, `loadIssueCheckouts`, `loadPlanningHost`, `loadWorkspace`, `locateInstruction` and `resolveRecordWriteOptions` to `future/metalbrain/commands`, answering metalbrain's planning, references, checkouts, citations, record options, instruction hints and origins, facts, registry, fragment rendering and load plans from what a config states of a project (ffc07a24a)
+- Add `SourceProvider`, `SourceAgents`, `checkProjectAgents`, `createClaudeHost` and `createCommandHost` to `future/metalbrain/commands`, answering metalbrain's commands and hooks in the projects a provider finds (ffc07a24a)
+- Add `HookGuards` to `future/metalbrain/claude`, the guards a host gives metalbrain's hooks (ffc07a24a)
+- Add `HostFunctions` to `future/metalbrain/config`, the answers only a host can give (ffc07a24a)
+- Change! `createMetalbrainFacts` and `createFragmentSources` of `future/metalbrain/facts` to take the active features' names and the packages apart, the `FragmentExtension` type going (ffc07a24a)
+  - Migrate: pass `features`, the names, and `packages`, each `{ root }`, in place of `extensions`; give `createMetalbrainFacts` the `codeFiles` and `owners` it also requires.
+- Change the repository of a linked checkout, or of one an agent is dispatched to, to the one its `origin` names, without reading its `package.json` (ffc07a24a)
+- Change the planning sheet to name `engrenage sync` as its generator (ffc07a24a)
+- Change! the Compass and planning sheet directives to metalbrain's own, `compassFiller` and `missingCompass` leaving `metalbrain/constants` (ffc07a24a)
+  - Migrate: remove any `extensions` choice on `agents.fillers` naming `compass` or `planning-sheet`, which now fails.
+- Change the `agents check` finding on disabled hook synchronization to name `agents.claudeSettings` (ffc07a24a)
+- Change! `pnpmRunVariables` from `pnpm/constants` to `future/metalbrain/runtimes/constants` (ffc07a24a)
+  - Migrate: import it from there.
+- Change! `hookRoots` from `metalbrain/constants` to `future/metalbrain/commands/constants` (ffc07a24a)
+  - Migrate: import it from there.
+- Add `engrenage metalbrain:rename`, renaming the imports and references of what `@auaust/metalbrain` holds from their names in engrenage, in a project declaring that package; sync's refusal of old references names it (d2b1ef215)
+- Deprecate! engrenage's copy of metalbrain, its `future/metalbrain` entries and texts, for `@auaust/metalbrain` (d2b1ef215)
+  - Migrate:
+    1. After this release's other notes, once npm holds `@auaust/metalbrain`, install it.
+    2. Default-export `defineMetalbrainConfig.at(import.meta.url)()` of `@auaust/engrenage/metalbrain` from `.config/metalbrain.ts`.
+    3. Run `pnpm engrenage sync`, moving there each option it names.
+    4. Run `pnpm engrenage metalbrain:rename`, then `pnpm engrenage sync`.
+    5. Run `pnpm engrenage gate --worktree`, then commit.
+- Remove! `syncAgentFiles` from `metalbrain` (8dba93be9)
+  - Migrate: call `syncAgents` of `@auaust/engrenage/metalbrain` instead, which also writes the rules `agents.rules` generators return
+
+### Patch Changes
+
+- Change the issue, planning, consultant and dispatch instructions to split an issue needing about three commits into sub-issues, after finding what makes it larger than stated, without changing how many agents take them (e6ca325a9)
+- Change a dispatched agent's thoroughness stop to `split` whenever one work it took up still needs several whole outcomes, begun or not (e6ca325a9)
+- Change `agents.preferred` to accept `claude`, and Git hooks to recognise its commits, in a project taking no agent runtime; one a declared `@auaust/metalbrain` states is accepted too (c2df24843)
+- Add `recognisedAgents` and `defaultInstructionFiles` to `metalbrain/constants`, the agents engrenage recognises by itself and the default of `agents.instructionFiles` (c2df24843)
+- Add `ownAgents` to `future/metalbrain/commands/constants`, the agents metalbrain has a runtime for, each with its name and variables (c2df24843)
+- Change the `@auaust/extendo` engrenage runs on to `^0.2.1`, whose help states which flags apply to one command and which to the whole run (4595defad)
+- Add `future/metalbrain/commands`, `future/metalbrain/debt`, `future/metalbrain/kinds` and `future/metalbrain/lint`, holding what a host uses of metalbrain's commands, debt markers, record kinds and lint plugin (82e6ddb35)
+- Add to `future/metalbrain/claude`, `instructions`, `planning`, `records` and `runtimes` the operations and types a host binds metalbrain with (82e6ddb35)
+
 ## 0.32.0
 
 ### Minor Changes
