@@ -319,6 +319,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-25T01:31:44Z, note: unquoted glob options in zsh}
   - {id: FR-9bc30a, at: 2026-12-25T02:04:55Z, note: "stop gate and worktree gate run at once, load 61"}
   - {id: FR-9bc30a, at: 2026-12-25T02:40:45Z, note: "worktree gate in a fresh worktree, load about 40: three timeouts, passing alone"}
+  - {id: FR-990e2d, at: 2026-12-25T03:06:47Z, note: "again for #1398: two new names in metalbrain barrels"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
