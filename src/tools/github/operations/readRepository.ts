@@ -1,4 +1,3 @@
-import { readOriginRepository } from "#tools/git";
 import { readManifestRepository } from "#tools/github/operations/readManifestRepository.ts";
 import type { Directory } from "#types";
 
@@ -9,7 +8,13 @@ import type { Directory } from "#types";
 export async function readRepository(
   root: Directory,
 ): Promise<string | undefined> {
-  return (
-    (await readManifestRepository(root)) ?? (await readOriginRepository(root))
-  );
+  const stated = await readManifestRepository(root);
+
+  if (stated !== undefined) {
+    return stated;
+  }
+
+  const { readOriginRepository } = await import("#tools/git");
+
+  return readOriginRepository(root);
 }
