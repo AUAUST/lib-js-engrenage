@@ -1,0 +1,26 @@
+import { metalbrain } from "#constants";
+import { loadMetalbrain } from "#tools/metalbrain/package";
+import type { ProjectSource } from "#metalbrain/commands";
+import type { LoadedConfig } from "#project/config";
+
+/**
+ * The source of `config`'s project, over the files it staged, as the metalbrain
+ * package it declares reads it from metalbrain's own config.
+ *
+ * @throws {Error} That package is not installed, or that config is missing.
+ */
+export async function loadDeclaredSource({
+  context: { root, reporter, filesystem },
+}: LoadedConfig): Promise<ProjectSource> {
+  const { loadHostedSource } = await loadMetalbrain(root, "commands");
+
+  const source = await loadHostedSource(root, { reporter, filesystem });
+
+  if (source === undefined) {
+    throw new Error(
+      `${root} declares ${metalbrain} but holds no .config/metalbrain.ts: create it, exporting what \`defineMetalbrainConfig\` of @auaust/engrenage/metalbrain returns`,
+    );
+  }
+
+  return source;
+}

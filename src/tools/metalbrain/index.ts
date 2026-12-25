@@ -29,6 +29,7 @@ export { createProjectCommentLister } from "#tools/metalbrain/adapters/createPro
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
+export { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
@@ -43,6 +44,7 @@ export { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
 export { listInstructionPackages } from "#tools/metalbrain/operations/listInstructionPackages.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";
+export { listMarkedFiles } from "#tools/metalbrain/operations/listMarkedFiles.ts";
 export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerators.ts";
 export { loadAgentNames } from "#tools/metalbrain/operations/loadAgentNames.ts";
 export { loadAgentRuntimes } from "#tools/metalbrain/operations/loadAgentRuntimes.ts";
@@ -50,9 +52,11 @@ export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+export { loadReferenceRenamer } from "#tools/metalbrain/operations/loadReferenceRenamer.ts";
 export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
 export { refuseCopyReferences } from "#tools/metalbrain/operations/refuseCopyReferences.ts";
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
+export { renameCopyReferences } from "#tools/metalbrain/operations/renameCopyReferences.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 export { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.ts";

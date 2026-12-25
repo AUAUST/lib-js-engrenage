@@ -21,6 +21,7 @@ export async function loadAgentNames(
     return names;
   }
 
+  // @debt loading this source reads `agents.preferred`, which awaits this answer: a name `listAgentNames` lacks, a misspelt one included, never resolves in a project whose metalbrain config takes `preferred` from engrenage
   const { loadHostedSource } = await loadMetalbrain(root, "commands");
 
   const source = await loadHostedSource(root, { reporter, filesystem });

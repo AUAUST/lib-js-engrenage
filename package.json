@@ -393,6 +393,7 @@
     "#tools/metalbrain/definer": "./src/tools/metalbrain/definer/index.ts",
     "#tools/metalbrain/extension": "./src/tools/metalbrain/extension.ts",
     "#tools/metalbrain/package": "./src/tools/metalbrain/package/index.ts",
+    "#tools/metalbrain/package/constants": "./src/tools/metalbrain/package/constants.ts",
     "#tools/metalbrain/planning/constants": "./src/tools/metalbrain/planning/constants.ts",
     "#tools/metalbrain/planning/extension": "./src/tools/metalbrain/planning/extension.ts",
     "#tools/metalbrain/types": "./src/tools/metalbrain/types/index.ts",

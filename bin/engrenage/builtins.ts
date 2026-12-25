@@ -6,9 +6,10 @@ import {
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
 
-import { packages } from "#constants";
+import { engrenage, metalbrain, packages } from "#constants";
 import { defaultMigrationsPackage } from "#tools/changesets/migrations/constants";
 import { scriptsSource } from "#tools/extendo";
+import { renameCommand } from "#tools/metalbrain/package/constants";
 import { linkCommand } from "#tools/pnpm/constants";
 import { defineToolCommand } from "#workflows/cli";
 
@@ -125,6 +126,18 @@ const builtins: readonly CommandDeclaration[] = [
     ],
     action() {
       return import("#bin/engrenage/actions/link.ts");
+    },
+  }),
+  command({
+    name: renameCommand,
+    description: `Rename the project's imports and references of what ${metalbrain} holds from their names in ${engrenage}, once \`package.json\` declares that package.`,
+    annotations: [
+      helpNotes({
+        consider: "When moving a project to that package, once it is installed and `.config/metalbrain.ts` exists: sync refuses the references it renames.",
+      }),
+    ],
+    action() {
+      return import("#bin/engrenage/actions/metalbrainRename.ts");
     },
   }),
   command({

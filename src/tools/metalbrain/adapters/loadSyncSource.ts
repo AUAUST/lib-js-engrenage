@@ -1,7 +1,7 @@
 import { cacheAsync } from "@auaust/toolkit/function";
 
-import { metalbrain } from "#constants";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 import { refuseCopyReferences } from "#tools/metalbrain/operations/refuseCopyReferences.ts";
 import { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
@@ -13,30 +13,19 @@ async function buildSource(config: LoadedConfig): Promise<ProjectSource> {
 
   const { loadHostedSource } = await loadMetalbrain(root, "commands");
 
-  const swapped = await declaresMetalbrain(root);
+  if (!(await declaresMetalbrain(root))) {
+    const hosted = await loadHostedSource(root, { reporter, filesystem });
 
-  if (swapped) {
-    await refuseMovedOptions(config);
-  }
-
-  const hosted = await loadHostedSource(root, {
-    reporter,
-    filesystem,
-  });
-
-  if (!swapped) {
     return hosted ?? createProjectSource(config);
   }
 
-  if (hosted === undefined) {
-    throw new Error(
-      `${root} declares ${metalbrain} but holds no .config/metalbrain.ts: create it, exporting what \`defineMetalbrainConfig\` of @auaust/engrenage/metalbrain returns`,
-    );
-  }
+  await refuseMovedOptions(config);
 
-  await refuseCopyReferences(root, hosted);
+  const declared = await loadDeclaredSource(config);
 
-  return hosted;
+  await refuseCopyReferences(root, declared);
+
+  return declared;
 }
 
 /**

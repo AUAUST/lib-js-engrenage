@@ -351,6 +351,7 @@
     "#tools/metalbrain/definer",
     "#tools/metalbrain/extension",
     "#tools/metalbrain/package",
+    "#tools/metalbrain/package/constants",
     "#tools/metalbrain/planning/constants",
     "#tools/metalbrain/planning/extension",
     "#tools/metalbrain/types",

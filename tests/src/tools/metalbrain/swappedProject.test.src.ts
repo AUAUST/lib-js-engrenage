@@ -25,6 +25,7 @@ import {
   listLocalFilePatterns,
   loadAgentRuntimes,
   loadSyncSource,
+  renameCopyReferences,
   reportSyncedAgentFiles,
   syncAgents,
 } from "#tools/metalbrain";
@@ -42,6 +43,16 @@ const manifest = JSON.stringify({
 
 const rule = ".claude/rules/debt.md";
 const settings = ".claude/settings.json";
+
+const copyImports = `export * from "@auaust/engrenage/future/metalbrain/debt/constants";
+export * from "@auaust/engrenage/metalbrain";
+export * from "@auaust/engrenage/metalbrain/claude";
+`;
+
+const renamedImports = `export * from "@auaust/metalbrain/debt/constants";
+export * from "@auaust/engrenage/metalbrain";
+export * from "@auaust/engrenage/metalbrain/claude";
+`;
 
 const preferring = 'export default { agents: { preferred: ["claude"] } };\n';
 
@@ -200,8 +211,9 @@ test(
         repository: "github:acme/fixture",
       }),
       [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+      "AGENTS.md": "<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->\n\n<!-- @end -->\n",
       "CLAUDE.md": "@AGENTS.md\n",
-      "src/index.ts": "export {};\n",
+      "src/index.ts": copyImports,
     });
 
     const { root } = project;
@@ -261,16 +273,22 @@ test(
 
     project.write("package.json", manifest);
 
-    for (const file of globSync(["AGENTS.md", ".claude/**/*.md"], {
-      cwd: root,
-    })) {
-      project.write(
-        file,
-        project
-          .read(file)
-          .replaceAll("@auaust/engrenage/metalbrain/", "@auaust/metalbrain/"),
-      );
-    }
+    const refused = runExecutable(root, ["engrenage", "sync"]);
+
+    expect(refused.status).toBe(1);
+    expect(refused.output).toContain("run `engrenage metalbrain:rename`");
+
+    run("engrenage", "metalbrain:rename");
+
+    expect(project.read("src/index.ts")).toBe(renamedImports);
+
+    expect(project.read("AGENTS.md")).toContain(
+      "@auaust/engrenage/metalbrain/sections/environment.md",
+    );
+
+    const { output } = runExecutable(root, ["engrenage", "metalbrain:rename"]);
+
+    expect(output).toContain("All good!");
 
     run("engrenage", "sync");
 
@@ -303,7 +321,7 @@ test(
         {
           "AGENTS.md": "<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->\n\n<!-- @end -->\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->\n\n<!-- @end -->\n",
         },
-        "rename each: AGENTS.md: `@auaust/engrenage/metalbrain/sections/backlog.md`, now `@auaust/metalbrain/sections/backlog.md`",
+        "to rename each: AGENTS.md: `@auaust/engrenage/metalbrain/sections/backlog.md`, now `@auaust/metalbrain/sections/backlog.md`",
       ],
     ] as const) {
       const project = createProject(files);
@@ -330,6 +348,16 @@ test(
     ).rejects.toThrow("holds no .config/metalbrain.ts: create it");
   },
 );
+
+test("renaming fails in a project not declaring the package", async () => {
+  const project = createProject({
+    "package.json": '{"name":"@acme/fixture","type":"module"}',
+  });
+
+  await expect(
+    renameCopyReferences(await loadConfig(project.root)),
+  ).rejects.toThrow("does not declare @auaust/metalbrain");
+});
 
 test(
   "sync and the gate fail on a package declared but not installed",

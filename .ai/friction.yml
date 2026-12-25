@@ -335,6 +335,7 @@ taps:
   - {id: FR-5847b4, at: 2026-12-25T06:13:30Z, note: echo separator starting with = in zsh}
   - {id: FR-5847b4, at: 2026-12-25T06:19:50Z, note: separator word refused twice in a shape session}
   - {id: FR-990e2d, at: 2026-12-25T06:33:18Z, note: engrenage sync with a barrel missing a new export}
+  - {id: FR-261b1c, at: 2026-12-25T08:20:54Z, note: new domain constants imported by engrenage builtins}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
