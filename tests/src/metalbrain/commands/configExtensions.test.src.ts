@@ -3,8 +3,6 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { entries as entriesOf, record } from "@auaust/toolkit/object";
-
 import {
   createConfigProvider,
   listFeatures,
@@ -16,6 +14,7 @@ import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { refuseFallback } from "#tests/helpers/refuseFallback.ts";
+import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 
 const name = "@fixtures/subject";
 
@@ -60,23 +59,14 @@ function createProject({
       extensions,
     })}, host: ${host} };\n`,
     ".claude/rules/planning-sheet.md": "",
-    [`${directory}/package.json`]: JSON.stringify({
+    ...renderInstructionPackage(
       name,
-      type: "module",
-      exports: {
-        "./agents": "./agents.js",
-        "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
-        "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
-        "./metalbrain/shared/*.md": "./metalbrain/shared/*.md",
+      instructions === null ? {} : { instructions, ...statement },
+      {
+        "rules/subject.md": body,
+        "skills/guide.md": body,
+        ...files,
       },
-    }),
-    [`${directory}/agents.js`]: `export default ${JSON.stringify(instructions === null ? {} : { instructions, ...statement })};`,
-    [`${directory}/metalbrain/rules/subject.md`]: body,
-    [`${directory}/metalbrain/skills/guide.md`]: body,
-    ...record(
-      entriesOf(files).map(([file, content]) => {
-        return [`${directory}/metalbrain/${file}`, content];
-      }),
     ),
   });
 }

@@ -4,7 +4,7 @@ import { createAgents } from "#bin/metalbrain/agents";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { readDefinitionData } from "#tests/helpers/readDefinitionData.ts";
 
 const { commandHost } = createOwnHosts();
 
@@ -25,12 +25,8 @@ test("reports the loads of the reader asked for, a path's rules only when named"
 
   mockCwd(project.root);
 
-  async function listSources(...args: string[]) {
-    const { entries } = await runDefinition(agents, "load", ...args);
-
-    return entries.flatMap((entry) => {
-      return entry.kind === "data" ? [entry.value] : [];
-    })[0];
+  function listSources(...args: string[]) {
+    return readDefinitionData(agents, "load", ...args);
   }
 
   expect(await listSources()).toMatchObject({

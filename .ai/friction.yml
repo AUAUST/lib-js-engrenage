@@ -337,6 +337,8 @@ taps:
   - {id: FR-990e2d, at: 2026-12-25T06:33:18Z, note: engrenage sync with a barrel missing a new export}
   - {id: FR-261b1c, at: 2026-12-25T08:20:54Z, note: new domain constants imported by engrenage builtins}
   - {id: FR-5847b4, at: 2026-12-25T08:49:58Z, note: "also an unquoted list variable not split into words, in two commands"}
+  - {id: FR-5847b4, at: 2026-12-25T08:56:06Z, note: a separator word opening with = after echo}
+  - {id: FR-5847b4, at: 2026-12-25T09:00:41Z, note: unquoted --include glob of grep}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2713,3 +2715,8 @@ entries:
     tried: one command reading many files with a glob and a separator of = signs
     stopped: zsh refused the unmatched glob and a hook refused the = word; reran with neither
     created: 2026-12-25T08:35:38Z
+  - id: FR-a98097
+    subject: engrenage vitest given test directories
+    tried: running the metalbrain suites by directory
+    stopped: no test found, reported as an empty run; passed the files instead
+    created: 2026-12-25T09:00:38Z

@@ -4,6 +4,11 @@ import { gitReader } from "#metalbrain/planning";
 import { resolveRepository } from "#metalbrain/planning/issues/api/operations/resolveRepository.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
+const host = {
+  git: gitReader,
+  repositoryOption: "`github.repository` in the config",
+};
+
 const repositories = () => {
   return Promise.resolve(
     new Map([
@@ -20,9 +25,8 @@ describe("repository registry", () => {
     await expect(
       resolveRepository(
         {
-          git: gitReader,
+          ...host,
           root,
-          repositoryOption: "`github.repository` in the config",
           repositories,
         },
         "lib",
@@ -32,9 +36,8 @@ describe("repository registry", () => {
     await expect(
       resolveRepository(
         {
-          git: gitReader,
+          ...host,
           root,
-          repositoryOption: "`github.repository` in the config",
           repositories,
         },
         "nope",
@@ -47,9 +50,8 @@ describe("repository registry", () => {
 
     await expect(
       resolveRepository({
-        git: gitReader,
+        ...host,
         root,
-        repositoryOption: "`github.repository` in the config",
         repositories: async () => {
           return new Map();
         },
@@ -65,9 +67,8 @@ describe("repository registry", () => {
     await expect(
       resolveRepository(
         {
-          git: gitReader,
+          ...host,
           root,
-          repositoryOption: "`github.repository` in the config",
           repositories: () => {
             throw new Error("registry built");
           },

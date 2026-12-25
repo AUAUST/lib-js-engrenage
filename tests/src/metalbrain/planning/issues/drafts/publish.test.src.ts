@@ -165,6 +165,12 @@ const foreignTests = "\n\n## Tests\n\n- t → passes";
 
 const segmentDoneWhen = "## Done when\n\n- The later items can start.";
 
+const stepDraft = `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`;
+
+const parentDraft = `---\ntitle: Parent\ntype: Task\nNature: Feature\nsubIssues: ["#{new-group}"]\n---\n\n${taskBody.replace("#10 · Compass: the extra\n\n", "").replace(/\n+## Tests[^]*$/, "")}\n`;
+
+const groupDraft = `---\ntitle: Group\ntype: Segment\nsubIssues: ["#{new-step}"]\n---\n\nCompass: the group\n\n${segmentDoneWhen}\n`;
+
 let issues: Map<number, MockIssue>;
 let toolkitIssues: Map<number, MockIssue>;
 let requests: string[];
@@ -556,6 +562,10 @@ function listIssueFiles(root: string, files: readonly string[]) {
   return files.filter((file) => existsSync(join(root, ".ai/issues", file)));
 }
 
+function listWrites() {
+  return requests.filter((request) => !request.startsWith("GET"));
+}
+
 function withResplit(draft: string, reason: string) {
   return draft.replace(/^---\n/, () => `---\nresplit: ${reason}\n`);
 }
@@ -860,11 +870,7 @@ ${planBody}
       ),
     ]);
 
-    expect(
-      requests.filter((request) => {
-        return !request.startsWith("GET");
-      }),
-    ).toEqual([]);
+    expect(listWrites()).toEqual([]);
   });
 
   async function claimTaskWithoutChild(resplit?: string) {
@@ -905,9 +911,7 @@ ${planBody}
       passed: false,
     });
 
-    expect(requests.filter((request) => !request.startsWith("GET"))).toEqual(
-      [],
-    );
+    expect(listWrites()).toEqual([]);
   });
 
   test("fails a resplit reason on a claimed issue only gaining a new child before any write", async () => {
@@ -930,9 +934,7 @@ ${planBody}
       passed: false,
     });
 
-    expect(requests.filter((request) => !request.startsWith("GET"))).toEqual(
-      [],
-    );
+    expect(listWrites()).toEqual([]);
   });
 
   test("adds a re-split to a Plan outside the set in its one re-split log comment across publishes", async () => {
@@ -1055,9 +1057,9 @@ ${segmentDoneWhen}
 
   test("publishes a new Segment listed by a new Task", async () => {
     const root = createProject({
-      ".ai/issues/new-parent.draft.md": `---\ntitle: Parent\ntype: Task\nNature: Feature\nsubIssues: ["#{new-group}"]\n---\n\n${taskBody.replace("#10 · Compass: the extra\n\n", "").replace(/\n+## Tests[^]*$/, "")}\n`,
-      ".ai/issues/new-group.draft.md": `---\ntitle: Group\ntype: Segment\nsubIssues: ["#{new-step}"]\n---\n\nCompass: the group\n\n${segmentDoneWhen}\n`,
-      ".ai/issues/new-step.draft.md": `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`,
+      ".ai/issues/new-parent.draft.md": parentDraft,
+      ".ai/issues/new-group.draft.md": groupDraft,
+      ".ai/issues/new-step.draft.md": stepDraft,
     });
 
     const { lines, passed } = await publishIssues(
@@ -1071,9 +1073,9 @@ ${segmentDoneWhen}
 
   test("publishes a Segment missing **Done when**, which only check and readiness refuse", async () => {
     const root = createProject({
-      ".ai/issues/new-parent.draft.md": `---\ntitle: Parent\ntype: Task\nNature: Feature\nsubIssues: ["#{new-group}"]\n---\n\n${taskBody.replace("#10 · Compass: the extra\n\n", "").replace(/\n+## Tests[^]*$/, "")}\n`,
+      ".ai/issues/new-parent.draft.md": parentDraft,
       ".ai/issues/new-group.draft.md": `---\ntitle: Group\ntype: Segment\nsubIssues: ["#{new-step}"]\n---\n\nCompass: the group\n`,
-      ".ai/issues/new-step.draft.md": `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`,
+      ".ai/issues/new-step.draft.md": stepDraft,
     });
 
     const check = await checkIssues(
@@ -1117,7 +1119,7 @@ ${segmentDoneWhen}
 
     await host.workspace.filesystem.write(
       ".ai/issues/new-step.draft.md",
-      `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`,
+      stepDraft,
     );
 
     await host.settler.settle();
@@ -1270,12 +1272,12 @@ ${segmentDoneWhen}
 
     await host.workspace.filesystem.write(
       ".ai/issues/new-group.draft.md",
-      `---\ntitle: Group\ntype: Segment\nsubIssues: ["#{new-step}"]\n---\n\nCompass: the group\n\n${segmentDoneWhen}\n`,
+      groupDraft,
     );
 
     await host.workspace.filesystem.write(
       ".ai/issues/new-step.draft.md",
-      `---\ntitle: Step\ntype: Task\nNature: Feature\n---\n\n${taskBody.replace("#10 · Compass: the extra", "Compass: the step")}\n`,
+      stepDraft,
     );
 
     await host.settler.settle();
@@ -1337,9 +1339,7 @@ ${segmentDoneWhen}
       ),
     ]);
 
-    expect(requests.filter((request) => !request.startsWith("GET"))).toEqual(
-      [],
-    );
+    expect(listWrites()).toEqual([]);
   });
 
   async function moveIntoPlan(parent: MockIssue) {
@@ -1410,9 +1410,7 @@ ${segmentDoneWhen}
       ),
     ]);
 
-    expect(requests.filter((request) => !request.startsWith("GET"))).toEqual(
-      [],
-    );
+    expect(listWrites()).toEqual([]);
   });
 
   test("publishes a draft edit when the claimed base differs from GitHub only by formatting", async () => {
@@ -1728,10 +1726,8 @@ See #{unknown.1}.
   });
 
   function listBlockersWrites() {
-    return requests.filter((request) => {
-      return (
-        request.includes("issue-field-values") && !request.startsWith("GET")
-      );
+    return listWrites().filter((request) => {
+      return request.includes("issue-field-values");
     });
   }
 
@@ -1824,9 +1820,7 @@ See #{unknown.1}.
       ),
     ]);
 
-    expect(requests.filter((request) => !request.startsWith("GET"))).toEqual(
-      [],
-    );
+    expect(listWrites()).toEqual([]);
   });
 
   function createForeignDraft(reference: string) {

@@ -36,7 +36,11 @@ const usage = {
   },
 };
 
-const transcript = [
+function renderTranscript(entries: readonly object[]) {
+  return entries.map((entry) => JSON.stringify(entry)).join("\n");
+}
+
+const transcript = renderTranscript([
   {
     type: "user",
     timestamp: "2026-11-12T22:00:00.000Z",
@@ -103,9 +107,26 @@ const transcript = [
       usage: { ...usage, cache_read_input_tokens: 100_000 },
     },
   },
-]
-  .map((entry) => JSON.stringify(entry))
-  .join("\n");
+]);
+
+/**
+ * A worker's run of one turn, without usage, `values` stating what differs.
+ */
+function createRun<const Values extends object>(values: Values) {
+  return {
+    runtime: "claude",
+    session: "session",
+    agent: "agent",
+    role: "worker",
+    stops: 1,
+    turns: 1,
+    tools: {},
+    models: [],
+    startContext: 0,
+    peakContext: 0,
+    ...values,
+  };
+}
 
 test("summarizes a transcript once per message, skipping synthetic ones and torn lines", async () => {
   const project = createTemporaryProject({
@@ -161,7 +182,7 @@ test("summarizes a transcript once per message, skipping synthetic ones and torn
 });
 
 test("breaks a transcript down per tool result, cache gap and compaction", async () => {
-  const toolTranscript = [
+  const toolTranscript = renderTranscript([
     {
       type: "assistant",
       timestamp: "2026-11-12T22:00:00.000Z",
@@ -226,9 +247,7 @@ test("breaks a transcript down per tool result, cache gap and compaction", async
         usage: { ...usage, cache_read_input_tokens: 600 },
       },
     },
-  ]
-    .map((entry) => JSON.stringify(entry))
-    .join("\n");
+  ]);
 
   const project = createTemporaryProject({ "agent.jsonl": toolTranscript });
 
@@ -288,14 +307,8 @@ test("prices runs per model, naming the models it cannot price", async () => {
   const prices = facts.models["claude-sonnet-5-5"]?.tiers[0]?.prices;
 
   function run(agent: string, model: string) {
-    return {
-      runtime: "claude",
-      session: "session",
+    return createRun({
       agent,
-      role: "worker",
-      stops: 1,
-      turns: 1,
-      tools: {},
       models: [
         {
           model,
@@ -304,9 +317,7 @@ test("prices runs per model, naming the models it cannot price", async () => {
           tokens,
         },
       ],
-      startContext: 0,
-      peakContext: 0,
-    };
+    });
   }
 
   const output = formatAgentRuns(
@@ -541,15 +552,11 @@ test("aggregates runs of several sessions by role, model and day", async () => {
   };
 
   function run(session: string, role: string, model: string, started: string) {
-    return {
-      runtime: "claude",
+    return createRun({
       session,
       agent: `${session}-${role}`,
       role,
-      stops: 1,
       started,
-      turns: 1,
-      tools: {},
       models: [
         {
           model,
@@ -558,9 +565,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
           tokens,
         },
       ],
-      startContext: 0,
-      peakContext: 0,
-    };
+    });
   }
 
   const output = formatAgentAggregate(
@@ -589,7 +594,7 @@ test("aggregates runs of several sessions by role, model and day", async () => {
 test("attributes a run to its brief lines and hand-back outcome", async () => {
   const brief = "Issue: AUAUST/lib-js-engrenage#809\nIssue: AUAUST/lib-js-toolkit#12\nBacklog: BL-3fa9c1\nBacklog: agents.24\nBacklog: FR-00be01\nBacklog: BL-00be01\nThoroughness: standard\n\nconsultant for plan #800; Backlog: BL-aaaaaa is quoted.";
 
-  const handback = [
+  const handback = renderTranscript([
     {
       type: "user",
       message: { content: brief },
@@ -614,9 +619,7 @@ test("attributes a run to its brief lines and hand-back outcome", async () => {
         usage,
       },
     },
-  ]
-    .map((entry) => JSON.stringify(entry))
-    .join("\n");
+  ]);
 
   const project = createTemporaryProject({ "agent.jsonl": handback });
 
@@ -667,21 +670,11 @@ test.each([
 });
 
 test("reads a former run file's issues into one list, its own first", async () => {
-  const former = {
-    runtime: "claude",
-    session: "session",
-    agent: "agent",
-    role: "worker",
-    stops: 1,
+  const former = createRun({
     issue: "acme/tool#2",
     carried: ["acme/tool#1"],
     outcome: "thoroughness",
-    turns: 1,
-    tools: {},
-    models: [],
-    startContext: 0,
-    peakContext: 0,
-  };
+  });
 
   const project = createTemporaryProject({
     ".ai/stats/session/agent.json": JSON.stringify(former),
@@ -707,12 +700,10 @@ test("reads a run file recorded before models without pricing its usage", async 
     output: 5,
   };
 
+  const { models: _models, ...base } = createRun({});
+
   const former = {
-    runtime: "claude",
-    session: "session",
-    agent: "agent",
-    role: "worker",
-    stops: 1,
+    ...base,
     outcome: "budget",
     budget: {
       level: "standard",
@@ -720,11 +711,8 @@ test("reads a run file recorded before models without pricing its usage", async 
       warnings: [],
     },
     turns: 7,
-    tools: {},
     model: "claude-opus-5-5",
     tokens,
-    startContext: 0,
-    peakContext: 0,
   };
 
   const project = createTemporaryProject({
@@ -785,7 +773,7 @@ test("skips the files that are no run file, with one warning for all", async () 
 });
 
 test("records no report for a transcript ending on a tool call", async () => {
-  const interrupted = [
+  const interrupted = renderTranscript([
     {
       type: "assistant",
       message: {
@@ -805,9 +793,7 @@ test("records no report for a transcript ending on a tool call", async () => {
         usage,
       },
     },
-  ]
-    .map((entry) => JSON.stringify(entry))
-    .join("\n");
+  ]);
 
   const project = createTemporaryProject({ "agent.jsonl": interrupted });
 
@@ -823,28 +809,16 @@ test("records no report for a transcript ending on a tool call", async () => {
 });
 
 test("aggregates runs by outcome and by role", async () => {
-  function run(agent: string, role: string, task: object) {
-    return {
-      runtime: "claude",
-      session: "session",
-      agent,
-      role,
-      stops: 1,
-      turns: 1,
-      tools: {},
-      models: [],
-      startContext: 0,
-      peakContext: 0,
-      ...task,
-    };
-  }
-
   const output = formatAgentOutcomes(
     [
-      run("a", "worker", { outcome: "completion" }),
-      run("b", "worker", { outcome: "thoroughness" }),
-      run("c", "consultant", { outcome: "completion" }),
-      run("main", "main", {}),
+      createRun({ agent: "a", outcome: "completion" }),
+      createRun({ agent: "b", outcome: "thoroughness" }),
+      createRun({
+        agent: "c",
+        role: "consultant",
+        outcome: "completion",
+      }),
+      createRun({ agent: "main", role: "main" }),
     ],
     await readModelFacts(),
   );
@@ -859,23 +833,6 @@ test("aggregates runs by outcome and by role", async () => {
 });
 
 test("attributes each issue a commit names to the latest run briefed on it before the commit", async () => {
-  function run(agent: string, started: string, task: object) {
-    return {
-      runtime: "claude",
-      session: "session",
-      agent,
-      role: "worker",
-      stops: 1,
-      started,
-      turns: 1,
-      tools: {},
-      models: [],
-      startContext: 0,
-      peakContext: 0,
-      ...task,
-    };
-  }
-
   const warned = {
     level: "standard",
     limit: 120_000,
@@ -883,17 +840,24 @@ test("attributes each issue a commit names to the latest run briefed on it befor
     warnings: [{ time: "2026-12-01T10:30:00.000Z", gain: 130_000 }],
   } as const;
 
-  const first = run("first", "2026-12-01T10:00:00.000Z", {
+  const first = createRun({
+    agent: "first",
+    started: "2026-12-01T10:00:00.000Z",
     issues: ["acme/tool#1"],
     thoroughness: warned,
   });
 
-  const second = run("second", "2026-12-01T11:00:00.000Z", {
+  const second = createRun({
+    agent: "second",
+    started: "2026-12-01T11:00:00.000Z",
     issues: ["acme/tool#1", "acme/tool#2"],
     thoroughness: { ...warned, warnings: [] },
   });
 
-  const unbriefed = run("unbriefed", "2026-12-01T09:00:00.000Z", {});
+  const unbriefed = createRun({
+    agent: "unbriefed",
+    started: "2026-12-01T09:00:00.000Z",
+  });
 
   const progress = await readAgentProgress([first, second, unbriefed], () => {
     return Promise.resolve([

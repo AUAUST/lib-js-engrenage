@@ -666,3 +666,8 @@ entries:
     happened: added friction entries during gate --worktree, which then asked for a rerun
     expected: write records before or after the gate
     created: 2026-12-25T03:23:43Z
+  - id: IL-d2a6c2
+    subject: review reading whole range before fixing
+    happened: a merger read every remaining test file before applying any reduction, and reached the second thoroughness warning with none applied
+    expected: reductions applied file by file, so a stop leaves settled changes
+    created: 2026-12-25T08:56:08Z

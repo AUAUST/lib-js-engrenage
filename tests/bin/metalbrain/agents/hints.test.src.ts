@@ -6,7 +6,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { commitProject } from "#tests/helpers/commitProject.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { runDefinition } from "#tests/helpers/runDefinition.ts";
+import { readDefinitionData } from "#tests/helpers/readDefinitionData.ts";
 
 const { commandHost } = createOwnHosts();
 
@@ -17,12 +17,8 @@ afterEach(() => {
   process.exitCode = undefined;
 });
 
-async function listHints(...args: string[]) {
-  const { entries } = await runDefinition(agents, "hints", ...args);
-
-  return entries.flatMap((entry) => {
-    return entry.kind === "data" ? [entry.value] : [];
-  })[0];
+function listHints(...args: string[]) {
+  return readDefinitionData(agents, "hints", ...args);
 }
 
 test(

@@ -7,6 +7,8 @@ import { checkIssueTree } from "#metalbrain/planning/issues/contract/operations/
 import { resolveIssueCheckouts } from "#metalbrain/planning/issues/contract/operations/resolveIssueCheckouts.ts";
 import { formatIssueTreeCheck } from "#metalbrain/planning/issues/contract/utils/formatIssueTreeCheck.ts";
 import { declareContractNames } from "#metalbrain/planning/options/config/declarers/declareContractNames.ts";
+import { checkoutAt } from "#tests/helpers/checkoutAt.ts";
+import { commitIn } from "#tests/helpers/commitIn.ts";
 import { createCheckout } from "#tests/helpers/createCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
@@ -66,12 +68,18 @@ const task = (number: number, header = "#10 › #11 · Roadmap") => {
   };
 };
 
-const tree: Record<number, MockIssue> = {
-  10: {
+const plan = (subIssues: readonly number[]) => {
+  const roadmap = subIssues.map((sub, index) => `${index + 1}. #${sub}\n`);
+
+  return {
     type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #11\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [11],
-  },
+    body: `## Compass\n\nx\n\n## Roadmap\n\n${roadmap.join("")}\n## Decisions\n\nx\n\n## Done when\n\n- d\n`,
+    subIssues,
+  };
+};
+
+const tree: Record<number, MockIssue> = {
+  10: plan([11]),
   11: {
     type: "Segment",
     body: "#10 · Roadmap\n\n## Context\n\nx\n\n## Done when\n\n- d\n",
@@ -80,30 +88,14 @@ const tree: Record<number, MockIssue> = {
   12: task(12),
   13: task(13),
   14: task(14),
-  20: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #21\n2. #22\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [21, 22],
-  },
+  20: plan([21, 22]),
   21: task(21, "#20 · Roadmap"),
   22: task(22, "#20 · Roadmap"),
-  30: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #31\n2. #33\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [31, 33],
-  },
-  31: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #32\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [32],
-  },
+  30: plan([31, 33]),
+  31: plan([32]),
   32: task(32, "#31 · Roadmap"),
   33: task(33, "#30 · Roadmap"),
-  40: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #41\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [41],
-  },
+  40: plan([41]),
   41: {
     type: "Segment",
     body: "#40 · Roadmap\n\n## Context\n\nx\n\n## Done when\n\n- d\n",
@@ -127,11 +119,7 @@ const tree: Record<number, MockIssue> = {
       "## Leads\n\n- fails\n\n## Fix\n\n- Guard it.\n\n## Done when",
     ),
   },
-  50: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #51\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [51],
-  },
+  50: plan([51]),
   51: {
     type: "Task",
     body: "#50 · Roadmap\n\n## Context\n\nx\n\n## Housekeeping\n\n1. Run `pnpm engrenage sync`.\n\n## Done when\n\n- d\n",
@@ -141,11 +129,7 @@ const tree: Record<number, MockIssue> = {
     ...task(52, "#50 › #51 · Roadmap"),
     state: "CLOSED",
   },
-  60: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #61\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [61],
-  },
+  60: plan([61]),
   61: {
     type: "Task",
     body: "#60 · Roadmap\n\n## Context\n\nx\n\n## Done when\n\n- d\n",
@@ -176,11 +160,7 @@ const tree: Record<number, MockIssue> = {
     ...task(73, "#70 › #71 · Report: g"),
     state: "CLOSED",
   },
-  80: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #81\n2. #82\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [81, 82],
-  },
+  80: plan([81, 82]),
   81: task(81, "#80 · Roadmap"),
   82: {
     type: "Task",
@@ -195,11 +175,7 @@ const tree: Record<number, MockIssue> = {
     subIssues: [91],
   },
   91: task(91, "#90 · Roadmap"),
-  100: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #101\n2. #102\n3. #105\n4. #103\n5. #104\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [101, 102, 105, 103, 104],
-  },
+  100: plan([101, 102, 105, 103, 104]),
   101: task(101, "#100 · Roadmap"),
   102: {
     ...task(102, "#100 · Roadmap"),
@@ -214,11 +190,7 @@ const tree: Record<number, MockIssue> = {
     ...task(105, "#100 · Roadmap"),
     state: "CLOSED",
   },
-  110: {
-    type: "Plan",
-    body: "## Compass\n\nx\n\n## Roadmap\n\n1. #111\n2. #112\n\n## Decisions\n\nx\n\n## Done when\n\n- d\n",
-    subIssues: [111, 112],
-  },
+  110: plan([111, 112]),
   111: task(111, "#110 · Roadmap"),
   112: {
     ...task(112, "#110 · Roadmap"),
@@ -302,10 +274,6 @@ function mockGraphql() {
   );
 }
 
-function commitIn(root: string, message: string) {
-  runGit(root, "commit", "--quiet", "--allow-empty", "-m", message);
-}
-
 function createWorkingCopy(message?: string) {
   const { root } = createTemporaryProject({
     "package.json": JSON.stringify({ repository: "o/r" }),
@@ -318,17 +286,6 @@ function createWorkingCopy(message?: string) {
   }
 
   return root;
-}
-
-function checkoutAt(root: string, repository = "o/r") {
-  return [
-    {
-      repository,
-      root,
-      ref: "HEAD",
-      listCommits: () => gitReader.listIssueCommits(root, "HEAD"),
-    },
-  ];
 }
 
 describe("checkIssueTree", () => {

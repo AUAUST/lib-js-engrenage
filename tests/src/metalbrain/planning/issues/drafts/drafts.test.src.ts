@@ -162,6 +162,18 @@ async function createProject(
   return loadOwnSource(project.root);
 }
 
+async function checkDrafts(
+  source: Awaited<ReturnType<typeof createProject>>,
+  ...references: string[]
+) {
+  return checkIssues(
+    await loadPlanningHost(source),
+    citeAnything,
+    references,
+    "worker",
+  );
+}
+
 describe("splitBodySections", () => {
   test("keeps a fenced heading line verbatim in its section", () => {
     expect(
@@ -432,12 +444,7 @@ describe("checkIssues", () => {
       ),
     });
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-x"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-x");
 
     const refused = lines.filter((line) => line.includes("another owner's"));
 
@@ -452,12 +459,7 @@ describe("checkIssues", () => {
       ),
     });
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-x"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-x");
 
     expect(lines).toContainEqual(
       expect.stringContaining("YAML reads an unquoted `#` as a comment"),
@@ -472,14 +474,9 @@ describe("checkIssues", () => {
       ),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x"],
-        "worker",
-      ),
-    ).rejects.toThrow("YAML reads an unquoted `#` as a comment");
+    await expect(checkDrafts(source, "new-x")).rejects.toThrow(
+      "YAML reads an unquoted `#` as a comment",
+    );
   });
 
   test("reports the quoting hint for a value starting with a reserved character", async () => {
@@ -490,14 +487,9 @@ describe("checkIssues", () => {
       ),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x"],
-        "worker",
-      ),
-    ).rejects.toThrow(/at line 1, column 8:[\s\S]*write the value quoted/u);
+    await expect(checkDrafts(source, "new-x")).rejects.toThrow(
+      /at line 1, column 8:[\s\S]*write the value quoted/u,
+    );
   });
 
   test("reports one line per manifest, contract and reference finding of a draft", async () => {
@@ -507,12 +499,7 @@ describe("checkIssues", () => {
         .replace("- Done.", "- Done after #{new-missing}."),
     });
 
-    const { lines, passed } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-x"],
-      "worker",
-    );
+    const { lines, passed } = await checkDrafts(source, "new-x");
 
     expect(passed).toBe(false);
 
@@ -537,14 +524,7 @@ describe("checkIssues", () => {
         .replace("Complexity: Trivial", "Complexity: null"),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-x")).resolves.toEqual({
       lines: [
         "new-x: labels: set at least one label: use Tests, Tooling",
         "new-x: Nature: set Nature: use Chore, Feature, Improvement",
@@ -571,12 +551,7 @@ Compass: the segment
 `,
     });
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-s"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-s");
 
     expect(lines.filter((line) => line.includes("Complexity"))).toEqual([]);
   });
@@ -590,12 +565,7 @@ Compass: the segment
       slug: "fresh",
     });
 
-    const empty = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-fresh"],
-      "worker",
-    );
+    const empty = await checkDrafts(source, "new-fresh");
 
     expect(empty.passed).toBe(false);
 
@@ -647,14 +617,10 @@ Compass: the segment
         .replace("\n## Planning\n\n## Questions\n", ""),
     );
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-fresh"],
-        "worker",
-      ),
-    ).resolves.toEqual({ lines: ["new-fresh: ready"], passed: true });
+    await expect(checkDrafts(source, "new-fresh")).resolves.toEqual({
+      lines: ["new-fresh: ready"],
+      passed: true,
+    });
   });
 
   test("passes Facts and Decisions made of entries, nested lists included, and fails prose around them", async () => {
@@ -669,14 +635,7 @@ Compass: the segment
       ),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x", "new-y"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-x", "new-y")).resolves.toEqual({
       lines: [
         "new-x: **Decisions** holds no entry: rewrite it as a list, each item one decision with its premise.",
         "new-y: **Decisions** › Order holds prose after its first entry: make it an entry, one decision with its premise, or indent it under the entry it belongs to.",
@@ -693,14 +652,7 @@ Compass: the segment
       ),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-x")).resolves.toEqual({
       lines: [
         "new-x: ready",
         "new-x: warning: This issue, Context: 121 words, over the context word cap of 120. Link to where the detail lives or split it; never truncate decisions.",
@@ -722,12 +674,7 @@ Compass: the segment
       /## Leads\n\n<!-- Leads only for statements steering[^\n]*-->\n\n## Assumptions\n\n<!-- Assumptions only[^\n]*-->\n\n## Decisions\n[\s\S]*## Fix\n\n<!-- Fix exactly when the cause is identified and its fix decided[^\n]*-->\n/,
     );
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-fresh"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-fresh");
 
     expect(lines).toEqual(
       expect.arrayContaining([
@@ -757,14 +704,7 @@ o
       ".ai/issues/new-idea.draft.md": idea,
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-idea"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-idea")).resolves.toEqual({
       lines: [
         "new-idea: Blockers has `Open questions` although no **Planning** or **Questions** is open: clear the field.",
       ],
@@ -776,14 +716,7 @@ o
       `${idea}\n## Questions\n\nq\n`,
     );
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-idea"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-idea")).resolves.toEqual({
       lines: ["new-idea: ready"],
       passed: true,
     });
@@ -798,12 +731,10 @@ o
       ".ai/issues/new-first.draft.md": first,
     });
 
-    const { lines, passed } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-plan", "new-first"],
-      "worker",
-    );
+    const {
+      lines,
+      passed,
+    } = await checkDrafts(source, "new-plan", "new-first");
 
     expect(passed).toBe(false);
 
@@ -822,12 +753,7 @@ o
       ),
     });
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-plan", "new-first"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-plan", "new-first");
 
     expect(lines).toContain(
       "new-first: The header starts with a reference: `publish` generates the ancestor chain `#<plan> › … › #<parent> · `, so keep only `<sections>: <gist>`.",
@@ -846,14 +772,7 @@ o
         .replace("\n## Done when\n\n- Done.\n- Checked.\n", ""),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-first"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-first")).resolves.toEqual({
       lines: [
         "new-first: **Done when** is missing: write it.",
         "new-first: The text before the first section spans several lines, but `publish` reads it as the header line: keep only `<sections>: <gist>` there and move the rest into a section.",
@@ -881,12 +800,7 @@ o
     });
 
     await expect(
-      checkIssues(
-        await loadPlanningHost(passing),
-        citeAnything,
-        ["#{new-first}", "new-first", "first"],
-        "worker",
-      ),
+      checkDrafts(passing, "#{new-first}", "new-first", "first"),
     ).resolves.toEqual({ lines: ["new-first: ready"], passed: true });
 
     const failing = await createProject({
@@ -901,14 +815,7 @@ o
       passed: false,
     };
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(failing),
-        citeAnything,
-        ["new-first"],
-        "worker",
-      ),
-    ).resolves.toEqual(refused);
+    await expect(checkDrafts(failing, "new-first")).resolves.toEqual(refused);
 
     await expect(
       publishIssues(await loadPlanningHost(failing), citeAnything, ["first"]),
@@ -918,14 +825,7 @@ o
       ".ai/issues/12.draft.md": withProvides("Cache"),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(unclaimedPlan),
-        citeAnything,
-        ["12"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(unclaimedPlan, "12")).resolves.toEqual({
       lines: [
         "12: ready",
         "12: info: **Provides** not checked: the nearest plan, above `#12`, is not local; claim it to check them.",
@@ -939,14 +839,7 @@ o
       ".ai/issues/new-x.draft.md": first.replace("- Checked.\n", ""),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-x"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-x")).resolves.toEqual({
       lines: [
         "new-x: ready",
         "new-x: warning: A trivial leaf with at most one **Done when** clause and one **Tests** case: merge into a sibling.",
@@ -967,28 +860,17 @@ o
       ),
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-plan"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-plan")).resolves.toEqual({
       lines: [
         "new-plan: **Roadmap** is missing: list its issues in `subIssues`, which publish generates it from.",
       ],
       passed: false,
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-first"],
-        "worker",
-      ),
-    ).resolves.toEqual({ lines: ["new-first: ready"], passed: true });
+    await expect(checkDrafts(source, "new-first")).resolves.toEqual({
+      lines: ["new-first: ready"],
+      passed: true,
+    });
   });
 
   test("reports a cycle through subIssues and blockedBy", async () => {
@@ -1000,12 +882,7 @@ o
       ),
     });
 
-    const { lines } = await checkIssues(
-      await loadPlanningHost(source),
-      citeAnything,
-      ["new-plan", "new-first"],
-      "worker",
-    );
+    const { lines } = await checkDrafts(source, "new-plan", "new-first");
 
     expect(lines).toContain(
       "new-plan: Cycle through `subIssues` or `blockedBy`: new-plan → new-first → new-plan.",
@@ -1071,23 +948,12 @@ describe("without a current repository", () => {
       ".ai/issues/new-y.draft.md": first,
     });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["toolkit.new-x"],
-        "worker",
-      ),
-    ).resolves.toEqual({ lines: ["toolkit.new-x: ready"], passed: true });
+    await expect(checkDrafts(source, "toolkit.new-x")).resolves.toEqual({
+      lines: ["toolkit.new-x: ready"],
+      passed: true,
+    });
 
-    await expect(
-      checkIssues(
-        await loadPlanningHost(source),
-        citeAnything,
-        ["new-y"],
-        "worker",
-      ),
-    ).resolves.toEqual({
+    await expect(checkDrafts(source, "new-y")).resolves.toEqual({
       lines: [
         "new-y: new-y needs the current repository: set `github.repository` in `.config/metalbrain.mjs` or add an `origin` remote",
       ],

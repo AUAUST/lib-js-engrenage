@@ -8,10 +8,9 @@ import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
+import { renderInstructionPackage } from "#tests/helpers/renderInstructionPackage.ts";
 
 const name = "@fixtures/subject";
-
-const directory = `node_modules/${name}`;
 
 const body = "---\ntitle: Subject\ndescription: The subject.\n---\n\nKnow the subject.\n";
 
@@ -55,21 +54,18 @@ function createProject(extensions: unknown) {
   return createTemporaryProject({
     ".config/metalbrain.mjs": `export default { preferred: ["claude"], extensions: ${JSON.stringify(extensions)} };`,
     "AGENTS.md": "Instructions\n",
-    [`${directory}/package.json`]: JSON.stringify({
+    ...renderInstructionPackage(
       name,
-      type: "module",
-      exports: {
-        "./agents": "./agents.js",
-        "./metalbrain/agents/*.md": "./metalbrain/agents/*.md",
-        "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
-        "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+      {
+        instructions,
       },
-    }),
-    [`${directory}/agents.js`]: `export default ${JSON.stringify({ instructions })};`,
-    [`${directory}/metalbrain/agents/helper.md`]: "Know the subject.\n",
-    [`${directory}/metalbrain/rules/subject.md`]: body,
-    [`${directory}/metalbrain/skills/guide.md`]: body,
-    [`${directory}/metalbrain/skills/guide/steps.md`]: "Take the steps.\n",
+      {
+        "rules/subject.md": body,
+        "skills/guide.md": body,
+        "agents/helper.md": "Know the subject.\n",
+        "skills/guide/steps.md": "Take the steps.\n",
+      },
+    ),
   });
 }
 

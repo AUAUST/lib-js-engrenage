@@ -5,8 +5,22 @@ import { updateInstructionFiles } from "#metalbrain/runtimes";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
-async function sync(root: string) {
-  const source = await loadOwnSource(root);
+async function sync(
+  files: Record<string, string>,
+  {
+    planning = true,
+    options = "",
+  }: {
+    planning?: boolean;
+    options?: string;
+  } = {},
+) {
+  const project = createTemporaryProject({
+    ".config/metalbrain.mjs": `export default { preferred: ["claude"], ${options} github: { repository: "acme/consumer", planning: ${planning} } };`,
+    ...files,
+  });
+
+  const source = await loadOwnSource(project.root);
 
   await updateInstructionFiles(await loadInstructionInputs(source));
 
@@ -27,19 +41,10 @@ describe("updateInstructionFiles", () => {
       "",
     ].join("\n");
 
-    async function syncFiles(files: Record<string, string>, planning = true) {
-      const project = createTemporaryProject({
-        ".config/metalbrain.mjs": `export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: ${planning} } };`,
-        ...files,
-      });
-
-      return sync(project.root);
-    }
-
     test("updates a generated description and reports it as outdated", async () => {
-      const filesystem = await syncFiles(
+      const filesystem = await sync(
         { ".claude/skills/analysis/SKILL.md": staleAnalysis },
-        false,
+        { planning: false },
       );
 
       expect(filesystem.changes()).toContainEqual({
@@ -53,7 +58,7 @@ describe("updateInstructionFiles", () => {
     });
 
     test("keeps a preserved key and still updates the others", async () => {
-      const filesystem = await syncFiles({
+      const filesystem = await sync({
         ".claude/agents/worker.md": [
           "---",
           "# @preserve description",
@@ -82,11 +87,7 @@ describe("updateInstructionFiles", () => {
 
 describe("fragment fillers", () => {
   test("keeps a deleted extension default rule out", async () => {
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };',
-    });
-
-    const filesystem = await sync(project.root);
+    const filesystem = await sync({});
 
     expect(await filesystem.exists(".claude/rules/github.md")).toBe(false);
   });
@@ -94,14 +95,16 @@ describe("fragment fillers", () => {
   test("removes the rules and agents of an extension turned off, keeping project lines", async () => {
     const rules = "@auaust/engrenage/metalbrain/rules";
 
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: false } };',
-      ".claude/rules/github.md": `<!-- @reference ${rules}/github.md -->\n<!-- @end -->\n`,
-      ".claude/rules/issue-drafts.md": `<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
-      ".claude/agents/planner.md": "<!-- @reference @auaust/engrenage/metalbrain/skills/planning.md -->\n<!-- @end -->\n",
-    });
-
-    const filesystem = await sync(project.root);
+    const filesystem = await sync(
+      {
+        ".claude/rules/github.md": `<!-- @reference ${rules}/github.md -->\n<!-- @end -->\n`,
+        ".claude/rules/issue-drafts.md": `<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
+        ".claude/agents/planner.md": "<!-- @reference @auaust/engrenage/metalbrain/skills/planning.md -->\n<!-- @end -->\n",
+      },
+      {
+        planning: false,
+      },
+    );
 
     expect(await filesystem.exists(".claude/rules/github.md")).toBe(false);
 
@@ -115,12 +118,14 @@ describe("fragment fillers", () => {
   test("removes the block of an extension turned off between project lines, leaving one blank line", async () => {
     const rules = "@auaust/engrenage/metalbrain/rules";
 
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: false } };',
-      ".claude/rules/issue-drafts.md": `Intro\n\n<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
-    });
-
-    const filesystem = await sync(project.root);
+    const filesystem = await sync(
+      {
+        ".claude/rules/issue-drafts.md": `Intro\n\n<!-- @reference ${rules}/issue-drafts.md -->\n<!-- @end -->\n\nProject line\n`,
+      },
+      {
+        planning: false,
+      },
+    );
 
     expect(await filesystem.read(".claude/rules/issue-drafts.md")).toBe(
       "Intro\n\nProject line\n",
@@ -138,21 +143,24 @@ describe("fragment fillers", () => {
       ".claude/agents/former-worker.md": "skills/implement.md",
     };
 
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], attribution: false, github: { repository: "acme/consumer", planning: false } };',
-      ".claude/skills/analysis/SKILL.md": `<!-- @reference ${source}/skills/analysis.md -->\n<!-- @end -->\n`,
-      ".claude/agents/worker.md": `<!-- @reference ${source}/skills/implement.md -->\n<!-- @end -->\n`,
-      ...Object.fromEntries(
-        Object.entries(files).map(([file, reference]) => {
-          return [
-            file,
-            `<!-- @reference ${source}/${reference} -->\n<!-- @end -->\n\nProject line\n`,
-          ];
-        }),
-      ),
-    });
-
-    const filesystem = await sync(project.root);
+    const filesystem = await sync(
+      {
+        ".claude/skills/analysis/SKILL.md": `<!-- @reference ${source}/skills/analysis.md -->\n<!-- @end -->\n`,
+        ".claude/agents/worker.md": `<!-- @reference ${source}/skills/implement.md -->\n<!-- @end -->\n`,
+        ...Object.fromEntries(
+          Object.entries(files).map(([file, reference]) => {
+            return [
+              file,
+              `<!-- @reference ${source}/${reference} -->\n<!-- @end -->\n\nProject line\n`,
+            ];
+          }),
+        ),
+      },
+      {
+        planning: false,
+        options: "attribution: false,",
+      },
+    );
 
     for (const file of Object.keys(files)) {
       expect(await filesystem.read(file), file).toBe("Project line\n");
@@ -162,13 +170,10 @@ describe("fragment fillers", () => {
   test("moves the generated files of a skill to the directories named after it", async () => {
     const reference = "@auaust/engrenage/metalbrain/skills/planning.md";
 
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer", planning: true } };',
+    const filesystem = await sync({
       ".claude/skills/plans/SKILL.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
       ".claude/agents/plans.md": `<!-- @reference ${reference} -->\n<!-- @end -->\n`,
     });
-
-    const filesystem = await sync(project.root);
 
     await filesystem.flush();
 
@@ -183,16 +188,18 @@ describe("fragment fillers", () => {
   test("removes the generated files of a skill no longer shipped, leaving the project's own skills", async () => {
     const retired = "@auaust/engrenage/metalbrain/skills/retired.md";
 
-    const project = createTemporaryProject({
-      ".config/metalbrain.mjs": 'export default { preferred: ["claude"], github: { repository: "acme/consumer" } };',
-      ".claude/skills/retired/SKILL.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
-      ".claude/skills/retired/notes.md": "Project notes\n",
-      ".claude/agents/retiree.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
-      ".claude/skills/scratchpad/SKILL.md": "User owned skill\n",
-      ".claude/agents/mine.md": "User owned agent\n",
-    });
-
-    const filesystem = await sync(project.root);
+    const filesystem = await sync(
+      {
+        ".claude/skills/retired/SKILL.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
+        ".claude/skills/retired/notes.md": "Project notes\n",
+        ".claude/agents/retiree.md": `<!-- @reference ${retired} -->\n<!-- @end -->\n`,
+        ".claude/skills/scratchpad/SKILL.md": "User owned skill\n",
+        ".claude/agents/mine.md": "User owned agent\n",
+      },
+      {
+        planning: false,
+      },
+    );
 
     await filesystem.flush();
 

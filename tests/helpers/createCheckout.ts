@@ -1,3 +1,4 @@
+import { commitIn } from "#tests/helpers/commitIn.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
@@ -21,14 +22,7 @@ export function createCheckout(
     `git@github.com:${origin}.git`,
   );
 
-  runGit(
-    checkout.root,
-    "commit",
-    "--quiet",
-    "--allow-empty",
-    "-m",
-    "chore: start",
-  );
+  commitIn(checkout.root, "chore: start");
 
   return checkout;
 }

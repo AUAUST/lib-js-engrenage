@@ -15,6 +15,10 @@ const directory = "node_modules/@fixtures/skills";
 
 const synced = [".claude/skills/guide/notes.md"];
 
+function renderSkill(title: string, body: string) {
+  return `---\ntitle: ${title}\ndescription: A fixture skill.\n---\n\n${body}\n`;
+}
+
 function createProject({
   agent = "",
   body = "Read `notes.md` beside this skill.",
@@ -38,25 +42,21 @@ function createProject({
         "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
       },
     }),
-    [`${directory}/metalbrain/skills/guide.md`]: [
-      "---",
-      "title: Guide",
-      "description: A skill with a supporting file.",
-      "---",
-      "",
-      "# Guide",
-      "",
-      body,
-      "",
-    ].join("\n"),
+    [`${directory}/metalbrain/skills/guide.md`]: renderSkill(
+      "Guide",
+      `# Guide\n\n${body}`,
+    ),
     [`${directory}/metalbrain/skills/guide/${supporting}`]: "# Notes\n\nRead on demand.\n",
   });
 }
 
-async function install(project: ReturnType<typeof createProject>) {
+async function install(
+  project: ReturnType<typeof createProject>,
+  names: readonly string[] = ["guide"],
+) {
   const source = await loadOwnSource(project.root);
 
-  await addAgentSkills(await loadInstructionInputs(source), ["guide"]);
+  await addAgentSkills(await loadInstructionInputs(source), names);
 
   await source.filesystem.flush();
 
@@ -192,18 +192,6 @@ function createSharedProject({
   guide = "",
   steps = "# Steps\n\nShared.\n",
 }: { guide?: string; steps?: string } = {}) {
-  function skill(name: string, body: string) {
-    return [
-      "---",
-      `title: ${name}`,
-      "description: A skill sharing a file.",
-      "---",
-      "",
-      body,
-      "",
-    ].join("\n");
-  }
-
   const shared = "Steps:\n\n<!-- @shared-file steps.md -->\n<!-- @end -->";
 
   return createTemporaryProject({
@@ -219,11 +207,11 @@ function createSharedProject({
         "./metalbrain/shared/*.md": "./metalbrain/shared/*.md",
       },
     }),
-    [`${directory}/metalbrain/skills/guide.md`]: skill(
+    [`${directory}/metalbrain/skills/guide.md`]: renderSkill(
       "Guide",
       guide || shared,
     ),
-    [`${directory}/metalbrain/skills/other.md`]: skill(
+    [`${directory}/metalbrain/skills/other.md`]: renderSkill(
       "Other",
       `${shared}\n\n<!-- @extension absent -->\n<!-- @shared-file gone.md -->\n<!-- @end -->\n<!-- @end -->`,
     ),
@@ -238,14 +226,7 @@ describe("shared skill files", () => {
   test("installs a shared file beside each skill referencing it, rendered as its path", async () => {
     const project = createSharedProject();
 
-    const source = await loadOwnSource(project.root);
-
-    await addAgentSkills(await loadInstructionInputs(source), [
-      "guide",
-      "other",
-    ]);
-
-    await source.filesystem.flush();
+    const filesystem = await install(project, ["guide", "other"]);
 
     for (const name of ["guide", "other"]) {
       expect(project.read(`.claude/skills/${name}/steps.md`)).toBe(
@@ -257,9 +238,7 @@ describe("shared skill files", () => {
       );
     }
 
-    expect(await source.filesystem.glob(".claude/skills/*/unused.md")).toEqual(
-      [],
-    );
+    expect(await filesystem.glob(".claude/skills/*/unused.md")).toEqual([]);
   });
 
   test("inlines a shared file's rendered body into the skill and its agent, installing no copy", async () => {
@@ -267,11 +246,7 @@ describe("shared skill files", () => {
       guide: "Steps:\n\n<!-- @shared-body steps.md -->\n<!-- @end -->",
     });
 
-    const source = await loadOwnSource(project.root);
-
-    await addAgentSkills(await loadInstructionInputs(source), ["guide"]);
-
-    await source.filesystem.flush();
+    await install(project);
 
     for (const file of [
       ".claude/skills/guide/SKILL.md",
@@ -299,14 +274,7 @@ describe("shared skill files", () => {
   test("fails on an unknown shared file and removes a copy once its skill no longer references it", async () => {
     const project = createSharedProject();
 
-    const source = await loadOwnSource(project.root);
-
-    await addAgentSkills(await loadInstructionInputs(source), [
-      "guide",
-      "other",
-    ]);
-
-    await source.filesystem.flush();
+    await install(project, ["guide", "other"]);
 
     const guide = project.resolve(`${directory}/metalbrain/skills/guide.md`);
 
@@ -321,10 +289,7 @@ describe("shared skill files", () => {
       /Expected one shared file of skill "guide": .*\bsteps\.md\b/,
     );
 
-    writeFileSync(
-      guide,
-      "---\ntitle: Guide\ndescription: A skill sharing a file.\n---\n\nNo steps.\n",
-    );
+    writeFileSync(guide, renderSkill("Guide", "No steps."));
 
     await sync(project);
 
