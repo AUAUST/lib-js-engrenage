@@ -68,6 +68,7 @@ export async function syncBlocks(
     const fill = fillers[directive];
 
     if (fill === undefined && known.has(directive)) {
+      // @debt a stray `@end` right after a line marker passes as closing it, as `known` does not say which names open a block
       if (next?.directive === "end") {
         open ??= "kept";
       }
