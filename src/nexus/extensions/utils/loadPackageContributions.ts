@@ -90,7 +90,7 @@ export async function loadPackageContributions(
      * The package's module at a subpath, loading its default export; `undefined`
      * when the package exports no file there.
      */
-    locate(path: string): ModuleEntry | undefined;
+    locate(path: string): Promise<ModuleEntry | undefined>;
   },
 ): Promise<Readonly<Record<string, readonly EntryShape[]>>> {
   const opened = flatMap(
@@ -110,7 +110,7 @@ export async function loadPackageContributions(
   let offered = false;
 
   for (const [path, opening] of sources) {
-    const located = locate(path);
+    const located = await locate(path);
 
     if (located === undefined) {
       continue;

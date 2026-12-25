@@ -3,7 +3,7 @@ export {
   createClaudeStep,
 } from "#tools/metalbrain/claude";
 
-export { defineMetalbrainConfig } from "#tools/metalbrain/config/defineMetalbrainConfig";
+export { defineMetalbrainConfig } from "#tools/metalbrain/definer";
 
 // @barrel setup
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
@@ -28,6 +28,7 @@ export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSou
 export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { lintPlugin } from "#tools/metalbrain/adapters/lintPlugin.ts";
+export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
 
@@ -45,6 +46,7 @@ export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";
 export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";

@@ -7,17 +7,26 @@ import { packageJsonFile } from "#constants";
 import { findInstalledManifest } from "#foundation/data/operations/findInstalledManifest.ts";
 import { resolve } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
-import type { InstalledPackage } from "#foundation/data/types";
+import type { ExportLocator, InstalledPackage } from "#foundation/data/types";
 import type { Directory, PackageName } from "#types";
 
 /**
- * The package `name` as the project at `root` resolves it, symlinks
- * followed, `source` being the config naming it in errors; `undefined` when
- * it is not installed.
+ * The package `name` as the project at `root` resolves it, symlinks followed,
+ * `source` being the config naming it in errors; `undefined` when it is not
+ * installed. `locateExport` answers the module to load in place of the one the
+ * package exports at a path.
  */
 export async function findInstalledPackage(
   name: PackageName,
-  { root, source }: { root: Directory; source: string },
+  {
+    root,
+    source,
+    locateExport,
+  }: {
+    root: Directory;
+    source: string;
+    locateExport?: ExportLocator | undefined;
+  },
 ): Promise<InstalledPackage | undefined> {
   const manifest = findInstalledManifest(root, name);
 
@@ -29,14 +38,17 @@ export async function findInstalledPackage(
 
   const project = pathToFileURL(resolve(root, packageJsonFile));
 
-  function locate(path: string): ReturnType<InstalledPackage["locate"]> {
+  async function locate(path: string): ReturnType<InstalledPackage["locate"]> {
     const specifier = `${name}/${path}`;
 
-    const file = resolveModulePath(specifier, {
-      from: project,
-      try: true,
-      cache: false,
-    });
+    const file = (
+      (await locateExport?.(name, path)) ??
+      resolveModulePath(specifier, {
+        from: project,
+        try: true,
+        cache: false,
+      })
+    );
 
     if (file !== undefined) {
       return {

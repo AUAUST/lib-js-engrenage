@@ -24,6 +24,7 @@ export const hostSchema = declare(
     listFillers: functionSchema<"listFillers">(),
     listRuleGenerators: functionSchema<"listRuleGenerators">(),
     listDeniedPermissions: functionSchema<"listDeniedPermissions">(),
+    locateExport: functionSchema<"locateExport">(),
     findGateBypass: functionSchema<"findGateBypass">(),
     listBinaryTraps: functionSchema<"listBinaryTraps">(),
     checkStop: functionSchema<"checkStop">(),

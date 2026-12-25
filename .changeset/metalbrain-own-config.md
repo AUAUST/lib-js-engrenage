@@ -13,6 +13,7 @@
 - Add `writeAgentFiles`, `checkAgentFiles` and `loadHostedSource` to `future/metalbrain/commands`, the two steps of that sync for a host to call over its own staged files, and the source it calls them on; `future/metalbrain/commands/constants` lists the parts, checks and reports they take, as `agentFileParts`, `agentFileChecks` and `agentFileReports`, each name typed as `AgentFilePart`, `AgentFileCheck` and `AgentFileReport`, a failed check as `AgentFileFailure`
 - Change `engrenage sync` to write and check the agent files `.config/metalbrain.ts` states where the project has one, and to name the package of a generator writing outside its rules, no longer its extension
 - Add `host.listDeniedPermissions` to `.config/metalbrain.ts`, the permissions `.claude/settings.json` denies
+- Add `host.locateExport` to `.config/metalbrain.ts`, the module to load in place of the one a listed package exports, by which a package listing itself through `defineMetalbrainConfig` contributes from its source, without a build
 - Add `host.listDirectives` to `.config/metalbrain.ts`, the directives and line markers others fill or own in instruction files, which `metalbrain sync` and `agents hints` leave as they are
 - Change `metalbrain agents hints` to run on either config, rendering the instruction files alone, without the reports and checks of `engrenage sync`
 - Add `selectPreferredAgents` to `future/metalbrain/runtimes`
@@ -27,7 +28,10 @@
   Migrate: import it from `@auaust/engrenage/future/metalbrain/hooks`.
 - Change! `addRuleCommand` from `metalbrain/constants` to `future/metalbrain/commands/constants`
   Migrate: import it from `@auaust/engrenage/future/metalbrain/commands/constants`.
+- Change! `agentsPackageSource` and `instructionEntry` from `metalbrain/constants` to `future/metalbrain/instructions/constants`
+  Migrate: import them from `@auaust/engrenage/future/metalbrain/instructions/constants`.
 - Add `defineMetalbrainConfig` to `@auaust/engrenage/metalbrain`, giving `.config/metalbrain.ts` what the engrenage config states and engrenage's answers as its `host`, beside metalbrain's own options, typed `MetalbrainDefinition`; it fails on an option of metalbrain's still set in the engrenage config, naming its new place
 - Add the `agents.stopChecks` slot, whose entries answer why an agent run may not stop yet
 - Add `ownFeatures` to `future/metalbrain/commands/constants`, the names `@extension` blocks know metalbrain's own features by
 - Fix a definer bound with `.at(import.meta.url)` loading the config of the working directory instead of the project holding the file
+- Change `engrenage init` to install the agent files, rules, backlog and Claude settings `.config/metalbrain.ts` states where the project has one

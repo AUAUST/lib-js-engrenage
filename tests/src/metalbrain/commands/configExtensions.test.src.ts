@@ -38,19 +38,21 @@ function createProject({
   extensions,
   planning = false,
   instructions = entries,
+  host = "{}",
 }: {
   extensions: unknown;
   planning?: boolean;
   instructions?: unknown;
+  host?: string;
 }) {
   return createTemporaryProject({
     ".git/HEAD": "",
     "package.json": '{"type":"module"}',
-    ".config/metalbrain.mjs": `export default ${JSON.stringify({
+    ".config/metalbrain.mjs": `export default { ...${JSON.stringify({
       preferred: ["claude"],
       github: { repository: "acme/site", planning },
       extensions,
-    })};\n`,
+    })}, host: ${host} };\n`,
     ".claude/rules/planning-sheet.md": "",
     [`${directory}/package.json`]: JSON.stringify({
       name,
@@ -114,6 +116,21 @@ describe("the packages metalbrain's config lists", () => {
     expect(project.read(".claude/rules/subject.md")).toContain(
       `<!-- @reference ${name}/metalbrain/rules/subject.md -->\n\nKnow the subject.`,
     );
+  });
+
+  test("are read from the module the host locates, in place of an unusable export", async () => {
+    const project = createProject({
+      extensions: [name],
+      instructions: null,
+      host: `{ locateExport: () => new URL("../source.mjs", import.meta.url).pathname }`,
+    });
+
+    project.write(
+      "source.mjs",
+      `export default ${JSON.stringify({ instructions: entries })};`,
+    );
+
+    expect(await listActive(project)).toContain("rule/subject");
   });
 
   test("leave planning's instructions and sheet to the choices on it", async () => {

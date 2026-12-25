@@ -3,7 +3,7 @@ import type { HookGuards } from "#metalbrain/claude";
 import type { HostRuleGenerator } from "#metalbrain/config/ports/HostRuleGenerator.ts";
 import type { SourceComment } from "#metalbrain/debt";
 import type { LinkedCheckout } from "#metalbrain/planning";
-import type { Directory, File, Globs } from "#types";
+import type { Directory, File, Globs, PackageName } from "#types";
 
 /**
  * The answers only the program hosting metalbrain can give, each optional.
@@ -70,4 +70,13 @@ export interface HostFunctions extends HookGuards {
    * Without it, none is added.
    */
   listDeniedPermissions?(): readonly string[] | Promise<readonly string[]>;
+  /**
+   * The absolute path of the module the listed package `name` exports as `path`,
+   * without `./`, or `undefined` for the installed one. Without it, each is the
+   * installed one, the file its `package.json` exports.
+   */
+  locateExport?(
+    name: PackageName,
+    path: string,
+  ): File | undefined | Promise<File | undefined>;
 }

@@ -6,7 +6,7 @@ import {
   getMissingRuleTemplates,
 } from "#metalbrain/instructions";
 import { hasPreferredAgents } from "#metalbrain/runtimes";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import type { Step } from "#project/steps";
 
 export function createAgentRulesStep(): Step {
@@ -14,14 +14,14 @@ export function createAgentRulesStep(): Step {
     name: "agent rules",
     message: "Choose shared coding rules for .claude/rules/?",
     async isMissing(context) {
-      const agents = await context.resolve("agents");
+      const source = await loadStepSource(context);
 
-      if (!hasPreferredAgents(agents)) {
+      if (!hasPreferredAgents(await source.loadAgents())) {
         return false;
       }
 
       const missing = await getMissingRuleTemplates(
-        await loadInstructionInputs(createProjectSource(context)),
+        await loadInstructionInputs(source),
       );
 
       return missing.some((template) => template.default);
@@ -29,7 +29,7 @@ export function createAgentRulesStep(): Step {
     async plan(context) {
       const { multiselect } = context;
 
-      const inputs = await loadInstructionInputs(createProjectSource(context));
+      const inputs = await loadInstructionInputs(await loadStepSource(context));
 
       const templates = await getMissingRuleTemplates(inputs);
 

@@ -1,0 +1,3 @@
+{
+  "purpose": "The definer of a project's metalbrain config, loadable without the rest of the domain, as the hooks load it on every shell command."
+}

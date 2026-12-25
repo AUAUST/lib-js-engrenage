@@ -1,6 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
-import { findInstalledPackage } from "#foundation/data";
+import { findInstalledPackage, type ExportLocator } from "#foundation/data";
 import {
   collectExtensions,
   loadListedPackage,
@@ -26,10 +26,12 @@ export async function collectContributors<
     root,
     source,
     listed,
+    locateExport,
   }: {
     readonly root: Directory;
     readonly source: string;
     readonly listed: ListedOption<never> | readonly ListedOption<never>[];
+    readonly locateExport: ExportLocator | undefined;
   },
 ): Promise<Registry<Contributor<Rule>>> {
   const { extensions: names, choices } = readListedExtensions<never>(listed, {
@@ -40,7 +42,13 @@ export async function collectContributors<
   const packages = await Promise.all(
     names.map(async (name) => {
       return loadListedPackage(name, {
-        find: (installed) => findInstalledPackage(installed, { root, source }),
+        find: (installed) => {
+          return findInstalledPackage(installed, {
+            root,
+            source,
+            locateExport,
+          });
+        },
         source,
         extensions: builtins,
         statement: choices.get(name)?.statement,

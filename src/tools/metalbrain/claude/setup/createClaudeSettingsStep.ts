@@ -3,14 +3,15 @@ import {
   claudeHooks,
   claudeSettingsFile,
 } from "#metalbrain/claude/constants";
-import { syncClaudeSettings } from "#tools/metalbrain/claude/setup/syncClaudeSettings.ts";
+import { writeAgentFiles } from "#metalbrain/commands";
+import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import type { HookDefinition } from "#metalbrain/claude";
 import type { Step } from "#project/steps";
 
 /**
  * Init step creating `.claude/settings.json` with engrenage's hooks, offered
  * when `claude` is a preferred agent, `CLAUDE.md` exists, the settings file does
- * not and `agents.claudeSettings` is not `false`.
+ * not and `claudeSettings` is not `false`.
  */
 // @debt the prompt lists raw hook matchers, `*` included, instead of naming what the hooks check
 export function createClaudeSettingsStep(): Step {
@@ -19,8 +20,12 @@ export function createClaudeSettingsStep(): Step {
     message: `Check ${claudeHooks
       .map(({ matcher }: HookDefinition) => matcher)
       .join(", ")} commands with a Claude Code hook?`,
-    async isMissing({ resolve, filesystem }) {
-      const agents = await resolve("agents");
+    async isMissing(context) {
+      const { filesystem } = context;
+
+      const source = await loadStepSource(context);
+
+      const agents = await source.loadAgents();
 
       return (
         agents.preferred?.includes("claude") === true &&
@@ -30,7 +35,8 @@ export function createClaudeSettingsStep(): Step {
       );
     },
     async plan(context) {
-      await syncClaudeSettings(context, {
+      await writeAgentFiles(await loadStepSource(context), {
+        parts: ["settings"],
         settings: true,
       });
     },

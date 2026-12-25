@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { expect, test } from "vitest";
 
 import { loadFragmentRenderer, loadHostedSource } from "#metalbrain/commands";
@@ -7,15 +9,13 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 
-const definer = new URL(
-  "../../../../src/tools/metalbrain/config/defineMetalbrainConfig.ts",
-  import.meta.url,
-).href;
+const repositoryRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 
-function createProject(engrenageConfig: string, options = "{}") {
+function createProject(engrenageConfig: string, options?: string) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "@acme/fixture",
@@ -27,10 +27,7 @@ function createProject(engrenageConfig: string, options = "{}") {
       version: "2.0.0",
     }),
     ".config/engrenage.mjs": `export default ${engrenageConfig};\n`,
-    ".config/metalbrain.mjs": `import { defineMetalbrainConfig } from ${JSON.stringify(definer)};
-
-export default defineMetalbrainConfig.at(import.meta.url)(${options});
-`,
+    ".config/metalbrain.mjs": renderHostedConfig(options),
   });
 
   runGit(project.root, "init");
@@ -154,5 +151,30 @@ test(
     await expect(config?.loadAgents()).rejects.toThrow(
       "`agents.compass`, now `compass`; `github.labels`, now `github.labels`",
     );
+  },
+);
+
+test(
+  "a package listing itself is read from its source, any other as installed",
+  { timeout: binaryTimeout },
+  async () => {
+    const config = await loadConfig(repositoryRoot, {
+      reporter: createTestReporter(),
+    });
+
+    const host = await config?.loadHost();
+
+    expect(await host?.locateExport?.("@auaust/engrenage", "agents")).toBe(
+      fileURLToPath(
+        new URL(
+          "../../../../src/tools/metalbrain/agents/entry.ts",
+          import.meta.url,
+        ),
+      ),
+    );
+
+    expect(
+      await host?.locateExport?.("@auaust/toolkit", "agents"),
+    ).toBeUndefined();
   },
 );

@@ -5,7 +5,7 @@ import {
   scratchpadFile,
   scratchpadPlaceholder,
 } from "#metalbrain/backlog/constants";
-import { loadInstructionInputs } from "#metalbrain/commands";
+import { loadInstructionInputs, writeAgentFiles } from "#metalbrain/commands";
 import {
   addAgentRules,
   formatReferenceMarker,
@@ -18,8 +18,7 @@ import {
 } from "#metalbrain/instructions/constants";
 import { writeRecordIndex } from "#metalbrain/records";
 import { addAgentSkills, getInstructionTemplates } from "#metalbrain/runtimes";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { syncAgentFiles } from "#tools/metalbrain/setup/syncAgentFiles.ts";
+import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import type { Step } from "#project/steps";
 
 const sectionReference = `${engrenage}/${metalbrain}/sections/backlog.md`;
@@ -49,7 +48,7 @@ export function createBacklogStep(): Step {
         return true;
       }
 
-      const inputs = await loadInstructionInputs(createProjectSource(context));
+      const inputs = await loadInstructionInputs(await loadStepSource(context));
 
       const [missingRules, { skills: skillTemplates }] = await Promise.all([
         getMissingRuleTemplates(inputs),
@@ -101,13 +100,15 @@ export function createBacklogStep(): Step {
         );
       }
 
-      const inputs = await loadInstructionInputs(createProjectSource(context));
+      const source = await loadStepSource(context);
+
+      const inputs = await loadInstructionInputs(source);
 
       await addAgentRules(inputs, ["backlog"]);
 
       await addAgentSkills(inputs, skills);
 
-      await syncAgentFiles(context);
+      await writeAgentFiles(source, { parts: ["instructions"] });
     },
   };
 }

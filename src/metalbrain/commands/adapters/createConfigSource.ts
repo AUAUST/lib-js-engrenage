@@ -108,6 +108,7 @@ export async function createConfigSource(
         root,
         source: configFile,
         listed,
+        locateExport: host.locateExport,
       },
     );
   });

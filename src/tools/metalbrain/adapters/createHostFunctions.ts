@@ -118,6 +118,15 @@ export function createHostFunctions(
 
       return listRuleGenerators(config, { except });
     },
+    async locateExport(name, path) {
+      const config = await load();
+
+      const {
+        locateOwnExport,
+      } = await import("#tools/metalbrain/operations/locateOwnExport.ts");
+
+      return locateOwnExport(config, name, path);
+    },
     listDeniedPermissions() {
       return claudePermissions.deny;
     },

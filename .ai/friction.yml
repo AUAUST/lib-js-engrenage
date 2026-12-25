@@ -315,6 +315,10 @@ taps:
   - {id: FR-b4501d, at: 2026-12-25T00:50:49Z, note: zsh expands an unquoted glob in a command}
   - {id: FR-990e2d, at: 2026-12-25T00:50:57Z, note: barrel loaded by the config lacks a new export}
   - {id: FR-9bc30a, at: 2026-12-25T01:10:27Z, note: "two refusals at load 30-45, passed on retry"}
+  - {id: FR-9bc30a, at: 2026-12-25T01:28:39Z, note: "worktree gate: 4 tests timed out at a load of 33 to 35"}
+  - {id: FR-98ed18, at: 2026-12-25T01:31:44Z, note: unquoted glob options in zsh}
+  - {id: FR-9bc30a, at: 2026-12-25T02:04:55Z, note: "stop gate and worktree gate run at once, load 61"}
+  - {id: FR-9bc30a, at: 2026-12-25T02:40:45Z, note: "worktree gate in a fresh worktree, load about 40: three timeouts, passing alone"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2651,3 +2655,13 @@ entries:
     tried: pass a ref list held in a variable to planning issue check and publish, in a command also writing a script
     stopped: the hook refused the whole command, script included; rewrote it with literal refs
     created: 2026-12-25T00:25:54Z
+  - id: FR-aee906
+    subject: metalbrain config of this repository without a build
+    tried: metalbrain commands and hooks in a fresh worktree holding .config/metalbrain.ts
+    stopped: every one but plain guards failed on the missing dist/agents.mjs; ran pnpm build there
+    created: 2026-12-25T02:04:52Z
+  - id: FR-f4dfeb
+    subject: linkSourcePackage with metalbrain's own config
+    tried: linking engrenage from source in a project listing it
+    stopped: the copied root is another package to metalbrain, so its unregistered texts fail (#1398); located ./agents through the host instead
+    created: 2026-12-25T02:29:44Z
