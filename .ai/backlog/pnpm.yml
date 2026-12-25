@@ -1,4 +1,6 @@
 purpose: pnpm integration and package-manager scripts.
+taps:
+  - {id: BL-c44ee1, at: 2026-12-25T21:29:27Z, note: failed again in the full gate at f8d9ee9cb}
 entries:
   - id: BL-fa8a97
     title: Build policies of installed packages are hand-listed in the pnpm domain

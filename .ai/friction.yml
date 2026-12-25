@@ -339,6 +339,8 @@ taps:
   - {id: FR-5847b4, at: 2026-12-25T08:49:58Z, note: "also an unquoted list variable not split into words, in two commands"}
   - {id: FR-5847b4, at: 2026-12-25T08:56:06Z, note: a separator word opening with = after echo}
   - {id: FR-5847b4, at: 2026-12-25T09:00:41Z, note: unquoted --include glob of grep}
+  - {id: FR-3723a9, at: 2026-12-25T19:42:43Z, note: issue draft entry over its word cap}
+  - {id: FR-f751e2, at: 2026-12-25T21:27:44Z, note: pnpm refusing scripts until an install}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2735,3 +2737,8 @@ entries:
     tried: trying a new config option in a copy of a repository
     stopped: the edit landed in another section, then twice; placed it by hand and reran
     created: 2026-12-25T19:39:43Z
+  - id: FR-d847f5
+    subject: exit code of a gate run in the background
+    tried: gate, then echo and tail in one background command
+    stopped: the notice gave the last command status, read as a pass; read the log
+    created: 2026-12-25T21:29:29Z

@@ -35,9 +35,12 @@ async function createRepository() {
   };
 }
 
-function runStop(payload: object): { block?: string; output: string } {
+function runStop(payload: { cwd: string; agent_type?: string }): {
+  block?: string;
+  output: string;
+} {
   const { status, stdout, stderr } = runExecutable(
-    process.cwd(),
+    payload.cwd,
     ["metalbrain", "hook", "claude", "Stop", "gateStop"],
     payload,
   );

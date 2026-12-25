@@ -384,6 +384,32 @@ test("`agents.preferred` takes an agent the declared package alone states, and r
   );
 });
 
+test("renaming in engrenage's own project leaves the imports and paths of its copy", async () => {
+  const paths = '{ "paths": { "@auaust/engrenage/future/metalbrain/debt": ["./src/debt.ts"] } }\n';
+
+  const project = createProject({
+    "package.json": manifest.replace("@acme/fixture", "@auaust/engrenage"),
+    [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+    "tests/copy.ts": copyImports,
+    "tsconfig.json": paths,
+  });
+
+  await installMetalbrainStub(project.root);
+
+  const config = await loadConfig(project.root);
+
+  await renameCopyReferences(config);
+
+  await config.context.filesystem.flush();
+
+  expect(project.read("tests/copy.ts")).toBe(copyImports);
+  expect(project.read("tsconfig.json")).toBe(paths);
+
+  expect(project.read(rule)).toContain(
+    "@reference @auaust/metalbrain/rules/debt.md",
+  );
+});
+
 test("renaming fails in a project not declaring the package", async () => {
   const project = createProject({
     "package.json": '{"name":"@acme/fixture","type":"module"}',
