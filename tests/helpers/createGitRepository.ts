@@ -2,9 +2,9 @@ import { mkdirSync, symlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { commitProject } from "#tests/helpers/commitProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
 
 const repositoryModules = fileURLToPath(
   new URL("../../node_modules", import.meta.url),
@@ -32,29 +32,7 @@ export async function createGitRepository(
 
   linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
 
-  function git(...args: string[]): string {
-    return runGit(project.root, ...args);
-  }
-
-  function commit(message: string): void {
-    git("add", "-A");
-
-    if (git("ls-files", "--stage").includes("160000 ")) {
-      throw new Error("The test repository staged an embedded repository.");
-    }
-
-    git("commit", "--quiet", "-m", message);
-  }
-
   await prepare?.(project.root);
 
-  git("init", "--quiet");
-
-  commit("initial");
-
-  return {
-    project,
-    git,
-    commit,
-  };
+  return commitProject(project);
 }

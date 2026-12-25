@@ -4,22 +4,22 @@ import { describe, expect, test, vi } from "vitest";
 
 import { createCitationPolicy } from "#metalbrain/commands";
 import { workflowTimeout } from "#tests/constants.ts";
-import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { commitProject } from "#tests/helpers/commitProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 
 // @debt fixed budget for cold module loading under machine load (BL-c2ca61)
 vi.setConfig({ testTimeout: workflowTimeout });
 
 async function createPolicy(citations = "{}") {
-  const { project, git } = await createGitRepository(
-    {
+  const { project, git } = commitProject(
+    createTemporaryProject({
       "package.json": '{"type":"module"}',
       ".gitignore": "node_modules\n.env\n",
       "src/a.ts": "export {};\n",
       ".ai/scratchpad.md": "\n",
       ".config/metalbrain.mjs": `export default { citations: ${citations} };`,
-    },
-    [],
+    }),
   );
 
   git("add", "--all");

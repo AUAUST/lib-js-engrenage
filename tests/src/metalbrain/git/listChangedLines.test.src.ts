@@ -1,17 +1,17 @@
 import { describe, expect, test } from "vitest";
 
 import { listChangedLines } from "#metalbrain/git/operations/listChangedLines.ts";
-import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { commitProject } from "#tests/helpers/commitProject.ts";
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
 describe("listChangedLines", () => {
   test("lists the lines changed against a base and untracked files as wholly new, leaving unchanged files out", async () => {
-    const { project, git, commit } = await createGitRepository(
-      {
+    const { project, git, commit } = commitProject(
+      createTemporaryProject({
         "package.json": '{"type":"module"}',
         "changed.md": "one\ntwo\nthree\n",
         "same.md": "same\n",
-      },
-      [],
+      }),
     );
 
     project.write("changed.md", "one\n+++ two\nthree\nfour\n");
