@@ -3,16 +3,20 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { entries as entriesOf, record } from "@auaust/toolkit/object";
+
 import {
   createConfigProvider,
   listFeatures,
   listGeneratedRules,
   loadInstructionInputs,
   loadInstructionRegistry,
+  readTextPackage,
 } from "#metalbrain/commands";
-import { addAgentRules } from "#metalbrain/instructions";
+import { addAgentRules, getSharedFiles } from "#metalbrain/instructions";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { agentContributions } from "#tools/metalbrain/agents/constants";
 
 const name = "@fixtures/subject";
@@ -38,11 +42,15 @@ function createProject({
   extensions,
   planning = false,
   instructions = entries,
+  statement = {},
+  files = {},
   host = "{}",
 }: {
   extensions: unknown;
   planning?: boolean;
   instructions?: unknown;
+  statement?: object;
+  files?: Readonly<Record<string, string>>;
   host?: string;
 }) {
   return createTemporaryProject({
@@ -61,11 +69,17 @@ function createProject({
         "./agents": "./agents.js",
         "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
         "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+        "./metalbrain/shared/*.md": "./metalbrain/shared/*.md",
       },
     }),
-    [`${directory}/agents.js`]: `export default ${JSON.stringify(instructions === null ? {} : { instructions })};`,
+    [`${directory}/agents.js`]: `export default ${JSON.stringify(instructions === null ? {} : { instructions, ...statement })};`,
     [`${directory}/metalbrain/rules/subject.md`]: body,
     [`${directory}/metalbrain/skills/guide.md`]: body,
+    ...record(
+      entriesOf(files).map(([file, content]) => {
+        return [`${directory}/metalbrain/${file}`, content];
+      }),
+    ),
   });
 }
 
@@ -212,6 +226,73 @@ describe("the packages metalbrain's config lists", () => {
   });
 });
 
+describe("a listed package shipping a text it does not register", () => {
+  const files = { "rules/unregistered.md": body, "shared/handoffs.md": body };
+
+  test("fails, naming the text", async () => {
+    const project = createProject({ extensions: [name], files });
+
+    await expect(listActive(project)).rejects.toThrow(
+      `No instruction entry registers ${name}/metalbrain/rules/unregistered.md`,
+    );
+  });
+
+  test("passes once it states `shipsOthers`, offering only what it registers", async () => {
+    const project = createProject({
+      extensions: [name],
+      files,
+      statement: { shipsOthers: true },
+    });
+
+    const active = await listActive(project);
+
+    expect(active).toEqual(
+      expect.arrayContaining(["rule/subject", "skill/guide"]),
+    );
+
+    expect(active).not.toContain("rule/unregistered");
+
+    const {
+      fragments,
+    } = await loadInstructionInputs(await loadSource(project));
+
+    const shared = await getSharedFiles(fragments);
+
+    expect(shared.map(({ reference }) => reference)).not.toContain(
+      `${name}/metalbrain/shared/handoffs.md`,
+    );
+  });
+
+  test("fails on a `shipsOthers` which is no boolean", async () => {
+    const project = createProject({
+      extensions: [name],
+      statement: { shipsOthers: "yes" },
+    });
+
+    await expect(loadSource(project)).rejects.toThrow(
+      '"shipsOthers" of its ./agents export must be a boolean',
+    );
+  });
+});
+
+test("an installed engrenage, metalbrain running from elsewhere, contributes its own instructions alone", async () => {
+  const project = createProject({ extensions: ["@auaust/engrenage"] });
+
+  linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
+
+  const registry = await loadInstructionRegistry(await loadSource(project));
+
+  const { root } = await readTextPackage();
+
+  const contributed = registry.filter(({ origin }) => {
+    return origin.href !== root.href;
+  });
+
+  expect(contributed.map(({ entry }) => entry.name)).toEqual(
+    agentContributions.instructions.map((entry) => entry.name),
+  );
+});
+
 test("engrenage's `./agents` export holds its instructions as plain data", () => {
   expect(structuredClone(agentContributions)).toEqual(agentContributions);
 });
@@ -227,5 +308,7 @@ test("a listed package installed through a symlink is known by its real root", a
 
   const { packages } = await (await loadSource(project)).loadContributions();
 
-  expect(packages).toEqual([pathToFileURL(`${await realpath(store)}/`)]);
+  expect(packages.map(({ root }) => root)).toEqual([
+    pathToFileURL(`${await realpath(store)}/`),
+  ]);
 });

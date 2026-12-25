@@ -54,10 +54,10 @@ export async function loadListedPackage(
   return {
     name,
     root: found.root,
-    contributes: await loadPackageContributions(name, {
+    ...(await loadPackageContributions(name, {
       extensions,
       slotKind: "slots",
       locate: found.locate,
-    }),
+    })),
   };
 }

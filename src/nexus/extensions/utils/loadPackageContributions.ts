@@ -12,6 +12,7 @@ import { listSlotDeclarations } from "#nexus/extensions/utils/listSlotDeclaratio
 import type {
   EntryShape,
   ExtensionShape,
+  ListedPackage,
   ModuleEntry,
 } from "#nexus/extensions/types";
 
@@ -68,8 +69,9 @@ function readEntries(
 }
 
 /**
- * The entries a listed package states for the slots `extensions` open to packages,
- * by slot; the slot validates them once collected.
+ * The entries a listed package states for the slots `extensions` open to
+ * packages, by slot, and the flags it states as `true`; the slot validates its
+ * entries once collected.
  *
  * @throws {Error} The package offers no path a slot opens, or a payload there is
  * malformed, holds more than plain data or lists nothing a slot reads.
@@ -92,7 +94,7 @@ export async function loadPackageContributions(
      */
     locate(path: string): Promise<ModuleEntry | undefined>;
   },
-): Promise<Readonly<Record<string, readonly EntryShape[]>>> {
+): Promise<Pick<ListedPackage, "contributes" | "flags">> {
   const opened = flatMap(
     listSlotDeclarations(extensions, slotKind),
     ([slot, declaration]) => {
@@ -105,6 +107,7 @@ export async function loadPackageContributions(
   const sources = Map.groupBy(opened, ({ path }) => path);
 
   const contributes: Record<string, readonly EntryShape[]> = {};
+  const flags = new Set<string>();
   const findings: string[] = [];
 
   let offered = false;
@@ -155,6 +158,18 @@ export async function loadPackageContributions(
         findings,
       );
     }
+
+    for (const flag of flatMap(opening, (source) => {
+      return source.flags ?? [];
+    })) {
+      const stated = payload[flag];
+
+      if (stated === true) {
+        flags.add(flag);
+      } else if (stated !== undefined && stated !== false) {
+        findings.push(`"${flag}" of its ./${path} export must be a boolean`);
+      }
+    }
   }
 
   if (!offered) {
@@ -171,5 +186,5 @@ export async function loadPackageContributions(
     );
   }
 
-  return contributes;
+  return { contributes, flags: [...flags] };
 }

@@ -175,11 +175,17 @@ export const mainRole = "main";
 export const wordCapsFileName = "word-caps.json";
 
 /**
+ * Key by which a package states it also ships another's texts.
+ */
+export const shipsOthersFlag = "shipsOthers";
+
+/**
  * Where a listed package states its instructions.
  */
 export const agentsPackageSource = freeze({
   path: "agents",
   key: "instructions",
+  flags: [shipsOthersFlag],
 } as const) satisfies PackageSource;
 
 // @debt restates the `InstructionEntry` port as a schema, typed as the slot's own `entry` to pass batiment/readonly-constants

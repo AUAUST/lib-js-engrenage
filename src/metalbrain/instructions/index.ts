@@ -48,6 +48,7 @@ export { formatReferenceMarker } from "#metalbrain/instructions/utils/formatRefe
 export { isOrphanedReference } from "#metalbrain/instructions/utils/isOrphanedReference.ts";
 export { isSkillFileReference } from "#metalbrain/instructions/utils/isSkillFileReference.ts";
 export { isSupportingReference } from "#metalbrain/instructions/utils/isSupportingReference.ts";
+export { listContributingPackages } from "#metalbrain/instructions/utils/listContributingPackages.ts";
 export { listInstructionHints } from "#metalbrain/instructions/utils/listInstructionHints.ts";
 export { listInstructionMarkers } from "#metalbrain/instructions/utils/listInstructionMarkers.ts";
 export { listMentionedFiles } from "#metalbrain/instructions/utils/listMentionedFiles.ts";

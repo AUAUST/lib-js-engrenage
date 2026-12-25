@@ -24,7 +24,7 @@ export async function readTextPackage(): Promise<MetalbrainPackage> {
   return {
     name,
     root: new URL(".", pathToFileURL(manifest)),
-    // @debt true only while engrenage ships metalbrain's texts beside its own, which its config alone registers; it hides a text metalbrain forgets to register
+    // @debt true only while engrenage ships metalbrain's texts beside its own, which a config not listing it leaves unregistered; it then hides a text metalbrain forgets to register
     shipsOthers: true,
   };
 }

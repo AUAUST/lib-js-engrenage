@@ -17,6 +17,7 @@ export {
   isSkillFileReference,
   isSupportingReference,
   listContributedInstructions,
+  listContributingPackages,
   listInstructionHints,
   listMentionedFiles,
   listReferenceBlocks,

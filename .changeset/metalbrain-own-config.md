@@ -4,6 +4,7 @@
 
 - Add `future/metalbrain/config`, defining and loading `.config/metalbrain.ts`, its `host` key taking the answers only a host can give and every other one a value or a function computing it
 - Add `extensions` to `.config/metalbrain.ts`, listing the packages contributing instructions through their `./agents` export and what the project takes of each
+- Add `shipsOthers` to a package's `./agents` export: `true` lets it ship texts it does not register, as another package's, none of which is offered, its shared files included; `FragmentSources.unchecked` of `future/metalbrain/facts` holds the roots of such packages
 - Add `@auaust/engrenage/agents`, stating engrenage's own instructions for a `.config/metalbrain.ts` listing `@auaust/engrenage`
 - Change the errors on a listed package or an `extensions` choice to state the fix and each entry named in a slot getting none
 - Change `metalbrain` commands and hooks to run on `.config/metalbrain.ts` where one is found, up to the Git root, and on the engrenage config elsewhere

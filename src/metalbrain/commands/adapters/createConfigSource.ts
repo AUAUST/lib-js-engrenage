@@ -1,7 +1,6 @@
 import { relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { filterMap } from "@auaust/toolkit/array";
 import { once } from "@auaust/toolkit/function";
 import type { Reporter } from "@auaust/extendo/reports";
 
@@ -18,6 +17,7 @@ import { registerRepositories } from "#metalbrain/commands/utils/registerReposit
 import {
   collectContributors,
   listContributedInstructions,
+  listContributingPackages,
 } from "#metalbrain/instructions";
 import { contributionSlots } from "#metalbrain/instructions/constants";
 import { generatePlanningSheetRules, gitReader } from "#metalbrain/planning";
@@ -213,7 +213,7 @@ export async function createConfigSource(
       const packages = await listPackages();
 
       return {
-        packages: filterMap(packages, (contributor) => contributor.root),
+        packages: listContributingPackages(packages),
         instructions: await listContributedInstructions(registry, {
           scope: undefined,
           ownRoot: textPackage.root,

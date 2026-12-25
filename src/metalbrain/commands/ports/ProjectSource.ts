@@ -3,7 +3,7 @@ import type { Reporter } from "@auaust/extendo/reports";
 import type { HookGuards } from "#metalbrain/claude";
 import type { SourceAgents, SourceOption } from "#metalbrain/commands/types";
 import type { HostFunctions } from "#metalbrain/config";
-import type { MetalbrainPackage } from "#metalbrain/facts";
+import type { ContributingPackage, MetalbrainPackage } from "#metalbrain/facts";
 import type { Filesystem } from "#metalbrain/files";
 import type { ContributedInstruction } from "#metalbrain/instructions";
 import type { DeclaredLabel, PlanningOptions } from "#metalbrain/planning";
@@ -84,11 +84,11 @@ export interface ProjectSource {
    */
   loadCodeFiles(): Promise<Globs | undefined>;
   /**
-   * What packages contribute: the roots of those active, and every instruction
-   * contributed, inactive and left out ones included.
+   * What packages contribute: those active, and every instruction contributed,
+   * inactive and left out ones included.
    */
   loadContributions(): Promise<{
-    readonly packages: readonly URL[];
+    readonly packages: readonly ContributingPackage[];
     readonly instructions: readonly ContributedInstruction[];
   }>;
   /**

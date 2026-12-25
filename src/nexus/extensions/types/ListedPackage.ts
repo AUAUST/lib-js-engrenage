@@ -11,6 +11,10 @@ export interface ListedPackage {
    */
   readonly root: URL;
   /**
+   * The flags it states as `true`.
+   */
+  readonly flags: readonly string[];
+  /**
    * The entries it states, by slot.
    */
   readonly contributes: Readonly<Record<string, readonly EntryShape[]>>;

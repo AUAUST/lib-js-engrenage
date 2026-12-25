@@ -1,22 +1,22 @@
-import { filterMap } from "@auaust/toolkit/array";
-
 import {
   listContributedInstructions,
+  listContributingPackages,
   type ContributedInstruction,
 } from "#metalbrain/instructions";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
+import type { ContributingPackage } from "#metalbrain/facts";
 import type { LoadedConfig } from "#project/config";
 
 /**
  * What the extensions of a loaded config contribute to agents: the active ones'
- * package roots, and the `agents.instructions` entries, each shipped under its
+ * packages, and the `agents.instructions` entries, each shipped under its
  * extension's root and inactive with it or once left out.
  *
  * @throws {Error} When an active extension contributes one but declares no root.
  */
 export async function loadContributions(config: LoadedConfig): Promise<{
-  readonly packages: readonly URL[];
+  readonly packages: readonly ContributingPackage[];
   readonly instructions: readonly ContributedInstruction[];
 }> {
   const [active, instructions] = await Promise.all([
@@ -28,7 +28,7 @@ export async function loadContributions(config: LoadedConfig): Promise<{
   ]);
 
   return {
-    packages: filterMap(active, ({ root }) => root),
+    packages: listContributingPackages(active),
     instructions,
   };
 }

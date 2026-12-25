@@ -1,5 +1,6 @@
 import { createFragmentSources } from "#metalbrain/facts/operations/createFragmentSources.ts";
 import type {
+  ContributingPackage,
   MetalbrainFacts,
   MetalbrainPackage,
 } from "#metalbrain/facts/types";
@@ -28,7 +29,7 @@ export function createMetalbrainFacts({
   /**
    * The package roots fragments are also sought in.
    */
-  packages: readonly URL[];
+  packages: readonly ContributingPackage[];
 }): MetalbrainFacts {
   return {
     wordCaps,

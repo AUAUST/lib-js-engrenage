@@ -12,4 +12,8 @@ export interface PackageSource {
    * `ModuleEntry`, and collecting it loads nothing.
    */
   readonly key?: string;
+  /**
+   * Boolean keys the export may state of the package itself, beside its entries.
+   */
+  readonly flags?: readonly string[];
 }
