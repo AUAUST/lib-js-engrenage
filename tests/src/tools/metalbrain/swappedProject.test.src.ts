@@ -1,6 +1,8 @@
-import { rmSync } from "node:fs";
+import { globSync, rmSync } from "node:fs";
 
 import { expect, test } from "vitest";
+
+import { keys, record } from "@auaust/toolkit/object";
 
 import { listReferences } from "#metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -37,6 +39,9 @@ const manifest = JSON.stringify({
   repository: "github:acme/fixture",
   devDependencies: { "@auaust/metalbrain": "1.0.0" },
 });
+
+const rule = ".claude/rules/debt.md";
+const settings = ".claude/settings.json";
 
 const preferring = 'export default { agents: { preferred: ["claude"] } };\n';
 
@@ -181,6 +186,99 @@ test(
         "planning",
       ]),
     );
+  },
+);
+
+test(
+  "a whole swap syncs the agent files, keeping records, committed state and Claude's hooks",
+  { timeout: binaryTimeout * 8 },
+  async () => {
+    const project = createProject({
+      "package.json": JSON.stringify({
+        name: "@acme/fixture",
+        type: "module",
+        repository: "github:acme/fixture",
+      }),
+      [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+      "CLAUDE.md": "@AGENTS.md\n",
+      "src/index.ts": "export {};\n",
+    });
+
+    const { root } = project;
+
+    function run(...command: Parameters<typeof runExecutable>[1]) {
+      const { status, output } = runExecutable(root, command);
+
+      expect(status, output).toBe(0);
+    }
+
+    function readKept() {
+      const files = [
+        settings,
+        ...globSync([".ai/**/*.yml", ".config/metalbrain/**/*.json"], {
+          cwd: root,
+        }),
+      ];
+
+      return record(
+        files.map((file) => {
+          return [file, project.read(file)];
+        }),
+      );
+    }
+
+    run("engrenage", "sync", "--claude-settings");
+
+    run(
+      "metalbrain",
+      "friction",
+      "add",
+      "--subject",
+      "a tool",
+      "--tried",
+      "ran it",
+      "--stopped",
+      "it failed",
+    );
+
+    run("engrenage", "sync");
+
+    const kept = readKept();
+
+    expect(keys(kept).toSorted()).toEqual([
+      ".ai/friction.yml",
+      settings,
+      ".config/metalbrain/word-caps.json",
+    ]);
+
+    expect(kept[settings]).toContain("metalbrain hook claude PreToolUse");
+
+    await installMetalbrainStub(root);
+
+    const text = "node_modules/@auaust/metalbrain/texts/rules/debt.md";
+
+    project.write(text, `${project.read(text)}\nOnly the package's.\n`);
+
+    project.write("package.json", manifest);
+
+    for (const file of globSync(["AGENTS.md", ".claude/**/*.md"], {
+      cwd: root,
+    })) {
+      project.write(
+        file,
+        project
+          .read(file)
+          .replaceAll("@auaust/engrenage/metalbrain/", "@auaust/metalbrain/"),
+      );
+    }
+
+    run("engrenage", "sync");
+
+    expect(project.read(rule)).toContain("Only the package's.");
+
+    run("engrenage", "sync", "--check");
+
+    expect(readKept()).toEqual(kept);
   },
 );
 

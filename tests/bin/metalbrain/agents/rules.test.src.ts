@@ -1,13 +1,12 @@
 import { existsSync } from "node:fs";
 
 import { multiselect } from "@clack/prompts";
-import { afterEach, describe, expect, onTestFinished, test, vi } from "vitest";
-
-import { defineProperty, ownDescriptor } from "@auaust/toolkit/object";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { createRules } from "#bin/metalbrain/agents/rules";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
+import { mockTerminal } from "#tests/doubles/mockTerminal.ts";
 import { createOwnHosts } from "#tests/helpers/createOwnHosts.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -89,20 +88,7 @@ describe("agents rules", () => {
       ".claude/rules/changesets.md": "Project-owned rule\n",
     });
 
-    const descriptor = ownDescriptor(process.stdin, "isTTY");
-
-    defineProperty(process.stdin, "isTTY", {
-      configurable: true,
-      value: true,
-    });
-
-    onTestFinished(() => {
-      if (descriptor === undefined) {
-        Reflect.deleteProperty(process.stdin, "isTTY");
-      } else {
-        defineProperty(process.stdin, "isTTY", descriptor);
-      }
-    });
+    mockTerminal();
 
     vi.mocked(multiselect).mockResolvedValue(["backlog"]);
 
