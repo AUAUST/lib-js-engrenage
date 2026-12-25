@@ -660,3 +660,8 @@ entries:
     happened: a probe test added and removed while the full gate ran failed it
     expected: no file changes until the gate ends
     created: 2026-12-25T02:54:03Z
+  - id: IL-c141f0
+    subject: records written while a gate runs
+    happened: added friction entries during gate --worktree, which then asked for a rerun
+    expected: write records before or after the gate
+    created: 2026-12-25T03:23:43Z

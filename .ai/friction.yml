@@ -320,6 +320,9 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-25T02:04:55Z, note: "stop gate and worktree gate run at once, load 61"}
   - {id: FR-9bc30a, at: 2026-12-25T02:40:45Z, note: "worktree gate in a fresh worktree, load about 40: three timeouts, passing alone"}
   - {id: FR-990e2d, at: 2026-12-25T03:06:47Z, note: "again for #1398: two new names in metalbrain barrels"}
+  - {id: FR-35e21a, at: 2026-12-25T03:23:37Z, note: unquoted grep include glob in zsh}
+  - {id: FR-fd816b, at: 2026-12-25T03:23:40Z, note: operations moved into a new sub-domain; restored the barrel by hand}
+  - {id: FR-9bc30a, at: 2026-12-25T03:29:08Z, note: "gate and commit refused on two other tests, load near 40"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

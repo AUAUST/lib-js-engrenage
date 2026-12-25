@@ -64,6 +64,11 @@ export const jscpd = "jscpd";
 export const lefthook = "lefthook";
 
 /**
+ * npm package of metalbrain, released apart from engrenage.
+ */
+export const metalbrain = `${organization}/metalbrain` as const;
+
+/**
  * npm package listing Node.js releases and their support dates.
  */
 export const nodeReleases = "node-releases";
