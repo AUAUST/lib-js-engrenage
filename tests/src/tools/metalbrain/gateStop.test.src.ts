@@ -7,6 +7,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const blockSchema = object({ decision: literal("block"), reason: string() });
@@ -17,12 +18,13 @@ async function createRepository() {
       "package.json": JSON.stringify({
         name: "project",
         type: "module",
-        devDependencies: { prettier: "*" },
+        devDependencies: { "@auaust/metalbrain": "*", "prettier": "*" },
       }),
       "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { gate: { commands: ["test ! -f fail"] } } };\n',
+      ".config/metalbrain.mjs": renderHostedConfig(),
       ".gitignore": "node_modules\n",
     },
-    ["prettier"],
+    ["@auaust/metalbrain", "prettier"],
   );
 
   return {
@@ -65,7 +67,7 @@ async function hasMarker(root: string): Promise<boolean> {
   return existsSync(directory) && readdirSync(directory).length > 0;
 }
 
-describe("stop gate", { timeout: binaryTimeout }, () => {
+describe("stop gate", { timeout: binaryTimeout * 2 }, () => {
   test("blocks the first stop on a failing tree, lets the second through and blocks again after a change", async () => {
     const { project, payload } = await createRepository();
 

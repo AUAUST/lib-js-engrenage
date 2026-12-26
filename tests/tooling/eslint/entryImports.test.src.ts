@@ -51,10 +51,6 @@ test.each([
     `import { formatLogEntryLine } from "#metalbrain/logs";`,
     "No package entry exports `#metalbrain/logs`",
   ],
-  [
-    `import { createMetalbrain } from "#bin/metalbrain";`,
-    "No package entry exports `#bin/metalbrain`",
-  ],
 ])(
   "engrenage may use nothing else of metalbrain: %s",
   async (source, refusal) => {
@@ -64,21 +60,10 @@ test.each([
   },
 );
 
-test("metalbrain uses its own modules, and its executable its program", async () => {
+test("metalbrain uses its own modules", async () => {
   const internal = `import { findRecordKind } from "#metalbrain/kinds";`;
 
-  expect(await lint(join(root, "bin/metalbrain/value.ts"), internal)).toEqual(
+  expect(await lint(join(root, "src/metalbrain/value.ts"), internal)).toEqual(
     [],
   );
-
-  const executable = join(root, "bin/metalbrain/executable.ts");
-
-  expect(
-    await lint(
-      executable,
-      `import { createMetalbrain } from "#bin/metalbrain";`,
-    ),
-  ).toEqual([]);
-
-  expect(await lint(executable, internal)).toHaveLength(1);
 });

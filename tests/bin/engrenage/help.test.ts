@@ -11,7 +11,6 @@ const run = promisify(execFile);
 
 test.each([
   ["engrenage", "sync [targets...]"],
-  ["metalbrain", "backlog add"],
   ["batiment", "map"],
 ] as const)(
   "%s --help lists its commands while a config section it never reads is invalid",

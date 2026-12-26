@@ -5,8 +5,8 @@ import { getExecutable } from "#tests/helpers/getExecutable.ts";
 type Program = NonNullable<Parameters<typeof getExecutable>[0]>;
 
 /**
- * Runs a program of the package in `cwd`, given `payload` as JSON on its
- * standard input.
+ * Runs a program, engrenage's or the `metalbrain` one, in `cwd`, given `payload`
+ * as JSON on its standard input.
  */
 export function runExecutable(
   cwd: string,

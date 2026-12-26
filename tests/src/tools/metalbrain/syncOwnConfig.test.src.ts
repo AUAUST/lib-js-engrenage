@@ -2,10 +2,8 @@ import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
-import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
 
 const rule = ".claude/rules/debt.md";
 const generated = ".claude/rules/hosted.md";
@@ -59,8 +57,8 @@ test(
   () => {
     const block = "<!-- @acme -->\n\nkept\n\n<!-- @end -->\n\n<!-- @todo later -->\n";
 
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
+    const project = createHostedProject({
+      "package.json": '{"type":"module","devDependencies":{"@auaust/metalbrain":"*"}}',
       "engrenage.config.ts": `export default {
   agents: { preferred: ["claude"] },
   extensions: [
@@ -81,11 +79,9 @@ test(
     });
 
     linkPackage(
-      "@auaust/engrenage",
-      project.resolve("node_modules/@auaust/engrenage"),
+      "@auaust/metalbrain",
+      project.resolve("node_modules/@auaust/metalbrain"),
     );
-
-    runGit(project.root, "init", "--quiet");
 
     for (const args of [["agents", "hints", "--all"], ["sync"]]) {
       const {

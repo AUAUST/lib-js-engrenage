@@ -14,11 +14,6 @@ const tooling = {
 
 const metalbrainSurface = { alias: "#metalbrain", directory: "src/metalbrain" };
 
-const metalbrainProgram = {
-  alias: "#bin/metalbrain",
-  directory: "bin/metalbrain",
-};
-
 export default defineEslintConfig.at(import.meta.url)(
   {
     roleRules: {
@@ -71,16 +66,7 @@ export default defineEslintConfig.at(import.meta.url)(
       "src/**/*.ts",
       "tooling/**/*.ts",
     ],
-    ignores: ["bin/metalbrain/**", "src/metalbrain/**"],
-    plugins: {
-      tooling,
-    },
-    rules: {
-      "tooling/entry-imports": ["error", metalbrainSurface, metalbrainProgram],
-    },
-  },
-  {
-    files: ["bin/metalbrain/executable.ts"],
+    ignores: ["src/metalbrain/**"],
     plugins: {
       tooling,
     },

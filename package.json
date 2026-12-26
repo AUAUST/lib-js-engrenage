@@ -15,8 +15,7 @@
   "type": "module",
   "bin": {
     "batiment": "./bin/batiment/executable.ts",
-    "engrenage": "./bin/engrenage/executable.ts",
-    "metalbrain": "./bin/metalbrain/executable.ts"
+    "engrenage": "./bin/engrenage/executable.ts"
   },
   "scripts": {
     "build": "engrenage tsdown && engrenage typecheck:dist && engrenage vitest:dist",
@@ -97,20 +96,6 @@
     "#bin/engrenage/executable": "./bin/engrenage/executable.ts",
     "#bin/engrenage/gate": "./bin/engrenage/gate/index.ts",
     "#bin/engrenage/pnpm": "./bin/engrenage/pnpm/index.ts",
-    "#bin/metalbrain": "./bin/metalbrain/index.ts",
-    "#bin/metalbrain/agents": "./bin/metalbrain/agents/index.ts",
-    "#bin/metalbrain/agents/rules": "./bin/metalbrain/agents/rules/index.ts",
-    "#bin/metalbrain/agents/skills": "./bin/metalbrain/agents/skills/index.ts",
-    "#bin/metalbrain/backlog": "./bin/metalbrain/backlog/index.ts",
-    "#bin/metalbrain/executable": "./bin/metalbrain/executable.ts",
-    "#bin/metalbrain/github": "./bin/metalbrain/github/index.ts",
-    "#bin/metalbrain/github/labels": "./bin/metalbrain/github/labels/index.ts",
-    "#bin/metalbrain/hook": "./bin/metalbrain/hook/index.ts",
-    "#bin/metalbrain/hook/claude": "./bin/metalbrain/hook/claude/index.ts",
-    "#bin/metalbrain/logs": "./bin/metalbrain/logs/index.ts",
-    "#bin/metalbrain/planning": "./bin/metalbrain/planning/index.ts",
-    "#bin/metalbrain/planning/issue": "./bin/metalbrain/planning/issue/index.ts",
-    "#bin/metalbrain/planning/walk": "./bin/metalbrain/planning/walk/index.ts",
     "#constants": "./src/constants.ts",
     "#foundation/*": "./src/foundation/*",
     "#foundation/accessors": "./src/foundation/accessors/index.ts",
@@ -734,8 +719,7 @@
     "access": "restricted",
     "bin": {
       "batiment": "./dist/bin/batiment.mjs",
-      "engrenage": "./dist/bin/engrenage.mjs",
-      "metalbrain": "./dist/bin/metalbrain.mjs"
+      "engrenage": "./dist/bin/engrenage.mjs"
     }
   }
 }

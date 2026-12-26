@@ -58,7 +58,6 @@ entries:
     title: loadEngrenageProgram reports load failures that extendo should report at launch
     sites:
       - src/workflows/cli/operations/loadEngrenageProgram.ts
-      - bin/metalbrain/executable.ts
     want: Extendo launch reports a failing load, and the loader keeps no failure handling of its own
     created: 2026-12-04T10:14:40Z
   - id: BL-97905e

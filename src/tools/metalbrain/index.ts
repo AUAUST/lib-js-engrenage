@@ -27,7 +27,6 @@ export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFuncti
 export { createLintPlugin } from "#tools/metalbrain/adapters/createLintPlugin.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-export { createSourceProvider } from "#tools/metalbrain/adapters/createSourceProvider.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";

@@ -116,7 +116,6 @@ entries:
     title: Tests assert on implementation, wall-clock time or printed output, failing working features
     sites:
       - tests/bin/engrenage/coldImports.test.ts:26
-      - tests/bin/metalbrain/executable.test.src.ts:107
       - tests/src/project/config/lazyLoading.test.src.ts:38
       - tests/src/tools/eslint/boundaryScaling.test.ts:71
     why: import-graph assertions broke CI on a sound refactor (bundled dist paths differ); wall-clock budgets fail at random under load; printed-output assertions pin wording, which is outbound
@@ -127,8 +126,6 @@ entries:
     title: Test files run git under a hand-written test identity instead of tests/helpers/runGit.ts
     sites:
       - tests/bin/engrenage/migrations.test.src.ts:100-116
-      - tests/bin/metalbrain/tap.test.src.ts:36-48
-      - tests/bin/metalbrain/hook/claude/stop.test.src.ts:33-39
       - tests/src/metalbrain/planning/issues/contract/issueContract.test.src.ts:1410-1430
       - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:245-262
       - tests/src/metalbrain/planning/issues/contract/issueTree.test.src.ts:835-845

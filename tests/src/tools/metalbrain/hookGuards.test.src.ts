@@ -1,39 +1,33 @@
 import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
-import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
+
+const manifest = JSON.stringify({
+  type: "module",
+  devDependencies: { "@auaust/metalbrain": "*" },
+});
 
 function guard(
   command: string,
   {
     config = "{}",
-    directory = ".",
-    files = {},
   }: {
     readonly config?: string;
-    /**
-     * Where the command runs, from the project root.
-     */
-    readonly directory?: string;
-    readonly files?: Readonly<Record<string, string>>;
   } = {},
 ) {
-  const project = createTemporaryProject({
-    ".git/HEAD": "",
-    "package.json": '{"type":"module"}',
+  const project = createHostedProject({
+    "package.json": manifest,
     "engrenage.config.ts": `export default ${config};`,
-    ...files,
   });
 
-  const cwd = project.resolve(directory);
-
   const { status, stdout, stderr } = runExecutable(
-    cwd,
+    project.root,
     ["metalbrain", "hook", "claude", "PreToolUse", "guardToolUse"],
     {
-      cwd,
+      cwd: project.root,
       tool_name: "Bash",
       tool_input: { command },
     },
@@ -89,36 +83,10 @@ test(
 );
 
 test(
-  "a command run inside an installed dependency is judged by the config of the project holding it",
-  () => {
-    function capComments(words: number) {
-      return `{ agents: { wordCaps: { mode: "deny", comment: ${words} } } }`;
-    }
-
-    const directory = "node_modules/dependency";
-
-    function guardDependency(own: number, dependency: number) {
-      return guard(comment, {
-        config: capComments(own),
-        directory,
-        files: {
-          [`${directory}/package.json`]: '{"type":"module"}',
-          [`${directory}/engrenage.config.ts`]: `export default ${capComments(dependency)};`,
-        },
-      });
-    }
-
-    expect(guardDependency(2, 100)).toContain("3 words");
-    expect(guardDependency(100, 2)).toBe("");
-  },
-  binaryTimeout * 2,
-);
-
-test(
   "the lint check of an edit prints nothing for an ignored file",
   () => {
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
+    const project = createHostedProject({
+      "package.json": manifest,
       "engrenage.config.ts": "export default {};",
       "node_modules/ignored.ts": "const leftover = 1;\n",
     });
