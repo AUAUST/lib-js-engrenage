@@ -1,13 +1,5 @@
-purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
+purpose: "The @auaust/nexus library, making a tool configurable and extensible across versions: its declared options, config loading, extension registry and the versions of what crosses packages, until its repository records them itself."
 entries:
-  - id: BL-46acdf
-    title: No library owns named actions with a validated input, which two projects build apart
-    want: "One contract: name, input and output schemas, context, progress, cancellation; transports and interfaces adapt it"
-    done: A second project adopts Interscript's contract, which triggers the library, or the bridge stays apart by decision
-    facts:
-      - Interscript runs intents through src/foundation/intent in Node scripts, Shopify admin and the storefront (its imports, 2026-12-22)
-      - admin-bureau validates operations by name over IPC in src/bridge, listing each by hand in its client (createBridgeClient, 2026-12-22)
-    created: 2026-12-22T19:11:02Z
   - id: BL-23985a
     title: Refreshing a config keeps the old content of modules it imports
     sites:

@@ -1,4 +1,8 @@
 # Generated from the backlog files by every backlog write. Do not edit.
+actions:
+  purpose: Named actions with a validated input that several projects build apart, which no planned library owns.
+  entries:
+    - BL-46acdf
 agent-instructions:
   purpose: Shared agent instructions, skills and the backlog conventions.
   entries:
@@ -243,9 +247,8 @@ machinery:
     - BL-bbdc40
     - BL-315ef9
 nexus:
-  purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
+  purpose: "The @auaust/nexus library, making a tool configurable and extensible across versions: its declared options, config loading, extension registry and the versions of what crosses packages, until its repository records them itself."
   entries:
-    - BL-46acdf
     - BL-23985a
     - BL-98b3c9
 package-json:

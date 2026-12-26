@@ -35,3 +35,9 @@ entries:
     why: seen on 0.2.1 in a test project, 2026-12-26; maybe intended, fewer checks being active
     owner: metalbrain
     created: 2026-12-26T19:59:22Z
+  - id: PD-3377c3
+    subject: compatibility rule allowing maintained upgrades
+    what: one writer in metalbrain changes the rule to BL-ae5a75, with every instruction change consented by then
+    why: consented by the user 2026-12-26; instruction changes go once, at the end of the work
+    owner: "#1429"
+    created: 2026-12-26T22:17:28Z
