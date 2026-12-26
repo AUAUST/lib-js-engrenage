@@ -1,25 +1,21 @@
 import { readRepository } from "#tools/github";
-import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
-import type { Directory } from "#types";
 
 /**
- * The context issue references resolve in: the current repository of `root` and
- * the repositories the `github` section registers, as the planning sheet lists
- * them, `loadConfig` called only once a short name needs them.
+ * The context issue references resolve in: the current repository of
+ * `config`'s project and those its `github` section registers, each read once
+ * a reference needs it.
  */
-export async function createReferenceContext(
-  root: Directory,
-  loadConfig: () => LoadedConfig | Promise<LoadedConfig>,
-): Promise<ReferenceContext> {
-  const {
-    createReferenceContext: createContext,
-  } = await loadMetalbrain(root, "commands");
+export function createReferenceContext(config: LoadedConfig): ReferenceContext {
+  return {
+    async repository() {
+      return readRepository(config.context.root);
+    },
+    async registry() {
+      const { repositories } = await config.resolve("github");
 
-  return createContext({ readRepository }, root, async () => {
-    const config = await loadConfig();
-
-    return config.resolve("github");
-  });
+      return repositories();
+    },
+  };
 }

@@ -9,7 +9,7 @@ import {
   type CommitMessage,
 } from "#tools/git";
 import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
-import { createReferenceContext } from "#tools/metalbrain";
+import { createReferenceContext, findDisclosure } from "#tools/metalbrain";
 import { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import type { ReferenceContext } from "#foundation/references";
@@ -117,10 +117,26 @@ interface MessageGateOptions {
    */
   readonly attribution?: ResolvedAgents["attribution"];
   /**
-   * The project's loaded config; without it, the handover and related record
-   * checks are skipped, and no short name resolves.
+   * The project's loaded config; without it, the disclosure, handover and related
+   * record checks are skipped, and no short name resolves.
    */
   readonly config?: LoadedConfig;
+}
+
+async function listDisclosures(
+  { subject, body }: CommitMessage,
+  config: LoadedConfig | undefined,
+): Promise<GateEntry[]> {
+  const refusal = (
+    config &&
+    (await findDisclosure(
+      config,
+      "The commit message",
+      [subject, ...body].join("\n"),
+    ))
+  );
+
+  return refusal === undefined ? [] : [{ step, output: refusal }];
 }
 
 async function listWarnings(
@@ -165,9 +181,7 @@ export async function runMessageGate(
 
   const canonical = await canonicalizeCommitReferences(
     message,
-    config === undefined
-      ? unknownContext
-      : await createReferenceContext(config.context.root, () => config),
+    config === undefined ? unknownContext : createReferenceContext(config),
   );
 
   if (canonical !== undefined) {
@@ -189,6 +203,7 @@ export async function runMessageGate(
       ...listFailures(commit, options).map((output): GateEntry => {
         return { step, output };
       }),
+      ...(await listDisclosures(commit, config)),
       ...handover.failures,
     ],
     warnings: [...handover.warnings, ...related],

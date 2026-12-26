@@ -23,7 +23,6 @@ import {
   createBacklogStep,
   createClaudeSettingsStep,
   createLintPlugin,
-  createReferenceContext,
   fillReferenceBlock,
   listAgentReferenceFiles,
   listLocalFilePatterns,
@@ -35,6 +34,7 @@ import {
 } from "#tools/metalbrain";
 import { listPendingChanges } from "#workflows/gate/operations/listPendingChanges.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
+import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
@@ -108,6 +108,62 @@ test(
   },
 );
 
+test.each([
+  {
+    visibility: "public",
+    declared: true,
+    refused: true,
+  },
+  {
+    visibility: "private",
+    declared: true,
+    refused: false,
+  },
+  {
+    visibility: "public",
+    declared: false,
+    refused: false,
+  },
+])(
+  "commit messages naming a private repository, package declared: $declared, in a $visibility one, are refused: $refused",
+  async ({ visibility, declared, refused }) => {
+    const project = createProject({
+      ".config/engrenage.mjs": `export default { github: { repositories: {
+        fixture: { repository: "acme/fixture", visibility: "${visibility}" },
+        secret: { repository: "acme/secret", visibility: "private" },
+      } } };`,
+      "COMMIT_EDITMSG": "fix: thing\n\nTowards secret.4\n",
+      ...(!declared && {
+        "package.json": manifest.replace("@auaust/metalbrain", "other"),
+      }),
+    });
+
+    linkMetalbrain(project);
+
+    const {
+      failures,
+    } = await runMessageGate(project.resolve("COMMIT_EDITMSG"), {
+      audience: "agents",
+      config: await loadConfig(project.root),
+    });
+
+    expect(project.read("COMMIT_EDITMSG")).toContain("Towards acme/secret#4");
+
+    expect(failures).toEqual(
+      refused
+        ? [
+            {
+              step: "commit message",
+              output: expect.stringMatching(
+                /`acme\/secret#4`, not stated public, while acme\/fixture is/u,
+              ),
+            },
+          ]
+        : [],
+    );
+  },
+);
+
 test(
   "sync, the gate, the lint pack, Git hooks and init call the declared package",
   { timeout: binaryTimeout },
@@ -138,8 +194,6 @@ test(
     });
 
     await listLocalFilePatterns(config);
-
-    await createReferenceContext(project.root, () => config);
 
     await createLintPlugin(config);
 
@@ -221,7 +275,6 @@ test(
         "commands:loadHostedSource",
         "commands:writeAgentFiles",
         "commands:checkAgentFiles",
-        "commands:createReferenceContext",
         "commands:isProjectFile",
         "commands:loadInstructionInputs",
         "commands/constants",

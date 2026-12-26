@@ -38,6 +38,7 @@ export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 export { checkStop } from "#tools/metalbrain/operations/checkStop.ts";
 export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
+export { findDisclosure } from "#tools/metalbrain/operations/findDisclosure.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 export { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";

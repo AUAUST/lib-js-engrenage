@@ -1,8 +1,5 @@
-import { metalbrain, packageJsonFile } from "#constants";
-import { findInstalledPackage } from "#foundation/data";
-import { resolve } from "#foundation/filesystem";
-import { MissingMetalbrainError } from "#tools/metalbrain/package/errors/MissingMetalbrainError.ts";
 import { declaresMetalbrain } from "#tools/metalbrain/package/operations/declaresMetalbrain.ts";
+import { loadDeclaredEntry } from "#tools/metalbrain/package/operations/loadDeclaredEntry.ts";
 import type { Directory } from "#types";
 
 /**
@@ -16,7 +13,6 @@ const copies = {
   async "commands"() {
     const {
       checkAgentFiles,
-      createReferenceContext,
       isProjectFile,
       loadHostedSource,
       loadInstructionInputs,
@@ -25,7 +21,6 @@ const copies = {
 
     return {
       checkAgentFiles,
-      createReferenceContext,
       isProjectFile,
       loadHostedSource,
       loadInstructionInputs,
@@ -136,25 +131,5 @@ export async function loadMetalbrain(
     return copies[path]();
   }
 
-  const source = resolve(root, packageJsonFile);
-
-  const installed = await findInstalledPackage(metalbrain, {
-    root,
-    source,
-    selfReference: false,
-  });
-
-  if (installed === undefined) {
-    throw new MissingMetalbrainError(source);
-  }
-
-  const entry = await installed.locate(path);
-
-  if (entry === undefined) {
-    throw new Error(
-      `${metalbrain}, which ${source} declares, exports no \`${path}\`: upgrade it with @auaust/engrenage`,
-    );
-  }
-
-  return entry.loadModule();
+  return loadDeclaredEntry(root, path);
 }

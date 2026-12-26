@@ -7,3 +7,4 @@
   1. Write each entry as `{ repository: "<owner>/<repo>", visibility: "private" | "public" }`.
   2. Add the current repository and each same-scope dependency agents reference.
   3. Upgrade `@auaust/metalbrain` to `^0.2.0` in the same install.
+- Add! commit gate refusal of messages disclosing a repository not stated public, in projects on `@auaust/metalbrain`

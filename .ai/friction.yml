@@ -346,6 +346,8 @@ taps:
   - {id: FR-98ed18, at: 2026-12-25T23:45:30Z, note: unquoted grep --include glob}
   - {id: FR-117305, at: 2026-12-25T23:45:30Z, note: cd kept across calls}
   - {id: FR-589ee2, at: 2026-12-26T00:24:17Z, note: shell directory persisting between calls}
+  - {id: FR-ba6cf1, at: 2026-12-26T00:37:10Z, note: metalbrain arguments in shell variables}
+  - {id: FR-fdc8ce, at: 2026-12-26T00:46:28Z, note: zsh expanding a bare ===== separator}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

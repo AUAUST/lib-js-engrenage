@@ -1,6 +1,7 @@
+import type { ProjectSource } from "@auaust/metalbrain/commands";
+
 import { metalbrain } from "#constants";
-import { loadMetalbrain } from "#tools/metalbrain/package";
-import type { ProjectSource } from "#metalbrain/commands";
+import { loadDeclaredEntry } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -12,7 +13,7 @@ import type { LoadedConfig } from "#project/config";
 export async function loadDeclaredSource({
   context: { root, reporter, filesystem },
 }: LoadedConfig): Promise<ProjectSource> {
-  const { loadHostedSource } = await loadMetalbrain(root, "commands");
+  const { loadHostedSource } = await loadDeclaredEntry(root, "commands");
 
   const source = await loadHostedSource(root, { reporter, filesystem });
 
