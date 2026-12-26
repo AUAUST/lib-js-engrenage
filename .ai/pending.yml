@@ -35,3 +35,9 @@ entries:
     why: two reviews stopped at their limit; tests only, so 0.34.0 does not wait on them
     owner: "#1379"
     created: 2026-12-26T06:50:42Z
+  - id: PD-4f16a0
+    subject: private labels in the committed snapshot
+    what: keep or remove the labels of interscript and admin-bureau from .config/metalbrain/github.json, public here
+    why: user decides; metalbrain BL-28c32b decides what the fetch writes
+    owner: "#1378"
+    created: 2026-12-26T17:41:32Z
