@@ -700,3 +700,13 @@ entries:
     happened: commit attempted after vitest alone; the gate refused a missing name
     expected: targeted typecheck run on the changed files first
     created: 2026-12-26T03:46:54Z
+  - id: IL-944e3f
+    subject: finding reported before reading the rule on its subject
+    happened: "told the user #617 lacked the cap at writing time, from the draft skeleton alone; the issue-drafts rule states it"
+    expected: read every place a claimed gap may be filled before asking the user to act on it
+    created: 2026-12-26T19:41:40Z
+  - id: IL-14023a
+    subject: claim drawn from truncated search output
+    happened: told the user engrenage never names the renamed skill, from a search cut by head -40 before reaching src
+    expected: count matches or exclude generated files before claiming absence
+    created: 2026-12-26T20:10:55Z

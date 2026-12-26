@@ -91,7 +91,7 @@ export const agentLoaderEntry: StandardSchemaV1 = looseObject({
 const codeReaders = freeze({
   "skills/debugging": "always",
   "skills/implement": "always",
-  "skills/merging": "always",
+  "skills/reviewing": "always",
 } as const);
 
 /**

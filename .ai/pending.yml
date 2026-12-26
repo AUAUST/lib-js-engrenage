@@ -11,18 +11,6 @@ entries:
     why: waits on when a fact file is deleted, asked 2026-12-22
     owner: a8eb84bf3
     created: 2026-12-22T17:49:24Z
-  - id: PD-dfbf53
-    subject: "rewrite of #617 and #312"
-    what: "rewrite both around code that is gone, comparing #617 with what is delivered; #312 around the guard #1127 describes"
-    why: "outside the walk, best after #1331 moves planning"
-    owner: "#617, #312"
-    created: 2026-12-23T08:29:26Z
-  - id: PD-ba1836
-    subject: two backlog entries on metalbrain code
-    what: file BL-7005b1 and BL-a2857c in metalbrain's backlog, then close them here
-    why: their code left engrenage with its copy; metalbrain's backlog has neither
-    owner: "#1417"
-    created: 2026-12-26T04:41:23Z
   - id: PD-dc1506
     subject: 0.34.0 migration note read before installing
     what: in each project upgraded to engrenage 0.34.0, apply the note's before-installing steps first
@@ -35,15 +23,15 @@ entries:
     why: two reviews stopped at their limit; tests only, so 0.34.0 does not wait on them
     owner: "#1379"
     created: 2026-12-26T06:50:42Z
-  - id: PD-955b95
-    subject: "closing #1378"
-    what: close once the interscript upgrade, its f9394425a, is on GitHub and a session there has dispatched a file-changing agent without losing an instruction, hook, guard or record
-    why: only one session and a read-only gatherer ran there on the package by 2026-12-26
-    owner: "#1378"
-    created: 2026-12-26T18:22:21Z
   - id: PD-422c0d
     subject: hook warning reaching the wrong agent
     what: "hand to metalbrain: output-limit warnings of a subagent seem delivered to its parent session"
     why: "seen in interscript on 2026-12-26, cause only suspected: async PostToolUse context; metalbrain owns the hook"
     owner: metalbrain
     created: 2026-12-26T18:22:23Z
+  - id: PD-5e30b4
+    subject: shell guard without engrenage
+    what: "hand to metalbrain: without engrenage, git status ${=d} passes the guard that refuses it here as invalid shell"
+    why: seen on 0.2.1 in a test project, 2026-12-26; maybe intended, fewer checks being active
+    owner: metalbrain
+    created: 2026-12-26T19:59:22Z

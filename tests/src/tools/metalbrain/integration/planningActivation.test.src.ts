@@ -35,7 +35,7 @@ async function describePlanning(repository: string, options?: string) {
   return {
     snapshot: resources.get("state.github") !== undefined,
     files: installed.filter((file) => {
-      return /planning|issue-drafts|planner|consultant|merger/u.test(file);
+      return /planning|issue-drafts|planner|consultant/u.test(file);
     }),
   };
 }

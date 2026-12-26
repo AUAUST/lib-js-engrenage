@@ -3,8 +3,8 @@
   "agent:consultant": 449,
   "agent:debugger": 984,
   "agent:gatherer": 449,
-  "agent:merger": 984,
   "agent:planner": 449,
+  "agent:reviewer": 984,
   "agent:worker": 984,
   "agent:writer": 449,
   "main": 449,
@@ -22,8 +22,8 @@
   "skill:gathering": 449,
   "skill:implement": 984,
   "skill:instruction-writing": 449,
-  "skill:merging": 984,
   "skill:planning": 449,
+  "skill:reviewing": 984,
   "skill:shape": 449,
   "skill:walking": 449
 }
