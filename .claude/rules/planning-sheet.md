@@ -137,42 +137,11 @@ Labels are each repository's own: pick them by their description.
 
 ### `interscript`
 
-| Label | Description |
-| --- | --- |
-| Admin | The admin UI framework the extensions build on: routing and the hooks adapting intents. |
-| Build | Vite and Shopify CLI builds, bundles and their outputs. |
-| Content | Store records moved between stores: export, transfer and seeding of genuine content. |
-| Definitions | Metaobject and metafield definitions, namespaces, their repair and the parsers reading them. |
-| Delivery | CI workflows, app deploys and releases, theme pushes. |
-| Dependencies | Dependencies and their upgrades, @auaust libraries and @auaust/engrenage included. |
-| Extensions | Admin UI extensions: App Home and collection actions, their pages, components and manifests. |
-| Frontend | The theme's client code: Preact custom elements, their components, the storefront runtime and Turbo. |
-| Functions | Shopify Functions: input queries, Wasm limits and generated types. |
-| GraphQL | GraphQL documents, fragments, clients, schemas and codegen for every Shopify API. |
-| Licensing | License tiers, the license configurator and how licenses reach the cart and its pricing. |
-| Linting | Lint and formatting rules and conventions, other than structure boundaries. |
-| Localization | Locales and translations of the theme and the extensions. |
-| Metalbrain | Instruction content and agent records: AGENTS.md sections, rule files, skills, backlog and logs. |
-| Platform | App and extension TOMLs, API versions, scopes, access tokens, app versions, stores and distribution. |
-| Scripts | Node store scripts and config sync run against a store with client credentials. |
-| Structure | Namespaces, domains, roles, workspaces, aliases, barrels, project maps and import boundaries. |
-| Styles | CSS, the UnoCSS configuration and design tokens. |
-| Tests | Test suites, their layout, fixtures and runner configuration. |
-| Theme | Liquid layouts, templates, sections, blocks, snippets, theme settings and theme CLI workflow. |
-| Typefaces | Typefaces, families, superfamilies, contributors and the collections and products holding them. |
-| Typing | tsconfig composition, type checking and declarations. |
-| python:uv | Pull requests that update python:uv code |
+Labels withheld from the committed snapshot, as AUAUST/clients-intscr-shopify is not stated public, nor the current repository private: list them with `gh label list --repo AUAUST/clients-intscr-shopify --limit 1000`.
 
 ### `admin-bureau`
 
-| Label | Description |
-| --- | --- |
-| Clients | Client records and their facts. |
-| Desktop | The Electron shell: main and preload processes, packaging. |
-| Directory | Reading and writing the admin directory. |
-| Invoices | Invoices and quotes: amounts, numbering, layout and PDF output. |
-| Tooling | Engrenage configuration, scripts, tests and agent setup. |
-| UI | The Preact interface and its pages. |
+Labels withheld from the committed snapshot, as AUAUST/tools-admin-bureau is not stated public, nor the current repository private: list them with `gh label list --repo AUAUST/tools-admin-bureau --limit 1000`.
 
 ## Types: AUAUST
 

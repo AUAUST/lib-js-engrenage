@@ -22,7 +22,7 @@
     2. Install both `@auaust/engrenage@^0.34.0` and `@auaust/metalbrain@^0.2.0` in one command.
     3. Restate each entry as `<short name>: { repository, visibility: "private" | "public" }`.
 - Change! metalbrain to know the visibility of the repositories `github.repositories` states alone (ff39b3173)
-  - Migrate: add the current repository and each same-scope dependency agents reference, each keyed by its package's unscoped name; with GitHub planning on, then run `pnpm metalbrain github fetch`, which commits the labels of private repositories too, and `pnpm engrenage sync`.
+  - Migrate: add the current repository and each same-scope dependency agents reference, each keyed by its package's unscoped name; with GitHub planning on, then run `pnpm metalbrain github fetch` and `pnpm engrenage sync`.
 - Add! commit gate refusal of messages disclosing a repository not stated public, in projects on `@auaust/metalbrain` (ff39b3173)
 - Remove! `metalbrain:rename` command, and sync's refusal of references it renamed (ff39b3173)
 - Remove! `metalbrain` program, `@auaust/metalbrain` alone providing it (ff39b3173)

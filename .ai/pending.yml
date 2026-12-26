@@ -35,12 +35,6 @@ entries:
     why: two reviews stopped at their limit; tests only, so 0.34.0 does not wait on them
     owner: "#1379"
     created: 2026-12-26T06:50:42Z
-  - id: PD-965414
-    subject: private labels leave the committed snapshot
-    what: once metalbrain BL-28c32b is installed here, fetch and commit github.json without the labels of interscript and admin-bureau
-    why: "Decided by the user: \"Stop committing them, yes.\", answering \"Should public repositories stop committing private repositories' labels?\""
-    owner: "#1378"
-    created: 2026-12-26T17:44:37Z
   - id: PD-955b95
     subject: "closing #1378"
     what: close once the interscript upgrade, its f9394425a, is on GitHub and a session there has dispatched a file-changing agent without losing an instruction, hook, guard or record
