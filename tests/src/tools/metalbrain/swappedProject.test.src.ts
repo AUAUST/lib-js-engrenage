@@ -347,7 +347,7 @@ test("`agents.preferred` takes an agent the declared package alone states, and r
   const misspelt = await loadPreferring("cursr");
 
   await expect(misspelt.config.resolve("agents")).rejects.toThrow(
-    "agents.preferred lists cursr, which no active agent runtime contributes; active runtimes: claude, cursor",
+    "agents.preferred lists cursr, which neither engrenage nor @auaust/metalbrain recognises; recognised agents: claude, cursor",
   );
 });
 

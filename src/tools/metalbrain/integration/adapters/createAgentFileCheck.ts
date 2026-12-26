@@ -1,6 +1,7 @@
+import type { AgentFileCheck } from "@auaust/metalbrain/commands";
+
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
-import type { AgentFileCheck } from "#metalbrain/commands";
 import type { SyncRun } from "#project/sync";
 
 /**

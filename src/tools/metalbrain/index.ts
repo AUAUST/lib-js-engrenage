@@ -37,7 +37,6 @@ export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBl
 export { findDisclosure } from "#tools/metalbrain/operations/findDisclosure.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
-export { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";
 export { listInstructionPackages } from "#tools/metalbrain/operations/listInstructionPackages.ts";
 export { listLocalFilePatterns } from "#tools/metalbrain/operations/listLocalFilePatterns.ts";

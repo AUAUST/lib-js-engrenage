@@ -1,4 +1,5 @@
-import type { AgentRuntime } from "#metalbrain/runtimes";
+import type { AgentRuntime } from "@auaust/metalbrain/runtimes";
+
 import type { ProjectAgents } from "#tools/metalbrain";
 
 export function listGateVariables(

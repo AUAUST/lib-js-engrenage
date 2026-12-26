@@ -1,5 +1,7 @@
 import { writeFile } from "node:fs/promises";
 
+import type { ResolvedAgents } from "@auaust/metalbrain/runtimes";
+
 import { readTextFile } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
 import {
@@ -13,7 +15,6 @@ import { createReferenceContext, findDisclosure } from "#tools/metalbrain";
 import { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import type { ReferenceContext } from "#foundation/references";
-import type { ResolvedAgents } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
 import type { GateStepEntry } from "#project/gate";
 import type { File } from "#types";

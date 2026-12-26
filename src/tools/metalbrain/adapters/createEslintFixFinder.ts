@@ -1,5 +1,6 @@
+import type { BinaryTrapFinder } from "@auaust/metalbrain/runtimes";
+
 import { readShellLiteral } from "#foundation/shell";
-import type { BinaryTrapFinder } from "#metalbrain/runtimes";
 
 /**
  * Creates the finder of engrenage's fixing `command` run without files, which

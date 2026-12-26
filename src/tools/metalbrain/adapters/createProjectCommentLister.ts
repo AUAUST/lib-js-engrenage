@@ -1,6 +1,7 @@
 import { matchesGlob } from "node:path";
 
 import { flatMap, map } from "@auaust/toolkit/array";
+import type { CommentLister, SourceComment } from "@auaust/metalbrain/debt";
 
 import { findFileExtension } from "#batiment/languages";
 import { readComments, type CommentSyntax } from "#foundation/comments";
@@ -8,7 +9,6 @@ import { listLocationGlobs, type LoadedConfig } from "#project/config";
 import { readSelectedLanguages } from "#project/environments";
 import { listScopeConfigs } from "#project/workspaces";
 import { listUnignoredFiles } from "#tools/git";
-import type { CommentLister, SourceComment } from "#metalbrain/debt";
 import type { File, Globs } from "#types";
 
 async function collectSyntaxes(

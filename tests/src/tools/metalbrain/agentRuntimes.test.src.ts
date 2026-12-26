@@ -5,7 +5,7 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { syncLefthookConfig } from "#tools/lefthook";
 
 describe("agents.preferred", () => {
-  test("fails on a name no active runtime contributes, naming the active ones", async () => {
+  test("fails on a name neither engrenage nor metalbrain recognises, naming those they do", async () => {
     const config = createProjectConfig({
       root: createTemporaryProject().root,
       raw: {
@@ -15,11 +15,11 @@ describe("agents.preferred", () => {
     });
 
     await expect(config.resolve("agents")).rejects.toThrow(
-      "agents.preferred lists cursor, which no active agent runtime contributes; active runtimes: claude",
+      "agents.preferred lists cursor, which neither engrenage nor @auaust/metalbrain recognises; recognised agents: claude",
     );
   });
 
-  test("recognises the commits of an agent no registered runtime states", async () => {
+  test("recognises an agent's commits without metalbrain", async () => {
     const project = createTemporaryProject({ "lefthook.yml": "" });
 
     const config = createProjectConfig({
@@ -32,46 +32,10 @@ describe("agents.preferred", () => {
       configFile: undefined,
     });
 
-    await expect(
-      config.context.registry.contributions("agents.runtimes", config),
-    ).resolves.toEqual([]);
-
     await syncLefthookConfig(config);
 
     await config.context.filesystem.flush();
 
     expect(project.read("lefthook.yml")).toContain('test -n "$CLAUDECODE"');
-  });
-});
-
-describe("agents.runtimes", () => {
-  test.each([
-    ["instructions", 1],
-    ["settings", "check.ts"],
-    [
-      "variables",
-      {
-        headless: { prefix: "CURSOR" },
-      },
-    ],
-  ])("refuses a runtime whose %s is malformed", (field, value) => {
-    const { root } = createTemporaryProject();
-
-    expect(() => {
-      return createProjectConfig({
-        root,
-        raw: {
-          extensions: [
-            {
-              name: "cursor",
-              contributes: {
-                "agents.runtimes": [{ name: "cursor", [field]: value }],
-              },
-            },
-          ],
-        },
-        configFile: undefined,
-      });
-    }).toThrow(`at ${field}`);
   });
 });

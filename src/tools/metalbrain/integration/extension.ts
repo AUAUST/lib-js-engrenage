@@ -1,11 +1,9 @@
+import type { AgentFileCheck } from "@auaust/metalbrain/commands";
+
 import {
   agentsTarget,
   metalbrain,
-  recordFiles,
-  statsDirectory,
-  wordCapsFile,
 } from "#tools/metalbrain/integration/constants";
-import type { AgentFileCheck } from "#metalbrain/commands";
 import type { Extension, FileLocation } from "#project/config";
 import type { SyncTarget } from "#project/sync";
 import type { PackPluginFactory } from "#tools/eslint";
@@ -42,14 +40,22 @@ export default {
       "agents.stats": {
         title: "Agent stats",
         committed: false,
-        locate(): FileLocation {
-          return { directory: statsDirectory };
+        async locate(config): Promise<FileLocation> {
+          const {
+            locateAgentStats,
+          } = await import("#tools/metalbrain/integration/operations/locateAgentStats.ts");
+
+          return locateAgentStats(config.context.root);
         },
       },
       "state.wordCaps": {
         title: "Word caps",
-        locate(): FileLocation {
-          return { file: wordCapsFile };
+        async locate(config): Promise<FileLocation> {
+          const {
+            locateWordCaps,
+          } = await import("#tools/metalbrain/integration/operations/locateWordCaps.ts");
+
+          return locateWordCaps(config.context.root);
         },
       },
       "state.github": {
@@ -70,9 +76,15 @@ export default {
         async locate(config): Promise<FileLocation | undefined> {
           const { preferred } = await config.resolve("agents");
 
-          return (preferred?.length ?? 0) === 0
-            ? undefined
-            : { globs: recordFiles };
+          if ((preferred?.length ?? 0) === 0) {
+            return;
+          }
+
+          const {
+            locateRecordFiles,
+          } = await import("#tools/metalbrain/integration/operations/locateRecordFiles.ts");
+
+          return locateRecordFiles(config.context.root);
         },
       },
       "agents.generatedRules": {

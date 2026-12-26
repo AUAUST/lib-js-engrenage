@@ -1,6 +1,7 @@
 import type { JSONPath } from "jsonc-parser";
 
 import { freeze, getOwn } from "@auaust/toolkit/object";
+import type { Agent } from "@auaust/metalbrain/workspace";
 
 import { engrenage, packageJsonFile } from "#constants";
 import { readJsonValue, type JsonValue } from "#foundation/json";
@@ -9,7 +10,6 @@ import { writePackageJsonValue } from "#project/package";
 import { resolveTraits, type ResolvedTraits } from "#project/presets";
 import { loadAgentNames, selectPreferredAgents } from "#tools/metalbrain";
 import { createPnpmInvocation } from "#tools/pnpm";
-import type { Agent } from "#metalbrain/workspace";
 import type { ConfigKey, ConfigSections, LoadedConfig } from "#project/config";
 import type { Invocation, Prompter, StepContext } from "#project/steps";
 import type { File, PackageName } from "#types";

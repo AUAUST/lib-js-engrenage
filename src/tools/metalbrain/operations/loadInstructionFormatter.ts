@@ -1,5 +1,6 @@
+import type { InstructionFormatter } from "@auaust/metalbrain/instructions";
+
 import { formatContent, loadFormatter } from "#project/format";
-import type { InstructionFormatter } from "#metalbrain/instructions";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 

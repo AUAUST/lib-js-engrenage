@@ -1,6 +1,7 @@
+import type { HookGuards } from "@auaust/metalbrain/claude";
+
 import { loadLazy } from "#foundation/modules";
 import { loadValidatedConfig } from "#project/config";
-import type { HookGuards } from "#metalbrain/claude";
 
 /**
  * Why an agent run may not stop yet: the first reason an `agents.stopChecks`

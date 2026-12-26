@@ -1,8 +1,6 @@
 import { difference, includes, isNonEmptyArray } from "@auaust/toolkit/array";
+import type { Agent } from "@auaust/metalbrain/workspace";
 
-import type { Agent } from "#metalbrain/workspace";
-
-// @debt narrowing a contributed name to `Agent` holds only while every contributed runtime augments `Metalbrain.AgentRuntimes`
 /**
  * The agents `preferred` lists, each one of `names`, those an agent may have.
  *
@@ -16,7 +14,7 @@ export function selectPreferredAgents(
 
   if (isNonEmptyArray(unknown)) {
     throw new Error(
-      `agents.preferred lists ${unknown.join(", ")}, which no active agent runtime contributes; active runtimes: ${names.join(", ")}`,
+      `agents.preferred lists ${unknown.join(", ")}, which neither engrenage nor @auaust/metalbrain recognises; recognised agents: ${names.join(", ")}`,
     );
   }
 

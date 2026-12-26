@@ -1,4 +1,5 @@
-import type { MetalbrainRules as PluginRules } from "#metalbrain/lint";
+import type { MetalbrainRules as PluginRules } from "@auaust/metalbrain/lint";
+
 import type { InfoRules } from "#tools/eslint/types/InfoRules.ts";
 
 /**

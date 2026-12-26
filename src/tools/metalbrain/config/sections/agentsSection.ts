@@ -1,9 +1,9 @@
-import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
+import { difference, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";
-import { listAgentNames } from "#tools/metalbrain/operations/listAgentNames.ts";
+import { recognisedAgents } from "#tools/metalbrain/constants";
 import { selectPreferredAgents } from "#tools/metalbrain/utils/selectPreferredAgents.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ProjectAgents } from "#tools/metalbrain/types";
@@ -12,7 +12,7 @@ async function resolvePreferred(
   preferred: readonly string[],
   config: ConfigResolver,
 ) {
-  const names = await listAgentNames(config);
+  const names = map(recognisedAgents, ({ name }) => name);
 
   if (!isNonEmptyArray(difference(preferred, names))) {
     return selectPreferredAgents(preferred, names);

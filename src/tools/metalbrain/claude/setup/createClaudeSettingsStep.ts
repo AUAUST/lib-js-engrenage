@@ -1,5 +1,8 @@
-import { claudeFile, claudeSettingsFile } from "#metalbrain/claude/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
+import {
+  claudeFile,
+  claudeSettingsFile,
+} from "#tools/metalbrain/claude/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step } from "#project/steps";
 

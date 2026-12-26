@@ -1,5 +1,6 @@
+import type { HookGuards } from "@auaust/metalbrain/claude";
+
 import { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
-import type { HookGuards } from "#metalbrain/claude";
 
 /**
  * The guards engrenage gives metalbrain's hooks, none loading a config but

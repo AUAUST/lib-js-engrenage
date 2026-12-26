@@ -1,5 +1,6 @@
+import type { HookGuards } from "@auaust/metalbrain/claude";
+
 import type { Lazy } from "#foundation/modules";
-import type { HookGuards } from "#metalbrain/claude";
 import type { EntryShape } from "#nexus/extensions";
 import type { LoadedConfig } from "#project/config";
 

@@ -1,6 +1,7 @@
+import type { AgentFilePart } from "@auaust/metalbrain/commands";
+
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
-import type { AgentFilePart } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
 /**

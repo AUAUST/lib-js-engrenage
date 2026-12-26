@@ -1,11 +1,10 @@
 import { isFunction } from "@auaust/toolkit";
 import { once } from "@auaust/toolkit/function";
+import type { MetalbrainInput } from "@auaust/metalbrain/config";
 
 import { createRootedDefiner } from "#foundation/config";
-import { ownFeatures } from "#metalbrain/commands/constants";
 import { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
-import type { MetalbrainInput } from "#metalbrain/config";
 import type { LoadedConfig } from "#project/config";
 import type {
   MetalbrainDefinition,
@@ -74,7 +73,7 @@ function defineMetalbrainConfigAt(
       return listInstructionPackages(await load());
     },
     host: {
-      ...createHostFunctions(load, { except: ownFeatures }),
+      ...createHostFunctions(load),
       ...createHookGuards(),
     },
   };

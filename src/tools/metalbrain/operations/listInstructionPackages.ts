@@ -1,10 +1,10 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 import { deduplicate, map } from "@auaust/toolkit/array";
+import type { ExtensionsOption } from "@auaust/metalbrain/config";
 
 import { engrenage } from "#constants";
 import { listBuiltinExtensions, type LoadedConfig } from "#project/config";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
-import type { ExtensionsOption } from "#metalbrain/config";
 
 /**
  * The names of the extensions `option`, of the `extensions` key, states inline.

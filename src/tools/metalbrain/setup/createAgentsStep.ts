@@ -1,5 +1,5 @@
-import { agentsFile } from "#metalbrain/instructions/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
+import { agentsFile } from "#tools/metalbrain/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step } from "#project/steps";
 

@@ -1,11 +1,22 @@
-import { filterMap } from "@auaust/toolkit/array";
+import { difference, filterMap, map } from "@auaust/toolkit/array";
+import type { HookGuards } from "@auaust/metalbrain/claude";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 
-import { metalbrainFeature } from "#metalbrain/commands/constants";
 import { claudePermissions } from "#tools/metalbrain/claude/constants";
 import { loadMetalbrain } from "#tools/metalbrain/package";
-import type { HookGuards } from "#metalbrain/claude";
-import type { HostFunctions } from "#metalbrain/config";
 import type { LoadedConfig } from "#project/config";
+
+/**
+ * Names of the extensions whose features and rule generators metalbrain
+ * already has.
+ */
+async function loadOwnFeatures({
+  context: { root },
+}: LoadedConfig): Promise<readonly string[]> {
+  const { ownFeatures } = await loadMetalbrain(root, "commands/constants");
+
+  return ownFeatures;
+}
 
 /**
  * Metalbrain's `host` functions on the config `load` answers, each loading
@@ -14,15 +25,6 @@ import type { LoadedConfig } from "#project/config";
  */
 export function createHostFunctions(
   load: () => Promise<LoadedConfig>,
-  {
-    except = [],
-  }: {
-    /**
-     * Names of the extensions whose features and rule generators metalbrain
-     * already has.
-     */
-    readonly except?: readonly string[];
-  } = {},
 ): Required<Omit<HostFunctions, keyof HookGuards>> {
   return {
     async format(content, file) {
@@ -72,16 +74,26 @@ export function createHostFunctions(
         listActiveExtensions,
       } = await import("#tools/metalbrain/operations/listActiveExtensions.ts");
 
-      const active = await listActiveExtensions(await load());
+      const config = await load();
 
-      return active
-        .map(({ name }) => name)
-        .filter((name) => !except.includes(name));
+      const [active, ownFeatures] = await Promise.all([
+        listActiveExtensions(config),
+        loadOwnFeatures(config),
+      ]);
+
+      return difference(
+        map(active, ({ name }) => name),
+        ownFeatures,
+      );
     },
     async listDirectives() {
       const {
-        context: { registry },
+        context: { registry, root },
       } = await load();
+
+      const {
+        metalbrainFeature,
+      } = await loadMetalbrain(root, "commands/constants");
 
       return filterMap(
         [...registry.list("directives"), ...registry.list("markers")],
@@ -107,7 +119,11 @@ export function createHostFunctions(
         listRuleGenerators,
       } = await import("#tools/metalbrain/operations/listRuleGenerators.ts");
 
-      return listRuleGenerators(await load(), { except });
+      const config = await load();
+
+      return listRuleGenerators(config, {
+        except: await loadOwnFeatures(config),
+      });
     },
     async locateExport(name, path) {
       const {

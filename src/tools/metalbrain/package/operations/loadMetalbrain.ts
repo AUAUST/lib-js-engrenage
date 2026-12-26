@@ -13,10 +13,13 @@ import type {
   writeAgentFiles,
 } from "@auaust/metalbrain/commands";
 import type {
+  metalbrainFeature,
   ownAgents,
+  ownFeatures,
   ownLocalFiles,
 } from "@auaust/metalbrain/commands/constants";
 import type { debtMarker } from "@auaust/metalbrain/debt/constants";
+import type { statsDirectory } from "@auaust/metalbrain/hooks/constants";
 import type {
   addAgentRules,
   bindAgentFillers,
@@ -31,6 +34,8 @@ import type {
   handoffsDirectory,
   instructionDirectories,
   reportsDirectory,
+  rulesDirectory,
+  wordCapsFileName,
 } from "@auaust/metalbrain/instructions/constants";
 import type { formatRecordTree } from "@auaust/metalbrain/kinds";
 import type { recordFiles } from "@auaust/metalbrain/kinds/constants";
@@ -50,6 +55,7 @@ import type {
   getInstructionTemplates,
   hasPreferredAgents,
 } from "@auaust/metalbrain/runtimes";
+import type { metalbrainStateDirectory } from "@auaust/metalbrain/workspace/constants";
 
 import { metalbrain, packageJsonFile } from "#constants";
 import { findInstalledPackage } from "#foundation/data";
@@ -76,11 +82,16 @@ interface Entries {
     readonly writeAgentFiles: typeof writeAgentFiles;
   };
   readonly "commands/constants": {
+    readonly metalbrainFeature: typeof metalbrainFeature;
+    readonly ownFeatures: typeof ownFeatures;
     readonly ownAgents: typeof ownAgents;
     readonly ownLocalFiles: typeof ownLocalFiles;
   };
   readonly "debt/constants": {
     readonly debtMarker: typeof debtMarker;
+  };
+  readonly "hooks/constants": {
+    readonly statsDirectory: typeof statsDirectory;
   };
   readonly "instructions": {
     readonly addAgentRules: typeof addAgentRules;
@@ -96,6 +107,8 @@ interface Entries {
     readonly instructionDirectories: typeof instructionDirectories;
     readonly handoffsDirectory: typeof handoffsDirectory;
     readonly reportsDirectory: typeof reportsDirectory;
+    readonly rulesDirectory: typeof rulesDirectory;
+    readonly wordCapsFileName: typeof wordCapsFileName;
   };
   readonly "kinds": {
     readonly formatRecordTree: typeof formatRecordTree;
@@ -122,6 +135,9 @@ interface Entries {
     readonly createReferenceFiller: typeof createReferenceFiller;
     readonly getInstructionTemplates: typeof getInstructionTemplates;
     readonly hasPreferredAgents: typeof hasPreferredAgents;
+  };
+  readonly "workspace/constants": {
+    readonly metalbrainStateDirectory: typeof metalbrainStateDirectory;
   };
 }
 

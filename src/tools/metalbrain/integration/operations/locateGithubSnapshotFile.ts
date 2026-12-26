@@ -1,4 +1,3 @@
-import { metalbrainStateDirectory } from "#metalbrain/workspace/constants";
 import { readManifestRepository } from "#tools/github";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { FileLocation } from "#project/config";
@@ -18,7 +17,13 @@ export async function locateGithubSnapshotFile(
     return;
   }
 
-  const { locateGithubSnapshot } = await loadMetalbrain(root, "planning");
+  const [
+    { locateGithubSnapshot },
+    { metalbrainStateDirectory },
+  ] = await Promise.all([
+    loadMetalbrain(root, "planning"),
+    loadMetalbrain(root, "workspace/constants"),
+  ]);
 
   return {
     file: locateGithubSnapshot({ stateDirectory: metalbrainStateDirectory }),

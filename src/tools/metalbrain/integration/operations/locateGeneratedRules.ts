@@ -1,7 +1,6 @@
 import { map } from "@auaust/toolkit/array";
 
 import { readManifestRepository } from "#tools/github";
-import { rulesDirectory } from "#tools/metalbrain/constants";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ConfigResolver, FileLocation } from "#project/config";
 
@@ -23,10 +22,16 @@ export async function locateGeneratedRules(
     return;
   }
 
-  const [rules, repository, { planningSheetRule }] = await Promise.all([
+  const [
+    rules,
+    repository,
+    { planningSheetRule },
+    { rulesDirectory },
+  ] = await Promise.all([
     registry.contributions("agents.rules", config),
     readManifestRepository(root),
     loadMetalbrain(root, "planning/constants"),
+    loadMetalbrain(root, "instructions/constants"),
   ]);
 
   const names = [

@@ -107,6 +107,7 @@ taps:
   - {id: IL-b7ed25, at: 2026-12-26T01:33:19Z, note: issues read through gh}
   - {id: IL-cd368b, at: 2026-12-26T01:40:31Z, note: "worker on 1419-1417 read the whole adapter in four batches before the first edit; one step of #1419 landed"}
   - {id: IL-cd368b, at: 2026-12-26T02:05:02Z, note: "whole adapter files and four issues read in batches before the first edit, over half the limit"}
+  - {id: IL-cd368b, at: 2026-12-26T03:57:07Z}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -693,3 +694,8 @@ entries:
     happened: the patch reported as type-checked had never been linted; its extension broke roles/extension/extension-imports, found late
     expected: eslint:fix on changed files before writing tests on them
     created: 2026-12-26T02:29:23Z
+  - id: IL-5ff1ca
+    subject: typecheck skipped before commit
+    happened: commit attempted after vitest alone; the gate refused a missing name
+    expected: targeted typecheck run on the changed files first
+    created: 2026-12-26T03:46:54Z

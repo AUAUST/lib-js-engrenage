@@ -3,7 +3,8 @@ import { describe, expect, test } from "vitest";
 import {
   claudeRuntime,
   claudeShellVariable,
-} from "#metalbrain/claude/constants";
+} from "@auaust/metalbrain/claude/constants";
+
 import { gateHooks } from "#tools/lefthook/constants";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";

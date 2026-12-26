@@ -1,4 +1,4 @@
-import type { BinaryTrap } from "#metalbrain/runtimes";
+import type { BinaryTrap } from "@auaust/metalbrain/runtimes";
 
 const command = "eslint:fix";
 

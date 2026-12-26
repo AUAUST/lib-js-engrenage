@@ -1,9 +1,9 @@
 import { entries } from "@auaust/toolkit/object";
+import type { LinkedCheckout } from "@auaust/metalbrain/planning";
 
 import { pathExists } from "#foundation/filesystem";
 import { unlinkCommand } from "#tools/pnpm/constants";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
-import type { LinkedCheckout } from "#metalbrain/planning";
 import type { Directory } from "#types";
 
 /**

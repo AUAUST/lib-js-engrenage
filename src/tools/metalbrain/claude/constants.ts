@@ -1,3 +1,5 @@
+import type { File } from "#types";
+
 /**
  * Sync target writing the Claude settings.
  */
@@ -19,8 +21,15 @@ export const claudePermissions = {
   ],
 } as const;
 
-// @debt re-exported only so the extension may import them under roles/extension/extension-imports
-export { claudeFile, claudeSettingsFile } from "#metalbrain/claude/constants";
+/**
+ * File holding the instructions Claude Code reads first.
+ */
+export const claudeFile = "CLAUDE.md" satisfies File;
+
+/**
+ * File of the settings Claude Code shares across a project.
+ */
+export const claudeSettingsFile = ".claude/settings.json" satisfies File;
 
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
 export { metalbrain } from "#constants";

@@ -1,10 +1,16 @@
 import { metalbrain, packageJsonFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
+import { markdownComment } from "#foundation/markdown/constants";
+import { toBlockSyntax } from "#project/sync";
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
-import { markdownBlocks } from "#tools/metalbrain/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
+
+const markdownBlocks = toBlockSyntax({
+  name: "Markdown",
+  blockComment: markdownComment,
+});
 
 /**
  * @throws {Error} An instruction file holds a `@reference` marker, which only

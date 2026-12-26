@@ -1,6 +1,5 @@
+import type { MetalbrainInput } from "@auaust/metalbrain/config";
 import type { MaybeAsyncFn } from "@auaust/toolkit/types";
-
-import type { MetalbrainInput } from "#metalbrain/config";
 
 type Value<Option> = Exclude<Option, (...args: never[]) => unknown>;
 

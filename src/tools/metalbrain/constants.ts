@@ -1,15 +1,31 @@
-import { array, function_, looseObject, optional, string } from "valibot";
+import {
+  array,
+  boolean,
+  function_,
+  looseObject,
+  optional,
+  picklist,
+  record,
+  string,
+  union,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
+import type { InstructionEntry } from "@auaust/metalbrain/instructions";
 
-import type { InstructionEntry } from "#metalbrain/instructions";
-import type { Globs } from "#types";
+import type { PackageSource } from "#nexus/extensions";
+import type { File, Globs } from "#types";
 
 /**
  * Command applying a changed option to the project's instruction files.
  */
 export const syncCommand = "engrenage sync";
+
+/**
+ * File holding the instructions every agent reads first.
+ */
+export const agentsFile = "AGENTS.md" satisfies File;
 
 /**
  * The agents engrenage recognises by itself, each with the shell variable set
@@ -26,36 +42,40 @@ export const recognisedAgents = freeze([
  * The agent instruction files of a project stating none.
  */
 export const defaultInstructionFiles = freeze([
-  "AGENTS.md",
+  agentsFile,
   ".claude/rules/**/*.md",
   ".claude/skills/*/*.md",
   ".claude/agents/*.md",
   ".claude/shared/*.md",
 ] as const) satisfies Globs;
 
+/**
+ * Where a listed package states its entries for the `agents.instructions` slot.
+ */
+export const agentsPackageSource = freeze({
+  path: "agents",
+  key: "instructions",
+  flags: ["shipsOthers"],
+} as const) satisfies PackageSource;
+
+const readNeed = picklist(["always", "sessions", "condition"]);
+
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
- * Shape of each entry contributed to the `agents.runtimes` slot.
+ * Shape of each entry contributed to the `agents.instructions` slot.
  */
-export const agentRuntimeEntry: StandardSchemaV1 = looseObject({
+export const instructionEntry: StandardSchemaV1 = looseObject({
+  kind: picklist(["section", "rule", "skill", "agent"]),
   name: string(),
-  title: optional(string()),
-  dispatcher: optional(looseObject({ load: function_() })),
-  skills: optional(string()),
-  agents: optional(string()),
-  frontmatter: optional(looseObject({ load: function_() })),
-  files: optional(looseObject({ load: function_() })),
-  instructions: optional(string()),
-  settings: optional(looseObject({ load: function_() })),
-  variables: optional(
-    looseObject({
-      shell: optional(string()),
-      session: optional(string()),
-      headless: optional(
-        looseObject({ prefix: string(), kept: array(string()) }),
-      ),
-    }),
-  ),
+  category: string(),
+  default: optional(boolean()),
+  when: optional(function_()),
+  paths: optional(union([array(string()), function_()])),
+  invocation: optional(picklist(["explicit", "implicit"])),
+  description: optional(string()),
+  body: optional(string()),
+  readings: optional(record(string(), readNeed)),
+  readers: optional(record(string(), readNeed)),
 });
 
 // @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
@@ -125,15 +145,3 @@ export const engrenageInstructions = freeze([
     readers: codeReaders,
   },
 ] as const satisfies readonly InstructionEntry[]);
-
-// @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export {
-  markdownBlocks,
-  rulesDirectory,
-} from "#metalbrain/instructions/constants";
-
-// @debt re-exported only so the extension may import it under roles/extension/extension-imports
-export {
-  agentsPackageSource,
-  instructionEntry,
-} from "#metalbrain/instructions/constants";

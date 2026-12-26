@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { listDebtMarkers } from "#metalbrain/debt";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
 import { reportStructure } from "#project/structure";
@@ -76,14 +75,12 @@ describe("foreign namespaces", { timeout: binaryTimeout }, () => {
       (await listTsconfigRegistrations(config)).map(({ name }) => name),
     ).not.toContain("fonts");
 
-    expect(
-      await listDebtMarkers(createProjectCommentLister(config)),
-    ).toContainEqual({
-      file: "fonts/build.py",
-      line: 1,
-      column: 13,
-      statement: "probe",
-    });
+    expect(await createProjectCommentLister(config)()).toContainEqual(
+      expect.objectContaining({
+        file: "fonts/build.py",
+        text: expect.stringContaining("@debt probe"),
+      }),
+    );
   });
 
   test("takes the purpose from the directory's .namespace.json, reporting nothing on its files", async () => {
