@@ -1,4 +1,4 @@
-import { integer, minValue, number, picklist, pipe } from "valibot";
+import { boolean, integer, minValue, number, picklist, pipe } from "valibot";
 
 import { metalbrainOptionsHint } from "#constants";
 import { declare, declareObject } from "#foundation/options";
@@ -34,6 +34,14 @@ export const githubSchema = declareObject(
         "At 1, the check job's `ci:check` runs them; above 1, a test job runs `ci:test` with Vitest's `--shard` option, and `ci:check` runs without the `vitest` step.",
       ],
       optional: { value: 1 },
+    }),
+    lintJob: declare(boolean(), {
+      description: [
+        "Runs ESLint in a CI job of its own, which `ci:lint` gives its command, and `ci:check` without the `eslint` step.",
+        "Shortens CI when ESLint bounds the check job, for one more runner per run.",
+        "The job runs no generator: outputs Git ignores need a `preci:lint` script producing them.",
+      ],
+      optional: { value: false },
     }),
     repositories: declare(repositoriesSchema, {
       merge: {

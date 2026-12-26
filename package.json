@@ -22,6 +22,7 @@
     "ci": "pnpm run ci:check && pnpm run ci:build",
     "ci:build": "pnpm run build",
     "ci:check": "engrenage gate --all",
+    "ci:lint": "engrenage eslint",
     "ci:publish": "changeset publish",
     "ci:test": "engrenage vitest",
     "codegen": "engrenage run codegen",

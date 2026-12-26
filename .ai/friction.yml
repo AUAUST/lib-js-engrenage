@@ -363,6 +363,8 @@ taps:
   - {id: FR-a80aff, at: 2026-12-26T22:19:11Z, note: planning issue readiness}
   - {id: FR-db4b55, at: 2026-12-26T22:30:54Z, note: metalbrain text arguments through a shell function}
   - {id: FR-b7cbb2, at: 2026-12-26T22:30:56Z, note: issue and package lookups refused in a batch}
+  - {id: FR-034aeb, at: 2026-12-26T23:03:42Z, note: "Full gate: 10 tests in 5 files at 5s under load 44; the files pass alone in 3s"}
+  - {id: FR-589ee2, at: 2026-12-26T23:46:45Z, note: cd persists between shell calls}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

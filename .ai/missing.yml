@@ -214,3 +214,8 @@ entries:
     need: try the command on a new config without risking deleting labels
     instead: compared label lists, then ran it behind a preload refusing every GitHub write
     created: 2026-12-25T23:02:48Z
+  - id: MI-10ad7d
+    subject: whole-project gate running only named steps
+    need: compare the eslint gate step with the lint job's findings
+    instead: one --skip per other step on gate --all
+    created: 2026-12-26T23:55:50Z

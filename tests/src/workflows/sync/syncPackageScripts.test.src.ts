@@ -114,6 +114,15 @@ describe("syncPackageScripts", () => {
     expect(scripts?.["test"]).toBe("engrenage vitest && fixture check");
   });
 
+  test("writes `ci:lint` only with a lint job", async () => {
+    expect(await sync("{}")).not.toHaveProperty(["ci:lint"]);
+
+    expect(await sync("{ github: { lintJob: true } }")).toHaveProperty(
+      ["ci:lint"],
+      "engrenage eslint",
+    );
+  });
+
   test("appends an engrenage command the catalogue lacks", async () => {
     const scripts = await sync(`{ packageScripts: { append: ["gate"] } }`);
 

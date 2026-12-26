@@ -18,7 +18,7 @@ export async function renderWorkflowSet(
 ): Promise<readonly RenderedWorkflow[]> {
   const [
     { root },
-    { testShards },
+    { testShards, lintJob },
   ] = await Promise.all([config.resolve("git"), config.resolve("github")]);
 
   const directory = toPosixPath(relative(root, config.context.root)) || ".";
@@ -30,6 +30,7 @@ export async function renderWorkflowSet(
         content: await renderWorkflow(name, file, {
           directory,
           testShards,
+          lintJob,
         }),
       };
     }),

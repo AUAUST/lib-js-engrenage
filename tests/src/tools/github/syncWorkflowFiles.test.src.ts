@@ -91,7 +91,7 @@ describe("syncWorkflowFiles", () => {
     ]);
   });
 
-  test("requires the ci scripts, ci:test only with shards, and skips disabled or absent workflows", async () => {
+  test("requires the ci scripts, ci:test only with shards and ci:lint only with a lint job, and skips disabled or absent workflows", async () => {
     const { "ci:test": _, ...withoutTest } = libraryScripts;
 
     const unsharded = createLibrary(withoutTest);
@@ -109,6 +109,14 @@ describe("syncWorkflowFiles", () => {
     await expect(async () => {
       await syncWorkflowFiles(config);
     }).rejects.toThrow('does not declare the "ci:test" script');
+
+    const missingLint = createLibrary(libraryScripts, "{ lintJob: true }");
+
+    const lintConfig = await loadConfig(missingLint.root);
+
+    await expect(async () => {
+      await syncWorkflowFiles(lintConfig);
+    }).rejects.toThrow('does not declare the "ci:lint" script');
 
     const disabled = createLibrary(libraryScripts, "{ workflows: false }");
 

@@ -15,6 +15,13 @@ export interface GithubInput {
    */
   testShards?: (number | undefined)
   /**
+   * Runs ESLint in a CI job of its own, which `ci:lint` gives its command, and `ci:check` without the `eslint` step.
+   * Shortens CI when ESLint bounds the check job, for one more runner per run.
+   * The job runs no generator: outputs Git ignores need a `preci:lint` script producing them.
+   * @default false
+   */
+  lintJob?: (boolean | undefined)
+  /**
    * Repositories reached by short name, each as `{ repository, visibility }`: `owner/repo` or a GitHub URL, and `private` or `public`; `false` drops one.
    * Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.
    * Metalbrain learns only those stated here, the current one's visibility included.

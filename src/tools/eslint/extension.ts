@@ -109,6 +109,18 @@ export default {
           return () => Promise.resolve("engrenage eslint:suppress");
         },
       },
+      {
+        // @debt repeats the `lintScript` of `tools/github`, whose CI workflow runs the script
+        script: "ci:lint",
+        stage: "main",
+        async load() {
+          const {
+            resolveLintJobCommand,
+          } = await import("#tools/eslint/operations/resolveLintJobCommand.ts");
+
+          return resolveLintJobCommand;
+        },
+      },
     ],
     "sync.targets": [
       {

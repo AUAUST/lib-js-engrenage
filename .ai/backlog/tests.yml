@@ -24,6 +24,7 @@ taps:
   - {id: BL-c2ca61, at: 2026-12-24T20:52:26Z, note: "2026-12-24: createCitationPolicy first test timed out at 5.9 s in two worktree gates, 3 to 4 s for the file alone; now on workflowTimeout"}
   - {id: BL-e92583, at: 2026-12-25T21:29:27Z, note: failed again in the full gate at f8d9ee9cb}
   - {id: BL-e92583, at: 2026-12-26T04:30:39Z, note: "createEslintConfig failed in the stop hook gate of the #1417 worker, passing alone and in its full gate without the variable"}
+  - {id: BL-adfd1d, at: 2026-12-26T23:29:12Z, note: "2026-12-27 at 30e6c0984: full suite alone, default workers 109 s, slowest 5 s-budget test 3.1 s; 5 workers 132 s, 1.8 s. Beside six busy processes: default 172 s, eslint.test.src.ts times out; 5 workers 208 s, passes at 3.3 s"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

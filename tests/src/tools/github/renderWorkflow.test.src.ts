@@ -30,11 +30,12 @@ interface Workflow {
 
 async function render(
   file: string,
-  options: { directory?: string; testShards?: number } = {},
+  options: { directory?: string; testShards?: number; lintJob?: boolean } = {},
 ): Promise<Workflow> {
   const content = await renderWorkflow("library", file, {
     directory: options.directory ?? ".",
     testShards: options.testShards ?? 1,
+    lintJob: options.lintJob ?? false,
   });
 
   return parse(content) as Workflow;
@@ -99,16 +100,34 @@ describe("renderWorkflow", () => {
     );
   });
 
-  test("leaves the tests to the full gate without shards", async () => {
+  test("leaves the tests and ESLint to the full gate by default", async () => {
     const { jobs } = await render("publish.yml");
 
     expect(jobs.test).toBeUndefined();
+    expect(jobs.lint).toBeUndefined();
     expect(jobs.check?.steps.at(-1)?.run).toBe("pnpm run ci:check");
 
     const sharded = await render("publish.yml", { testShards: 2 });
 
     expect(sharded.jobs.release?.needs).toEqual(["check", "test", "build"]);
   });
+
+  test.each([
+    [1, "--skip=eslint", ["check", "lint", "build"]],
+    [2, "--skip=vitest --skip=eslint", ["check", "lint", "test", "build"]],
+  ])(
+    "moves ESLint out of the check job into one the release awaits, with %i test shards",
+    async (testShards, skips, needs) => {
+      const { jobs } = await render("publish.yml", {
+        testShards,
+        lintJob: true,
+      });
+
+      expect(jobs.lint?.steps.at(-1)?.run).toBe("pnpm run ci:lint");
+      expect(jobs.check?.steps.at(-1)?.run).toBe(`pnpm run ci:check ${skips}`);
+      expect(jobs.release?.needs).toEqual(needs);
+    },
+  );
 
   test("relocates a nested project's commands and files", async () => {
     const workflow = await render("publish.yml", {

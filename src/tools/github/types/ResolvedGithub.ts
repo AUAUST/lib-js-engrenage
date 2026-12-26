@@ -8,6 +8,7 @@ import type { WorkflowSetName } from "#tools/github/types/WorkflowSetName.ts";
 export interface ResolvedGithub {
   readonly workflows: WorkflowSetName | false;
   readonly testShards: number;
+  readonly lintJob: boolean;
   readonly workflowsConfigured: boolean;
   repositories(): Promise<ReadonlyMap<string, string>>;
 }

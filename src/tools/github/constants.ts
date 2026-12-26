@@ -22,6 +22,11 @@ export const workflowTemplates = `${engrenage}/github/workflows`;
 export const testScript = "ci:test";
 
 /**
+ * Script the workflows' lint job runs, needed only when `github.lintJob` is on.
+ */
+export const lintScript = "ci:lint";
+
+/**
  * Workflows of a published package: checks, tests and builds on branches, a
  * changesets release from `main`.
  */

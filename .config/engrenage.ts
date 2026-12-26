@@ -89,6 +89,7 @@ export default defineConfig({
   visibility: "private",
   github: {
     testShards: 4,
+    lintJob: true,
     repositories: {
       "engrenage": {
         repository: "AUAUST/lib-js-engrenage",

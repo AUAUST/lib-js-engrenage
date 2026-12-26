@@ -11,7 +11,7 @@ import {
 
 import { isString } from "@auaust/toolkit";
 
-import { vitest } from "#constants";
+import { eslint, vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data";
 import { testScript, workflowTemplates } from "#tools/github/constants";
 import type { WorkflowSetName } from "#tools/github/types";
@@ -21,9 +21,16 @@ const checkJob = "check";
 
 const testJob = "test";
 
+const eslintJob = "lint";
+
 const checkCommand = "pnpm run ci:check";
 
 const testCommand = `pnpm run ${testScript}`;
+
+interface JobSplit {
+  testShards: number;
+  lintJob: boolean;
+}
 
 function readMap(node: unknown, location: string): YAMLMap {
   if (!isMap(node)) {
@@ -72,15 +79,15 @@ function listSteps(jobs: YAMLMap): readonly YAMLMap[] {
   });
 }
 
-function dropTestJob(jobs: YAMLMap): void {
-  jobs.delete(testJob);
+function dropJob(jobs: YAMLMap, name: string): void {
+  jobs.delete(name);
 
   for (const { key, value } of jobs.items) {
     const needs = readMap(value, `job ${String(key)}`).get("needs");
 
     if (isSeq(needs)) {
       needs.items = needs.items.filter((need) => {
-        return !isScalar(need) || need.value !== testJob;
+        return !isScalar(need) || need.value !== name;
       });
     }
   }
@@ -101,15 +108,7 @@ function setStepCommand(
   }
 }
 
-function placeTests(document: Document, jobs: YAMLMap, shards: number): void {
-  if (!jobs.has(testJob)) {
-    return;
-  }
-
-  if (shards === 1) {
-    return void dropTestJob(jobs);
-  }
-
+function shardTests(document: Document, jobs: YAMLMap, shards: number): void {
   const job = readMap(jobs.get(testJob), `job ${testJob}`);
 
   job.set("name", `Test (\${{ matrix.shard }}/${shards})`);
@@ -131,13 +130,34 @@ function placeTests(document: Document, jobs: YAMLMap, shards: number): void {
     testCommand,
     `${testCommand} --shard=\${{ matrix.shard }}/\${{ strategy.job-total }}`,
   );
+}
 
-  // @debt names the test gate step by the vitest package name, holding only while `tools/vitest` names its step so
+function splitCheckJob(
+  document: Document,
+  jobs: YAMLMap,
+  { testShards, lintJob }: JobSplit,
+): void {
+  // @debt names the gate steps by the vitest and eslint package names, holding only while `tools/vitest` and `tools/eslint` name their steps so
+  const skipped: string[] = [];
+
+  if (testShards > 1) {
+    shardTests(document, jobs, testShards);
+    skipped.push(vitest);
+  } else {
+    dropJob(jobs, testJob);
+  }
+
+  if (lintJob) {
+    skipped.push(eslint);
+  } else {
+    dropJob(jobs, eslintJob);
+  }
+
   setStepCommand(
     jobs,
     checkJob,
     checkCommand,
-    `${checkCommand} --skip=${vitest}`,
+    [checkCommand, ...skipped.map((step) => `--skip=${step}`)].join(" "),
   );
 }
 
@@ -185,13 +205,7 @@ function relocate(
 export async function renderWorkflow(
   name: WorkflowSetName,
   file: File,
-  {
-    directory,
-    testShards,
-  }: {
-    directory: Directory;
-    testShards: number;
-  },
+  { directory, ...split }: JobSplit & { directory: Directory },
 ): Promise<string> {
   const template = resolveDataFile(`${workflowTemplates}/${name}/${file}`);
 
@@ -205,7 +219,7 @@ export async function renderWorkflow(
 
   const jobs = readMap(document.get("jobs"), "jobs");
 
-  placeTests(document, jobs, testShards);
+  splitCheckJob(document, jobs, split);
 
   if (directory !== ".") {
     relocate(document, listSteps(jobs), directory);
