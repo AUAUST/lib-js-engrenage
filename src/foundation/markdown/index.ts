@@ -5,7 +5,6 @@ export { listBlocks } from "#foundation/markdown/utils/listBlocks.ts";
 export { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 export { splitFrontmatter } from "#foundation/markdown/utils/splitFrontmatter.ts";
 export { splitSections } from "#foundation/markdown/utils/splitSections.ts";
-export { stripCode } from "#foundation/markdown/utils/stripCode.ts";
 // @end
 
 // @barrel types

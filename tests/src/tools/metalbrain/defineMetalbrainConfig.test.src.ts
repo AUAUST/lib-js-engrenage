@@ -2,10 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test } from "vitest";
 
-import {
-  loadFragmentRenderer,
-  loadHostedSource,
-} from "@auaust/metalbrain/commands";
+import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
 import { loadConfig } from "@auaust/metalbrain/config";
 
 import { loadConfig as loadProjectConfig } from "#project/config";
@@ -13,6 +10,7 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 import { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 
@@ -38,21 +36,11 @@ function createProject(engrenageConfig: string, options?: string) {
   );
 }
 
-async function loadSource(project: ReturnType<typeof createProject>) {
-  const config = await loadProjectConfig(project.root);
-
-  const { reporter, filesystem } = config.context;
-
-  const hosted = await loadHostedSource(project.root, {
-    reporter,
-    filesystem,
-  });
-
-  if (hosted === undefined) {
-    throw new Error("The project has no metalbrain config");
-  }
-
-  return { config, hosted };
+async function loadSource({ root }: ReturnType<typeof createProject>) {
+  return {
+    config: await loadProjectConfig(root),
+    hosted: await loadOwnSource(root),
+  };
 }
 
 test(

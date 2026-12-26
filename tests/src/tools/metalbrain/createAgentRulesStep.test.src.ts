@@ -1,11 +1,9 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createInitContext } from "#tests/helpers/createInitContext.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";
-import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
-import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 test("offers the default rules preselected, planning's included", async () => {
   const project = hostMetalbrain(
@@ -17,10 +15,7 @@ test("offers the default rules preselected, planning's included", async () => {
     "{ github: { planning: true } }",
   );
 
-  const context = await createStepContext({
-    config: await loadConfig(project.root),
-    prompter: createPrompter({ yes: true }),
-  });
+  const context = await createInitContext(project.root);
 
   await createAgentRulesStep().plan(context);
 

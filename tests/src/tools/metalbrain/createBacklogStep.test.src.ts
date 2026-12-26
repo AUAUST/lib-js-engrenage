@@ -1,11 +1,9 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createInitContext } from "#tests/helpers/createInitContext.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
-import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
-import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 test("installs curation and analysis, with the analyser agent", async () => {
   const project = hostMetalbrain(
@@ -16,10 +14,7 @@ test("installs curation and analysis, with the analyser agent", async () => {
     }),
   );
 
-  const context = await createStepContext({
-    config: await loadConfig(project.root),
-    prompter: createPrompter({ yes: true }),
-  });
+  const context = await createInitContext(project.root);
 
   await createBacklogStep().plan(context);
 

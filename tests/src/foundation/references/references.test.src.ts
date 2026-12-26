@@ -4,7 +4,6 @@ import {
   findRegisteredRepository,
   parseIssueReference,
   parseRepository,
-  parseStem,
   renderReference,
 } from "#foundation/references";
 
@@ -20,7 +19,6 @@ describe("parseIssueReference", () => {
     ["https://github.com/AUAUST/toolkit/pull/123/", "AUAUST/toolkit"],
   ])("reads %s", (text, repository) => {
     expect(parseIssueReference(text)).toEqual({
-      kind: "issue",
       repository,
       number: 123,
     });
@@ -31,6 +29,7 @@ describe("parseIssueReference", () => {
     "0",
     "#0",
     "new-foo",
+    "Toolkit.1",
     "123abc",
     "a.b.1",
     "toolkit#123",
@@ -39,12 +38,6 @@ describe("parseIssueReference", () => {
   ])("refuses `%s`", (text) => {
     expect(parseIssueReference(text)).toBeUndefined();
   });
-});
-
-test("parseStem takes a draft file's stem alone, never a bare slug", () => {
-  expect(parseStem("new-foo")).toMatchObject({ kind: "draft" });
-  expect(parseStem("foo")).toBeUndefined();
-  expect(parseStem("#12")).toBeUndefined();
 });
 
 test("parseRepository reads full names, URLs and remotes, never short names", () => {

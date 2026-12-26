@@ -34,7 +34,7 @@ src/  foundation < nexus < batiment < project < tools < workflows  The published
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Declare and validate configuration options.
 │  ├─ processes  Prepare external processes: their binary, their arguments and the lock keeping two from running at once.
-│  ├─ references  Parse and render references to GitHub repositories, issues and local issue drafts, in every form they are written in.
+│  ├─ references  Parse and render references to GitHub repositories and issues, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.

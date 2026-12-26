@@ -1,8 +1,18 @@
 import { assemble } from "@auaust/toolkit/array";
 
-import { findShortName } from "#foundation/references/utils/findShortName.ts";
 import { parseRepository } from "#foundation/references/utils/parseRepository.ts";
 import type { RegisteredRepository } from "#foundation/references/types";
+
+function findShortName(
+  repository: string,
+  registry: ReadonlyMap<string, string>,
+): string | undefined {
+  const name = repository.toLowerCase();
+
+  return [...registry].find(([, registered]) => {
+    return registered.toLowerCase() === name;
+  })?.[0];
+}
 
 /**
  * The repository of `registry` that `reference`, its short or full name, names.

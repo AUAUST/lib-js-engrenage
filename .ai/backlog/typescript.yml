@@ -175,3 +175,8 @@ entries:
       - "toolkit BL-fc1899 and FR-7e0cde, 2026-12-10: tsc with file arguments refused, --ignoreConfig used"
       - "Interscript FR-b2b5c2, 2026-12-10: tsc file.ts and ad-hoc scratch checkers"
     created: 2026-12-10T15:32:41Z
+  - id: BL-be47ef
+    title: Libraries publishing types that name engrenage may fail type checks without metalbrain
+    why: library.dist.json sets skipLibCheck false, under which engrenage's types raise 25 errors where the optional peer is absent; not tested on such a library
+    want: such a library type-checks without metalbrain
+    created: 2026-12-26T06:40:56Z

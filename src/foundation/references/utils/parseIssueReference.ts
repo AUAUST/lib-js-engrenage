@@ -1,13 +1,16 @@
 import {
   issueUrlSource,
+  numberSource,
   qualifiedIssueSource,
 } from "#foundation/references/constants";
-import { parseStem } from "#foundation/references/utils/parseStem.ts";
+import { isSlug } from "#foundation/references/utils/isSlug.ts";
 import type { IssueReference } from "#foundation/references/types";
 
 const fullPattern = new RegExp(
   `^(?:${issueUrlSource}/?|${qualifiedIssueSource})$`,
 );
+
+const stemPattern = new RegExp(String.raw`^(?:([^.]+)\.)?(${numberSource})$`);
 
 const markedStemPattern = /^#(?:(\d+)|\{([^{}]+)\})$/;
 
@@ -23,15 +26,24 @@ export function parseIssueReference(text: string): IssueReference | undefined {
     const [, urlRepository, urlNumber, repository, number] = full;
 
     return {
-      kind: "issue",
       repository: urlRepository ?? repository,
       number: Number(urlNumber ?? number),
     };
   }
 
-  const [, number, stem] = markedStemPattern.exec(text) ?? [];
+  const [, bare, marked] = markedStemPattern.exec(text) ?? [];
 
-  const parsed = parseStem(number ?? stem ?? text);
+  const [, repository, number] = stemPattern.exec(bare ?? marked ?? text) ?? [];
 
-  return parsed?.kind === "issue" ? parsed : undefined;
+  if (
+    number === undefined ||
+    (repository !== undefined && !isSlug(repository))
+  ) {
+    return;
+  }
+
+  return {
+    repository,
+    number: Number(number),
+  };
 }

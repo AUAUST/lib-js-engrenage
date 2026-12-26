@@ -9,6 +9,7 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { createInitContext } from "#tests/helpers/createInitContext.ts";
 import { installMetalbrain } from "#tests/helpers/installMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { recordMetalbrainCalls } from "#tests/helpers/recordMetalbrainCalls.ts";
@@ -35,8 +36,6 @@ import {
 import { listPendingChanges } from "#workflows/gate/operations/listPendingChanges.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
-import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
-import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 const manifest = JSON.stringify({
   name: "@acme/fixture",
@@ -220,10 +219,7 @@ test(
       },
     );
 
-    const context = await createStepContext({
-      config: await loadConfig(project.root),
-      prompter: createPrompter({ yes: true }),
-    });
+    const context = await createInitContext(project.root);
 
     for (const step of [
       createAgentsStep(),

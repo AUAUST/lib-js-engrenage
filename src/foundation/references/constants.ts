@@ -1,5 +1,3 @@
-export const newDraftPrefix = "new-";
-
 export const numberSource = String.raw`[1-9]\d*`;
 
 export const repositorySource = String.raw`[A-Za-z\d](?:[A-Za-z\d_-]*[A-Za-z\d])?/[\w.-]+`;

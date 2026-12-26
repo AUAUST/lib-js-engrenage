@@ -1,11 +1,9 @@
 import { expect, test } from "vitest";
 
-import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { createInitContext } from "#tests/helpers/createInitContext.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createAgentsStep, createClaudeSettingsStep } from "#tools/metalbrain";
-import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
-import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 async function createContext(options: string) {
   const project = hostMetalbrain(
@@ -19,10 +17,7 @@ async function createContext(options: string) {
     ),
   );
 
-  const context = await createStepContext({
-    config: await loadConfig(project.root),
-    prompter: createPrompter({ yes: true }),
-  });
+  const context = await createInitContext(project.root);
 
   context.setAgents(["claude"]);
 

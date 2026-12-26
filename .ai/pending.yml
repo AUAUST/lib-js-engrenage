@@ -29,3 +29,9 @@ entries:
     why: engrenage migrations prints it only once installed, when hooks reading a refused config are already off
     owner: "#1379"
     created: 2026-12-26T04:41:26Z
+  - id: PD-b4bb2a
+    subject: "rest of the #1379 merger review"
+    what: review 13 test files of tests/src/tools/metalbrain (integration/planningActivation, linkedCheckouts, listLocalFilePatterns, listedPackages, loadWorkspace, projectFacts, projectMap, referenceDirective, restatedContracts, shippedTexts, syncAgents, syncClaudeSettings, syncOwnConfig) and the clones added since e59e69509 past the first 120 lines listed
+    why: two reviews stopped at their limit; tests only, so 0.34.0 does not wait on them
+    owner: "#1379"
+    created: 2026-12-26T06:50:42Z

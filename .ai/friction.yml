@@ -355,6 +355,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-26T02:58:41Z, note: unquoted glob in a grep option under zsh}
   - {id: FR-71e24f, at: 2026-12-26T03:21:56Z, note: "deleting a module a barrel lists, and an extension the builtins barrel lists, blocked codegen and sync until both were edited by hand"}
   - {id: FR-fdcc37, at: 2026-12-26T06:37:15Z, note: dash separators used after the refusal}
+  - {id: FR-612371, at: 2026-12-26T06:49:09Z, note: removing a module its barrel lists}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
