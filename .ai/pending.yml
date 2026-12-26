@@ -35,9 +35,21 @@ entries:
     why: two reviews stopped at their limit; tests only, so 0.34.0 does not wait on them
     owner: "#1379"
     created: 2026-12-26T06:50:42Z
-  - id: PD-4f16a0
-    subject: private labels in the committed snapshot
-    what: keep or remove the labels of interscript and admin-bureau from .config/metalbrain/github.json, public here
-    why: user decides; metalbrain BL-28c32b decides what the fetch writes
+  - id: PD-965414
+    subject: private labels leave the committed snapshot
+    what: once metalbrain BL-28c32b is installed here, fetch and commit github.json without the labels of interscript and admin-bureau
+    why: "Decided by the user: \"Stop committing them, yes.\", answering \"Should public repositories stop committing private repositories' labels?\""
     owner: "#1378"
-    created: 2026-12-26T17:41:32Z
+    created: 2026-12-26T17:44:37Z
+  - id: PD-955b95
+    subject: "closing #1378"
+    what: close once the interscript upgrade, its f9394425a, is on GitHub and a session there has dispatched a file-changing agent without losing an instruction, hook, guard or record
+    why: only one session and a read-only gatherer ran there on the package by 2026-12-26
+    owner: "#1378"
+    created: 2026-12-26T18:22:21Z
+  - id: PD-422c0d
+    subject: hook warning reaching the wrong agent
+    what: "hand to metalbrain: output-limit warnings of a subagent seem delivered to its parent session"
+    why: "seen in interscript on 2026-12-26, cause only suspected: async PostToolUse context; metalbrain owns the hook"
+    owner: metalbrain
+    created: 2026-12-26T18:22:23Z

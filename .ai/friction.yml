@@ -2788,3 +2788,8 @@ entries:
     tried: pnpm metalbrain backlog read <ids>
     stopped: the command is show, while issues use read; read the YAML files
     created: 2026-12-26T17:17:36Z
+  - id: FR-31ec64
+    subject: linked metalbrain checkout under active work
+    tried: gate here while a metalbrain session edits its linked checkout
+    stopped: sync --check failed on its uncommitted skills; removed the link
+    created: 2026-12-26T18:22:55Z

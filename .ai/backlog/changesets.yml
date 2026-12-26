@@ -46,3 +46,12 @@ entries:
     leads:
       - "Seen on metalbrain going to 0.34.0, 2026-12-26: its session read the notes from the changeset in the engrenage checkout"
     created: 2026-12-26T17:33:53Z
+  - id: BL-2f42e9
+    title: A correction to a released migration note never reaches projects already past that release
+    sites:
+      - src/tools/changesets/migrations/operations/listMigrationNotes.ts
+    why: migrations prints only the releases after the former version
+    want: A project that applied a note before its correction learns what it still has to do
+    leads:
+      - "Seen on interscript going from 0.33.1 to 0.34.1, 2026-12-26: nothing of the corrected 0.33.0 notes was printed"
+    created: 2026-12-26T18:22:19Z

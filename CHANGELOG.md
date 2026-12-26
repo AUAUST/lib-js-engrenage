@@ -20,9 +20,9 @@
   - Migrate: in this order, as hooks reading a refused config check nothing; already installed, take every step due before installing, of all notes, at once:
     1. Before installing, remove `github.repositories`.
     2. Install both `@auaust/engrenage@^0.34.0` and `@auaust/metalbrain@^0.2.0` in one command.
-    3. Restate each entry as `{ repository, visibility: "private" | "public" }`.
+    3. Restate each entry as `<short name>: { repository, visibility: "private" | "public" }`.
 - Change! metalbrain to know the visibility of the repositories `github.repositories` states alone (ff39b3173)
-  - Migrate: add the current repository and each same-scope dependency agents reference; with GitHub planning on, then run `pnpm metalbrain github fetch`, which commits the labels of private repositories too, and `pnpm engrenage sync`.
+  - Migrate: add the current repository and each same-scope dependency agents reference, each keyed by its package's unscoped name; with GitHub planning on, then run `pnpm metalbrain github fetch`, which commits the labels of private repositories too, and `pnpm engrenage sync`.
 - Add! commit gate refusal of messages disclosing a repository not stated public, in projects on `@auaust/metalbrain` (ff39b3173)
 - Remove! `metalbrain:rename` command, and sync's refusal of references it renamed (ff39b3173)
 - Remove! `metalbrain` program, `@auaust/metalbrain` alone providing it (ff39b3173)
@@ -46,6 +46,7 @@
 
 - Fix `metalbrain sync` warning of a conflict in agent files it leaves current (82370358a)
 - Fix the migration notes of 0.33.0: install `@auaust/metalbrain` at `^0.1.0`, once `.config/metalbrain.ts` holds its options, and refresh the GitHub snapshot after; state `agents.codeFiles` where the `debt` rule lost files (496d210f4)
+  - Migrate: where you applied 0.33.0's notes before this release, list in `agents.codeFiles` the globs of files you write code in that `.claude/rules/debt.md` lost; with GitHub planning on, run `pnpm metalbrain github fetch`, then `pnpm engrenage sync`.
 
 ## 0.33.1
 
