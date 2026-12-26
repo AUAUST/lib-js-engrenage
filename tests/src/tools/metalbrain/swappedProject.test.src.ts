@@ -1,10 +1,9 @@
-import { appendFileSync, globSync, rmSync } from "node:fs";
+import { appendFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test } from "vitest";
 
 import { listReferences } from "@auaust/metalbrain/instructions";
-import { keys, record } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -28,7 +27,6 @@ import {
   listLocalFilePatterns,
   loadAgentRuntimes,
   loadSyncSource,
-  renameCopyReferences,
   reportSyncedAgentFiles,
   syncAgents,
 } from "#tools/metalbrain";
@@ -47,16 +45,6 @@ const manifest = JSON.stringify({
 
 const rule = ".claude/rules/debt.md";
 const settings = ".claude/settings.json";
-
-const copyImports = `export * from "@auaust/engrenage/future/metalbrain/debt/constants";
-export * from "@auaust/engrenage/metalbrain";
-export * from "@auaust/engrenage/metalbrain/claude";
-`;
-
-const renamedImports = `export * from "@auaust/metalbrain/debt/constants";
-export * from "@auaust/engrenage/metalbrain";
-export * from "@auaust/engrenage/metalbrain/claude";
-`;
 
 const preferring = 'export default { agents: { preferred: ["claude"] } };\n';
 
@@ -296,95 +284,6 @@ test(
 );
 
 test(
-  "a whole swap syncs the agent files, keeping records, committed state and Claude's hooks",
-  { timeout: binaryTimeout * 8 },
-  () => {
-    const project = createProject({
-      "package.json": JSON.stringify({
-        name: "@acme/fixture",
-        type: "module",
-        repository: "github:acme/fixture",
-      }),
-      [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
-      "AGENTS.md": "<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->\n\n<!-- @end -->\n",
-      "CLAUDE.md": "@AGENTS.md\n",
-      "src/index.ts": copyImports,
-    });
-
-    const { root } = project;
-
-    function readKept() {
-      const files = [
-        settings,
-        ...globSync([".ai/**/*.yml", ".config/metalbrain/**/*.json"], {
-          cwd: root,
-        }),
-      ];
-
-      return record(
-        files.map((file) => {
-          return [file, project.read(file)];
-        }),
-      );
-    }
-
-    run(root, "engrenage", "sync", "--claude-settings");
-
-    run(
-      root,
-      "metalbrain",
-      "friction",
-      "add",
-      "--subject",
-      "a tool",
-      "--tried",
-      "ran it",
-      "--stopped",
-      "it failed",
-    );
-
-    run(root, "engrenage", "sync");
-
-    const kept = readKept();
-
-    expect(keys(kept).toSorted()).toEqual([
-      ".ai/friction.yml",
-      settings,
-      ".config/metalbrain/word-caps.json",
-    ]);
-
-    expect(kept[settings]).toContain("metalbrain hook claude PreToolUse");
-
-    linkMetalbrain(project);
-
-    project.write("package.json", manifest);
-
-    const refused = runExecutable(root, ["engrenage", "sync"]);
-
-    expect(refused.status).toBe(1);
-    expect(refused.output).toContain("run `engrenage metalbrain:rename`");
-
-    run(root, "engrenage", "metalbrain:rename");
-
-    expect(project.read("src/index.ts")).toBe(renamedImports);
-
-    expect(project.read("AGENTS.md")).toContain(
-      "@auaust/engrenage/metalbrain/sections/environment.md",
-    );
-
-    const { output } = runExecutable(root, ["engrenage", "metalbrain:rename"]);
-
-    expect(output).toContain("All good!");
-
-    run(root, "engrenage", "sync");
-
-    run(root, "engrenage", "sync", "--check");
-
-    expect(readKept()).toEqual(kept);
-  },
-);
-
-test(
   "a half-done swap fails, naming what is left",
   { timeout: binaryTimeout },
   async () => {
@@ -401,12 +300,6 @@ test(
         },
         "`agents.compass`, now `compass`",
       ],
-      [
-        {
-          "AGENTS.md": "<!-- @reference @auaust/engrenage/metalbrain/sections/environment.md -->\n\n<!-- @end -->\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->\n\n<!-- @end -->\n",
-        },
-        "to rename each: AGENTS.md: `@auaust/engrenage/metalbrain/sections/backlog.md`, now `@auaust/metalbrain/sections/backlog.md`",
-      ],
     ] as const) {
       const project = createProject(files);
 
@@ -417,8 +310,6 @@ test(
       const attempt = loadSyncSource(config);
 
       await expect(attempt).rejects.toThrow(message);
-
-      await expect(attempt).rejects.not.toThrow("sections/environment.md");
     }
 
     const unconfigured = createProject();
@@ -464,42 +355,6 @@ test("`agents.preferred` takes an agent the declared package alone states, and r
   await expect(misspelt.config.resolve("agents")).rejects.toThrow(
     "agents.preferred lists cursr, which no active agent runtime contributes; active runtimes: claude, cursor",
   );
-});
-
-test("renaming in engrenage's own project leaves the imports and paths of its copy", async () => {
-  const paths = '{ "paths": { "@auaust/engrenage/future/metalbrain/debt": ["./src/debt.ts"] } }\n';
-
-  const project = createProject({
-    "package.json": manifest.replace("@acme/fixture", "@auaust/engrenage"),
-    [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
-    "tests/copy.ts": copyImports,
-    "tsconfig.json": paths,
-  });
-
-  linkMetalbrain(project);
-
-  const config = await loadConfig(project.root);
-
-  await renameCopyReferences(config);
-
-  await config.context.filesystem.flush();
-
-  expect(project.read("tests/copy.ts")).toBe(copyImports);
-  expect(project.read("tsconfig.json")).toBe(paths);
-
-  expect(project.read(rule)).toContain(
-    "@reference @auaust/metalbrain/rules/debt.md",
-  );
-});
-
-test("renaming fails in a project not declaring the package", async () => {
-  const project = createProject({
-    "package.json": '{"name":"@acme/fixture","type":"module"}',
-  });
-
-  await expect(
-    renameCopyReferences(await loadConfig(project.root)),
-  ).rejects.toThrow("does not declare @auaust/metalbrain");
 });
 
 test(

@@ -42,8 +42,6 @@ const copies = {
       getMissingRuleTemplates,
       installAgentsFile,
       listReferenceFiles,
-      listReferences,
-      readInstructionPath,
     } = await import("#metalbrain/instructions");
 
     return {
@@ -54,8 +52,6 @@ const copies = {
       getMissingRuleTemplates,
       installAgentsFile,
       listReferenceFiles,
-      listReferences,
-      readInstructionPath,
     };
   },
   "instructions/constants": () => {

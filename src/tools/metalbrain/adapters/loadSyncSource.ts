@@ -2,7 +2,6 @@ import { cacheAsync } from "@auaust/toolkit/function";
 
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
-import { refuseCopyReferences } from "#tools/metalbrain/operations/refuseCopyReferences.ts";
 import { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { ProjectSource } from "#metalbrain/commands";
@@ -21,11 +20,7 @@ async function buildSource(config: LoadedConfig): Promise<ProjectSource> {
 
   await refuseMovedOptions(config);
 
-  const declared = await loadDeclaredSource(config);
-
-  await refuseCopyReferences(root, declared);
-
-  return declared;
+  return loadDeclaredSource(config);
 }
 
 /**
