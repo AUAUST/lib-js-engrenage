@@ -381,7 +381,6 @@
     "#tools/metalbrain/integration/constants": "./src/tools/metalbrain/integration/constants.ts",
     "#tools/metalbrain/integration/extension": "./src/tools/metalbrain/integration/extension.ts",
     "#tools/metalbrain/package": "./src/tools/metalbrain/package/index.ts",
-    "#tools/metalbrain/planning/extension": "./src/tools/metalbrain/planning/extension.ts",
     "#tools/metalbrain/types": "./src/tools/metalbrain/types/index.ts",
     "#tools/pnpm": "./src/tools/pnpm/index.ts",
     "#tools/pnpm/constants": "./src/tools/pnpm/constants.ts",

@@ -1,20 +1,12 @@
 import { integer, minValue, number, picklist, pipe } from "valibot";
 
+import { metalbrainOptionsHint } from "#constants";
 import { declare, declareObject } from "#foundation/options";
-import { declarePlanningOptions } from "#metalbrain/planning";
 import { repositoriesSchema } from "#tools/github/config/schemas/repositoriesSchema.ts";
-import {
-  planningSheetCommand,
-  workflowSetNames,
-} from "#tools/github/constants";
+import { workflowSetNames } from "#tools/github/constants";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
 import type { ResolvedTraits } from "#project/presets";
 import type { PackageName } from "#types";
-
-const planningOptions = declarePlanningOptions({
-  sheetCommand: planningSheetCommand,
-  planningDefault: "whether `repository` in package.json names a GitHub repository",
-});
 
 export const githubSchema = declareObject(
   {
@@ -57,12 +49,9 @@ export const githubSchema = declareObject(
         value: {},
       },
     }),
-    labels: planningOptions.labels,
-    owners: planningOptions.owners,
-    planning: planningOptions.planning,
-    contract: planningOptions.contract,
   },
   {
     optional: true,
+    unknown: metalbrainOptionsHint,
   },
 );

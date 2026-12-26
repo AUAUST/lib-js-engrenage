@@ -32,7 +32,6 @@ export type BuiltinExtensionName =
   | "@auaust/metalbrain"
   | "@auaust/metalbrain/claude"
   | "@auaust/metalbrain/package"
-  | "@auaust/metalbrain/planning"
   | "tools/pnpm"
   | "tools/prettier"
   | "tools/pytest"

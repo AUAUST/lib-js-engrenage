@@ -32,17 +32,7 @@ function defineMetalbrainConfigAt(
   { github, ...options }: MetalbrainDefinition = {},
 ): MetalbrainInput {
   // @debt `engrenage sync --check` runs on a copy of this config, whose staged files these answers miss
-  const load = once(async () => {
-    const {
-      refuseMovedOptions,
-    } = await import("#tools/metalbrain/operations/refuseMovedOptions.ts");
-
-    const config = await loadProject();
-
-    await refuseMovedOptions(config);
-
-    return config;
-  });
+  const load = once(loadProject);
 
   function readAgents<Value>(read: (agents: ProjectAgents) => Value) {
     return async () => {

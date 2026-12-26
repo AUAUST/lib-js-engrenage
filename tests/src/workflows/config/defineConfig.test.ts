@@ -119,7 +119,7 @@ describe("defineConfig", () => {
     expectTypeOf(defineConfig).toBeCallableWith(() => {
       return Promise.resolve({
         agents: {
-          snippetsDir: ".agents/snippets",
+          instructionFiles: ".agents/**/*.md",
         },
       });
     });

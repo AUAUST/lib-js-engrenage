@@ -138,7 +138,7 @@ test(
     expect(await guards?.listBinaryTraps?.()).toHaveLength(1);
 
     await expect(config?.loadAgents()).rejects.toThrow(
-      "`agents.compass`, now `compass`; `github.labels`, now `github.labels`",
+      /Unknown key "(?:compass|labels)".*\.config\/metalbrain\.ts/u,
     );
   },
 );

@@ -340,7 +340,6 @@
     "#tools/metalbrain/integration/constants",
     "#tools/metalbrain/integration/extension",
     "#tools/metalbrain/package",
-    "#tools/metalbrain/planning/extension",
     "#tools/metalbrain/types",
     "#tools/pnpm",
     "#tools/pnpm/constants",

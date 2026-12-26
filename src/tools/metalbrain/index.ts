@@ -48,7 +48,6 @@ export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
-export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.ts";
 // @end
 

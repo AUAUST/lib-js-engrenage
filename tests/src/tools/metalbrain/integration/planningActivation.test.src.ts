@@ -1,32 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import type { Resolver } from "#foundation/options";
-import type { ConfigContext } from "#project/config/types";
-
-function createConfig(extensions: readonly unknown[]) {
-  const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      name: "app",
-      type: "module",
-    }),
-  });
-
-  return createProjectConfig({
-    root: project.root,
-    raw: {
-      extensions,
-      agents: { preferred: ["claude"] },
-    },
-    configFile: undefined,
-    reporter: createTestReporter(),
-  });
-}
 
 async function describePlanning(repository: string, options?: string) {
   const project = hostMetalbrain(
@@ -61,7 +40,7 @@ async function describePlanning(repository: string, options?: string) {
   };
 }
 
-describe("GitHub planning activation", () => {
+describe("GitHub planning activation", { timeout: binaryTimeout }, () => {
   test("stays off without a github.com repository", async () => {
     expect(await describePlanning("https://gitlab.com/o/app.git")).toEqual({
       snapshot: false,
@@ -84,33 +63,5 @@ describe("GitHub planning activation", () => {
     );
 
     expect(files).toEqual([]);
-  });
-
-  test("names github.planning when an extension requires inactive planning", async () => {
-    const config = createConfig([
-      {
-        name: "needs-planning",
-        requires: ["@auaust/metalbrain/planning"],
-        owns: {
-          keys: {
-            needsPlanning: {
-              load() {
-                return Promise.resolve({
-                  resolve() {
-                    return true;
-                  },
-                });
-              },
-            },
-          },
-        },
-      },
-    ]);
-
-    const resolver: Resolver<ConfigContext> = config;
-
-    await expect(resolver.resolve("needsPlanning")).rejects.toThrow(
-      "set github.planning to true",
-    );
   });
 });

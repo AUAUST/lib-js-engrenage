@@ -7,6 +7,7 @@ import { reportStructure } from "#project/structure";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 import { listScannedFiles } from "#tools/jscpd";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
@@ -35,6 +36,8 @@ async function createProject(
     },
     [],
   );
+
+  hostMetalbrain(project);
 
   const config = await loadConfig(project.root, {
     reporter: createTestReporter(),

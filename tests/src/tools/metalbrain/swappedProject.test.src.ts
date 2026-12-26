@@ -296,24 +296,15 @@ test(
       loadSyncSource(await loadConfig(uninstalled.root)),
     ).rejects.toThrow("is not installed: run `pnpm install`");
 
-    for (const [files, message] of [
-      [
-        {
-          ".config/engrenage.mjs": 'export default { agents: { preferred: ["claude"], compass: "Old." } };\n',
-        },
-        "`agents.compass`, now `compass`",
-      ],
-    ] as const) {
-      const project = createProject(files);
+    const stated = createProject({
+      ".config/engrenage.mjs": 'export default { agents: { preferred: ["claude"], compass: "Old." } };\n',
+    });
 
-      linkMetalbrain(project);
+    linkMetalbrain(stated);
 
-      const config = await loadConfig(project.root);
-
-      const attempt = loadSyncSource(config);
-
-      await expect(attempt).rejects.toThrow(message);
-    }
+    await expect(
+      loadConfig(stated.root).then((config) => config.resolve("agents")),
+    ).rejects.toThrow(/Unknown key "compass".*\.config\/metalbrain\.ts/u);
 
     const unconfigured = createProject();
 

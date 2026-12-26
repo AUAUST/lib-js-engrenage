@@ -213,3 +213,8 @@ export const files = freeze({
   prettierignore: prettierignoreFile,
   tsconfig: tsconfigFile,
 } as const);
+
+/**
+ * Where to state an option of metalbrain's found in engrenage's config.
+ */
+export const metalbrainOptionsHint = "state an option of metalbrain's in .config/metalbrain.ts";

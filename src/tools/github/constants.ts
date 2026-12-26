@@ -43,9 +43,3 @@ export const workflowSets = freeze({
  * Names `github.workflows` accepts.
  */
 export const workflowSetNames = freeze(keys(workflowSets));
-
-/**
- * Command generating the planning sheet, which fails when `github.contract` names
- * what the GitHub snapshot lacks.
- */
-export const planningSheetCommand = "engrenage sync";

@@ -2,25 +2,18 @@ import { array, boolean, string } from "valibot";
 
 import { toArray } from "@auaust/toolkit/array";
 
+import { metalbrainOptionsHint } from "#constants";
 import {
   declare,
   declareObject,
   globsSchema,
   unset,
 } from "#foundation/options";
-import { declareClaudeOptions } from "#metalbrain/claude";
-import { declareAgentOptions } from "#metalbrain/runtimes";
 import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
 import { defaultInstructionFiles } from "#tools/metalbrain/constants";
 
 export const agentsSchema = declareObject(
   {
-    ...declareAgentOptions({
-      codeFilesDefault: "the files of the languages the project uses",
-    }),
-    ...declareClaudeOptions({
-      settingsDefault: "created by `engrenage init`, then kept by sync",
-    }),
     preferred: declare(preferredSchema, {
       description: [
         "Agents the project uses (`claude`).",
@@ -64,5 +57,6 @@ export const agentsSchema = declareObject(
   },
   {
     optional: true,
+    unknown: metalbrainOptionsHint,
   },
 );

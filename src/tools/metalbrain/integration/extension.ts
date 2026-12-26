@@ -52,6 +52,17 @@ export default {
           return { file: wordCapsFile };
         },
       },
+      "state.github": {
+        title: "GitHub snapshot",
+        generated: true,
+        async locate(config): Promise<FileLocation | undefined> {
+          const {
+            locateGithubSnapshotFile,
+          } = await import("#tools/metalbrain/integration/operations/locateGithubSnapshotFile.ts");
+
+          return locateGithubSnapshotFile(config.context.root);
+        },
+      },
       "agents.logs": {
         title: "Agent records",
         appendOnly: true,

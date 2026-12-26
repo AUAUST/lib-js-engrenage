@@ -17,3 +17,7 @@
 - Change! metalbrain's lint pack, sync targets, Claude settings and init steps to run only in projects on `@auaust/metalbrain`, its `eslint.packs` entry moving to the extension `@auaust/metalbrain/package`
   Migrate: in `extensions`, state each `eslint.packs` choice of `@auaust/metalbrain` under `@auaust/metalbrain/package`.
 - Change! sync to fail, naming `@auaust/metalbrain`, where an agent file holds a `@reference` block and the package is absent
+- Change! `agents` and `github` to accept engrenage's own options only: `agents.preferred`, `agents.attribution`, `agents.instructionFiles` and `agents.gate`, `github.repositories`, `github.workflows` and `github.testShards`
+  Migrate: state every other in `.config/metalbrain.ts`, those of `agents` at its top level, those of `github` under `github`.
+- Remove! `@auaust/metalbrain/planning` extension, its `state.github` file moving to `@auaust/metalbrain/package`, located wherever `package.json` names a GitHub repository
+  Migrate: drop it from each extension's `requires`.

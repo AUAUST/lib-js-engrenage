@@ -14,8 +14,7 @@ type Stated = Exclude<
  * by default when that is a GitHub one.
  */
 export async function loadGithubOptions(config: LoadedConfig, stated: Stated) {
-  const [{ planning }, input, repository] = await Promise.all([
-    config.resolve("github"),
+  const [input, repository] = await Promise.all([
     config.input("github"),
     readManifestRepository(config.context.root),
   ]);
@@ -23,7 +22,7 @@ export async function loadGithubOptions(config: LoadedConfig, stated: Stated) {
   const configured = validate(githubSchema.schema, input, "github");
 
   return {
-    planning,
+    planning: repository !== undefined,
     ...stated,
     repository,
     repositories: configured?.repositories ?? {},

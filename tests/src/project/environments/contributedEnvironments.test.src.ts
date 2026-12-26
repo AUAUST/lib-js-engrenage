@@ -1,16 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  declareList,
-  declareObject,
-  declareSection,
-  directorySchema,
-} from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import {
   createProjectConfig,
   type ConfigResolver,
   type Extension,
 } from "#project/config";
+import { loadConfig } from "#project/config/services/loadConfig.ts";
 import {
   discoverDeclaredEnvironment,
   getOptionsKey,
@@ -18,105 +14,22 @@ import {
   listLanguageFiles,
   readEnvironment,
   readEnvironmentLanguages,
-  readInputDirs,
 } from "#project/environments";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createDiscoveredSection } from "#tests/helpers/createDiscoveredSection.ts";
+import { createLiquid } from "#tests/helpers/createLiquid.ts";
+import { createOptionsSection } from "#tests/helpers/createOptionsSection.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 import { syncAgents } from "#tools/metalbrain/integration";
 
-const liquidSchema = declareObject(
-  {
-    dirs: declareList(directorySchema, {
-      optional: { value: ["liquid"] },
-    }),
-  },
-  {
-    optional: true,
-  },
-);
-
-const liquidSection = declareSection({
-  async resolve(_input, config: ConfigResolver) {
-    const {
-      dirs,
-      active,
-    } = await discoverDeclaredEnvironment(config, "liquid");
-
-    return { active, dirs };
-  },
-});
-
-function createOptionsSection(defaults: readonly string[]) {
-  return declareSection({
-    declaration: liquidSchema,
-    resolve(input) {
-      return {
-        dirs: readInputDirs(input) ?? defaults,
-        enabled: true,
-        roles: [],
-        structure: {
-          layers: undefined,
-          relation: "peers",
-          children: undefined,
-          purpose: undefined,
-          roles: { enable: [] },
-          namespaces: {},
-          domains: {},
-        },
-        optOut: [],
-        strictness: "loose",
-      };
-    },
-  });
-}
-
-const liquidOptionsSection = createOptionsSection(["liquid"]);
-
-function createLiquid(owns: readonly string[] = []): Extension {
-  return {
-    name: "fixture/liquid",
-    owns: {
-      keys: {
-        "liquid": {
-          load() {
-            return Promise.resolve(liquidSection);
-          },
-        },
-        "liquid.options": {
-          input: "liquid",
-          load() {
-            return Promise.resolve(liquidOptionsSection);
-          },
-        },
-      },
-    },
-    contributes: {
-      namespaceKinds: [
-        {
-          name: "liquid",
-          level: "described",
-          structure: "roles",
-          imports: {},
-        },
-      ],
-      environmentPresets: [
-        {
-          name: "liquid",
-        },
-      ],
-      environments: [
-        {
-          name: "liquid",
-          title: "the Liquid templates",
-          owns,
-        },
-      ],
-    },
-  };
-}
+const liquidModule = new URL(
+  "../../../helpers/createLiquid.ts",
+  import.meta.url,
+).href;
 
 function createWorkers(
   level: "described" | "enforced",
@@ -308,16 +221,26 @@ describe("environment languages", () => {
 
 describe("contributed environments", () => {
   test("get a matrix row, a column no other environment imports and their own project map", async () => {
-    const { project, config, reporter } = createConfig(
-      {
-        agents: { preferred: ["claude"] },
-      },
-      {
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": '{ "name": "project", "type": "module", "repository": "github:o/project" }',
+        "engrenage.config.ts": `import { createLiquid } from ${JSON.stringify(liquidModule)};
+
+export default {
+  extensions: [createLiquid()],
+  agents: { preferred: ["claude"] },
+  environments: { src: { execution: { syntax: "2026-10" } } },
+};
+`,
         "src/feature/index.ts": "",
         "tests/feature.test.ts": "",
         "liquid/page.liquid": "",
-      },
+      }),
     );
+
+    const reporter = createTestReporter();
+
+    const config = await loadConfig(project.root, { reporter });
 
     await syncAgents(config);
 
@@ -458,13 +381,13 @@ describe("contributed environments", () => {
         keys: {
           "site": {
             load() {
-              return Promise.resolve(liquidSection);
+              return Promise.resolve(createDiscoveredSection("site"));
             },
           },
           "site.options": {
             input: "site",
             load() {
-              return Promise.resolve(liquidOptionsSection);
+              return Promise.resolve(createOptionsSection(["liquid"]));
             },
           },
         },

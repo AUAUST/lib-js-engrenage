@@ -70,6 +70,10 @@ export function declareObject<
      * Accepts unknown keys unvalidated, leaving them out of the resolved value.
      */
     loose?: Loose;
+    /**
+     * Added to the message rejecting an unknown key, such as where to state it.
+     */
+    unknown?: string;
   },
 ): ObjectDeclaration<
   Entries,
@@ -88,6 +92,7 @@ export function declareObject(
     disable?: { readonly value: object };
     assert?(input: Record<string, unknown>, path: string): void;
     loose?: boolean;
+    unknown?: string;
   } = {},
 ): ObjectDeclaration<
   Readonly<Record<string, Declaration<unknown, unknown, unknown>>>,
@@ -95,7 +100,7 @@ export function declareObject(
   unknown,
   unknown
 > {
-  const { optional, disable, assert, loose = false } = options;
+  const { optional, disable, assert, loose = false, unknown } = options;
 
   const shape = object.record(
     object.entries(entries).map(([key, declaration]) => {
@@ -104,7 +109,7 @@ export function declareObject(
   );
 
   const schema = createOptionSchema(
-    loose ? looseObject(shape) : closedObjectSchema(shape),
+    loose ? looseObject(shape) : closedObjectSchema(shape, unknown),
     {
       description: options.description,
       fallback: optional === true ? undefined : optional,

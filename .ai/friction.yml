@@ -353,6 +353,7 @@ taps:
   - {id: FR-b4501d, at: 2026-12-26T02:13:32Z, note: zsh glob in grep --include}
   - {id: FR-10397a, at: 2026-12-26T02:29:31Z, note: adding a domain with an extension.ts}
   - {id: FR-98ed18, at: 2026-12-26T02:58:41Z, note: unquoted glob in a grep option under zsh}
+  - {id: FR-71e24f, at: 2026-12-26T03:21:56Z, note: "deleting a module a barrel lists, and an extension the builtins barrel lists, blocked codegen and sync until both were edited by hand"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

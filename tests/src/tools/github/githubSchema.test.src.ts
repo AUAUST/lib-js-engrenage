@@ -96,20 +96,8 @@ describe("github.repositories", () => {
   });
 });
 
-describe("github.contract", () => {
-  test("names the GitHub counterpart of a meaning", async () => {
-    const {
-      contract,
-    } = await resolveGithub('{ contract: { types: { plan: "Roadmap" } } }');
-
-    expect(contract.types.plan).toBe("Roadmap");
-  });
-
-  test("is not hinted at by the unknown key `protocol`", async () => {
-    const failure = resolveGithub("{ protocol: {} }");
-
-    await expect(failure).rejects.toThrow('Unknown key "protocol"');
-
-    await expect(failure).rejects.not.toThrow("contract");
-  });
+test("names metalbrain's config when stating one of its options", async () => {
+  await expect(resolveGithub("{ labels: {} }")).rejects.toThrow(
+    /Unknown key "labels".*\.config\/metalbrain\.ts/u,
+  );
 });
