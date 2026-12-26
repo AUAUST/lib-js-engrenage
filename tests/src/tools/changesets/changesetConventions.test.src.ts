@@ -2,29 +2,33 @@ import { readFileSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
+import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
+
 import { resolveDataFile } from "#foundation/data";
 import { splitFrontmatter } from "#foundation/markdown";
-import { loadFragmentRenderer } from "#metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 
 async function loadRenderer(installed: boolean) {
-  const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      type: "module",
-      devDependencies: installed ? { "@changesets/cli": "*" } : {},
+  const project = hostMetalbrain(
+    createTemporaryProject({
+      "package.json": JSON.stringify({
+        type: "module",
+        devDependencies: installed ? { "@changesets/cli": "*" } : {},
+      }),
+      "engrenage.config.ts": "export default {};",
+      ...(installed
+        ? {
+            "node_modules/@changesets/cli/package.json": '{ "name": "@changesets/cli", "version": "3.0.0" }',
+          }
+        : {}),
     }),
-    "engrenage.config.ts": "export default {};",
-    ...(installed
-      ? {
-          "node_modules/@changesets/cli/package.json": '{ "name": "@changesets/cli", "version": "3.0.0" }',
-        }
-      : {}),
-  });
+  );
 
   return await loadFragmentRenderer(
-    createProjectSource(await loadConfig(project.root)),
+    await loadDeclaredSource(await loadConfig(project.root)),
   );
 }
 

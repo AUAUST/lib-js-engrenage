@@ -4,6 +4,7 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncClaudeSettings } from "@auaust/engrenage/metalbrain/claude";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 const settings = `{
   // Kept by the project.
@@ -15,11 +16,13 @@ const settings = `{
 
 describe("syncClaudeSettings", () => {
   test("adds the hooks to existing settings once", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-      "package.json": '{"type":"module"}',
-      ".claude/settings.json": settings,
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+        "package.json": '{"type":"module"}',
+        ".claude/settings.json": settings,
+      }),
+    );
 
     const config = await loadConfig(project.root);
 
@@ -76,12 +79,15 @@ describe("syncClaudeSettings", () => {
     expect(config.context.filesystem.discard()).toEqual([]);
   });
 
-  test("takes the subagent cache lifetime, the attribution and the refusal of settings from `agents`", async () => {
+  test("takes the subagent cache lifetime, the attribution and the refusal of settings from the configs", async () => {
     async function sync(options: string) {
-      const project = createTemporaryProject({
-        "engrenage.config.ts": `export default { agents: { preferred: ["claude"], attribution: false, ${options} } };\n`,
-        "package.json": '{"type":"module"}',
-      });
+      const project = hostMetalbrain(
+        createTemporaryProject({
+          "engrenage.config.ts": 'export default { agents: { preferred: ["claude"], attribution: false } };\n',
+          "package.json": '{"type":"module"}',
+        }),
+        `{ ${options} }`,
+      );
 
       const config = await loadConfig(project.root);
 

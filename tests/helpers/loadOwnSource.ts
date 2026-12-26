@@ -1,5 +1,6 @@
+import { loadHostedSource } from "@auaust/metalbrain/commands";
+
 import { createFilesystem } from "#foundation/filesystem";
-import { loadHostedSource } from "#metalbrain/commands";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import type { Directory } from "#types";
 

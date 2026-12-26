@@ -24,7 +24,6 @@ export { createEslintFixFinder } from "#tools/metalbrain/adapters/createEslintFi
 export { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
-export { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
@@ -46,12 +45,10 @@ export { listRuleGenerators } from "#tools/metalbrain/operations/listRuleGenerat
 export { loadAgentNames } from "#tools/metalbrain/operations/loadAgentNames.ts";
 export { loadAgentRuntimes } from "#tools/metalbrain/operations/loadAgentRuntimes.ts";
 export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
-export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
 export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
-export { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 export { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.ts";
 // @end
 

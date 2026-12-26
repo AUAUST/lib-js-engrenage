@@ -2,31 +2,39 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test } from "vitest";
 
-import { loadFragmentRenderer, loadHostedSource } from "#metalbrain/commands";
-import { loadConfig } from "#metalbrain/config";
+import {
+  loadFragmentRenderer,
+  loadHostedSource,
+} from "@auaust/metalbrain/commands";
+import { loadConfig } from "@auaust/metalbrain/config";
+
 import { loadConfig as loadProjectConfig } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
+import { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 
 function createProject(engrenageConfig: string, options?: string) {
-  return createHostedProject(
-    {
-      "package.json": JSON.stringify({
-        name: "@acme/fixture",
-        repository: "github:acme/fixture",
-        devDependencies: { "@changesets/cli": "*" },
-      }),
-      "node_modules/@changesets/cli/package.json": JSON.stringify({
-        name: "@changesets/cli",
-        version: "2.0.0",
-      }),
-      ".config/engrenage.mjs": `export default ${engrenageConfig};\n`,
-    },
-    options,
+  return hostMetalbrain(
+    createHostedProject(
+      {
+        "package.json": JSON.stringify({
+          name: "@acme/fixture",
+          repository: "github:acme/fixture",
+          devDependencies: { "@changesets/cli": "*" },
+        }),
+        "node_modules/@changesets/cli/package.json": JSON.stringify({
+          name: "@changesets/cli",
+          version: "2.0.0",
+        }),
+        ".config/engrenage.mjs": `export default ${engrenageConfig};\n`,
+      },
+      options,
+    ),
   );
 }
 
@@ -80,20 +88,15 @@ test(
 
     const { config, hosted } = await loadSource(project);
 
-    const own = createProjectSource(config);
+    const own = createHostFunctions(() => Promise.resolve(config));
 
     const marker = "<!-- @changesets -->\n<!-- @end -->\n";
 
-    const [rendered, expected] = await Promise.all(
-      [hosted, own].map(async (source) => {
-        const renderer = await loadFragmentRenderer(source);
+    const renderer = await loadFragmentRenderer(hosted);
 
-        return renderer.render(marker, "rules/changesets.md");
-      }),
+    expect(await renderer.render(marker, "rules/changesets.md")).toContain(
+      "| Verb | Change |",
     );
-
-    expect(rendered).toBe(expected);
-    expect(rendered).toContain("| Verb | Change |");
 
     for (const name of [
       "listLocalFiles",
@@ -102,19 +105,15 @@ test(
       "listDeniedPermissions",
     ] as const) {
       expect(await hosted.host[name]?.("x" as never)).toEqual(
-        await own.host[name]?.("x" as never),
+        await own[name]("x" as never),
       );
     }
 
-    const [
-      github,
-      ownGithub,
-    ] = await Promise.all([hosted.loadGithub(), own.loadGithub()]);
+    const github = await hosted.loadGithub();
 
-    expect(github.repository).toBe(ownGithub.repository);
-    expect(github.planning).toBe(ownGithub.planning);
-    expect(await github.repositories()).toEqual(await ownGithub.repositories());
-    expect(await hosted.loadCodeFiles()).toEqual(await own.loadCodeFiles());
+    expect(github.repository).toBe("acme/fixture");
+    expect(github.planning).toBe(true);
+    expect(await hosted.loadCodeFiles()).toEqual(await loadCodeFiles(config));
   },
 );
 

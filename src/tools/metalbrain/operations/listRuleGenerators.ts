@@ -3,10 +3,11 @@ import { fileURLToPath } from "node:url";
 
 import { looseObject, string } from "valibot";
 
+import { engrenage } from "#constants";
+import { resolvePackageRoot } from "#foundation/data";
 import { parseJson } from "#foundation/json";
 import { loadLazy } from "#foundation/modules";
 import { validate } from "#foundation/options";
-import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
@@ -37,7 +38,7 @@ export async function listRuleGenerators(
       const manifest = fileURLToPath(
         new URL(
           "package.json",
-          extension.root ?? resolveMetalbrainPackage().root,
+          extension.root ?? resolvePackageRoot(engrenage),
         ),
       );
 

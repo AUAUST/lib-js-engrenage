@@ -9,6 +9,7 @@ import { components, createRolePreset, entry } from "@auaust/engrenage/roles";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createWorkspaceProject } from "#tests/helpers/createWorkspaceProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const handlers = createRolePreset({
@@ -61,6 +62,8 @@ async function sync(peers?: number, published?: boolean) {
 }
 
 async function syncProject(project: ReturnType<typeof createTemporaryProject>) {
+  hostMetalbrain(project);
+
   const config = await loadConfig(project.root, {
     reporter: createTestReporter(),
   });

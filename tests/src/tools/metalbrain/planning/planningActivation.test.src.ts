@@ -1,26 +1,15 @@
-import { pathToFileURL } from "node:url";
-
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionRegistry } from "#metalbrain/commands";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
-import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types";
 
-function createConfig({
-  planning,
-  extensions = [],
-}: {
-  planning?: boolean;
-  extensions?: readonly unknown[];
-}) {
+function createConfig(extensions: readonly unknown[]) {
   const project = createTemporaryProject({
     "package.json": JSON.stringify({
       name: "app",
@@ -33,11 +22,6 @@ function createConfig({
     raw: {
       extensions,
       agents: { preferred: ["claude"] },
-      ...(planning === undefined
-        ? {}
-        : {
-            github: { planning },
-          }),
     },
     configFile: undefined,
     reporter: createTestReporter(),
@@ -102,130 +86,26 @@ describe("GitHub planning activation", () => {
     expect(files).toEqual([]);
   });
 
-  test("an inactive extension's instructions may repeat a built-in's name or lack a body", async () => {
-    const config = createConfig({
-      planning: false,
-      extensions: [
-        {
-          name: "inactive",
-          root: resolveMetalbrainPackage().root,
-          when: {
-            config: "github.planning",
-          },
-          contributes: {
-            "agents.instructions": [
-              {
-                kind: "rule",
-                name: "git",
-                category: "fixture",
-              },
-              {
-                kind: "rule",
-                name: "absent",
-                category: "fixture",
-              },
-            ],
-          },
-        },
-      ],
-    });
-
-    const instructions = await loadInstructionRegistry(
-      createProjectSource(config),
-    );
-
-    expect(
-      instructions
-        .filter(({ entry }) => ["git", "absent"].includes(entry.name))
-        .map(({ entry, active }) => [entry.name, active]),
-    ).toEqual([
-      ["git", true],
-      ["git", false],
-    ]);
-  });
-
-  test("an inactive extension contributes nothing without a root, and may ship a body no entry registers", async () => {
-    const project = createTemporaryProject({
-      "package.json": JSON.stringify({
-        name: "shipping",
-        exports: { "./metalbrain/rules/*.md": "./rules/*.md" },
-      }),
-      "rules/registered.md": "Registered.\n",
-      "rules/unregistered.md": "Unregistered.\n",
-    });
-
-    const when = { config: "github.planning" };
-
-    const config = createConfig({
-      planning: false,
-      extensions: [
-        {
-          name: "rootless",
-          when,
-          contributes: {
-            "agents.instructions": [
-              {
-                kind: "rule",
-                name: "rootless",
-                category: "fixture",
-              },
-            ],
-          },
-        },
-        {
-          name: "shipping",
-          root: pathToFileURL(`${project.root}/`),
-          when,
-          contributes: {
-            "agents.instructions": [
-              {
-                kind: "rule",
-                name: "registered",
-                category: "fixture",
-              },
-            ],
-          },
-        },
-      ],
-    });
-
-    const instructions = await loadInstructionRegistry(
-      createProjectSource(config),
-    );
-
-    expect(
-      instructions
-        .filter(({ entry }) => {
-          return ["rootless", "registered", "unregistered"].includes(
-            entry.name,
-          );
-        })
-        .map(({ entry, active }) => [entry.name, active]),
-    ).toEqual([["registered", false]]);
-  });
-
   test("names github.planning when an extension requires inactive planning", async () => {
-    const config = createConfig({
-      extensions: [
-        {
-          name: "needs-planning",
-          requires: ["@auaust/metalbrain/planning"],
-          owns: {
-            keys: {
-              needsPlanning: {
-                load() {
-                  return Promise.resolve({
-                    resolve() {
-                      return true;
-                    },
-                  });
-                },
+    const config = createConfig([
+      {
+        name: "needs-planning",
+        requires: ["@auaust/metalbrain/planning"],
+        owns: {
+          keys: {
+            needsPlanning: {
+              load() {
+                return Promise.resolve({
+                  resolve() {
+                    return true;
+                  },
+                });
               },
             },
           },
         },
-      ],
-    });
+      },
+    ]);
 
     const resolver: Resolver<ConfigContext> = config;
 

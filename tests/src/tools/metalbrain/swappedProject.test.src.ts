@@ -380,16 +380,3 @@ test(
     }
   },
 );
-
-test("an inline extension stating agent instructions is refused, with or without the package", async () => {
-  const inline = `export default { extensions: [{ name: "@acme/inline", root: new URL("..", import.meta.url), contributes: { "agents.instructions": [{ kind: "rule", name: "own", category: "coding-style" }] } }], agents: { preferred: ["claude"] } };\n`;
-
-  const project = createProject({
-    "package.json": '{"name":"@acme/fixture","type":"module"}',
-    ".config/engrenage.mjs": inline,
-  });
-
-  await expect(loadSyncSource(await loadConfig(project.root))).rejects.toThrow(
-    /engrenage\.mjs states the extension "@acme\/inline" inline .* exporting `\.\/agents`/u,
-  );
-});

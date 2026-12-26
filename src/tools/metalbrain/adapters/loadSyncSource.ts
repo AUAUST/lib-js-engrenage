@@ -1,33 +1,21 @@
 import { cacheAsync } from "@auaust/toolkit/function";
+import type { ProjectSource } from "@auaust/metalbrain/commands";
 
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 import { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
-import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
-import type { ProjectSource } from "#metalbrain/commands";
 import type { LoadedConfig } from "#project/config";
 
 async function buildSource(config: LoadedConfig): Promise<ProjectSource> {
-  const { root, reporter, filesystem } = config.context;
-
-  const { loadHostedSource } = await loadMetalbrain(root, "commands");
-
-  if (!(await declaresMetalbrain(root))) {
-    const hosted = await loadHostedSource(root, { reporter, filesystem });
-
-    return hosted ?? createProjectSource(config);
-  }
-
   await refuseMovedOptions(config);
 
   return loadDeclaredSource(config);
 }
 
 /**
- * What syncing `config`'s project reads, over the files it staged: metalbrain's
- * own config where there is one, else `config`.
+ * What syncing `config`'s project reads, over the files it staged, from
+ * metalbrain's own config.
  *
- * @throws {Error} The project declares metalbrain's package without the
- * rest of its move.
+ * @throws {Error} The project lacks metalbrain's package or config, or states
+ * one of its options in engrenage's.
  */
 export const loadSyncSource = cacheAsync(buildSource);

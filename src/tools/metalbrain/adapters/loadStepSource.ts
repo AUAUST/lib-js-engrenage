@@ -1,5 +1,6 @@
+import type { ProjectSource } from "@auaust/metalbrain/commands";
+
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
-import type { ProjectSource } from "#metalbrain/commands";
 import type { StepContext } from "#project/steps";
 
 /**

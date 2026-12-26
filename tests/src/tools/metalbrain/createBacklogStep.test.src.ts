@@ -2,34 +2,19 @@ import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createBacklogStep } from "#tools/metalbrain/setup/createBacklogStep.ts";
 import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
-test("installs curation and analysis, with the analyser agent, in a project with an active extension", async () => {
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": [
-      "export default {",
-      '  agents: { preferred: ["claude"] },',
-      '  extensions: [{ name: "fixture-skills", root: new URL("./skills/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }] } }],',
-      "};",
-    ].join("\n"),
-    "AGENTS.md": "Instructions\n",
-    "skills/package.json": JSON.stringify({
-      name: "@fixtures/skills",
-      exports: { "./metalbrain/skills/*.md": "./metalbrain/skills/*.md" },
+test("installs curation and analysis, with the analyser agent", async () => {
+  const project = hostMetalbrain(
+    createTemporaryProject({
+      "package.json": '{"type":"module","repository":"github:acme/consumer"}',
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+      "AGENTS.md": "Instructions\n",
     }),
-    "skills/metalbrain/skills/guide.md": [
-      "---",
-      "title: Guide",
-      "description: An extension skill.",
-      "---",
-      "",
-      "# Guide",
-      "",
-    ].join("\n"),
-  });
+  );
 
   const context = await createStepContext({
     config: await loadConfig(project.root),

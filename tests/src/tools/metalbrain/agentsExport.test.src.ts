@@ -2,7 +2,8 @@ import { pathToFileURL } from "node:url";
 
 import { expect, test } from "vitest";
 
-import { loadInstructionRegistry } from "#metalbrain/commands";
+import { loadInstructionRegistry } from "@auaust/metalbrain/commands";
+
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
