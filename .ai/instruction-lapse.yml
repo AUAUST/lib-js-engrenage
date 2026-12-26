@@ -710,3 +710,8 @@ entries:
     happened: told the user engrenage never names the renamed skill, from a search cut by head -40 before reaching src
     expected: count matches or exclude generated files before claiming absence
     created: 2026-12-26T20:10:55Z
+  - id: IL-bdc487
+    subject: new project config copied from a sibling
+    happened: nexus's root engrenage.config.ts was handwritten after extendo's, though init's source and help had been read
+    expected: a new project takes the tools' current defaults; a sibling shows content, not placement
+    created: 2026-12-26T22:57:58Z

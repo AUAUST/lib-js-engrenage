@@ -426,10 +426,14 @@ describe("engrenage init", () => {
 
     expect(listActions(respond.mock.calls)).toEqual([]);
 
-    expect(printed()).toStrictEqual([
+    expect(printed("log")).toStrictEqual([
+      expect.stringMatching(
+        /^engrenage\.config\.ts is accepted .* \.config\/engrenage\.ts\./,
+      ),
       "Engrenage is set up, nothing is missing.",
     ]);
 
+    expect(printed()).toHaveLength(2);
     expect(project.read("package.json")).toBe(completed);
     expect(project.read(".ai/scratchpad.md")).toBe(scratchpad);
 
@@ -910,6 +914,20 @@ test("sets up no agent file without metalbrain, then ranks an empty library's op
 
   expect(row).toContain("| evaluation confined, invocation effectful |");
 });
+
+test.each([".config/engrenage.ts", ".config/engrenage.config.ts"])(
+  "says nothing of the place of a config held as %s",
+  async (file) => {
+    createProject({
+      [file]: "export default { agents: { preferred: [] } };\n",
+      "package.json": '{\n  "name": "project",\n  "type": "module"\n}\n',
+    });
+
+    await run("init", "--yes");
+
+    expect(printed().join("\n")).not.toContain("is accepted where it is");
+  },
+);
 
 test("does not generate agent setup without selected agents", async () => {
   const project = createProject({

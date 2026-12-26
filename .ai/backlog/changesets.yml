@@ -55,3 +55,14 @@ entries:
     leads:
       - "Seen on interscript going from 0.33.1 to 0.34.1, 2026-12-26: nothing of the corrected 0.33.0 notes was printed"
     created: 2026-12-26T18:22:19Z
+  - id: BL-268eaa
+    title: An optional move a release offers reaches no project upgrading
+    sites:
+      - src/tools/changesets/migrations
+    why: engrenage migrations prints Migrate notes, for required actions alone; the .config places of the engrenage and lefthook files, 0.32.0 on, were announced in changelog lines only
+    want: Upgrading projects learn of an optional move once, without a warning or a duty to apply it
+    leads:
+      - extendo went from 0.30.1 to 0.33.1 keeping its root config, which nexus then copied, 2026-12-26
+    related:
+      - BL-2f42e9
+    created: 2026-12-26T22:58:00Z
