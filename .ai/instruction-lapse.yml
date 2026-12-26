@@ -104,6 +104,8 @@ taps:
   - {id: IL-8c3e47, at: 2026-12-26T00:24:17Z, note: unbounded command output}
   - {id: IL-cd368b, at: 2026-12-26T00:57:57Z, note: whole files read in batches}
   - {id: IL-cd368b, at: 2026-12-26T01:16:09Z, note: "worker on 1418-1417 read the whole adapter, both prior reports and all issues before the first edit; the token warning came right after the first edit, so one of five landed"}
+  - {id: IL-b7ed25, at: 2026-12-26T01:33:19Z, note: issues read through gh}
+  - {id: IL-cd368b, at: 2026-12-26T01:40:31Z, note: "worker on 1419-1417 read the whole adapter in four batches before the first edit; one step of #1419 landed"}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

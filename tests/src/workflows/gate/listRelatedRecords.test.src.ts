@@ -6,6 +6,7 @@ import { stringify } from "yaml";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
 const backlog = stringify({
@@ -26,13 +27,29 @@ const backlog = stringify({
   ],
 });
 
-async function checkCommit(message: string, staged: Record<string, string>) {
+async function checkCommit(
+  message: string,
+  staged: Record<string, string>,
+  dependency = "@auaust/metalbrain",
+) {
   const project = createTemporaryProject({
-    "package.json": JSON.stringify({ type: "module", name: "project" }),
+    "package.json": JSON.stringify({
+      type: "module",
+      name: "project",
+      repository: "github:acme/project",
+      devDependencies: { [dependency]: "*" },
+    }),
+    ".gitignore": "node_modules\n",
+    ".config/metalbrain.mjs": "export default {}",
     "engrenage.config.ts": "export default { runtime: { node: 24 } };",
     "src/index.ts": "",
     ".ai/backlog/tools.yml": backlog,
   });
+
+  linkPackage(
+    "@auaust/metalbrain",
+    project.resolve("node_modules/@auaust/metalbrain"),
+  );
 
   execFileSync("git", ["init", "--quiet"], {
     cwd: project.root,
@@ -73,6 +90,20 @@ describe("runMessageGate related records", { timeout: binaryTimeout }, () => {
     ]);
 
     expect(warnings[0]?.output).not.toContain("BL-0b0b0b");
+  });
+
+  test("lists none without metalbrain's package", async () => {
+    expect(
+      await checkCommit(
+        "fix: loader cache keeps stale config after an edit\n",
+        { "src/other.ts": "export {};\n" },
+        "other",
+      ),
+    ).toEqual({
+      failures: [],
+      warnings: [],
+      rewritten: false,
+    });
   });
 
   test("gives no hint for a message sharing only stopwords with every entry", async () => {

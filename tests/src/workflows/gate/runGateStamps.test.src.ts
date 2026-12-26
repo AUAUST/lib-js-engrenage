@@ -10,7 +10,11 @@ import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 async function createPassedRepository() {
-  const { project } = await createGateRepository();
+  const { project } = await createGateRepository(undefined, [
+    "prettier",
+    "typescript",
+    "@auaust/metalbrain",
+  ]);
 
   project.write(
     "engrenage.config.ts",

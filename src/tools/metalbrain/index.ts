@@ -5,7 +5,7 @@ export {
 
 export { defineMetalbrainConfig } from "#tools/metalbrain/definer";
 
-export { loadMetalbrain } from "#tools/metalbrain/package";
+export { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 
 // @barrel setup
 export { createAgentRulesStep } from "#tools/metalbrain/setup/createAgentRulesStep.ts";

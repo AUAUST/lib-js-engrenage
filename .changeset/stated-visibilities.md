@@ -10,3 +10,4 @@
 - Add! commit gate refusal of messages disclosing a repository not stated public, in projects on `@auaust/metalbrain`
 - Remove! `metalbrain:rename` command, and sync's refusal of references it renamed
 - Remove! `metalbrain` program, `@auaust/metalbrain` alone providing it
+- Remove! commit gate hints on related backlog entries, and default refusal of `.ai/` drafts, handoffs and reports, in projects without `@auaust/metalbrain`

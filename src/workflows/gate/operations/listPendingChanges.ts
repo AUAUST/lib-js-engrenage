@@ -1,7 +1,7 @@
 import { findLast } from "@auaust/toolkit/array";
 
 import { listLocalFiles, listTreeChanges } from "#tools/git";
-import { loadMetalbrain } from "#tools/metalbrain";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
 import type { Directory, Globs } from "#types";
@@ -12,6 +12,10 @@ import type {
 } from "#workflows/gate/types";
 
 async function listAgentFiles(root: Directory): Promise<Globs> {
+  if (!(await declaresMetalbrain(root))) {
+    return [];
+  }
+
   const [
     { recordFiles },
     { handoffsDirectory, reportsDirectory },
@@ -32,9 +36,9 @@ async function listAgentFiles(root: Directory): Promise<Globs> {
 
 /**
  * The part of `changes` left to check on the worktree `identity` names, when
- * only agent records and working files, which no code reads, changed since the
- * last worktree run that passed on the same commit; `undefined` when every
- * change needs checking.
+ * only metalbrain's records and working files, which no code reads, changed
+ * since the last worktree run that passed on the same commit; `undefined` when
+ * every change needs checking.
  *
  * @throws {Error} When git fails.
  */

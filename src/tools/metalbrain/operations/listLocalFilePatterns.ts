@@ -2,21 +2,29 @@ import { deduplicate } from "@auaust/toolkit/array";
 
 import { resolveListOption } from "#foundation/options";
 import { readIgnorePatterns } from "#tools/git";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
-import type { Globs } from "#types";
+import type { Directory, Globs } from "#types";
+
+async function loadOwnFiles(root: Directory): Promise<Globs> {
+  if (!(await declaresMetalbrain(root))) {
+    return [];
+  }
+
+  const { ownLocalFiles } = await loadMetalbrain(root, "commands/constants");
+
+  return ownLocalFiles;
+}
 
 /**
  * The files `git.local.files` keeps local to a checkout, by default the ignored
- * ones and `own`, metalbrain's.
+ * ones and `own`, those of metalbrain's package when the project declares it.
  */
 export async function listLocalFilePatterns(
   config: LoadedConfig,
   own?: Globs,
 ): Promise<Globs> {
-  const {
-    ownLocalFiles,
-  } = await loadMetalbrain(config.context.root, "commands/constants");
+  const ownFiles = own ?? (await loadOwnFiles(config.context.root));
 
   const git = await config.resolve("git");
 
@@ -29,7 +37,7 @@ export async function listLocalFilePatterns(
   const patterns = resolveListOption(
     git.local.files,
     () => {
-      return deduplicate([...ignored, ...(own ?? ownLocalFiles)]);
+      return deduplicate([...ignored, ...ownFiles]);
     },
     "git.local.files",
     config.context.reporter,

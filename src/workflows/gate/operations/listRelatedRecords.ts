@@ -1,7 +1,7 @@
 import { renderDenseEntry } from "@auaust/extendo/reports";
 
 import { readStagedChanges, type CommitMessage } from "#tools/git";
-import { loadMetalbrain } from "#tools/metalbrain";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
 import { commitSimilarityThreshold } from "#workflows/gate/constants";
 import type { LoadedConfig } from "#project/config";
 
@@ -15,11 +15,11 @@ function createDebtPattern(debtMarker: string) {
 }
 
 /**
- * The lines printing, as `formatRecordTree` makes their tree, the backlog
- * entries a commit may relate to, as `findSimilarRecords` finds them at
- * `commitSimilarityThreshold` from `message`'s subject and each debt marker
- * statement the staged changes add, or from the files they touch; none when
- * no entry relates.
+ * The lines printing, as a `formatRecordTree` tree, the backlog entries a commit
+ * may relate to, as `findSimilarRecords` finds them at `commitSimilarityThreshold`
+ * from `message`'s subject and each debt marker statement the staged changes
+ * add, or from the files they touch; none when none relates or metalbrain
+ * is undeclared.
  *
  * @throws {Error} When git fails, or as `findSimilarRecords` throws.
  */
@@ -28,6 +28,10 @@ export async function listRelatedRecords(
   { subject }: CommitMessage,
 ): Promise<string[]> {
   const { root, filesystem } = config.context;
+
+  if (!(await declaresMetalbrain(root))) {
+    return [];
+  }
 
   const [
     { backlog },

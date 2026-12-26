@@ -9,7 +9,11 @@ import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 describe("runGate", { timeout: binaryTimeout }, () => {
   test("rejects local additions and modifications, but accepts deletions", async () => {
-    const { project, git, commit } = await createGateRepository();
+    const { project, git, commit } = await createGateRepository(undefined, [
+      "prettier",
+      "typescript",
+      "@auaust/metalbrain",
+    ]);
 
     project.write(".ai/issues/1.md", "draft\n");
     project.write(".ai/reports/1.md", "report\n");
@@ -61,7 +65,11 @@ describe("runGate", { timeout: binaryTimeout }, () => {
   });
 
   test("allows an excluded draft and replaces gitignore defaults with an array", async () => {
-    const { project, git } = await createGateRepository();
+    const { project, git } = await createGateRepository(undefined, [
+      "prettier",
+      "typescript",
+      "@auaust/metalbrain",
+    ]);
 
     project.write(
       "engrenage.config.ts",
