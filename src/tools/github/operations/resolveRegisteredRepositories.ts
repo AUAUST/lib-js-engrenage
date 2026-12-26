@@ -24,7 +24,7 @@ export async function resolveRegisteredRepositories({
   root: Directory;
   name: PackageName | undefined;
   dependencies: PackageNames | undefined;
-  configured: Readonly<Record<string, string | false>>;
+  configured: Readonly<Record<string, false | { readonly repository: string }>>;
 }): Promise<ReadonlyMap<string, string>> {
   const repositories = new Map<string, string>();
 
@@ -59,11 +59,11 @@ export async function resolveRegisteredRepositories({
     }
   }
 
-  for (const [short, repository] of entries(configured)) {
-    if (repository === false) {
+  for (const [short, stated] of entries(configured)) {
+    if (stated === false) {
       repositories.delete(short);
     } else {
-      repositories.set(short, repository);
+      repositories.set(short, stated.repository);
     }
   }
 

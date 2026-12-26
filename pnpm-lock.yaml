@@ -264,8 +264,8 @@ importers:
         specifier: link:.
         version: 'link:'
       '@auaust/metalbrain':
-        specifier: ^0.1.0
-        version: 0.1.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^0.2.0
+        version: 0.2.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
       '@auaust/toolkit':
         specifier: ^0.10.1
         version: 0.10.1
@@ -438,8 +438,8 @@ packages:
     resolution: {integrity: sha512-xGvZTsTNdKVOHB8ppAmKJhg2UZ/W9Bh/L5NWoabaZYrZ5oSVrRBwk2aqYHyvogh8bcVH9q8UOe+gf9Oyz4uL1g==}
     engines: {node: '>=24'}
 
-  '@auaust/metalbrain@0.1.0':
-    resolution: {integrity: sha512-HcsEuTkV+u3Y0Fnxqq+ELHGlxQoNfDIFx80vLI+79Mp3/qhjpEGGCNwjtFGwkePl30EyCwTO/SBGmM9TqFJvaw==}
+  '@auaust/metalbrain@0.2.0':
+    resolution: {integrity: sha512-+9DypdvXLbWkIeBussCHTfPYv8BvkwQAU3lkgLknYj2ZSl4HeKsfsEzqs9kbTz5ZMnKgE0h4JrTqr89pT1UHGQ==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -3279,7 +3279,7 @@ snapshots:
       leven: 4.1.0
       std-env: 4.3.0
 
-  '@auaust/metalbrain@0.1.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
+  '@auaust/metalbrain@0.2.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@auaust/extendo': 0.2.1
       '@standard-schema/spec': 1.1.0

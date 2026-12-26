@@ -499,7 +499,7 @@ test("a stop records the same issue whichever form its brief used", async () => 
 
   const project = createTemporaryProject({
     "package.json": '{"type":"module","repository":"github:acme/tool"}',
-    ".config/metalbrain.mjs": 'export default { github: { repository: "acme/tool", repositories: { tool: "acme/tool" } } };',
+    ".config/metalbrain.mjs": 'export default { github: { repository: "acme/tool", repositories: { tool: { repository: "acme/tool", visibility: "public" } } } };',
     ...Object.fromEntries(
       forms.map((form, index) => {
         const brief = {

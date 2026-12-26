@@ -171,7 +171,7 @@ async function createProject() {
       name: "@auaust/app",
       type: "module",
     }),
-    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", repositories: { toolkit: "AUAUST/lib-js-toolkit" } } };',
+    ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", repositories: { toolkit: { repository: "AUAUST/lib-js-toolkit", visibility: "public" } } } };',
   });
 
   return { root: project.root, source: await loadOwnSource(project.root) };

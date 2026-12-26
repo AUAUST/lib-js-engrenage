@@ -15,13 +15,17 @@ export interface GithubInput {
    */
   testShards?: (number | undefined)
   /**
-   * Repositories reached by short name, as `owner/repo` or a GitHub URL; `false` drops one.
+   * Repositories reached by short name, each as `{ repository, visibility }`: `owner/repo` or a GitHub URL, and `private` or `public`; `false` drops one.
    * Adds to or replaces the current package and its installed same-scope dependencies, each registered under its unscoped name.
+   * Metalbrain learns only those stated here, the current one's visibility included.
    * Every `--repo` option accepts a short name.
    * @default none
    */
   repositories?: ({
-    [k: string]: (string | false)
+    [k: string]: (false | {
+      repository: string
+      visibility: ("private" | "public")
+    })
   } | undefined)
   /**
    * Labels of the current repository, by name: a description, or `{ description, color }`. `metalbrain github labels sync` applies them.

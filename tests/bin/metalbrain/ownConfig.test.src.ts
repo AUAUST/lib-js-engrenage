@@ -117,7 +117,7 @@ test("a project named by its directory reports where asked", async () => {
 test("states planning's instructions, repositories and sheet from its options", async () => {
   const on = await createHost().loadProject(
     createOwnProject(
-      '{ preferred: ["claude"], github: { planning: true, repository: "acme/site", repositories: { tools: "acme/tools" } } }',
+      '{ preferred: ["claude"], github: { planning: true, repository: "acme/site", repositories: { tools: { repository: "acme/tools", visibility: "public" } } } }',
     ).root,
   );
 

@@ -144,7 +144,7 @@ describe("runMessageGate", () => {
         name: "project",
         repository: "o/r",
       }),
-      "engrenage.config.ts": 'export default { runtime: { node: 24 }, github: { repositories: { tool: "https://github.com/acme/tool" } } };',
+      "engrenage.config.ts": 'export default { runtime: { node: 24 }, github: { repositories: { tool: { repository: "https://github.com/acme/tool", visibility: "public" } } } };',
       "COMMIT_EDITMSG": "Fix thing\n\nfixes node.16\ncloses O/R#1 tool.2\n",
     });
 

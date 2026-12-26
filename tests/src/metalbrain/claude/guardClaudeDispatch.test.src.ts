@@ -305,7 +305,7 @@ test("passes the checkouts the project links with the local one", async () => {
   const linked = createCheckout("acme/tool");
 
   const project = installed(
-    'repositories: { tool: "acme/tool" }',
+    'repositories: { tool: { repository: "acme/tool", visibility: "public" } }',
     `{ listLinkedCheckouts: async () => (${JSON.stringify({
       tool: { directory: linked.root },
     })}) }`,
@@ -331,7 +331,9 @@ test("passes the checkouts the project links with the local one", async () => {
 });
 
 test("checks each form of an issue the brief names", async () => {
-  const project = installed('repositories: { tool: "acme/tool" }');
+  const project = installed(
+    'repositories: { tool: { repository: "acme/tool", visibility: "public" } }',
+  );
 
   await expect(
     guard(

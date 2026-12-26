@@ -435,7 +435,10 @@ describe("checkIssues", () => {
       ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
           repository: "AUAUST/app",
-          repositories: { kit: "auaust/kit", other: "acme/other" },
+          repositories: {
+            kit: { repository: "auaust/kit", visibility: "public" },
+            other: { repository: "acme/other", visibility: "public" },
+          },
         },
       })};`,
       ".ai/issues/new-x.draft.md": first.replace(
@@ -896,7 +899,9 @@ describe("without a current repository", () => {
       "package.json": JSON.stringify({ name: "@auaust/app", type: "module" }),
       ".config/metalbrain.mjs": `export default ${JSON.stringify({
         github: {
-          repositories: { toolkit: "AUAUST/toolkit" },
+          repositories: {
+            toolkit: { repository: "AUAUST/toolkit", visibility: "public" },
+          },
         },
       })};`,
       ".config/metalbrain/github.json": JSON.stringify({

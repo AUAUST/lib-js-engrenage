@@ -101,6 +101,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-25T01:42:03Z, note: reading issues with gh}
   - {id: IL-0bf027, at: 2026-12-25T06:13:29Z, note: running a script without checking it is one's own}
   - {id: IL-8c3e47, at: 2026-12-25T23:06:28Z, note: unbounded command output}
+  - {id: IL-8c3e47, at: 2026-12-26T00:24:17Z, note: unbounded command output}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

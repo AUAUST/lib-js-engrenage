@@ -1,0 +1,9 @@
+---
+"@auaust/engrenage": minor
+---
+
+- Change! `github.repositories` to state each repository's visibility, metalbrain receiving only those stated
+  Migrate:
+  1. Write each entry as `{ repository: "<owner>/<repo>", visibility: "private" | "public" }`.
+  2. Add the current repository and each same-scope dependency agents reference.
+  3. Upgrade `@auaust/metalbrain` to `^0.2.0` in the same install.

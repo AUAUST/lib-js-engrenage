@@ -539,7 +539,7 @@ afterEach(() => {
 });
 
 function renderConfig(name = "app", host = "{}") {
-  return `export default { github: { repository: "AUAUST/${name}", repositories: { app: "AUAUST/app", toolkit: "AUAUST/toolkit" } }, host: ${host} };`;
+  return `export default { github: { repository: "AUAUST/${name}", repositories: { app: { repository: "AUAUST/app", visibility: "public" }, toolkit: { repository: "AUAUST/toolkit", visibility: "public" } } }, host: ${host} };`;
 }
 
 function createProject(files: Record<string, string> = {}) {
@@ -2198,7 +2198,7 @@ describe("cached copies after writes", () => {
 describe("metalbrain planning issue publish", () => {
   test("exits 0 once every draft published, its drafts named in any reference form", async () => {
     const root = createProject({
-      ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", planning: true, repositories: { toolkit: "AUAUST/toolkit" } } };',
+      ".config/metalbrain.mjs": 'export default { github: { repository: "AUAUST/app", planning: true, repositories: { toolkit: { repository: "AUAUST/toolkit", visibility: "public" } } } };',
     });
 
     await claimPlanWithExtra(root);

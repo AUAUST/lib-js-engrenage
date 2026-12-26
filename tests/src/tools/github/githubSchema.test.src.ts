@@ -31,7 +31,7 @@ describe("github.repositories", () => {
   test("reads full names and URLs, and drops any name", async () => {
     await expect(
       resolveRepositories(
-        '{ tool: "https://github.com/acme/tool", own: "jane_acme/own", "lib.js": false }',
+        '{ tool: { repository: "https://github.com/acme/tool", visibility: "public" }, own: { repository: "jane_acme/own", visibility: "private" }, "lib.js": false }',
       ),
     ).resolves.toEqual(
       new Map([
@@ -43,13 +43,21 @@ describe("github.repositories", () => {
 
   test("refuses a short name no reference can hold, saying why", async () => {
     await expect(
-      resolveRepositories('{ "lib.js": "acme/lib" }'),
+      resolveRepositories(
+        '{ "lib.js": { repository: "acme/lib", visibility: "public" } }',
+      ),
     ).rejects.toThrow("Short name `lib.js` cannot be read in a reference");
   });
 
-  test("refuses what names no repository", async () => {
-    await expect(resolveRepositories('{ tool: "acme" }')).rejects.toThrow(
-      "repositories",
+  test("refuses what names no repository or states no visibility", async () => {
+    await expect(
+      resolveRepositories(
+        '{ tool: { repository: "acme", visibility: "public" } }',
+      ),
+    ).rejects.toThrow("repositories");
+
+    await expect(resolveRepositories('{ tool: "acme/tool" }')).rejects.toThrow(
+      "visibility",
     );
   });
 
@@ -77,7 +85,10 @@ describe("github.repositories", () => {
     ]);
 
     expect([
-      ...(await resolveRepositories('{ lib: false, extra: "o/r" }', files)),
+      ...(await resolveRepositories(
+        '{ lib: false, extra: { repository: "o/r", visibility: "public" } }',
+        files,
+      )),
     ]).toEqual([
       ["app", "scope/app"],
       ["extra", "o/r"],

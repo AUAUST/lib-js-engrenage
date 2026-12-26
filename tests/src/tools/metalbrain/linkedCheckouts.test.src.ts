@@ -11,7 +11,7 @@ test("counts the checkouts engrenage links for issues", async () => {
 
   const project = createTemporaryProject({
     "package.json": '{"type":"module","repository":"github:acme/consumer"}',
-    "engrenage.config.ts": 'export default { github: { repositories: { tool: "acme/tool" } } };',
+    "engrenage.config.ts": 'export default { github: { repositories: { tool: { repository: "acme/tool", visibility: "public" } } } };',
     ".config/engrenage/links.json": JSON.stringify({
       tool: {
         package: "tool",

@@ -102,7 +102,9 @@ async function createRegistry(github: Readonly<Record<string, unknown>> = {}) {
     ".config/metalbrain.mjs": `export default ${JSON.stringify({
       github: {
         repository: "o/b",
-        repositories: { a: "o/a" },
+        repositories: {
+          a: { repository: "o/a", visibility: "public" },
+        },
         ...github,
       },
     })};`,

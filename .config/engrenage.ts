@@ -90,10 +90,30 @@ export default defineConfig({
   github: {
     testShards: 4,
     repositories: {
-      "extendo": "AUAUST/lib-js-extendo",
-      "metalbrain": "AUAUST/lib-js-metalbrain",
-      "interscript": "AUAUST/clients-intscr-shopify",
-      "admin-bureau": "AUAUST/tools-admin-bureau",
+      "engrenage": {
+        repository: "AUAUST/lib-js-engrenage",
+        visibility: "public",
+      },
+      "toolkit": {
+        repository: "AUAUST/lib-js-toolkit",
+        visibility: "public",
+      },
+      "extendo": {
+        repository: "AUAUST/lib-js-extendo",
+        visibility: "public",
+      },
+      "metalbrain": {
+        repository: "AUAUST/lib-js-metalbrain",
+        visibility: "public",
+      },
+      "interscript": {
+        repository: "AUAUST/clients-intscr-shopify",
+        visibility: "private",
+      },
+      "admin-bureau": {
+        repository: "AUAUST/tools-admin-bureau",
+        visibility: "private",
+      },
     },
   },
   agents: {

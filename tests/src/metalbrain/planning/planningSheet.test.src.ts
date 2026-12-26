@@ -87,7 +87,12 @@ async function createProject({
       github: {
         repository: "AUAUST/app",
         planning: true,
-        repositories: { toolkit: "AUAUST/lib-js-toolkit" },
+        repositories: {
+          toolkit: {
+            repository: "AUAUST/lib-js-toolkit",
+            visibility: "public",
+          },
+        },
         ...github,
       },
     })};`,
