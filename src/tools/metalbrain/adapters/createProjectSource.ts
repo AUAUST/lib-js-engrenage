@@ -1,13 +1,42 @@
 import { cache } from "@auaust/toolkit/function";
 
+import {
+  checkClaudeSettings,
+  claudeFrontmatter,
+  dispatchClaudeAgent,
+  listClaudeFiles,
+} from "#metalbrain/claude";
+import { claudeRuntime } from "#metalbrain/claude/constants";
+import { ownFeatures, planningFeature } from "#metalbrain/commands/constants";
+import { generatePlanningSheetRules } from "#metalbrain/planning";
+import { planningSheetRule } from "#metalbrain/planning/constants";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 import { syncCommand } from "#tools/metalbrain/constants";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { ProjectSource } from "#metalbrain/commands";
+import type { AgentRuntime } from "#metalbrain/runtimes";
 import type { LoadedConfig } from "#project/config";
+
+const claudeAgentRuntime: AgentRuntime = {
+  ...claudeRuntime,
+  frontmatter: { load: () => Promise.resolve(claudeFrontmatter) },
+  files: { load: () => Promise.resolve(listClaudeFiles) },
+  settings: { load: () => Promise.resolve(checkClaudeSettings) },
+  dispatcher: { load: () => Promise.resolve(dispatchClaudeAgent) },
+};
 
 function buildSource(config: LoadedConfig): ProjectSource {
   const { root, filesystem, reporter } = config.context;
+
+  const host = createHostFunctions(() => Promise.resolve(config), {
+    except: ownFeatures,
+  });
+
+  async function isPlanning() {
+    const { planning } = await config.resolve("github");
+
+    return planning;
+  }
 
   return {
     root,
@@ -88,9 +117,35 @@ function buildSource(config: LoadedConfig): ProjectSource {
         config,
       );
 
-      return contributions.map(({ entry }) => entry);
+      return [claudeAgentRuntime, ...contributions.map(({ entry }) => entry)];
     },
-    host: createHostFunctions(() => Promise.resolve(config)),
+    host: {
+      ...host,
+      async listFeatures() {
+        const planning = await isPlanning();
+
+        return [
+          ...(await host.listFeatures()),
+          ...ownFeatures.filter((name) => {
+            return planning || name !== planningFeature;
+          }),
+        ];
+      },
+      async listRuleGenerators() {
+        const generators = await host.listRuleGenerators();
+
+        return (await isPlanning())
+          ? [
+              ...generators,
+              {
+                name: planningSheetRule,
+                package: resolveMetalbrainPackage().name,
+                generate: generatePlanningSheetRules,
+              },
+            ]
+          : generators;
+      },
+    },
   };
 }
 

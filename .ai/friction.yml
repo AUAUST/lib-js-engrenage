@@ -349,6 +349,7 @@ taps:
   - {id: FR-ba6cf1, at: 2026-12-26T00:37:10Z, note: metalbrain arguments in shell variables}
   - {id: FR-fdc8ce, at: 2026-12-26T00:46:28Z, note: zsh expanding a bare ===== separator}
   - {id: FR-5847b4, at: 2026-12-26T01:01:30Z, note: zsh = expansion in separators}
+  - {id: FR-b8db5e, at: 2026-12-26T02:05:19Z, note: gate tests timing out at 5 s under load}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2755,3 +2756,8 @@ entries:
     tried: piping a PreToolUse payload to `metalbrain hook claude`
     stopped: refused without `cwd`; added `cwd` and the common fields
     created: 2026-12-25T23:02:51Z
+  - id: FR-71e24f
+    subject: builtins barrel listing an extension just added or deleted
+    tried: sync after adding, then deleting, an extension module
+    stopped: "sync loads the barrel before regenerating it: an added one took a second sync, a deleted one blocked sync and agent hooks until the barrel was restored from git"
+    created: 2026-12-26T02:05:09Z

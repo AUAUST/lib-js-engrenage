@@ -51,6 +51,7 @@ export { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
 export { loadContributions } from "#tools/metalbrain/operations/loadContributions.ts";
 export { loadGithubOptions } from "#tools/metalbrain/operations/loadGithubOptions.ts";
 export { loadInstructionFormatter } from "#tools/metalbrain/operations/loadInstructionFormatter.ts";
+export { locateGeneratedRules } from "#tools/metalbrain/operations/locateGeneratedRules.ts";
 export { locateOwnExport } from "#tools/metalbrain/operations/locateOwnExport.ts";
 export { refuseMovedOptions } from "#tools/metalbrain/operations/refuseMovedOptions.ts";
 export { reportSyncedAgentFiles } from "#tools/metalbrain/operations/reportSyncedAgentFiles.ts";

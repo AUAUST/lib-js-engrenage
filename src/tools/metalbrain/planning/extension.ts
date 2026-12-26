@@ -1,12 +1,7 @@
-import {
-  planningInstructions,
-  planningSheetRule,
-} from "#tools/metalbrain/planning/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the GitHub snapshot, generates the planning sheet rule and contributes
- * planning's instructions while `github.planning` is `true`.
+ * Owns the GitHub snapshot while `github.planning` is `true`.
  */
 export default {
   name: "@auaust/metalbrain/planning",
@@ -28,20 +23,5 @@ export default {
         },
       },
     },
-  },
-  contributes: {
-    "agents.instructions": planningInstructions,
-    "agents.rules": [
-      {
-        name: planningSheetRule,
-        async load() {
-          const {
-            loadPlanningSheetRules,
-          } = await import("#tools/metalbrain/planning/operations/loadPlanningSheetRules.ts");
-
-          return loadPlanningSheetRules;
-        },
-      },
-    ],
   },
 } satisfies Extension;

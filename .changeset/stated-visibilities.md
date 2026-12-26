@@ -11,3 +11,5 @@
 - Remove! `metalbrain:rename` command, and sync's refusal of references it renamed
 - Remove! `metalbrain` program, `@auaust/metalbrain` alone providing it
 - Remove! commit gate hints on related backlog entries, and default refusal of `.ai/` drafts, handoffs and reports, in projects without `@auaust/metalbrain`
+- Remove! `agents.runtimes` entry of `@auaust/metalbrain/claude`, and `agents.instructions` and `agents.rules` ones of `@auaust/metalbrain/planning`, metalbrain registering its own
+  Migrate: remove from `extensions` each choice naming one.

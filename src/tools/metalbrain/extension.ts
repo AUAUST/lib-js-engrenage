@@ -6,7 +6,6 @@ import {
   engrenageInstructions,
   instructionEntry,
   recordFiles,
-  rulesDirectory,
   statsDirectory,
   wordCapsFile,
 } from "#tools/metalbrain/constants";
@@ -122,29 +121,11 @@ export default {
         title: "Agent rules",
         generated: true,
         async locate(config): Promise<FileLocation | undefined> {
-          const { preferred } = await config.resolve("agents");
+          const {
+            locateGeneratedRules,
+          } = await import("#tools/metalbrain/operations/locateGeneratedRules.ts");
 
-          if ((preferred?.length ?? 0) === 0) {
-            return;
-          }
-
-          const rules = await config.context.registry.contributions(
-            "agents.rules",
-            config,
-          );
-
-          if (rules.length === 0) {
-            return;
-          }
-
-          return {
-            globs: rules.flatMap(({ entry }) => {
-              return [
-                `${rulesDirectory}/${entry.name}.md`,
-                `${rulesDirectory}/${entry.name}/**/*.md`,
-              ];
-            }),
-          };
+          return locateGeneratedRules(config);
         },
       },
     },

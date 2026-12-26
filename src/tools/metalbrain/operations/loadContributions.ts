@@ -3,6 +3,7 @@ import {
   listContributingPackages,
   type ContributedInstruction,
 } from "#metalbrain/instructions";
+import { planningInstructions } from "#metalbrain/planning/constants";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { ContributingPackage } from "#metalbrain/facts";
@@ -19,16 +20,29 @@ export async function loadContributions(config: LoadedConfig): Promise<{
   readonly packages: readonly ContributingPackage[];
   readonly instructions: readonly ContributedInstruction[];
 }> {
-  const [active, instructions] = await Promise.all([
+  const { root } = resolveMetalbrainPackage();
+
+  const [active, instructions, { planning }] = await Promise.all([
     listActiveExtensions(config),
     listContributedInstructions(config.context.registry, {
       scope: config,
-      ownRoot: resolveMetalbrainPackage().root,
+      ownRoot: root,
     }),
+    config.resolve("github"),
   ]);
 
   return {
     packages: listContributingPackages(active),
-    instructions,
+    instructions: [
+      ...instructions,
+      ...planningInstructions.map((entry) => {
+        return {
+          entry,
+          origin: root,
+          active: planning,
+          standing: true,
+        };
+      }),
+    ],
   };
 }

@@ -1,15 +1,12 @@
 import {
   claudeFile,
-  claudeRuntime,
   claudeSettingsFile,
   claudeTarget,
 } from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Registers the `claude` agent runtime with its frontmatter, the files it loads
- * and its headless dispatcher, owns `CLAUDE.md` and `.claude/settings.json`, and
- * syncs Claude's settings.
+ * Owns `CLAUDE.md` and `.claude/settings.json`, and syncs Claude's settings.
  */
 export default {
   name: "@auaust/metalbrain/claude",
@@ -30,47 +27,6 @@ export default {
     },
   },
   contributes: {
-    "agents.runtimes": [
-      {
-        ...claudeRuntime,
-        frontmatter: {
-          async load() {
-            const {
-              claudeParts,
-            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
-
-            return claudeParts.frontmatter;
-          },
-        },
-        files: {
-          async load() {
-            const {
-              claudeParts,
-            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
-
-            return claudeParts.files;
-          },
-        },
-        settings: {
-          async load() {
-            const {
-              claudeParts,
-            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
-
-            return claudeParts.settings;
-          },
-        },
-        dispatcher: {
-          async load() {
-            const {
-              claudeParts,
-            } = await import("#tools/metalbrain/claude/adapters/claudeParts.ts");
-
-            return claudeParts.dispatcher;
-          },
-        },
-      },
-    ],
     "sync.targets": [
       {
         name: claudeTarget,
@@ -89,11 +45,3 @@ export default {
     ],
   },
 } satisfies Extension;
-
-declare global {
-  namespace Metalbrain {
-    interface AgentRuntimes {
-      claude: true;
-    }
-  }
-}

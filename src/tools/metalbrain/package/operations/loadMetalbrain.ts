@@ -78,6 +78,9 @@ const copies = {
 
     return { issueDraftsDirectory, locateGithubSnapshot };
   },
+  "planning/constants": () => {
+    return import("#metalbrain/planning/constants");
+  },
   async "records"() {
     const {
       findSimilarRecords,

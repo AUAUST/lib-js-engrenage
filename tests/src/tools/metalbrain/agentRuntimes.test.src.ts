@@ -28,11 +28,6 @@ describe("agents.preferred", () => {
         agents: {
           preferred: ["claude"],
         },
-        extensions: {
-          "@auaust/metalbrain/claude": {
-            "agents.runtimes": { claude: false },
-          },
-        },
       },
       configFile: undefined,
     });

@@ -107,40 +107,6 @@ describe("GitHub planning activation", () => {
     ).toEqual(off);
   });
 
-  test("leaves out a skill the project refuses, with the agent sharing its body", async () => {
-    const described = await describePlanning(
-      createConfig({
-        planning: true,
-        extensions: [
-          {
-            "@auaust/metalbrain/planning": {
-              "agents.instructions": { "skill/planning": false },
-            },
-          },
-        ],
-      }),
-    );
-
-    expect(described).toEqual({
-      ...on,
-      skills: ["merging", "walking"],
-      agents: ["consultant", "merger"],
-    });
-  });
-
-  test("leaves out the planning sheet's rule the project refuses, keeping planning's instructions", async () => {
-    const config = createConfig({
-      planning: true,
-      extensions: [
-        {
-          "@auaust/metalbrain/planning": { "agents.rules": false },
-        },
-      ],
-    });
-
-    expect(await describePlanning(config)).toEqual({ ...on, sheet: false });
-  });
-
   test("follows github.planning over the repository", async () => {
     expect(await describePlanning(createConfig({ planning: true }))).toEqual(
       on,
