@@ -74,3 +74,12 @@ entries:
       - "rolldown 1.3.2 build: dist build-*.mjs facade exported only checkBuildSources yet side-imported the chunk importing tsdown; source: dist inspection"
       - "chunkOptimization false and lazyBarrel true left the facade unchanged; source: rebuilds"
     created: 2026-12-06T18:49:28Z
+  - id: BL-3a05b3
+    title: Environments holding no package entry count in the single-runtime check
+    sites:
+      - src/project/environments/operations/resolveEntriesRuntime.ts
+    why: A browser environment built apart fails the Node build of the package
+    want: Only environments holding an entry count
+    leads:
+      - Adding browser/ to src.dirs of a Vite plugin with a browser layer fails its build, though no entry is there (overlap analysis, 2026-12-26)
+    created: 2026-12-26T21:13:46Z

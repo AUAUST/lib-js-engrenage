@@ -17,6 +17,8 @@ agents:
     - BL-5882b5
     - BL-a2857c
     - BL-e2ac03
+    - BL-a62742
+    - BL-85138b
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -44,6 +46,7 @@ cli:
     - BL-f9b533
     - BL-97905e
     - BL-7578a5
+    - BL-988c9a
 coding-style:
   purpose: Local coding conventions and linting.
   entries:
@@ -119,6 +122,7 @@ eslint-conventions:
     - BL-cf6042
     - BL-8ca551
     - BL-821607
+    - BL-65c0f6
 eslint-import-context:
   purpose: Upstream eslint-import-context dependency and type issues.
   entries:
@@ -241,8 +245,9 @@ machinery:
 nexus:
   purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
   entries:
-    - BL-c4f9e2
     - BL-46acdf
+    - BL-23985a
+    - BL-98b3c9
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:
@@ -436,6 +441,7 @@ tsdown:
     - BL-461b06
     - BL-fc9ce7
     - BL-90a72b
+    - BL-3a05b3
 typescript-eslint:
   purpose: Upstream typescript-eslint parser and project service behavior
   entries:

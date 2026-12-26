@@ -233,3 +233,10 @@ entries:
     why: batiment/typescript may take only types from eslint
     want: A listed import can be limited to type imports
     created: 2026-12-23T18:59:28Z
+  - id: BL-65c0f6
+    title: A source folder outside src.dirs gets no lint, silently
+    why: Files typechecked by an environment look checked while ESLint resolves no configuration for them
+    want: Such files are linted, or their absence from lint is reported
+    leads:
+      - browser/ of a Vite plugin with a browser layer resolves no ESLint configuration (overlap analysis, 2026-12-26)
+    created: 2026-12-26T21:13:44Z

@@ -34,3 +34,23 @@ entries:
     facts:
       - "findShellTrap compares the subcommand to eslint:fix alone, while bin/engrenage/builtins.ts aliases it lint:fix; source: code at aeeb5bbb8"
     created: 2026-12-24T05:12:08Z
+  - id: BL-a62742
+    title: Engrenage names the metalbrain skills reading its rules, so renaming one takes an engrenage release
+    sites:
+      - src/tools/metalbrain/constants.ts
+      - src/project/structure/constants.ts
+    why: Engrenage knows what a rule is about, not which skills need it
+    want: Engrenage states whom a rule concerns, in terms metalbrain publishes, and names no skill
+    facts:
+      - Metalbrain 0.3.0 renaming merging to reviewing changed both constants (db5573ade)
+      - Ten reader names are stated across the two files (db5573ade)
+    created: 2026-12-26T21:22:45Z
+  - id: BL-85138b
+    title: Engrenage restates the shape of instruction entries metalbrain defines
+    sites:
+      - src/tools/metalbrain/constants.ts
+    why: A key metalbrain adds or changes needs the same change in engrenage
+    want: Metalbrain alone validates its entries; engrenage passes them on
+    facts:
+      - instructionEntry lists kinds, names and readings as its own loose schema (src/tools/metalbrain/constants.ts, 2026-12-26)
+    created: 2026-12-26T21:39:43Z

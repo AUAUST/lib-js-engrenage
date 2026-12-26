@@ -1,15 +1,5 @@
 purpose: "The planned @auaust/nexus library: interop contracts AUAUST tools share, such as languages, their extensions and comment syntax, and the toolkit creating lint and format conventions; it defines them once and never lints, formats, orchestrates or models architecture."
 entries:
-  - id: BL-c4f9e2
-    title: Nexus holds the extension registry alone, options and config loading living elsewhere
-    sites:
-      - src/nexus/.namespace.json
-    why: Every configurable tool uses options, config loading, extensions and contributions together
-    want: Nexus makes a tool configurable and extensible, and holds nothing about files, languages or lint
-    facts:
-      - src/nexus holds cli, extensions, reports and scenarios domains (src/nexus, 2026-12-09)
-      - "src/nexus/.namespace.json marks it debt: hosted outside engrenage's Compass pending a split"
-    created: 2026-12-09T16:08:58Z
   - id: BL-46acdf
     title: No library owns named actions with a validated input, which two projects build apart
     want: "One contract: name, input and output schemas, context, progress, cancellation; transports and interfaces adapt it"
@@ -18,3 +8,22 @@ entries:
       - Interscript runs intents through src/foundation/intent in Node scripts, Shopify admin and the storefront (its imports, 2026-12-22)
       - admin-bureau validates operations by name over IPC in src/bridge, listing each by hand in its client (createBridgeClient, 2026-12-22)
     created: 2026-12-22T19:11:02Z
+  - id: BL-23985a
+    title: Refreshing a config keeps the old content of modules it imports
+    sites:
+      - src/foundation/config/operations/importConfigFile.ts
+    why: A tool in a long-lived process serves stale options while the loader promises edits take effect
+    want: The promise and the behavior agree
+    facts:
+      - Editing only an imported module between two loads returns its former value (run on importConfigFile, 2026-12-26)
+    created: 2026-12-26T21:13:40Z
+  - id: BL-98b3c9
+    title: Two installed copies of the options code drop a nested default silently
+    sites:
+      - src/foundation/options/constants.ts
+      - src/foundation/options/utils/markLayered.ts
+    why: The marker of layered objects is a plain Symbol, unknown to the other copy
+    want: Declarations and readers of different copies give one result
+    facts:
+      - The reader of engrenage on the declareObject of metalbrain loses a default that one copy keeps (run, 2026-12-26)
+    created: 2026-12-26T21:13:42Z

@@ -72,3 +72,14 @@ entries:
     why: Extendo 0.2.0 prints a subject and a detail as fields of their own, JSON included, and shows running progress in place
     want: The gate shows its wait and steps as progress
     created: 2026-12-23T17:43:34Z
+  - id: BL-988c9a
+    title: Project scripts wait for an engrenage release to use a new extendo
+    sites:
+      - src/tools/extendo/operations/scriptsSource.ts
+    why: Scripts run on the extendo engrenage carries, by design, and nothing tells the project which one that is
+    want: An engrenage release follows each extendo minor soon
+    facts:
+      - Extendo 0.2.0 was tagged 2026-12-23 18:07; engrenage 0.32.0, first carrying it, 2026-12-24 17:59 (tags of both)
+    leads:
+      - The warning on a mismatch belongs to extendo, whose backlog holds it (analysis, 2026-12-26)
+    created: 2026-12-26T21:39:41Z

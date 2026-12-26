@@ -357,6 +357,9 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-26T06:37:15Z, note: dash separators used after the refusal}
   - {id: FR-612371, at: 2026-12-26T06:49:09Z, note: removing a module its barrel lists}
   - {id: FR-4c68c6, at: 2026-12-26T17:17:32Z}
+  - {id: FR-35e21a, at: 2026-12-26T21:03:51Z, note: unquoted grep --include glob in zsh}
+  - {id: FR-35e21a, at: 2026-12-26T21:13:58Z, note: unquoted grep --include glob in zsh}
+  - {id: FR-db4b55, at: 2026-12-26T21:40:15Z, note: shell function around metalbrain text arguments}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2793,3 +2796,28 @@ entries:
     tried: gate here while a metalbrain session edits its linked checkout
     stopped: sync --check failed on its uncommitted skills; removed the link
     created: 2026-12-26T18:22:55Z
+  - id: FR-b7cbb2
+    subject: npm view in a chained command
+    tried: Reading c12 dist-tags with npm view among other reads
+    stopped: Hook refused the whole chain; reran with pnpm view
+    created: 2026-12-26T21:13:48Z
+  - id: FR-1541e5
+    subject: double-quoted text argument to metalbrain
+    tried: Reusing a source string through a shell variable
+    stopped: Hook refused the chain; inlined it in single quotes
+    created: 2026-12-26T21:13:52Z
+  - id: FR-ae24dd
+    subject: version bump pulled without install
+    tried: pnpm metalbrain backlog add after the release commit arrived
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran pnpm install --frozen-lockfile
+    created: 2026-12-26T21:22:47Z
+  - id: FR-7c4198
+    subject: shell guard refuses loop variables and = separators
+    tried: viewing several issues in one call with a loop and an echo of equal signs
+    stopped: four refusals in one investigation; rewrote with literal numbers and dashes
+    created: 2026-12-26T21:30:28Z
+  - id: FR-531ccb
+    subject: metalbrain hook in a sibling checkout on an older release
+    tried: Running commands from the extendo checkout, on metalbrain 0.1.0
+    stopped: The newer hook refused its config, so output checks were off; returned to engrenage
+    created: 2026-12-26T21:45:08Z
