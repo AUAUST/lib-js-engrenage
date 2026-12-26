@@ -2821,3 +2821,8 @@ entries:
     tried: Running commands from the extendo checkout, on metalbrain 0.1.0
     stopped: The newer hook refused its config, so output checks were off; returned to engrenage
     created: 2026-12-26T21:45:08Z
+  - id: FR-ca09e6
+    subject: issue reading command
+    tried: gh issue view, then a printed separator starting with =
+    stopped: hooks refused both; reran with planning issue read, one per call
+    created: 2026-12-26T22:12:42Z

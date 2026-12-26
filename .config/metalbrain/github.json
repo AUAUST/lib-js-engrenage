@@ -451,6 +451,103 @@
         }
       ]
     },
+    "nexus": {
+      "repository": "AUAUST/lib-js-nexus",
+      "id": 1464372777,
+      "nodeId": "R_kgDOV0iOKQ",
+      "labels": [
+        {
+          "id": 13146732950,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s5lg",
+          "name": "⏳️ — Awaiting others",
+          "description": "Waiting for approval, information or feedback from non-developers"
+        },
+        {
+          "id": 13146732966,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s5pg",
+          "name": "⏳️ — Delayed",
+          "description": "Waiting for a better time to work on this."
+        },
+        {
+          "id": 13146732985,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s5uQ",
+          "name": "⏳️ — High priority",
+          "description": "The sooner the better!"
+        },
+        {
+          "id": 13146733003,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s5yw",
+          "name": "⏳️ — On Hold",
+          "description": "Blocked by something out of our reach, such as a dependency's issue."
+        },
+        {
+          "id": 13146733019,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s52w",
+          "name": "🐛 – Bug: Medium",
+          "description": "Something isn't working. The sooner the fix the better."
+        },
+        {
+          "id": 13146733035,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s56w",
+          "name": "🐛 — Bug: Critical",
+          "description": "Something isn't working, and it's really bad."
+        },
+        {
+          "id": 13146733061,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6BQ",
+          "name": "🐛 — Bug: Soft",
+          "description": "Something isn't working but has little consequences."
+        },
+        {
+          "id": 13146733086,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6Hg",
+          "name": "🔁 — Duplicate",
+          "description": "This will not be worked on."
+        },
+        {
+          "id": 13146733110,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6Ng",
+          "name": "🔍 — Discussion",
+          "description": "Let's think about it twice, with twice as much brains"
+        },
+        {
+          "id": 13146733140,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6VA",
+          "name": "🔍 — Information required",
+          "description": "Further information is requested"
+        },
+        {
+          "id": 13146733174,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6dg",
+          "name": "🗓️ — Low priority",
+          "description": "Consider working on it when you get bored."
+        },
+        {
+          "id": 13146733205,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6lQ",
+          "name": "🚀 — Feature",
+          "description": "An entirely new feature that should be implemented."
+        },
+        {
+          "id": 13146733235,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6sw",
+          "name": "🚀 — Improvement",
+          "description": "Enhancement, feature request or suggestion."
+        },
+        {
+          "id": 13146733263,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s6zw",
+          "name": "🧠 — Documentation",
+          "description": "Improvements or additions to the documentation or wiki."
+        },
+        {
+          "id": 13146733290,
+          "nodeId": "LA_kwDOV0iOKc8AAAADD5s66g",
+          "name": "🧪 — Tests",
+          "description": "Related to test suites, code security and quality."
+        }
+      ]
+    },
     "toolkit": {
       "repository": "AUAUST/lib-js-toolkit",
       "id": 1111170564,

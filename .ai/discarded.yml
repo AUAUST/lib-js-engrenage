@@ -1272,3 +1272,15 @@ entries:
     facts:
       - "`engrenage/no-external-namespace` refuses `import type * as` of an external package, in `src/tools/metalbrain/package/operations/loadMetalbrain.ts`"
     created: 2026-12-26T06:37:19Z
+  - id: DS-490087
+    subject: config version recorded at sync
+    need: know which contract version a user config was written for
+    reason: "configs are edited piecemeal, apart from sync: a stale record upgrades an edited value twice"
+    facts:
+      - "Config edited before sync: a recorded seconds-to-ms upgrade turned 5000 into 5000000 (probe run, 2026-12-26)"
+    created: 2026-12-26T22:12:38Z
+  - id: DS-dec0f4
+    subject: config version stated by the definer
+    need: know which contract version a user config was written for
+    reason: the definer is the installed package, so it states the installed version, not the written one
+    created: 2026-12-26T22:12:40Z

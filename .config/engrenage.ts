@@ -106,6 +106,10 @@ export default defineConfig({
         repository: "AUAUST/lib-js-metalbrain",
         visibility: "public",
       },
+      "nexus": {
+        repository: "AUAUST/lib-js-nexus",
+        visibility: "public",
+      },
       "interscript": {
         repository: "AUAUST/clients-intscr-shopify",
         visibility: "private",

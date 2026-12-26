@@ -17,6 +17,7 @@ Skills and checks name issue types, fields, options and close reasons by their m
 | `toolkit` | `AUAUST/lib-js-toolkit` |
 | `extendo` | `AUAUST/lib-js-extendo` |
 | `metalbrain` | `AUAUST/lib-js-metalbrain` |
+| `nexus` | `AUAUST/lib-js-nexus` |
 | `interscript` | `AUAUST/clients-intscr-shopify` |
 | `admin-bureau` | `AUAUST/tools-admin-bureau` |
 
@@ -119,6 +120,26 @@ Labels are each repository's own: pick them by their description.
 | Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
 | Sync | Writing the agent files of a project and checking them. |
 | Tests | The test suites, their layout, helpers and fixtures. |
+| ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
+| ⏳️ — Delayed | Waiting for a better time to work on this. |
+| ⏳️ — High priority | The sooner the better! |
+| ⏳️ — On Hold | Blocked by something out of our reach, such as a dependency's issue. |
+| 🐛 – Bug: Medium | Something isn't working. The sooner the fix the better. |
+| 🐛 — Bug: Critical | Something isn't working, and it's really bad. |
+| 🐛 — Bug: Soft | Something isn't working but has little consequences. |
+| 🔁 — Duplicate | This will not be worked on. |
+| 🔍 — Discussion | Let's think about it twice, with twice as much brains |
+| 🔍 — Information required | Further information is requested |
+| 🗓️ — Low priority | Consider working on it when you get bored. |
+| 🚀 — Feature | An entirely new feature that should be implemented. |
+| 🚀 — Improvement | Enhancement, feature request or suggestion. |
+| 🧠 — Documentation | Improvements or additions to the documentation or wiki. |
+| 🧪 — Tests | Related to test suites, code security and quality. |
+
+### `nexus`
+
+| Label | Description |
+| --- | --- |
 | ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
 | ⏳️ — Delayed | Waiting for a better time to work on this. |
 | ⏳️ — High priority | The sooner the better! |
