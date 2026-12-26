@@ -63,3 +63,10 @@ entries:
     facts:
       - Full lint passes on 810e7c04a with eight modules importing after declarations, seven of them in src/tools/eslint/defaults/rules
     created: 2026-12-24T07:07:45Z
+  - id: BL-3b1554
+    title: Lint fix writes a negated comparison another rule refuses
+    why: eslint:fix turned a trailing if in a loop into an if on !(a < b) with continue, which engrenage/no-inverted-boolean-check then fails
+    want: The fix writes the opposite operator
+    leads:
+      - Seen in nexus src/versions/forms/utils/recognise.ts with 0.35.0, 2026-12-26
+    created: 2026-12-26T22:30:17Z

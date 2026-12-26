@@ -61,6 +61,7 @@ coding-style:
     - BL-68c559
     - BL-cb94e0
     - BL-c8506a
+    - BL-3b1554
 configuration:
   purpose: "Project configuration contract: loading, environments, option shapes and list options."
   entries:
@@ -218,6 +219,10 @@ init:
     - BL-9a84ce
     - BL-1a3d77
     - BL-1f024f
+    - BL-bac7ce
+    - BL-b68b84
+    - BL-9ee576
+    - BL-b7bf54
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:

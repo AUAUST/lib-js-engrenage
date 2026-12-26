@@ -3,6 +3,8 @@ taps:
   - {id: BL-440f94, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
   - {id: BL-f3428c, at: 2026-12-22T02:08:23Z, note: "Met again on 0.30.1 setting up extendo; init creates src there but no tests, and tooling/tsconfig.json also fails Prettier"}
   - {id: BL-f3428c, at: 2026-12-23T05:37:22Z, note: Libraries now get tests with a first test; other declared environments still get nothing}
+  - {id: BL-440f94, at: 2026-12-26T22:30:05Z, note: "Met again on 0.35.0 setting up nexus: package.json and pnpm add by hand first"}
+  - {id: BL-f38e89, at: 2026-12-26T22:30:07Z, note: "Met again on 0.35.0: nine skills and three rules added one by one with metalbrain agents skills add and rules add"}
 entries:
   - id: BL-0185e8
     title: Step context overrides desync and cannot clear keys
@@ -82,3 +84,41 @@ entries:
     leads:
       - init reformats after the install only files changed in the project filesystem; read in the code at 78c6684a4, not reproduced
     created: 2026-12-23T08:12:29Z
+  - id: BL-bac7ce
+    title: init fails half-way on a project whose config was written first
+    sites:
+      - src/project/build/setup/createBuildToolStep.ts
+    why: With a config present no build tool is asked for, so sync stops on the missing ci:build script
+    want: init takes the build tool the preset prefers, config present or not
+    leads:
+      - Seen setting up nexus with 0.35.0, 2026-12-26; pnpm add -D tsdown and a rerun passed
+    created: 2026-12-26T22:30:09Z
+  - id: BL-b68b84
+    title: Excluding a script the workflows run stops init and sync
+    sites:
+      - src/tools/github/setup/syncWorkflowFiles.ts
+    why: packageScripts.exclude naming ci:publish, to keep releases off, needs a handwritten script before sync passes
+    want: A new library has an option keeping publishing off until its first release
+    leads:
+      - Seen setting up nexus with 0.35.0, 2026-12-26; extendo carried the same handwritten echo script
+    created: 2026-12-26T22:30:11Z
+  - id: BL-9ee576
+    title: Files a fresh init writes fail its own gate
+    sites:
+      - src/workflows/init
+    why: Prettier refuses .config/lefthook.yml and the two .vscode files, ESLint the order of scripts after sync
+    want: gate --all passes right after init
+    leads:
+      - Seen setting up nexus with 0.35.0, 2026-12-26
+    related:
+      - BL-f3428c
+    created: 2026-12-26T22:30:13Z
+  - id: BL-b7bf54
+    title: A new library cannot commit issue references until its repositories are registered
+    sites:
+      - src/workflows/init
+    why: The commit gate asks for the visibility of the repository itself, which init never states
+    want: init registers the current repository with its visibility
+    leads:
+      - Seen on the first commit of nexus with 0.35.0, 2026-12-26
+    created: 2026-12-26T22:30:15Z
