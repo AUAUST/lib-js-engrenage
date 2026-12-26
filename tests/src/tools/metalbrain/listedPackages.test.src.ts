@@ -2,14 +2,18 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionInputs } from "#metalbrain/commands";
-import { addAgentRules } from "#metalbrain/instructions";
-import { addAgentSkills } from "#metalbrain/runtimes";
+import { loadInstructionInputs } from "@auaust/metalbrain/commands";
+import { addAgentRules } from "@auaust/metalbrain/instructions";
+import { addAgentSkills } from "@auaust/metalbrain/runtimes";
+
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
+import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
 
 const name = "@fixtures/subject";
 
@@ -20,8 +24,6 @@ const instructions = `[
   { kind: "skill", name: "guide", category: "fixture" },
   { kind: "agent", name: "guide-agent", category: "fixture", description: "Guides.", body: "skills/guide" },
 ]`;
-
-const extension = `{ name: "subject", root: new URL("../${directory}/", import.meta.url), contributes: { "agents.instructions": ${instructions} } }`;
 
 const body = "---\ntitle: Subject\ndescription: The subject.\n---\n\nKnow the subject.\n";
 
@@ -38,23 +40,25 @@ function createProject({
   payload?: string;
   exports?: Record<string, string>;
 } = {}) {
-  return createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    ".config/engrenage.ts": config(extensions),
-    "AGENTS.md": "Instructions\n",
-    [`${directory}/package.json`]: JSON.stringify({
-      name,
-      type: "module",
-      exports: {
-        "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
-        "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
-        ...exports,
-      },
+  return hostMetalbrain(
+    createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      ".config/engrenage.ts": config(extensions),
+      "AGENTS.md": "Instructions\n",
+      [`${directory}/package.json`]: JSON.stringify({
+        name,
+        type: "module",
+        exports: {
+          "./metalbrain/rules/*.md": "./metalbrain/rules/*.md",
+          "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+          ...exports,
+        },
+      }),
+      [`${directory}/agents.js`]: payload,
+      [`${directory}/metalbrain/rules/subject.md`]: body,
+      [`${directory}/metalbrain/skills/guide.md`]: body,
     }),
-    [`${directory}/agents.js`]: payload,
-    [`${directory}/metalbrain/rules/subject.md`]: body,
-    [`${directory}/metalbrain/skills/guide.md`]: body,
-  });
+  );
 }
 
 async function sync(root: string) {
@@ -65,12 +69,15 @@ async function sync(root: string) {
   await settleChanges(loaded, { check: false, failures });
 }
 
-async function unlist(project: ReturnType<typeof createProject>) {
+function unlist(project: ReturnType<typeof createProject>) {
   project.write(".config/engrenage.ts", config(""));
 
-  loadConfig.refresh(project.root);
+  const {
+    status,
+    output,
+  } = runExecutable(project.root, ["engrenage", "sync", "agents"]);
 
-  await sync(project.root);
+  expect(status, output).toBe(0);
 }
 
 describe("listed packages", () => {
@@ -89,19 +96,19 @@ describe("listed packages", () => {
     expect(names).toEqual(["subject", "guide-agent"]);
   });
 
-  test.each([
-    ["package", JSON.stringify(name)],
-    ["extension", extension],
-  ])(
-    "installs what a listed %s states and removes it once unlisted",
-    async (_, extensions) => {
-      const project = createProject({ extensions });
+  test(
+    "installs what a listed package states and removes it once unlisted",
+    { timeout: binaryTimeout },
+    async () => {
+      const project = createProject();
 
       const loaded = await loadConfig(project.root, {
         reporter: createTestReporter(),
       });
 
-      const inputs = await loadInstructionInputs(createProjectSource(loaded));
+      const inputs = await loadInstructionInputs(
+        await loadDeclaredSource(loaded),
+      );
 
       await addAgentRules(inputs, ["subject"]);
 
@@ -121,13 +128,23 @@ describe("listed packages", () => {
         expect(project.read(file)).toContain("Know the subject.");
       }
 
-      await unlist(project);
+      unlist(project);
 
       expect(
         installed.filter((file) => existsSync(project.resolve(file))),
       ).toEqual([]);
     },
   );
+
+  test("sync refuses instructions an inline extension states", async () => {
+    const project = createProject({
+      extensions: `{ name: "subject", root: new URL("../${directory}/", import.meta.url), contributes: { "agents.instructions": ${instructions} } }`,
+    });
+
+    await expect(sync(project.root)).rejects.toThrow(
+      'states the extension "subject" inline with agent instructions',
+    );
+  });
 
   test.each([
     [

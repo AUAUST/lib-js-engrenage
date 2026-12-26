@@ -3,21 +3,24 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 describe("attributes directive", () => {
   test("fills the block from resource flags and keeps the lines after it", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-      "package.json": '{ "type": "module" }',
-      ".gitattributes": [
-        "# @attributes",
-        "stale merge=union",
-        "# @end",
-        "",
-        "*.png binary",
-        "",
-      ].join("\n"),
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+        "package.json": '{ "type": "module" }',
+        ".gitattributes": [
+          "# @attributes",
+          "stale merge=union",
+          "# @end",
+          "",
+          "*.png binary",
+          "",
+        ].join("\n"),
+      }),
+    );
 
     const config = await loadConfig(project.root);
 

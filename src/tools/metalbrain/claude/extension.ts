@@ -2,14 +2,19 @@ import {
   claudeFile,
   claudeSettingsFile,
   claudeTarget,
+  metalbrain,
 } from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns `CLAUDE.md` and `.claude/settings.json`, and syncs Claude's settings.
+ * Owns `CLAUDE.md` and `.claude/settings.json`, and syncs Claude's settings
+ * with metalbrain's package.
  */
 export default {
   name: "@auaust/metalbrain/claude",
+  when: {
+    installed: metalbrain,
+  },
   owns: {
     files: {
       "CLAUDE.md": {

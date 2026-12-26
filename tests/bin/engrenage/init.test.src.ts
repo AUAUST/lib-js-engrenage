@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
 import { fakeExecutables } from "@auaust/extendo/testing";
+import { scratchpadPlaceholder } from "@auaust/metalbrain/backlog/constants";
 import { sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 import type {
@@ -13,13 +14,15 @@ import type {
   ExecutableCall,
 } from "@auaust/extendo/executables";
 
-import { scratchpadPlaceholder } from "#metalbrain/backlog/constants";
 import { findCurrentMonth } from "#project/baseline";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
+import { runSync, settleChanges } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
+import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
@@ -220,11 +223,13 @@ describe("engrenage init", () => {
   );
 
   test("fills the gaps of a configured project, installs added dependencies and syncs", async () => {
-    const project = createProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-      "package.json": '{\n  "name": "project",\n  "type": "module"\n}\n',
-      ".gitignore": "node_modules\n.DS_Store\n\n# Scratch\n/scratch\n",
-    });
+    const project = hostMetalbrain(
+      createProject({
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+        "package.json": '{\n  "name": "project",\n  "type": "module"\n}\n',
+        ".gitignore": "node_modules\n.DS_Store\n\n# Scratch\n/scratch\n",
+      }),
+    );
 
     await run("init", "--yes");
 
@@ -331,7 +336,7 @@ describe("engrenage init", () => {
     expect(project.read("AGENTS.md")).toContain("## Precedence and conflicts");
 
     expect(project.read("AGENTS.md")).toContain(
-      "<!-- @reference @auaust/engrenage/metalbrain/sections/compass.md -->",
+      "<!-- @reference @auaust/metalbrain/sections/compass.md -->",
     );
 
     expect(project.read(".prettierignore")).toContain("# @ignore defaults");
@@ -400,11 +405,13 @@ describe("engrenage init", () => {
   });
 
   test("leaves a complete project untouched", async () => {
-    const project = createProject({
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-      "package.json": '{\n  "name": "project",\n  "type": "module"\n}\n',
-      ".changeset/config.json": "{}\n",
-    });
+    const project = hostMetalbrain(
+      createProject({
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+        "package.json": '{\n  "name": "project",\n  "type": "module"\n}\n',
+        ".changeset/config.json": "{}\n",
+      }),
+    );
 
     await run("init", "--yes");
 
@@ -861,7 +868,7 @@ test("leaves an empty library no file outside every role", async () => {
   ).toEqual([]);
 });
 
-test("ranks the operations role of an empty library's project map as invoking effectful", async () => {
+test("sets up no agent file without metalbrain, then ranks an empty library's operations role as invoking effectful", async () => {
   const project = createProject({
     "package.json": '{\n  "name": "@scope/library",\n  "type": "module"\n}\n',
   });
@@ -878,6 +885,23 @@ test("ranks the operations role of an empty library's project map as invoking ef
   });
 
   await run("init", "--yes");
+
+  for (const file of ["AGENTS.md", ".claude", ".ai"]) {
+    expect(existsSync(project.resolve(file))).toBe(false);
+  }
+
+  hostMetalbrain(project);
+
+  loadConfig.refresh(project.root);
+
+  const config = await loadConfig(project.root, {
+    reporter: createTestReporter(),
+  });
+
+  await settleChanges(config, {
+    check: false,
+    failures: await runSync(config, { names: ["agents"] }),
+  });
 
   const row = project
     .read(".claude/rules/project-map.md")
@@ -916,10 +940,12 @@ test("does not generate agent setup without selected agents", async () => {
 test("sets up the backlog guidance without installing coding rules", async () => {
   const input = 'export default { agents: { preferred: ["claude"] } };\n';
 
-  const project = createProject({
-    "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": input,
-  });
+  const project = hostMetalbrain(
+    createProject({
+      "package.json": '{"name":"project","type":"module"}',
+      "engrenage.config.ts": input,
+    }),
+  );
 
   await run("init", "--yes");
 
@@ -941,10 +967,12 @@ test("sets up the backlog guidance without installing coding rules", async () =>
 });
 
 test("uses an interactive selection for this init without rewriting an existing config", async () => {
-  const project = createProject({
-    "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": "export default {};\n",
-  });
+  const project = hostMetalbrain(
+    createProject({
+      "package.json": '{"name":"project","type":"module"}',
+      "engrenage.config.ts": "export default {};\n",
+    }),
+  );
 
   const prompter = prompts.createPrompter({
     yes: true,
@@ -973,10 +1001,12 @@ test("uses an interactive selection for this init without rewriting an existing 
 });
 
 test("declining backlog setup leaves no backlog instructions or files", async () => {
-  const project = createProject({
-    "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-  });
+  const project = hostMetalbrain(
+    createProject({
+      "package.json": '{"name":"project","type":"module"}',
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+    }),
+  );
 
   const confirm = vi.fn((message: string) => {
     return Promise.resolve(!message.startsWith("Set up the shared backlog"));
@@ -1008,13 +1038,15 @@ test("declining backlog setup leaves no backlog instructions or files", async ()
 });
 
 test("adds a scratchpad to an existing backlog setup", async () => {
-  const project = createProject({
-    "package.json": '{"name":"project","type":"module"}',
-    "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
-    "AGENTS.md": "# Agents\n\n<!-- @reference @auaust/engrenage/metalbrain/sections/backlog.md -->\n<!-- @end -->\n",
-    ".ai/backlog/index.yml": "{}\n",
-    ".claude/rules/backlog.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/backlog.md -->\n<!-- @end -->\n",
-  });
+  const project = hostMetalbrain(
+    createProject({
+      "package.json": '{"name":"project","type":"module"}',
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
+      "AGENTS.md": "# Agents\n\n<!-- @reference @auaust/metalbrain/sections/backlog.md -->\n<!-- @end -->\n",
+      ".ai/backlog/index.yml": "{}\n",
+      ".claude/rules/backlog.md": "<!-- @reference @auaust/metalbrain/rules/backlog.md -->\n<!-- @end -->\n",
+    }),
+  );
 
   await run("init", "--yes");
 

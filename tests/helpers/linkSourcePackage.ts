@@ -1,5 +1,11 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,6 +54,11 @@ function readSourceExports(): Readonly<Record<string, unknown>> {
 // @debt Every other repository root entry is linked, `node_modules`, `dist` and agent files included, instead of only what the package publishes and its source mode needs.
 export function linkSourcePackage(target: string): void {
   const sources = readSourceExports();
+
+  rmSync(target, {
+    recursive: true,
+    force: true,
+  });
 
   mkdirSync(target, {
     recursive: true,

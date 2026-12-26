@@ -108,10 +108,11 @@ src/  foundation < nexus < batiment < metalbrain < project < tools < workflows  
 │  ├─ github*  Own the `github` config section, read the repositories a project names and generate GitHub repository workflows.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
-│  ├─ metalbrain*{agents* claude* definer package planning}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.
+│  ├─ metalbrain*{agents* claude* definer integration package planning}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.
 │  │  ├─ agents*  The export listing engrenage's own instructions as any contributing package's.
-│  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its runtime, init steps, settings sync target and permission list.
+│  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its init steps, settings sync target and permission list.
 │  │  ├─ definer  The definer of a project's metalbrain config, loadable without the rest of the domain, as the hooks load it on every shell command.
+│  │  ├─ integration  What runs only in a project on metalbrain's package: the sync and checks of its agent files, the files it writes and its lint pack.
 │  │  ├─ package  The switch from engrenage's copy of metalbrain to the package a project declares, and what is reached in that package, loadable without the copy.
 │  │  └─ planning  Engrenage's planning glue: the GitHub snapshot it owns, the planning sheet and the skills gated on `github.planning`.
 │  ├─ pnpm*  Configure package management and dependency policies.

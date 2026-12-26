@@ -8,10 +8,13 @@ import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges, type SyncDone } from "#project/sync";
 import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { expectSettledSync } from "#tests/helpers/expectSettledSync.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 // @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
 vi.setConfig({ testTimeout: workflowTimeout });
@@ -106,12 +109,14 @@ describe("runSync", () => {
   });
 
   test("formats the staged changes before emitting sync.done", async () => {
-    const project = createTemporaryProject({
-      "package.json": JSON.stringify({
-        name: "sync-fixture",
-        devDependencies: { prettier: "*" },
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": JSON.stringify({
+          name: "sync-fixture",
+          devDependencies: { prettier: "*" },
+        }),
       }),
-    });
+    );
 
     linkPrettier(project.resolve("node_modules/prettier"));
 
@@ -315,11 +320,14 @@ describe("runSync with generated sources", () => {
     targets: readonly unknown[],
     done: SyncDone[] = [],
   ) {
-    const project = createTemporaryProject({
-      "package.json": '{ "name": "@fixture/project", "type": "module" }',
-      "tsconfig.json": "{}",
-      ...files,
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": '{ "name": "@fixture/project", "type": "module" }',
+        "tsconfig.json": "{}",
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+        ...files,
+      }),
+    );
 
     linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
 
@@ -410,12 +418,55 @@ describe("runSync with generated sources", () => {
       "@fixture/project/a": ["./src/modules/a/entry.ts"],
     });
 
-    expect(
-      readFileSync(join(root, ".claude/rules/project-map/src.md"), "utf-8"),
-    ).toContain("└─ modules/  #modules/…  a*");
-
     await expectSettledSync(config);
   });
+
+  test(
+    "maps a generated source for agents in the sync generating it",
+    { timeout: binaryTimeout },
+    () => {
+      const project = hostMetalbrain(
+        createTemporaryProject({
+          "package.json": '{ "name": "@fixture/project", "type": "module" }',
+          "tsconfig.json": "{}",
+          "engrenage.config.ts": String.raw`import { entrypoint, index } from ${JSON.stringify(import.meta.resolve("#project/roles"))};
+
+export default {
+  preset: "library",
+  agents: { preferred: ["claude"] },
+  environments: { src: { execution: { globals: "node", syntax: 24 } } },
+  src: { roles: [index(), entrypoint()] },
+  extensions: [{
+    name: "generated-fixture",
+    contributes: {
+      "sync.targets": [{
+        name: "generator",
+        stage: "generate",
+        load: async () => async ({ context }) => {
+          await context.filesystem.write("src/modules/a/entry.ts", "export const a = 1;\n");
+        },
+      }],
+    },
+  }],
+};
+`,
+          "src/entry.ts": "export const root = 1;\n",
+          "src/modules/a/index.ts": "export const a = 1;\n",
+        }),
+      );
+
+      const {
+        status,
+        output,
+      } = runExecutable(project.root, ["engrenage", "sync"]);
+
+      expect(status, output).toBe(0);
+
+      expect(project.read(".claude/rules/project-map/src.md")).toContain(
+        "└─ modules/  #modules/…  a*",
+      );
+    },
+  );
 
   test("drops a domain whose last file a generator removes from the structure later targets read", async () => {
     const domains: string[][] = [];
@@ -459,7 +510,7 @@ describe("runSync with generated sources", () => {
       return createSourceProject(
         {
           [skill]: [
-            "<!-- @reference @auaust/engrenage/metalbrain/skills/analysis.md -->",
+            "<!-- @reference @auaust/metalbrain/skills/analysis.md -->",
             "Stale fragment.",
             "<!-- @end -->",
             "",

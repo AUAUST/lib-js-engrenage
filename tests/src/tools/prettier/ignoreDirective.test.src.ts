@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 async function syncProjectGroup(engrenageConfig: string): Promise<string> {
   const project = createTemporaryProject({
@@ -25,23 +26,25 @@ async function syncProjectGroup(engrenageConfig: string): Promise<string> {
 
 describe("ignore directive", () => {
   test("writes the default and project groups, with the changelog of changesets projects", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { src: { generated: "generated/**" }, agents: { preferred: ["claude"] } };\n',
-      "package.json": JSON.stringify({
-        type: "module",
-        devDependencies: {
-          "@changesets/cli": "*",
-          "eslint": "*",
-          "prettier": "*",
-        },
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { src: { generated: "generated/**" }, agents: { preferred: ["claude"] } };\n',
+        "package.json": JSON.stringify({
+          type: "module",
+          devDependencies: {
+            "@changesets/cli": "*",
+            "eslint": "*",
+            "prettier": "*",
+          },
+        }),
+        "tsconfig.json": JSON.stringify({
+          compilerOptions: {
+            outDir: "dist",
+          },
+        }),
+        ".prettierignore": "# @ignore defaults\n# @ignore project\n# @end\n",
       }),
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          outDir: "dist",
-        },
-      }),
-      ".prettierignore": "# @ignore defaults\n# @ignore project\n# @end\n",
-    });
+    );
 
     const config = await loadConfig(project.root);
 

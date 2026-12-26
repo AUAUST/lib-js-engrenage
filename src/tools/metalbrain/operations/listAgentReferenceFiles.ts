@@ -1,16 +1,55 @@
+import { metalbrain, packageJsonFile } from "#constants";
+import { listBlockMarkers } from "#foundation/blocks";
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { markdownBlocks } from "#tools/metalbrain/constants";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
 /**
+ * @throws {Error} An instruction file holds a `@reference` marker, which only
+ * metalbrain's package fills.
+ */
+async function refuseMarkers(config: LoadedConfig): Promise<void> {
+  const { filesystem, root } = config.context;
+
+  const { instructionFiles } = await config.resolve("agents");
+
+  const files = await filesystem.glob(instructionFiles);
+
+  for (const file of files) {
+    const content = await filesystem.read(file);
+
+    if (
+      content !== undefined &&
+      listBlockMarkers(content, markdownBlocks).some(
+        ({ directive }) => directive === "reference",
+      )
+    ) {
+      throw new Error(
+        `${file} holds a \`@reference\` block, which ${metalbrain} fills, but ${root} declares no ${metalbrain} in its ${packageJsonFile}: install it`,
+      );
+    }
+  }
+}
+
+/**
  * The files the `reference` directive fills: none unless `preferred`
  * names an agent.
+ *
+ * @throws {Error} One needs metalbrain's package, which the project does not
+ * declare or has not installed.
  */
 export async function listAgentReferenceFiles(
   config: LoadedConfig,
 ): Promise<readonly File[]> {
   const { root } = config.context;
+
+  if (!(await declaresMetalbrain(root))) {
+    await refuseMarkers(config);
+
+    return [];
+  }
 
   const [{ listReferenceFiles }, { hasPreferredAgents }] = await Promise.all([
     loadMetalbrain(root, "instructions"),

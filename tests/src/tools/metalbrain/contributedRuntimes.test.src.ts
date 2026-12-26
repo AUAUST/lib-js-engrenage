@@ -6,7 +6,8 @@ import { loadInstructionInputs } from "#metalbrain/commands";
 import { addAgentSkills } from "#metalbrain/runtimes";
 import { loadConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { createProjectSource, syncAgents } from "#tools/metalbrain";
+import { createProjectSource } from "#tools/metalbrain";
+import { syncAgents } from "#tools/metalbrain/integration";
 
 async function load(
   preferred: string,

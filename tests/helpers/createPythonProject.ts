@@ -2,6 +2,7 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 /**
  * Creates a Git repository whose `python` foreign environment spans `dirs`,
@@ -39,6 +40,8 @@ export async function createPythonProject({
     },
     [],
   );
+
+  hostMetalbrain(project);
 
   const config = await loadConfig(project.root, {
     reporter: createTestReporter(),

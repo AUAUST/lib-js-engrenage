@@ -11,6 +11,7 @@ import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 
 const { run } = useEngrenageProgram();
@@ -30,6 +31,8 @@ async function createProject(languages: string) {
     },
     [],
   );
+
+  hostMetalbrain(project);
 
   const config = await loadConfig(project.root, {
     reporter: createTestReporter(),

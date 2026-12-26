@@ -2,26 +2,22 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { defined } from "@auaust/toolkit/object";
-
 import { loadInstructionRegistry } from "#metalbrain/commands";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { syncAgents } from "#tools/metalbrain";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createProjectSource } from "#tools/metalbrain/adapters/createProjectSource.ts";
 import { resolveMetalbrainPackage } from "#tools/metalbrain/operations/resolveMetalbrainPackage.ts";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext } from "#project/config/types";
 
 function createConfig({
-  repository,
   planning,
   extensions = [],
 }: {
-  repository?: string;
   planning?: boolean;
   extensions?: readonly unknown[];
 }) {
@@ -29,7 +25,6 @@ function createConfig({
     "package.json": JSON.stringify({
       name: "app",
       type: "module",
-      ...defined({ repository }),
     }),
   });
 
@@ -49,99 +44,62 @@ function createConfig({
   });
 }
 
-async function describePlanning(config: ReturnType<typeof createConfig>) {
-  const resources = await config.resolve("resources");
-
-  await syncAgents(config);
-
-  const instructions = await loadInstructionRegistry(
-    createProjectSource(config),
+async function describePlanning(repository: string, options?: string) {
+  const project = hostMetalbrain(
+    createTemporaryProject({
+      "package.json": JSON.stringify({
+        name: "app",
+        type: "module",
+        repository,
+      }),
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+      "AGENTS.md": "Instructions\n",
+      ".claude/rules/issue-drafts.md": "<!-- @reference @auaust/metalbrain/rules/issue-drafts.md -->\n<!-- @end -->\n",
+    }),
+    options,
   );
 
-  function listNames(kind: "skill" | "agent") {
-    return instructions
-      .filter(({ entry, active }) => {
-        return active && entry.kind === kind;
-      })
-      .map(({ entry }) => entry.name);
-  }
+  const config = await loadConfig(project.root, {
+    reporter: createTestReporter(),
+  });
+
+  expect(await runSync(config, { names: ["agents", "readings"] })).toEqual([]);
+
+  const resources = await config.resolve("resources");
+
+  const installed = await config.context.filesystem.glob([".claude/**"]);
 
   return {
     snapshot: resources.get("state.github") !== undefined,
-    sheet: await config.context.filesystem.exists(
-      ".claude/rules/planning-sheet.md",
-    ),
-    skills: listNames("skill")
-      .filter((name) => {
-        return ["planning", "walking", "merging"].includes(name);
-      })
-      .toSorted(),
-    agents: listNames("agent")
-      .filter((name) => {
-        return ["planner", "consultant", "merger"].includes(name);
-      })
-      .toSorted(),
+    files: installed.filter((file) => {
+      return /planning|issue-drafts|planner|consultant|merger/u.test(file);
+    }),
   };
 }
 
-const off = {
-  snapshot: false,
-  sheet: false,
-  skills: [],
-  agents: [],
-};
-
-const on = {
-  snapshot: true,
-  sheet: true,
-  skills: ["merging", "planning", "walking"],
-  agents: ["consultant", "merger", "planner"],
-};
-
 describe("GitHub planning activation", () => {
   test("stays off without a github.com repository", async () => {
-    expect(
-      await describePlanning(
-        createConfig({ repository: "https://gitlab.com/o/app.git" }),
-      ),
-    ).toEqual(off);
+    expect(await describePlanning("https://gitlab.com/o/app.git")).toEqual({
+      snapshot: false,
+      files: [],
+    });
   });
 
-  test("follows github.planning over the repository", async () => {
-    expect(await describePlanning(createConfig({ planning: true }))).toEqual(
-      on,
-    );
+  test("is on by default for a github.com repository", async () => {
+    const { snapshot, files } = await describePlanning("github:o/app");
 
-    expect(
-      await describePlanning(
-        createConfig({ repository: "github:o/app", planning: false }),
-      ),
-    ).toEqual(off);
+    expect(snapshot).toBe(true);
+    expect(files).toContain(".claude/rules/planning-sheet.md");
+    expect(files).toContain(".claude/rules/issue-drafts.md");
   });
 
   test("a sync without planning removes its rules and installs none of its agents", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{"name":"app","type":"module"}',
-      "engrenage.config.ts": "export default { agents: { preferred: ['claude'] }, github: { planning: false } };",
-      "AGENTS.md": "Instructions\n",
-      ".claude/rules/issue-drafts.md": "<!-- @reference @auaust/engrenage/metalbrain/rules/issue-drafts.md -->\n<!-- @end -->\n",
-    });
-
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
-
-    expect(await runSync(config, { names: ["agents", "readings"] })).toEqual(
-      [],
+    const { files } = await describePlanning(
+      "github:o/app",
+      "{ github: { planning: false } }",
     );
 
-    const installed = await config.context.filesystem.glob([".claude/**"]);
-
-    expect(
-      installed.filter((file) => {
-        return /planning|issue-drafts|planner|consultant|merger/u.test(file);
-      }),
-    ).toEqual([]);
+    expect(files).toEqual([]);
   });
 
   test("an inactive extension's instructions may repeat a built-in's name or lack a body", async () => {

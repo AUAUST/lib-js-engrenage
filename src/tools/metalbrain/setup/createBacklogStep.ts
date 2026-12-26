@@ -1,6 +1,6 @@
 import { agentsFile } from "#metalbrain/instructions/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step, StepContext } from "#project/steps";
 
 const skills = ["analysis", "curation"];
@@ -48,6 +48,10 @@ export function createBacklogStep(): Step {
     name: "shared backlog",
     message: "Set up the shared backlog in .ai/backlog/ and scratchpad in .ai/scratchpad.md?",
     async isMissing(context) {
+      if (!(await declaresMetalbrain(context.context.root))) {
+        return false;
+      }
+
       const { filesystem, getAgents } = context;
 
       if (

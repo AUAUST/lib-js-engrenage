@@ -15,6 +15,7 @@ import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { loadRunConfig, resolveRunDebug } from "#tools/extendo";
@@ -100,13 +101,15 @@ afterEach(() => {
 
 describe("sync --check", { timeout: workflowTimeout }, () => {
   test("prints no agent finding and reports each at info", async () => {
-    const project = createTemporaryProject({
-      "package.json": "{}",
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      "AGENTS.md": "",
-      "CLAUDE.md": "",
-      ".claude/settings.json": "{}",
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": "{}",
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+        "AGENTS.md": "",
+        "CLAUDE.md": "",
+        ".claude/settings.json": "{}",
+      }),
+    );
 
     mockCwd(project.root);
 

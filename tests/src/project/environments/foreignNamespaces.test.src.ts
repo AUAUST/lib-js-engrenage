@@ -9,8 +9,8 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 import { listScannedFiles } from "#tools/jscpd";
-import { syncAgents } from "#tools/metalbrain";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
+import { syncAgents } from "#tools/metalbrain/integration";
 import { createPrettierignorePresets } from "#tools/prettier";
 
 async function createProject(

@@ -54,6 +54,7 @@ describe("builtins", () => {
       toolsEslintDefaults: "@auaust/engrenage",
       toolsMetalbrain: "@auaust/metalbrain",
       toolsMetalbrainClaude: "@auaust/metalbrain/claude",
+      toolsMetalbrainIntegration: "@auaust/metalbrain/package",
       toolsMetalbrainPlanning: "@auaust/metalbrain/planning",
     });
 

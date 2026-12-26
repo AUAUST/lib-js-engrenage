@@ -7,28 +7,31 @@ import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { defaultIgnores } from "#tools/git/constants";
 
 describe("ignore directive", () => {
   test("writes each preset as a titled group and keeps the lines around the blocks", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": "export default {};\n",
-      "package.json": '{ "type": "module" }',
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          outDir: "dist",
-        },
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": "export default {};\n",
+        "package.json": '{ "type": "module" }',
+        "tsconfig.json": JSON.stringify({
+          compilerOptions: {
+            outDir: "dist",
+          },
+        }),
+        ".gitignore": [
+          "# @ignore env",
+          "stale",
+          "# @ignore project",
+          "# @end",
+          "",
+          ".local-notes",
+          "",
+        ].join("\n"),
       }),
-      ".gitignore": [
-        "# @ignore env",
-        "stale",
-        "# @ignore project",
-        "# @end",
-        "",
-        ".local-notes",
-        "",
-      ].join("\n"),
-    });
+    );
 
     const config = await loadConfig(project.root);
 
@@ -77,21 +80,23 @@ describe("ignore directive", () => {
   });
 
   test("ignores a custom cache directory, covering the caches inside it", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { cache: { dir: ".cache" } };\n',
-      "package.json": JSON.stringify({
-        type: "module",
-        devDependencies: {
-          jscpd: "*",
-        },
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { cache: { dir: ".cache" } };\n',
+        "package.json": JSON.stringify({
+          type: "module",
+          devDependencies: {
+            jscpd: "*",
+          },
+        }),
+        "tsconfig.json": JSON.stringify({
+          compilerOptions: {
+            outDir: "dist",
+          },
+        }),
+        ".gitignore": "# @ignore project\n# @end\n",
       }),
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          outDir: "dist",
-        },
-      }),
-      ".gitignore": "# @ignore project\n# @end\n",
-    });
+    );
 
     const config = await loadConfig(project.root);
 
@@ -136,9 +141,6 @@ describe("ignore directive", () => {
         "# Coverage",
         "/coverage",
         "",
-        "# Agent stats",
-        "/.ai/stats",
-        "",
         "# Linked checkouts",
         "/.config/engrenage/links.json",
         "",
@@ -152,11 +154,13 @@ describe("ignore directive", () => {
   });
 
   test("expands defaults into every fixed group, in order", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": "export default {};\n",
-      "package.json": '{ "type": "module" }',
-      ".gitignore": "# @ignore defaults\n# @end\n",
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": "export default {};\n",
+        "package.json": '{ "type": "module" }',
+        ".gitignore": "# @ignore defaults\n# @end\n",
+      }),
+    );
 
     const config = await loadConfig(project.root);
 

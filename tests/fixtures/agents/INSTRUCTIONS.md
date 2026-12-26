@@ -1,2 +1,0 @@
-<!-- @reference shared.md -->
-<!-- @end -->

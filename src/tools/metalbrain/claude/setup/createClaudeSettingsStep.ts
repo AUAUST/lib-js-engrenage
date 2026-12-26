@@ -1,6 +1,6 @@
 import { claudeFile, claudeSettingsFile } from "#metalbrain/claude/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step } from "#project/steps";
 
 /**
@@ -13,6 +13,10 @@ export function createClaudeSettingsStep(): Step {
     name: claudeSettingsFile,
     message: `Create ${claudeSettingsFile} with metalbrain's Claude Code hooks?`,
     async isMissing(context) {
+      if (!(await declaresMetalbrain(context.context.root))) {
+        return false;
+      }
+
       const { filesystem } = context;
 
       const source = await loadStepSource(context);

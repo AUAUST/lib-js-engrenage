@@ -8,6 +8,7 @@ import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 import { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
@@ -299,11 +300,21 @@ describe("a refused plugin names its package", () => {
 });
 
 describe("metalbrain's packs", () => {
+  test("stay out of a project without its package", async () => {
+    const configs = await createConfigs(createProject().root);
+
+    const rules = configs.flatMap((config) => Object.keys(config.rules ?? {}));
+
+    expect(rules.filter((rule) => rule.startsWith("metalbrain/"))).toEqual([]);
+  });
+
   test.each([
     ["[]", [1]],
-    ['{ "@auaust/metalbrain": { "eslint.packs": false } }', []],
+    ['{ "@auaust/metalbrain/package": { "eslint.packs": false } }', []],
   ])("under `extensions: %s`", async (extensions, lines) => {
-    const eslint = await createLinter(createProject({ extensions }).root);
+    const eslint = await createLinter(
+      hostMetalbrain(createProject({ extensions })).root,
+    );
 
     const [result] = await eslint.lintText("// see @debt below\nexport {};\n", {
       filePath: "src/index.ts",

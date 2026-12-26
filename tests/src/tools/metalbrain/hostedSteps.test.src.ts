@@ -2,18 +2,21 @@ import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { createAgentsStep, createClaudeSettingsStep } from "#tools/metalbrain";
 import { createStepContext } from "#workflows/init/adapters/createStepContext.ts";
 import { createPrompter } from "#workflows/init/operations/createPrompter.ts";
 
 async function createContext(options: string) {
-  const project = createHostedProject(
-    {
-      "package.json": '{"name":"@acme/fixture","type":"module","repository":"github:acme/fixture"}',
-      ".config/engrenage.mjs": "export default {};\n",
-      "CLAUDE.md": "@AGENTS.md\n",
-    },
-    options,
+  const project = hostMetalbrain(
+    createHostedProject(
+      {
+        "package.json": '{"name":"@acme/fixture","type":"module","repository":"github:acme/fixture"}',
+        ".config/engrenage.mjs": "export default {};\n",
+        "CLAUDE.md": "@AGENTS.md\n",
+      },
+      options,
+    ),
   );
 
   const context = await createStepContext({

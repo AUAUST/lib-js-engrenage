@@ -2,7 +2,7 @@ import { includes } from "@auaust/toolkit/array";
 
 import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 import { claudeTarget } from "#tools/metalbrain/claude/constants";
-import { agentsTarget } from "#tools/metalbrain/constants";
+import { agentsTarget } from "#tools/metalbrain/integration/constants";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { SyncDone } from "#project/sync";
 

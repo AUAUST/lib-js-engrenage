@@ -21,3 +21,6 @@ export const claudePermissions = {
 
 // @debt re-exported only so the extension may import them under roles/extension/extension-imports
 export { claudeFile, claudeSettingsFile } from "#metalbrain/claude/constants";
+
+// @debt re-exported only so the extension may import it under roles/extension/extension-imports
+export { metalbrain } from "#constants";

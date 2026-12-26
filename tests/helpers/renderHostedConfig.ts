@@ -19,7 +19,11 @@ export default {
   ...config,
   host: {
     ...config.host,
-    locateExport: () => ${JSON.stringify(agentsEntry)},
+    locateExport: (name, path) => {
+      return name === "@auaust/engrenage"
+        ? ${JSON.stringify(agentsEntry)}
+        : config.host.locateExport(name, path);
+    },
   },
 };
 `;

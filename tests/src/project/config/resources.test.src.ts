@@ -6,13 +6,16 @@ import { stateDirectory } from "#project/config/constants";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 function createConfig(extensions: readonly unknown[]) {
   return createProjectConfig({
-    root: createTemporaryProject({
-      "package.json": JSON.stringify({ name: "resources" }),
-    }).root,
+    root: hostMetalbrain(
+      createTemporaryProject({
+        "package.json": JSON.stringify({ name: "resources" }),
+      }),
+    ).root,
     raw: { extensions },
     configFile: undefined,
   });
@@ -206,13 +209,15 @@ describe("file resources", () => {
   });
 
   test("locates a scoped resource in the workspace alone activating its owner, project resources at the root alone", async () => {
-    const project = createTemporaryProject({
-      "package.json": JSON.stringify({ name: "root", type: "module" }),
-      "src/index.ts": "export {};\n",
-      "theme/package.json": JSON.stringify({ name: "theme", type: "module" }),
-      "theme/.workspace.json": JSON.stringify({ preset: "library" }),
-      "theme/src/index.ts": "export {};\n",
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": JSON.stringify({ name: "root", type: "module" }),
+        "src/index.ts": "export {};\n",
+        "theme/package.json": JSON.stringify({ name: "theme", type: "module" }),
+        "theme/.workspace.json": JSON.stringify({ preset: "library" }),
+        "theme/src/index.ts": "export {};\n",
+      }),
+    );
 
     const config = createProjectConfig({
       root: project.root,
@@ -374,9 +379,6 @@ describe("state resources", () => {
         "",
         "# Coverage",
         "/coverage",
-        "",
-        "# Agent stats",
-        "/.ai/stats",
         "",
         "# Linked checkouts",
         "/.config/engrenage/links.json",

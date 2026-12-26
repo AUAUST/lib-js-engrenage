@@ -2,20 +2,22 @@ import { expect, test } from "vitest";
 
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const rule = ".claude/rules/debt.md";
 const generated = ".claude/rules/hosted.md";
 const settings = ".claude/settings.json";
-const reference = "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->";
+const reference = "<!-- @reference @auaust/metalbrain/rules/debt.md -->";
 
 test(
   "engrenage sync writes what metalbrain's own config states where the project has one",
   { timeout: binaryTimeout },
   () => {
-    const project = createHostedProject({
-      ".config/metalbrain.mjs": `export default {
+    const project = hostMetalbrain(
+      createHostedProject({
+        ".config/metalbrain.mjs": `export default {
   preferred: ["claude"],
   compass: "Test.",
   host: {
@@ -29,12 +31,13 @@ test(
   },
 };
 `,
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": "export default {};",
-      "AGENTS.md": "# Agents\n",
-      [rule]: `${reference}\n<!-- @end -->\n`,
-      "src/index.ts": "",
-    });
+        "package.json": '{"type":"module"}',
+        "engrenage.config.ts": "export default {};",
+        "AGENTS.md": "# Agents\n",
+        [rule]: `${reference}\n<!-- @end -->\n`,
+        "src/index.ts": "",
+      }),
+    );
 
     const { status, output } = runExecutable(project.root, [
       "engrenage",

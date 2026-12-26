@@ -6,7 +6,7 @@ import { syncAgents } from "@auaust/engrenage/metalbrain";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
@@ -19,13 +19,15 @@ test("writes the directory description an extension contributes as given", async
     text,
   };
 
-  const project = createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": `export default {
+  const project = hostMetalbrain(
+    createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": `export default {
       agents: { preferred: ["claude"] },
       extensions: [{ name: "fixture", contributes: { "agents.rules": [{ name: "design", load: async () => async () => [${JSON.stringify(description)}] }] } }],
     };`,
-  });
+    }),
+  );
 
   const config = await loadConfig(project.root, {
     reporter: createTestReporter(),
@@ -44,16 +46,13 @@ test(
   () => {
     const rule = ".claude/rules/debt.md";
 
-    const project = createTemporaryProject({
-      "package.json": '{"type":"module"}',
-      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-      "src/index.ts": "",
-      [rule]: "<!-- @reference @auaust/engrenage/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
-    });
-
-    linkPackage(
-      "@auaust/engrenage",
-      project.resolve("node_modules/@auaust/engrenage"),
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": '{"type":"module"}',
+        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+        "src/index.ts": "",
+        [rule]: "<!-- @reference @auaust/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+      }),
     );
 
     runGit(project.root, "init", "--quiet");

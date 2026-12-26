@@ -14,7 +14,7 @@ export default {
       "state.github": {
         title: "GitHub snapshot",
         generated: true,
-        async locate(config): Promise<FileLocation> {
+        async locate(config): Promise<FileLocation | undefined> {
           const {
             locateSnapshotResource,
           } = await import("#tools/metalbrain/planning/operations/locateSnapshotResource.ts");

@@ -1,15 +1,17 @@
 import { agentsFile } from "#metalbrain/instructions/constants";
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step } from "#project/steps";
 
 export function createAgentsStep(): Step {
   return {
     name: agentsFile,
     message: `Create ${agentsFile} with the shared agent instructions?`,
-    async isMissing({ filesystem, getAgents }) {
+    async isMissing({ context: { root }, filesystem, getAgents }) {
       return (
-        (getAgents()?.length ?? 0) > 0 && !(await filesystem.exists(agentsFile))
+        (await declaresMetalbrain(root)) &&
+        (getAgents()?.length ?? 0) > 0 &&
+        !(await filesystem.exists(agentsFile))
       );
     },
     async plan(context) {

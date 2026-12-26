@@ -16,20 +16,22 @@ import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import { syncLefthookConfig } from "#tools/lefthook";
 import {
-  createAgentFileCheck,
   createAgentRulesStep,
   createAgentsStep,
   createBacklogStep,
   createClaudeSettingsStep,
-  createLintPlugin,
   fillReferenceBlock,
   listAgentReferenceFiles,
   listLocalFilePatterns,
   loadAgentRuntimes,
   loadSyncSource,
+} from "#tools/metalbrain";
+import {
+  createAgentFileCheck,
+  createLintPlugin,
   reportSyncedAgentFiles,
   syncAgents,
-} from "#tools/metalbrain";
+} from "#tools/metalbrain/integration";
 import { listPendingChanges } from "#workflows/gate/operations/listPendingChanges.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
@@ -114,6 +116,7 @@ test.each([
   },
 ])(
   "commit messages naming a private repository, package declared: $declared, in a $visibility one, are refused: $refused",
+  { timeout: binaryTimeout },
   async ({ visibility, declared, refused }) => {
     const project = createProject({
       ".config/engrenage.mjs": `export default { github: { repositories: {

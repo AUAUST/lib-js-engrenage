@@ -350,6 +350,8 @@ taps:
   - {id: FR-fdc8ce, at: 2026-12-26T00:46:28Z, note: zsh expanding a bare ===== separator}
   - {id: FR-5847b4, at: 2026-12-26T01:01:30Z, note: zsh = expansion in separators}
   - {id: FR-b8db5e, at: 2026-12-26T02:05:19Z, note: gate tests timing out at 5 s under load}
+  - {id: FR-b4501d, at: 2026-12-26T02:13:32Z, note: zsh glob in grep --include}
+  - {id: FR-10397a, at: 2026-12-26T02:29:31Z, note: adding a domain with an extension.ts}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

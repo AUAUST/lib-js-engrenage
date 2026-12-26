@@ -6,6 +6,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
@@ -18,18 +19,20 @@ const emptyBlock = [
 ].join("\n");
 
 function createProject() {
-  const project = createTemporaryProject({
-    "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: ["claude"] } };\n',
-    "package.json": JSON.stringify({
-      type: "module",
-      devDependencies: {
-        prettier: "*",
-      },
+  const project = hostMetalbrain(
+    createTemporaryProject({
+      "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: ["claude"] } };\n',
+      "package.json": JSON.stringify({
+        type: "module",
+        devDependencies: {
+          prettier: "*",
+        },
+      }),
+      ".vscode/settings.json": "{}\n",
+      ".claude/shared.md": "## Shared section\n",
+      "AGENTS.md": emptyBlock,
     }),
-    ".vscode/settings.json": "{}\n",
-    ".claude/shared.md": "## Shared section\n",
-    "AGENTS.md": emptyBlock,
-  });
+  );
 
   mockCwd(project.root);
 
@@ -172,10 +175,12 @@ describe("engrenage sync", { timeout: workflowTimeout }, () => {
   });
 
   test("creates a missing VS Code file only when its flag is passed", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: ["claude"] } };\n',
-      "package.json": '{ "type": "module", "devDependencies": { "prettier": "*" } }',
-    });
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: ["claude"] } };\n',
+        "package.json": '{ "type": "module", "devDependencies": { "prettier": "*" } }',
+      }),
+    );
 
     mockCwd(project.root);
 
@@ -193,16 +198,18 @@ describe("engrenage sync", { timeout: workflowTimeout }, () => {
   });
 
   test("writes the output directory of a tsconfig created in the same pass", async () => {
-    const project = createTemporaryProject({
-      "engrenage.config.ts": 'export default { preset: "library", environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: [] } };\n',
-      "package.json": JSON.stringify({
-        name: "@scope/library",
-        type: "module",
-        devDependencies: { prettier: "*" },
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "engrenage.config.ts": 'export default { preset: "library", environments: { src: { execution: { syntax: "2026-10" } } }, agents: { preferred: [] } };\n',
+        "package.json": JSON.stringify({
+          name: "@scope/library",
+          type: "module",
+          devDependencies: { prettier: "*" },
+        }),
+        ".gitignore": "# @ignore project\n# @end\n",
+        ".prettierignore": "# @ignore project\n# @end\n",
       }),
-      ".gitignore": "# @ignore project\n# @end\n",
-      ".prettierignore": "# @ignore project\n# @end\n",
-    });
+    );
 
     linkSourcePackage(project.resolve("node_modules/@auaust/engrenage"));
 

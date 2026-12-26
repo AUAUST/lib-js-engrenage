@@ -688,3 +688,8 @@ entries:
     happened: "the check refused #1378 for its open planning; the brief naming that state, I went on"
     expected: stop, or a brief able to state which check failure it settles
     created: 2026-12-25T23:06:18Z
+  - id: IL-047fe0
+    subject: lint run only after all tests pass
+    happened: the patch reported as type-checked had never been linted; its extension broke roles/extension/extension-imports, found late
+    expected: eslint:fix on changed files before writing tests on them
+    created: 2026-12-26T02:29:23Z

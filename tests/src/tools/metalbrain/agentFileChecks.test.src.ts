@@ -1,9 +1,12 @@
+import { mkdirSync, symlinkSync } from "node:fs";
+
 import { expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 const rule = ".claude/rules/x.md";
 
@@ -39,23 +42,37 @@ test.each([
 ])(
   "the %s target fails on what metalbrain's check finds",
   async (name, file, content, message) => {
-    const project = createTemporaryProject({
-      "package.json": '{"name":"project","type":"module"}',
-      "engrenage.config.ts": `export default {
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": '{"name":"project","type":"module"}',
+        "engrenage.config.ts": `export default {
         agents: { preferred: ["claude"] },
-        extensions: [{ name: "fixture", root: new URL("./shared/", import.meta.url), contributes: { "agents.instructions": [{ kind: "skill", name: "guide", category: "fixture" }] } }],
+        extensions: ["@fixtures/shared"],
       };`,
-      "src/index.ts": "",
-      "AGENTS.md": "one two\n",
-      "notes.md": "Read `.ai/notes/plan.md` first.\n",
-      "shared/package.json": JSON.stringify({
-        name: "@fixtures/shared",
-        exports: { "./metalbrain/skills/*.md": "./metalbrain/skills/*.md" },
+        "src/index.ts": "",
+        "AGENTS.md": "one two\n",
+        "notes.md": "Read `.ai/notes/plan.md` first.\n",
+        "shared/package.json": JSON.stringify({
+          name: "@fixtures/shared",
+          type: "module",
+          exports: {
+            "./agents": "./agents.js",
+            "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
+          },
+        }),
+        "shared/agents.js": 'export default { instructions: [{ kind: "skill", name: "guide", category: "fixture" }] };',
+        "shared/metalbrain/skills/guide.md": "---\ntitle: Guide\ndescription: Guides.\n---\n\nGuide.\n",
+        "shared/metalbrain/skills/guide/steps.md": "Steps.\n",
+        [file]: content,
       }),
-      "shared/metalbrain/skills/guide.md": "---\ntitle: Guide\ndescription: Guides.\n---\n\nGuide.\n",
-      "shared/metalbrain/skills/guide/steps.md": "Steps.\n",
-      [file]: content,
-    });
+    );
+
+    mkdirSync(project.resolve("node_modules/@fixtures"));
+
+    symlinkSync(
+      project.resolve("shared"),
+      project.resolve("node_modules/@fixtures/shared"),
+    );
 
     const config = await loadConfig(project.root, {
       reporter: createTestReporter(),

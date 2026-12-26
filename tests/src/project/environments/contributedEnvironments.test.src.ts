@@ -25,7 +25,7 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
-import { syncAgents } from "#tools/metalbrain";
+import { syncAgents } from "#tools/metalbrain/integration";
 
 const liquidSchema = declareObject(
   {

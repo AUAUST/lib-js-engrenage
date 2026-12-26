@@ -1,7 +1,7 @@
 import { filterMap, pluck } from "@auaust/toolkit/array";
 
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { Step, StepContext } from "#project/steps";
 
 async function loadParts({ context: { root } }: StepContext) {
@@ -28,6 +28,10 @@ export function createAgentRulesStep(): Step {
     name: "agent rules",
     message: "Choose shared coding rules for .claude/rules/?",
     async isMissing(context) {
+      if (!(await declaresMetalbrain(context.context.root))) {
+        return false;
+      }
+
       const {
         loadInstructionInputs,
         getMissingRuleTemplates,

@@ -5,26 +5,34 @@ import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
-import { getFixture } from "#tests/helpers/getFixture.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 function createProject(instructions: string, fragment = "", extensions = "[]") {
-  return createTemporaryProject({
-    "package.json": '{"type":"module"}',
-    "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] }, extensions: ${extensions} };`,
-    "fragment.md": fragment,
-    "AGENTS.md": instructions,
-  });
+  return hostMetalbrain(
+    createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] }, extensions: ${extensions} };`,
+      "fragment.md": fragment,
+      "AGENTS.md": instructions,
+    }),
+  );
 }
 
 describe("reference directive", () => {
   test("syncs only the configured instruction files", async () => {
-    const config = await loadConfig(getFixture("agents"));
+    const reference = "<!-- @reference ./fragment.md -->\n<!-- @end -->\n";
+
+    const project = createProject(reference, "Shared.\n");
+
+    project.write("OTHER.md", reference);
+
+    const config = await loadConfig(project.root);
 
     await runSync(config, { names: ["blocks"] });
 
     expect(config.context.filesystem.discard()).toEqual([
       {
-        file: "INSTRUCTIONS.md",
+        file: "AGENTS.md",
         status: "synced",
       },
     ]);
@@ -88,5 +96,50 @@ describe("reference directive", () => {
     ).rejects.toThrow(
       'AGENTS.md: line 3: Unknown directive in "<!-- @referenc x -->"',
     );
+  });
+});
+
+describe("without metalbrain's package", () => {
+  const reference = "<!-- @reference @auaust/metalbrain/sections/backlog.md -->\n<!-- @end -->\n";
+
+  async function syncAll(agentsFile: string, dependencies = {}) {
+    const project = createTemporaryProject({
+      "package.json": JSON.stringify({
+        name: "project",
+        type: "module",
+        devDependencies: dependencies,
+      }),
+      "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+      "src/index.ts": "",
+      "AGENTS.md": agentsFile,
+    });
+
+    const failures = await runSync(
+      await loadConfig(project.root, { reporter: createTestReporter() }),
+    );
+
+    return failures.map(({ error }) => String(error)).join("\n");
+  }
+
+  test.each([
+    [
+      "undeclared",
+      {},
+      /declares no @auaust\/metalbrain in its package\.json: install it/,
+    ],
+    [
+      "declared and not installed",
+      { "@auaust/metalbrain": "*" },
+      /declares @auaust\/metalbrain, which is not installed/,
+    ],
+  ])(
+    "sync fails on a reference, the package %s",
+    async (_, dependencies, message) => {
+      await expect(syncAll(reference, dependencies)).rejects.toThrow(message);
+    },
+  );
+
+  test("sync passes where no agent file holds a reference", async () => {
+    expect(await syncAll("# Agents\n")).toBe("");
   });
 });

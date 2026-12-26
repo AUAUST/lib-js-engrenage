@@ -27,6 +27,7 @@ export { default as toolsJscpd } from "#tools/jscpd/extension";
 export { default as toolsLefthook } from "#tools/lefthook/extension";
 export { default as toolsMetalbrainClaude } from "#tools/metalbrain/claude/extension";
 export { default as toolsMetalbrain } from "#tools/metalbrain/extension";
+export { default as toolsMetalbrainIntegration } from "#tools/metalbrain/integration/extension";
 export { default as toolsMetalbrainPlanning } from "#tools/metalbrain/planning/extension";
 export { default as toolsPnpm } from "#tools/pnpm/extension";
 export { default as toolsPrettier } from "#tools/prettier/extension";
