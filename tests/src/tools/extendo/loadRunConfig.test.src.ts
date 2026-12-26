@@ -22,7 +22,7 @@ import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { loadRunConfig, resolveRunDebug } from "#tools/extendo";
-import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 import engrenage from "#bin/engrenage";
 
@@ -134,7 +134,7 @@ describe("sync --check", { timeout: workflowTimeout }, () => {
 
     const config = await loadConfig(project.root, { reporter });
 
-    const source = await loadDeclaredSource(config);
+    const source = await loadProjectSource(config);
 
     const findings = await withClaudeVersion(async () => {
       await checkAgentFiles(source, { checks: [], reports: ["integration"] });

@@ -11,7 +11,8 @@ import {
   type CommitMessage,
 } from "#tools/git";
 import { commitSubjectLimit, commitTypes } from "#tools/git/constants";
-import { createReferenceContext, findDisclosure } from "#tools/metalbrain";
+import { createReferenceContext } from "#tools/github";
+import { findDisclosure } from "#tools/metalbrain";
 import { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import type { ReferenceContext } from "#foundation/references";

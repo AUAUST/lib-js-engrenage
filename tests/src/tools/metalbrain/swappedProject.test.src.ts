@@ -24,7 +24,7 @@ import {
   listAgentReferenceFiles,
   listLocalFilePatterns,
   loadAgentRuntimes,
-  loadSyncSource,
+  loadProjectSource,
 } from "#tools/metalbrain";
 import {
   createAgentFileCheck,
@@ -293,7 +293,7 @@ test(
     const uninstalled = createProject();
 
     await expect(
-      loadSyncSource(await loadConfig(uninstalled.root)),
+      loadProjectSource(await loadConfig(uninstalled.root)),
     ).rejects.toThrow("is not installed: run `pnpm install`");
 
     const stated = createProject({
@@ -313,7 +313,7 @@ test(
     linkMetalbrain(unconfigured);
 
     await expect(
-      loadSyncSource(await loadConfig(unconfigured.root)),
+      loadProjectSource(await loadConfig(unconfigured.root)),
     ).rejects.toThrow(
       "holds no .config/metalbrain.ts: create it, default-exporting `defineMetalbrainConfig.at(import.meta.url)()`",
     );

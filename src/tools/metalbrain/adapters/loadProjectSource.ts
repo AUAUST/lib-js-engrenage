@@ -1,16 +1,11 @@
+import { cacheAsync } from "@auaust/toolkit/function";
 import type { ProjectSource } from "@auaust/metalbrain/commands";
 
 import { metalbrain } from "#constants";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
-/**
- * The source of `config`'s project, over the files it staged, as the metalbrain
- * package it declares reads it from metalbrain's own config.
- *
- * @throws {Error} That package is not installed, or that config is missing.
- */
-export async function loadDeclaredSource({
+async function loadSource({
   context: { root, reporter, filesystem },
 }: LoadedConfig): Promise<ProjectSource> {
   const { loadHostedSource } = await loadMetalbrain(root, "commands");
@@ -25,3 +20,11 @@ export async function loadDeclaredSource({
 
   return source;
 }
+
+/**
+ * What metalbrain's package reads of `config`'s project, over the files it
+ * staged, from metalbrain's own config; one source per loaded config.
+ *
+ * @throws {Error} That package is not installed, or that config is missing.
+ */
+export const loadProjectSource = cacheAsync(loadSource);

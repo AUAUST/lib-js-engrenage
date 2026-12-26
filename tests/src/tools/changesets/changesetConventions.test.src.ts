@@ -9,7 +9,7 @@ import { splitFrontmatter } from "#foundation/markdown";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 async function loadRenderer(installed: boolean) {
   const project = hostMetalbrain(
@@ -28,7 +28,7 @@ async function loadRenderer(installed: boolean) {
   );
 
   return await loadFragmentRenderer(
-    await loadDeclaredSource(await loadConfig(project.root)),
+    await loadProjectSource(await loadConfig(project.root)),
   );
 }
 

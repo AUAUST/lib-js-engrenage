@@ -5,8 +5,7 @@ import { dependencyFields } from "#project/package/constants";
 import type { Directory } from "#types";
 
 /**
- * Whether the `package.json` in `directory` declares metalbrain's own package,
- * which then runs in place of engrenage's copy.
+ * Whether the `package.json` in `directory` declares metalbrain's package.
  *
  * @throws {Error} It names the package but is no valid JSON.
  */

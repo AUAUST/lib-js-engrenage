@@ -6,7 +6,7 @@ import { getMissingRuleTemplates } from "@auaust/metalbrain/instructions";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 async function renderRules(options: string) {
   const project = hostMetalbrain(
@@ -26,7 +26,7 @@ async function renderRules(options: string) {
     filesystem,
     renderer,
     instructions,
-  } = await loadInstructionInputs(await loadDeclaredSource(loaded));
+  } = await loadInstructionInputs(await loadProjectSource(loaded));
 
   const templates = await getMissingRuleTemplates({
     filesystem,

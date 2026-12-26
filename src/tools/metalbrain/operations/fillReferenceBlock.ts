@@ -1,6 +1,6 @@
 import { cache } from "@auaust/toolkit/function";
 
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { DirectiveFill, LoadedConfig } from "#project/config";
 
@@ -16,7 +16,7 @@ async function buildFiller(config: LoadedConfig) {
   ]);
 
   return createReferenceFiller(
-    await loadInstructionInputs(await loadSyncSource(config)),
+    await loadInstructionInputs(await loadProjectSource(config)),
   );
 }
 

@@ -9,6 +9,7 @@ export { githubSection } from "#tools/github/config/sections/githubSection.ts";
 // @end
 
 // @barrel operations
+export { createReferenceContext } from "#tools/github/operations/createReferenceContext.ts";
 export { locateWorkflowFiles } from "#tools/github/operations/locateWorkflowFiles.ts";
 export { readManifestRepository } from "#tools/github/operations/readManifestRepository.ts";
 export { readRepository } from "#tools/github/operations/readRepository.ts";

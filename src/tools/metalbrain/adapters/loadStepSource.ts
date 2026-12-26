@@ -1,6 +1,6 @@
 import type { ProjectSource } from "@auaust/metalbrain/commands";
 
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 import type { StepContext } from "#project/steps";
 
 /**
@@ -10,7 +10,7 @@ import type { StepContext } from "#project/steps";
 export async function loadStepSource(
   context: StepContext,
 ): Promise<ProjectSource> {
-  const source = await loadSyncSource(context);
+  const source = await loadProjectSource(context);
 
   return {
     ...source,

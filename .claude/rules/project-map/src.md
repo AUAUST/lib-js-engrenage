@@ -78,7 +78,7 @@ src/  foundation < nexus < batiment < project < tools < workflows  The published
 │  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its init steps, settings sync target and permission list.
 │  │  ├─ definer  The definer of a project's metalbrain config, loadable without the rest of the domain, as the hooks load it on every shell command.
 │  │  ├─ integration  What runs only in a project on metalbrain's package: the sync and checks of its agent files, the files it writes and its lint pack.
-│  │  └─ package  The switch from engrenage's copy of metalbrain to the package a project declares, and what is reached in that package, loadable without the copy.
+│  │  └─ package  Whether a project declares metalbrain's package, and the loading of what engrenage reaches in it.
 │  ├─ pnpm*  Configure package management and dependency policies.
 │  ├─ prettier*  Configure code formatting.
 │  ├─ pytest  Test Python code with pytest: the `pytest` command, its toolchain entry, gate step, synced `pytest.toml`, cache, and the Ruff rules its idioms break on the files it collects.

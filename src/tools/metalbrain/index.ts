@@ -25,14 +25,12 @@ export { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts
 export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
-export { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
+export { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 export { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
-export { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
 // @end
 
 // @barrel operations
 export { checkStop } from "#tools/metalbrain/operations/checkStop.ts";
-export { createReferenceContext } from "#tools/metalbrain/operations/createReferenceContext.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { findDisclosure } from "#tools/metalbrain/operations/findDisclosure.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";

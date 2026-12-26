@@ -2,7 +2,7 @@ import { metalbrain, packageJsonFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
 import { markdownComment } from "#foundation/markdown/constants";
 import { toBlockSyntax } from "#project/sync";
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
@@ -62,7 +62,7 @@ export async function listAgentReferenceFiles(
     loadMetalbrain(root, "runtimes"),
   ]);
 
-  const { filesystem, loadAgents } = await loadSyncSource(config);
+  const { filesystem, loadAgents } = await loadProjectSource(config);
 
   const agents = await loadAgents();
 

@@ -1,6 +1,6 @@
 import type { AgentFilePart } from "@auaust/metalbrain/commands";
 
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
@@ -19,5 +19,5 @@ export async function writeSyncedFiles(
     writeAgentFiles,
   } = await loadMetalbrain(config.context.root, "commands");
 
-  await writeAgentFiles(await loadSyncSource(config), options);
+  await writeAgentFiles(await loadProjectSource(config), options);
 }

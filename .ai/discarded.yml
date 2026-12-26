@@ -1265,3 +1265,10 @@ entries:
     facts:
       - Calling syncAgents instead fails 16 tests of four files under tests/src/tools/metalbrain, on the missing GitHub snapshot (run at 3f34b71a8).
     created: 2026-12-25T02:54:00Z
+  - id: DS-be07f8
+    subject: namespace type imports for lazily loaded package entries
+    need: typing `loadMetalbrain` entries without listing each member
+    reason: project lint reserves namespace imports for project modules
+    facts:
+      - "`engrenage/no-external-namespace` refuses `import type * as` of an external package, in `src/tools/metalbrain/package/operations/loadMetalbrain.ts`"
+    created: 2026-12-26T06:37:19Z

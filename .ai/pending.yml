@@ -17,3 +17,15 @@ entries:
     why: "outside the walk, best after #1331 moves planning"
     owner: "#617, #312"
     created: 2026-12-23T08:29:26Z
+  - id: PD-ba1836
+    subject: two backlog entries on metalbrain code
+    what: file BL-7005b1 and BL-a2857c in metalbrain's backlog, then close them here
+    why: their code left engrenage with its copy; metalbrain's backlog has neither
+    owner: "#1417"
+    created: 2026-12-26T04:41:23Z
+  - id: PD-dc1506
+    subject: 0.34.0 migration note read before installing
+    what: in each project upgraded to engrenage 0.34.0, apply the note's before-installing steps first
+    why: engrenage migrations prints it only once installed, when hooks reading a refused config are already off
+    owner: "#1379"
+    created: 2026-12-26T04:41:26Z

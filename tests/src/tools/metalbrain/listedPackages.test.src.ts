@@ -13,7 +13,7 @@ import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
-import { loadDeclaredSource } from "#tools/metalbrain/adapters/loadDeclaredSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 const name = "@fixtures/subject";
 
@@ -107,7 +107,7 @@ describe("listed packages", () => {
       });
 
       const inputs = await loadInstructionInputs(
-        await loadDeclaredSource(loaded),
+        await loadProjectSource(loaded),
       );
 
       await addAgentRules(inputs, ["subject"]);

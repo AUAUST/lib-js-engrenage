@@ -1,4 +1,4 @@
-import { readRepository } from "#tools/github";
+import { readRepository } from "#tools/github/operations/readRepository.ts";
 import type { ReferenceContext } from "#foundation/references";
 import type { LoadedConfig } from "#project/config";
 

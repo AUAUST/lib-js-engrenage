@@ -5,7 +5,7 @@ import { loadWorkspace } from "@auaust/metalbrain/commands";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import { loadSyncSource } from "#tools/metalbrain/adapters/loadSyncSource.ts";
+import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 test.each([
   ["export default {};", []],
@@ -20,7 +20,7 @@ test.each([
 
   const config = await loadConfig(project.root);
 
-  const workspace = await loadWorkspace(await loadSyncSource(config));
+  const workspace = await loadWorkspace(await loadProjectSource(config));
 
   expect(workspace).toEqual({
     root: config.context.root,
@@ -29,5 +29,5 @@ test.each([
     agents,
   });
 
-  expect(await loadWorkspace(await loadSyncSource(config))).toBe(workspace);
+  expect(await loadWorkspace(await loadProjectSource(config))).toBe(workspace);
 });

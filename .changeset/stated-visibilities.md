@@ -20,7 +20,7 @@
 - Remove! commit gate hints on related backlog entries, and default refusal of `.ai/` drafts, handoffs and reports, in projects without `@auaust/metalbrain`
 - Remove! `agents.runtimes` slot, `agents.preferred` accepting the agents engrenage and `@auaust/metalbrain` recognise
   Migrate: before installing, remove from each extension its `agents.runtimes` entries, whose agent files nothing writes any more.
-- Add! `@auaust/metalbrain` as an optional peer, from 0.2.0 on
+- Add! `@auaust/metalbrain` as an optional peer, at `^0.2.0`
 - Remove! `agents.instructions` and `agents.rules` entries of `@auaust/metalbrain/planning`, metalbrain registering its own
   Migrate: before installing, remove from `extensions` each choice naming one.
 - Change! metalbrain's lint pack, sync targets, Claude settings and init steps to run only in projects on `@auaust/metalbrain`, its `eslint.packs` entry moving to the extension `@auaust/metalbrain/package`

@@ -354,6 +354,7 @@ taps:
   - {id: FR-10397a, at: 2026-12-26T02:29:31Z, note: adding a domain with an extension.ts}
   - {id: FR-98ed18, at: 2026-12-26T02:58:41Z, note: unquoted glob in a grep option under zsh}
   - {id: FR-71e24f, at: 2026-12-26T03:21:56Z, note: "deleting a module a barrel lists, and an extension the builtins barrel lists, blocked codegen and sync until both were edited by hand"}
+  - {id: FR-fdcc37, at: 2026-12-26T06:37:15Z, note: dash separators used after the refusal}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2770,3 +2771,13 @@ entries:
     tried: Building after deleting the metalbrain copy
     stopped: Two tests of extensionPackage.test.dist.ts failed on the behavior an earlier commit removed; rewrote them
     created: 2026-12-26T04:16:15Z
+  - id: FR-aefb3d
+    subject: agent brief without Thoroughness line
+    tried: merger dispatched without the line
+    stopped: dispatch guard refused; sent again with it
+    created: 2026-12-26T04:41:55Z
+  - id: FR-1b96d2
+    subject: gate run disturbed by concurrent edits
+    tried: editing sources while `gate --all` ran in the background
+    stopped: the run failed on a half-edited barrel, saying nothing of the base; reran on the final code
+    created: 2026-12-26T06:37:17Z
