@@ -201,6 +201,7 @@ github:
     - BL-059932
     - BL-1b3d98
     - BL-caff36
+    - BL-b761af
 grammaire:
   purpose: "The planned @auaust/grammaire library: parses and composes text formats by their own grammar (Markdown, JSON, TOML, shell words and commands, comments), text in and text out, never paths, files, syntax trees or generated source code."
   entries:
@@ -256,6 +257,8 @@ nexus:
   entries:
     - BL-23985a
     - BL-98b3c9
+    - BL-cee1cd
+    - BL-7ad663
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:

@@ -26,3 +26,12 @@ entries:
     leads:
       - '"Claude settings" against "Claude and Codex settings", "issue contract" against "issue protocol", 2026-12-22'
     created: 2026-12-22T02:32:37Z
+  - id: BL-b761af
+    title: Metalbrain accepts label descriptions GitHub refuses
+    why: A label description over 100 characters passes the config and every gate, then fails the label sync
+    want: The config refuses it, naming the label and the limit; metalbrain owns the fix
+    facts:
+      - GitHub answers 422, "description is too long (maximum is 100 characters)", on creating such a label (nexus label sync, 2026-12-27)
+    related:
+      - BL-caff36
+    created: 2026-12-26T22:39:49Z

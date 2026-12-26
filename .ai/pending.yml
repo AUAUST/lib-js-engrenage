@@ -43,7 +43,7 @@ entries:
     created: 2026-12-26T22:17:28Z
   - id: PD-c382f5
     subject: nexus GitHub and npm release setup
-    what: "user: push main, labels sync, description, NPM_READ_TOKEN; before a release: Actions may open pull requests, npm publish rights, ci:publish back on"
+    what: "user: description; before a release: Actions may open pull requests, npm publish rights, ci:publish back on in engrenage.config.ts"
     why: agents cannot write there
-    owner: "#1430"
+    owner: "#1436"
     created: 2026-12-26T22:32:50Z

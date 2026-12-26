@@ -19,3 +19,23 @@ entries:
     facts:
       - The reader of engrenage on the declareObject of metalbrain loses a default that one copy keeps (run, 2026-12-26)
     created: 2026-12-26T21:13:42Z
+  - id: BL-cee1cd
+    title: Two config files of one tool differing only by extension load the first silently
+    sites:
+      - src/foundation/config/operations/findConfigFile.ts
+      - AUAUST/lib-js-engrenage#1433
+    why: An edit to the ignored file has no effect and nothing says so
+    want: An error naming both, as for two forms
+    facts:
+      - t.config.js beside t.config.mjs gives the first without an error (run on createConfigLoader, 2026-12-26)
+    related:
+      - BL-23985a
+    created: 2026-12-26T22:41:25Z
+  - id: BL-7ad663
+    title: The agents.instructions slot has two declarations, engrenage's and metalbrain's, each with its own schema
+    sites:
+      - src/tools/metalbrain/constants.ts
+      - AUAUST/lib-js-engrenage#1435
+    why: Once slots state versions, engrenage's would refuse a newer metalbrain contribution
+    want: Engrenage uses the declaration metalbrain exports
+    created: 2026-12-26T22:41:27Z

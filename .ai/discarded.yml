@@ -1284,3 +1284,10 @@ entries:
     need: know which contract version a user config was written for
     reason: the definer is the installed package, so it states the installed version, not the written one
     created: 2026-12-26T22:12:40Z
+  - id: DS-65a702
+    subject: module.registerHooks to refresh imported modules
+    need: config refresh in nexus re-reading what a config imports (#1433)
+    reason: process-wide, misses CommonJS, duplicates modules shared with the host
+    facts:
+      - CommonJS imports stay stale under a resolve hook adding a query, run on Node 24.22.2, 2026-12-26
+    created: 2026-12-26T22:41:23Z

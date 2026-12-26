@@ -140,6 +140,20 @@ Labels are each repository's own: pick them by their description.
 
 | Label | Description |
 | --- | --- |
+| Compatibility | Versions of a contract: upgrades, former forms, refusals, warnings and samples. |
+| Configuration | Finding, loading and refreshing a tool's config file. |
+| Delivery | CI workflows, changesets, versions, changelogs and publishing. |
+| Dependencies | Dependencies and their upgrades, `@auaust/engrenage` included. |
+| Documentation | Public documentation: README, JSDoc and contract docs. |
+| Extensions | What others add to a tool: extensions, slots, contributions and their registry. |
+| Linting | Lint rules and conventions, other than structure boundaries. |
+| Metalbrain | Instruction content and agent records: AGENTS.md, rules, skills, backlog and logs. |
+| Options | Declaring options: their schemas, defaults, documentation and derived types. |
+| Packaging | Build outputs, entries and their independence, the emitted manifest and bundling. |
+| Sources | Where option values come from: named sources, precedence, merging and origins. |
+| Structure | Namespaces, domains, roles, aliases, barrels, project maps and import boundaries. |
+| Tests | The package's own test suites, their layout, helpers and fixtures. |
+| Typing | Type-level contracts and compiler settings: inference, precision, overloads and tsconfig. |
 | ⏳️ — Awaiting others | Waiting for approval, information or feedback from non-developers |
 | ⏳️ — Delayed | Waiting for a better time to work on this. |
 | ⏳️ — High priority | The sooner the better! |

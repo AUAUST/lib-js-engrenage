@@ -457,6 +457,90 @@
       "nodeId": "R_kgDOV0iOKQ",
       "labels": [
         {
+          "id": 13643115054,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFqLg",
+          "name": "Compatibility",
+          "description": "Versions of a contract: upgrades, former forms, refusals, warnings and samples."
+        },
+        {
+          "id": 13643115125,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFqdQ",
+          "name": "Configuration",
+          "description": "Finding, loading and refreshing a tool's config file."
+        },
+        {
+          "id": 13643115196,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFqvA",
+          "name": "Delivery",
+          "description": "CI workflows, changesets, versions, changelogs and publishing."
+        },
+        {
+          "id": 13643115245,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFq7Q",
+          "name": "Dependencies",
+          "description": "Dependencies and their upgrades, `@auaust/engrenage` included."
+        },
+        {
+          "id": 13643115283,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFrEw",
+          "name": "Documentation",
+          "description": "Public documentation: README, JSDoc and contract docs."
+        },
+        {
+          "id": 13643115319,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFrNw",
+          "name": "Extensions",
+          "description": "What others add to a tool: extensions, slots, contributions and their registry."
+        },
+        {
+          "id": 13643115366,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFrZg",
+          "name": "Linting",
+          "description": "Lint rules and conventions, other than structure boundaries."
+        },
+        {
+          "id": 13643115407,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFrjw",
+          "name": "Metalbrain",
+          "description": "Instruction content and agent records: AGENTS.md, rules, skills, backlog and logs."
+        },
+        {
+          "id": 13643115453,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFrvQ",
+          "name": "Options",
+          "description": "Declaring options: their schemas, defaults, documentation and derived types."
+        },
+        {
+          "id": 13643115500,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFr7A",
+          "name": "Packaging",
+          "description": "Build outputs, entries and their independence, the emitted manifest and bundling."
+        },
+        {
+          "id": 13643115536,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFsEA",
+          "name": "Sources",
+          "description": "Where option values come from: named sources, precedence, merging and origins."
+        },
+        {
+          "id": 13643115561,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFsKQ",
+          "name": "Structure",
+          "description": "Namespaces, domains, roles, aliases, barrels, project maps and import boundaries."
+        },
+        {
+          "id": 13643115620,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFsZA",
+          "name": "Tests",
+          "description": "The package's own test suites, their layout, helpers and fixtures."
+        },
+        {
+          "id": 13643115672,
+          "nodeId": "LA_kwDOV0iOKc8AAAADLTFsmA",
+          "name": "Typing",
+          "description": "Type-level contracts and compiler settings: inference, precision, overloads and tsconfig."
+        },
+        {
           "id": 13146732950,
           "nodeId": "LA_kwDOV0iOKc8AAAADD5s5lg",
           "name": "⏳️ — Awaiting others",
