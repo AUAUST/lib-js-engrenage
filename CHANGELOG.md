@@ -1,5 +1,12 @@
 # @auaust/engrenage
 
+## 0.34.1
+
+### Patch Changes
+
+- Fix `engrenage migrations` failing in a project whose config the upgrade refuses (6e9f3ec22)
+- Fix `engrenage migrations` starting from an earlier upgrade, or failing without `--from`, before the first sync after an upgrade (6e9f3ec22)
+
 ## 0.34.0
 
 ### Minor Changes
