@@ -1,4 +1,0 @@
-{
-  "specifier": "future/metalbrain/workspace",
-  "purpose": "The workspace agents work in: its root, its files, the directory holding metalbrain's state and the agents working there."
-}

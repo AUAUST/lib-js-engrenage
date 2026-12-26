@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
@@ -532,9 +533,8 @@ export default {
       });
 
       const fragment = readFileSync(
-        join(
-          import.meta.dirname,
-          "../../../../data/metalbrain/skills/analysis.md",
+        fileURLToPath(
+          import.meta.resolve("@auaust/metalbrain/skills/analysis.md"),
         ),
         "utf-8",
       );

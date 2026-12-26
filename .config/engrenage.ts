@@ -141,7 +141,6 @@ export default defineConfig({
         "src/tools/eslint/types/rules/*.ts",
         "src/tools/eslint/defaults/types/EngrenageRules.ts",
         "src/batiment/typescript/lint/types/BatimentRules.ts",
-        "src/metalbrain/lint/types/MetalbrainRules.ts",
         "src/workflows/config/types/ConfigInput.ts",
         // @debt the config input types are listed one by one: their names come from the config schemas' export names, which no glob matches apart from the hand-written `ObjectInput.ts`
         "src/batiment/roles/types/RoleInput.ts",
@@ -213,13 +212,8 @@ export default defineConfig({
     exports: {
       "./effects/*.json": "data/effects/*.json",
       "./apis/*": "data/apis/*.d.ts",
-      "./metalbrain/templates/*.md": "data/metalbrain/templates/*.md",
       "./metalbrain/rules/*.md": "data/metalbrain/rules/*.md",
       "./metalbrain/sections/*.md": "data/metalbrain/sections/*.md",
-      "./metalbrain/skills/*.md": "data/metalbrain/skills/*.md",
-      "./metalbrain/shared/*.md": "data/metalbrain/shared/*.md",
-      "./metalbrain/models.json": "data/metalbrain/models.json",
-      "./metalbrain/thoroughness.json": "data/metalbrain/thoroughness.json",
       "./package.json": "package.json",
       "./github/workflows/*.yml": "data/github/workflows/*.yml",
       "./tsconfig/*.json": "data/tsconfig/*.json",

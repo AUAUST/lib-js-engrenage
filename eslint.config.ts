@@ -1,4 +1,4 @@
-import { boundaryImports, entryImports } from "#tooling/eslint";
+import { boundaryImports } from "#tooling/eslint";
 import { boundaries } from "#tooling/eslint/constants";
 import { defineEslintConfig } from "#tools/eslint";
 
@@ -8,11 +8,8 @@ const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"
 const tooling = {
   rules: {
     "boundary-imports": boundaryImports,
-    "entry-imports": entryImports,
   },
 };
-
-const metalbrainSurface = { alias: "#metalbrain", directory: "src/metalbrain" };
 
 export default defineEslintConfig.at(import.meta.url)(
   {
@@ -56,22 +53,6 @@ export default defineEslintConfig.at(import.meta.url)(
           };
         }),
       ],
-    },
-  },
-  {
-    files: [
-      ".config/**/*.ts",
-      "bin/**/*.ts",
-      "scripts/**/*.ts",
-      "src/**/*.ts",
-      "tooling/**/*.ts",
-    ],
-    ignores: ["src/metalbrain/**"],
-    plugins: {
-      tooling,
-    },
-    rules: {
-      "tooling/entry-imports": ["error", metalbrainSurface],
     },
   },
   boundaries.map(({ name, directories, ignores = [], imports }) => {

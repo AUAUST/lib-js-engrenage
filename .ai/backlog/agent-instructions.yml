@@ -18,7 +18,6 @@ entries:
   - id: BL-54d505
     title: "The commit-type table diverges from #218's decisions"
     sites:
-      - data/metalbrain/rules/git.md:31
       - src/tools/git/constants.ts:98
     why: '#218 › Decisions merge `files` into `cq`, split `ci` from `meta` and gate `css` and `content` by project traits; the table does none of it and adds `snap`, `config` and `debug`, which no decision names. #213 cannot write "today''s table, amended by #218" until one wins.'
     want: "the user settles the authoritative vocabulary on #218."
@@ -36,7 +35,6 @@ entries:
       - .claude/rules/modules.md:18
       - src/tools/eslint/defaults/operations/createDefaultsPlugin.ts
       - src/tools/eslint/defaults/utils/replaceRule.ts
-      - src/metalbrain/facts/operations/createMetalbrainFacts.ts:13
       - src/foundation/options/utils/createResolver.ts:93
     why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"
     want: The user decides both readings, and whether createResolver may take createInputReader's source, defaults and reporter without restating their docs

@@ -167,8 +167,6 @@ entries:
     created: 2026-11-27T05:01:41Z
   - id: BL-2d178d
     title: An assignment expression result loses its target state class
-    sites:
-      - src/metalbrain/runtimes/utils/summarizeAgentCalls.ts:121
     want: a write through results[k] ??= {} charges local state, with no hidden hint
     created: 2026-11-27T10:22:21Z
   - id: BL-97de68
@@ -201,8 +199,6 @@ entries:
     created: 2026-11-28T23:45:11Z
   - id: BL-7b52f2
     title: Tests wait fixed delays without a lint check
-    sites:
-      - data/metalbrain/rules/tests.md:1
     want: An ESLint rule scoped to test files rejecting an awaited timer-based sleep
     facts:
       - rules/tests.md forbids fixed-delay waits in prose only (#1089 writer pass)

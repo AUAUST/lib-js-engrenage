@@ -23,6 +23,7 @@ taps:
   - {id: BL-c2ca61, at: 2026-12-24T16:51:05Z, note: "2026-12-24: aliases first test timed out at 5s in CI release run 51620047698, after 5000 ms in the green run 51601796241; its cold load takes 0.95 s of the test alone, next test 47 ms; aliases, importEffects, config lazyLoading, createTsdownConfig now on workflowTimeout, the createVitestConfig type check on binaryTimeout"}
   - {id: BL-c2ca61, at: 2026-12-24T20:52:26Z, note: "2026-12-24: createCitationPolicy first test timed out at 5.9 s in two worktree gates, 3 to 4 s for the file alone; now on workflowTimeout"}
   - {id: BL-e92583, at: 2026-12-25T21:29:27Z, note: failed again in the full gate at f8d9ee9cb}
+  - {id: BL-e92583, at: 2026-12-26T04:30:39Z, note: "createEslintConfig failed in the stop hook gate of the #1417 worker, passing alone and in its full gate without the variable"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

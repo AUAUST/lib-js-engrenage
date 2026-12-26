@@ -1,3 +1,0 @@
-{
-  "purpose": "Parse, fetch and check issues against the issue contract, including direct `gh` issue reads and writes."
-}

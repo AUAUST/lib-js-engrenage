@@ -6,7 +6,7 @@ paths:
 # Project map: bin
 
 ```
-bin/  The `engrenage`, `metalbrain` and `batiment` CLIs: Node programs published with the package and run in the user's project, each command thin over `src` domains.  (global roles: tsconfig.json tsconfig.*.json executable.ts *.ts)
+bin/  The `engrenage` and `batiment` CLIs: Node programs published with the package and run in the user's project, each command thin over `src` domains.  (global roles: tsconfig.json tsconfig.*.json executable.ts *.ts)
 ├─ batiment  Batiment commands: walk the project structure and report how batiment classifies it.  [debt: Ships batiment's CLI inside engrenage, by an earlier decision outside engrenage's Compass.]
 └─ engrenage{gate pnpm}  Project tooling commands.
    ├─ gate  Checks of changes, commits and the whole project.

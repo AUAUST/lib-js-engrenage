@@ -22,7 +22,6 @@ function lint(directory: string, source: string) {
 test.each([
   ["src/batiment", "batiment", "#foundation/filesystem"],
   ["bin/batiment/actions", "bin/batiment", "#project/structure"],
-  ["src/metalbrain/records", "metalbrain", "#project/config"],
   ["src/foundation/blocks", "grammaire", "node:fs"],
   ["src/foundation/filesystem", "foundation/filesystem", "#foundation/json"],
   ["src/nexus/extensions", "nexus", "#foundation/filesystem"],

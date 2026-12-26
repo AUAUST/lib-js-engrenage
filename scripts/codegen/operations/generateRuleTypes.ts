@@ -25,8 +25,12 @@ const ruleSourcesDirectory: Directory = "src/tools/eslint/types/rules";
 const pluginTypesDirectories: ReadonlyMap<string, Directory> = new Map([
   ["batiment", "src/batiment/typescript/lint/types"],
   ["engrenage", "src/tools/eslint/defaults/types"],
-  ["metalbrain", "src/metalbrain/lint/types"],
 ]);
+
+/**
+ * Prefixes of the plugins whose own package types their rules.
+ */
+const selfTypedPlugins: ReadonlySet<string> = new Set(["metalbrain"]);
 
 const ruleEntry = "Linter.RuleEntry<";
 
@@ -68,7 +72,7 @@ async function readRuleSources(config: LoadedConfig): Promise<RuleSource[]> {
 }
 
 function ownsTypes({ prefix }: RuleSource): boolean {
-  return pluginTypesDirectories.has(prefix);
+  return pluginTypesDirectories.has(prefix) || selfTypedPlugins.has(prefix);
 }
 
 async function createSourceModule(source: RuleSource): Promise<string> {
@@ -127,7 +131,11 @@ export async function generateRuleTypes({
     [rulesFile, createRulesModule(sources)],
   ]);
 
-  for (const source of sources) {
+  const generatedSources = sources.filter(({ prefix }) => {
+    return !selfTypedPlugins.has(prefix);
+  });
+
+  for (const source of generatedSources) {
     const directory = (
       pluginTypesDirectories.get(source.prefix) ?? ruleSourcesDirectory
     );

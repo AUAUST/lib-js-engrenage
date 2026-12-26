@@ -171,7 +171,7 @@ export const commitSubjectLimit = 72;
  */
 export const commitScissors = "# ------------------------ >8 ------------------------";
 
-// @debt the git rule's type table (`data/metalbrain/rules/git.md`) restates this list by hand instead of being rendered from it
+// @debt metalbrain's git rule restates this list by hand in its type table, and nothing holds the two together
 /**
  * Types a commit subject may open with, as `<type>: <summary>`.
  */

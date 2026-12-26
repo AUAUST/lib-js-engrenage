@@ -21,8 +21,6 @@ entries:
     created: 2026-11-22T00:00:00Z
   - id: BL-a2857c
     title: The push deny misses `git -C <path> push`
-    sites:
-      - src/metalbrain/runtimes/constants.ts:161
     why: "`Bash(git push*)` matches the command prefix only; `git -C <path> push` and wrappers pass, and the git rule no longer forbids pushing in prose."
     want: the PreToolUse git check refuses any parsed `git … push`.
     created: 2026-11-22T00:00:00Z

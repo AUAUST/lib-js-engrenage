@@ -183,7 +183,6 @@ entries:
   - id: BL-dfc6ad
     title: Schemas of data files have no role
     sites:
-      - src/metalbrain/planning/issues/api/config/schemas/githubSnapshotSchema.ts:19
       - src/project/sync/config/schemas/syncRecordSchema.ts:3
       - src/tools/pnpm/config/schemas/linkSchema.ts:3
       - src/tools/pnpm/config/schemas/linksSchema.ts:5
@@ -494,7 +493,6 @@ entries:
   - id: BL-7dd9a8
     title: The apis role refuses type aliases and interfaces whose members are all inherited
     sites:
-      - src/metalbrain/planning/issues/api/types
       - src/project/config/types
       - src/project/tsconfig/types
     want: Each factory's returned object typed by an apis/ interface, the role contract accepting these shapes or the types rewritten

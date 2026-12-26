@@ -5,6 +5,3 @@ export type * from "#foundation/markdown/types/MarkdownBlock.ts";
 export type * from "#foundation/markdown/types/MarkdownFrontmatter.ts";
 export type * from "#foundation/markdown/types/MarkdownItem.ts";
 export type * from "#foundation/markdown/types/MarkdownSection.ts";
-export type * from "#foundation/markdown/types/NamedSection.ts";
-export type * from "#foundation/markdown/types/ProseLine.ts";
-export type * from "#foundation/markdown/types/TableCell.ts";

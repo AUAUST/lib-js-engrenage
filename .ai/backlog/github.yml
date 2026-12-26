@@ -28,8 +28,6 @@ entries:
     created: 2026-12-22T02:32:37Z
   - id: BL-7005b1
     title: Resolving the github config loads all of planning
-    sites:
-      - src/metalbrain/planning/options
     why: planning options sit behind the planning entry, so runs reading only CI options pay for issue code
     want: the options load without the issue namespace
     facts:

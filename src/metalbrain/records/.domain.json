@@ -1,4 +1,0 @@
-{
-  "specifier": "future/metalbrain/records",
-  "purpose": "The record core: the kind contract, its YAML store, entry IDs, creation times, taps, schema and word-cap checks, ranked search, the paths a text cites, and the generated index."
-}

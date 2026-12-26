@@ -1,4 +1,0 @@
-{
-  "specifier": "future/metalbrain/files",
-  "purpose": "The port through which metalbrain reads and writes the project's files, and the path helpers it needs."
-}

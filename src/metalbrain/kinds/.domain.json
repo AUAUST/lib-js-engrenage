@@ -1,4 +1,0 @@
-{
-  "specifier": "future/metalbrain/kinds",
-  "purpose": "Every record kind together: the kind an entry ID or a kind name names, how each kind's entries print on one line and the namespace check across kinds."
-}

@@ -19,8 +19,6 @@ const run = promisify(execFile);
 
 const packageName = "@fixtures/engrenage-extension";
 
-const rule = `${packageName}/metalbrain/rules/fixture-rule.md`;
-
 function fromRepository(path: string): string {
   return fileURLToPath(new URL(`../../../../${path}`, import.meta.url));
 }
@@ -39,12 +37,10 @@ function createExtensionProject(
       "",
       "export default {",
       "  extensions: [extension],",
-      '  agents: { preferred: ["claude"] },',
       ...config,
       "};",
       "",
     ].join("\n"),
-    ".claude/rules/fixture-rule.md": `<!-- @reference ${rule} -->\n<!-- @end -->\n`,
     ...files,
   });
 
@@ -89,27 +85,6 @@ describe("an extension package importing only the public entry", () => {
       });
 
       await expect(checked).resolves.toBeDefined();
-    },
-  );
-
-  test(
-    "ships an agent fragment that engrenage sync fills into its rule file",
-    { timeout: binaryTimeout },
-    async () => {
-      const { root, read } = createExtensionProject();
-
-      await run(
-        process.execPath,
-        [getExecutable(), "sync", "agents", "blocks"],
-        {
-          cwd: root,
-        },
-      );
-
-      const synced = read(".claude/rules/fixture-rule.md");
-
-      expect(synced).toContain("paths:\n  - fixture/**");
-      expect(synced).toContain("Shipped by the fixture extension.");
     },
   );
 

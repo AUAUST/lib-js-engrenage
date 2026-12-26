@@ -1,3 +1,0 @@
-{
-  "purpose": "Compare a repository's labels with the declared ones, sync them and prune the undeclared ones."
-}

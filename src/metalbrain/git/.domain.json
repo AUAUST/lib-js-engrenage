@@ -1,3 +1,0 @@
-{
-  "purpose": "What metalbrain reads of a Git repository itself: Git's own output, the lines a checkout changed, and the paths its ignore rules or .gitignore patterns keep from other checkouts."
-}

@@ -17,4 +17,4 @@ paths:
 - A function, constant or schema gets its own module only when a barrel exports it or two modules, tests included, import it.
 - Type path-like arguments inline as the global `Directory`, `File`, `Glob`, or `URL` where accepted, never picked from a larger options type.
 - Global types export only from the root entry.
-- Bundle only `@auaust/toolkit` and Octokit, as devDependencies; list every other runtime package as a dependency or peer dependency, with its optionality.
+- Bundle only `@auaust/toolkit`, as a devDependency; list every other runtime package as a dependency or peer dependency, with its optionality.

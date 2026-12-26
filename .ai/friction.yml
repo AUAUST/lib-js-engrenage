@@ -2765,3 +2765,8 @@ entries:
     tried: sync after adding, then deleting, an extension module
     stopped: "sync loads the barrel before regenerating it: an added one took a second sync, a deleted one blocked sync and agent hooks until the barrel was restored from git"
     created: 2026-12-26T02:05:09Z
+  - id: FR-fecb64
+    subject: Dist-only tests outside the commit gate
+    tried: Building after deleting the metalbrain copy
+    stopped: Two tests of extensionPackage.test.dist.ts failed on the behavior an earlier commit removed; rewrote them
+    created: 2026-12-26T04:16:15Z

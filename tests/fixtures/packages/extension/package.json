@@ -2,8 +2,7 @@
   "name": "@fixtures/engrenage-extension",
   "type": "module",
   "exports": {
-    ".": "./index.ts",
-    "./metalbrain/rules/*.md": "./metalbrain/rules/*.md"
+    ".": "./index.ts"
   },
   "peerDependencies": {
     "@auaust/engrenage": "*"
