@@ -10,12 +10,12 @@
     2. Apply what `pnpm engrenage migrations --from <former version>` prints, 0.33.0's notes included, installing `@auaust/metalbrain` at `^0.1.0`.
     3. Commit.
 - Change! `github.repositories` to state each repository's visibility, metalbrain receiving only those stated (ff39b3173)
-  - Migrate: in this order, as hooks reading a refused config check nothing:
+  - Migrate: in this order, as hooks reading a refused config check nothing; already installed, take every step due before installing, of all notes, at once:
     1. Before installing, remove `github.repositories`.
     2. Install both `@auaust/engrenage@^0.34.0` and `@auaust/metalbrain@^0.2.0` in one command.
     3. Restate each entry as `{ repository, visibility: "private" | "public" }`.
 - Change! metalbrain to know the visibility of the repositories `github.repositories` states alone (ff39b3173)
-  - Migrate: add the current repository and each same-scope dependency agents reference.
+  - Migrate: add the current repository and each same-scope dependency agents reference; with GitHub planning on, then run `pnpm metalbrain github fetch`, which commits the labels of private repositories too, and `pnpm engrenage sync`.
 - Add! commit gate refusal of messages disclosing a repository not stated public, in projects on `@auaust/metalbrain` (ff39b3173)
 - Remove! `metalbrain:rename` command, and sync's refusal of references it renamed (ff39b3173)
 - Remove! `metalbrain` program, `@auaust/metalbrain` alone providing it (ff39b3173)

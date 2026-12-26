@@ -216,6 +216,20 @@ describe("engrenage migrations", { timeout: workflowTimeout }, () => {
     await expect(failure).rejects.toThrow("Release 0.1.0");
   });
 
+  test("starts from the recorded installed version before the sync of an upgrade, in a project whose config the upgrade refuses", async () => {
+    createProject({
+      [changelogPath]: changelog,
+      "engrenage.config.ts": 'export default { github: { repositories: { former: "owner/former" } } };\n',
+      ".config/engrenage/migrations.json": JSON.stringify({
+        "@auaust/engrenage": { installed: "0.2.0", from: "0.1.0" },
+      }),
+    });
+
+    const { messages } = await runDefinition(engrenage, "migrations");
+
+    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+  });
+
   test("fails naming --from for a package without a recorded upgrade", async () => {
     createProject({
       [changelogPath]: changelog,

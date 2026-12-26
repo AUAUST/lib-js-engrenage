@@ -147,7 +147,7 @@ const builtins: readonly CommandDeclaration[] = [
         name: "from",
         type: "string",
         placeholder: "version",
-        description: "print the versions after this one (default: the version sync last upgraded the package from)",
+        description: "print the versions after this one (default: the version the package was last upgraded from)",
       }),
       option({
         name: "to",

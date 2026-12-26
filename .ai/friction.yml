@@ -356,6 +356,7 @@ taps:
   - {id: FR-71e24f, at: 2026-12-26T03:21:56Z, note: "deleting a module a barrel lists, and an extension the builtins barrel lists, blocked codegen and sync until both were edited by hand"}
   - {id: FR-fdcc37, at: 2026-12-26T06:37:15Z, note: dash separators used after the refusal}
   - {id: FR-612371, at: 2026-12-26T06:49:09Z, note: removing a module its barrel lists}
+  - {id: FR-4c68c6, at: 2026-12-26T17:17:32Z}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2782,3 +2783,8 @@ entries:
     tried: editing sources while `gate --all` ran in the background
     stopped: the run failed on a half-edited barrel, saying nothing of the base; reran on the final code
     created: 2026-12-26T06:37:17Z
+  - id: FR-1ac25a
+    subject: backlog read subcommand missing
+    tried: pnpm metalbrain backlog read <ids>
+    stopped: the command is show, while issues use read; read the YAML files
+    created: 2026-12-26T17:17:36Z

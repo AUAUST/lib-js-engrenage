@@ -2,8 +2,8 @@ import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
 import { migratedPackages } from "#tools/changesets/migrations/constants";
 import { listMigrationNotes } from "#tools/changesets/migrations/operations/listMigrationNotes.ts";
-import { readCommittedVersion } from "#tools/changesets/migrations/operations/readCommittedVersion.ts";
 import { readMigrationRecord } from "#tools/changesets/migrations/operations/readMigrationRecord.ts";
+import { resolveFormerVersion } from "#tools/changesets/migrations/operations/resolveFormerVersion.ts";
 import { resolveInstalledPackage } from "#tools/changesets/migrations/operations/resolveInstalledPackage.ts";
 import { writeMigrationRecord } from "#tools/changesets/migrations/operations/writeMigrationRecord.ts";
 import { renderMigrationNotes } from "#tools/changesets/migrations/utils/renderMigrationNotes.ts";
@@ -29,22 +29,17 @@ export async function syncMigrationRecord(config: LoadedConfig): Promise<void> {
 
     if (
       installed == null ||
-      installed.manifest === resolve(root, packageJsonFile)
+      installed.manifest === resolve(root, packageJsonFile) ||
+      current[name]?.installed === installed.version
     ) {
-      continue;
-    }
-
-    const recorded = current[name]?.installed;
-
-    if (recorded === installed.version) {
       continue;
     }
 
     changed = true;
 
-    const former = recorded ?? (await readCommittedVersion(config, name));
+    const former = await resolveFormerVersion(config, installed, current);
 
-    if (former == null || former === installed.version) {
+    if (former == null) {
       updated[name] = { installed: installed.version };
 
       continue;
