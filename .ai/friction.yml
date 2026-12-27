@@ -2837,3 +2837,8 @@ entries:
     tried: eslint:fix and prettier after editing minimumReleaseAgeExclude
     stopped: verifyDepsBeforeRun failed each until pnpm install
     created: 2026-12-26T22:30:24Z
+  - id: FR-e77544
+    subject: barrel listing a deleted module
+    tried: deleting a module of src/foundation/config, then pnpm install and engrenage sync
+    stopped: neither loads and the metalbrain guard hook turns off, since both import the source barrels; edited the barrels by hand
+    created: 2026-12-27T01:30:14Z

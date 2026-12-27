@@ -2,6 +2,7 @@ purpose: pnpm integration and package-manager scripts.
 taps:
   - {id: BL-c44ee1, at: 2026-12-25T21:29:27Z, note: failed again in the full gate at f8d9ee9cb}
   - {id: BL-c44ee1, at: 2026-12-25T23:06:23Z, note: only failure of the worktree gate on the metalbrain swap; it also blocks the stop gate of agents}
+  - {id: BL-78e269, at: 2026-12-27T01:23:55Z, note: "A plain pnpm link: dependency works around it but nothing tells the build is stale: nexus dist predated two source files on 2026-12-27"}
 entries:
   - id: BL-fa8a97
     title: Build policies of installed packages are hand-listed in the pnpm domain
