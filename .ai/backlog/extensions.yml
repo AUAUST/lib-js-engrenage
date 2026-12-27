@@ -85,3 +85,16 @@ entries:
     why: "engrenage and metalbrain each read `agents.instructions` and print what their registry finds (replay of #1435)"
     want: Each finding printed once a run
     created: 2026-12-27T09:44:09Z
+  - id: BL-9a4ba5
+    title: A workspace refuses a config input written under its former name, which the root accepts
+    sites:
+      - src/project/config/utils/checkScopeInputs.ts
+      - src/project/config/utils/readGlobLayers.ts
+    why: Both compare keys with the current input names alone, while the root's reading resolves former names.
+    want: Workspace files and globs entries accept what the root accepts.
+    done: An input renamed with formerNames works in a workspace file and a globs entry.
+    facts:
+      - "No engrenage input states a former name at 515da5ec5; source: text search for formerNames in src."
+    related:
+      - BL-66db03
+    created: 2026-12-27T10:10:55Z

@@ -18,7 +18,7 @@ export async function resolveEnvironmentTsconfig(
   config: ConfigResolver,
   key: TsconfigKey,
 ): Promise<ResolvedEnvironmentTsconfig> {
-  // @debt "tests.dist" is no registration, so it is special-cased here and in testsSection, toDefaultTsconfigFile, listTsconfigTargets, syncTsconfigFiles, toTsconfigEnvironment, toTsconfigOptionPath and the extends, include, paths and skipLibCheck producers; a single lookup from tsconfig key to its environment would remove the branches
+  // @debt "tests.dist" is no registration, so it is special-cased here and in testsSection, toDefaultTsconfigFile, listTsconfigTargets, syncTsconfigFiles, toTsconfigEnvironment, createTsconfigListWarnings and the extends, include, paths and skipLibCheck producers; a single lookup from tsconfig key to its environment would remove the branches
   if (key === "tests.dist") {
     const [tests, registrations] = await Promise.all([
       config.resolve("tests.options"),

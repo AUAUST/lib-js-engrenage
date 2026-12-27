@@ -416,4 +416,40 @@ describe("createResolver", () => {
       source: "config",
     });
   });
+
+  test("reads an input under its former name, refusing other unknown keys", async () => {
+    const section = declareSection({
+      declaration: declare(string(), {
+        optional: { value: "unset" },
+        formerNames: ["former"],
+      }),
+      resolve(value): string | undefined {
+        return value;
+      },
+    });
+
+    function createRenamed(input: Readonly<Record<string, unknown>>) {
+      return createResolver(input, undefined, {
+        sections: {
+          load: () => {
+            return { input: "current", section };
+          },
+        },
+        owner: {
+          name: "tool",
+        },
+        report: ignore,
+      });
+    }
+
+    const config = createRenamed({ former: "given" });
+
+    await expect(config.validate(["current"])).resolves.toBeUndefined();
+
+    expect(await config.resolve("current")).toBe("given");
+
+    await expect(
+      createRenamed({ other: "given" }).validate(["current"]),
+    ).rejects.toThrow('Unknown key "other"');
+  });
 });

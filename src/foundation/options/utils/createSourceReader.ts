@@ -21,11 +21,23 @@ export function createSourceReader<Config>(
     defaults,
     report,
   }: {
+    /**
+     * The tool whose options the input sets, as errors name it.
+     */
     owner: Package;
+    /**
+     * Where the input comes from, as messages name it.
+     */
     source: string;
+    /**
+     * What supplies defaults to an input name, highest precedence first.
+     */
     defaults:
       | ((name: string, reader: Config) => Promise<readonly OptionSource[]>)
       | undefined;
+    /**
+     * Receives each finding that fails no reading.
+     */
     report: FindingReporter;
   },
 ) {

@@ -97,18 +97,6 @@ export const boundaries: readonly {
   {
     name: "nexus",
     directories: ["src/foundation/options"],
-    imports: [
-      "#foundation/modules",
-      "#foundation/thrown",
-      "#types",
-      "@auaust/nexus/options",
-      "@auaust/toolkit",
-      "@standard-schema/spec",
-      "node:crypto",
-      "node:fs/promises",
-      "node:path",
-      "node:url",
-      "valibot",
-    ],
+    imports: ["#types", "@auaust/nexus/options", "@auaust/toolkit", "valibot"],
   },
 ]);

@@ -2968,3 +2968,8 @@ entries:
     tried: pnpm exec in a scratch copy of a checkout with its node_modules
     stopped: verifyDepsBeforeRun; ran its local binaries instead
     created: 2026-12-27T09:44:32Z
+  - id: FR-7fcfa7
+    subject: foreign checkout lacking the reviewer agent
+    tried: agents dispatch --agent reviewer in metalbrain
+    stopped: its installed 0.2.1 names that role merger; dispatched merger instead
+    created: 2026-12-27T09:57:10Z
