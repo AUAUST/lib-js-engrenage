@@ -8,6 +8,12 @@ export {
 } from "#project/config";
 export type { LoadedConfig } from "#project/config";
 export type { Resolvable } from "#types/Resolvable.ts";
+export type { ExtensionChoice } from "@auaust/nexus/extensions";
+export type {
+  ListAdjustment,
+  ListOption,
+  ManagedListOption,
+} from "@auaust/nexus/options";
 
 // @barrel types
 export type * from "#workflows/config/types";

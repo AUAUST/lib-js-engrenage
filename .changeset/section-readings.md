@@ -8,6 +8,8 @@
   1. Rewrite `declaration.resolve(input, context, "a.b")` as `declaration.resolve(input, { context, path: ["a", "b"] })`.
   2. Rewrite `adjust(input, fallback, context, path)` as `adjust(input, fallback, { context, path })`, `path` listing keys.
   3. Drop a context's `reporter` held for `declareList`.
+- Change! the `merge` of `declare` to take the kinds `replace`, `list` and `tree` alone
+  Migrate: Instead of `object`, `record` or `reference`, declare the option with `declareObject` or `declareRecord`, which merge their members.
 - Change! the origin of a value to the shape of `@auaust/nexus/options`
   Migrate: In what `config.origin` returns, read `kind` for `layer`, `"statement"` for `"input"`, and `source` for a default's `name`.
 - Change the messages on invalid options to name the config file or preset setting each one, beside its whole path

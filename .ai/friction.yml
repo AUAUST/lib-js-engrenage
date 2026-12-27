@@ -385,6 +385,7 @@ taps:
   - {id: FR-dffcf9, at: 2026-12-27T10:20:59Z, note: foreign issue draft sections}
   - {id: FR-dffcf9, at: 2026-12-27T12:35:56Z, note: issue draft for another repository refusing Decisions}
   - {id: FR-3723a9, at: 2026-12-27T13:28:02Z, note: issue draft word caps on Decisions}
+  - {id: FR-dffcf9, at: 2026-12-27T14:15:33Z, note: draft check on issues of another repository}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2991,3 +2992,18 @@ entries:
     tried: commit in nexus with a 74-character subject
     stopped: the gate refused it after its other checks; shortened
     created: 2026-12-27T13:41:41Z
+  - id: FR-0c0647
+    subject: GitHub Desktop stash on a branch switch
+    tried: reading uncommitted records and reports in metalbrain after the user switched it to main
+    stopped: they had moved into a stash, shown only by their absence; copied back from it
+    created: 2026-12-27T14:43:52Z
+  - id: FR-16390e
+    subject: pnpm install --force in a scratch project
+    tried: reinstalling a repacked tarball
+    stopped: ran past three minutes; moved to an output test linking the build
+    created: 2026-12-27T15:03:40Z
+  - id: FR-e1c35e
+    subject: configs loaded by an installed nexus in source tests
+    tried: full gate after unlinking nexus
+    stopped: 22 tests failed, Node importing their configs; nexus inlined in vitest.config.ts
+    created: 2026-12-27T15:03:42Z

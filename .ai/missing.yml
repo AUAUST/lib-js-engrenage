@@ -8,6 +8,8 @@ taps:
   - {id: MI-6d327a, at: 2026-12-06T12:53:55Z, note: moved to src/nexus/cli/utils/splitSettled.ts}
   - {id: MI-781f2e, at: 2026-12-09T10:32:59Z, note: jscpd listScannedFiles also derives uncommitted resource globs for foreign namespaces}
   - {id: MI-77256c, at: 2026-12-26T22:17:56Z, note: recreated nexus by moving its entries out and back}
+  - {id: MI-0fcf64, at: 2026-12-27T14:47:31Z, note: "met again judging #1447: scripts comparing exported names and accepted configs of installed 0.35.0 with the build"}
+  - {id: MI-0fcf64, at: 2026-12-27T15:06:58Z, note: "whole member types compared for the nexus release, and about 70 odd configs run on both"}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

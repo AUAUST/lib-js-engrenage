@@ -35,7 +35,6 @@ export async function loadInstructionSlot(
     readonly instructionSlot?: SlotDeclaration<InstructionEntry>;
   } = await loadMetalbrain(root, "instructions/constants");
 
-  // @debt the peer range still admits metalbrain 0.3.0, which declares no slot; raising it to the first release that does leaves this check without a case
   if (instructionSlot === undefined) {
     throw new Error(
       `${metalbrain} ${version}, installed in ${root}, exports no \`instructionSlot\`: upgrade it with @auaust/engrenage`,

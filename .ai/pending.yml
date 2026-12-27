@@ -35,12 +35,6 @@ entries:
     why: seen on 0.2.1 in a test project, 2026-12-26; maybe intended, fewer checks being active
     owner: metalbrain
     created: 2026-12-26T19:59:22Z
-  - id: PD-c382f5
-    subject: nexus GitHub and npm release setup
-    what: "user: description; before a release: Actions may open pull requests, npm publish rights, ci:publish back on in engrenage.config.ts"
-    why: agents cannot write there
-    owner: AUAUST/lib-js-nexus#12
-    created: 2026-12-26T22:32:50Z
   - id: PD-12bd48
     subject: CI time saved by the lint job
     what: compare Check, Lint and shard durations over publish runs after 46849adcd with the 29 s median ceiling
@@ -55,7 +49,7 @@ entries:
     created: 2026-12-27T02:11:16Z
   - id: PD-86dc36
     subject: nexus branches back on main
-    what: 'fast-forward main to nexus in metalbrain once AUAUST/lib-js-metalbrain#28 lands, in engrenage once #1447 lands, then the user pushes. Asked by the user: "Whenever suited, can you please get the nexus branches back on main"'
-    why: both lockfiles link ../nexus, absent in CI, until nexus is on npm
+    what: 'fast-forward main to nexus in engrenage once #1447 lands, then the user pushes; metalbrain done at e924a58. Asked by the user: "Whenever suited, can you please get the nexus branches back on main"'
+    why: "engrenage lockfile links ../nexus, absent in CI, until #1447"
     owner: "#1429"
     created: 2026-12-27T13:32:15Z
