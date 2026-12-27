@@ -5,6 +5,7 @@ import { keys } from "@auaust/toolkit/object";
 import type { OptionPath } from "@auaust/nexus/options";
 
 import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
+import { createReading } from "#foundation/options/utils/createReading.ts";
 import type { InputResolver, Resolver } from "#foundation/options/apis";
 import type { WarningReporter } from "#foundation/options/ports";
 import type {
@@ -248,12 +249,15 @@ export function createResolver<
     try {
       const { declaration } = section;
 
-      const value = await section.resolve(
-        name === undefined || declaration === undefined
-          ? undefined
-          : await inputs.read(name, declaration, config),
-        config,
-      );
+      const reading = name === undefined || declaration === undefined
+        ? undefined
+        : createReading(
+            declaration,
+            await inputs.read(name, declaration, config),
+            [name],
+          );
+
+      const value = await section.resolve(reading?.input, config, reading);
 
       return { value, live: chain.live };
     } finally {

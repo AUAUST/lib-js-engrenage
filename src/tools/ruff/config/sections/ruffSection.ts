@@ -8,10 +8,10 @@ import { ruffDefaults } from "#tools/ruff/constants";
 
 export const ruffSection = declareSection({
   declaration: ruffSchema,
-  resolve(input): TomlTable {
+  resolve(_input, _config, reading): TomlTable {
     const settings = validate(
       tomlTableSchema,
-      ruffSchema.resolve(input, undefined, "ruff"),
+      reading.resolve(undefined),
       "ruff",
     );
 

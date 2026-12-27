@@ -4,7 +4,7 @@ import type { ResolvedTraitAdjustments } from "#project/presets/types";
 
 export const traitAdjustmentsSection = declareSection({
   declaration: traitsSchema,
-  resolve(input): ResolvedTraitAdjustments {
-    return traitsSchema.resolve(input, undefined, "traits");
+  resolve(_input, _config, reading): ResolvedTraitAdjustments {
+    return reading.resolve(undefined);
   },
 });

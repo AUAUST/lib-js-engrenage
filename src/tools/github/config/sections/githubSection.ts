@@ -9,20 +9,20 @@ import type { ResolvedGithub } from "#tools/github/types";
 
 export const githubSection = declareSection({
   declaration: githubSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedGithub> {
+  async resolve(
+    input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<ResolvedGithub> {
     const [traits, { hasDependency }] = await Promise.all([
       config.resolve("traits"),
       config.resolve("dependencies"),
     ]);
 
-    const { repositories: configured, ...resolved } = githubSchema.resolve(
-      input,
-      {
-        traits,
-        hasDependency,
-      },
-      "github",
-    );
+    const { repositories: configured, ...resolved } = reading.resolve({
+      traits,
+      hasDependency,
+    });
 
     const repositories = once(async () => {
       const { optional } = await config.resolve("packageJson");

@@ -4,7 +4,7 @@ import type { ResolvedVscode } from "#tools/vscode/types";
 
 export const vscodeSection = declareSection({
   declaration: vscodeSchema,
-  resolve(input): ResolvedVscode {
-    return vscodeSchema.resolve(input, undefined, "vscode");
+  resolve(_input, _config, reading): ResolvedVscode {
+    return reading.resolve(undefined);
   },
 });

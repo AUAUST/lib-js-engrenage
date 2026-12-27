@@ -9,10 +9,10 @@ import type { PackageName } from "#types";
 
 export const cacheSection = declareSection({
   declaration: cacheSchema,
-  resolve(input, config: ConfigResolver): ResolvedCache {
+  resolve(_input, config: ConfigResolver, reading): ResolvedCache {
     const { root } = config.context;
 
-    const { dir } = cacheSchema.resolve(input, { root }, "cache");
+    const { dir } = reading.resolve({ root });
 
     return freeze({
       dir,

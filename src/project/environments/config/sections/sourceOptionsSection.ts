@@ -6,13 +6,10 @@ import type { ConfigResolver } from "#project/config";
 export const sourceOptionsSection = declareSection({
   declaration: sourceSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof sourceSchema>> {
-    return sourceSchema.resolve(
-      input,
-      await readStructureContext(config),
-      "src",
-    );
+    return reading.resolve(await readStructureContext(config));
   },
 });

@@ -4,11 +4,11 @@ import type { ConfigResolver } from "#project/config";
 
 export const dataOptionsSection = declareSection({
   declaration: dataSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof dataSchema> {
-    return dataSchema.resolve(
-      input,
-      { reporter: config.context.reporter },
-      "data",
-    );
+  resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): OutputOf<typeof dataSchema> {
+    return reading.resolve({ reporter: config.context.reporter });
   },
 });

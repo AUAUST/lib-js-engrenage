@@ -5,14 +5,14 @@ import type { FormatterEntry } from "#project/format/ports";
 
 export const formatterSection = declareSection({
   declaration: formatSchema,
-  resolve(input, config: ConfigResolver): Promise<FormatterEntry | false> {
+  resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<FormatterEntry | false> {
     return selectEntry(config, "format.formatters", {
       key: "format.formatter",
-      name: formatSchema.entries.formatter.resolve(
-        input?.formatter,
-        undefined,
-        "format.formatter",
-      ),
+      name: reading.entry("formatter").resolve(undefined),
     });
   },
 });

@@ -3,7 +3,7 @@ import { extensionsSchema } from "#project/config/config/schemas/extensionsSchem
 
 export const extensionsSection = declareSection({
   declaration: extensionsSchema,
-  resolve(input): OutputOf<typeof extensionsSchema> {
-    return extensionsSchema.resolve(input, undefined, "extensions");
+  resolve(_input, _config, reading): OutputOf<typeof extensionsSchema> {
+    return reading.resolve(undefined);
   },
 });

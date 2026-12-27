@@ -375,6 +375,8 @@ taps:
   - {id: FR-610558, at: 2026-12-27T02:25:06Z, note: grep --include glob unquoted under zsh}
   - {id: FR-06e68e, at: 2026-12-27T02:40:12Z, note: zsh-only syntax in a shell command}
   - {id: FR-8331d6, at: 2026-12-27T03:14:40Z, note: agent hooks load source mid-edit}
+  - {id: FR-e77544, at: 2026-12-27T04:16:02Z, note: removed module still named by a barrel}
+  - {id: FR-610558, at: 2026-12-27T04:23:26Z, note: unquoted glob in zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2881,13 +2883,13 @@ entries:
     tried: Editing a claimed draft by matching an issue reference as `read` prints it
     stopped: "Drafts store it as `#{nexus.11}`, so the match failed and #1436 was first published unchanged; matched the draft form"
     created: 2026-12-27T04:01:06Z
-  - id: FR-4ca08e
-    subject: removed module still named by a barrel
-    tried: sync after deleting modules of foundation/options
-    stopped: engrenage and its hooks load that barrel, so nothing ran; edited the barrel by hand
-    created: 2026-12-27T04:13:29Z
   - id: FR-e9a48d
     subject: codegen type sources unchecked
     tried: gate after moving ListOption to another module
     stopped: the gate regenerated the old import from a map of texts in generateConfigTypes; changed the map
     created: 2026-12-27T04:13:31Z
+  - id: FR-dffcf9
+    subject: draft for another repository refuses decisions
+    tried: stating a settled contract under Decisions of a nexus issue inside an engrenage plan
+    stopped: issue check allows Context and Done when only; moved the decisions to the parent issue
+    created: 2026-12-27T04:23:21Z

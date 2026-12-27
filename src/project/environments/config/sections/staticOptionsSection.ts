@@ -5,16 +5,13 @@ import type { ConfigResolver } from "#project/config";
 export const staticOptionsSection = declareSection({
   declaration: staticSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof staticSchema>> {
-    return staticSchema.resolve(
-      input,
-      {
-        traits: await config.resolve("traits"),
-        reporter: config.context.reporter,
-      },
-      "static",
-    );
+    return reading.resolve({
+      traits: await config.resolve("traits"),
+      reporter: config.context.reporter,
+    });
   },
 });

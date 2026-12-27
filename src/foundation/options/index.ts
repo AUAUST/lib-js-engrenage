@@ -20,6 +20,7 @@ export { managedListOptionSchema } from "#foundation/options/config/schemas/mana
 // @barrel utils
 export { createInputReader } from "#foundation/options/utils/createInputReader.ts";
 export { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
+export { createReading } from "#foundation/options/utils/createReading.ts";
 export { createResolver } from "#foundation/options/utils/createResolver.ts";
 export { describeDefault } from "#foundation/options/utils/describeDefault.ts";
 export { getMemberMerge } from "#foundation/options/utils/getMemberMerge.ts";

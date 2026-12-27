@@ -7,10 +7,14 @@ import type { ConfigResolver } from "#project/config";
 
 export const typescriptOptionsSection = declareSection({
   declaration: typescriptSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof typescriptSchema> {
+  resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): OutputOf<typeof typescriptSchema> {
     const { reporter } = config.context;
 
-    const options = typescriptSchema.resolve(input, { reporter }, "typescript");
+    const options = reading.resolve({ reporter });
 
     const { file } = options.tsconfig.path;
 

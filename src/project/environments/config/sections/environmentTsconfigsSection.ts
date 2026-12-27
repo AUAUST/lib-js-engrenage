@@ -2,7 +2,6 @@ import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
-import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
 import { toDefaultTsconfigFile } from "#project/environments/utils/toDefaultTsconfigFile.ts";
@@ -14,6 +13,7 @@ export const environmentTsconfigsSection = declareSection({
   async resolve(
     input,
     config: ConfigResolver,
+    reading,
   ): Promise<Readonly<Record<string, ResolvedEnvironmentTsconfig>>> {
     const [registrations, withTsconfig] = await Promise.all([
       config.resolve("environments"),
@@ -40,13 +40,10 @@ export const environmentTsconfigsSection = declareSection({
         withTsconfig.map((registration) => {
           const { name } = registration;
 
-          const path = `environments.${name}.tsconfig`;
-
-          const option = environmentTsconfigSchema.resolve(
-            getOwn(registered, name)?.tsconfig,
-            { reporter: config.context.reporter },
-            path,
-          );
+          const option = reading
+            .entry(name)
+            .entry("tsconfig")
+            .resolve({ reporter: config.context.reporter });
 
           return [
             name,

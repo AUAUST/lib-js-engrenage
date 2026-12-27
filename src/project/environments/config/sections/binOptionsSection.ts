@@ -7,16 +7,13 @@ import type { ConfigResolver } from "#project/config";
 export const binOptionsSection = declareSection({
   declaration: binSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof binSchema>> {
-    return binSchema.resolve(
-      input,
-      {
-        ...(await readLayoutContext(config)),
-        ...(await readStructureContext(config)),
-      },
-      "bin",
-    );
+    return reading.resolve({
+      ...(await readLayoutContext(config)),
+      ...(await readStructureContext(config)),
+    });
   },
 });

@@ -8,7 +8,7 @@ import { replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 import type { Declaration } from "#foundation/options/ports";
-import type { LayerMerge } from "#foundation/options/types";
+import type { LayerMerge, RecordDeclaration } from "#foundation/options/types";
 
 /**
  * Declares a record option whose keys `key` validates and whose members `value`
@@ -24,9 +24,14 @@ export function declareRecord<
   Output,
   Context,
   Fallback extends Readonly<Record<string, Input>> = never,
+  Member extends Declaration<Input, Output, Context> = Declaration<
+    Input,
+    Output,
+    Context
+  >,
 >(
   key: GenericSchema<string>,
-  value: Declaration<Input, Output, Context>,
+  value: Declaration<Input, Output, Context> & Member,
   options?: {
     /**
      * Describes the option in its schema.
@@ -44,7 +49,8 @@ export function declareRecord<
       path: string,
     ): void;
   },
-): Declaration<
+): RecordDeclaration<
+  Member,
   | Readonly<Record<string, Input>>
   | ([NoInfer<Fallback>] extends [never] ? never : undefined),
   Readonly<Record<string, Output>>,
@@ -61,7 +67,12 @@ export function declareRecord(
       path: string,
     ): void;
   } = {},
-): Declaration<unknown, unknown, unknown> {
+): RecordDeclaration<
+  Declaration<unknown, unknown, unknown>,
+  unknown,
+  unknown,
+  unknown
+> {
   const { optional, assertResolved } = options;
 
   const schema = createOptionSchema(record(key, value.schema), {
@@ -94,6 +105,7 @@ export function declareRecord(
   const merge: LayerMerge = { kind: "record", value: value.merge ?? replaced };
 
   return freeze({
+    member: value,
     schema,
     merge,
     resolve,

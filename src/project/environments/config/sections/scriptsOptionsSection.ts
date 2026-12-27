@@ -7,16 +7,13 @@ import type { ConfigResolver } from "#project/config";
 export const scriptsOptionsSection = declareSection({
   declaration: scriptsSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof scriptsSchema>> {
-    return scriptsSchema.resolve(
-      input,
-      {
-        ...(await readLayoutContext(config)),
-        ...(await readStructureContext(config)),
-      },
-      "scripts",
-    );
+    return reading.resolve({
+      ...(await readLayoutContext(config)),
+      ...(await readStructureContext(config)),
+    });
   },
 });

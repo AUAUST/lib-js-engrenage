@@ -3,7 +3,7 @@ import { structureSchema } from "#project/structure/config/schemas/structureSche
 
 export const structureOptionsSection = declareSection({
   declaration: structureSchema,
-  resolve(input): OutputOf<typeof structureSchema> {
-    return structureSchema.resolve(input, undefined, "structure");
+  resolve(_input, _config, reading): OutputOf<typeof structureSchema> {
+    return reading.resolve(undefined);
   },
 });

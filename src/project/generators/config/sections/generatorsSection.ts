@@ -9,10 +9,14 @@ import type { ResolvedGenerator } from "#project/generators/types";
 
 export const generatorsSection = declareSection({
   declaration: generatorsSchema,
-  resolve(input, config: ConfigResolver): readonly ResolvedGenerator[] {
+  resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): readonly ResolvedGenerator[] {
     const { scopeDir } = config.context;
 
-    const generators = generatorsSchema.resolve(input, {}, "generators");
+    const generators = reading.resolve({});
 
     return freeze(
       entries(generators).map(([name, { command, inputs, outputs }]) => {

@@ -6,8 +6,8 @@ import type { ResolvedRuntimeSettings } from "#project/config";
 
 export const runtimeSection = declareSection({
   declaration: runtimeSchema,
-  resolve(input): ResolvedRuntimeSettings {
-    const { node } = runtimeSchema.resolve(input, undefined, "runtime");
+  resolve(_input, _config, reading): ResolvedRuntimeSettings {
+    const { node } = reading.resolve(undefined);
 
     return freeze({ node });
   },

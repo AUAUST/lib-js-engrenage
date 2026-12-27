@@ -8,10 +8,10 @@ import { pytestDefaults } from "#tools/pytest/constants";
 
 export const pytestSection = declareSection({
   declaration: pytestSchema,
-  resolve(input): TomlTable {
+  resolve(_input, _config, reading): TomlTable {
     const settings = validate(
       tomlTableSchema,
-      pytestSchema.resolve(input, undefined, "pytest"),
+      reading.resolve(undefined),
       "pytest",
     );
 

@@ -8,12 +8,10 @@ import type { ResolvedPrettier } from "#tools/prettier/types";
 
 export const prettierSection = declareSection({
   declaration: prettierSchema,
-  resolve(input, config: ConfigResolver): ResolvedPrettier {
+  resolve(_input, config: ConfigResolver, reading): ResolvedPrettier {
     const { root, filesystem } = config.context;
 
-    const {
-      prettierignore,
-    } = prettierSchema.resolve(input, config, "prettier");
+    const { prettierignore } = reading.resolve(config);
 
     return freeze(
       composer.compose(

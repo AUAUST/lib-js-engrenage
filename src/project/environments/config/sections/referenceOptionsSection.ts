@@ -7,17 +7,14 @@ import type { ConfigResolver } from "#project/config";
 export const referenceOptionsSection = declareSection({
   declaration: referenceSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof referenceSchema>> {
-    const option = referenceSchema.resolve(
-      input,
-      {
-        structureContract: await config.resolve("structure.contract"),
-        reporter: config.context.reporter,
-      },
-      "reference",
-    );
+    const option = reading.resolve({
+      structureContract: await config.resolve("structure.contract"),
+      reporter: config.context.reporter,
+    });
 
     if (!option.enabled) {
       return option;

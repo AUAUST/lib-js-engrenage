@@ -2,4 +2,7 @@
 
 export type * from "#foundation/options/apis/InputReader.ts";
 export type * from "#foundation/options/apis/InputResolver.ts";
+export type * from "#foundation/options/apis/ObjectReading.ts";
+export type * from "#foundation/options/apis/OptionReading.ts";
+export type * from "#foundation/options/apis/RecordReading.ts";
 export type * from "#foundation/options/apis/Resolver.ts";

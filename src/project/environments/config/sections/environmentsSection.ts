@@ -89,14 +89,11 @@ function registerEnvironment(
 export const environmentsSection = declareSection({
   declaration: environmentsSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<readonly ConfiguredRegistration[]> {
-    const registered = environmentsSchema.resolve(
-      input,
-      await readStructureContext(config),
-      "environments",
-    );
+    const registered = reading.resolve(await readStructureContext(config));
 
     const defaults = await listDefaultRegistrations(config);
 

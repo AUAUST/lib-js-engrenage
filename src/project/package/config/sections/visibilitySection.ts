@@ -6,9 +6,9 @@ import type { Visibility } from "#project/package/types";
 
 export const visibilitySection = declareSection({
   declaration: visibilitySchema,
-  async resolve(input, config: ConfigResolver): Promise<Visibility> {
+  async resolve(_input, config: ConfigResolver, reading): Promise<Visibility> {
     return resolveVisibility(
-      visibilitySchema.resolve(input, undefined, "visibility"),
+      reading.resolve(undefined),
       await config.resolve("packageJson"),
     );
   },

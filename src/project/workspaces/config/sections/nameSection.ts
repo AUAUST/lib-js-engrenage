@@ -9,10 +9,11 @@ import type { PackageName } from "#types";
 export const nameSection = declareSection({
   declaration: nameSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<PackageName | undefined> {
-    const name = nameSchema.resolve(input, undefined, "name");
+    const name = reading.resolve(undefined);
 
     if (name === undefined) {
       const { optional } = await config.resolve("packageJson");

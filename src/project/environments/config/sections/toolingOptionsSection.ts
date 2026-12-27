@@ -6,13 +6,10 @@ import type { ConfigResolver } from "#project/config";
 export const toolingOptionsSection = declareSection({
   declaration: toolingSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof toolingSchema>> {
-    return toolingSchema.resolve(
-      input,
-      await readStructureContext(config),
-      "tooling",
-    );
+    return reading.resolve(await readStructureContext(config));
   },
 });

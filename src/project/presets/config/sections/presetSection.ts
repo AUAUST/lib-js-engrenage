@@ -5,8 +5,12 @@ import type { PresetEntry } from "#project/presets/ports";
 
 export const presetSection = declareSection({
   declaration: presetSchema,
-  async resolve(input, config: ConfigResolver): Promise<PresetEntry | false> {
-    const name = presetSchema.resolve(input, undefined, "preset");
+  async resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<PresetEntry | false> {
+    const name = reading.resolve(undefined);
 
     if (name === undefined) {
       return false;

@@ -5,7 +5,7 @@ import { packageScriptsSchema } from "#project/package/config/schemas/packageScr
 
 export const packageScriptsSection = declareSection({
   declaration: packageScriptsSchema,
-  resolve(input): ManagedListOption<string> | undefined {
-    return packageScriptsSchema.resolve(input, undefined, "packageScripts");
+  resolve(_input, _config, reading): ManagedListOption<string> | undefined {
+    return reading.resolve(undefined);
   },
 });

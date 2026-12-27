@@ -16,10 +16,10 @@ import type { File } from "#types";
 
 export const gitSection = declareSection({
   declaration: gitSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedGit> {
+  async resolve(_input, config: ConfigResolver, reading): Promise<ResolvedGit> {
     const { root, filesystem } = config.context;
 
-    const { gitignore, local } = gitSchema.resolve(input, config, "git");
+    const { gitignore, local } = reading.resolve(config);
 
     const repositoryRoot = await findRepositoryRoot(root);
 

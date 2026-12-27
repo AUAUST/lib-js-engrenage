@@ -5,18 +5,18 @@ import type { ResolvedDefine } from "#project/environments/types";
 
 export const defineSection = declareSection({
   declaration: defineSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedDefine> {
+  async resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<ResolvedDefine> {
     const { root, configFile, filesystem } = config.context;
 
-    return defineSchema.resolve(
-      input,
-      {
-        root,
-        configFile,
-        packageJson: await config.resolve("packageJson"),
-        filesystem,
-      },
-      "define",
-    );
+    return reading.resolve({
+      root,
+      configFile,
+      packageJson: await config.resolve("packageJson"),
+      filesystem,
+    });
   },
 });

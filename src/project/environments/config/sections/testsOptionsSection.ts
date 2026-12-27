@@ -6,18 +6,15 @@ import type { ConfigResolver } from "#project/config";
 export const testsOptionsSection = declareSection({
   declaration: testsSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<OutputOf<typeof testsSchema>> {
     const { published } = await config.resolve("traits");
 
-    return testsSchema.resolve(
-      input,
-      {
-        published,
-        ...(await readStructureContext(config)),
-      },
-      "tests",
-    );
+    return reading.resolve({
+      published,
+      ...(await readStructureContext(config)),
+    });
   },
 });

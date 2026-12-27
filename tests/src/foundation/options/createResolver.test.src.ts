@@ -1,11 +1,12 @@
 import { number, string } from "valibot";
-import { describe, expect, test } from "vitest";
+import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { getOwn } from "@auaust/toolkit/object";
 
 import { declare } from "#foundation/options/config/declarers/declare.ts";
 import { declareList } from "#foundation/options/config/declarers/declareList.ts";
 import { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
+import { declareRecord } from "#foundation/options/config/declarers/declareRecord.ts";
 import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
 import { createResolver } from "#foundation/options/utils/createResolver.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -73,6 +74,71 @@ function createLayeredResolver(
 }
 
 describe("createResolver", () => {
+  test("resolves an option or one of its entries through its reading", async () => {
+    const members = declareRecord(
+      string(),
+      declareObject({
+        size: declare(number(), {
+          optional: {
+            explain: "the base",
+            compute({ base }: { readonly base: number }) {
+              return base;
+            },
+          },
+        }),
+        label: declare(string()),
+      }),
+    );
+
+    const section = declareSection({
+      declaration: members,
+      resolve(_input, _config, reading) {
+        const size = reading.entry("x").entry("size");
+
+        expectTypeOf<Parameters<typeof size.resolve>[0]>().toEqualTypeOf<{
+          readonly base: number;
+        }>();
+
+        return {
+          set: size.resolve({ base: 1 }),
+          unset: reading.entry("y").entry("size").resolve({ base: 1 }),
+          whole: reading.resolve({ base: 1 }),
+          missing: () => reading.entry("y").entry("label").resolve(undefined),
+        };
+      },
+    });
+
+    const resolver = createResolver<
+      undefined,
+      { readonly a: Awaited<ReturnType<typeof section.resolve>> }
+    >(
+      {
+        a: {
+          x: { size: 2, label: "l" },
+        },
+      },
+      undefined,
+      {
+        sections: {
+          load: () => Promise.resolve({ input: "a", section }),
+        },
+        reporter: createTestReporter(),
+      },
+    );
+
+    const { missing, ...resolved } = await resolver.resolve("a");
+
+    expect(resolved).toEqual({
+      set: 2,
+      unset: 1,
+      whole: {
+        x: { size: 2, label: "l" },
+      },
+    });
+
+    expect(missing).toThrow("a.y.label is required");
+  });
+
   test("resolves a shared key once for sections reading it in parallel", async () => {
     let calls = 0;
 

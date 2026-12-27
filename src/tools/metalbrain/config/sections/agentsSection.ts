@@ -27,12 +27,12 @@ async function resolvePreferred(
 
 export const agentsSection = declareSection({
   declaration: agentsSchema,
-  async resolve(input, config: ConfigResolver): Promise<ProjectAgents> {
-    const agents = agentsSchema.resolve(
-      input,
-      { reporter: config.context.reporter },
-      "agents",
-    );
+  async resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<ProjectAgents> {
+    const agents = reading.resolve({ reporter: config.context.reporter });
 
     return freeze({
       ...agents,

@@ -7,9 +7,11 @@ import type { ConfigResolver } from "#project/config";
 
 export const buildSection = declareSection({
   declaration: buildSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedBuild> {
-    const { entries } = buildSchema;
-
+  async resolve(
+    input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<ResolvedBuild> {
     const context = {
       define: await config.resolve("define"),
       traits: await config.resolve("traits"),
@@ -17,14 +19,10 @@ export const buildSection = declareSection({
 
     return freeze({
       configuredOutDir: input?.outDir,
-      clean: entries.clean.resolve(input?.clean, context, "build.clean"),
-      sourcemap: entries.sourcemap.resolve(
-        input?.sourcemap,
-        context,
-        "build.sourcemap",
-      ),
-      minify: entries.minify.resolve(input?.minify, context, "build.minify"),
-      typed: entries.typed.resolve(input?.typed, context, "build.typed"),
+      clean: reading.entry("clean").resolve(context),
+      sourcemap: reading.entry("sourcemap").resolve(context),
+      minify: reading.entry("minify").resolve(context),
+      typed: reading.entry("typed").resolve(context),
     });
   },
 });

@@ -11,7 +11,11 @@ import { workspacesSchema } from "#project/workspaces/config/schemas/workspacesS
 
 export const workspacesOptionsSection = declareSection({
   declaration: workspacesSchema,
-  resolve(input, config: ConfigResolver): OutputOf<typeof workspacesSchema> {
+  resolve(
+    input,
+    config: ConfigResolver,
+    reading,
+  ): OutputOf<typeof workspacesSchema> {
     const scopes = listInputScopes(config.context.registry);
 
     const fields = keys(workspaceSchema.entries);
@@ -20,10 +24,6 @@ export const workspacesOptionsSection = declareSection({
       checkScopeInputs(scopes, entry, `workspaces.globs "${glob}"`, fields);
     }
 
-    return workspacesSchema.resolve(
-      input,
-      { reporter: config.context.reporter },
-      "workspaces",
-    );
+    return reading.resolve({ reporter: config.context.reporter });
   },
 });

@@ -6,14 +6,14 @@ import type { BuildTool } from "#project/build/ports";
 
 export const buildToolSection = declareSection({
   declaration: buildSchema,
-  async resolve(input, config: ConfigResolver): Promise<BuildTool | false> {
+  async resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<BuildTool | false> {
     return selectEntry(config, "build.tools", {
       key: "build.tool",
-      name: buildSchema.entries.tool.resolve(
-        input?.tool,
-        undefined,
-        "build.tool",
-      ),
+      name: reading.entry("tool").resolve(undefined),
       preferred: readPreferredEntry(
         await config.resolve("preset"),
         "build.tools",

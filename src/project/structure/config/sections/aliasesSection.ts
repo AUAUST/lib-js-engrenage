@@ -18,10 +18,14 @@ import type { ResolvedAliases } from "#project/structure/types";
 
 export const aliasesSection = declareSection({
   declaration: aliasesSchema,
-  async resolve(input, config: ConfigResolver): Promise<ResolvedAliases> {
+  async resolve(
+    _input,
+    config: ConfigResolver,
+    reading,
+  ): Promise<ResolvedAliases> {
     const option = await config.resolve("src.options");
 
-    const global = aliasesSchema.resolve(input, undefined, "aliases");
+    const global = reading.resolve(undefined);
 
     const [
       environments,

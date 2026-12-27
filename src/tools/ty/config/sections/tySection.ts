@@ -8,10 +8,10 @@ import { tyDefaults } from "#tools/ty/constants";
 
 export const tySection = declareSection({
   declaration: tySchema,
-  resolve(input): TomlTable {
+  resolve(_input, _config, reading): TomlTable {
     const settings = validate(
       tomlTableSchema,
-      tySchema.resolve(input, undefined, "ty"),
+      reading.resolve(undefined),
       "ty",
     );
 

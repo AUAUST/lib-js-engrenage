@@ -2,6 +2,7 @@ import { freeze } from "@auaust/toolkit/object";
 
 import type { Resolver } from "#foundation/options/apis";
 import type { Declaration, Section } from "#foundation/options/ports";
+import type { ReadingOf } from "#foundation/options/types";
 
 /**
  * Declares a section computed from the input `declaration` validates.
@@ -12,20 +13,29 @@ export function declareSection<
   Input,
   Output,
   Config extends Resolver<unknown, object> = Resolver<unknown, object>,
+  Source extends Declaration<Input, unknown, never> = Declaration<
+    Input,
+    unknown,
+    never
+  >,
 >(options: {
   /**
    * Validates the input the section reads.
    */
-  declaration: Declaration<Input, unknown, never>;
+  declaration: Declaration<Input, unknown, never> & Source;
   /**
    * Recomputes the value on each read instead of caching it.
    */
   live?: boolean;
   /**
-   * Computes the value from the validated input, reading other sections
-   * through `config`.
+   * Computes the value from the validated input, reading other sections through
+   * `config` and resolving the option, or one of its entries, through `reading`.
    */
-  resolve(input: Input, config: Config): Output | Promise<Output>;
+  resolve(
+    input: Input,
+    config: Config,
+    reading: ReadingOf<Source>,
+  ): Output | Promise<Output>;
 }): Section<Output, Config>;
 /**
  * Declares a section reading no input.
@@ -52,7 +62,7 @@ export function declareSection({
 }: {
   declaration?: Declaration<unknown, unknown, never>;
   live?: boolean;
-  resolve(input: unknown, config: never): unknown;
+  resolve(input: unknown, config: never, reading: unknown): unknown;
 }): Section<unknown, never> {
   return freeze({
     declaration,

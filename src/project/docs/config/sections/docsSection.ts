@@ -159,18 +159,15 @@ function completeBudgets(
 export const docsSection = declareSection({
   declaration: docsSchema,
   async resolve(
-    input,
+    _input,
     config: ConfigResolver,
+    reading,
   ): Promise<{
     tags: readonly TagDeclaration[];
     budgets: Readonly<Record<string, DocBudget>>;
     overrun: number;
   }> {
-    const {
-      tags,
-      budgets,
-      overrun,
-    } = docsSchema.resolve(input, undefined, "docs");
+    const { tags, budgets, overrun } = reading.resolve(undefined);
 
     const budgeted = { budgets: completeBudgets(budgets), overrun };
 
