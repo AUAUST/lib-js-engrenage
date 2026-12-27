@@ -67,6 +67,7 @@ function createExtension(
 function createConfig(
   extensions: readonly Extension[],
   roles: readonly object[] = [],
+  structure: object = {},
 ) {
   const reporter = createTestReporter();
 
@@ -78,7 +79,7 @@ function createConfig(
     raw: {
       extensions,
       ...withSourceRuntime({
-        src: { roles },
+        src: { ...structure, roles },
       }),
     },
     configFile: undefined,
@@ -165,6 +166,34 @@ describe("contributed role fields", () => {
       "the default roles of src: src.roles.fixture-pages.owners lists bob more than once",
       `${config.context.root}: src.roles.forms.owners lists ada more than once`,
       `${config.context.root}: src.roles.forms.roles.inputs.owners lists eve more than once`,
+    ]);
+  });
+
+  test("find a duplicated list item on a role a nested namespace enables, naming its whole path", async () => {
+    const {
+      config,
+    } = createConfig([createExtension("fixture", [owners])], [], {
+      structure: {
+        namespaces: {
+          admin: {
+            namespaces: {
+              billing: {
+                roles: {
+                  enable: [{ name: "forms", owners: ["ada", "ada"] }],
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
+    const context = await config.resolve("structure.context");
+
+    await context.walkAll();
+
+    expect(config.context.findings().map(({ message }) => message)).toEqual([
+      `${config.context.root}: src.structure.namespaces.admin.namespaces.billing.roles.enable.forms.owners lists ada more than once`,
     ]);
   });
 

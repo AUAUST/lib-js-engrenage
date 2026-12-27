@@ -382,6 +382,7 @@ taps:
   - {id: FR-eb4aa9, at: 2026-12-27T05:52:37Z, note: zsh-only syntax in a command}
   - {id: FR-2a44f6, at: 2026-12-27T08:09:09Z, note: zsh expanding a separator of equals signs}
   - {id: FR-b551a3, at: 2026-12-27T09:31:00Z, note: unquoted zsh word starting with =}
+  - {id: FR-dffcf9, at: 2026-12-27T10:20:59Z, note: foreign issue draft sections}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2973,3 +2974,8 @@ entries:
     tried: agents dispatch --agent reviewer in metalbrain
     stopped: its installed 0.2.1 names that role merger; dispatched merger instead
     created: 2026-12-27T09:57:10Z
+  - id: FR-a416f7
+    subject: path of an environment structure option
+    tried: namespaces set directly under src in a test config, from the shape of the resolved option
+    stopped: refused as an unknown key; the adapter showed they stand under src.structure
+    created: 2026-12-27T10:21:17Z
