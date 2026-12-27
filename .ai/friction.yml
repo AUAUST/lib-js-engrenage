@@ -383,6 +383,8 @@ taps:
   - {id: FR-2a44f6, at: 2026-12-27T08:09:09Z, note: zsh expanding a separator of equals signs}
   - {id: FR-b551a3, at: 2026-12-27T09:31:00Z, note: unquoted zsh word starting with =}
   - {id: FR-dffcf9, at: 2026-12-27T10:20:59Z, note: foreign issue draft sections}
+  - {id: FR-dffcf9, at: 2026-12-27T12:35:56Z, note: issue draft for another repository refusing Decisions}
+  - {id: FR-3723a9, at: 2026-12-27T13:28:02Z, note: issue draft word caps on Decisions}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2979,3 +2981,8 @@ entries:
     tried: namespaces set directly under src in a test config, from the shape of the resolved option
     stopped: refused as an unknown key; the adapter showed they stand under src.structure
     created: 2026-12-27T10:21:17Z
+  - id: FR-b06d2c
+    subject: planning issue search --repo name
+    tried: --repo lib-js-nexus
+    stopped: takes the short name nexus or the full owner/name; retried with it
+    created: 2026-12-27T11:58:53Z

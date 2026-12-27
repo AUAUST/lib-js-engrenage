@@ -59,3 +59,9 @@ entries:
     why: nothing is released from it yet
     owner: "#1435"
     created: 2026-12-27T02:11:16Z
+  - id: PD-86dc36
+    subject: nexus branches back on main
+    what: 'fast-forward main to nexus in metalbrain once AUAUST/lib-js-metalbrain#28 lands, in engrenage once #1447 lands, then the user pushes. Asked by the user: "Whenever suited, can you please get the nexus branches back on main"'
+    why: both lockfiles link ../nexus, absent in CI, until nexus is on npm
+    owner: "#1429"
+    created: 2026-12-27T13:32:15Z
