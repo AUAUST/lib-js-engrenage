@@ -6,9 +6,9 @@ export interface CommentSyntax {
   /**
    * The text opening a comment that runs to the end of its line.
    */
-  readonly lineComment?: string;
+  readonly lineComment?: string | undefined;
   /**
    * The texts opening and closing a comment.
    */
-  readonly blockComment?: readonly [open: string, close: string];
+  readonly blockComment?: readonly [open: string, close: string] | undefined;
 }

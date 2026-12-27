@@ -30,12 +30,12 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    * depends on the load around it, such as tests with timeouts: after the steps
    * sharing its stage's phase have settled, one exclusive step at a time.
    */
-  readonly exclusive?: true;
+  readonly exclusive?: true | undefined;
   /**
    * The step's whole-project check, run by `gate --all` after the checks of the
    * stages before its own; a step without one is left out of that run.
    */
-  readonly check?: Lazy<GateCheck>;
+  readonly check?: Lazy<GateCheck> | undefined;
 }
 
 declare global {

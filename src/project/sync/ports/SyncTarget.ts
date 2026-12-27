@@ -23,17 +23,17 @@ export interface SyncTarget extends EntryShape, Lazy<SyncRun> {
    * The target's boolean options, each flag name mapped to the description of
    * its `--<name>-<flag>` option; the run receives the flags given.
    */
-  readonly flags?: Readonly<Record<string, string>>;
+  readonly flags?: Readonly<Record<string, string>> | undefined;
   /**
    * The files and parts the target reads; within its stage, it runs after the
    * targets producing them, and reading one a later stage produces is an error.
    */
-  readonly reads?: readonly string[];
+  readonly reads?: readonly string[] | undefined;
   /**
    * The files and parts the target writes, which order the targets reading
    * them after it.
    */
-  readonly produces?: readonly string[];
+  readonly produces?: readonly string[] | undefined;
 }
 
 declare global {

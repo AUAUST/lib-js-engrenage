@@ -14,12 +14,12 @@ export interface PrettierPlugin extends EntryShape, Lazy<Plugin> {
   /**
    * Globs of an override applying `options` to matching files.
    */
-  readonly files?: Globs;
+  readonly files?: Globs | undefined;
   // @debt `options` is dropped without `files`, with no error telling the contributor
   /**
    * Prettier options for the files `files` matches.
    */
-  readonly options?: Options;
+  readonly options?: Options | undefined;
 }
 
 declare global {

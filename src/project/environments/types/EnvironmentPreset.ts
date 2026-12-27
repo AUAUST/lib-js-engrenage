@@ -10,10 +10,10 @@ export interface EnvironmentPreset extends PlacedPreset {
    * How the preset's environments execute, each field kept unless their
    * registration tunes it.
    */
-  readonly execution?: Execution;
+  readonly execution?: Execution | undefined;
   /**
    * Whether the preset's environments run through a bundler pass; unset, the
    * build tool decides.
    */
-  readonly bundled?: boolean;
+  readonly bundled?: boolean | undefined;
 }

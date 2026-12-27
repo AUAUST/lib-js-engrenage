@@ -19,14 +19,15 @@ export interface PresetEntry extends EntryShape {
    * Entry names by slot: the entry picked when its slot's key is unset and
    * the entry is active.
    */
-  readonly prefers?: Readonly<Record<string, string>>;
+  readonly prefers?: Readonly<Record<string, string>> | undefined;
   /**
    * Loads config defaults, a partial config in its own shape, merged under
    * the project's values as each option declares; called once per preset.
    * Setting `preset` or `extensions` fails the config. Without it, the preset
    * sets no defaults.
    */
-  load?(): Promise<Readonly<Record<string, unknown>>>;
+  readonly load?:
+    (() => Promise<Readonly<Record<string, unknown>>>) | undefined;
 }
 
 declare global {

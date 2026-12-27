@@ -20,26 +20,26 @@ export interface IntegrationEntry extends EntryShape {
   /**
    * Packages the project must depend on for the integration to apply.
    */
-  readonly requires?: PackageNames;
+  readonly requires?: PackageNames | undefined;
   /**
    * VS Code settings merged into `.vscode/settings.json`.
    */
-  readonly settings?: Settings;
+  readonly settings?: Settings | undefined;
   /**
    * Settings derived from the project, loaded only when the integration applies
    * and merged after `settings`.
    */
-  readonly derived?: Lazy<SettingsResolver>;
+  readonly derived?: Lazy<SettingsResolver> | undefined;
   /**
    * For a setting holding a list of objects, the property identifying each
    * object: a listed object whose identity the file already holds is left as
    * the project wrote it.
    */
-  readonly identifiers?: Readonly<Record<string, string>>;
+  readonly identifiers?: Readonly<Record<string, string>> | undefined;
   /**
    * VS Code extension IDs added to `.vscode/extensions.json`'s recommendations.
    */
-  readonly extensions?: readonly string[];
+  readonly extensions?: readonly string[] | undefined;
 }
 
 declare global {

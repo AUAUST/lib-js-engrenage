@@ -17,7 +17,7 @@ export interface CommentSyntaxEntry extends EntryShape, CommentSyntax {
    * The text separating a synced block's content from its markers; a blank
    * line when unset.
    */
-  readonly padding?: string;
+  readonly padding?: string | undefined;
 }
 
 declare global {

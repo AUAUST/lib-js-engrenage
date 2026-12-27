@@ -21,7 +21,7 @@ export interface CommandContribution
    * Other names the command runs under, failing as a configuration error where
    * every command loads when another command has one.
    */
-  readonly aliases?: readonly string[];
+  readonly aliases?: readonly string[] | undefined;
 }
 
 declare global {

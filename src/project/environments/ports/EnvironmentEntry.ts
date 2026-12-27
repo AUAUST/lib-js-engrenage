@@ -18,7 +18,7 @@ export interface EnvironmentEntry extends EntryShape {
    * Names the environment preset the default registration uses, the preset named
    * after the environment when unset.
    */
-  readonly preset?: string;
+  readonly preset?: string | undefined;
   /**
    * Describes the files of the environment's top-level namespace as an import
    * category in the project map.
@@ -28,7 +28,7 @@ export interface EnvironmentEntry extends EntryShape {
    * Directories the environment claims, removed from every other environment's
    * directories unless those are configured explicitly.
    */
-  readonly owns?: Directories;
+  readonly owns?: Directories | undefined;
 }
 
 declare global {

@@ -25,36 +25,36 @@ export interface NamespaceKind {
    * namespaces and domains, `roles` into role files only; without one, they have
    * no structure, roles or aliases.
    */
-  readonly structure?: "domains" | "roles";
+  readonly structure?: "domains" | "roles" | undefined;
   /**
    * The layout the kind's namespaces take unless their options name another.
    */
-  readonly layout?: string;
+  readonly layout?: string | undefined;
   /**
    * Whether the code of the kind's namespaces ships with the package (`published`)
    * or stays in the repository (`private`); without one, it counts as neither.
    */
-  readonly code?: "published" | "private";
+  readonly code?: "published" | "private" | undefined;
   /**
    * The kinds whose namespaces in the same scope the kind's namespaces import,
    * by relation: `whole` any file, `surface` only a domain's `index`, `entry`
    * and public roles.
    */
-  readonly imports?: NamespaceImports;
+  readonly imports?: NamespaceImports | undefined;
   /**
    * What other namespaces' grants into the kind's namespaces yield: `open` the
    * grant as given, `surface` at most surface, `sealed`, the default, nothing.
    */
-  readonly inward?: InwardPolicy;
+  readonly inward?: InwardPolicy | undefined;
   /**
    * Whether the kind's root-scope namespaces hold the package entries: their
    * files are imported through aliases, the `internal-aliases` import category,
    * and from outside the package through its name.
    */
-  readonly entries?: boolean;
+  readonly entries?: boolean | undefined;
   /**
    * The test files the kind's namespaces hold, by variant; without any, their
    * files have no variant.
    */
-  readonly variants?: readonly TestVariant[];
+  readonly variants?: readonly TestVariant[] | undefined;
 }

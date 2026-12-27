@@ -16,12 +16,12 @@ export interface PackEntry
    * Specifier of the module exporting the plugin's `Rules` interface, from which
    * sync types its rules in the project's lint config; untyped without it.
    */
-  readonly specifier?: string;
+  readonly specifier?: string | undefined;
   /**
    * The files of each rule running on others than its pack's, by prefixed rule
    * name; naming a rule the plugin lacks fails.
    */
-  readonly ruleFiles?: Readonly<Record<string, RuleFiles>>;
+  readonly ruleFiles?: Readonly<Record<string, RuleFiles>> | undefined;
 }
 
 declare global {

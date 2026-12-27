@@ -371,6 +371,8 @@ taps:
   - {id: FR-21129d, at: 2026-12-27T01:59:54Z, note: draft emptied by its own script}
   - {id: FR-fdcc37, at: 2026-12-27T02:01:17Z, note: zsh expands a word starting with =}
   - {id: FR-a80aff, at: 2026-12-27T02:01:19Z, note: dispatch guard on a parent issue}
+  - {id: FR-3d32cd, at: 2026-12-27T02:25:04Z, note: extension files refusing slot schemas outside constants}
+  - {id: FR-610558, at: 2026-12-27T02:25:06Z, note: grep --include glob unquoted under zsh}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2852,3 +2854,8 @@ entries:
     tried: typing a slot entry schema in constants.ts with its output
     stopped: the rule takes only an untyped StandardSchemaV1; moved the schemas to config/schemas
     created: 2026-12-27T02:06:55Z
+  - id: FR-13dfbe
+    subject: agent hooks failing on a broken extension file
+    tried: editing extension.ts files between two commands
+    stopped: hooks load the edited source, so their checks were off until it compiled
+    created: 2026-12-27T02:23:49Z
