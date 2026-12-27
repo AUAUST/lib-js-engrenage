@@ -224,3 +224,26 @@ entries:
     leads:
       - browser/ of a Vite plugin with a browser layer resolves no ESLint configuration (overlap analysis, 2026-12-26)
     created: 2026-12-26T21:13:44Z
+  - id: BL-70bb98
+    title: A project cannot adopt a library's lint pack gradually without listing its rules by hand
+    sites:
+      - src/tools/eslint/operations/createPackRules.ts
+      - src/tools/eslint/config/schemas/optionsSchema.ts
+      - src/tools/eslint/operations/listAdvisoryMessages.ts
+    why: Large packs, as @auaust/toolkit's, report hundreds of violations no fix covers
+    want: "An opt-in choice per pack: reports with a fix stay errors, the others become warnings; the default stays unchanged"
+    done: Rules or folders can return to full errors one at a time
+    facts:
+      - ESLint sets severity per rule, never per report (ESLint 10.13.0)
+      - Setting toolkit's rules to info in defineEslintConfig passes with 235 warnings, and --fix still applies all 19 fixes (nexus copy, src/parts, engrenage 0.35.0, 2026-12-27)
+      - checkSuppressions refuses any suppression count above HEAD's, so a recorded baseline fails it too (src/tools/eslint/operations/checkSuppressions.ts, 9e2a943a3)
+    leads:
+      - At info, a fix left unapplied only warns, so a run without --fix passes (nexus copy, 2026-12-27)
+      - A processor's postprocess could set severity by fix, but a file takes one processor, and it needs supportsAutofix (ESLint 10.13.0 code read, 2026-12-27)
+      - listAdvisoryMessages keeps only rules set to warn, so rules set to error and lowered per report would be missed (9e2a943a3)
+      - A shared lint library, in @auaust/toolkit's backlog, may own the split by fixability (2026-12-27)
+    wait:
+      on: design
+      why: whether engrenage or a shared lint library owns the split is open
+      read: 9e2a943a3a2e
+    created: 2026-12-27T13:18:37Z

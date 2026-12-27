@@ -2986,3 +2986,8 @@ entries:
     tried: --repo lib-js-nexus
     stopped: takes the short name nexus or the full owner/name; retried with it
     created: 2026-12-27T11:58:53Z
+  - id: FR-4f1d8a
+    subject: commit subject over 72 characters
+    tried: commit in nexus with a 74-character subject
+    stopped: the gate refused it after its other checks; shortened
+    created: 2026-12-27T13:41:41Z

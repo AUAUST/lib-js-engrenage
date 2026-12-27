@@ -736,3 +736,18 @@ entries:
     happened: Tried `core.hooksPath` off for a commit in a scratch copy; the hook refused it, no commit made
     expected: Hooks never bypassed, disposable copies included
     created: 2026-12-27T09:44:19Z
+  - id: IL-dbc02f
+    subject: decisions drafted in an issue for another repository
+    happened: Consultant drafted Decisions and the external-write notice in two nexus issues; the check refused both
+    expected: A draft for another repository holds only Context, Leads and Done when, decisions staying in the parent issue
+    created: 2026-12-27T12:19:16Z
+  - id: IL-49dca0
+    subject: issue draft for another repository given sections it may not hold
+    happened: consultant drafted nexus#23 with Fix and Tests, refused by the check
+    expected: only Context, Leads and Done when, as the issue-drafts rule sets
+    created: 2026-12-27T13:08:46Z
+  - id: IL-6122d8
+    subject: issue closed before its work was committed
+    happened: "the commit closing #1453 landed in engrenage while the nexus commit it rests on had been refused, both in one command"
+    expected: the closing commit made only once the other checkout had its commit
+    created: 2026-12-27T13:41:32Z
