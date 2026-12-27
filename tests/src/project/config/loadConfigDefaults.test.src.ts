@@ -53,37 +53,31 @@ describe("loadConfig", () => {
     ).toBe(false);
   });
 
-  test("reports a duplicated tooling directory", async () => {
+  test.each([
+    {
+      dirs: ["config", "config"],
+      reason: "lists config more than once",
+    },
+    {
+      dirs: { exclude: "absent" },
+      reason: "excludes absent, absent from its defaults",
+    },
+  ])("finds a tooling list that $reason", async ({ dirs, reason }) => {
     const reporter = createTestReporter();
 
     const { root } = createTemporaryProject({
       "package.json": "{}",
-      "engrenage.config.ts": 'export default { tooling: { dirs: ["config", "config"] } };',
+      "engrenage.config.ts": `export default { tooling: { dirs: ${JSON.stringify(dirs)} } };`,
     });
 
     const config = await loadConfig(root, { reporter });
 
     await config.resolve("tooling.options");
 
-    expect(reporter.warnings).toContain(
-      `${config.context.configFile}: tooling.dirs lists config more than once`,
-    );
-  });
+    expect(config.context.findings().map(({ message }) => message)).toEqual([
+      `${config.context.configFile}: tooling.dirs ${reason}`,
+    ]);
 
-  test("reports a list excluding an item its defaults lack", async () => {
-    const reporter = createTestReporter();
-
-    const { root } = createTemporaryProject({
-      "package.json": "{}",
-      "engrenage.config.ts": 'export default { tooling: { dirs: { exclude: "absent" } } };',
-    });
-
-    const config = await loadConfig(root, { reporter });
-
-    await config.resolve("tooling.options");
-
-    expect(reporter.warnings).toContain(
-      `${config.context.configFile}: tooling.dirs excludes absent, absent from its defaults`,
-    );
+    expect(reporter.messages).toEqual([]);
   });
 });

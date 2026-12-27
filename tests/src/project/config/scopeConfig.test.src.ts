@@ -165,6 +165,41 @@ describe("workspace child resolvers", () => {
     );
   });
 
+  test("finds a repeated list item once in each file stating it, none for a workspace inheriting it", async () => {
+    const config = loadProject({
+      input: {
+        typescript: {
+          tsconfig: { unmanaged: ["paths", "paths"] },
+        },
+        src: {
+          generated: ["a.ts", "a.ts"],
+        },
+      },
+      metafile: {
+        src: { generated: ["b.ts", "b.ts"] },
+      },
+    });
+
+    const child = await config.context.scope("theme");
+
+    for (const scoped of [config, child, config.context.copy()]) {
+      await scoped.resolve("typescript.options");
+
+      await scoped.resolve("src.options");
+    }
+
+    expect(
+      config.context
+        .findings()
+        .map(({ message }) => message)
+        .toSorted(),
+    ).toEqual([
+      `${config.context.root}: src.generated lists a.ts more than once`,
+      `${config.context.root}: typescript.tsconfig.unmanaged lists paths more than once`,
+      "theme/.workspace.json: src.generated lists b.ts more than once",
+    ]);
+  });
+
   test("inherits inherited keys from the root and resolves the rest from the workspace", async () => {
     const config = loadProject({
       input: {

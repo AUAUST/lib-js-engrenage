@@ -23,6 +23,7 @@ import {
   type ContributedEnvironmentEntry,
   type EnvironmentPresetEntry,
 } from "#project/environments";
+import { createEnabledRoleLocator } from "#project/structure/operations/createEnabledRoleLocator.ts";
 import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
 import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
 import { readRegistrations } from "#project/structure/operations/readRegistrations.ts";
@@ -164,6 +165,10 @@ async function readNamespaceDeclarations(
     contract: await config.resolve("roles.contract"),
     published,
     origins: kindOrigins,
+    locate: await createEnabledRoleLocator(config, key, {
+      root,
+      structure: option.structure,
+    }),
   });
 
   const origins = layout?.nature === "derived"

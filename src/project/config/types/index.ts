@@ -2,6 +2,7 @@
 
 export type * from "#project/config/types/BuiltinExtensionName.ts";
 export type * from "#project/config/types/ConfigContext.ts";
+export type * from "#project/config/types/ConfigFinding.ts";
 export type * from "#project/config/types/ConfigKey.ts";
 export type * from "#project/config/types/ConfigResolver.ts";
 export type * from "#project/config/types/ConfigSections.ts";

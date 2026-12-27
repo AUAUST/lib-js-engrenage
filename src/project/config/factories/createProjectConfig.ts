@@ -8,8 +8,8 @@ import {
   isNonEmptyArray,
   map,
 } from "@auaust/toolkit/array";
-import { freeze, keys } from "@auaust/toolkit/object";
-import type { OptionSource } from "@auaust/nexus/options";
+import { freeze } from "@auaust/toolkit/object";
+import type { Finding, OptionSource } from "@auaust/nexus/options";
 
 import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
@@ -21,11 +21,15 @@ import {
   type Filesystem,
 } from "#foundation/filesystem";
 import { loadLazy } from "#foundation/modules";
-import { createResolver, type KeyedSection } from "#foundation/options";
+import {
+  createResolver,
+  type FindingReporter,
+  type KeyedSection,
+} from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { unpresettable } from "#project/config/constants";
-import { createFindingReporter } from "#project/config/operations/createFindingReporter.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
+import { loadPresetLayers } from "#project/config/operations/loadPresetLayers.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
@@ -41,7 +45,6 @@ import type {
   ConfigContext,
   ConfigResolver,
   ConfigSections,
-  ConfigSlots,
   Extension,
   LoadedConfig,
   RawConfig,
@@ -49,6 +52,8 @@ import type {
 import type { Directory, File, PackageName } from "#types";
 
 import manifest from "#package.json" with { type: "json" };
+
+const inheritedSource = "root config";
 
 export function createProjectConfig({
   root,
@@ -165,31 +170,6 @@ export function createProjectConfig({
 
   const presetLayers = new WeakMap<object, Promise<readonly OptionSource[]>>();
 
-  async function loadPresetLayers({
-    name,
-    load: loadValues,
-  }: ConfigSlots["presets"]): Promise<readonly OptionSource[]> {
-    const loaded = (await loadValues?.()) ?? {};
-
-    const reserved = keys(loaded).filter((input) => {
-      return includes(unpresettable, input);
-    });
-
-    if (isNonEmptyArray(reserved)) {
-      throw new Error(
-        `Preset "${name}" sets ${reserved.join(", ")}, which presets never set`,
-      );
-    }
-
-    return [
-      {
-        name: `preset "${name}"`,
-        kind: "default",
-        value: loaded,
-      },
-    ];
-  }
-
   async function presetDefaults(
     input: string,
     reader: ConfigResolver,
@@ -235,7 +215,18 @@ export function createProjectConfig({
     return copiedConfig;
   }
 
-  const report = createFindingReporter(reporter);
+  const optionFindings: Finding[] = [];
+
+  function collect(finding: Finding): void {
+    optionFindings.push(finding);
+  }
+
+  // @debt a list the root sets and only a workspace resolves has its findings dropped, as the inherited layer names no file; that layer naming the config file would tell them, changing the origins it gives
+  function collectOwn(finding: Finding): void {
+    if (finding.source !== inheritedSource) {
+      collect(finding);
+    }
+  }
 
   function createConfig({
     dir,
@@ -243,6 +234,7 @@ export function createProjectConfig({
     input,
     origin: from,
     defaults,
+    report,
     parent,
   }: {
     dir: Directory;
@@ -253,6 +245,7 @@ export function createProjectConfig({
       name: string,
       reader: ConfigResolver,
     ): Promise<readonly OptionSource[]>;
+    report: FindingReporter;
     parent?: ConfigResolver;
   }): LoadedConfig {
     const directory = resolveWithin(root, dir);
@@ -274,7 +267,9 @@ export function createProjectConfig({
         configFile,
         registry,
         languages,
-        findings: () => listFindings(registry, languages, copies),
+        findings: () => {
+          return listFindings(registry, languages, optionFindings, copies);
+        },
         report,
         path(...paths: string[]) {
           return resolveWithin(directory, ...paths);
@@ -323,6 +318,7 @@ export function createProjectConfig({
     input: raw,
     origin: source,
     defaults: presetDefaults,
+    report: collect,
   });
 
   async function createWorkspaceConfig({
@@ -349,6 +345,7 @@ export function createProjectConfig({
       view: createFilesystemView(filesystem, root, dir),
       input: remainder,
       origin: file,
+      report: collectOwn,
       parent: project,
       async defaults(name, reader): Promise<readonly OptionSource[]> {
         const scope = inputScopes.get(name);
@@ -364,7 +361,7 @@ export function createProjectConfig({
           inherited,
           shared !== undefined && [
             {
-              name: "root config",
+              name: inheritedSource,
               kind: "default" as const,
               value: { [name]: shared },
             },

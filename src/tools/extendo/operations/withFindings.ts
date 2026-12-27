@@ -30,8 +30,8 @@ function printFindings(config: LoadedConfig): void {
 
 /**
  * Runs `work`, then prints through the run's reporter each finding on the
- * extensions of `config` the run has not printed yet, those `work` adds included,
- * even when it throws.
+ * extensions and options of `config` the run has not printed yet, those `work`
+ * adds included, even when it throws.
  *
  * @throws {unknown} What `work` throws.
  */

@@ -5,6 +5,10 @@ import type { File } from "#types";
 
 export interface NamespaceRoles {
   readonly roles: readonly Role[];
+  /**
+   * Names the source of one of `roles`.
+   */
+  locate?(role: Role): string;
   readonly contract: RoleContract;
   /**
    * The index file the languages of the roles' environments state, taken when

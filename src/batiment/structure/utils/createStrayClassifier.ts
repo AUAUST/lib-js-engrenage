@@ -35,7 +35,9 @@ function listNamedRoles(
   registerRoles({
     owner: undefined,
     path: `${name}.roles`,
+    option: [name, "roles"],
     roles: roles.roles,
+    locate: roles.locate,
     registry,
     contract: roles.contract,
     published: roles.published,

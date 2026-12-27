@@ -240,9 +240,9 @@ describe("runtime tsconfig fields", () => {
     await produceTsconfigTypes(config, source);
 
     expect(
-      reporter.messages.filter(({ text }) => {
+      config.context.findings().filter(({ message }) => {
         return (
-          text ===
+          message ===
           `${config.context.root}: environments.src.tsconfig.lib excludes Absent, absent from its defaults`
         );
       }),

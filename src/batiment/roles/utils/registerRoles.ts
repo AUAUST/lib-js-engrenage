@@ -1,6 +1,7 @@
 import { isString } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { defined, freeze } from "@auaust/toolkit/object";
 import { uncapitalize } from "@auaust/toolkit/string";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import {
   roleCompanionPlaceholders,
@@ -43,14 +44,25 @@ function assertPlaceholders(
 export function registerRoles({
   owner,
   path,
+  option,
   roles,
+  locate,
   registry,
   contract,
   published,
 }: {
   owner: string | undefined;
   path: string;
+  /**
+   * The option holding `roles`, for messages naming a role in place of
+   * its position.
+   */
+  option: OptionPath;
   roles: readonly (string | Role)[];
+  /**
+   * Names the source of one of `roles`.
+   */
+  locate: ((role: Role) => string) | undefined;
   registry: RoleRegistry;
   contract: RoleContract;
   published: boolean;
@@ -73,10 +85,12 @@ export function registerRoles({
       return role;
     }
 
-    const {
-      declared,
-      fields,
-    } = contract.resolve(role, { path: [`${path}[${position}]`] });
+    const locateRole = locate && (() => locate(role));
+
+    const { declared, fields } = contract.resolve(role, {
+      path: [...option, name],
+      ...defined({ locate: locateRole }),
+    });
 
     const registered = owner === undefined ? name : `${owner}/${name}`;
 
@@ -104,7 +118,9 @@ export function registerRoles({
           registerRoles({
             owner: registered,
             path: `${path}[${position}].roles`,
+            option: [...option, name, "roles"],
             roles: declared.roles,
+            locate: locateRole,
             registry,
             contract,
             published,

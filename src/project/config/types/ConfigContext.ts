@@ -1,10 +1,11 @@
 import type { Reporter } from "@auaust/extendo/reports";
-import type { Finding, Registry } from "@auaust/nexus/extensions";
+import type { Registry } from "@auaust/nexus/extensions";
 
 import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FindingReporter } from "#foundation/options";
+import type { ConfigFinding } from "#project/config/types/ConfigFinding.ts";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
@@ -27,12 +28,12 @@ export interface ConfigContext {
    */
   readonly languages: LanguageRegistry;
   /**
-   * Every finding on the extensions and languages, those of `copy` included; a
-   * later selection may add one.
+   * Every finding on the extensions, languages and options, across workspaces
+   * and each `copy`; later resolutions may add some.
    */
-  findings(): readonly Finding[];
+  findings(): readonly ConfigFinding[];
   /**
-   * Receives each finding on an option that fails no resolution.
+   * Adds to `findings` one on an option, that fails no resolution.
    */
   readonly report: FindingReporter;
   path(...paths: string[]): string;

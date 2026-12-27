@@ -3,18 +3,39 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 import engrenage from "#bin/engrenage";
 
-const config = `export default {
+const config = `import { declareObject, declareSection } from "@auaust/engrenage/extensions";
+
+export default {
+  tooling: { dirs: ["config", "config"] },
+  formerOption: {},
   format: { formatter: "former-formatter" },
   extensions: [
     {
       name: "owner",
       owns: {
+        keys: {
+          currentOption: {
+            input: "currentOption",
+            load() {
+              return Promise.resolve(
+                declareSection({
+                  declaration: declareObject({}, {
+                    optional: true,
+                    formerNames: ["formerOption"],
+                  }),
+                  resolve: (input) => input,
+                }),
+              );
+            },
+          },
+        },
         slots: {
           "fixture.current": { formerNames: ["fixture.former"] },
         },
@@ -55,6 +76,8 @@ const findings = [
   '"language.former", now "language.current"',
   '"former-formatter", now "current-formatter"',
   "the field `stage` is unknown and ignored",
+  "tooling.dirs lists config more than once",
+  "currentOption",
 ];
 
 const once = findings.map(() => 1);
@@ -89,7 +112,7 @@ afterEach(() => {
 });
 
 describe(
-  "findings on extensions",
+  "findings on extensions and options",
   { timeout: measuredTimeout({ secondsAlone: 3 }) },
   () => {
     test("print once in a run of sync, those of a selection and of the languages included, and never in a hook", async () => {
@@ -115,11 +138,14 @@ describe(
       expect(countFindings(output)).toEqual(none);
     });
 
-    test("print in the gate, but not as the commit hooks run it", async () => {
-      createProject();
+    test("print in the gate, but not as the commit hooks run it, nor in another command", async () => {
+      const project = createProject();
 
       expect(await runCounting("gate", "--worktree")).toEqual(once);
       expect(await runCounting("gate", "--staged", "--defer")).toEqual(none);
+      linkPrettier(project.resolve("node_modules/prettier"));
+
+      expect(await runCounting("prettier:check", "package.json")).toEqual(none);
     });
   },
 );

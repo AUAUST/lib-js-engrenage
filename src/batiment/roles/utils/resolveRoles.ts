@@ -13,6 +13,7 @@ import type {
 export function resolveRoles({
   namespace,
   roles,
+  locate,
   contract: roleContract,
   languageIndexFile,
   fallback,
@@ -34,7 +35,9 @@ export function resolveRoles({
   registerRoles({
     owner: undefined,
     path: `${namespace}.roles`,
+    option: [namespace, "roles"],
     roles,
+    locate,
     registry,
     contract: roleContract,
     published,

@@ -1,7 +1,11 @@
 import { map } from "@auaust/toolkit/array";
 
 import { listNamespaceRoles, type NamespaceRoles } from "#batiment/roles";
-import { memoizeByContext, type ConfigResolver } from "#project/config";
+import {
+  locateSource,
+  memoizeByContext,
+  type ConfigResolver,
+} from "#project/config";
 import {
   listNamespaceEnvironments,
   readEnvironmentLanguages,
@@ -38,12 +42,14 @@ async function createEnvironmentRoles(
     { verbatimModuleSyntax: typeImports },
     { published },
     contract,
+    source,
   ] = await Promise.all([
     listDefaultRoles(config, environment, languages),
     config.resolve("effects"),
     config.resolve("typescript.options"),
     config.resolve("traits"),
     config.resolve("roles.contract"),
+    locateSource(config, `${environment}.options`, [environment, "roles"]),
   ]);
 
   const omitRoles = scoped
@@ -68,6 +74,11 @@ async function createEnvironmentRoles(
 
   return {
     roles,
+    locate(role) {
+      return option.roles?.includes(role) === true
+        ? source
+        : `the default roles of ${environment}`;
+    },
     contract,
     languageIndexFile: indexing?.indexFile,
     fallback: roles.find((role) => role === modules)?.name,

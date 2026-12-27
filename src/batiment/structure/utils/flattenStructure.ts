@@ -31,6 +31,7 @@ export function flattenStructure({
   contract,
   published,
   origins,
+  locate,
 }: {
   namespaceName: string;
   root: OptionPath;
@@ -38,6 +39,10 @@ export function flattenStructure({
   contract: RoleContract;
   published: boolean;
   origins: ReadonlyMap<string, OptionOrigin>;
+  /**
+   * Names the source of the roles listed at a path.
+   */
+  locate?(path: OptionPath): string;
 }): DeclaredStructure & {
   readonly defined: RoleRegistry;
   readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
@@ -140,10 +145,14 @@ export function flattenStructure({
     namespace: NamespaceDeclaration,
     option: OptionPath,
   ) {
+    const enablePath = [...option, "roles", "enable"];
+
     const enable = registerRoles({
       owner: `${namespaceName}:${path}`,
-      path: renderOptionPath([...option, "roles", "enable"]),
+      path: renderOptionPath(enablePath),
+      option: enablePath,
       roles: namespace.roles.enable,
+      locate: locate && (() => locate(enablePath)),
       registry: defined,
       contract,
       published,

@@ -143,22 +143,28 @@ describe("contributed role fields", () => {
     } = createConfig([createExtension("fixture", [], { audience: "staff" })]);
 
     await expect(config.resolve("environmentRoles")).rejects.toThrow(
-      /src\.roles\[\d+\][\s\S]*audience/v,
+      /src\.roles\.fixture-pages[\s\S]*audience/v,
     );
   });
 
-  test("warn of a duplicated list item through the project's reporter", async () => {
-    const { config, reporter } = createConfig(
-      [createExtension("fixture", [owners])],
-      [{ name: "forms", owners: ["ada", "ada"] }],
+  test("find a duplicated list item, naming its source and role", async () => {
+    const { config } = createConfig(
+      [createExtension("fixture", [owners], { owners: ["bob", "bob"] })],
+      [
+        {
+          name: "forms",
+          owners: ["ada", "ada"],
+          roles: [{ name: "inputs", owners: ["eve", "eve"] }],
+        },
+      ],
     );
 
     await config.resolve("environmentRoles");
 
-    expect(reporter.warnings).toEqual([
-      expect.stringMatching(
-        /src\.roles\[\d+\]\.owners lists ada more than once/v,
-      ),
+    expect(config.context.findings().map(({ message }) => message)).toEqual([
+      "the default roles of src: src.roles.fixture-pages.owners lists bob more than once",
+      `${config.context.root}: src.roles.forms.owners lists ada more than once`,
+      `${config.context.root}: src.roles.forms.roles.inputs.owners lists eve more than once`,
     ]);
   });
 

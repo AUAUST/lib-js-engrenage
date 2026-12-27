@@ -24,6 +24,7 @@ import type {
   ResolvedNamespaceFields,
   StructureContract,
 } from "#batiment/scopes/types";
+import type { File } from "#types";
 
 async function loadMemberContract<Metadata extends object, Fields>({
   member,
@@ -73,16 +74,15 @@ async function loadMemberContract<Metadata extends object, Fields>({
     resolveFields(values: unknown, placement: OptionPlacement) {
       return resolveSet(fieldsSchema, values, placement);
     },
-    resolveMetadata(content: unknown, placement: OptionPlacement) {
-      const declared = validate(
-        metadataSchema,
-        content,
-        renderOptionPath(placement.path),
-      );
+    resolveMetadata(content: unknown, file: File) {
+      const declared = validate(metadataSchema, content, file);
 
       return {
         declared,
-        contributed: fields.resolveSet(declared, placement) as Partial<Fields>,
+        contributed: fields.resolveSet(declared, {
+          path: [],
+          locate: () => file,
+        }) as Partial<Fields>,
       };
     },
     complete(contributed: Partial<Fields>, placement: OptionPlacement) {

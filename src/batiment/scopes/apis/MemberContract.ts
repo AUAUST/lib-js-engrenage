@@ -1,6 +1,7 @@
 import type { GenericSchema } from "valibot";
 
 import type { OptionPlacement } from "#foundation/options";
+import type { File } from "#types";
 
 /**
  * The contract of one kind of structure member: batiment's own options, `Metadata`
@@ -26,14 +27,14 @@ export interface MemberContract<Metadata, Fields> {
    */
   resolveFields(fields: unknown, placement: OptionPlacement): Partial<Fields>;
   /**
-   * Validates the content of the metafile at `path`, and resolves the contributed
+   * Validates the content of the metafile `file`, and resolves the contributed
    * fields it sets apart from its own options.
    *
    * @throws {Error} When `content` breaks the contract.
    */
   resolveMetadata(
     content: unknown,
-    placement: OptionPlacement,
+    file: File,
   ): {
     readonly declared: Metadata;
     readonly contributed: Partial<Fields>;

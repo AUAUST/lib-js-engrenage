@@ -1,5 +1,6 @@
 import type { ListWarnings, OptionPath } from "@auaust/nexus/options";
 
+import { locateSource } from "#project/config/operations/locateSource.ts";
 import type { LoadedConfig } from "#project/config/types";
 
 /**
@@ -11,15 +12,11 @@ export async function createListWarnings(
   key: string,
   path: OptionPath,
 ): Promise<ListWarnings> {
-  const { report, configFile = "config" } = config.context;
-
-  const origin = await config.origin(key, path);
+  const source = await locateSource(config, key, path);
 
   return {
     path,
-    report,
-    locate() {
-      return origin.kind === "declaration" ? configFile : origin.source;
-    },
+    report: config.context.report,
+    locate: () => source,
   };
 }
