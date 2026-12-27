@@ -493,11 +493,6 @@ entries:
     need: "'tsgo'`: ESLint typed rules on TS 7.1 (#558)"
     reason: 1.0–1.7× slower than TS 6 until TS ships bulk APIs
     created: 2026-11-23T00:00:00Z
-  - id: DS-832389
-    subject: ESLint `calculateConfigForFile` as info-rules source
-    need: one native config load in the lint hook
-    reason: returns merged settings, losing which config object last set each rule to `info`
-    created: 2026-11-23T00:00:00Z
   - id: DS-18c2f3
     subject: "@auaust/codegen"
     need: barrels and block writers outside engrenage

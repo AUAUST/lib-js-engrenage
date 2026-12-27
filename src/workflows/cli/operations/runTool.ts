@@ -1,5 +1,5 @@
 import { glob } from "node:fs/promises";
-import { posix, relative } from "node:path";
+import { isAbsolute, posix, relative } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
 
@@ -41,7 +41,11 @@ async function rebaseOperand(
     return toPosixPath(relative(to, path)) || ".";
   }
 
-  if (globSyntax.test(arg) && (await matchesAny(arg, from))) {
+  if (
+    !isAbsolute(arg) &&
+    globSyntax.test(arg) &&
+    (await matchesAny(arg, from))
+  ) {
     return posix.join(toPosixPath(relative(to, from)), arg);
   }
 

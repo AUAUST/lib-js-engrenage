@@ -1,9 +1,51 @@
+import type { ESLint } from "eslint";
+
+import { isPlainObject } from "@auaust/toolkit";
+import { getOwn } from "@auaust/toolkit/object";
+
+import { appliedConfigsSetting } from "#tools/eslint/constants";
 import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 import { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
 import type { LoadedConfig } from "#project/config";
-import type { AdvisoryMessage } from "#tools/eslint/types";
+import type { AdvisoryMessage, Config } from "#tools/eslint/types";
 import type { File } from "#types";
+
+/**
+ * Marks each config object setting rules with its index, so that the settings
+ * ESLint merges for a file name the objects applying to it. Objects setting none
+ * stay as they are, since a key beside `ignores` would end a global ignore.
+ */
+function markConfigs(configs: readonly Config[]): Config[] {
+  return configs.map((config, index) => {
+    return config.rules === undefined
+      ? config
+      : {
+          ...config,
+          settings: {
+            ...config.settings,
+            [appliedConfigsSetting]: { [index]: true },
+          },
+        };
+  });
+}
+
+async function listFileInfoRules(
+  linter: ESLint,
+  configs: readonly Config[],
+  file: File,
+): Promise<string[]> {
+  const computed:
+    Config | undefined = await linter.calculateConfigForFile(file);
+
+  const applied = computed?.settings?.[appliedConfigsSetting];
+
+  return isPlainObject(applied)
+    ? deriveInfoRules(
+        configs.filter((_, index) => getOwn(applied, String(index)) === true),
+      )
+    : [];
+}
 
 /**
  * Lists the reports of a file's `warn` and `info` rules that carry no fix, since
@@ -17,15 +59,16 @@ export async function listAdvisoryMessages(
 
   const configs = await loadEslintConfigs(config.context.root);
 
-  // @debt deriveInfoRules ignores each config object's `files` and `ignores`, so a rule reset for other files mislabels this file's reports; derive the labels from the config ESLint computes for this file.
-  const infoRules = new Set(deriveInfoRules(configs));
-
-  const results = await createLinter({
+  const linter = createLinter({
     overrideConfigFile: true,
-    overrideConfig: configs,
+    overrideConfig: markConfigs(configs),
     warnIgnored: false,
     ruleFilter: ({ severity }) => severity === 1,
-  }).lintFiles(file);
+  });
+
+  const results = await linter.lintFiles(file);
+
+  const infoRules = new Set(await listFileInfoRules(linter, configs, file));
 
   const messages: AdvisoryMessage[] = [];
 

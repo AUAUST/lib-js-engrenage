@@ -11,6 +11,7 @@ import type { Settings } from "#tools/vscode";
 export async function resolveInfoRuleSettings(
   config: LoadedConfig,
 ): Promise<Settings> {
+  // @debt the setting holds one severity per rule for the whole project, so a rule whose last config object resets it for some files only shows as a warning in every file
   const rules = await loadInfoRules(config.context.root);
 
   return {

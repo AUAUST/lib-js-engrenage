@@ -75,6 +75,17 @@ describe("listAdvisoryMessages", () => {
     ]);
   });
 
+  test("labels a rule by the config objects applying to the file", async () => {
+    const messages = await listEditedMessages(
+      '{}, { files: ["src/other/**"], rules: { "engrenage/no-unused-vars": "off" } }, { ignores: ["src/ignored/**"] }',
+      "const leftover = 1;\n\nexport const value = 2;\n",
+    );
+
+    expect(messages).toMatchObject([
+      { ruleId: "engrenage/no-unused-vars", severity: "info" },
+    ]);
+  });
+
   test("rejects a project without the eslint dependency", async () => {
     const project = createTemporaryProject({
       "package.json": JSON.stringify({ type: "module" }),

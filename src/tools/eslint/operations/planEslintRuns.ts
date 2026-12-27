@@ -1,9 +1,7 @@
-import { posix } from "node:path";
-
 import {
   createGlobMatcher,
   isWithin,
-  toPosixPath,
+  relativeWithin,
 } from "#foundation/filesystem";
 import { ensureAnyOf, getOptionsEnd, hasOption } from "#foundation/processes";
 import { createEnvironmentTsconfigFinder } from "#project/environments";
@@ -83,9 +81,9 @@ async function expandOperands(
   const unmatched: string[] = [];
 
   for (const operand of operands) {
-    const path = posix.normalize(toPosixPath(operand));
-
-    const matched = isWithin(root, path) ? await expand(path) : [];
+    const matched = isWithin(root, operand)
+      ? await expand(relativeWithin(root, operand) || ".")
+      : [];
 
     if (matched.length === 0) {
       unmatched.push(operand);

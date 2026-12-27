@@ -135,6 +135,11 @@ export const eslintDefaultIgnores = freeze([
 export const infoRulesSetting = `${pluginName}/info-rules`;
 
 /**
+ * The `settings` key holding the indexes of the config objects applying to a file.
+ */
+export const appliedConfigsSetting = `${pluginName}/applied-configs`;
+
+/**
  * ESLint core rule entries the recommended config sets over `eslint:recommended`.
  */
 export const coreRules = freeze({

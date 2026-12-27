@@ -45,7 +45,7 @@ test("prunes only the stale suppressions of the files given from a subdirectory"
   });
 });
 
-test("fixes the files a glob and a directory given from a script's invocation directory cover, skipping a deleted path", async () => {
+test("fixes the files a glob, a directory and an absolute glob given from a script's invocation directory cover, skipping a deleted path", async () => {
   const fixable = "let value = 1;\nexport { value };\n";
 
   const project = createTemporaryProject({
@@ -55,6 +55,7 @@ test("fixes the files a glob and a directory given from a script's invocation di
     "a.ts": fixable,
     "sub/a.ts": fixable,
     "sub/dir/b.ts": fixable,
+    "other/c.ts": fixable,
   });
 
   linkPackage("eslint", project.resolve("node_modules/eslint"));
@@ -64,15 +65,23 @@ test("fixes the files a glob and a directory given from a script's invocation di
   vi.stubEnv("PNPM_SCRIPT_SRC_DIR", project.root);
   vi.stubEnv("INIT_CWD", project.resolve("sub"));
 
-  await runDefinition(engrenage, "eslint:fix", "*.ts", "dir", "gone.ts");
+  await runDefinition(
+    engrenage,
+    "eslint:fix",
+    "*.ts",
+    "dir",
+    "gone.ts",
+    project.resolve("other/*.ts"),
+  );
 
   const fixed = "const value = 1;\nexport { value };\n";
 
   expect([
     project.read("sub/a.ts"),
     project.read("sub/dir/b.ts"),
+    project.read("other/c.ts"),
     project.read("a.ts"),
-  ]).toEqual([fixed, fixed, fixable]);
+  ]).toEqual([fixed, fixed, fixed, fixable]);
 
   expect(process.exitCode ?? 0).toBe(0);
 });

@@ -35,6 +35,32 @@ test("lints each environment in a run of its own and reports each error once", a
   expect(output.match(/no-debugger/gu)).toHaveLength(2);
 });
 
+test("plans the runs of absolute operands as those of relative ones", async () => {
+  const project = createTemporaryProject({
+    "package.json": '{"name":"project","type":"module","devDependencies":{"eslint":"*"}}',
+    "engrenage.config.ts": "export default {};\n",
+    "src/a.ts": "export const a = 1;\n",
+    "src/dir/b.ts": "export const b = 1;\n",
+    "tests/a.test.ts": "export {};\n",
+  });
+
+  const config = await loadConfig(project.root);
+
+  const operands = ["src/a.ts", "src/dir", "tests/*.ts"];
+
+  const runs = await planEslintRuns(
+    config,
+    operands.map((operand) => project.resolve(operand)),
+  );
+
+  expect(runs).toEqual(await planEslintRuns(config, operands));
+
+  expect(runs.map((run) => run.slice(run.indexOf("--") + 1))).toEqual([
+    ["src/a.ts", "src/dir/b.ts"],
+    ["tests/a.test.ts"],
+  ]);
+});
+
 test("advises pruning stale suppressions on the files holding them", async () => {
   const project = createTemporaryProject({
     "package.json": '{"name":"project","type":"module","devDependencies":{"eslint":"*"}}',

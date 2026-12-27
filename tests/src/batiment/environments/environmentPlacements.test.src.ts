@@ -361,6 +361,10 @@ describe("environment metafiles", () => {
     ]);
 
     expect(getDirectoryEnvironment(placements, "app/lib")).toBe("web");
+
+    expect(() => getDirectoryEnvironment(placements, "/app/lib")).toThrow(
+      "relative to the scope root",
+    );
   });
 
   test.each([

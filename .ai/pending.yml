@@ -47,9 +47,3 @@ entries:
     why: nothing is released from it yet
     owner: "#1435"
     created: 2026-12-27T02:11:16Z
-  - id: PD-86dc36
-    subject: nexus branches back on main
-    what: 'fast-forward main to nexus in engrenage once #1447 lands, then the user pushes; metalbrain done at e924a58. Asked by the user: "Whenever suited, can you please get the nexus branches back on main"'
-    why: "engrenage lockfile links ../nexus, absent in CI, until #1447"
-    owner: "#1429"
-    created: 2026-12-27T13:32:15Z

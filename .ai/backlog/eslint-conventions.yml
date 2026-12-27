@@ -247,3 +247,11 @@ entries:
       why: whether engrenage or a shared lint library owns the split is open
       read: 9e2a943a3a2e
     created: 2026-12-27T13:18:37Z
+  - id: BL-811d2b
+    title: VS Code shows an info rule as a warning everywhere once the last config object resets it for some files
+    sites:
+      - src/tools/eslint/operations/resolveInfoRuleSettings.ts
+      - src/tools/eslint/operations/deriveInfoRules.ts
+    why: "`eslint.rules.customizations` holds one severity per rule, and `deriveInfoRules` ignores the `files` of each config object"
+    want: A rule turned off or reset for some files keeps its info severity in the editor elsewhere, as the edit hook already labels it
+    created: 2026-12-27T15:41:51Z
