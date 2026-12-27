@@ -2876,3 +2876,8 @@ entries:
     tried: pnpm build on linked nexus
     stopped: "link: in package.json; moved it to a pnpm-workspace.yaml override, the manifest holding a range"
     created: 2026-12-27T03:51:14Z
+  - id: FR-76758e
+    subject: issue draft reference form
+    tried: Editing a claimed draft by matching an issue reference as `read` prints it
+    stopped: "Drafts store it as `#{nexus.11}`, so the match failed and #1436 was first published unchanged; matched the draft form"
+    created: 2026-12-27T04:01:06Z
