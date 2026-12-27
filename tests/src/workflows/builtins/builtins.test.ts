@@ -8,7 +8,16 @@ import {
   isObject,
   isPlainObject,
 } from "@auaust/toolkit";
-import { entries, values } from "@auaust/toolkit/object";
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { callWith } from "@auaust/toolkit/function";
+import {
+  entries,
+  fromEntries,
+  getTag,
+  keys,
+  values,
+} from "@auaust/toolkit/object";
 
 interface Loader {
   path: string;
@@ -30,7 +39,7 @@ function* findLoaders(value: unknown, path: string): Generator<Loader> {
 
   for (const [key, item] of entries(value)) {
     if (key === "load" && isFunction(item)) {
-      yield { path, load: () => item.call(value) };
+      yield { path, load: () => callWith(item, value) };
     } else {
       yield* findLoaders(item, `${path}.${key}`);
     }
@@ -39,16 +48,14 @@ function* findLoaders(value: unknown, path: string): Generator<Loader> {
 
 describe("builtins", () => {
   test("exports each extension, sub-domains included, named after its domain path or its future library", () => {
-    const renamed = entries(builtins).filter(([exported, { name }]) => {
+    const renamed = filter(entries(builtins), ([exported, { name }]) => {
       return camel(name.replaceAll("/", " ")) !== exported;
     });
 
     expect(builtins).toHaveProperty("toolsShopifyTheme");
 
     expect(
-      Object.fromEntries(
-        renamed.map(([exported, { name }]) => [exported, name]),
-      ),
+      fromEntries(map(renamed, ([exported, { name }]) => [exported, name])),
     ).toEqual({
       projectStructure: "@auaust/batiment",
       toolsEslintDefaults: "@auaust/engrenage",
@@ -58,29 +65,30 @@ describe("builtins", () => {
     });
 
     expect(
-      values(builtins).flatMap((extension) => {
+      flatMap(values(builtins), (extension) => {
         return [...findLoaders(extension, extension.name)];
       }),
     ).not.toEqual([]);
   });
 
-  test.each(values(builtins).map((extension) => [extension.name, extension]))(
+  test.each(
+    map(values(builtins), (extension) => {
+      return [extension.name, extension] as const;
+    }),
+  )(
     "loads each lazy value of %s by its export name, never as a module namespace",
     async (name, extension) => {
       const loaders = [...findLoaders(extension, name)];
 
-      const loaded = await Promise.all(loaders.map(({ load }) => load()));
+      const loaded = await awaitAll(map(loaders, ({ load }) => load()));
 
       const namespaces: string[] = [];
 
       for (const [index, { path }] of loaders.entries()) {
         const value = loaded[index];
 
-        if (
-          isObject(value) &&
-          Object.prototype.toString.call(value) === "[object Module]"
-        ) {
-          namespaces.push(`${path}: ${Object.keys(value).join(", ")}`);
+        if (isObject(value) && getTag(value) === "[object Module]") {
+          namespaces.push(`${path}: ${join(keys(value), ", ")}`);
         }
       }
 

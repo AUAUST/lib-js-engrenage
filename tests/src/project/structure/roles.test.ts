@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, utils } from "@auaust/engrenage/roles";
+import { find, map } from "@auaust/toolkit/array";
 import { keys, record } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -78,7 +79,7 @@ describe("roles", () => {
     ).resolve("structure");
 
     const nodes = new Map(
-      structure.tests!.root.children.map((node) => [node.name, node]),
+      map(structure.tests!.root.children, (node) => [node.name, node] as const),
     );
 
     expect(nodes.get("doubles")).toMatchObject({
@@ -113,12 +114,12 @@ describe("roles", () => {
         await loadConfig(project.root)
       ).resolve("structure");
 
-      const domain = structure.src!.root.children.find(({ name }) => {
+      const domain = find(structure.src!.root.children, ({ name }) => {
         return name === "a";
       });
 
       return record(
-        (domain?.children ?? []).map(({ name, role }) => [name, role]),
+        map(domain?.children ?? [], ({ name, role }) => [name, role]),
       );
     }
 

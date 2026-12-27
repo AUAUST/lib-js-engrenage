@@ -3,7 +3,9 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, some } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -27,7 +29,7 @@ const files = {
 async function resolvePaths(root: string): Promise<readonly string[]> {
   const args = await resolvePrettierAllArguments(await loadConfig(root), []);
 
-  return args.filter((arg) => !arg.startsWith("--"));
+  return filter(args, (arg) => !startsWith(arg, "--"));
 }
 
 describe("resolvePrettierAllArguments", () => {
@@ -76,7 +78,7 @@ describe("resolvePrettierAllArguments", () => {
     expect(paths).toContain(repository.resolve("app/lefthook.yml"));
 
     expect(
-      paths.some((path) => path.startsWith(repository.resolve(".github"))),
+      some(paths, (path) => startsWith(path, repository.resolve(".github"))),
     ).toBe(false);
   });
 });

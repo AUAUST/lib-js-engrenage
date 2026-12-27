@@ -1,5 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { filter, includes, map } from "@auaust/toolkit/array";
+
 type SignatureNode =
   | TSESTree.FunctionLike
   | TSESTree.TSMethodSignature
@@ -100,11 +102,12 @@ function readNames(node: TSESTree.Node): {
   readonly parameters: readonly TSESTree.Parameter[];
   readonly typeParameters: readonly string[];
 } {
-  const typeParameters = (
+  const typeParameters = map(
     isSignature(node) || isGenericDeclaration(node)
       ? (node.typeParameters?.params ?? [])
-      : []
-  ).map(({ name }) => name.name);
+      : [],
+    ({ name }) => name.name,
+  );
 
   if (
     node.type === AST_NODE_TYPES.TSTypeAliasDeclaration &&
@@ -136,13 +139,13 @@ export function readDocumentedSignature(node: TSESTree.Node):
 
   const { parameters, typeParameters } = readNames(node);
 
-  const names = parameters.map(readParameterName);
+  const names = map(parameters, readParameterName);
 
   return {
     holder,
-    parameters: names.includes(undefined)
+    parameters: includes(names, undefined)
       ? undefined
-      : names.filter((name) => name !== undefined),
+      : filter(names, (name) => name !== undefined),
     typeParameters,
   };
 }

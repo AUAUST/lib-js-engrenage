@@ -7,6 +7,8 @@ import {
   type IssuePathItem,
 } from "valibot";
 
+import { flatMap } from "@auaust/toolkit/array";
+
 function expandUnionIssue(issue: BaseIssue<unknown>): BaseIssue<unknown>[] {
   const branchIssues: BaseIssue<unknown>[] = [];
 
@@ -52,7 +54,7 @@ export function validate<Schema extends GenericSchema>(
     const [
       first = issue,
       ...others
-    ] = [issue, ...issues].flatMap(expandUnionIssue);
+    ] = flatMap([issue, ...issues], expandUnionIssue);
 
     throw new Error(`Invalid ${subject}:\n${summarize([first, ...others])}`);
   }

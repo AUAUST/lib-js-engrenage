@@ -1,4 +1,6 @@
 import { iterable } from "@auaust/toolkit";
+import { filter, join, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { createFilesystem, createGlobMatcher } from "#foundation/filesystem";
 import { listGenerators } from "#project/generators/operations/listGenerators.ts";
@@ -17,7 +19,7 @@ async function readOutputs(
   const files = await filesystem.glob(outputs);
 
   return new Map(
-    await Promise.all(
+    await awaitAll(
       iterable.map(files, async (file) => {
         return [file, await filesystem.read(file)] as const;
       }),
@@ -31,11 +33,11 @@ function listChangedOutputs(
 ): Files {
   const files = new Set([...before.keys(), ...after.keys()]);
 
-  return [...files]
-    .filter((file) => {
+  return sort(
+    filter([...files], (file) => {
       return before.get(file) !== after.get(file);
-    })
-    .sort();
+    }),
+  );
 }
 
 /**
@@ -67,12 +69,12 @@ export async function regenerateAll(config: LoadedConfig): Promise<GateResult> {
 
     const isIgnored = createGlobMatcher(await git.ignored);
 
-    const outdated = changed.filter((file) => !isIgnored(file));
+    const outdated = filter(changed, (file) => !isIgnored(file));
 
     if (outdated.length > 0) {
       return {
         ok: false,
-        output: `Outputs out of date with their inputs, regenerated; commit them:\n${outdated.join("\n")}`,
+        output: `Outputs out of date with their inputs, regenerated; commit them:\n${join(outdated, "\n")}`,
         name: generator.name,
       };
     }

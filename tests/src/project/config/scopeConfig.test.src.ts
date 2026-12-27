@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, includes, map, toSorted } from "@auaust/toolkit/array";
+import { awaitAll, toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import type { RawConfig } from "#project/config/types";
@@ -189,10 +192,7 @@ describe("workspace child resolvers", () => {
     }
 
     expect(
-      config.context
-        .findings()
-        .map(({ message }) => message)
-        .toSorted(),
+      toSorted(map(config.context.findings(), ({ message }) => message)),
     ).toEqual([
       `${config.context.root}: src.generated lists a.ts more than once`,
       `${config.context.root}: typescript.tsconfig.unmanaged lists paths more than once`,
@@ -372,7 +372,7 @@ describe("workspace child resolvers", () => {
 
     const child = await config.context.scope("theme");
 
-    const [root, workspace] = await Promise.all([
+    const [root, workspace] = await awaitAll([
       config.resolve("environments.execution"),
       child.resolve("environments.execution"),
     ]);
@@ -393,7 +393,7 @@ describe("workspace child resolvers", () => {
                   name: "edge",
                   traits: [],
                   load() {
-                    return Promise.resolve({
+                    return toPromise({
                       environments: {
                         src: { dirs: [] },
                         edge: { preset: "src", dirs: ["src"] },
@@ -418,11 +418,14 @@ describe("workspace child resolvers", () => {
     expect(namespaces.theme?.src?.dirs).toEqual(["theme/src"]);
 
     expect(
-      environments.instances
-        .filter(({ dirs }) => dirs.includes("theme/src"))
-        .map(({ environment, scope }) => {
-          return { environment, scope };
+      map(
+        filter(environments.instances, ({ dirs }) => {
+          return includes(dirs, "theme/src");
         }),
+        ({ environment, scope }) => {
+          return { environment, scope };
+        },
+      ),
     ).toEqual([{ environment: "edge", scope: "theme" }]);
   });
 
@@ -450,7 +453,7 @@ describe("workspace child resolvers", () => {
     ).resolves.toEqual([]);
 
     expect(
-      (await registry.contributions("test.entries", child)).map(({ entry }) => {
+      map(await registry.contributions("test.entries", child), ({ entry }) => {
         return entry.name;
       }),
     ).toEqual(["preset-entry"]);

@@ -1,4 +1,4 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 
 import type { Extension } from "#project/config/types";
 
@@ -20,5 +20,5 @@ export function explainInactive({ when }: Extension): string | undefined {
     "installed" in when && [`install ${when.installed}`],
   );
 
-  return steps.join(" and ");
+  return join(steps, " and ");
 }

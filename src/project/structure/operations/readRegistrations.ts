@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, record } from "@auaust/toolkit/object";
 
 import {
@@ -49,17 +51,17 @@ export async function readRegistrations(
 ): Promise<readonly EnvironmentRegistration[]> {
   const registrations = await config.resolve("environments");
 
-  const builtIns = new Set(entries.map(({ entry }) => entry.name));
+  const builtIns = new Set(map(entries, ({ entry }) => entry.name));
 
   return freeze(
-    await Promise.all(
-      registrations.map(async (registration) => {
+    await awaitAll(
+      map(registrations, async (registration) => {
         const { name } = registration;
 
         const source = await readDirsSource(config, name, builtIns.has(name));
 
-        const origins = await Promise.all(
-          registration.dirs.map(async (dir) => {
+        const origins = await awaitAll(
+          map(registration.dirs, async (dir) => {
             return [
               dir,
               await config.origin(source.key, source.path, dir),

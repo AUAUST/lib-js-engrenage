@@ -1,7 +1,7 @@
 import { getDescription, strictObject } from "valibot";
 
 import { iterable } from "@auaust/toolkit";
-import { map } from "@auaust/toolkit/array";
+import { join, map } from "@auaust/toolkit/array";
 
 import { roleGlobsSchema, roleSchema } from "#batiment/roles";
 import { domainSchema, namespaceSchema } from "#batiment/scopes";
@@ -139,15 +139,18 @@ export async function generateConfigTypes(
 
   await filesystem.write(
     builtinNamesFile,
-    [
-      generatedHeader,
-      "/**",
-      " * The name of an extension engrenage registers itself.",
-      " */",
-      "export type BuiltinExtensionName =",
-      `${builtinNames.join("\n")};`,
-      "",
-    ].join("\n"),
+    join(
+      [
+        generatedHeader,
+        "/**",
+        " * The name of an extension engrenage registers itself.",
+        " */",
+        "export type BuiltinExtensionName =",
+        `${join(builtinNames, "\n")};`,
+        "",
+      ],
+      "\n",
+    ),
   );
 
   for (const { name, domain, file, core, description, trailer } of files) {
@@ -162,13 +165,16 @@ export async function generateConfigTypes(
 
     await filesystem.write(
       file,
-      [
-        generatedHeader,
-        ...findConfigTypeImports(declarations, name, domain, sources),
-        "",
-        declarations,
-        ...trailer,
-      ].join("\n"),
+      join(
+        [
+          generatedHeader,
+          ...findConfigTypeImports(declarations, name, domain, sources),
+          "",
+          declarations,
+          ...trailer,
+        ],
+        "\n",
+      ),
     );
   }
 }

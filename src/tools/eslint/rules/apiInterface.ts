@@ -1,5 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { some } from "@auaust/toolkit/array";
+
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 
 function isInterface(node: {
@@ -95,8 +97,8 @@ export const apiInterface = defineRoleRule({
 
         const declarations = interfaces.get(name) ?? [];
 
-        const callable = declarations.some(({ body }) => {
-          return body.body.some(isFunctionTyped);
+        const callable = some(declarations, ({ body }) => {
+          return some(body.body, isFunctionTyped);
         });
 
         if (!callable) {

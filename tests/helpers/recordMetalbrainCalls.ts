@@ -3,7 +3,9 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import manifest from "@auaust/metalbrain/package.json" with { type: "json" };
+import { filter, map, join as toolkitJoin } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
+import { endsWith } from "@auaust/toolkit/string";
 
 const callsKey = "engrenage.tests.metalbrainCalls";
 
@@ -24,11 +26,12 @@ function record(name, value) {
   });
 }
 
-${names
-  .map((name) => {
+${toolkitJoin(
+  map(names, (name) => {
     return `export const ${name} = record(${JSON.stringify(name)}, release.${name});`;
-  })
-  .join("\n")}
+  }),
+  "\n",
+)}
 `;
 }
 
@@ -40,8 +43,8 @@ ${names
 export async function recordMetalbrainCalls(
   directory: string,
 ): Promise<ReadonlySet<string>> {
-  const modules = entries(manifest.exports).filter(([, file]) => {
-    return file.endsWith(".mjs");
+  const modules = filter(entries(manifest.exports), ([, file]) => {
+    return endsWith(file, ".mjs");
   });
 
   const recorded: Record<string, string> = {};

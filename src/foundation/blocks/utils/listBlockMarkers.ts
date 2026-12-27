@@ -1,3 +1,6 @@
+import { map } from "@auaust/toolkit/array";
+import { escapeRegExp, raw, split } from "@auaust/toolkit/string";
+
 import type { BlockSyntax } from "#foundation/blocks/types";
 
 /**
@@ -14,17 +17,17 @@ export function listBlockMarkers(
   index: number;
 }[] {
   const marker = new RegExp(
-    String.raw`^${RegExp.escape(open)}@([\w-]+)((?: \S+)*)${RegExp.escape(close)}\r?$`,
+    raw`^${escapeRegExp(open)}@([\w-]+)((?: \S+)*)${escapeRegExp(close)}\r?$`,
     "gm",
   );
 
-  return [...content.matchAll(marker)].map((match) => {
+  return map([...content.matchAll(marker)], (match) => {
     const [, directive = "", argumentList = ""] = match;
 
     return {
       directive,
-      args: argumentList.split(" ").slice(1),
-      line: content.slice(0, match.index).split("\n").length,
+      args: split(argumentList, " ").slice(1),
+      line: split(content.slice(0, match.index), "\n").length,
       index: match.index,
     };
   });

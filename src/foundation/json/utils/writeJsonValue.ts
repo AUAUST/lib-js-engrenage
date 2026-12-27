@@ -9,6 +9,7 @@ import {
 } from "jsonc-parser";
 
 import { isNumber } from "@auaust/toolkit";
+import { join, last } from "@auaust/toolkit/array";
 
 import type { JsonIndentation, JsonValue } from "#foundation/json/types";
 import type { File } from "#types";
@@ -22,7 +23,7 @@ export function writeJsonValue(
   options: Omit<ModificationOptions, "formattingOptions"> = {},
 ): string {
   try {
-    const index = location.at(-1);
+    const index = last(location);
 
     if (value === undefined && isNumber(index)) {
       const tree = parseTree(content);
@@ -92,7 +93,7 @@ export function writeJsonValue(
 
     return applyEdits(content, edits);
   } catch (error) {
-    throw new Error(`Cannot set "${location.join(" > ")}" in ${path}`, {
+    throw new Error(`Cannot set "${join(location, " > ")}" in ${path}`, {
       cause: error,
     });
   }

@@ -1,5 +1,6 @@
 import { picklist } from "valibot";
 
+import { filter, join, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { defaultEffectLevels } from "#batiment/effects/constants";
@@ -16,7 +17,7 @@ export function listEffectTags(
   const names = ["effect", ...defaultEffectLevels];
 
   function excluding(name: string) {
-    return freeze(names.filter((other) => other !== name));
+    return freeze(filter(names, (other) => other !== name));
   }
 
   return freeze([
@@ -25,11 +26,11 @@ export function listEffectTags(
       body: "inline",
       schema: picklist(
         [...levels],
-        `Expected one of the effect levels ${levels.join(", ")}`,
+        `Expected one of the effect levels ${join(levels, ", ")}`,
       ),
       excludes: excluding("effect"),
     }),
-    ...defaultEffectLevels.map((level) => {
+    ...map(defaultEffectLevels, (level) => {
       return freeze({
         name: level,
         body: "none",

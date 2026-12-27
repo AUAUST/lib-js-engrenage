@@ -1,4 +1,5 @@
 import { isEmptyArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { toMerged } from "@auaust/toolkit/merger";
 import { keys } from "@auaust/toolkit/object";
 
@@ -16,7 +17,7 @@ export async function syncRuffConfig(config: LoadedConfig): Promise<void> {
   const [
     ignores,
     settings,
-  ] = await Promise.all([listPerFileIgnores(config), config.resolve("ruff")]);
+  ] = await awaitAll([listPerFileIgnores(config), config.resolve("ruff")]);
 
   await writePythonConfigFiles(
     config,

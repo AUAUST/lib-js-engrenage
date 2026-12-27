@@ -1,5 +1,5 @@
 import { iterable } from "@auaust/toolkit";
-import { flatMap, map, toArray } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 
 import { relativeToTsconfig } from "#project/tsconfig/utils/relativeToTsconfig.ts";
 import type { File, Glob } from "#types";
@@ -58,9 +58,7 @@ export function toTsconfigGlobs(
   tsconfig: File,
   globs: readonly Glob[],
 ): readonly Glob[] {
-  return toArray(
-    iterable.map(iterable.flatMap(globs, expandBraces), (glob) => {
-      return relativeToTsconfig(tsconfig, glob);
-    }),
-  );
+  return map(iterable.flatMap(globs, expandBraces), (glob) => {
+    return relativeToTsconfig(tsconfig, glob);
+  });
 }

@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+
 import { locateIgnoreFiles } from "#tools/git/operations/locateIgnoreFiles.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
@@ -11,5 +13,5 @@ export async function listIgnoreFiles(
 ): Promise<readonly File[]> {
   const located = await locateIgnoreFiles(config);
 
-  return located.map(({ file }) => file);
+  return map(located, ({ file }) => file);
 }

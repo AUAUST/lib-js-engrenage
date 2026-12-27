@@ -3,6 +3,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, types } from "#project/roles";
 import { runSync } from "#project/sync";
@@ -586,7 +588,7 @@ describe("scope aliases", () => {
     });
 
     for (const scope of [".", "theme"]) {
-      expect(scopes[scope]?.global.map(({ key }) => key)).toEqual(
+      expect(map(scopes[scope]?.global, ({ key }) => key)).toEqual(
         expect.arrayContaining(["#package.json", "#tests/*"]),
       );
     }

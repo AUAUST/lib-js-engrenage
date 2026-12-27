@@ -4,6 +4,8 @@ import { promisify } from "node:util";
 import { object, parse, string } from "valibot";
 import { expect, test } from "vitest";
 
+import { trim } from "@auaust/toolkit/string";
+
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
 import manifest from "#package.json" with { type: "json" };
@@ -54,7 +56,7 @@ test("the executable hands its compile cache to the processes it spawns", async 
     },
   );
 
-  expect(stdout.trim()).toBe(used);
+  expect(trim(stdout)).toBe(used);
 });
 
 test("the executable prints its version", async () => {
@@ -62,7 +64,7 @@ test("the executable prints its version", async () => {
     stdout,
   } = await run(process.execPath, [getExecutable(), "--version"]);
 
-  expect(stdout.trim()).toBe(manifest.version);
+  expect(trim(stdout)).toBe(manifest.version);
 });
 
 test("the executable rejects `debt`, moved to `metalbrain debt`", async () => {

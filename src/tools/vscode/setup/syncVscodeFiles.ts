@@ -3,16 +3,16 @@ import { isDeepStrictEqual } from "node:util";
 
 import { array, is, looseObject, optional, string } from "valibot";
 
-import { isArray, isString, iterable } from "@auaust/toolkit";
+import { isArray, isString, iterable, toArray } from "@auaust/toolkit";
 import {
   assemble,
   filter,
   flatMap,
   includes,
   map,
-  toArray,
   toReversed,
 } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { engrenage } from "#constants";
 import { resolveDataFile } from "#foundation/data";
@@ -77,16 +77,14 @@ function mergeSchemas(
       [
         {
           path: schemasLocation,
-          value: toArray(
-            iterable.map(
-              groupByUrl(schemas, schemas.keys()),
-              ([url, fileMatch]) => {
-                return {
-                  fileMatch,
-                  url,
-                };
-              },
-            ),
+          value: map(
+            groupByUrl(schemas, schemas.keys()),
+            ([url, fileMatch]) => {
+              return {
+                fileMatch,
+                url,
+              };
+            },
           ),
         },
       ],
@@ -269,7 +267,7 @@ async function createSettingsEdits(
   config: LoadedConfig,
   applicable: readonly IntegrationEntry[],
 ): Promise<SettingEdit[]> {
-  const edits = await Promise.all(
+  const edits = await awaitAll(
     map(applicable, async ({ settings = {}, derived, identifiers }) => {
       const derivedSettings = derived === undefined
         ? {}
@@ -309,7 +307,7 @@ export async function syncVscodeFiles(
     extensions?: boolean;
   } = {},
 ) {
-  const [root, filesystem, resolve, applicable, vscode] = await Promise.all([
+  const [root, filesystem, resolve, applicable, vscode] = await awaitAll([
     config.context.root,
     config.context.filesystem,
     config.context.path,

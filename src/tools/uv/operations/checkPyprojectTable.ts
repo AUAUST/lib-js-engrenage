@@ -1,3 +1,4 @@
+import { join } from "@auaust/toolkit/array";
 import { isPlainObject, keys } from "@auaust/toolkit/object";
 
 import { parseToml } from "#foundation/toml";
@@ -65,15 +66,18 @@ export async function checkPyprojectTable(
       only = isPlainObject(value) ? keys(value) : [];
     }
 
-    shadowed.push(`- ${path}: [${written.join(".")}]`);
+    shadowed.push(`- ${path}: [${join(written, ".")}]`);
   }
 
   if (shadowed.length > 0) {
     throw new Error(
-      [
-        `These tables are ignored, as the synced ${file} beside each takes precedence: move their settings under the \`${key}\` key of the engrenage config, then remove them:`,
-        ...shadowed,
-      ].join("\n"),
+      join(
+        [
+          `These tables are ignored, as the synced ${file} beside each takes precedence: move their settings under the \`${key}\` key of the engrenage config, then remove them:`,
+          ...shadowed,
+        ],
+        "\n",
+      ),
     );
   }
 }

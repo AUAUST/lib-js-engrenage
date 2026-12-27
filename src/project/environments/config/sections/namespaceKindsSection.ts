@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -9,13 +11,13 @@ export const namespaceKindsSection = declareSection({
     _input,
     config: ConfigResolver,
   ): Promise<readonly NamespaceKind[]> {
-    const [overrides, contributions] = await Promise.all([
+    const [overrides, contributions] = await awaitAll([
       config.resolve("namespaceKinds.overrides"),
       config.context.registry.contributions("namespaceKinds", config),
     ]);
 
     return freeze(
-      contributions.map(({ entry }) => {
+      map(contributions, ({ entry }) => {
         const { imports, inward } = getOwn(overrides, entry.name) ?? {};
 
         return freeze({

@@ -1,4 +1,6 @@
+import { join, some } from "@auaust/toolkit/array";
 import { ceil, max } from "@auaust/toolkit/math";
+import { includes, split } from "@auaust/toolkit/string";
 
 const maximumOverflow = 3;
 const overflowWeight = 4;
@@ -6,7 +8,7 @@ const lastLineMinimumShare = 1 / 3;
 const codeSpanPattern = /`[^`]*`/g;
 
 function isOpen(atom: string): boolean {
-  if (atom.split("`").length % 2 === 0) {
+  if (split(atom, "`").length % 2 === 0) {
     return true;
   }
 
@@ -22,7 +24,7 @@ function isOpen(atom: string): boolean {
 function isUnclosed(prose: string, opening: string, closing: string): boolean {
   const start = prose.lastIndexOf(opening);
 
-  return start !== -1 && !prose.includes(closing, start + opening.length);
+  return start !== -1 && !includes(prose, closing, start + opening.length);
 }
 
 function collectAtoms(words: readonly string[]): string[] {
@@ -32,16 +34,16 @@ function collectAtoms(words: readonly string[]): string[] {
 
   while (start < words.length) {
     let end = start + 1;
-    let atom = words.slice(start, end).join(" ");
+    let atom = join(words.slice(start, end), " ");
 
     while (isOpen(atom) && end < words.length) {
       end += 1;
-      atom = words.slice(start, end).join(" ");
+      atom = join(words.slice(start, end), " ");
     }
 
     if (isOpen(atom)) {
       end = start + 1;
-      atom = words.slice(start, end).join(" ");
+      atom = join(words.slice(start, end), " ");
     }
 
     atoms.push(atom);
@@ -56,7 +58,7 @@ function getLineCost(
   width: number,
   isLast: boolean,
 ): number {
-  const length = atoms.join(" ").length;
+  const length = join(atoms, " ").length;
 
   if (atoms.length === 1 && length > width) {
     return 0;
@@ -66,7 +68,7 @@ function getLineCost(
 
   if (
     overflow > maximumOverflow ||
-    (overflow > 0 && atoms.some((atom) => atom.length > width))
+    (overflow > 0 && some(atoms, (atom) => atom.length > width))
   ) {
     return Infinity;
   }
@@ -97,7 +99,7 @@ export function wrapParagraph(
     for (let start = end - 1; start >= 0; start -= 1) {
       const line = atoms.slice(start, end);
 
-      if (line.join(" ").length > width + maximumOverflow && line.length > 1) {
+      if (join(line, " ").length > width + maximumOverflow && line.length > 1) {
         break;
       }
 
@@ -121,7 +123,7 @@ export function wrapParagraph(
   const lines: string[] = [];
 
   for (let end = atoms.length; end > 0; end = breaks[end] ?? 0) {
-    lines.unshift(atoms.slice(breaks[end], end).join(" "));
+    lines.unshift(join(atoms.slice(breaks[end], end), " "));
   }
 
   return lines;

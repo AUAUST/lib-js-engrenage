@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import { listScopeConfigs } from "#project/workspaces/operations/listScopeConfigs.ts";
@@ -15,13 +17,13 @@ export async function readScopePackages(
   const [
     names,
     configs,
-  ] = await Promise.all([readScopeNames(config), listScopeConfigs(config)]);
+  ] = await awaitAll([readScopeNames(config), listScopeConfigs(config)]);
 
-  return Promise.all(
-    configs.map(async (scoped) => {
+  return awaitAll(
+    map(configs, async (scoped) => {
       const scope = scoped.context.scopeDir;
 
-      const [{ published }, { optional }] = await Promise.all([
+      const [{ published }, { optional }] = await awaitAll([
         scoped.resolve("traits"),
         scoped.resolve("packageJson"),
       ]);

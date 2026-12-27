@@ -5,9 +5,16 @@ import {
 } from "@valibot/to-json-schema";
 import { compile } from "json-schema-to-typescript-lite";
 
-import { isArray, isBoolean, isObject, isString } from "@auaust/toolkit";
-import { map } from "@auaust/toolkit/array";
+import {
+  isArray,
+  isBoolean,
+  isNotBoolean,
+  isObject,
+  isString,
+} from "@auaust/toolkit";
+import { filter, join, map } from "@auaust/toolkit/array";
 import { mapValues } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { globsSchema } from "#foundation/options";
 import { extensionsOptionSchema } from "#project/config";
@@ -53,7 +60,10 @@ function renderItem(schema: ConfigSchema): string {
   }
 
   if (values !== undefined) {
-    return values.map((value) => JSON.stringify(value)).join(" | ");
+    return join(
+      map(values, (value) => JSON.stringify(value)),
+      " | ",
+    );
   }
 
   throw new Error(
@@ -136,13 +146,15 @@ function allowUndefined(
 }
 
 function isObjectDefinition(definition: JsonSchema | boolean): boolean {
-  return !isBoolean(definition) && definition.type === "object";
+  return isNotBoolean(definition) && definition.type === "object";
 }
 
 function placeObjectsLast(jsonSchema: JsonSchema): JsonSchema {
   const anyOf = [
-    ...(jsonSchema.anyOf ?? []).filter((member) => !isObjectDefinition(member)),
-    ...(jsonSchema.anyOf ?? []).filter((member) => isObjectDefinition(member)),
+    ...filter(jsonSchema.anyOf ?? [], (member) => {
+      return !isObjectDefinition(member);
+    }),
+    ...filter(jsonSchema.anyOf ?? [], (member) => isObjectDefinition(member)),
   ];
 
   return { ...jsonSchema, anyOf };
@@ -217,7 +229,7 @@ function resolveNamedReferences(value: unknown): unknown {
 
   const reference = "$ref" in value ? value.$ref : undefined;
 
-  if (isString(reference) && reference.startsWith(namedReference)) {
+  if (isString(reference) && startsWith(reference, namedReference)) {
     return withType({ type: "object" }, reference.slice(namedReference.length));
   }
 

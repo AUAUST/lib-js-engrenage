@@ -1,3 +1,5 @@
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listIgnoredOutputs } from "#project/generators";
 import {
   hashTrees,
@@ -24,7 +26,7 @@ export async function readTreeIdentity(
 
   const head = await readHead(root);
 
-  const [patterns, changed, include] = await Promise.all([
+  const [patterns, changed, include] = await awaitAll([
     listLocalFilePatterns(config),
     listChangedFiles(root, "worktree", head),
     listIgnoredOutputs(config),

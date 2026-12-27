@@ -1,4 +1,5 @@
-import { sort } from "@auaust/toolkit/array";
+import { filter, find, sort } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { rootScope } from "#batiment/scopes/constants";
 import type { Directory } from "#types";
@@ -11,14 +12,14 @@ export function createScopeFinder(
   scopes: Iterable<Directory>,
 ): (path: string) => Directory {
   const nearestFirst = sort(
-    [...scopes].filter((scope) => scope !== rootScope),
+    filter([...scopes], (scope) => scope !== rootScope),
     (left, right) => right.length - left.length,
   );
 
   return function findScope(path) {
     return (
-      nearestFirst.find((scope) => {
-        return path === scope || path.startsWith(`${scope}/`);
+      find(nearestFirst, (scope) => {
+        return path === scope || startsWith(path, `${scope}/`);
       }) ?? rootScope
     );
   };

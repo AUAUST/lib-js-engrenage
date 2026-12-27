@@ -13,7 +13,8 @@ import {
 } from "typescript";
 
 import { iterable } from "@auaust/toolkit";
-import { filter, flatMap, join, map } from "@auaust/toolkit/array";
+import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import type { LibraryCompiler } from "#tools/typescript/apis";
 import type { Directory, File } from "#types";
@@ -66,7 +67,7 @@ export function createLibraryCompiler(libraries?: Directory): LibraryCompiler {
   }
 
   host.getSourceFile = (fileName, ...rest) => {
-    if (fileName.startsWith(`${sourcesRoot}/`)) {
+    if (startsWith(fileName, `${sourcesRoot}/`)) {
       return readSource(fileName);
     }
 
@@ -121,7 +122,7 @@ export function createLibraryCompiler(libraries?: Directory): LibraryCompiler {
       throw new Error(`The entry ${entry} is not among the compiled sources`);
     }
 
-    const untrusted = filter(trusted, (name) => !lib.includes(name));
+    const untrusted = filter(trusted, (name) => !includes(lib, name));
 
     if (untrusted.length > 0) {
       throw new Error(

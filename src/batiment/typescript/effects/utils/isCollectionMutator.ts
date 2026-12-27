@@ -1,5 +1,6 @@
 import type { Program, Type } from "typescript";
 
+import { some } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { collectionMutators } from "#batiment/typescript/effects/constants";
@@ -24,7 +25,7 @@ export function isCollectionMutator({
   const symbol = type.getSymbol();
 
   const builtIn = (
-    symbol?.declarations?.some((declaration) => {
+    some(symbol?.declarations, (declaration) => {
       return program.isSourceFileDefaultLibrary(declaration.getSourceFile());
     }) === true
   );

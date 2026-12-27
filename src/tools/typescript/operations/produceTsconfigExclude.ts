@@ -1,8 +1,10 @@
 import { posix } from "node:path";
 
 import { resolveListOption } from "@auaust/nexus/options";
-import { iterable } from "@auaust/toolkit";
-import { isNonEmptyArray, toArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray, iterable, toArray } from "@auaust/toolkit";
+import { filter, flatMap, includes, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { endsWith, split } from "@auaust/toolkit/string";
 
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments";
@@ -24,7 +26,7 @@ function listChildDirectories(files: Files, dir: Directory): Directories {
           return;
         }
 
-        const [child, ...rest] = file.slice(dir.length + 1).split("/");
+        const [child, ...rest] = split(file.slice(dir.length + 1), "/");
 
         return rest.length === 0 ? undefined : `${dir}/${child}`;
       }),
@@ -47,19 +49,19 @@ function excludeLevel(
   kept: Files,
   { files, languages }: LevelExclusion,
 ): readonly Glob[] {
-  const extensions = languages.flatMap((language) => language.extensions);
+  const extensions = flatMap(languages, (language) => language.extensions);
 
-  if (!kept.some((file) => posix.dirname(file) === dir)) {
-    return languages.map((language) => {
+  if (!some(kept, (file) => posix.dirname(file) === dir)) {
+    return map(languages, (language) => {
       return withExtensions(`${dir}/*`, language.extensions);
     });
   }
 
-  return files.filter((file) => {
+  return filter(files, (file) => {
     return (
       posix.dirname(file) === dir &&
-      !kept.includes(file) &&
-      extensions.some((extension) => file.endsWith(extension))
+      !includes(kept, file) &&
+      some(extensions, (extension) => endsWith(file, extension))
     );
   });
 }
@@ -69,15 +71,20 @@ function excludeAround(
   kept: KeptPlacements,
   level: LevelExclusion,
 ): readonly Glob[] {
-  if (![...kept.dirs, ...kept.files].some((path) => isBelow(dir, path))) {
+  if (!some([...kept.dirs, ...kept.files], (path) => isBelow(dir, path))) {
     return [`${dir}/**`];
   }
 
   return [
     ...excludeLevel(dir, kept.files, level),
-    ...listChildDirectories(level.files, dir)
-      .filter((child) => !kept.dirs.includes(child))
-      .flatMap((child) => excludeAround(child, kept, level)),
+    ...flatMap(
+      filter(listChildDirectories(level.files, dir), (child) => {
+        return !includes(kept.dirs, child);
+      }),
+      (child) => {
+        return excludeAround(child, kept, level);
+      },
+    ),
   ];
 }
 
@@ -96,9 +103,9 @@ async function listNestedPlacements(
 
   const kept = [...instance.dirs, ...instance.files];
 
-  const excluded = await Promise.all(
-    instance.nested.map(async ({ dir }) => {
-      const files = kept.some((path) => isBelow(dir, path))
+  const excluded = await awaitAll(
+    map(instance.nested, async ({ dir }) => {
+      const files = some(kept, (path) => isBelow(dir, path))
         ? await config.context.filesystem.list(dir)
         : [];
 

@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
+import { map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -24,11 +26,11 @@ async function createLinter() {
   return async function lintImports(file: string, source: string) {
     const messages = await lint(
       file,
-      (ruleId) => ruleId.startsWith("batiment/import-"),
+      (ruleId) => startsWith(ruleId, "batiment/import-"),
       source,
     );
 
-    return messages.map(({ ruleId, message, fix }) => {
+    return map(messages, ({ ruleId, message, fix }) => {
       return {
         ruleId,
         message,

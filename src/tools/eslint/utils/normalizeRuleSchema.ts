@@ -1,5 +1,5 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
-import { map } from "@auaust/toolkit/array";
+import { filter, map, some } from "@auaust/toolkit/array";
 
 const branchKeywords = ["anyOf", "oneOf"];
 
@@ -17,11 +17,11 @@ function mergeRequirementBranches(
     return schema;
   }
 
-  const branches = alternatives.filter(isPlainObject);
+  const branches = filter(alternatives, isPlainObject);
 
   if (
     branches.length !== alternatives.length ||
-    branches.some((branch) => branch.properties != null)
+    some(branches, (branch) => branch.properties != null)
   ) {
     return schema;
   }

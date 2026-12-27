@@ -1,7 +1,10 @@
 import { join, posix } from "node:path";
 
+import { find, map, some } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
+import { groupByToMap } from "@auaust/toolkit/iterable";
 import { defined } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { listMirrorRoots } from "#batiment/structure/utils/listMirrorRoots.ts";
@@ -30,19 +33,19 @@ export function createMirrorClassifier(tests: TestsContext) {
       return new Map(
         structure === undefined
           ? []
-          : collectStructureNodes(structure.root).map((node) => {
-              return [node.path, node];
+          : map(collectStructureNodes(structure.root), (node) => {
+              return [node.path, node] as const;
             }),
       );
     },
   );
 
-  const roots = Map.groupBy(listMirrorRoots(tests), ({ key }) => key);
+  const roots = groupByToMap(listMirrorRoots(tests), ({ key }) => key);
   const rootKeys = [...roots.keys()];
 
   // @debt a directory between a root key and a nested directory name mirrors its path without a counterpart, accepting tests placed in it, and a root key naming no directory never reaches a nested directory name below it (`lib` and `src/web/legacy` leave `tests/src` unknown)
   function isAboveRoot(key: string): boolean {
-    return rootKeys.some((rootKey) => rootKey.startsWith(`${key}/`));
+    return some(rootKeys, (rootKey) => startsWith(rootKey, `${key}/`));
   }
 
   return function classify(directory: string, parent: StructureParent): Mirror {
@@ -84,9 +87,14 @@ export function createMirrorClassifier(tests: TestsContext) {
     const fallback = join(dirs[0] ?? namespace, subpath);
 
     const found = tests.mirror
-      ? dirs
-          .map((dir) => join(dir, subpath))
-          .find((candidate) => counterparts(namespace).has(candidate))
+      ? find(
+          map(dirs, (dir) => {
+            return join(dir, subpath);
+          }),
+          (candidate) => {
+            return counterparts(namespace).has(candidate);
+          },
+        )
       : fallback;
 
     const path = found ?? (isAboveRoot(key) ? fallback : undefined);

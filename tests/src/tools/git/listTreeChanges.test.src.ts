@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 
+import { repeat } from "@auaust/toolkit/string";
+
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { hashTrees, listTreeChanges } from "#tools/git";
 
@@ -20,6 +22,6 @@ test("lists the files differing between two trees, and nothing against a tree gi
   ).toEqual(["b.txt", "c.txt"]);
 
   expect(
-    await listTreeChanges(project.root, "1".repeat(40), after.worktree),
+    await listTreeChanges(project.root, repeat("1", 40), after.worktree),
   ).toBeUndefined();
 });

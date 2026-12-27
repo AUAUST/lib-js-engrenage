@@ -1,3 +1,5 @@
+import { at, last } from "@auaust/toolkit/array";
+
 import type { SyntaxNode } from "#batiment/typescript/effects/types";
 
 const patternTypes: ReadonlySet<string> = new Set([
@@ -11,8 +13,8 @@ const patternTypes: ReadonlySet<string> = new Set([
  * into, updated or deleted.
  */
 export function isWritten(chain: readonly SyntaxNode[]): boolean {
-  const child = chain.at(-1);
-  const parent = chain.at(-2);
+  const child = last(chain);
+  const parent = at(chain, -2);
 
   if (child === undefined || parent === undefined) {
     return false;
@@ -40,7 +42,7 @@ export function isWritten(chain: readonly SyntaxNode[]): boolean {
     case "Property": {
       return (
         parent.value === child &&
-        chain.at(-3)?.type === "ObjectPattern" &&
+        at(chain, -3)?.type === "ObjectPattern" &&
         isWritten(chain.slice(0, -1))
       );
     }

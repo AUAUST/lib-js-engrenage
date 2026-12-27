@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -32,14 +34,14 @@ async function resolveSubpathImports(
 }
 
 export async function createBarrelRenderer(config: LoadedConfig) {
-  const [imports, contributions] = await Promise.all([
+  const [imports, contributions] = await awaitAll([
     resolveSubpathImports(config),
     config.context.registry.contributions("barrels.exports", config),
   ]);
 
   // @debt a slot's type reaches a program only when some file imports the port declaring it, so the entry type is named here for tsconfigs whose files never import it otherwise
-  const resolvers = await Promise.all(
-    contributions.map(async ({ entry }: { entry: BarrelExportsEntry }) => {
+  const resolvers = await awaitAll(
+    map(contributions, async ({ entry }: { entry: BarrelExportsEntry }) => {
       return { name: entry.name, resolve: await loadLazy(entry) };
     }),
   );

@@ -4,6 +4,16 @@ import { join } from "node:path";
 import { ESLint, type Linter } from "eslint";
 import { describe, expect, test } from "vitest";
 
+import {
+  filter,
+  flatMap,
+  map,
+  sort,
+  toDeduplicated,
+} from "@auaust/toolkit/array";
+import { keys } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -86,10 +96,15 @@ async function lintScopes(eslint: ESLint, rule: string): Promise<string[][]> {
     "packages/inner/src/index.ts",
   ]);
 
-  return results.map(({ messages }) => {
-    return messages
-      .filter(({ ruleId }) => ruleId === rule)
-      .map(({ message }) => message);
+  return map(results, ({ messages }) => {
+    return map(
+      filter(messages, ({ ruleId }) => {
+        return ruleId === rule;
+      }),
+      ({ message }) => {
+        return message;
+      },
+    );
   });
 }
 
@@ -101,9 +116,13 @@ async function listRules(
 
   const configs = await createConfigs(project.root, typeAware);
 
-  const set = configs.flatMap((config) => Object.keys(config.rules ?? {}));
+  const set = flatMap(configs, (config) => keys(config.rules ?? {}));
 
-  return [...new Set(set)].filter((rule) => rule.startsWith("subject/")).sort();
+  return sort(
+    filter(toDeduplicated(set), (rule) => {
+      return startsWith(rule, "subject/");
+    }),
+  );
 }
 
 function choose(choice: string): { extensions: string } {
@@ -224,9 +243,11 @@ describe("a plugin an extension object builds from the config", () => {
     async function listApplied(file: string): Promise<string[]> {
       const { rules: applied } = await eslint.calculateConfigForFile(file);
 
-      return Object.keys(applied)
-        .filter((rule) => rule.startsWith("subject/"))
-        .sort();
+      return sort(
+        filter(keys(applied), (rule) => {
+          return startsWith(rule, "subject/");
+        }),
+      );
     }
 
     expect(await listApplied("src/index.ts")).toEqual(["subject/no-bar"]);
@@ -303,9 +324,13 @@ describe("metalbrain's packs", () => {
   test("stay out of a project without its package", async () => {
     const configs = await createConfigs(createProject().root);
 
-    const rules = configs.flatMap((config) => Object.keys(config.rules ?? {}));
+    const rules = flatMap(configs, (config) => keys(config.rules ?? {}));
 
-    expect(rules.filter((rule) => rule.startsWith("metalbrain/"))).toEqual([]);
+    expect(
+      filter(rules, (rule) => {
+        return startsWith(rule, "metalbrain/");
+      }),
+    ).toEqual([]);
   });
 
   test.each([
@@ -320,11 +345,11 @@ describe("metalbrain's packs", () => {
       filePath: "src/index.ts",
     });
 
-    const reported = result?.messages.filter(({ ruleId, severity }) => {
+    const reported = filter(result?.messages, ({ ruleId, severity }) => {
       return ruleId === "metalbrain/debt-markers" && severity === 2;
     });
 
-    expect(reported?.map(({ line }) => line)).toEqual(lines);
+    expect(map(reported, ({ line }) => line)).toEqual(lines);
   });
 });
 
@@ -336,9 +361,14 @@ describe("batiment's packs", () => {
   async function listBatimentRules(extensions: string): Promise<string[]> {
     const configs = await createBatimentConfigs(extensions);
 
-    return configs
-      .flatMap((config) => Object.keys(config.rules ?? {}))
-      .filter((rule) => rule.startsWith("batiment/"));
+    return filter(
+      flatMap(configs, (config) => {
+        return keys(config.rules ?? {});
+      }),
+      (rule) => {
+        return startsWith(rule, "batiment/");
+      },
+    );
   }
 
   test("follow the choices of `extensions`", async () => {
@@ -352,7 +382,7 @@ describe("batiment's packs", () => {
       await listBatimentRules(
         '{ "*": { "eslint.packs": { preferences: false } } }',
       ),
-    ).toEqual(rules.filter((rule) => rule !== preferences));
+    ).toEqual(filter(rules, (rule) => rule !== preferences));
 
     expect(
       await listBatimentRules(

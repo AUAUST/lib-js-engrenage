@@ -1,5 +1,14 @@
 import { matchesGlob } from "node:path";
 
+import { join, some } from "@auaust/toolkit/array";
+import {
+  endsWith,
+  escapeRegExp,
+  includes,
+  split,
+  startsWith,
+} from "@auaust/toolkit/string";
+
 import {
   escapedBackslash,
   globCharacters,
@@ -8,7 +17,7 @@ import type { File, Glob, Globs } from "#types";
 
 const treeSuffix = "/**";
 
-const globSyntax = new RegExp(`[${RegExp.escape(globCharacters)}]`, "u");
+const globSyntax = new RegExp(`[${escapeRegExp(globCharacters)}]`, "u");
 
 const nonNormalSegment = /\/\/|(?:^|\/)\.{1,2}(?:\/|$)/u;
 
@@ -17,7 +26,7 @@ function isLiteralPath(path: File): boolean {
 }
 
 function readClass(glob: Glob, index: number): string | undefined {
-  if (glob.startsWith(escapedBackslash, index)) {
+  if (startsWith(glob, escapedBackslash, index)) {
     return "\\";
   }
 
@@ -25,7 +34,7 @@ function readClass(glob: Glob, index: number): string | undefined {
 
   return character !== undefined &&
     character !== "\\" &&
-    globCharacters.includes(character) &&
+    includes(globCharacters, character) &&
     glob[index + 2] === "]"
     ? character
     : undefined;
@@ -45,7 +54,7 @@ function readLiteral(glob: Glob): File | undefined {
   for (let index = 0; index < glob.length; index++) {
     const character = glob[index] ?? "";
 
-    if (!globCharacters.includes(character)) {
+    if (!includes(globCharacters, character)) {
       path += character;
     } else if (character === "[") {
       const escaped = readClass(glob, index);
@@ -65,7 +74,7 @@ function readLiteral(glob: Glob): File | undefined {
 }
 
 function isTreeSegment(segment: string): boolean {
-  return segment !== "" && !segment.startsWith(".");
+  return segment !== "" && !startsWith(segment, ".");
 }
 
 /**
@@ -78,7 +87,7 @@ export function createGlobMatcher(globs: Globs): (path: File) => boolean {
   const patterns: Glob[] = [];
 
   for (const glob of globs) {
-    const tree = glob.endsWith(treeSuffix)
+    const tree = endsWith(glob, treeSuffix)
       ? readLiteral(glob.slice(0, -treeSuffix.length))
       : undefined;
 
@@ -98,14 +107,14 @@ export function createGlobMatcher(globs: Globs): (path: File) => boolean {
       return false;
     }
 
-    const segments = path.split("/");
+    const segments = split(path, "/");
 
     for (let index = segments.length - 1; index > 0; index--) {
       if (!isTreeSegment(segments[index] ?? "")) {
         return false;
       }
 
-      if (trees.has(segments.slice(0, index).join("/"))) {
+      if (trees.has(join(segments.slice(0, index), "/"))) {
         return true;
       }
     }
@@ -118,7 +127,7 @@ export function createGlobMatcher(globs: Globs): (path: File) => boolean {
     return (
       exact.has(path) ||
       inTree(path) ||
-      patterns.some((pattern) => matchesGlob(path, pattern))
+      some(patterns, (pattern) => matchesGlob(path, pattern))
     );
   };
 }

@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import type { StrayFile } from "#batiment/structure/types";
 
 /**
@@ -10,17 +12,17 @@ export function describeStray(stray: StrayFile): string | undefined {
 
       const selection = selected.length === 0
         ? "no language"
-        : `only ${selected.join(", ")}`;
+        : `only ${join(selected, ", ")}`;
 
       return `its language is ${language}, and its environment ${environment} selects ${selection}`;
     }
 
     case "mislocated-file": {
-      const roles = stray.roles.map(({ namespace, role }) => {
+      const roles = map(stray.roles, ({ namespace, role }) => {
         return `the role ${role} of ${namespace}`;
       });
 
-      return `its name matches ${roles.join(", ")}`;
+      return `its name matches ${join(roles, ", ")}`;
     }
 
     case "unclassified-file":

@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import type { StructureDiagnostic } from "#batiment/report";
@@ -8,7 +8,7 @@ export function listBlockingDiagnostics(
   structure: ResolvedStructure,
 ): StructureDiagnostic[] {
   return flatMap(values(structure), (namespace) => {
-    return (namespace?.diagnostics ?? []).filter(({ blocking }) => {
+    return filter(namespace?.diagnostics ?? [], ({ blocking }) => {
       return blocking === true;
     });
   });

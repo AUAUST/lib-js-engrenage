@@ -16,7 +16,7 @@ import {
   type Statement,
 } from "typescript";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, flatMap, forEach } from "@auaust/toolkit/array";
 
 function declaredNames(statement: Statement): string[] {
   if (
@@ -28,7 +28,7 @@ function declaredNames(statement: Statement): string[] {
   }
 
   if (isVariableStatement(statement)) {
-    return statement.declarationList.declarations.flatMap(({ name }) => {
+    return flatMap(statement.declarationList.declarations, ({ name }) => {
       return isIdentifier(name) ? [name.text] : [];
     });
   }
@@ -81,7 +81,7 @@ function referencedNames(statement: Statement): string[] {
 function indexStatements(source: SourceFile): Map<string, number[]> {
   const index = new Map<string, number[]>();
 
-  source.statements.forEach((statement, position) => {
+  forEach(source.statements, (statement, position) => {
     for (const name of declaredNames(statement)) {
       index.set(name, assemble(index.get(name), [position]));
     }

@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 
 import { camel } from "@auaust/toolkit";
+import { filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import {
@@ -24,7 +25,7 @@ function reexportAs(
   namespace: string,
   typeOnly: boolean,
 ): BarrelExport[] {
-  return modes.map((mode) => {
+  return map(modes, (mode) => {
     return {
       file,
       ...(mode === "namespace" ? { name: namespace } : {}),
@@ -47,18 +48,18 @@ export function listRootReexports(
   }
 
   const subpaths = new Map(
-    entries(environment.entries).map(([subpath, file]) => {
+    map(entries(environment.entries), ([subpath, file]) => {
       return [file, subpath] as const;
     }),
   );
 
-  const barrels = new Set(roleBarrels.map(({ file }) => file));
+  const barrels = new Set(map(roleBarrels, ({ file }) => file));
 
-  const domainExports = collectStructureNodes(owner)
-    .filter((node) => {
+  const domainExports = flatMap(
+    filter(collectStructureNodes(owner), (node) => {
       return node.kind === "domain" && node.public === true;
-    })
-    .flatMap((domain) => {
+    }),
+    (domain) => {
       const entry = posix.join(domain.path, entryFile);
       const subpath = subpaths.get(entry);
 
@@ -72,13 +73,14 @@ export function listRootReexports(
         toNamespace(subpath),
         false,
       );
-    });
+    },
+  );
 
   if (indexFile === undefined) {
     return domainExports;
   }
 
-  const roleExports = owner.children.flatMap((node) => {
+  const roleExports = flatMap(owner.children, (node) => {
     const contract = node.kind === "role" && node.role !== undefined
       ? getOwn(roles, node.role)?.contract
       : undefined;

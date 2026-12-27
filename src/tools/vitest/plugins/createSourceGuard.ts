@@ -1,3 +1,5 @@
+import { some } from "@auaust/toolkit/array";
+
 import { isWithin } from "#foundation/filesystem";
 import type { Plugin } from "#tools/vite";
 import type { Directories } from "#types";
@@ -28,7 +30,7 @@ export function createSourceGuard(
 
       if (
         resolved !== null &&
-        sourceDirs.some((dir) => isWithin(dir, resolved.id))
+        some(sourceDirs, (dir) => isWithin(dir, resolved.id))
       ) {
         throw new Error(
           `'${source}' resolves to the source ${resolved.id} while testing the build output; import the public entry, or rename the importing test to \`.test.src.ts\``,

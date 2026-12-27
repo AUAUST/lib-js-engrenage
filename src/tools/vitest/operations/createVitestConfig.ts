@@ -8,7 +8,8 @@ import {
 } from "vitest/config";
 import type { InferOutput } from "valibot";
 
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flat, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { unique } from "@auaust/toolkit/iterable";
 import { defined } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -96,7 +97,7 @@ async function createDistPlugins(
 
   return [
     createSourceGuard(`${pluginPrefix}:${sourceGuard}`, {
-      sourceDirs: source.dirs.map((dir) => resolve(root, dir)),
+      sourceDirs: map(source.dirs, (dir) => resolve(root, dir)),
     }),
   ];
 }
@@ -124,7 +125,7 @@ async function listScopeTestPatterns(
 async function listScopeTestDirs(config: LoadedConfig): Promise<Directory[]> {
   const { dirs } = await config.resolve("tests");
 
-  return dirs.map((dir) => relativeToScope(config.context, dir));
+  return map(dirs, (dir) => relativeToScope(config.context, dir));
 }
 
 async function listTestedWorkspaces(
@@ -132,18 +133,21 @@ async function listTestedWorkspaces(
 ): Promise<TestedWorkspace[]> {
   const groups = await config.resolve("workspaces");
 
-  return Promise.all(
-    flatMap(groups, ({ dirs }) => dirs).map(async (dir) => {
-      const scoped = await config.context.scope(dir);
+  return awaitAll(
+    map(
+      flatMap(groups, ({ dirs }) => dirs),
+      async (dir) => {
+        const scoped = await config.context.scope(dir);
 
-      const { active } = await scoped.resolve("tests");
+        const { active } = await scoped.resolve("tests");
 
-      return {
-        dir,
-        config: scoped,
-        active,
-      };
-    }),
+        return {
+          dir,
+          config: scoped,
+          active,
+        };
+      },
+    ),
   );
 }
 
@@ -308,13 +312,13 @@ export async function createVitestConfig(
     config,
     testsBuild,
     validated,
-    workspaces.map(({ dir }) => dir),
+    map(workspaces, ({ dir }) => dir),
   );
 
-  const tested = workspaces.filter(({ active }) => active);
+  const tested = filter(workspaces, ({ active }) => active);
 
-  const projects = await Promise.all(
-    tested.map((workspace) => {
+  const projects = await awaitAll(
+    map(tested, (workspace) => {
       return createWorkspaceProject(
         workspace.config,
         testsBuild,
@@ -326,8 +330,8 @@ export async function createVitestConfig(
 
   const tests = await config.resolve("tests");
 
-  const workspaceTests = await Promise.all(
-    tested.map(async (workspace): Promise<Globs> => {
+  const workspaceTests = await awaitAll(
+    map(tested, async (workspace): Promise<Globs> => {
       const { patterns } = await workspace.config.resolve("tests");
 
       return filesIn(workspace.dir, [...patterns.source, ...patterns.dist]);
@@ -355,7 +359,7 @@ export async function createVitestConfig(
           ...coverageConfigDefaults.exclude,
           ...tests.patterns.source,
           ...tests.patterns.dist,
-          ...workspaceTests.flat(),
+          ...flat(workspaceTests),
         ],
         reportsDirectory: tests.coverageDir,
       },

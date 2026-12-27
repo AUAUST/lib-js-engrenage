@@ -1,3 +1,4 @@
+import { find } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { accessByVisibility } from "#project/package/constants";
@@ -13,7 +14,7 @@ export function resolveVisibility(
 
   const access = packageJson.optional.publishConfig?.access;
 
-  const derived = entries(accessByVisibility).find(([, value]) => {
+  const derived = find(entries(accessByVisibility), ([, value]) => {
     return value === access;
   });
 

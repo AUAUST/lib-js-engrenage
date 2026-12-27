@@ -2,6 +2,7 @@ purpose: ESLint rules and conventions engrenage ships.
 taps:
   - {id: BL-38bbb2, at: 2026-12-04T21:10:46Z, note: The drop suggestion at importEffects.ts:41 is unreachable under the default scale}
   - {id: BL-9702f1, at: 2026-12-09T16:10:29Z, note: "BL-618962: nexus convention toolkit would give every library one way to ship lint rules"}
+  - {id: BL-70bb98, at: 2026-12-27T19:05:11Z, note: "engrenage itself, toolkit 0.11.2: autofix changes 737 files, 936 suggestions remain; all but those of 26 files keep types and tests passing"}
 entries:
   - id: BL-577bde
     title: Lint rules type their nodes by cast
@@ -255,3 +256,14 @@ entries:
     why: "`eslint.rules.customizations` holds one severity per rule, and `deriveInfoRules` ignores the `files` of each config object"
     want: A rule turned off or reset for some files keeps its info severity in the editor elsewhere, as the edit hook already labels it
     created: 2026-12-27T15:41:51Z
+  - id: BL-6995be
+    title: The extension-imports rule forbids the toolkit imports that toolkit's lint rules ask extension modules for
+    sites:
+      - eslint.config.ts:44-51
+      - src/tools/eslint/rules/extensionImports.ts
+    why: Every project running engrenage's role rules with @auaust/toolkit listed in extensions meets both rules on extension.ts files, and must switch one off by hand
+    want: Both rule sets run on an extension module without a contradicting report or a per-project override
+    done: eslint.config.ts drops its extension.ts override
+    related:
+      - BL-70bb98
+    created: 2026-12-27T19:31:05Z

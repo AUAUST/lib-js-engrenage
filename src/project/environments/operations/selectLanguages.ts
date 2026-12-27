@@ -1,6 +1,7 @@
-import { isString } from "@auaust/toolkit";
+import { freeze, isString } from "@auaust/toolkit";
 import { map, toDeduplicated } from "@auaust/toolkit/array";
-import { freeze, keys } from "@auaust/toolkit/object";
+import { awaitAll } from "@auaust/toolkit/async";
+import { keys } from "@auaust/toolkit/object";
 
 import type { LanguageChoice } from "#batiment/environments";
 import type { LanguageEntry } from "#batiment/languages";
@@ -39,7 +40,7 @@ export async function selectLanguages(
   choices: readonly LanguageChoice[],
   subject: string,
 ): Promise<readonly EnvironmentLanguage[]> {
-  const selected = await Promise.all(
+  const selected = await awaitAll(
     map(choices, async (choice) => {
       const {
         name,

@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+
 import type { LayoutContext } from "#batiment/scopes";
 import type { ConfigResolver } from "#project/config";
 
@@ -13,5 +15,5 @@ export async function readLayoutContext(
     config,
   );
 
-  return { layouts: layouts.map(({ entry }) => entry.name) };
+  return { layouts: map(layouts, ({ entry }) => entry.name) };
 }

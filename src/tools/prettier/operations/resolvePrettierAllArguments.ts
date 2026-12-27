@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { flatMap } from "@auaust/toolkit/iterable";
 
 import { findDirectories } from "#foundation/filesystem";
@@ -9,19 +11,15 @@ export async function resolvePrettierAllArguments(
   config: LoadedConfig,
   args: readonly string[],
 ): Promise<string[]> {
-  const [
-    environments,
-    groups,
-    resources,
-    filesystem,
-    resolve,
-  ] = await Promise.all([
-    readEnvironments(config),
-    config.resolve("workspaces"),
-    config.resolve("resources"),
-    config.context.filesystem,
-    config.context.path,
-  ]);
+  const [environments, groups, resources, filesystem, resolve] = await awaitAll(
+    [
+      readEnvironments(config),
+      config.resolve("workspaces"),
+      config.resolve("resources"),
+      config.context.filesystem,
+      config.context.path,
+    ],
+  );
 
   const directories = [
     ...flatMap(environments, ({ environment }) => environment.dirs),
@@ -44,6 +42,6 @@ export async function resolvePrettierAllArguments(
 
   return [
     ...resolvePrettierArguments(args),
-    ...paths.map((path) => resolve(path)),
+    ...map(paths, (path) => resolve(path)),
   ];
 }

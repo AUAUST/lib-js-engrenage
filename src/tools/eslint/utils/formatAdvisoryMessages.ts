@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import type { AdvisoryMessage } from "#tools/eslint/types";
 import type { File } from "#types";
 
@@ -9,10 +11,13 @@ export function formatAdvisoryMessages(
     return;
   }
 
-  return [
-    "Lint reports for the file you edited: fix each `warn` now; apply each `info` that fits.",
-    ...messages.map(({ line, column, message, ruleId, severity }) => {
-      return `${file}:${line}:${column} ${severity} ${message} (${ruleId})`;
-    }),
-  ].join("\n");
+  return join(
+    [
+      "Lint reports for the file you edited: fix each `warn` now; apply each `info` that fits.",
+      ...map(messages, ({ line, column, message, ruleId, severity }) => {
+        return `${file}:${line}:${column} ${severity} ${message} (${ruleId})`;
+      }),
+    ],
+    "\n",
+  );
 }

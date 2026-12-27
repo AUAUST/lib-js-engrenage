@@ -1,5 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 
+import { every, last, some } from "@auaust/toolkit/array";
+
 import {
   freshTypes,
   reassignableKinds,
@@ -80,21 +82,19 @@ export function createStateCharger({
 
   function isExported(variable: Scope.Variable): boolean {
     return (
-      variable.defs.some((definition) => {
+      some(variable.defs, (definition) => {
         const declaration = definition.type === "Variable"
           ? definition.parent
           : definition.node;
 
         return exportTypes.has(
-          sourceCode.getAncestors(declaration).at(-1)?.type ?? "",
+          last(sourceCode.getAncestors(declaration))?.type ?? "",
         );
       }) ||
-      variable.references.some(({ identifier }) => {
+      some(variable.references, ({ identifier }) => {
         return (
           identifier.type === "Identifier" &&
-          exportTypes.has(
-            sourceCode.getAncestors(identifier).at(-1)?.type ?? "",
-          )
+          exportTypes.has(last(sourceCode.getAncestors(identifier))?.type ?? "")
         );
       })
     );
@@ -112,8 +112,10 @@ export function createStateCharger({
     if (
       variable === null ||
       (variable.scope.type === "global" &&
-        variable.defs.every(({ type }) => type === "ImplicitGlobalVariable")) ||
-      variable.defs.some(({ type }) => type === "ImportBinding")
+        every(variable.defs, ({ type }) => {
+          return type === "ImplicitGlobalVariable";
+        })) ||
+      some(variable.defs, ({ type }) => type === "ImportBinding")
     ) {
       return "external";
     }
@@ -181,7 +183,7 @@ export function createStateCharger({
       .slice(sourceCode.getAncestors(declarator).length + 1);
 
     if (
-      leaf.some(({ type }) => {
+      some(leaf, ({ type }) => {
         return type === "AssignmentPattern" || type === "RestElement";
       })
     ) {
@@ -192,7 +194,7 @@ export function createStateCharger({
       return pathRoot(declarator.init);
     }
 
-    const loop = sourceCode.getAncestors(definition.parent).at(-1);
+    const loop = last(sourceCode.getAncestors(definition.parent));
 
     return (loop?.type === "ForOfStatement" ||
       loop?.type === "ForInStatement") &&
@@ -340,7 +342,7 @@ export function createStateCharger({
     if (
       resolved === null ||
       !reference.isRead() ||
-      !resolved.defs.some((definition) => {
+      !some(resolved.defs, (definition) => {
         return (
           definition.type === "Variable" &&
           reassignableKinds.has(definition.parent.kind)
@@ -398,7 +400,7 @@ export function createStateCharger({
 
       if (
         identifier.type !== "Identifier" ||
-        sourceCode.getAncestors(identifier).some(({ type }) => {
+        some(sourceCode.getAncestors(identifier), ({ type }) => {
           return typeNodeTypes.has(type);
         })
       ) {

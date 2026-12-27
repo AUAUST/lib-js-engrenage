@@ -1,3 +1,5 @@
+import { flatMap } from "@auaust/toolkit/array";
+
 import {
   listStaticFileGlobs,
   type ResolvedRoleContract,
@@ -9,7 +11,7 @@ export function listNamedFileRoles(
   contractOf: (name: string) => ResolvedRoleContract | undefined,
   fileNames: StructureNode["fileNames"],
 ): NamedFileRole[] {
-  return names.flatMap((name): NamedFileRole[] => {
+  return flatMap(names, (name): NamedFileRole[] => {
     const contract = contractOf(name);
 
     if (contract?.file === undefined) {

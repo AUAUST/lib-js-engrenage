@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import type { CardinalityViolation } from "#batiment/structure/types";
 
 export function renderCardinalityViolation({
@@ -7,6 +9,6 @@ export function renderCardinalityViolation({
   globs,
 }: CardinalityViolation): string {
   return reason === "unique"
-    ? `\`${role}\` holds at most one file here; found ${files.join(", ")}.`
-    : `\`${role}\` requires a file here; add one matching ${globs.join(", ")}.`;
+    ? `\`${role}\` holds at most one file here; found ${join(files, ", ")}.`
+    : `\`${role}\` requires a file here; add one matching ${join(globs, ", ")}.`;
 }

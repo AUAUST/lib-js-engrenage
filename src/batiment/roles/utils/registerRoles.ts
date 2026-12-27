@@ -1,5 +1,6 @@
-import { isString } from "@auaust/toolkit";
-import { defined, freeze } from "@auaust/toolkit/object";
+import { freeze, isString } from "@auaust/toolkit";
+import { filter, includes, join, map } from "@auaust/toolkit/array";
+import { defined } from "@auaust/toolkit/object";
 import { uncapitalize } from "@auaust/toolkit/string";
 import type { OptionPath } from "@auaust/nexus/options";
 
@@ -21,21 +22,23 @@ function assertPlaceholders(
 ) {
   const unknown = globs === undefined
     ? []
-    : listRolePlaceholders(globs).filter((name) => {
-        return !known.includes(uncapitalize(name));
+    : filter(listRolePlaceholders(globs), (name) => {
+        return !includes(known, uncapitalize(name));
       });
 
   if (unknown.length > 0) {
     throw new Error(
-      `${subject} names ${unknown
-        .map((name) => {
+      `${subject} names ${join(
+        map(unknown, (name) => {
           return `<${name}>`;
-        })
-        .join(", ")}, which only ${known
-        .map((name) => {
+        }),
+        ", ",
+      )}, which only ${join(
+        map(known, (name) => {
           return `<${name}>`;
-        })
-        .join(", ")} and their PascalCase forms fill`,
+        }),
+        ", ",
+      )} and their PascalCase forms fill`,
     );
   }
 }
@@ -69,7 +72,7 @@ export function registerRoles({
 }): string[] {
   const positions = new Map<string, number>();
 
-  return roles.map((role, position) => {
+  return map(roles, (role, position) => {
     const name = isString(role) ? role : role.name;
     const previous = positions.get(name);
 

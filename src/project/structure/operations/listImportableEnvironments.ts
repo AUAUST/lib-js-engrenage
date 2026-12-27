@@ -1,8 +1,17 @@
 import { posix } from "node:path";
 
-import { map, toArray, toDeduplicated } from "@auaust/toolkit/array";
+import { freeze, toArray } from "@auaust/toolkit";
+import {
+  filter,
+  flat,
+  flatMap,
+  includes,
+  map,
+  toDeduplicated,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { uniqueBy } from "@auaust/toolkit/iterable";
-import { freeze, getOwn, keys, values } from "@auaust/toolkit/object";
+import { getOwn, keys, values } from "@auaust/toolkit/object";
 
 import {
   getFileEnvironment,
@@ -46,13 +55,13 @@ function listReachableDirectoryEnvironments(
   );
 
   const reachable = toDeduplicated(
-    from.flatMap((directory) => {
+    flatMap(from, (directory) => {
       return listImportableDirectories(structure, directory);
     }),
   );
 
   return toDeduplicated(
-    reachable.flatMap((directory) => {
+    flatMap(reachable, (directory) => {
       return covered.get(directory) ?? [];
     }),
   );
@@ -73,7 +82,7 @@ async function listScopeEnvironments(
     namespaces,
     structures,
     context,
-  ] = await Promise.all([
+  ] = await awaitAll([
     config.resolve("importGrants"),
     readScopeNamespaces(config),
     config.resolve("structure"),
@@ -87,7 +96,7 @@ async function listScopeEnvironments(
   const names = keys(namespaces);
 
   const placed = new Map(
-    await Promise.all(
+    await awaitAll(
       map(names, async (namespace) => {
         const placements = await listNamespaceEnvironments(
           config,
@@ -99,8 +108,8 @@ async function listScopeEnvironments(
     ),
   );
 
-  const importers = names.filter((namespace) => {
-    return placed.get(namespace)?.includes(environment) === true;
+  const importers = filter(names, (namespace) => {
+    return includes(placed.get(namespace), environment) === true;
   });
 
   function isGranted(importer: string, target: string): boolean {
@@ -111,7 +120,7 @@ async function listScopeEnvironments(
       entries,
     );
 
-    return denied !== undefined && !denied.includes(category);
+    return denied !== undefined && !includes(denied, category);
   }
 
   function listOwnEnvironments(namespace: string): readonly string[] {
@@ -126,9 +135,14 @@ async function listScopeEnvironments(
       listNamespaceDirectoryPaths(structure),
     );
 
-    const own = [...covered]
-      .filter(([, placedOn]) => placedOn.includes(environment))
-      .map(([directory]) => directory);
+    const own = map(
+      filter([...covered], ([, placedOn]) => {
+        return includes(placedOn, environment);
+      }),
+      ([directory]) => {
+        return directory;
+      },
+    );
 
     return listReachableDirectoryEnvironments(
       environments.placements,
@@ -144,22 +158,25 @@ async function listScopeEnvironments(
   function listGrantedEnvironments(target: string): readonly string[] {
     const targetId = getNamespaceId(scopeDir, target);
 
-    const reaches = importers
-      .filter((importer) => isGranted(importer, target))
-      .map((importer) => {
+    const reaches = map(
+      filter(importers, (importer) => {
+        return isGranted(importer, target);
+      }),
+      (importer) => {
         return directories[getNamespaceId(scopeDir, importer)]?.[targetId];
-      });
+      },
+    );
 
     if (reaches.length === 0) {
       return [];
     }
 
-    if (reaches.includes(undefined)) {
+    if (includes(reaches, undefined)) {
       return placed.get(target) ?? [];
     }
 
     const reached = toDeduplicated(
-      reaches.flatMap((dirs) => {
+      flatMap(reaches, (dirs) => {
         return dirs ?? [];
       }),
     );
@@ -168,12 +185,12 @@ async function listScopeEnvironments(
 
     return structure === undefined
       ? toDeduplicated(
-          [
+          flat([
             ...listDirectoryEnvironments(
               environments.placements,
               reached,
             ).values(),
-          ].flat(),
+          ]),
         )
       : listReachableDirectoryEnvironments(
           environments.placements,
@@ -183,8 +200,8 @@ async function listScopeEnvironments(
   }
 
   // @debt reads grants per namespace: per-variant file grants are ignored, so a test variant gets the environments of every namespace its namespace's grants reach
-  const reached = names.flatMap((target) => {
-    return importers.includes(target)
+  const reached = flatMap(names, (target) => {
+    return includes(importers, target)
       ? listOwnEnvironments(target)
       : listGrantedEnvironments(target);
   });
@@ -203,7 +220,7 @@ function listExposedEnvironments(
 ): readonly string[] {
   // @debt locates a `*` pattern target by its directory above the first `*`, so an environment placed only below that directory is missed
   return toDeduplicated(
-    values(exports ?? {}).flatMap((target) => {
+    flatMap(values(exports ?? {}), (target) => {
       return getFileEnvironment(placements, posix.join(scope, target)) ?? [];
     }),
   );
@@ -219,7 +236,7 @@ export async function listImportableEnvironments(
   config: ConfigResolver,
   environment: string,
 ): Promise<readonly ImportableEnvironment[]> {
-  const [{ scopes }, exposed, context] = await Promise.all([
+  const [{ scopes }, exposed, context] = await awaitAll([
     config.resolve("importGrants"),
     resolveScopeExports(config),
     config.resolve("structure.context"),
@@ -244,7 +261,7 @@ export async function listImportableEnvironments(
 
     const own = await listScopeEnvironments(scoped, name);
 
-    const reached = await Promise.all(
+    const reached = await awaitAll(
       map(scopes.get(scopeDir) ?? [], async (dependency) => {
         const names = listExposedEnvironments(
           environments.placements,
@@ -254,11 +271,11 @@ export async function listImportableEnvironments(
 
         const dependencyConfig = await config.context.scope(dependency);
 
-        const walks = await Promise.all(
+        const walks = await awaitAll(
           map(names, (exposedName) => walk(dependencyConfig, exposedName)),
         );
 
-        return walks.flat();
+        return flat(walks);
       }),
     );
 
@@ -266,7 +283,7 @@ export async function listImportableEnvironments(
       ...map(own, (ownName) => {
         return freeze({ scope: scopeDir, environment: ownName });
       }),
-      ...reached.flat(),
+      ...flat(reached),
     ];
   }
 

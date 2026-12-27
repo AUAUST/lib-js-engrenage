@@ -1,7 +1,9 @@
 import { posix } from "node:path";
 
-import { map, toDeduplicated } from "@auaust/toolkit/array";
+import { filter, flat, map, some, toDeduplicated } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn, keys } from "@auaust/toolkit/object";
+import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { createScopeFinder } from "#batiment/scopes";
 import { escapeGlob } from "#foundation/filesystem";
@@ -21,10 +23,12 @@ import type { Directory, Files } from "#types";
 const ignoredDirectories = ["**/node_modules", "**/dist"];
 
 function isInHiddenDirectory(dir: Directory, file: string): boolean {
-  return posix
-    .relative(dir, posix.dirname(file))
-    .split("/")
-    .some((segment) => segment.startsWith("."));
+  return some(
+    split(posix.relative(dir, posix.dirname(file)), "/"),
+    (segment) => {
+      return startsWith(segment, ".");
+    },
+  );
 }
 
 /**
@@ -36,15 +40,15 @@ async function listPlacedFiles(
   placements: EnvironmentPlacements,
   dir: Directory,
 ): Promise<Files> {
-  const nested = keys(placements.dirs).filter((placed) => {
-    return placed.startsWith(`${dir}/`);
+  const nested = filter(keys(placements.dirs), (placed) => {
+    return startsWith(placed, `${dir}/`);
   });
 
   const files = await filesystem.list(dir, {
     skip: [...ignoredDirectories, ...map(nested, escapeGlob)],
   });
 
-  return files.filter((file) => {
+  return filter(files, (file) => {
     return (
       getOwn(placements.files, file) === undefined &&
       !isInHiddenDirectory(dir, file)
@@ -53,7 +57,7 @@ async function listPlacedFiles(
 }
 
 function hasSuffix(file: string, suffixes: readonly string[]): boolean {
-  return suffixes.some((suffix) => file.endsWith(suffix));
+  return some(suffixes, (suffix) => endsWith(file, suffix));
 }
 
 async function listInstanceModules(
@@ -74,11 +78,11 @@ async function listInstanceModules(
 
   const declarations = listModuleDeclarations(languages);
 
-  const placed = await Promise.all(
+  const placed = await awaitAll(
     map(dirs, (dir) => listPlacedFiles(config, placements, dir)),
   );
 
-  return [...placed.flat(), ...files].filter((file) => {
+  return filter([...flat(placed), ...files], (file) => {
     return hasSuffix(file, extensions) && !hasSuffix(file, declarations);
   });
 }
@@ -90,7 +94,7 @@ async function listInstanceModules(
 export async function listModuleSources(
   config: ConfigResolver,
 ): Promise<readonly ModuleSource[]> {
-  const [context, scopes] = await Promise.all([
+  const [context, scopes] = await awaitAll([
     config.resolve("structure.context"),
     listScopeConfigs(config),
   ]);
@@ -98,7 +102,7 @@ export async function listModuleSources(
   const { environments } = await context.discover();
 
   const verbatim = new Map(
-    await Promise.all(
+    await awaitAll(
       map(scopes, async (scoped) => {
         const { verbatimModuleSyntax } = await scoped.resolve("typescript");
 
@@ -109,16 +113,16 @@ export async function listModuleSources(
 
   const findScope = createScopeFinder(verbatim.keys());
 
-  const listed = await Promise.all(
+  const listed = await awaitAll(
     map(
-      environments.instances.filter(({ active }) => active),
+      filter(environments.instances, ({ active }) => active),
       (instance) => {
         return listInstanceModules(config, environments.placements, instance);
       },
     ),
   );
 
-  return map(toDeduplicated(listed.flat()), (file) => {
+  return map(toDeduplicated(flat(listed)), (file) => {
     const scope = findScope(file);
     const verbatimModuleSyntax = verbatim.get(scope);
 

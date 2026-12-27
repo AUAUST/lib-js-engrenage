@@ -1,6 +1,8 @@
 import coerce from "semver/functions/coerce.js";
 import satisfies from "semver/functions/satisfies.js";
 
+import { trim } from "@auaust/toolkit/string";
+
 import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
 import type { Directory } from "#types";
 
@@ -30,12 +32,12 @@ export async function ensurePythonTool(
 
   if (exitCode !== 0) {
     throw new Error(`uv cannot read the Python project in ${cwd}`, {
-      cause: new Error(stderr.trim()),
+      cause: new Error(trim(stderr)),
     });
   }
 
   // @debt reads a missing dependency from `uv tree --package` printing nothing, and its version from the `<name> v<version>` line it prints otherwise, uv's output rather than a documented contract
-  if (stdout.trim() === "") {
+  if (trim(stdout) === "") {
     throw new Error(
       `${tool} is not a dependency of the Python project in ${cwd}: add it with \`pnpm engrenage uv add --dev ${tool}\``,
     );
@@ -45,9 +47,7 @@ export async function ensurePythonTool(
     return;
   }
 
-  const locked = /^\S+ v(?<locked>\S+)/u.exec(stdout.trim())?.groups?.[
-    "locked"
-  ];
+  const locked = /^\S+ v(?<locked>\S+)/u.exec(trim(stdout))?.groups?.["locked"];
 
   const parsed = locked === undefined ? null : coerce(locked);
 

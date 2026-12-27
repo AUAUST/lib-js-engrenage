@@ -1,5 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, find, findLast, indexOf, map } from "@auaust/toolkit/array";
+import { awaitAll, toPromise } from "@auaust/toolkit/async";
+import { includes, split, startsWith, trim } from "@auaust/toolkit/string";
+
 import { declareSection } from "#foundation/options";
 import {
   createProjectConfig,
@@ -45,7 +49,7 @@ function createWorkers(
       return {
         active,
         dirs,
-        globs: dirs.map((dir) => `${dir}/**/*.ts`),
+        globs: map(dirs, (dir) => `${dir}/**/*.ts`),
         generated: ["**/*.gen.ts"],
       };
     },
@@ -57,13 +61,13 @@ function createWorkers(
       keys: {
         "workers": {
           load() {
-            return Promise.resolve(workersSection);
+            return toPromise(workersSection);
           },
         },
         "workers.options": {
           input: "workers",
           load() {
-            return Promise.resolve(createOptionsSection(defaults));
+            return toPromise(createOptionsSection(defaults));
           },
         },
       },
@@ -155,13 +159,13 @@ describe("environment languages", () => {
     const [
       source,
       scopes,
-    ] = await Promise.all([config.resolve("src"), resolveScopeSources(config)]);
+    ] = await awaitAll([config.resolve("src"), resolveScopeSources(config)]);
 
     expect(source.globs).toEqual(["src/**/*.ts"]);
 
     expect(
-      resolveScope(scopes, ["files.code"]).filter((glob) => {
-        return glob.includes("tsx");
+      filter(resolveScope(scopes, ["files.code"]), (glob) => {
+        return includes(glob, "tsx");
       }),
     ).toEqual([]);
   });
@@ -190,7 +194,7 @@ describe("environment languages", () => {
 
     const context = await config.resolve("structure.context");
 
-    const [{ languages }, selected, source] = await Promise.all([
+    const [{ languages }, selected, source] = await awaitAll([
       context.discover(),
       readEnvironmentLanguages(config, "src"),
       config.resolve("src"),
@@ -198,7 +202,7 @@ describe("environment languages", () => {
 
     expect(languages.languageOf("src/a.x")?.name).toBe("x");
 
-    expect(selected.map(({ name }) => name)).toEqual(["typescript", "x"]);
+    expect(map(selected, ({ name }) => name)).toEqual(["typescript", "x"]);
 
     expect(source.globs).toEqual(["src/**/*.ts", "src/**/*.x"]);
   });
@@ -246,18 +250,25 @@ export default {
 
     await config.context.filesystem.flush();
 
-    const lines = project.read(".claude/rules/project-map.md").split("\n");
+    const lines = split(project.read(".claude/rules/project-map.md"), "\n");
 
     function cells(prefix: string): readonly string[] {
       return (
-        lines
-          .findLast((line) => line.startsWith(prefix))
-          ?.split("|")
-          .map((cell) => cell.trim()) ?? []
+        map(
+          split(
+            findLast(lines, (line) => {
+              return startsWith(line, prefix);
+            }),
+            "|",
+          ),
+          (cell) => {
+            return trim(cell);
+          },
+        ) ?? []
       );
     }
 
-    const column = cells("| from / to |").indexOf("liquid");
+    const column = indexOf(cells("| from / to |"), "liquid");
 
     expect(column).toBeGreaterThan(0);
 
@@ -319,14 +330,14 @@ export default {
   test("get aliases, entities, files and lint scopes when enforced", async () => {
     const config = createWorkersConfig(createWorkers("enforced"));
 
-    const [aliases, entities, files, scopes] = await Promise.all([
+    const [aliases, entities, files, scopes] = await awaitAll([
       config.resolve("aliases"),
       config.resolve("entities"),
       config.resolve("files"),
       resolveScopeSources(config),
     ]);
 
-    expect(aliases.global.map(({ key }) => key)).toContain("#workers/*");
+    expect(map(aliases.global, ({ key }) => key)).toContain("#workers/*");
 
     expect(entities.entityOf("workers/queue/index.ts")?.namespace).toBe(
       "workers",
@@ -356,7 +367,7 @@ export default {
 
     const { global } = await config.resolve("aliases");
 
-    expect(global.map(({ key }) => key)).not.toContain("#workers/*");
+    expect(map(global, ({ key }) => key)).not.toContain("#workers/*");
   });
 
   test("leave out the directories another environment appends", async () => {
@@ -381,13 +392,13 @@ export default {
         keys: {
           "site": {
             load() {
-              return Promise.resolve(createDiscoveredSection("site"));
+              return toPromise(createDiscoveredSection("site"));
             },
           },
           "site.options": {
             input: "site",
             load() {
-              return Promise.resolve(createOptionsSection(["liquid"]));
+              return toPromise(createOptionsSection(["liquid"]));
             },
           },
         },
@@ -423,7 +434,7 @@ export default {
     const { environments } = await context.discover();
 
     expect(
-      environments.registered.find(({ registration }) => {
+      find(environments.registered, ({ registration }) => {
         return registration.name === "site";
       }),
     ).toMatchObject({
@@ -442,7 +453,7 @@ export default {
 
     const environmentEntries = await listEnvironmentEntries(config);
 
-    const listed = environmentEntries.find(({ entry }) => {
+    const listed = find(environmentEntries, ({ entry }) => {
       return entry.name === "site";
     });
 
@@ -489,7 +500,7 @@ describe("registered environments", () => {
 
     const registrations = await config.resolve("environments");
 
-    expect(registrations.find(({ name }) => name === "src")).toEqual({
+    expect(find(registrations, ({ name }) => name === "src")).toEqual({
       name: "src",
       preset: "src",
       execution: { syntax: "2026-10" },
@@ -497,7 +508,7 @@ describe("registered environments", () => {
       files: [],
     });
 
-    expect(registrations.find(({ name }) => name === "tooling")).toEqual({
+    expect(find(registrations, ({ name }) => name === "tooling")).toEqual({
       name: "tooling",
       preset: "tooling",
       dirs: ["tooling"],

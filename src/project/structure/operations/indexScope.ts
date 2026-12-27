@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -17,7 +19,7 @@ export async function indexScope(
   config: ConfigResolver,
   scope: Scope,
 ): Promise<EntityIndex> {
-  const [context, scoped] = await Promise.all([
+  const [context, scoped] = await awaitAll([
     config.resolve("structure.context"),
     scope.key === rootScope ? config : config.context.scope(scope.dir),
   ]);
@@ -31,7 +33,7 @@ export async function indexScope(
     packageJson,
     outDir,
     languages,
-  ] = await Promise.all([
+  ] = await awaitAll([
     context.discover(),
     context.walk(scope.dir),
     resolveTestPatterns(scoped),
@@ -49,7 +51,8 @@ export async function indexScope(
     scope,
     structure,
     rootFiles: record(
-      entries(getOwn(namespaces, scope.dir) ?? {}).map(
+      map(
+        entries(getOwn(namespaces, scope.dir) ?? {}),
         ([name, { rootFiles }]) => [name, rootFiles] as const,
       ),
     ),

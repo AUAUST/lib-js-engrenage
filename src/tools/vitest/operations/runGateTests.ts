@@ -1,4 +1,6 @@
 import { iterable } from "@auaust/toolkit";
+import { every, findLast, flatMap, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import {
   collectStructureNodes,
@@ -25,7 +27,7 @@ function listMirrors(
   const nodes = tests === undefined ? [] : collectStructureNodes(tests.root);
 
   return new Map(
-    nodes.flatMap(({ path, mirror }) => {
+    flatMap(nodes, ({ path, mirror }) => {
       return mirror === undefined ? [] : [[mirror.path, path] as const];
     }),
   );
@@ -36,7 +38,7 @@ async function partitionFiles(
   config: LoadedConfig,
   files: Files,
 ): Promise<GateTests> {
-  const [tests, entities, structure] = await Promise.all([
+  const [tests, entities, structure] = await awaitAll([
     config.resolve("tests"),
     config.resolve("entities.scopes"),
     config.resolve("structure"),
@@ -55,7 +57,7 @@ async function partitionFiles(
       return [file];
     }
 
-    const domain = entity?.lineage.findLast(({ kind }) => kind === "domain");
+    const domain = findLast(entity?.lineage, ({ kind }) => kind === "domain");
 
     if (entity === undefined || domain === undefined) {
       return;
@@ -67,7 +69,7 @@ async function partitionFiles(
       ? []
       : (structure[namespace]?.dirs ?? []);
 
-    if (!dirs.some((directory) => mirrors.has(directory))) {
+    if (!some(dirs, (directory) => mirrors.has(directory))) {
       return;
     }
 
@@ -99,7 +101,7 @@ function mergeResults(results: readonly GateResult[]): GateResult {
   const outputs = iterable.map(results, ({ output }) => output);
 
   return {
-    ok: results.every(({ ok }) => ok),
+    ok: every(results, ({ ok }) => ok),
     output: iterable.join(
       iterable.filter(outputs, (output) => output !== ""),
       "\n",

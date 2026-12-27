@@ -1,7 +1,9 @@
+import { raw, trim } from "@auaust/toolkit/string";
+
 import { repositorySource } from "#foundation/references/constants";
 
 const repositoryPattern = new RegExp(
-  String.raw`^(?:(?:(?:git\+)?(?:https?|ssh|git)://(?:[^@/]+@)?)?(?:www\.)?github\.com/|git@github\.com:|github:)?(${repositorySource})/?$`,
+  raw`^(?:(?:(?:git\+)?(?:https?|ssh|git)://(?:[^@/]+@)?)?(?:www\.)?github\.com/|git@github\.com:|github:)?(${repositorySource})/?$`,
 );
 
 /**
@@ -9,5 +11,5 @@ const repositoryPattern = new RegExp(
  * `undefined` for a short name.
  */
 export function parseRepository(value: string): string | undefined {
-  return repositoryPattern.exec(value.trim())?.[1]?.replace(/\.git$/, "");
+  return repositoryPattern.exec(trim(value))?.[1]?.replace(/\.git$/, "");
 }

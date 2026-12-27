@@ -1,3 +1,5 @@
+import { filter, map } from "@auaust/toolkit/array";
+
 import type {
   NamespaceDirectory,
   NamespaceStructure,
@@ -7,13 +9,13 @@ export function listNamespaceDirectories({
   dirs,
   root,
 }: Pick<NamespaceStructure, "dirs" | "root">): readonly NamespaceDirectory[] {
-  const nodes = root.children.filter(({ kind }) => kind === "directory");
+  const nodes = filter(root.children, ({ kind }) => kind === "directory");
 
   return nodes.length === 0
-    ? dirs.map((directory) => {
+    ? map(dirs, (directory) => {
         return { directory, node: root };
       })
-    : nodes.map((node) => {
+    : map(nodes, (node) => {
         return { directory: node.path, node };
       });
 }

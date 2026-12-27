@@ -2,7 +2,8 @@ import { defineConfig } from "eslint/config";
 import { configs as typescriptConfigs } from "typescript-eslint";
 
 import { isArray } from "@auaust/toolkit";
-import { assemble, flatMap } from "@auaust/toolkit/array";
+import { assemble, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -55,7 +56,7 @@ function confine(
     }
 
     return {
-      files: files.map((entry) => {
+      files: map(files, (entry) => {
         return [...within, ...(isArray(entry) ? entry : [entry])];
       }),
     };
@@ -107,7 +108,7 @@ export async function createScopeRules({
    */
   plugins: Readonly<Record<string, Plugin>>;
 }): Promise<Config[]> {
-  const [scopes, structure, entities, resolveImport, tree] = await Promise.all([
+  const [scopes, structure, entities, resolveImport, tree] = await awaitAll([
     resolveScopeSources(config),
     config.resolve("structure"),
     config.resolve("entities"),

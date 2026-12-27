@@ -1,8 +1,9 @@
 import { defineConfig } from "eslint/config";
 
 import { isModuleEntry } from "@auaust/nexus/extensions";
-import { isFunction } from "@auaust/toolkit";
-import { flatMap, includes, isNonEmptyArray, map } from "@auaust/toolkit/array";
+import { isFunction, isNonEmptyArray } from "@auaust/toolkit";
+import { filter, flatMap, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -72,7 +73,7 @@ function createPackConfigs({
   scopes: ScopeSources;
   languageOptions?: ConfigObject["languageOptions"];
 }): ConfigObject[] {
-  const shared = entries<Rules>(rules).filter(([rule]) => {
+  const shared = filter(entries<Rules>(rules), ([rule]) => {
     return !hasOwn(ruleFiles, rule);
   });
 
@@ -112,7 +113,7 @@ function registerPlugins(
   registered: Readonly<Record<string, Plugin>>,
 ): Readonly<Record<string, Plugin>> {
   const claims = new Map<string, { plugin: Plugin; owner: string }>(
-    entries(registered).map(([prefix, plugin]) => {
+    map(entries(registered), ([prefix, plugin]) => {
       return [prefix, { plugin, owner: pluginName }] as const;
     }),
   );
@@ -166,7 +167,7 @@ export async function createPackRules({
     return [];
   }
 
-  const libraries = await Promise.all(
+  const libraries = await awaitAll(
     map(contributions, ({ entry, extension }) => {
       return loadLibrary(extension.name, entry, config);
     }),
@@ -180,7 +181,7 @@ export async function createPackRules({
       return {
         extension,
         names: record(
-          keys(packs).map((name) => {
+          map(keys(packs), (name) => {
             return [name, includes(defaultPacks, name)] as const;
           }),
         ),
@@ -190,7 +191,7 @@ export async function createPackRules({
 
   const configs = flatMap(libraries, ({ prefix, packs, ruleFiles }, index) => {
     return flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
-      if (!taken[index]?.includes(name)) {
+      if (!includes(taken[index], name)) {
         return [];
       }
 

@@ -1,3 +1,5 @@
+import { filter } from "@auaust/toolkit/array";
+
 import { defineVitestConfig } from "#tools/vitest";
 
 export default defineVitestConfig.at(import.meta.url)(
@@ -11,7 +13,8 @@ export default defineVitestConfig.at(import.meta.url)(
         enforce: "post",
         configEnvironment(_name, { resolve }) {
           if (resolve?.conditions !== undefined) {
-            resolve.conditions = resolve.conditions.filter(
+            resolve.conditions = filter(
+              resolve.conditions,
               (condition) => condition !== "development|production",
             );
           }

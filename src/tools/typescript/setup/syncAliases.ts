@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { map } from "@auaust/toolkit/array";
+import { filter, map } from "@auaust/toolkit/array";
 import { getOwn, keys, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
 import { applyJsonEdits } from "#foundation/json";
@@ -81,7 +82,7 @@ export async function syncAliases(config: LoadedConfig) {
   if (bundled) {
     await syncPaths(
       config,
-      src.filter(({ key }) => !key.startsWith(importPrefix)),
+      filter(src, ({ key }) => !startsWith(key, importPrefix)),
     );
   }
 }

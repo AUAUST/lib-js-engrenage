@@ -1,7 +1,7 @@
 import type { Rule } from "eslint";
 
 import { isPlainObject } from "@auaust/toolkit";
-import { includes } from "@auaust/toolkit/array";
+import { from, includes } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { create, entries } from "@auaust/toolkit/object";
 
@@ -128,7 +128,7 @@ export function replaceRule<Id extends keyof Rules & string>(
 
   const defaults: readonly unknown[] = options ?? [];
 
-  const defaultOptions = Array.from(
+  const defaultOptions = from(
     {
       length: max(upstreamDefaults.length, defaults.length),
     },

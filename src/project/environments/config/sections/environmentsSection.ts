@@ -1,4 +1,5 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, find, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze, getOwn, keys } from "@auaust/toolkit/object";
 import type { OutputOf } from "@auaust/nexus/options";
 
@@ -19,18 +20,18 @@ import type {
 async function listDefaultRegistrations(
   config: ConfigResolver,
 ): Promise<readonly EnvironmentRegistration[]> {
-  const [entries, claims] = await Promise.all([
+  const [entries, claims] = await awaitAll([
     listEnvironmentEntries(config),
     config.resolve("environments.claims"),
   ]);
 
-  return Promise.all(
-    entries.map(async ({ entry: { name, preset = name } }) => {
+  return awaitAll(
+    map(entries, async ({ entry: { name, preset = name } }) => {
       const { option } = await readEnvironmentOptions(config, name);
 
       const dirs = reconcileEnvironmentDirs(name, option.dirs, claims);
 
-      const kept = dirs.filter((directory) => directory !== rootScope);
+      const kept = filter(dirs, (directory) => directory !== rootScope);
 
       return freeze(
         defined({
@@ -99,16 +100,16 @@ export const environmentsSection = declareSection({
     const defaults = await listDefaultRegistrations(config);
 
     const names = new Set([
-      ...defaults.map(({ name }) => name),
+      ...map(defaults, ({ name }) => name),
       ...keys(registered),
     ]);
 
     return freeze(
-      [...names].map((name) => {
+      map([...names], (name) => {
         return registerEnvironment(
           name,
           getOwn(registered, name),
-          defaults.find((registration) => registration.name === name),
+          find(defaults, (registration) => registration.name === name),
         );
       }),
     );

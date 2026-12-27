@@ -1,5 +1,6 @@
 import { posix } from "node:path";
 
+import { find } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { getIndexFile } from "#batiment/roles";
@@ -42,7 +43,7 @@ export function classifyEntityFile(
     roles,
   });
 
-  const nested = named.find((candidate) => candidate.name === matched);
+  const nested = find(named, (candidate) => candidate.name === matched);
 
   if (atRoot && nested !== undefined) {
     return {

@@ -1,4 +1,6 @@
+import { map } from "@auaust/toolkit/array";
 import { filter } from "@auaust/toolkit/object";
+import { split, trim, trimEnd, trimStart } from "@auaust/toolkit/string";
 
 import { ChangelogFormatError } from "#tools/changesets/changelog/errors/ChangelogFormatError.ts";
 import type { ChangeLine } from "#tools/changesets/changelog/types";
@@ -96,9 +98,9 @@ export function parseChangeLines(
 
   let current: ChangeDraft | undefined;
 
-  for (const [index, raw] of source.split(/\r?\n/u).entries()) {
-    const line = raw.trimEnd();
-    const content = line.trimStart();
+  for (const [index, raw] of split(source, /\r?\n/u).entries()) {
+    const line = trimEnd(raw);
+    const content = trimStart(line);
 
     if (content === "") {
       continue;
@@ -134,7 +136,7 @@ export function parseChangeLines(
       current = {
         ...current,
         note: {
-          text: (migration.text ?? "").trim(),
+          text: trim(migration.text ?? ""),
           steps: [],
         },
       };
@@ -149,5 +151,5 @@ export function parseChangeLines(
     }
   }
 
-  return changes.map(toChangeLine);
+  return map(changes, toChangeLine);
 }

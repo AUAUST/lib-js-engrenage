@@ -1,3 +1,6 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import type { Filesystem } from "#foundation/filesystem";
 import type { FileSync } from "#project/sync/types";
 
@@ -20,8 +23,8 @@ export async function syncFiles(
   },
   files: readonly FileSync[],
 ) {
-  await Promise.all(
-    files.map(async ({ file, update }) => {
+  await awaitAll(
+    map(files, async ({ file, update }) => {
       const current = await filesystem.read(file);
 
       if (current !== undefined) {

@@ -1,6 +1,7 @@
-import { isSelf } from "@auaust/toolkit";
-import { isError } from "@auaust/toolkit/error";
+import { isError, isSelf } from "@auaust/toolkit";
+import { filter, indexOf, join, map } from "@auaust/toolkit/array";
 import { cacheAsync } from "@auaust/toolkit/function";
+import { getOrSet } from "@auaust/toolkit/maplike";
 import { keys } from "@auaust/toolkit/object";
 import type {
   OptionOrigin,
@@ -205,18 +206,19 @@ export function createResolver<
 
     if (cycle !== undefined) {
       const trail = [...dependent.trail, dependent.key];
-      const entry = trail.indexOf(key);
+      const entry = indexOf(trail, key);
       const leading = entry === -1 ? [] : trail.slice(0, entry);
 
       throw new Error(
-        `Config keys depend on each other: ${[...leading, ...cycle, key].join(" -> ")}`,
+        `Config keys depend on each other: ${join([...leading, ...cycle, key], " -> ")}`,
       );
     }
 
-    const dependencies = waits.get(dependent.key) ?? new Set();
+    const dependencies = getOrSet(waits, dependent.key, () => {
+      return new Set();
+    });
 
     dependencies.add(key);
-    waits.set(dependent.key, dependencies);
   }
 
   function createReader(readKey: (key: string) => Promise<unknown>): Config {
@@ -397,20 +399,20 @@ export function createResolver<
       }
     }
 
-    const unknown = keys(input).filter((key) => !known.has(key));
+    const unknown = filter(keys(input), (key) => !known.has(key));
 
     if (unknown.length > 0) {
-      const lines = unknown.map((key) => `Unknown key "${key}"`);
+      const lines = map(unknown, (key) => `Unknown key "${key}"`);
 
       if (unknownNote !== undefined) {
         lines.push(unknownNote);
       }
 
-      failures.push(`Invalid ${source}:\n${lines.join("\n")}`);
+      failures.push(`Invalid ${source}:\n${join(lines, "\n")}`);
     }
 
     if (failures.length > 0) {
-      throw new Error(failures.join("\n\n"));
+      throw new Error(join(failures, "\n\n"));
     }
   }
 

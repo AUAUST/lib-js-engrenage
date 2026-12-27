@@ -1,4 +1,4 @@
-import { includes, isNonEmptyArray } from "@auaust/toolkit/array";
+import { filter, includes, isNonEmptyArray, join } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 import type { OptionSource } from "@auaust/nexus/options";
 
@@ -16,13 +16,13 @@ export async function loadPresetLayers({
 }: ConfigSlots["presets"]): Promise<readonly OptionSource[]> {
   const loaded = (await loadValues?.()) ?? {};
 
-  const reserved = keys(loaded).filter((input) => {
+  const reserved = filter(keys(loaded), (input) => {
     return includes(unpresettable, input);
   });
 
   if (isNonEmptyArray(reserved)) {
     throw new Error(
-      `Preset "${name}" sets ${reserved.join(", ")}, which presets never set`,
+      `Preset "${name}" sets ${join(reserved, ", ")}, which presets never set`,
     );
   }
 

@@ -1,18 +1,22 @@
 import { describe, expect, test } from "vitest";
 
 import { getReleaseLine } from "@auaust/engrenage/changesets/changelog";
+import { join } from "@auaust/toolkit/array";
 
 const commit = "6c96561d0e4936412af60e5d2dbcd095f4be12cd";
 
 describe("getReleaseLine", () => {
   test("renders each summary line with the short hash, its migration note nested under it", () => {
-    const summary = [
-      "- Add the `foo` option",
-      "- Change the default output directory to `out`",
-      "  Migrate:",
-      "  1. Delete `dist`",
-      "  2. Point the build script to `out`",
-    ].join("\n");
+    const summary = join(
+      [
+        "- Add the `foo` option",
+        "- Change the default output directory to `out`",
+        "  Migrate:",
+        "  1. Delete `dist`",
+        "  2. Point the build script to `out`",
+      ],
+      "\n",
+    );
 
     expect(
       getReleaseLine({
@@ -21,13 +25,16 @@ describe("getReleaseLine", () => {
         commit,
       }),
     ).toBe(
-      [
-        "- Add the `foo` option (6c96561d0)",
-        "- Change the default output directory to `out` (6c96561d0)",
-        "  - Migrate:",
-        "    1. Delete `dist`",
-        "    2. Point the build script to `out`",
-      ].join("\n"),
+      join(
+        [
+          "- Add the `foo` option (6c96561d0)",
+          "- Change the default output directory to `out` (6c96561d0)",
+          "  - Migrate:",
+          "    1. Delete `dist`",
+          "    2. Point the build script to `out`",
+        ],
+        "\n",
+      ),
     );
   });
 

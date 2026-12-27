@@ -1,6 +1,10 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
+import { filter, find, includes, join, map } from "@auaust/toolkit/array";
+import { getOrSet } from "@auaust/toolkit/maplike";
+import { split } from "@auaust/toolkit/string";
+
 import { readDocTag, type TagDeclaration } from "#project/docs";
 import { findJsdocBlock } from "#tools/eslint/defaults/utils/findJsdocBlock.ts";
 import { isJsdocBlock } from "#tools/eslint/defaults/utils/isJsdocBlock.ts";
@@ -25,20 +29,23 @@ interface OverloadGroup {
   implementation?: TSESTree.Node;
 }
 
-const documentedSelector = [
-  AST_NODE_TYPES.FunctionDeclaration,
-  AST_NODE_TYPES.TSDeclareFunction,
-  AST_NODE_TYPES.FunctionExpression,
-  AST_NODE_TYPES.ArrowFunctionExpression,
-  AST_NODE_TYPES.TSEmptyBodyFunctionExpression,
-  AST_NODE_TYPES.TSMethodSignature,
-  AST_NODE_TYPES.TSCallSignatureDeclaration,
-  AST_NODE_TYPES.TSConstructSignatureDeclaration,
-  AST_NODE_TYPES.TSFunctionType,
-  AST_NODE_TYPES.ClassDeclaration,
-  AST_NODE_TYPES.TSInterfaceDeclaration,
-  AST_NODE_TYPES.TSTypeAliasDeclaration,
-].join(", ");
+const documentedSelector = join(
+  [
+    AST_NODE_TYPES.FunctionDeclaration,
+    AST_NODE_TYPES.TSDeclareFunction,
+    AST_NODE_TYPES.FunctionExpression,
+    AST_NODE_TYPES.ArrowFunctionExpression,
+    AST_NODE_TYPES.TSEmptyBodyFunctionExpression,
+    AST_NODE_TYPES.TSMethodSignature,
+    AST_NODE_TYPES.TSCallSignatureDeclaration,
+    AST_NODE_TYPES.TSConstructSignatureDeclaration,
+    AST_NODE_TYPES.TSFunctionType,
+    AST_NODE_TYPES.ClassDeclaration,
+    AST_NODE_TYPES.TSInterfaceDeclaration,
+    AST_NODE_TYPES.TSTypeAliasDeclaration,
+  ],
+  ", ",
+);
 
 const messages = {
   invalid: "{{message}}",
@@ -55,7 +62,7 @@ function createChecker(
 ) {
   const { sourceCode } = context;
 
-  const byName = new Map(declarations.map((tag) => [tag.name, tag] as const));
+  const byName = new Map(map(declarations, (tag) => [tag.name, tag] as const));
   const documented = new Map<SourceComment, Documented>();
   const groups = new Map<string, OverloadGroup>();
   const blocks = new Map<TSESTree.Node, SourceComment>();
@@ -80,13 +87,13 @@ function createChecker(
     parameters: readonly string[] | undefined,
     typeParameters: readonly string[],
   ) {
-    const entry: Documented = (
-      documented.get(block) ?? {
+    const entry: Documented = getOrSet(documented, block, () => {
+      return {
         parameters: new Set(),
         typeParameters: new Set(),
         open: false,
-      }
-    );
+      };
+    });
 
     entry.open ||= parameters === undefined;
 
@@ -97,8 +104,6 @@ function createChecker(
     for (const name of typeParameters) {
       entry.typeParameters.add(name);
     }
-
-    documented.set(block, entry);
   }
 
   function group(holder: TSESTree.Node) {
@@ -108,16 +113,17 @@ function createChecker(
       return;
     }
 
-    const groupKey = `${holder.parent?.range.join(":")} ${overload.key}`;
-    const found = groups.get(groupKey) ?? { signatures: [] };
+    const groupKey = `${join(holder.parent?.range, ":")} ${overload.key}`;
+
+    const found = getOrSet(groups, groupKey, () => {
+      return { signatures: [] };
+    });
 
     if (overload.implementation) {
       found.implementation = holder;
     } else {
       found.signatures.push(holder);
     }
-
-    groups.set(groupKey, found);
   }
 
   function visit(node: TSESTree.Node) {
@@ -159,7 +165,7 @@ function createChecker(
       ? entry?.parameters
       : entry?.typeParameters;
 
-    const [root = subject] = subject.split(".", 1);
+    const [root = subject] = split(subject, ".", 1);
 
     if (names?.has(root.replace(/\[\]$/, "")) !== true) {
       report(tag.range, "unknownSubject", {
@@ -177,11 +183,11 @@ function createChecker(
   ) {
     const excludes = declaration.excludes ?? [];
 
-    return tags.find(({ name }) => {
+    return find(tags, ({ name }) => {
       return (
         name !== tag.name &&
-        (excludes.includes(name) ||
-          byName.get(name)?.excludes?.includes(tag.name) === true)
+        (includes(excludes, name) ||
+          includes(byName.get(name)?.excludes, tag.name) === true)
       );
     });
   }
@@ -234,9 +240,12 @@ function createChecker(
       );
     }
 
-    const documentedBlocks = signatures
-      .map((signature) => blocks.get(signature))
-      .filter((block) => block !== undefined);
+    const documentedBlocks = filter(
+      map(signatures, (signature) => {
+        return blocks.get(signature);
+      }),
+      (block) => block !== undefined,
+    );
 
     for (const block of documentedBlocks.slice(1)) {
       for (const tag of readJsdocBlock(sourceCode, block).tags) {

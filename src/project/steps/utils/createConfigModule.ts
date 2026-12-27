@@ -1,3 +1,4 @@
+import { join as toolkitJoin } from "@auaust/toolkit/array";
 import { join, map } from "@auaust/toolkit/iterable";
 
 interface NamedImports {
@@ -7,7 +8,7 @@ interface NamedImports {
 
 function renderImport({ names, entry }: NamedImports): string {
   const list = names.length === 1
-    ? ` ${names.join("")} `
+    ? ` ${toolkitJoin(names, "")} `
     : `\n${join(
         map(names, (name) => `  ${name},\n`),
         "",

@@ -1,3 +1,5 @@
+import { trim } from "@auaust/toolkit/string";
+
 import { findMainBranch } from "#tools/git/operations/findMainBranch.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
@@ -11,7 +13,7 @@ import type { Directory } from "#types";
 export async function isOnMainBranch(root: Directory): Promise<boolean> {
   const output = await runGit(root, ["branch", "--show-current"]);
 
-  const current = output.trim();
+  const current = trim(output);
 
   if (current === "") {
     return false;

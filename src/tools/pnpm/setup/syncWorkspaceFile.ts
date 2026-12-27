@@ -1,6 +1,7 @@
 import { Document, isMap } from "yaml";
 
 import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { pnpmWorkspaceFile } from "#constants";
 import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
@@ -11,7 +12,7 @@ export async function syncWorkspaceFile({ resolve, context }: LoadedConfig) {
   const [
     workspaces,
     filesystem,
-  ] = await Promise.all([resolve("workspaces"), context.filesystem]);
+  ] = await awaitAll([resolve("workspaces"), context.filesystem]);
 
   const content = await filesystem.read(pnpmWorkspaceFile);
 

@@ -1,5 +1,7 @@
 import { join, posix } from "node:path";
 
+import { filter, flat, flatMap, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
 import { listStaticFileGlobs } from "#batiment/roles";
@@ -19,19 +21,19 @@ function isFixedFile(
 ): boolean {
   const name = posix.basename(file);
 
-  return name !== indexFile && name !== entryFile && names.includes(name);
+  return name !== indexFile && name !== entryFile && includes(names, name);
 }
 
 function listAssignedFiles(
   structure: NamespaceStructure,
   node: StructureNode,
 ): File[] {
-  return entries(node.roleFiles ?? {}).flatMap(([role, files]) => {
+  return flatMap(entries(node.roleFiles ?? {}), ([role, files]) => {
     const names = listStaticFileGlobs(
       getOwn(structure.roles, role)?.contract.file,
     );
 
-    return files.filter((file) => isFixedFile(file, names, structure));
+    return filter(files, (file) => isFixedFile(file, names, structure));
   });
 }
 
@@ -40,13 +42,16 @@ function listRoleNames(
   owned: readonly string[],
   fileNames: StructureNode["fileNames"],
 ): string[] {
-  return listNamedFileRoles(
-    owned,
-    (name) => {
-      return getOwn(roles, name)?.contract;
-    },
-    fileNames,
-  ).flatMap(({ globs }) => globs);
+  return flatMap(
+    listNamedFileRoles(
+      owned,
+      (name) => {
+        return getOwn(roles, name)?.contract;
+      },
+      fileNames,
+    ),
+    ({ globs }) => globs,
+  );
 }
 
 async function listNamedFiles(
@@ -61,9 +66,14 @@ async function listNamedFiles(
 
   const files = await filesystem.list(node.path, { recursive: false });
 
-  return files
-    .map((file) => join(node.path, posix.basename(file)))
-    .filter((file) => isFixedFile(file, names, structure));
+  return filter(
+    map(files, (file) => {
+      return join(node.path, posix.basename(file));
+    }),
+    (file) => {
+      return isFixedFile(file, names, structure);
+    },
+  );
 }
 
 async function listOwnFixedFiles(
@@ -100,16 +110,16 @@ async function listNodeFixedFiles(
   structure: NamespaceStructure,
   node: StructureNode,
 ): Promise<File[]> {
-  const [own, nested] = await Promise.all([
+  const [own, nested] = await awaitAll([
     listOwnFixedFiles(filesystem, structure, node),
-    Promise.all(
-      node.children.map((child) => {
+    awaitAll(
+      map(node.children, (child) => {
         return listNodeFixedFiles(filesystem, structure, child);
       }),
     ),
   ]);
 
-  return [...own, ...nested.flat()];
+  return [...own, ...flat(nested)];
 }
 
 /**
@@ -122,11 +132,11 @@ export async function listFixedRoleFiles(
   structure: NamespaceStructure,
   { node }: NamespaceDirectory,
 ): Promise<File[]> {
-  const children = await Promise.all(
-    node.children.map((child) => {
+  const children = await awaitAll(
+    map(node.children, (child) => {
       return listNodeFixedFiles(filesystem, structure, child);
     }),
   );
 
-  return children.flat();
+  return flat(children);
 }

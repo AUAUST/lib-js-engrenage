@@ -1,5 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 
+import { every, filter, some } from "@auaust/toolkit/array";
+
 import { accessOf } from "#batiment/typescript/effects/utils/accessOf.ts";
 import type { SyntaxNode } from "#batiment/typescript/effects/types";
 
@@ -17,8 +19,8 @@ function bindingsOf(
     return [];
   }
 
-  const named = sourceCode.getDeclaredVariables(runner).filter(({ defs }) => {
-    return defs.some(({ type, node }) => {
+  const named = filter(sourceCode.getDeclaredVariables(runner), ({ defs }) => {
+    return some(defs, ({ type, node }) => {
       return type === "FunctionName" && node === runner;
     });
   });
@@ -65,8 +67,8 @@ export function runsWithin({
 
   return (
     bindings.length > 0 &&
-    bindings.every(({ references }) => {
-      return references.every((reference) => {
+    every(bindings, ({ references }) => {
+      return every(references, (reference) => {
         if (reference.isWrite()) {
           return true;
         }

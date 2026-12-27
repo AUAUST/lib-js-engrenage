@@ -1,3 +1,4 @@
+import { flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { createGlobMatcher } from "#foundation/filesystem";
@@ -15,7 +16,7 @@ export async function createTestFileMatcher(
   const patterns = await resolveTestPatterns(config);
 
   return createGlobMatcher(
-    values(patterns).flatMap((globs) => {
+    flatMap(values(patterns), (globs) => {
       return globs ?? [];
     }),
   );

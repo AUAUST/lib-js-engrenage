@@ -10,6 +10,14 @@ import {
 } from "yaml";
 
 import { isString } from "@auaust/toolkit";
+import {
+  filter,
+  findIndex,
+  flatMap,
+  from,
+  join,
+  map as toolkitMap,
+} from "@auaust/toolkit/array";
 
 import { eslint, vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data";
@@ -52,7 +60,7 @@ function insertBefore(
     pair.key.spaceBefore = spaced;
   }
 
-  const index = map.items.findIndex((item) => {
+  const index = findIndex(map.items, (item) => {
     return isScalar(item.key) && item.key.value === before;
   });
 
@@ -66,13 +74,13 @@ function listJobSteps(job: YAMLMap, name: string): readonly YAMLMap[] {
     throw new Error(`The workflow template's job ${name} must list its steps`);
   }
 
-  return steps.items.map((step) => {
+  return toolkitMap(steps.items, (step) => {
     return readMap(step, `job ${name} step`);
   });
 }
 
 function listSteps(jobs: YAMLMap): readonly YAMLMap[] {
-  return jobs.items.flatMap(({ key, value }) => {
+  return flatMap(jobs.items, ({ key, value }) => {
     const name = String(key);
 
     return listJobSteps(readMap(value, `job ${name}`), name);
@@ -86,7 +94,7 @@ function dropJob(jobs: YAMLMap, name: string): void {
     const needs = readMap(value, `job ${String(key)}`).get("needs");
 
     if (isSeq(needs)) {
-      needs.items = needs.items.filter((need) => {
+      needs.items = filter(needs.items, (need) => {
         return !isScalar(need) || need.value !== name;
       });
     }
@@ -118,7 +126,7 @@ function shardTests(document: Document, jobs: YAMLMap, shards: number): void {
     value: {
       "fail-fast": false,
       "matrix": {
-        shard: Array.from({ length: shards }, (_, index) => index + 1),
+        shard: from({ length: shards }, (_, index) => index + 1),
       },
     },
     spaced: true,
@@ -157,7 +165,15 @@ function splitCheckJob(
     jobs,
     checkJob,
     checkCommand,
-    [checkCommand, ...skipped.map((step) => `--skip=${step}`)].join(" "),
+    join(
+      [
+        checkCommand,
+        ...toolkitMap(skipped, (step) => {
+          return `--skip=${step}`;
+        }),
+      ],
+      " ",
+    ),
   );
 }
 

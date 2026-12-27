@@ -1,5 +1,10 @@
 import { posix } from "node:path";
 
+import { filter, includes, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { max } from "@auaust/toolkit/math";
+import { startsWith } from "@auaust/toolkit/string";
+
 import {
   getFileEnvironment,
   type EnvironmentInstance,
@@ -13,15 +18,20 @@ import type { File } from "#types";
  * The length of the placement of `instance` covering `file`, `-1` when none does.
  */
 function measureCoverage(instance: EnvironmentInstance, file: File): number {
-  if (instance.files.includes(file)) {
+  if (includes(instance.files, file)) {
     return file.length;
   }
 
-  return Math.max(
+  return max(
     -1,
-    ...instance.dirs
-      .filter((dir) => file.startsWith(`${dir}/`))
-      .map((dir) => dir.length),
+    ...map(
+      filter(instance.dirs, (dir) => {
+        return startsWith(file, `${dir}/`);
+      }),
+      (dir) => {
+        return dir.length;
+      },
+    ),
   );
 }
 
@@ -33,7 +43,7 @@ async function resolveInstanceTsconfig(
 
   const registrations = await listTsconfigRegistrations(scope);
 
-  if (!registrations.some(({ name }) => name === instance.environment)) {
+  if (!some(registrations, ({ name }) => name === instance.environment)) {
     return;
   }
 
@@ -58,8 +68,8 @@ export async function createEnvironmentTsconfigFinder(
   const { environments } = await context.discover();
 
   const tsconfigs = new Map(
-    await Promise.all(
-      environments.instances.map(async (instance) => {
+    await awaitAll(
+      map(environments.instances, async (instance) => {
         return [
           instance,
           await resolveInstanceTsconfig(config, instance),

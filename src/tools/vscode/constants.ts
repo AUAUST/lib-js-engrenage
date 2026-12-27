@@ -1,8 +1,7 @@
 import { array, custom, object, optional, record, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction, isPlainObject } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction, isPlainObject } from "@auaust/toolkit";
 
 import { environmentMetadataFile } from "#batiment/environments/constants";
 import {

@@ -1,3 +1,5 @@
+import { filter } from "@auaust/toolkit/array";
+
 import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
 import type {
   EnvironmentPlacement,
@@ -15,5 +17,5 @@ export function listForeignPlacements(
 ): readonly EnvironmentPlacement[] {
   const { environment, nested } = getEnvironmentCoverage(placements, dir);
 
-  return nested.filter((placement) => placement.environment !== environment);
+  return filter(nested, (placement) => placement.environment !== environment);
 }

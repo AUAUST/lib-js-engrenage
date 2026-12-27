@@ -1,4 +1,4 @@
-import { filter } from "@auaust/toolkit/array";
+import { filter, includes } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { gateBookkeepingGroups } from "#workflows/gate/constants";
@@ -14,6 +14,6 @@ export function listStageGroups(
   const bookkeeping: readonly string[] = values(gateBookkeepingGroups);
 
   return filter(groups, ({ name, steps }) => {
-    return steps.length > 0 && !bookkeeping.includes(name);
+    return steps.length > 0 && !includes(bookkeeping, name);
   });
 }

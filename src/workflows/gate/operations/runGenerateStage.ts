@@ -1,3 +1,5 @@
+import { filter } from "@auaust/toolkit/array";
+
 import { listUnstagedFiles, runGit, type ChangeMode } from "#tools/git";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { GateChanges } from "#project/gate";
@@ -43,7 +45,7 @@ export async function runGenerateStage(
 
     const unstagedAfter = await listUnstagedFiles(root);
 
-    const regenerated = unstagedAfter.filter((file) => !before.has(file));
+    const regenerated = filter(unstagedAfter, (file) => !before.has(file));
 
     if (regenerated.length > 0) {
       await runGit(root, ["add", "--", ...regenerated]);

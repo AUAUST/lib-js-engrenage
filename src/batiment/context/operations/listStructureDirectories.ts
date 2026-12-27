@@ -1,7 +1,8 @@
 import { posix } from "node:path";
 
-import { sort, toArray } from "@auaust/toolkit/array";
+import { map, sort, toArray } from "@auaust/toolkit/array";
 import { flatMap, unique } from "@auaust/toolkit/iterable";
+import { split } from "@auaust/toolkit/string";
 
 import {
   escapeGlob,
@@ -16,14 +17,14 @@ export async function listStructureDirectories(
   stops: Directories,
 ): Promise<string[]> {
   const files = await filesystem.list(directory, {
-    skip: stops.map(escapeGlob),
+    skip: map(stops, escapeGlob),
   });
 
   const holding = flatMap(files, (file) => {
     const [
       name,
       ...nested
-    ] = posix.relative(toPosixPath(directory), file).split("/");
+    ] = split(posix.relative(toPosixPath(directory), file), "/");
 
     return name === undefined || nested.length === 0 ? [] : [name];
   });

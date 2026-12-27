@@ -2,6 +2,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
+import { flat } from "@auaust/toolkit/array";
+
 import { createRolePreset } from "#batiment/roles";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { constants, entrypoint, errors, index, utils } from "#project/roles";
@@ -356,7 +358,7 @@ describe("createEntityIndex", () => {
 
     await entities.entityOf("src/feature/index.ts");
 
-    expect(walk.mock.calls.flat()).not.toContain("theme");
+    expect(flat(walk.mock.calls)).not.toContain("theme");
 
     expect(await entities.entityOf("theme/src/cart/index.ts")).toMatchObject({
       namespace: "theme/src",

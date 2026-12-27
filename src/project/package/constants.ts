@@ -9,8 +9,8 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze, values } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
+import { values } from "@auaust/toolkit/object";
 
 import type { ScriptCommand, ScriptSet } from "#project/package/ports";
 

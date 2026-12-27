@@ -6,6 +6,8 @@ import {
 } from "typescript";
 import type { TSESTree } from "@typescript-eslint/types";
 
+import { filter, flatMap } from "@auaust/toolkit/array";
+
 import { resolveExportedSymbol } from "#tools/eslint/defaults/utils/resolveExportedSymbol.ts";
 import type { ModuleExport } from "#tools/eslint/defaults/types";
 
@@ -19,14 +21,14 @@ export function listModuleExports(
   file: Node,
 ): ModuleExport[] {
   function statementsOf(symbol: Symbol): TSESTree.ProgramStatement[] {
-    return (symbol.declarations ?? []).flatMap((declaration) => {
+    return flatMap(symbol.declarations ?? [], (declaration) => {
       if (declaration.getSourceFile() !== file) {
         return [];
       }
 
       const [start, end] = [declaration.getStart(), declaration.end];
 
-      return root.body.filter(({ range }) => {
+      return filter(root.body, ({ range }) => {
         return range[0] <= start && end <= range[1];
       });
     });

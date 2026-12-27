@@ -1,5 +1,10 @@
-import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
-import { isFinite } from "@auaust/toolkit/number";
+import {
+  isArray,
+  isBoolean,
+  isFinite,
+  isPlainObject,
+  isString,
+} from "@auaust/toolkit";
 
 import { isDeclaration } from "#project/config/utils/isDeclaration.ts";
 import { isDefinition } from "#project/config/utils/isDefinition.ts";

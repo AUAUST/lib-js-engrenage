@@ -1,6 +1,8 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { resolveWithin } from "#foundation/filesystem";
 import { isOnMainBranch, writeIndexTree } from "#tools/git";
 import { handoverType } from "#tools/git/constants";
@@ -66,11 +68,12 @@ export async function deferGateFailures(
     ...report,
     failures: [],
     warnings: warn(
-      `Failing steps: ${failures
-        .map(({ step: name }) => {
+      `Failing steps: ${join(
+        map(failures, ({ step: name }) => {
           return name;
-        })
-        .join(", ")}. Only a \`${handoverType}\` commit may hold them.`,
+        }),
+        ", ",
+      )}. Only a \`${handoverType}\` commit may hold them.`,
     ),
   };
 }

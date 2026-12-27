@@ -1,5 +1,5 @@
 import { renderDenseEntry } from "@auaust/extendo/reports";
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, join, map } from "@auaust/toolkit/array";
 import { unique } from "@auaust/toolkit/iterable";
 import { entries } from "@auaust/toolkit/object";
 import { capitalize } from "@auaust/toolkit/string";
@@ -21,7 +21,7 @@ function code(value: string): string {
 }
 
 function list(values: readonly string[]): string {
-  return values.map(code).join(", ");
+  return join(map(values, code), ", ");
 }
 
 function listGlobalRoles(
@@ -30,11 +30,16 @@ function listGlobalRoles(
 ): readonly string[] {
   return [
     ...unique(
-      node.children
-        .filter((child) => child.kind === "role")
-        .map(({ name: role }) => role),
+      map(
+        filter(node.children, (child) => {
+          return child.kind === "role";
+        }),
+        ({ name: role }) => {
+          return role;
+        },
+      ),
     ),
-    ...entries(roles?.roles ?? {}).flatMap(([role, contract]) => {
+    ...flatMap(entries(roles?.roles ?? {}), ([role, contract]) => {
       return role === indexRoleName || role === entryRoleName || contract.optIn
         ? []
         : listStaticFileGlobs(contract.file);
@@ -59,7 +64,7 @@ export function renderNamespaceMap({
 
   // @debt "global roles" mixes role directories present at the root with file roles allowed there
   const globalRoles = new Map(
-    listNamespaceDirectories(namespace).map(({ directory, node }) => {
+    map(listNamespaceDirectories(namespace), ({ directory, node }) => {
       return [
         node,
         listGlobalRoles(
@@ -79,27 +84,30 @@ export function renderNamespaceMap({
     }),
   );
 
-  return assemble(
-    [`# Project map: ${id}`, ""],
-    namespace.strictness === "loose" && [
-      "Strictness: loose, unclassified directories are plain domains.",
-      "",
-    ],
-    ["```"],
-    tree,
-    ["```"],
-    namespace.unclassified.length !== 0 && [
-      "",
-      `Unclassified: ${list(
-        namespace.unclassified.map(({ path }) => {
-          return path;
-        }),
-      )}`,
-    ],
-    layout?.nature === "recursive" &&
-      root.group === true && [
+  return join(
+    assemble(
+      [`# Project map: ${id}`, ""],
+      namespace.strictness === "loose" && [
+        "Strictness: loose, unclassified directories are plain domains.",
         "",
-        `${capitalize(layout.name)}: ${layout.node.description}`,
       ],
-  ).join("\n");
+      ["```"],
+      tree,
+      ["```"],
+      namespace.unclassified.length !== 0 && [
+        "",
+        `Unclassified: ${list(
+          map(namespace.unclassified, ({ path }) => {
+            return path;
+          }),
+        )}`,
+      ],
+      layout?.nature === "recursive" &&
+        root.group === true && [
+          "",
+          `${capitalize(layout.name)}: ${layout.node.description}`,
+        ],
+    ),
+    "\n",
+  );
 }

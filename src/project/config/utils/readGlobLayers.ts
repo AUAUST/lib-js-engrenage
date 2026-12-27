@@ -1,5 +1,5 @@
 import { isPlainObject } from "@auaust/toolkit";
-import { map } from "@auaust/toolkit/array";
+import { filter, map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 import type { OptionSource } from "@auaust/nexus/options";
 
@@ -14,7 +14,7 @@ function pickInputs(
     return {};
   }
 
-  return record(entries(entry).filter(([key]) => scopes.has(key)));
+  return record(filter(entries(entry), ([key]) => scopes.has(key)));
 }
 
 function readGlobEntry(workspaces: unknown, glob: Glob): unknown {

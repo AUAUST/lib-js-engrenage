@@ -1,6 +1,8 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Rule } from "eslint";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { defineStructureRule } from "#batiment/typescript";
 import { countDocWords } from "#tools/eslint/defaults/utils/countDocWords.ts";
 import { findJsdocBlock } from "#tools/eslint/defaults/utils/findJsdocBlock.ts";
@@ -33,30 +35,36 @@ type Member =
   | TSESTree.TSEnumMember
   | TSESTree.Property;
 
-const declarationSelector = [
-  AST_NODE_TYPES.FunctionDeclaration,
-  AST_NODE_TYPES.TSDeclareFunction,
-  AST_NODE_TYPES.ClassDeclaration,
-  AST_NODE_TYPES.TSInterfaceDeclaration,
-  AST_NODE_TYPES.TSTypeAliasDeclaration,
-  AST_NODE_TYPES.TSEnumDeclaration,
-  AST_NODE_TYPES.VariableDeclaration,
-].join(", ");
+const declarationSelector = join(
+  [
+    AST_NODE_TYPES.FunctionDeclaration,
+    AST_NODE_TYPES.TSDeclareFunction,
+    AST_NODE_TYPES.ClassDeclaration,
+    AST_NODE_TYPES.TSInterfaceDeclaration,
+    AST_NODE_TYPES.TSTypeAliasDeclaration,
+    AST_NODE_TYPES.TSEnumDeclaration,
+    AST_NODE_TYPES.VariableDeclaration,
+  ],
+  ", ",
+);
 
 const defaultExpressionSelector = `${AST_NODE_TYPES.ExportDefaultDeclaration} > :expression`;
 
-const memberSelector = [
-  AST_NODE_TYPES.TSPropertySignature,
-  AST_NODE_TYPES.TSMethodSignature,
-  AST_NODE_TYPES.PropertyDefinition,
-  AST_NODE_TYPES.TSAbstractPropertyDefinition,
-  AST_NODE_TYPES.AccessorProperty,
-  AST_NODE_TYPES.TSAbstractAccessorProperty,
-  AST_NODE_TYPES.MethodDefinition,
-  AST_NODE_TYPES.TSAbstractMethodDefinition,
-  AST_NODE_TYPES.TSEnumMember,
-  `${AST_NODE_TYPES.ObjectExpression} > ${AST_NODE_TYPES.Property}`,
-].join(", ");
+const memberSelector = join(
+  [
+    AST_NODE_TYPES.TSPropertySignature,
+    AST_NODE_TYPES.TSMethodSignature,
+    AST_NODE_TYPES.PropertyDefinition,
+    AST_NODE_TYPES.TSAbstractPropertyDefinition,
+    AST_NODE_TYPES.AccessorProperty,
+    AST_NODE_TYPES.TSAbstractAccessorProperty,
+    AST_NODE_TYPES.MethodDefinition,
+    AST_NODE_TYPES.TSAbstractMethodDefinition,
+    AST_NODE_TYPES.TSEnumMember,
+    `${AST_NODE_TYPES.ObjectExpression} > ${AST_NODE_TYPES.Property}`,
+  ],
+  ", ",
+);
 
 /**
  * Creates the rule reporting docs over their tier's cap for their position: at
@@ -137,13 +145,14 @@ export function defineDocCapRule({
 
       function declarationName(node: Declaration): string {
         if (node.type === AST_NODE_TYPES.VariableDeclaration) {
-          return node.declarations
-            .map(({ id }) => {
+          return join(
+            map(node.declarations, ({ id }) => {
               return id.type === AST_NODE_TYPES.Identifier
                 ? id.name
                 : textOf(id);
-            })
-            .join(", ");
+            }),
+            ", ",
+          );
         }
 
         return node.id?.name ?? "default";

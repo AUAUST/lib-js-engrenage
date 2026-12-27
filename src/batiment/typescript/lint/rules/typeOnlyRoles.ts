@@ -1,5 +1,7 @@
 import type { Rule } from "eslint";
 
+import { every } from "@auaust/toolkit/array";
+
 import { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
 import { isTypeOnlyNode } from "#batiment/typescript/utils/isTypeOnlyNode.ts";
 import type { LintHost } from "#batiment/typescript/lint/ports";
@@ -46,7 +48,7 @@ export function typeOnlyRoles({ entities }: LintHost): Rule.RuleModule {
             ) {
               if (
                 !isTypeOnlyNode(statement) &&
-                !statement.specifiers.every(isTypeOnlyNode)
+                !every(statement.specifiers, isTypeOnlyNode)
               ) {
                 context.report({
                   node: statement,

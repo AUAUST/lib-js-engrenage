@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { toPromise } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
 
 import { createRolePreset } from "#batiment/roles";
@@ -27,13 +28,13 @@ const library: Extension = {
     keys: {
       "lib": {
         load() {
-          return Promise.resolve(librarySection);
+          return toPromise(librarySection);
         },
       },
       "lib.options": {
         input: "lib",
         load() {
-          return Promise.resolve(sourceOptionsSection);
+          return toPromise(sourceOptionsSection);
         },
       },
     },
@@ -92,7 +93,7 @@ function createConfig(
               {
                 name: contribution,
                 load() {
-                  return Promise.resolve(helpers);
+                  return toPromise(helpers);
                 },
                 environments: ["src", "lib"],
               },

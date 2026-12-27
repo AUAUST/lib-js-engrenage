@@ -1,5 +1,7 @@
 import { build } from "vite";
 
+import { flat, flatMap, join, map } from "@auaust/toolkit/array";
+
 import type { Directory, File } from "#types";
 
 export async function buildLibraryCode(
@@ -22,13 +24,13 @@ export async function buildLibraryCode(
     },
   });
 
-  const code = [output].flat().flatMap((result) => {
+  const code = flatMap(flat([output]), (result) => {
     return "output" in result
-      ? result.output.map((chunk) => {
+      ? map(result.output, (chunk) => {
           return "code" in chunk ? chunk.code : "";
         })
       : [];
   });
 
-  return code.join("\n");
+  return join(code, "\n");
 }

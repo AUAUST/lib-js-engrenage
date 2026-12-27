@@ -2,7 +2,16 @@ import { basename, dirname, matchesGlob, posix } from "node:path";
 
 import type { Rule } from "eslint";
 
-import { flatJoin } from "@auaust/toolkit/array";
+import {
+  find,
+  flat,
+  flatJoin,
+  flatMap,
+  join,
+  map,
+  some,
+} from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
 
 import { indexRoleName } from "#batiment/roles/constants";
 import { listNamedFileRoles, type StructureNode } from "#batiment/structure";
@@ -19,9 +28,14 @@ function findNode(
     return node;
   }
 
-  return node.children
-    .map((child) => findNode(child, path))
-    .find((found) => found !== undefined);
+  return find(
+    map(node.children, (child) => {
+      return findNode(child, path);
+    }),
+    (found) => {
+      return found !== undefined;
+    },
+  );
 }
 
 export function roleContracts({ entities, root }: LintHost): Rule.RuleModule {
@@ -51,7 +65,7 @@ export function roleContracts({ entities, root }: LintHost): Rule.RuleModule {
 
       const depth = dirname(relativePath) === "."
         ? 0
-        : relativePath.split("/").length - 1;
+        : split(relativePath, "/").length - 1;
 
       const allowed = contract.nesting === "any"
         ? Infinity
@@ -80,13 +94,16 @@ export function roleContracts({ entities, root }: LintHost): Rule.RuleModule {
               ? undefined
               : findNode(structure.root, path);
 
-            const accepted = listNamedFileRoles(
-              contract.roles ?? [],
-              (name) => {
-                return structure?.roles[name]?.contract;
-              },
-              owner?.fileNames,
-            ).flatMap(({ globs }) => globs);
+            const accepted = flatMap(
+              listNamedFileRoles(
+                contract.roles ?? [],
+                (name) => {
+                  return structure?.roles[name]?.contract;
+                },
+                owner?.fileNames,
+              ),
+              ({ globs }) => globs,
+            );
 
             context.report({
               node: program,
@@ -95,13 +112,13 @@ export function roleContracts({ entities, root }: LintHost): Rule.RuleModule {
                 role,
                 accepts: accepted.length === 0
                   ? "no file"
-                  : accepted.join(", "),
+                  : join(accepted, ", "),
               },
             });
           } else if (
             !isIndex &&
             contract.accepts !== undefined &&
-            ![contract.accepts].flat().some((glob) => matchesGlob(file, glob))
+            !some(flat([contract.accepts]), (glob) => matchesGlob(file, glob))
           ) {
             context.report({
               node: program,

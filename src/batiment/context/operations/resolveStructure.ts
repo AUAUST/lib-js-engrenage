@@ -1,5 +1,6 @@
-import { object } from "@auaust/toolkit";
-import { freeze, record } from "@auaust/toolkit/object";
+import { freeze, object } from "@auaust/toolkit";
+import { filter, find, join, map } from "@auaust/toolkit/array";
+import { record } from "@auaust/toolkit/object";
 import type { OptionPath } from "@auaust/nexus/options";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
@@ -79,11 +80,11 @@ async function resolveNamespace({
 
   const mirrored = tests === undefined
     ? []
-    : read.metadata.map(({ files }) => {
+    : map(read.metadata, ({ files }) => {
         return freeze({
           severity: "error" as const,
           code: "mirrored-metafile" as const,
-          message: `${files.join(", ")} describes the mirrored ${id} environment, whose structure follows its counterparts; ignoring every metafile of ${id}`,
+          message: `${join(files, ", ")} describes the mirrored ${id} environment, whose structure follows its counterparts; ignoring every metafile of ${id}`,
           blocking: true as const,
           namespace: id,
           files,
@@ -91,7 +92,7 @@ async function resolveNamespace({
       });
 
   const metadata = tests === undefined ? read.metadata : [];
-  const directories = dirs.filter((directory) => directory !== projectRoot);
+  const directories = filter(dirs, (directory) => directory !== projectRoot);
   const { [namespaceRoot]: rootDeclaration, ...below } = declared.namespaces;
   const diagnostics: StructureDiagnostic[] = [];
 
@@ -158,26 +159,32 @@ async function resolveNamespace({
 
   const single = spansDirectories ? undefined : merge(declared, metadata);
 
-  const perDirectory = selectDirectoryDeclarations({
-    scope,
-    directories: spansDirectories ? directories : [],
-    metadata,
-    declared: { namespaces: below, domains: declared.domains },
-    optionPaths,
-  }).map((selected) => {
-    return {
-      ...selected,
-      merged: merge(
-        selected.declared,
-        metadata.filter((located) => located.directory === selected.directory),
-        selected.optionPaths,
-      ),
-    };
-  });
+  const perDirectory = map(
+    selectDirectoryDeclarations({
+      scope,
+      directories: spansDirectories ? directories : [],
+      metadata,
+      declared: { namespaces: below, domains: declared.domains },
+      optionPaths,
+    }),
+    (selected) => {
+      return {
+        ...selected,
+        merged: merge(
+          selected.declared,
+          filter(
+            metadata,
+            (located) => located.directory === selected.directory,
+          ),
+          selected.optionPaths,
+        ),
+      };
+    },
+  );
 
   const directoryOptions = single === undefined
     ? perDirectory
-    : directories.map((directory) => {
+    : map(directories, (directory) => {
         return {
           directory,
           qualifiedName: undefined,
@@ -207,7 +214,8 @@ async function resolveNamespace({
     placements,
     dirs,
     options: toOptions(rootMerged),
-    directories: directoryOptions.map(
+    directories: map(
+      directoryOptions,
       ({ directory, qualifiedName, merged }) => {
         return {
           directory,
@@ -236,10 +244,11 @@ async function resolveNamespace({
     entries: addressed?.entries ?? {},
     unreached: listUnreachedDeclarations(
       single === undefined
-        ? perDirectory.map((each) => {
+        ? map(perDirectory, (each) => {
             const { directory, qualifiedName, merged } = each;
 
-            const node = listNamespaceDirectories(walked.structure).find(
+            const node = find(
+              listNamespaceDirectories(walked.structure),
               (listed) => listed.directory === directory,
             )?.node;
 
@@ -253,7 +262,7 @@ async function resolveNamespace({
               prefix: qualifiedName,
               declared: each.declared,
               merged,
-              metadata: metadata.filter((located) => {
+              metadata: filter(metadata, (located) => {
                 return located.directory === directory;
               }),
             };
@@ -309,7 +318,7 @@ export async function resolveStructure({
   namespaces: readonly DeclaredNamespace[];
   classifyStray: ReturnType<typeof createStrayClassifier>;
 }): Promise<ResolvedStructure> {
-  const counterparts = namespaces.filter((namespace) => {
+  const counterparts = filter(namespaces, (namespace) => {
     return mirrorOf(namespace) === undefined;
   });
 
@@ -331,7 +340,7 @@ export async function resolveStructure({
   }
 
   const tests = record(
-    counterparts.map(({ name, dirs }) => {
+    map(counterparts, ({ name, dirs }) => {
       return [name, { dirs, structure: structures.get(name) }] as const;
     }),
   );
@@ -358,7 +367,7 @@ export async function resolveStructure({
 
   return freeze(
     record(
-      namespaces.map(({ name }) => {
+      map(namespaces, ({ name }) => {
         return [name, freezeNamespace(structures.get(name))] as const;
       }),
     ),

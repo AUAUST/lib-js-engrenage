@@ -1,4 +1,5 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, find, join, map } from "@auaust/toolkit/array";
+import { toLowerCase } from "@auaust/toolkit/string";
 
 import { parseRepository } from "#foundation/references/utils/parseRepository.ts";
 import type { RegisteredRepository } from "#foundation/references/types";
@@ -7,10 +8,10 @@ function findShortName(
   repository: string,
   registry: ReadonlyMap<string, string>,
 ): string | undefined {
-  const name = repository.toLowerCase();
+  const name = toLowerCase(repository);
 
-  return [...registry].find(([, registered]) => {
-    return registered.toLowerCase() === name;
+  return find([...registry], ([, registered]) => {
+    return toLowerCase(registered) === name;
   })?.[0];
 }
 
@@ -31,18 +32,21 @@ export function findRegisteredRepository(
   const repository = short === undefined ? undefined : registry.get(short);
 
   if (short === undefined || repository === undefined) {
-    const registered = [...registry].map(([name, value]) => {
+    const registered = map([...registry], ([name, value]) => {
       return `${name} (${value})`;
     });
 
     throw new Error(
-      assemble(
-        [
-          `Unknown repository \`${reference}\``,
-          `registered: ${registered.join(", ") || "none"}`,
-        ],
-        hint !== undefined && [hint],
-      ).join("; "),
+      join(
+        assemble(
+          [
+            `Unknown repository \`${reference}\``,
+            `registered: ${join(registered, ", ") || "none"}`,
+          ],
+          hint !== undefined && [hint],
+        ),
+        "; ",
+      ),
     );
   }
 

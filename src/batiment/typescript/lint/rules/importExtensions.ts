@@ -2,6 +2,9 @@ import { extname } from "node:path";
 
 import type { Rule } from "eslint";
 
+import { find } from "@auaust/toolkit/array";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
+
 import { respellSource } from "#batiment/typescript/lint/utils/respellSource.ts";
 import { visitImportSources } from "#batiment/typescript/utils/visitImportSources.ts";
 import type { ResolvedSpecifier } from "#batiment/structure";
@@ -12,7 +15,7 @@ type AliasSpecifier = Extract<ResolvedSpecifier, { kind: "alias" }>;
 const description = "A `#` specifier names the module file it imports, extension included, since an `imports` pattern maps it to its target without trying extensions, and names a barrel or a file a role names by its exact `imports` key wherever one exists.";
 
 function isPatternAlias({ key, target }: { key: string; target: string }) {
-  return key.endsWith("*") && target.endsWith("*");
+  return endsWith(key, "*") && endsWith(target, "*");
 }
 
 function spellModuleFile(
@@ -25,7 +28,7 @@ function spellModuleFile(
     return;
   }
 
-  if (path.startsWith(expanded)) {
+  if (startsWith(path, expanded)) {
     return `${specifier}${path.slice(expanded.length)}`;
   }
 
@@ -34,8 +37,8 @@ function spellModuleFile(
   const stem = expanded.slice(0, expanded.length - extension.length);
 
   return extension !== "" &&
-    specifier.endsWith(extension) &&
-    path.startsWith(stem)
+    endsWith(specifier, extension) &&
+    startsWith(path, stem)
     ? `${specifier.slice(0, specifier.length - extension.length)}${path.slice(stem.length)}`
     : undefined;
 }
@@ -50,7 +53,7 @@ function spellExactKey(
     specifier.slice(0, specifier.length - extname(specifier).length),
   ];
 
-  return candidates.find((key) => {
+  return find(candidates, (key) => {
     const exact = resolveImport(key);
 
     return (
@@ -78,7 +81,7 @@ export function importExtensions({ resolveImport }: LintHost): Rule.RuleModule {
     },
     create(context) {
       return visitImportSources((node, specifier, literal) => {
-        if (!specifier.startsWith("#")) {
+        if (!startsWith(specifier, "#")) {
           return;
         }
 

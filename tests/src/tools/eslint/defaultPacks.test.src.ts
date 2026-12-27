@@ -1,6 +1,10 @@
 import { ESLint } from "eslint";
 import { describe, expect, test } from "vitest";
 
+import { filter, includes, last, map } from "@auaust/toolkit/array";
+import { keys } from "@auaust/toolkit/object";
+import { split, startsWith } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createEslintConfig, type Options } from "#tools/eslint";
@@ -38,13 +42,13 @@ async function listActiveRules(eslint: ESLint): Promise<string[]> {
     rules: Record<string, [severity: number]>;
   };
 
-  return Object.keys(rules).filter((rule) => rules[rule]?.[0] !== 0);
+  return filter(keys(rules), (rule) => rules[rule]?.[0] !== 0);
 }
 
 async function listReports(eslint: ESLint): Promise<(string | null)[]> {
   const [result] = await eslint.lintFiles([file]);
 
-  return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+  return map(result?.messages ?? [], ({ ruleId }) => ruleId);
 }
 
 describe("engrenage's packs", () => {
@@ -82,10 +86,10 @@ describe("engrenage's packs", () => {
     const active = await listActiveRules(await createLinter("true"));
 
     expect(
-      active.filter((rule) => {
+      filter(active, (rule) => {
         return (
-          !rule.startsWith("engrenage/") &&
-          active.includes(`engrenage/${rule.split("/").at(-1)}`)
+          !startsWith(rule, "engrenage/") &&
+          includes(active, `engrenage/${last(split(rule, "/"))}`)
         );
       }),
     ).toEqual([]);

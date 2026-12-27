@@ -1,6 +1,7 @@
 import { join } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, every, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze, getOwn } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
@@ -320,7 +321,7 @@ export function createStructureWalker({
 
     const holdsOnlyNamespacesAndDomains = (
       probed.length > 0 &&
-      probed.every(({ kind }) => {
+      every(probed, ({ kind }) => {
         return kind === "domain" || kind === "namespace";
       })
     );
@@ -347,8 +348,8 @@ export function createStructureWalker({
       stops,
     );
 
-    return Promise.all(
-      directories.map((directory) => {
+    return awaitAll(
+      map(directories, (directory) => {
         return build(envDirectory, `${base}${directory}`, parent);
       }),
     );

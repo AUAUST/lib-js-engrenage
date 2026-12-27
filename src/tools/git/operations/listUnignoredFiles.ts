@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, Files } from "#types";
 
@@ -16,5 +19,5 @@ export async function listUnignoredFiles(root: Directory): Promise<Files> {
     "-z",
   ]);
 
-  return output.split("\0").filter((file) => file !== "");
+  return filter(split(output, "\0"), (file) => file !== "");
 }

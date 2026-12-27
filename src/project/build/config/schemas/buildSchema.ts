@@ -6,6 +6,7 @@ import {
   unset,
   type Resolution,
 } from "@auaust/nexus/options";
+import { toPromise } from "@auaust/toolkit/async";
 
 import { isWithin, resolveWithin } from "#foundation/filesystem";
 import { directorySchema } from "#foundation/options";
@@ -57,7 +58,7 @@ export const buildSchema = declareObject(
         // @debt resolveWithin is called only for its throw when the path escapes the root, here and in cache(); an explicit assertion would state the intent
         resolveWithin(context.root, input);
 
-        return Promise.resolve(input);
+        return toPromise(input);
       },
     }),
     clean: declare(union([picklist(["all", "emitted"]), literal(false)]), {

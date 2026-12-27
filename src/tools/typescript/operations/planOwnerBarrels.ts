@@ -1,9 +1,11 @@
 import { basename, dirname } from "node:path";
 
-import { camel } from "@auaust/toolkit";
-import { toArray } from "@auaust/toolkit/array";
+import { camel, toArray } from "@auaust/toolkit";
+import { filter, flat, flatMap, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { unique } from "@auaust/toolkit/iterable";
 import { getOwn } from "@auaust/toolkit/object";
+import { split } from "@auaust/toolkit/string";
 
 import {
   isPlaced,
@@ -30,19 +32,19 @@ function planRoleBarrels(
   const plans: BarrelPlan[] = [];
 
   function plan(directory: Directory): BarrelPlan | undefined {
-    const nested = files.filter((file) => {
+    const nested = filter(files, (file) => {
       return isBelow(directory, file) && dirname(file) !== directory;
     });
 
     const subdirectories = toArray(
       unique(
-        nested.map((file) => {
-          return file.slice(directory.length + 1).split("/")[0] ?? file;
+        map(nested, (file) => {
+          return split(file.slice(directory.length + 1), "/")[0] ?? file;
         }),
       ),
     );
 
-    const reexports = subdirectories.flatMap((name): BarrelExport[] => {
+    const reexports = flatMap(subdirectories, (name): BarrelExport[] => {
       const barrel = plan(`${directory}/${name}`);
 
       if (barrel === undefined) {
@@ -58,7 +60,7 @@ function planRoleBarrels(
       ];
     });
 
-    const modules = files.filter((file) => {
+    const modules = filter(files, (file) => {
       return dirname(file) === directory && basename(file) !== indexFile;
     });
 
@@ -69,7 +71,7 @@ function planRoleBarrels(
     const barrel: BarrelPlan = {
       file: `${directory}/${indexFile}`,
       node,
-      modules: modules.map((file) => {
+      modules: map(modules, (file) => {
         return {
           file,
           contract,
@@ -109,12 +111,12 @@ export async function planOwnerBarrels(
 
   const domain = locateDomain(environment, owner);
 
-  const atRoot = listNamespaceDirectories(environment).some(({ node }) => {
+  const atRoot = some(listNamespaceDirectories(environment), ({ node }) => {
     return node === owner;
   });
 
-  const barrels = await Promise.all(
-    collectRoleNodes(owner).map(async (node) => {
+  const barrels = await awaitAll(
+    map(collectRoleNodes(owner), async (node) => {
       const contract = node.role === undefined
         ? undefined
         : getOwn(roles, node.role)?.contract;
@@ -132,5 +134,5 @@ export async function planOwnerBarrels(
     }),
   );
 
-  return barrels.flat();
+  return flat(barrels);
 }

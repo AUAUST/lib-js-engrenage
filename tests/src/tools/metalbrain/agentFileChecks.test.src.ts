@@ -2,6 +2,8 @@ import { mkdirSync, symlinkSync } from "node:fs";
 
 import { expect, test } from "vitest";
 
+import { from, join } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -10,7 +12,10 @@ import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
 const rule = ".claude/rules/x.md";
 
-const words = Array.from({ length: 26 }, () => "word").join(" ");
+const words = join(
+  from({ length: 26 }, () => "word"),
+  " ",
+);
 
 test.each([
   ["citations", rule, "# X\n\nBy §Gone.\n", `${rule}:3: "`],

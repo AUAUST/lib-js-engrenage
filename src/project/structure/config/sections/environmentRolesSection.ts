@@ -1,3 +1,5 @@
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, record } from "@auaust/toolkit/object";
 
 import { resolveRoles, type ResolvedRoles } from "#batiment/roles";
@@ -28,8 +30,8 @@ export const environmentRolesSection = declareSection({
   ): Promise<Readonly<Partial<Record<string, ResolvedRoles>>>> {
     const environments = await listEnvironmentEntries(config);
 
-    const roles = await Promise.all(
-      environments.map(async ({ entry: { name } }) => {
+    const roles = await awaitAll(
+      map(environments, async ({ entry: { name } }) => {
         const { kind } = await discoverDeclaredEnvironment(config, name);
 
         return kind.structure === undefined
@@ -38,6 +40,6 @@ export const environmentRolesSection = declareSection({
       }),
     );
 
-    return freeze(record(roles.flat()));
+    return freeze(record(flat(roles)));
   },
 });

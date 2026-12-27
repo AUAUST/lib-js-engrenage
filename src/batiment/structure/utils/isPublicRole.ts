@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import type { ResolvedRoleContract } from "#batiment/roles";
 
 export function isPublicRole(
@@ -7,6 +9,6 @@ export function isPublicRole(
 ): boolean {
   return (
     contract?.public === true ||
-    (role !== undefined && publicRoles.includes(role))
+    (role !== undefined && includes(publicRoles, role))
   );
 }

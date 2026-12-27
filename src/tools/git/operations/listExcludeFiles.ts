@@ -2,7 +2,9 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
 import { filter } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { map } from "@auaust/toolkit/iterable";
+import { trim } from "@auaust/toolkit/string";
 
 import { pathExists } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants";
@@ -26,7 +28,7 @@ export async function listExcludeFiles(root: Directory): Promise<Files> {
     return [];
   }
 
-  const [infoExclude, excludesFile] = await Promise.all([
+  const [infoExclude, excludesFile] = await awaitAll([
     runGit(root, ["rev-parse", "--git-path", "info/exclude"]),
     runGit(root, [
       "config",
@@ -38,14 +40,14 @@ export async function listExcludeFiles(root: Directory): Promise<Files> {
     ]),
   ]);
 
-  const configured = excludesFile.trim();
+  const configured = trim(excludesFile);
 
   const files = [
-    resolve(root, infoExclude.trim()),
+    resolve(root, trim(infoExclude)),
     configured === "" ? defaultExcludesFile() : resolve(root, configured),
   ];
 
-  const exists = await Promise.all(map(files, (file) => pathExists(file)));
+  const exists = await awaitAll(map(files, (file) => pathExists(file)));
 
   return filter(files, (_, index) => exists[index]);
 }

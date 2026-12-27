@@ -1,4 +1,5 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import type { DirectoryDescription } from "@auaust/metalbrain/instructions";
 
 import { formatMarkdownTable } from "#foundation/markdown";
@@ -11,7 +12,10 @@ import { projectMapRule } from "#project/structure/constants";
 import type { LoadedConfig } from "#project/config";
 
 function formatCodeList(values: readonly string[]): string {
-  return values.map((value) => `\`${value}\``).join(", ");
+  return join(
+    map(values, (value) => `\`${value}\``),
+    ", ",
+  );
 }
 
 async function renderForeignMap(
@@ -24,7 +28,7 @@ async function renderForeignMap(
   );
 
   const rows = flatMap(contributions, ({ entry }) => {
-    return languages.includes(entry.language)
+    return includes(languages, entry.language)
       ? [
           [
             `\`${entry.language}\``,
@@ -35,21 +39,24 @@ async function renderForeignMap(
       : [];
   });
 
-  return [
-    `# Project map: ${id}`,
-    "",
-    languages.length === 0
-      ? "Another toolchain's project, declaring no language."
-      : `Another toolchain's project, in ${formatCodeList(languages)}.`,
-    ...(rows.length === 0
-      ? []
-      : [
-          "",
-          `Run its tools through these engrenage commands, which pass their arguments through and run from the directory \`pnpm engrenage\` is invoked in: from ${formatCodeList(dirs)}.`,
-          "",
-          formatMarkdownTable(["Language", "Need", "Command"], rows),
-        ]),
-  ].join("\n");
+  return join(
+    [
+      `# Project map: ${id}`,
+      "",
+      languages.length === 0
+        ? "Another toolchain's project, declaring no language."
+        : `Another toolchain's project, in ${formatCodeList(languages)}.`,
+      ...(rows.length === 0
+        ? []
+        : [
+            "",
+            `Run its tools through these engrenage commands, which pass their arguments through and run from the directory \`pnpm engrenage\` is invoked in: from ${formatCodeList(dirs)}.`,
+            "",
+            formatMarkdownTable(["Language", "Need", "Command"], rows),
+          ]),
+    ],
+    "\n",
+  );
 }
 
 /**
@@ -60,7 +67,7 @@ async function renderForeignMap(
 export async function describeForeignNamespaces(
   config: LoadedConfig,
 ): Promise<readonly DirectoryDescription[]> {
-  return Promise.all(
+  return awaitAll(
     map(await listForeignNamespaces(config), async (namespace) => {
       return {
         name: `${projectMapRule}/${namespace.id}`,

@@ -4,6 +4,7 @@ import {
   type CommandMount,
   type CommandSource,
 } from "@auaust/extendo";
+import { map } from "@auaust/toolkit/array";
 
 import { loadLazy } from "#foundation/modules";
 import { loadRunConfig } from "#tools/extendo";
@@ -15,7 +16,7 @@ async function mountContributions(): Promise<readonly CommandMount[]> {
 
   const { registry } = config.context;
 
-  return registry.registered("cli.commands").map(({ entry, extension }) => {
+  return map(registry.registered("cli.commands"), ({ entry, extension }) => {
     return commandMount({
       name: entry.name,
       aliases: entry.aliases ?? [],

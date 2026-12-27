@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { discoverNamespace } from "#batiment/context";
 import { rootScope } from "#batiment/scopes/constants";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
@@ -17,13 +20,13 @@ export async function discoverEnvironment(
 ) {
   const entries = await listEnvironmentEntries(config);
 
-  if (!entries.some(({ entry }) => entry.name === name)) {
+  if (!some(entries, ({ entry }) => entry.name === name)) {
     throw new Error(
       `Discovery placed no ${name} environment: no active extension contributes it`,
     );
   }
 
-  const [{ option }, claims, ignored, root] = await Promise.all([
+  const [{ option }, claims, ignored, root] = await awaitAll([
     readEnvironmentOptions(config, name),
     config.resolve("environments.claims"),
     readIgnoredGlobs(config),

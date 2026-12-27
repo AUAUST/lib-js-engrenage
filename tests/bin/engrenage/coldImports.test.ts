@@ -3,6 +3,9 @@ import { promisify } from "node:util";
 
 import { expect, test } from "vitest";
 
+import { filter, last } from "@auaust/toolkit/array";
+import { includes, split } from "@auaust/toolkit/string";
+
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
@@ -43,13 +46,15 @@ test("a command that only loads the config never imports the ESLint engine", asy
     { cwd: project.root },
   );
 
-  const urls = stderr.split("\n");
+  const urls = split(stderr, "\n");
 
   expect(urls).toContainEqual(expect.stringContaining("/valibot/"));
 
   expect(
-    urls.filter((url) => {
-      return url.includes("/node_modules/") && url.includes("eslint");
+    filter(urls, (url) => {
+      const [, ...installed] = split(url, "/node_modules/");
+
+      return includes(last(installed), "eslint");
     }),
   ).toEqual([]);
 });
@@ -69,14 +74,14 @@ test("the eager command tree never imports Git, Prettier or prompt modules", asy
     { cwd: project.root },
   );
 
-  const urls = stderr.split("\n");
+  const urls = split(stderr, "\n");
 
   expect(
-    urls.filter((url) => {
+    filter(urls, (url) => {
       return (
-        url.includes("/src/tools/git/") ||
-        url.includes("/src/tools/prettier/") ||
-        url.includes("/@clack/prompts/")
+        includes(url, "/src/tools/git/") ||
+        includes(url, "/src/tools/prettier/") ||
+        includes(url, "/@clack/prompts/")
       );
     }),
   ).toEqual([]);

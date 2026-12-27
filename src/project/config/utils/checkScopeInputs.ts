@@ -1,4 +1,10 @@
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import {
+  filter,
+  includes,
+  isNonEmptyArray,
+  join,
+  map,
+} from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import type { InputScope } from "#project/config/types";
@@ -15,20 +21,28 @@ export function checkScopeInputs(
   source: string,
   fields: readonly string[] = [],
 ): void {
-  const listed = keys(values).filter((key) => !fields.includes(key));
+  const listed = filter(keys(values), (key) => !includes(fields, key));
 
   const findings = [
-    ...listed
-      .filter((key) => !scopes.has(key))
-      .map((key) => `Unknown key "${key}"`),
-    ...listed
-      .filter((key) => scopes.get(key)?.scope === "project")
-      .map((key) => {
-        return `Config key "${key}" is project-only: set it in the root config`;
+    ...map(
+      filter(listed, (key) => {
+        return !scopes.has(key);
       }),
+      (key) => {
+        return `Unknown key "${key}"`;
+      },
+    ),
+    ...map(
+      filter(listed, (key) => {
+        return scopes.get(key)?.scope === "project";
+      }),
+      (key) => {
+        return `Config key "${key}" is project-only: set it in the root config`;
+      },
+    ),
   ];
 
   if (isNonEmptyArray(findings)) {
-    throw new Error(`Invalid ${source}:\n${findings.join("\n")}`);
+    throw new Error(`Invalid ${source}:\n${join(findings, "\n")}`);
   }
 }

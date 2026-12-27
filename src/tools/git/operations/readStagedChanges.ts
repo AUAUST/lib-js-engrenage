@@ -1,3 +1,5 @@
+import { split, startsWith } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { StagedChanges } from "#tools/git/types";
 import type { Directory, File } from "#types";
@@ -36,21 +38,21 @@ export async function readStagedChanges(
   let header = false;
   let removed: File | undefined;
 
-  for (const line of output.split("\n")) {
-    if (line.startsWith("diff --git ")) {
+  for (const line of split(output, "\n")) {
+    if (startsWith(line, "diff --git ")) {
       header = true;
       removed = undefined;
-    } else if (header && line.startsWith("--- ")) {
+    } else if (header && startsWith(line, "--- ")) {
       removed = readPath(line, "a/");
-    } else if (header && line.startsWith("+++ ")) {
+    } else if (header && startsWith(line, "+++ ")) {
       const file = readPath(line, "b/") ?? removed;
 
       if (file !== undefined) {
         files.push(file);
       }
-    } else if (line.startsWith("@@")) {
+    } else if (startsWith(line, "@@")) {
       header = false;
-    } else if (!header && line.startsWith("+")) {
+    } else if (!header && startsWith(line, "+")) {
       added.push(line.slice(1));
     }
   }

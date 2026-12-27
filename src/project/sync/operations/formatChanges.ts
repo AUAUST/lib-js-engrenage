@@ -1,4 +1,5 @@
 import { map, toArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { formatFiles } from "#project/sync/operations/formatFiles.ts";
 import type { Filesystem } from "#foundation/filesystem";
@@ -20,13 +21,13 @@ export async function formatChanges(
     ? [context]
     : [context, git];
 
-  await Promise.all(
-    roots.map((root) => {
+  await awaitAll(
+    map(roots, (root) => {
       const files = map(toArray(root.filesystem.changes()), ({ file }) => file);
 
       return formatFiles(config, files, root);
     }),
   );
 
-  return roots.map(({ filesystem }) => filesystem);
+  return map(roots, ({ filesystem }) => filesystem);
 }

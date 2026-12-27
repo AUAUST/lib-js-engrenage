@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import type { BlockSyntax } from "#foundation/blocks/types";
 
 /**
@@ -8,5 +10,10 @@ export function formatBlockMarker(
   directive: string,
   args: readonly string[] = [],
 ): string {
-  return `${open}@${directive}${args.map((arg) => ` ${arg}`).join("")}${close}`;
+  return `${open}@${directive}${join(
+    map(args, (arg) => {
+      return ` ${arg}`;
+    }),
+    "",
+  )}${close}`;
 }

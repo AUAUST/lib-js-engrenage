@@ -1,6 +1,12 @@
-import { isObject, isPlainObject, isString } from "@auaust/toolkit";
-import { flatMap, isNonEmptyArray } from "@auaust/toolkit/array";
+import {
+  isNonEmptyArray,
+  isNotString,
+  isObject,
+  isPlainObject,
+} from "@auaust/toolkit";
+import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
 import { entries, getOwn, hasOwn, keys } from "@auaust/toolkit/object";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
 
 import {
   defaultPacks,
@@ -30,7 +36,7 @@ function findRule(
   prefix: string,
   id: string,
 ): string | undefined {
-  const rule = id.startsWith(`${prefix}/`)
+  const rule = startsWith(id, `${prefix}/`)
     ? id.slice(prefix.length + 1)
     : undefined;
 
@@ -57,7 +63,7 @@ function checkRules(
 
     const findings: string[] = [];
 
-    if (isTypeAware(plugin, rule) && !name.endsWith(typeCheckedSuffix)) {
+    if (isTypeAware(plugin, rule) && !endsWith(name, typeCheckedSuffix)) {
       findings.push(
         `its pack "${name}" sets the type-aware rule "${id}", which only "${name}${typeCheckedSuffix}" can`,
       );
@@ -98,7 +104,7 @@ export function readLintLibrary(
 
   const prefix = plugin.meta?.namespace;
 
-  if (!isString(prefix) || prefix === "") {
+  if (isNotString(prefix) || prefix === "") {
     throw new Error(
       `Invalid lint plugin of "${extension}": its default export is no ESLint plugin naming its prefix in meta.namespace`,
     );
@@ -115,11 +121,11 @@ export function readLintLibrary(
       continue;
     }
 
-    const extra = keys(config).filter((key) => !packFields.includes(key));
+    const extra = filter(keys(config), (key) => !includes(packFields, key));
 
     if (isNonEmptyArray(extra)) {
       findings.push(
-        `its pack "${name}" sets ${extra.join(", ")}, while a pack holds only rules`,
+        `its pack "${name}" sets ${join(extra, ", ")}, while a pack holds only rules`,
       );
     }
 
@@ -135,7 +141,7 @@ export function readLintLibrary(
       }),
     );
 
-    const isTypeChecked = name.endsWith(typeCheckedSuffix);
+    const isTypeChecked = endsWith(name, typeCheckedSuffix);
 
     const base = isTypeChecked
       ? name.slice(0, -typeCheckedSuffix.length)
@@ -150,14 +156,16 @@ export function readLintLibrary(
     };
   }
 
-  const [mistakes, preferences] = defaultPacks.map((name) => {
+  const [mistakes, preferences] = map(defaultPacks, (name) => {
     const pack = getOwn(packs, name);
 
     return new Set(keys({ ...pack?.rules, ...pack?.typeChecked }));
   });
 
   for (const rule of mistakes?.intersection(preferences ?? new Set()) ?? []) {
-    findings.push(`its packs ${defaultPacks.join(" and ")} both set "${rule}"`);
+    findings.push(
+      `its packs ${join(defaultPacks, " and ")} both set "${rule}"`,
+    );
   }
 
   for (const id of keys(ruleFiles)) {
@@ -170,7 +178,7 @@ export function readLintLibrary(
 
   if (isNonEmptyArray(findings)) {
     throw new Error(
-      `Invalid lint plugin of "${extension}":\n${findings.join("\n")}`,
+      `Invalid lint plugin of "${extension}":\n${join(findings, "\n")}`,
     );
   }
 

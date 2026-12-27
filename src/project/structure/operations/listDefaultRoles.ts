@@ -1,3 +1,5 @@
+import { every, filter, includes, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -16,7 +18,7 @@ export async function listDefaultRoles(
   namespace: string,
   languages: readonly EnvironmentLanguage[],
 ): Promise<readonly Role[]> {
-  const [contributions, traits, namespaces] = await Promise.all([
+  const [contributions, traits, namespaces] = await awaitAll([
     config.context.registry.contributions("roles", config),
     config.resolve("traits"),
     readScopeNamespaces(config),
@@ -30,22 +32,21 @@ export async function listDefaultRoles(
 
   const kind = discovered.kind.name;
 
-  const selected = new Set(languages.map(({ name }) => name));
+  const selected = new Set(map(languages, ({ name }) => name));
 
-  const entries = contributions
-    .map(({ entry }) => entry)
-    .filter(
-      ({ environments: kinds, traits: required = [], languages: served }) => {
-        return (
-          kinds.includes(kind) &&
-          required.every((trait) => traits[trait]) &&
-          (served === undefined || served.some((name) => selected.has(name)))
-        );
-      },
-    );
+  const entries = filter(
+    map(contributions, ({ entry }) => entry),
+    ({ environments: kinds, traits: required = [], languages: served }) => {
+      return (
+        includes(kinds, kind) &&
+        every(required, (trait) => traits[trait]) &&
+        (served === undefined || some(served, (name) => selected.has(name)))
+      );
+    },
+  );
 
-  return Promise.all(
-    entries.map(async (entry) => {
+  return awaitAll(
+    map(entries, async (entry) => {
       const preset = await loadLazy(entry);
 
       const role = preset();

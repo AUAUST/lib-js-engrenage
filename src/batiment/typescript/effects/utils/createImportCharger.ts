@@ -1,7 +1,14 @@
 import type { Rule, Scope, SourceCode } from "eslint";
 import type { Symbol, TypeChecker } from "typescript";
 
-import { assemble } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  flatMap,
+  join,
+  last,
+  some,
+} from "@auaust/toolkit/array";
 
 import {
   typeNodeTypes,
@@ -38,7 +45,7 @@ type VariableDeclaratorNode = Extract<
 >;
 
 function bindingOf(local: string | undefined, members: readonly string[]) {
-  return assemble(local !== undefined && [local], members).join(".");
+  return join(assemble(local !== undefined && [local], members), ".");
 }
 
 /**
@@ -111,8 +118,8 @@ export function createImportCharger({
     const ancestors = sourceCode.getAncestors(site);
 
     if (
-      ancestors.at(-1)?.type === "ExportSpecifier" ||
-      ancestors.some(({ type }) => typeNodeTypes.has(type)) ||
+      last(ancestors)?.type === "ExportSpecifier" ||
+      some(ancestors, ({ type }) => typeNodeTypes.has(type)) ||
       !(path.length === 1 ? isCallable(symbol) : isCallableAt(site))
     ) {
       return [];
@@ -173,7 +180,7 @@ export function createImportCharger({
       if (member === undefined) {
         return invoked
           ? []
-          : checker.getExportsOfModule(module).flatMap((exported) => {
+          : flatMap(checker.getExportsOfModule(module), (exported) => {
               return passOf({
                 symbol: exported,
                 specifier,
@@ -248,7 +255,7 @@ export function createImportCharger({
     declarator: VariableDeclaratorNode,
     name: string,
   ): Scope.Variable[] {
-    return sourceCode.getDeclaredVariables(declarator).filter((variable) => {
+    return filter(sourceCode.getDeclaredVariables(declarator), (variable) => {
       return variable.name === name;
     });
   }

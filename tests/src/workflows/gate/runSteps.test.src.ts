@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
+import { sleep } from "@auaust/toolkit/async";
+
 import { runSteps, type GateStep } from "#workflows/gate";
 
 const changes = { files: [], removed: [] };
@@ -9,9 +11,7 @@ function defineStep(name: string, delay: number): GateStep {
     audience: "everyone",
     name,
     async run() {
-      await new Promise((resolve) => {
-        setTimeout(resolve, delay);
-      });
+      await sleep(delay);
 
       return { ok: true, output: "" };
     },

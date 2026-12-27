@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { flatMap, map } from "@auaust/toolkit/array";
+import { fromEntries } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -28,7 +31,7 @@ function cyclesOf(
 
   const languages = JSON.stringify([
     "typescript",
-    ...fixtures.map(({ name }) => name),
+    ...map(fixtures, ({ name }) => name),
   ]);
 
   const { root } = createTemporaryProject({
@@ -209,8 +212,8 @@ describe("import cycles", () => {
     const { root } = createWorkspaceProject({
       "engrenage.config.ts": 'export default { typescript: { verbatimModuleSyntax: true }, workspaces: { globs: { theme: { name: "{dir}" } } } };\n',
       "theme/.workspace.json": '{ "typescript": { "verbatimModuleSyntax": false } }',
-      ...Object.fromEntries(
-        ["src", "theme/src"].flatMap((dir) => {
+      ...fromEntries(
+        flatMap(["src", "theme/src"], (dir) => {
           return [
             [`${dir}/a.ts`, 'import { B } from "./b";\nexport type A = B;\n'],
             [

@@ -2,6 +2,8 @@ import { createTypeScriptImportResolver } from "eslint-import-resolver-typescrip
 import { importX } from "eslint-plugin-import-x";
 import { defineConfig } from "eslint/config";
 
+import { map } from "@auaust/toolkit/array";
+
 import type { Config } from "#tools/eslint/types";
 import type { File, Glob, Globs } from "#types";
 
@@ -49,7 +51,7 @@ export function createImportPresets({
     typescriptFiles === undefined
       ? []
       : {
-          files: codeFiles.map((glob) => {
+          files: map(codeFiles, (glob) => {
             return [glob, typescriptFiles];
           }),
           rules: {

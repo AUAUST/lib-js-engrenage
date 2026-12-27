@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
 
+import { flat, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
+import { includes } from "@auaust/toolkit/string";
 
 import { createFilesystem } from "#foundation/filesystem";
 import { createProjectConfig } from "#project/config";
@@ -34,8 +37,8 @@ describe("context driver", () => {
         ...filesystem,
         glob(patterns, options) {
           if (
-            [patterns].flat().some((glob) => {
-              return glob.includes(".workspace.json");
+            some(flat([patterns]), (glob) => {
+              return includes(glob, ".workspace.json");
             })
           ) {
             discoveries += 1;
@@ -46,7 +49,7 @@ describe("context driver", () => {
       },
     });
 
-    const [source, scopes] = await Promise.all([
+    const [source, scopes] = await awaitAll([
       config.resolve("src"),
       config.resolve("scopes"),
       config.resolve("tests"),

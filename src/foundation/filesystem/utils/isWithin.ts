@@ -1,5 +1,7 @@
 import { isAbsolute, relative, sep } from "node:path";
 
+import { startsWith } from "@auaust/toolkit/string";
+
 import { resolve } from "#foundation/filesystem/utils/resolve.ts";
 import type { Directory } from "#types";
 
@@ -12,7 +14,7 @@ export function isWithin(base: Directory | URL, path: string): boolean {
 
   return (
     pathFromBase !== ".." &&
-    !pathFromBase.startsWith(`..${sep}`) &&
+    !startsWith(pathFromBase, `..${sep}`) &&
     !isAbsolute(pathFromBase)
   );
 }

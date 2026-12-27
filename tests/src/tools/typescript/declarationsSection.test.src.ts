@@ -1,6 +1,8 @@
 import { picklist } from "valibot";
 import { describe, expect, test } from "vitest";
 
+import { toPromise } from "@auaust/toolkit/async";
+
 import {
   createProjectConfig,
   type Extension,
@@ -82,7 +84,7 @@ function createConfig(
               {
                 name: "relations",
                 load() {
-                  return Promise.resolve(relationTags);
+                  return toPromise(relationTags);
                 },
               },
             ],
@@ -242,7 +244,7 @@ export default half;
               name: "generator",
               stage: "generate",
               load() {
-                return Promise.resolve(async (loaded: LoadedConfig) => {
+                return toPromise(async (loaded: LoadedConfig) => {
                   await loaded.resolve("declarations");
 
                   await loaded.context.filesystem.write(
@@ -256,7 +258,7 @@ export default half;
               name: "reader",
               stage: "write",
               load() {
-                return Promise.resolve(async (loaded: LoadedConfig) => {
+                return toPromise(async (loaded: LoadedConfig) => {
                   const declarations = await loaded.resolve("declarations");
 
                   read.push(await declarations.of("src/generated.ts"));

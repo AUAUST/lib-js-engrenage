@@ -1,6 +1,7 @@
 import { isString } from "@auaust/toolkit";
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
+import { split } from "@auaust/toolkit/string";
 
 import { noFallback } from "#batiment/effects/constants";
 import { rankMember } from "#batiment/effects/utils/rankMember.ts";
@@ -32,7 +33,7 @@ function rankEntry(
   return rankMember(
     effects,
     entry.unit,
-    assemble(entry.member?.split("."), rest),
+    assemble(split(entry.member, "."), rest),
   );
 }
 
@@ -46,7 +47,7 @@ export function rankGlobal(
   path: readonly string[],
 ): MemberRank | undefined {
   for (let length = path.length; length > 0; length -= 1) {
-    const key = path.slice(0, length).join(".");
+    const key = join(path.slice(0, length), ".");
 
     for (const source of globals) {
       const entry = getOwn(source, key);

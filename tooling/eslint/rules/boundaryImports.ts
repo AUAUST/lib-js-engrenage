@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { visitImportSources } from "#batiment/typescript";
 import type { RuleModule } from "#tools/eslint";
 
@@ -37,8 +40,8 @@ export const boundaryImports: RuleModule = {
     const [{ boundary, imports }] = context.options as [BoundaryOptions];
 
     return visitImportSources((node, specifier) => {
-      const isListed = imports.some((listed) => {
-        return specifier === listed || specifier.startsWith(`${listed}/`);
+      const isListed = some(imports, (listed) => {
+        return specifier === listed || startsWith(specifier, `${listed}/`);
       });
 
       if (!isListed) {

@@ -6,7 +6,14 @@ import {
   type Printer,
 } from "prettier";
 
-import { isArray, isObject, isString } from "@auaust/toolkit";
+import {
+  isArray,
+  isNotArray,
+  isNotObject,
+  isObject,
+  isString,
+} from "@auaust/toolkit";
+import { some, last as toolkitLast } from "@auaust/toolkit/array";
 
 import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
 import { keepsOwnBreak } from "#tools/prettier/utils/keepsOwnBreak.ts";
@@ -22,7 +29,7 @@ const childKeys = ["test", ...branchKeys];
 const jsxTypes = new Set(["JSXElement", "JSXFragment"]);
 
 function containsJsx(node: AstNode): boolean {
-  return childKeys.some((key) => {
+  return some(childKeys, (key) => {
     const child = node[key];
 
     return (
@@ -50,17 +57,17 @@ function findChainTop(
 // @debt the indent Prettier gives the operands after the first is found by the shape of its internal `printBinaryishExpression`, which no API exposes
 function withoutOwnIndent(target: Doc): Doc {
   if (
-    !isObject(target) ||
+    isNotObject(target) ||
     isArray(target) ||
     target.type !== "group" ||
-    !isArray(target.contents)
+    isNotArray(target.contents)
   ) {
     return target;
   }
 
-  const last = target.contents.at(-1);
+  const last = toolkitLast(target.contents);
 
-  return isObject(last) && !isArray(last) && last.type === "indent"
+  return isObject(last) && isNotArray(last) && last.type === "indent"
     ? {
         ...target,
         contents: [...target.contents.slice(0, -1), last.contents],

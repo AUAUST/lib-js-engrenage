@@ -1,8 +1,10 @@
 import { posix, resolve } from "node:path";
 
-import { flatMap, map } from "@auaust/toolkit/array";
-import { isError } from "@auaust/toolkit/error";
-import { entries, freeze, values } from "@auaust/toolkit/object";
+import { freeze, isError } from "@auaust/toolkit";
+import { every, filter, find, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { entries, values } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { relativeWithin, resolveWithin } from "#foundation/filesystem";
@@ -42,7 +44,7 @@ export const resourcesSection = declareSection({
     const { scopes } = await config.resolve("scopes");
 
     // @debt the reads of a workspace's child resolver escape the staleness tracking of this key, so a change only they observe leaves the resources stale
-    const scoped = await Promise.all(
+    const scoped = await awaitAll(
       map(values(scopes), async ({ dir }) => {
         return locateScope(
           dir === rootScope ? config : await config.context.scope(dir),
@@ -82,7 +84,7 @@ export const resourcesSection = declareSection({
 
     const failures = flatMap(scoped, (scope) => scope.failures);
 
-    const rootResources = scoped.find(({ dir }) => dir === rootScope);
+    const rootResources = find(scoped, ({ dir }) => dir === rootScope);
 
     function list(
       flags: Partial<ResourceFlags> = {},
@@ -93,7 +95,7 @@ export const resourcesSection = declareSection({
         }
       }
 
-      return freeze(resources.filter((resource) => matches(resource, flags)));
+      return freeze(filter(resources, (resource) => matches(resource, flags)));
     }
 
     function get(name: string): LocatedResource | undefined {
@@ -101,7 +103,7 @@ export const resourcesSection = declareSection({
         throw new Error(`Unknown file resource "${name}"`);
       }
 
-      const failure = rootResources?.failures.find((failed) => {
+      const failure = find(rootResources?.failures, (failed) => {
         return failed.name === name;
       });
 
@@ -109,7 +111,7 @@ export const resourcesSection = declareSection({
         throw failure.error;
       }
 
-      return rootResources?.located.find((resource) => {
+      return find(rootResources?.located, (resource) => {
         return resource.name === name;
       });
     }
@@ -209,7 +211,7 @@ function matches(
   subject: ResourceFlags,
   flags: Partial<ResourceFlags>,
 ): boolean {
-  return entries(flags).every(([flag, value]) => {
+  return every(entries(flags), ([flag, value]) => {
     return value === undefined || subject[flag] === value;
   });
 }
@@ -262,7 +264,7 @@ async function locate(
 }
 
 function prefixGlob(dir: Directory, glob: Glob): Glob {
-  return glob.startsWith("!")
+  return startsWith(glob, "!")
     ? `!${posix.join(dir, glob.slice(1))}`
     : posix.join(dir, glob);
 }

@@ -1,3 +1,5 @@
+import { find } from "@auaust/toolkit/array";
+
 import { memoizeByContext, type ConfigResolver } from "#project/config";
 import { selectLanguages } from "#project/environments/operations/selectLanguages.ts";
 import type { RegisteredEnvironment } from "#batiment/environments";
@@ -17,9 +19,12 @@ async function findRegisteredEnvironment(
 
   const { scopeDir } = config.context;
 
-  const registered = environments.registered.find(({ scope, registration }) => {
-    return scope === scopeDir && registration.name === environment;
-  });
+  const registered = find(
+    environments.registered,
+    ({ scope, registration }) => {
+      return scope === scopeDir && registration.name === environment;
+    },
+  );
 
   if (registered === undefined) {
     throw new Error(

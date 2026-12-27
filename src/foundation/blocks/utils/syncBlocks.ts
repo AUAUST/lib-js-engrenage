@@ -1,4 +1,6 @@
+import { join } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
+import { trim } from "@auaust/toolkit/string";
 
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
 import { describeThrown } from "#foundation/thrown";
@@ -78,7 +80,7 @@ export async function syncBlocks(
 
     if (fill === undefined) {
       throw new Error(
-        `${at}Unknown directive in "${line}"; expected one of @${[...keys(fillers), "end"].join(", @")}`,
+        `${at}Unknown directive in "${line}"; expected one of @${join([...keys(fillers), "end"], ", @")}`,
       );
     }
 
@@ -98,13 +100,13 @@ export async function syncBlocks(
 
     const blockStart = match.index + line.length;
 
-    const filled = returned?.trim();
+    const filled = trim(returned);
 
     open = "filled";
 
     if (filled === undefined) {
       if (mode === "drop") {
-        result += `${content.slice(cursor, match.index)}${content.slice(blockStart, next.index).trim()}`;
+        result += `${content.slice(cursor, match.index)}${trim(content.slice(blockStart, next.index))}`;
 
         cursor = next.index;
       }

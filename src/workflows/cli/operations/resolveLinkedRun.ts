@@ -16,6 +16,15 @@ import { validate } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
+import {
+  filter,
+  find,
+  includes,
+  map,
+  join as toolkitJoin,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
 import {
   describeLinkedBuild,
@@ -41,7 +50,7 @@ async function warnRestored(
 
   if (restored.length > 0) {
     reporter.warn(
-      `Restored the linked checkouts an install replaced: ${restored.join(", ")}.`,
+      `Restored the linked checkouts an install replaced: ${toolkitJoin(restored, ", ")}.`,
     );
   }
 
@@ -91,9 +100,9 @@ async function describeStaleBuild([short, { directory }]: readonly [
 }
 
 async function listStaleBuilds(linked: readonly (readonly [string, Link])[]) {
-  const described = await Promise.all(linked.map(describeStaleBuild));
+  const described = await awaitAll(map(linked, describeStaleBuild));
 
-  return described.filter((stale) => stale !== undefined);
+  return filter(described, (stale) => stale !== undefined);
 }
 
 async function readPackageName(manifest: string) {
@@ -127,8 +136,8 @@ export async function resolveLinkedRun(
 
   await warnRestored(restored, missing);
 
-  const present = entries(await readLinks(consumer)).filter(([short]) => {
-    return !missing.includes(short);
+  const present = filter(entries(await readLinks(consumer)), ([short]) => {
+    return !includes(missing, short);
   });
 
   const manifest = findPackageJSON(executableUrl);
@@ -137,9 +146,9 @@ export async function resolveLinkedRun(
     ? undefined
     : await readPackageName(manifest);
 
-  const linked = present.find(([, link]) => link.package === name);
+  const linked = find(present, ([, link]) => link.package === name);
 
-  const others = present.filter((entry) => entry !== linked);
+  const others = filter(present, (entry) => entry !== linked);
 
   if (manifest === undefined || linked === undefined) {
     return { kind: "run", warnings: await listStaleBuilds(others) };

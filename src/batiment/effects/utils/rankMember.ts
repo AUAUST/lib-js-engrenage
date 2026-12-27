@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import { rankUnit } from "#batiment/effects/utils/rankUnit.ts";
 import type { MemberRank, ResolvedEffects } from "#batiment/effects/types";
 
@@ -13,7 +15,7 @@ export function rankMember(
   const { level, members } = rankUnit(effects, unit);
 
   for (let length = path.length; length > 0; length -= 1) {
-    const member = members.get(path.slice(0, length).join("."));
+    const member = members.get(join(path.slice(0, length), "."));
 
     if (member !== undefined) {
       return { level: member, member };

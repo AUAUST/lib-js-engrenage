@@ -1,5 +1,8 @@
 import { posix } from "node:path";
 
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import {
   listLanguageFiles,
   readEnvironmentLanguages,
@@ -47,8 +50,8 @@ async function holdsLanguageFile({
 export async function listInstanceTsconfigs(config: ConfigResolver) {
   const { placements, instances } = await listActiveInstances(config);
 
-  const scoped = await Promise.all(
-    instances.map(async ({ instance, scope, tsconfig }) => {
+  const scoped = await awaitAll(
+    map(instances, async ({ instance, scope, tsconfig }) => {
       const checked = (
         tsconfig &&
         (await holdsLanguageFile({
@@ -63,8 +66,8 @@ export async function listInstanceTsconfigs(config: ConfigResolver) {
     }),
   );
 
-  return Promise.all(
-    scoped.flat().map(async ({ instance, scope }) => {
+  return awaitAll(
+    map(flat(scoped), async ({ instance, scope }) => {
       const tsconfig = await resolveEnvironmentTsconfig(
         scope,
         instance.environment,

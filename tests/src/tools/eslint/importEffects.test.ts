@@ -9,6 +9,8 @@ import {
   services,
   type Role,
 } from "@auaust/engrenage/roles";
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
+import { entries, fromEntries } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -81,8 +83,8 @@ async function createLinter({
         strict: true,
         types: ["node"],
         noEmit: true,
-        paths: Object.fromEntries(
-          Object.entries(exports).map(([subpath, file]) => {
+        paths: fromEntries(
+          map(entries(exports), ([subpath, file]) => {
             return [`library${subpath.slice(1)}`, [`./${file}`]];
           }),
         ),
@@ -94,14 +96,17 @@ async function createLinter({
       version: "1.0.0",
       types: "index.d.ts",
     }),
-    "node_modules/@types/node/index.d.ts": [
-      'declare module "node:fs" { export function readFileSync(): void; }',
-      'declare module "node:fs" { export function writeFileSync(): void; }',
-      'declare module "node:path" { export function join(): void; }',
-      'declare module "node:console" { export function log(): void; }',
-      'declare module "node:process" { export const env: Record<string, string | undefined>; export const stderr: { cork(): void; columns: number }; }',
-      "declare var packaged: { write(): void };",
-    ].join("\n"),
+    "node_modules/@types/node/index.d.ts": join(
+      [
+        'declare module "node:fs" { export function readFileSync(): void; }',
+        'declare module "node:fs" { export function writeFileSync(): void; }',
+        'declare module "node:path" { export function join(): void; }',
+        'declare module "node:console" { export function log(): void; }',
+        'declare module "node:process" { export const env: Record<string, string | undefined>; export const stderr: { cork(): void; columns: number }; }',
+        "declare var packaged: { write(): void };",
+      ],
+      "\n",
+    ),
     "node_modules/my-db/package.json": JSON.stringify({
       name: "my-db",
       version: "1.0.0",
@@ -153,13 +158,14 @@ async function createLinter({
       filePath: project.resolve(filePath),
     });
 
-    return (result?.messages ?? [])
-      .filter(({ ruleId }) => {
+    return flatMap(
+      filter(result?.messages ?? [], ({ ruleId }) => {
         return rule === undefined || ruleId === rule;
-      })
-      .flatMap(({ message, suggestions = [] }) => {
-        return [message, ...suggestions.map(({ desc }) => `suggest: ${desc}`)];
-      });
+      }),
+      ({ message, suggestions = [] }) => {
+        return [message, ...map(suggestions, ({ desc }) => `suggest: ${desc}`)];
+      },
+    );
   };
 }
 

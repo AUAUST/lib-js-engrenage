@@ -1,5 +1,5 @@
 import { formatDuration } from "@auaust/extendo/reports";
-import { map } from "@auaust/toolkit/array";
+import { join, map } from "@auaust/toolkit/array";
 
 import { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
 import type { GateTimings } from "#workflows/gate/types";
@@ -24,5 +24,5 @@ export function formatGateTimings(
     return `${group.name} ${formatDuration(group.duration)}`;
   });
 
-  return `${total} (${parts.join(", ")})`;
+  return `${total} (${join(parts, ", ")})`;
 }

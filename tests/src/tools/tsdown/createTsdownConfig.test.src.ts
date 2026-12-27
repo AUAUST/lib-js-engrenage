@@ -4,6 +4,8 @@ import { build } from "tsdown";
 import { createProgram, getPreEmitDiagnostics } from "typescript";
 import { describe, expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { createRolePreset } from "#batiment/roles";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { index } from "#project/roles";
@@ -83,12 +85,15 @@ describe("createTsdownConfig", () => {
         include: ["src", "env.d.ts"],
       },
       files: {
-        "src/index.ts": [
-          "export const name = __NAME__;",
-          "export const options = __OPTIONS__;",
-          "export const exact = __EXACT__;",
-          "export function version() { return __VERSION__; }",
-        ].join("\n"),
+        "src/index.ts": join(
+          [
+            "export const name = __NAME__;",
+            "export const options = __OPTIONS__;",
+            "export const exact = __EXACT__;",
+            "export function version() { return __VERSION__; }",
+          ],
+          "\n",
+        ),
       },
     });
 
@@ -135,10 +140,13 @@ describe("createTsdownConfig", () => {
         include: ["src"],
       },
       files: {
-        "src/index.ts": [
-          'export * as empty from "./empty/index.ts";',
-          'export * as filled from "./filled/index.ts";',
-        ].join("\n"),
+        "src/index.ts": join(
+          [
+            'export * as empty from "./empty/index.ts";',
+            'export * as filled from "./filled/index.ts";',
+          ],
+          "\n",
+        ),
         "src/empty/index.ts": "export {};\n",
         "src/filled/index.ts": "export const value = 1;\n",
       },
@@ -552,14 +560,17 @@ describe("createTsdownConfig", () => {
           include: ["src"],
         },
         files: {
-          "src/index.ts": [
-            'export { Shared } from "./shared.ts";',
-            "export function namedExport() {}",
-          ].join("\n"),
-          "src/alpha/index.ts": [
-            'export { Shared } from "../shared.ts";',
-            "export class Alpha {}",
-          ].join("\n"),
+          "src/index.ts": join(
+            [
+              'export { Shared } from "./shared.ts";',
+              "export function namedExport() {}",
+            ],
+            "\n",
+          ),
+          "src/alpha/index.ts": join(
+            ['export { Shared } from "../shared.ts";', "export class Alpha {}"],
+            "\n",
+          ),
           "src/shared.ts": "export class Shared {}\n",
         },
       });
@@ -977,7 +988,7 @@ describe("createTsdownConfig", () => {
 
 describe("createTsdownConfig plugins", () => {
   function pluginNames(plugins: unknown): string[] {
-    return (plugins as { name: string }[]).map(({ name }) => name);
+    return map(plugins as { name: string }[], ({ name }) => name);
   }
 
   test("lists the empty-namespaces plugins by default and omits them when switched off", async () => {

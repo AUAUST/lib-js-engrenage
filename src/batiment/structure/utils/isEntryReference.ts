@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { entryRoleName } from "#batiment/roles/constants";
 import type { ImportEdge } from "#batiment/structure/types";
 
@@ -8,7 +10,7 @@ export function isEntryReference(
   return (
     resolved?.kind === "alias" &&
     importer?.namespace !== undefined &&
-    entries.includes(importer.namespace) &&
+    includes(entries, importer.namespace) &&
     importer.role !== entryRoleName &&
     target !== undefined &&
     target.kind !== "role" &&

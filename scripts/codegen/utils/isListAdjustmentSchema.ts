@@ -1,4 +1,4 @@
-import { sort } from "@auaust/toolkit/array";
+import { join, sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import type { ConfigSchema, ObjectConfigSchema } from "#scripts/codegen/types";
@@ -11,6 +11,6 @@ export function isListAdjustmentSchema(schema: ConfigSchema): boolean {
   return (
     schema.type === "strict_object" &&
     entries !== undefined &&
-    sort(keys(entries)).join() === adjustmentKeys.join()
+    join(sort(keys(entries))) === join(adjustmentKeys)
   );
 }

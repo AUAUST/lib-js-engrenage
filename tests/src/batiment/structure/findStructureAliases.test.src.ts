@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { findStructureAliases } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -19,18 +21,21 @@ test("labels a domain and its qualified directory by their shortest pattern alia
     throw new Error("The src namespace has no structure");
   }
 
-  const aliases = [
-    { key: "app.storefront.ui.*", path: "storefront/ui" },
-    { key: "storefront.ui.*", path: "storefront/ui" },
-    { key: "storefront.ui", path: "storefront/ui" },
-    { key: "pages.*" },
-  ].map((alias) => {
-    return {
-      target: "",
-      source: "",
-      ...alias,
-    };
-  });
+  const aliases = map(
+    [
+      { key: "app.storefront.ui.*", path: "storefront/ui" },
+      { key: "storefront.ui.*", path: "storefront/ui" },
+      { key: "storefront.ui", path: "storefront/ui" },
+      { key: "pages.*" },
+    ],
+    (alias) => {
+      return {
+        target: "",
+        source: "",
+        ...alias,
+      };
+    },
+  );
 
   expect(findStructureAliases(src, aliases)).toEqual(
     new Map([

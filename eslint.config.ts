@@ -1,8 +1,13 @@
+import type { Linter } from "eslint";
+
+import { map } from "@auaust/toolkit/array";
+import { raw } from "@auaust/toolkit/string";
+
 import { boundaryImports } from "#tooling/eslint";
 import { boundaries } from "#tooling/eslint/constants";
 import { defineEslintConfig } from "#tools/eslint";
 
-const markdownPattern = String.raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
+const markdownPattern = raw`/^\^(---|#+ |#\{\d)|\(\?=#+ |\x60{3}|~{3}|[\x60~]\\?\{3/`;
 const regexpCall = `:matches(NewExpression, CallExpression)[callee.name="RegExp"]`;
 
 const tooling = {
@@ -34,6 +39,15 @@ export default defineEslintConfig.at(import.meta.url)(
     rules: {
       "engrenage/cognitive-complexity": "off", // @debt refactor required to cleanup
       "engrenage/max-lines-per-function": "off", // @debt refactor required to cleanup
+      "toolkit/no-native-structured-clone": "off", // @debt toolkit's `clone` is shallow, so it replaces no deep copy
+    },
+  },
+  {
+    // @debt `extension-imports` forbids the import toolkit's rules ask for, in every project running both
+    files: ["src/**/extension.ts"],
+    rules: {
+      "toolkit/no-native-array-methods": "off",
+      "toolkit/no-native-promise": "off",
     },
   },
   {
@@ -42,26 +56,29 @@ export default defineEslintConfig.at(import.meta.url)(
     rules: {
       "no-restricted-syntax": [
         "error",
-        ...[
-          `Literal[regex.pattern=${markdownPattern}]`,
-          `${regexpCall} > Literal[value=${markdownPattern}]`,
-          `${regexpCall} > TemplateLiteral > TemplateElement[value.raw=${markdownPattern}]`,
-        ].map((selector) => {
-          return {
-            selector,
-            message: "Use `#foundation/markdown` instead of frontmatter, heading and fence regexes.",
-          };
-        }),
+        ...map(
+          [
+            `Literal[regex.pattern=${markdownPattern}]`,
+            `${regexpCall} > Literal[value=${markdownPattern}]`,
+            `${regexpCall} > TemplateLiteral > TemplateElement[value.raw=${markdownPattern}]`,
+          ],
+          (selector) => {
+            return {
+              selector,
+              message: "Use `#foundation/markdown` instead of frontmatter, heading and fence regexes.",
+            };
+          },
+        ),
       ],
     },
   },
-  boundaries.map(({ name, directories, ignores = [], imports }) => {
-    const own = directories.map((directory) => {
+  map(boundaries, ({ name, directories, ignores = [], imports }) => {
+    const own = map(directories, (directory) => {
       return `#${directory.replace(/^src\//, "")}`;
     });
 
     return {
-      files: directories.map((directory) => `${directory}/**/*.ts`),
+      files: map(directories, (directory) => `${directory}/**/*.ts`),
       ignores: [...ignores],
       plugins: {
         tooling,
@@ -73,7 +90,7 @@ export default defineEslintConfig.at(import.meta.url)(
             boundary: name,
             imports: [...own, ...imports],
           },
-        ],
+        ] satisfies Linter.RuleEntry,
       },
     };
   }),

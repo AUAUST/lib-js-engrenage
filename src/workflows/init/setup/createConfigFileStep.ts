@@ -1,4 +1,4 @@
-import { map } from "@auaust/toolkit/array";
+import { find, map } from "@auaust/toolkit/array";
 
 import { engrenage, engrenageConfigFile } from "#constants";
 import { findCurrentMonth } from "#project/baseline";
@@ -73,7 +73,7 @@ export function createConfigFileStep(): Step {
         context.getPreset() ?? presets[0] ?? "other",
       );
 
-      const chosen = presets.find((preset) => preset === projectType);
+      const chosen = find(presets, (preset) => preset === projectType);
 
       context.setPreset(chosen);
 

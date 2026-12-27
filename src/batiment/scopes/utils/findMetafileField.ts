@@ -1,7 +1,6 @@
 import { posix } from "node:path";
 
-import { deepEquals } from "@auaust/toolkit/general";
-import { freeze } from "@auaust/toolkit/object";
+import { deepEquals, freeze } from "@auaust/toolkit";
 
 import type { StructureDiagnostic } from "#batiment/report";
 import type { File } from "#types";

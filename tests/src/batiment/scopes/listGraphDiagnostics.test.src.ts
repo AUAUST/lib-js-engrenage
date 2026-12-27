@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import {
   createScopeTree,
   listGraphDiagnostics,
@@ -10,7 +12,7 @@ import {
 import { builtinNamespaceKinds } from "#project/environments/constants";
 
 function namespacesOf(kinds: readonly NamespaceKind[], scope?: string) {
-  return kinds.map((kind) => {
+  return map(kinds, (kind) => {
     const { name } = kind;
 
     return {
@@ -33,7 +35,8 @@ function rightsMessages(
     unmatched: [],
   });
 
-  return listGraphDiagnostics(listNamespaces(tree), packages).map(
+  return map(
+    listGraphDiagnostics(listNamespaces(tree), packages),
     ({ code, message }) => `${code} ${message}`,
   );
 }

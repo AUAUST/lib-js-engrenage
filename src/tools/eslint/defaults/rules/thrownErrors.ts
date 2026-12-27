@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { includes } from "@auaust/toolkit/string";
+
 import { throws } from "#project/docs";
 import { isJsdocBlock } from "#tools/eslint/defaults/utils/isJsdocBlock.ts";
 import { readJsdocBlock } from "#tools/eslint/defaults/utils/readJsdocBlock.ts";
@@ -11,7 +14,7 @@ const throwing = /throw|raise/i;
 const throwsTag = throws().name;
 
 export function thrownErrors({ docs }: RuleFacts): RuleModule {
-  const declared = docs.tags.some(({ name }) => name === throwsTag);
+  const declared = some(docs.tags, ({ name }) => name === throwsTag);
 
   return {
     meta: createRuleMeta({
@@ -30,13 +33,13 @@ export function thrownErrors({ docs }: RuleFacts): RuleModule {
       function check(comment: SourceComment) {
         const { value } = comment;
 
-        if (!throwing.test(value) && !value.includes("Error")) {
+        if (!throwing.test(value) && !includes(value, "Error")) {
           return;
         }
 
         const { range, tags } = readJsdocBlock(sourceCode, comment);
 
-        if (tags.some(({ name }) => name === throwsTag)) {
+        if (some(tags, ({ name }) => name === throwsTag)) {
           return;
         }
 

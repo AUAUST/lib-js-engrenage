@@ -1,6 +1,7 @@
 import type { Rule } from "eslint";
 
 import { join } from "@auaust/toolkit/array";
+import { repeat, trim } from "@auaust/toolkit/string";
 
 import type { RuleFacts } from "#tools/eslint/defaults/types";
 import type { RuleModule } from "#tools/eslint/types";
@@ -91,7 +92,7 @@ export function noComplexConciseArrows({ format }: RuleFacts): RuleModule {
 
         const [, end] = sourceCode.getRange(node);
 
-        const text = sourceCode.text.slice(start, end).trim();
+        const text = trim(sourceCode.text.slice(start, end));
 
         const body = sourceCode.commentsExistBetween(arrow, node.body)
           ? `(${text})`
@@ -118,7 +119,9 @@ export function noComplexConciseArrows({ format }: RuleFacts): RuleModule {
       function lineWidth(line: number): number {
         const text = sourceCode.lines[line - 1] ?? "";
 
-        return text.replaceAll("\t", " ".repeat(format.indentWidth)).length;
+        return text.replaceAll("\t", () => {
+          return repeat(" ", format.indentWidth);
+        }).length;
       }
 
       function sharesLineWithConciseAncestor(

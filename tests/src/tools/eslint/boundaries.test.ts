@@ -4,7 +4,9 @@ import { describe, expect, test } from "vitest";
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
+import { filter, map } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createBoundaryProject } from "#tests/helpers/createBoundaryProject.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -273,18 +275,18 @@ async function createLinter(
       filePath: project.resolve(filePath),
     });
 
-    return (result?.messages ?? []).filter(({ ruleId }) => {
-      return ruleId?.startsWith(prefix) === true;
+    return filter(result?.messages ?? [], ({ ruleId }) => {
+      return startsWith(ruleId, prefix) === true;
     });
   }
 
   async function lint(filePath: string, source: string) {
-    return (await report(filePath, source)).map(({ ruleId }) => ruleId);
+    return map(await report(filePath, source), ({ ruleId }) => ruleId);
   }
 
   return assign(lint, {
     messages: async (filePath: string, source: string) => {
-      return (await report(filePath, source)).map(({ message }) => message);
+      return map(await report(filePath, source), ({ message }) => message);
     },
   });
 }

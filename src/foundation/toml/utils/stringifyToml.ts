@@ -1,5 +1,7 @@
 import { stringifyTOML } from "confbox/toml";
 
+import { trimEnd } from "@auaust/toolkit/string";
+
 import type { TomlTable } from "#foundation/toml/types";
 
 /**
@@ -7,5 +9,5 @@ import type { TomlTable } from "#foundation/toml/types";
  * ending with a newline.
  */
 export function stringifyToml(table: TomlTable): string {
-  return `${stringifyTOML(table).trimEnd()}\n`;
+  return `${trimEnd(stringifyTOML(table))}\n`;
 }

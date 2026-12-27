@@ -1,6 +1,8 @@
 import { Minimatch } from "minimatch";
 
 import { renderOptionPath } from "@auaust/nexus/options";
+import { filter, flat, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { findDirectories, type ReadableFilesystem } from "#batiment/files";
@@ -19,8 +21,8 @@ async function expandDirectories(
   ignored: Globs,
   filesystem: ReadableFilesystem,
 ): Promise<readonly { readonly dir: Directory; readonly pattern: string }[]> {
-  const expanded = await Promise.all(
-    dirs.map(async (dir, index) => {
+  const expanded = await awaitAll(
+    map(dirs, async (dir, index) => {
       const pattern = patterns[index] ?? dir;
 
       if (!new Minimatch(dir).hasMagic()) {
@@ -31,13 +33,13 @@ async function expandDirectories(
 
       const found = await findDirectories(filesystem, matched);
 
-      return found.map((each) => {
+      return map(found, (each) => {
         return { dir: each, pattern };
       });
     }),
   );
 
-  return expanded.flat();
+  return flat(expanded);
 }
 
 interface PlacedDirectory {
@@ -78,7 +80,7 @@ function placeMetafiles({
   for (const { dir, file, environment } of metafiles) {
     const scope = findScope(dir);
 
-    const known = registered.some((candidate) => {
+    const known = some(registered, (candidate) => {
       return (
         candidate.scope === scope && candidate.registration.name === environment
       );
@@ -149,8 +151,8 @@ export async function discoverEnvironmentPlacements({
 }> {
   const findScope = createScopeFinder(scopes);
 
-  const expanded = await Promise.all(
-    registered.map(async ({ scope, dirs, registration }) => {
+  const expanded = await awaitAll(
+    map(registered, async ({ scope, dirs, registration }) => {
       const matched = await expandDirectories(
         dirs,
         registration.dirs,
@@ -158,17 +160,17 @@ export async function discoverEnvironmentPlacements({
         filesystem,
       );
 
-      return matched.filter(({ dir }) => findScope(dir) === scope);
+      return filter(matched, ({ dir }) => findScope(dir) === scope);
     }),
   );
 
-  const globbed = await Promise.all(
-    registered.map(async ({ scope, files }) => {
+  const globbed = await awaitAll(
+    map(registered, async ({ scope, files }) => {
       const matched = files.length === 0
         ? []
         : await filesystem.glob(files, { exclude: ignored });
 
-      return matched.filter((file) => findScope(file) === scope);
+      return filter(matched, (file) => findScope(file) === scope);
     }),
   );
 

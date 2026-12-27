@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import { formatChangeLine } from "#tools/changesets/changelog/utils/formatChangeLine.ts";
 import { parseChangeset } from "#tools/changesets/changelog/utils/parseChangeset.ts";
 import { changesetDirectory } from "#tools/changesets/constants";
@@ -34,9 +36,10 @@ function readChanges({
 export function getReleaseLine(changeset: ReleasedChangeset): string {
   const hash = changeset.commit?.slice(0, hashLength);
 
-  return readChanges(changeset)
-    .map((change) => {
+  return join(
+    map(readChanges(changeset), (change) => {
       return formatChangeLine(hash == null ? change : { ...change, hash });
-    })
-    .join("\n");
+    }),
+    "\n",
+  );
 }

@@ -1,3 +1,5 @@
+import { filter, find, includes, join, map } from "@auaust/toolkit/array";
+
 import type { Role } from "#batiment/roles/types";
 
 export function listNamespaceRoles({
@@ -13,30 +15,30 @@ export function listNamespaceRoles({
   omitRoles?: readonly string[] | undefined;
   defaults: readonly Role[];
 }): readonly Role[] {
-  const defaultNames = new Set(defaults.map(({ name }) => name));
+  const defaultNames = new Set(map(defaults, ({ name }) => name));
 
-  const unknown = omitRoles.find((name) => !defaultNames.has(name));
+  const unknown = find(omitRoles, (name) => !defaultNames.has(name));
 
   if (unknown !== undefined) {
     throw new Error(
-      `\`${namespace}.omitRoles\` drops "${unknown}", which is no default role of ${namespace}: ${[...defaultNames].join(", ")}`,
+      `\`${namespace}.omitRoles\` drops "${unknown}", which is no default role of ${namespace}: ${join([...defaultNames], ", ")}`,
     );
   }
 
-  const listed = new Set(roles.map(({ name }) => name));
+  const listed = new Set(map(roles, ({ name }) => name));
 
   const configured = [
-    ...defaults.filter(({ name }) => {
-      return !omitRoles.includes(name) && !listed.has(name);
+    ...filter(defaults, ({ name }) => {
+      return !includes(omitRoles, name) && !listed.has(name);
     }),
     ...roles,
   ];
 
-  const named = new Set(configured.map(({ name }) => name));
+  const named = new Set(map(configured, ({ name }) => name));
 
   return [
     ...configured,
-    ...layoutRoles.filter(({ name }) => {
+    ...filter(layoutRoles, ({ name }) => {
       return !named.has(name);
     }),
   ];

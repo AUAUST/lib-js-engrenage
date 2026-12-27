@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split, trim } from "@auaust/toolkit/string";
+
 import { listCodeRanges } from "#foundation/markdown";
 
 const markdownLinkPattern = /\[([^\]]*)\]\([^)]*\)/g;
@@ -18,11 +21,15 @@ export function countDescriptionWords(description: string): number {
     last = end;
   }
 
-  return (prose + description.slice(last))
-    .replaceAll(markdownLinkPattern, " $1 ")
-    .replaceAll(inlineLinkPattern, (_match, text: string) => {
-      return text.trim() === "" ? " link " : ` ${text} `;
-    })
-    .split(/\s+/)
-    .filter((token) => wordPattern.test(token)).length;
+  return filter(
+    split(
+      (prose + description.slice(last))
+        .replaceAll(markdownLinkPattern, " $1 ")
+        .replaceAll(inlineLinkPattern, (_match, text: string) => {
+          return trim(text) === "" ? " link " : ` ${text} `;
+        }),
+      /\s+/,
+    ),
+    (token) => wordPattern.test(token),
+  ).length;
 }

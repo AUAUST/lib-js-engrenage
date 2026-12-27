@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
+import { filter, find, flatMap, last, map } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
+import { includes } from "@auaust/toolkit/string";
 
 import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 
@@ -42,12 +44,15 @@ async function render(
 }
 
 function listTokenSteps(workflow: Workflow): readonly string[] {
-  return values(workflow.jobs).flatMap(({ steps }) => {
-    return steps
-      .filter((step) => step.env?.NODE_AUTH_TOKEN !== undefined)
-      .map((step) => {
+  return flatMap(values(workflow.jobs), ({ steps }) => {
+    return map(
+      filter(steps, (step) => {
+        return step.env?.NODE_AUTH_TOKEN !== undefined;
+      }),
+      (step) => {
         return step.name ?? "";
-      });
+      },
+    );
   });
 }
 
@@ -72,12 +77,15 @@ describe("renderWorkflow", () => {
 
     expect(jobs.release?.needs).toEqual(["check", "build"]);
 
-    const artifacts = values(jobs).flatMap(({ steps }) => {
-      return steps
-        .filter((step) => step.uses?.includes("-artifact@") === true)
-        .map((step) => {
+    const artifacts = flatMap(values(jobs), ({ steps }) => {
+      return map(
+        filter(steps, (step) => {
+          return includes(step.uses, "-artifact@") === true;
+        }),
+        (step) => {
           return step.with?.name;
-        });
+        },
+      );
     });
 
     expect(artifacts).toEqual(["build-output", "build-output"]);
@@ -91,11 +99,11 @@ describe("renderWorkflow", () => {
       "matrix": { shard: [1, 2, 3] },
     });
 
-    expect(jobs.test?.steps.at(-1)?.run).toBe(
+    expect(last(jobs.test?.steps)?.run).toBe(
       "pnpm run ci:test --shard=${{ matrix.shard }}/${{ strategy.job-total }}",
     );
 
-    expect(jobs.check?.steps.at(-1)?.run).toBe(
+    expect(last(jobs.check?.steps)?.run).toBe(
       "pnpm run ci:check --skip=vitest",
     );
   });
@@ -105,7 +113,7 @@ describe("renderWorkflow", () => {
 
     expect(jobs.test).toBeUndefined();
     expect(jobs.lint).toBeUndefined();
-    expect(jobs.check?.steps.at(-1)?.run).toBe("pnpm run ci:check");
+    expect(last(jobs.check?.steps)?.run).toBe("pnpm run ci:check");
 
     const sharded = await render("publish.yml", { testShards: 2 });
 
@@ -123,8 +131,8 @@ describe("renderWorkflow", () => {
         lintJob: true,
       });
 
-      expect(jobs.lint?.steps.at(-1)?.run).toBe("pnpm run ci:lint");
-      expect(jobs.check?.steps.at(-1)?.run).toBe(`pnpm run ci:check ${skips}`);
+      expect(last(jobs.lint?.steps)?.run).toBe("pnpm run ci:lint");
+      expect(last(jobs.check?.steps)?.run).toBe(`pnpm run ci:check ${skips}`);
       expect(jobs.release?.needs).toEqual(needs);
     },
   );
@@ -136,7 +144,7 @@ describe("renderWorkflow", () => {
 
     expect(workflow.defaults?.run["working-directory"]).toBe("packages/app");
 
-    const setup = workflow.jobs.release?.steps.find((step) => {
+    const setup = find(workflow.jobs.release?.steps, (step) => {
       return step.name === "Set up Node.js";
     });
 

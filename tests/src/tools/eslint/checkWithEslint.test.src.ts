@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 
+import { indexOf, map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
@@ -21,7 +23,7 @@ test("lints each environment in a run of its own and reports each error once", a
 
   const runs = await planEslintRuns(config, []);
 
-  expect(runs.map((run) => run.slice(run.indexOf("--") + 1))).toEqual([
+  expect(map(runs, (run) => run.slice(indexOf(run, "--") + 1))).toEqual([
     ["engrenage.config.ts"],
     ["src/a.ts"],
     ["tests/a.test.ts"],
@@ -50,12 +52,12 @@ test("plans the runs of absolute operands as those of relative ones", async () =
 
   const runs = await planEslintRuns(
     config,
-    operands.map((operand) => project.resolve(operand)),
+    map(operands, (operand) => project.resolve(operand)),
   );
 
   expect(runs).toEqual(await planEslintRuns(config, operands));
 
-  expect(runs.map((run) => run.slice(run.indexOf("--") + 1))).toEqual([
+  expect(map(runs, (run) => run.slice(indexOf(run, "--") + 1))).toEqual([
     ["src/a.ts", "src/dir/b.ts"],
     ["tests/a.test.ts"],
   ]);

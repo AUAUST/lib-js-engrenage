@@ -1,5 +1,6 @@
 import { matchesGlob } from "node:path";
 
+import { find, map, some } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
@@ -19,7 +20,7 @@ export function createRootFileLocator(
   rootFiles: Readonly<Partial<Record<string, Globs>>>,
   rolesOf: (namespace: string) => ResolvedRoles,
 ): (path: string) => LocatedEntity | undefined {
-  const owners = namespaces.map(({ name }) => {
+  const owners = map(namespaces, ({ name }) => {
     return freeze({
       globs: getOwn(rootFiles, name) ?? [],
       located: freeze({
@@ -33,8 +34,8 @@ export function createRootFileLocator(
   });
 
   return function locateRootFile(path) {
-    return owners.find(({ globs }) => {
-      return globs.some((glob) => matchesGlob(path, glob));
+    return find(owners, ({ globs }) => {
+      return some(globs, (glob) => matchesGlob(path, glob));
     })?.located;
   };
 }

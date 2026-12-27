@@ -2,6 +2,8 @@ import { basename, extname } from "node:path";
 
 import type { Rule, Scope } from "eslint";
 
+import { every, filter } from "@auaust/toolkit/array";
+
 import { indexRoleName } from "#batiment/roles/constants";
 import { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
 import { isTypeOnlyNode } from "#batiment/typescript/utils/isTypeOnlyNode.ts";
@@ -72,7 +74,7 @@ export function roleExports({ entities }: LintHost): Rule.RuleModule {
       let defaults = 0;
 
       function onlyNamed({ names, star }: KindExports): boolean {
-        return !star && [...names].every((exported) => exported === name);
+        return !star && every([...names], (exported) => exported === name);
       }
 
       function isEmpty({ names, star }: KindExports): boolean {
@@ -165,15 +167,18 @@ export function roleExports({ entities }: LintHost): Rule.RuleModule {
         "Program:exit"(program) {
           const failures = [...checkValues(), ...checkTypes()];
 
-          const matched = [
-            valueStyle === "named-match" ? values : undefined,
-            typeStyle === "named-match" ? types : undefined,
-          ].filter((kind) => kind !== undefined);
+          const matched = filter(
+            [
+              valueStyle === "named-match" ? values : undefined,
+              typeStyle === "named-match" ? types : undefined,
+            ],
+            (kind) => kind !== undefined,
+          );
 
           if (
             failures.length === 0 &&
             matched.length > 0 &&
-            matched.every((kind) => !kind.names.has(name))
+            every(matched, (kind) => !kind.names.has(name))
           ) {
             failures.push(
               matched.length === 2

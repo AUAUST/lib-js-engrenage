@@ -2,7 +2,15 @@ import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import { parsers } from "prettier/plugins/typescript";
 import { describe, expect, test } from "vitest";
 
+import {
+  every,
+  indexOf,
+  join,
+  map,
+  last as toolkitLast,
+} from "@auaust/toolkit/array";
 import { max, min } from "@auaust/toolkit/math";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { formatWithPrettierConfig } from "#tests/helpers/formatWithPrettierConfig.ts";
 import { collectStatementPairs } from "#tools/prettier/utils/collectStatementPairs.ts";
@@ -12,7 +20,7 @@ function wrapGreedily(words: readonly string[], width: number): string[] {
   const lines: string[] = [];
 
   for (const word of words) {
-    const last = lines.at(-1);
+    const last = toolkitLast(lines);
 
     if (last != null && last.length + 1 + word.length <= width) {
       lines[lines.length - 1] = `${last} ${word}`;
@@ -25,7 +33,7 @@ function wrapGreedily(words: readonly string[], width: number): string[] {
 }
 
 function getSpread(lines: readonly string[]): number {
-  const lengths = lines.slice(0, -1).map((line) => line.length);
+  const lengths = map(lines.slice(0, -1), (line) => line.length);
 
   return max(...lengths) - min(...lengths);
 }
@@ -471,32 +479,35 @@ describe("canonicalJsdoc", () => {
       " * | root | The workspace root directory, read once |",
     ];
 
-    const source = [
-      `/** ${description} */`,
-      "export function resolve(): void {}",
-      "",
-      "/**",
-      ` * ${description}`,
-      " *",
-      ...fence,
-      " *",
-      ...table,
-      " */",
-      "export function other(): void {}",
-      "",
-    ].join("\n");
+    const source = join(
+      [
+        `/** ${description} */`,
+        "export function resolve(): void {}",
+        "",
+        "/**",
+        ` * ${description}`,
+        " *",
+        ...fence,
+        " *",
+        ...table,
+        " */",
+        "export function other(): void {}",
+        "",
+      ],
+      "\n",
+    );
 
     const output = await formatWithPrettierConfig(source);
 
-    const lines = output.split("\n");
+    const lines = split(output, "\n");
 
-    const wrapped = lines
-      .slice(1, lines.indexOf(" */"))
-      .map((line) => line.slice(3));
+    const wrapped = map(lines.slice(1, indexOf(lines, " */")), (line) => {
+      return line.slice(3);
+    });
 
-    const words = description.split(" ");
+    const words = split(description, " ");
 
-    expect(wrapped.join(" ")).toBe(words.join(" "));
+    expect(join(wrapped, " ")).toBe(join(words, " "));
     expect(wrapped.length).toBeGreaterThan(2);
     expect(getSpread(wrapped)).toBeLessThan(getSpread(wrapGreedily(words, 77)));
 
@@ -504,7 +515,7 @@ describe("canonicalJsdoc", () => {
       expect(line.length).toBeLessThanOrEqual(83);
     }
 
-    expect(output).toContain([...fence, " *", ...table].join("\n"));
+    expect(output).toContain(join([...fence, " *", ...table], "\n"));
     expect(await formatWithPrettierConfig(output)).toBe(output);
   });
 
@@ -520,25 +531,26 @@ const ignored = 1;
   });
 
   test("wraps a long text body without hanging indent, the head shortening its first line", async () => {
-    const words = "some long text describing the value passed to the function, which runs well past the print width of the block".split(
+    const words = split(
+      "some long text describing the value passed to the function, which runs well past the print width of the block",
       " ",
     );
 
-    const source = `/**\n * @param   value   ${words.join(" ")}\n */\nfunction foo(value: string): void {}\n`;
+    const source = `/**\n * @param   value   ${join(words, " ")}\n */\nfunction foo(value: string): void {}\n`;
 
     const output = await formatWithPrettierConfig(source);
 
-    const lines = output
-      .split("\n")
-      .slice(1, output.split("\n").indexOf(" */"))
-      .map((line) => line.slice(3));
+    const lines = map(
+      split(output, "\n").slice(1, indexOf(split(output, "\n"), " */")),
+      (line) => line.slice(3),
+    );
 
     expect(lines.length).toBeGreaterThan(1);
     expect(lines[0]).toMatch(/^@param value - some long/);
-    expect(lines.slice(1).every((line) => !line.startsWith(" "))).toBe(true);
-    expect(lines.join(" ")).toBe(`@param value - ${words.join(" ")}`);
+    expect(every(lines.slice(1), (line) => !startsWith(line, " "))).toBe(true);
+    expect(join(lines, " ")).toBe(`@param value - ${join(words, " ")}`);
 
-    for (const line of output.split("\n")) {
+    for (const line of split(output, "\n")) {
       expect(line.length).toBeLessThanOrEqual(83);
     }
 
@@ -546,19 +558,22 @@ const ignored = 1;
   });
 
   test("collapses an inline body and keeps a code body verbatim", async () => {
-    const source = [
-      "/**",
-      " * @example",
-      ' *   parse("value");',
-      " * parse(",
-      ' *       "other");',
-      " * @see  https://example.com",
-      " */",
-      "export function parse(value: string): string {",
-      "  return value;",
-      "}",
-      "",
-    ].join("\n");
+    const source = join(
+      [
+        "/**",
+        " * @example",
+        ' *   parse("value");',
+        " * parse(",
+        ' *       "other");',
+        " * @see  https://example.com",
+        " */",
+        "export function parse(value: string): string {",
+        "  return value;",
+        "}",
+        "",
+      ],
+      "\n",
+    );
 
     expect(await formatWithPrettierConfig(source)).toBe(
       source.replace("@see  https", "@see https"),
@@ -566,32 +581,38 @@ const ignored = 1;
   });
 
   test("orders tags by their declarations, undeclared tags last", async () => {
-    const source = [
-      "/**",
-      " * @returns Sum.",
-      " * @param b - Second.",
-      " * @foo Metadata.",
-      " * @param a - First.",
-      " */",
-      "export function add(a: number, b: number): number {",
-      "  return a + b;",
-      "}",
-      "",
-    ].join("\n");
-
-    expect(await formatWithPrettierConfig(source)).toBe(
+    const source = join(
       [
         "/**",
-        " * @param b - Second.",
-        " * @param a - First.",
         " * @returns Sum.",
+        " * @param b - Second.",
         " * @foo Metadata.",
+        " * @param a - First.",
         " */",
         "export function add(a: number, b: number): number {",
         "  return a + b;",
         "}",
         "",
-      ].join("\n"),
+      ],
+      "\n",
+    );
+
+    expect(await formatWithPrettierConfig(source)).toBe(
+      join(
+        [
+          "/**",
+          " * @param b - Second.",
+          " * @param a - First.",
+          " * @returns Sum.",
+          " * @foo Metadata.",
+          " */",
+          "export function add(a: number, b: number): number {",
+          "  return a + b;",
+          "}",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
@@ -602,7 +623,8 @@ const ignored = 1;
   });
 
   test("wrapParagraph keeps inline code spans and links whole", () => {
-    const words = "See `a long inline code span` and {@link Foo bar} here.".split(
+    const words = split(
+      "See `a long inline code span` and {@link Foo bar} here.",
       " ",
     );
 
@@ -613,7 +635,8 @@ const ignored = 1;
   });
 
   test("wrapParagraph keeps Markdown links whole", () => {
-    const words = "See [MDN Reference](https://example.com) and [a b][c] now.".split(
+    const words = split(
+      "See [MDN Reference](https://example.com) and [a b][c] now.",
       " ",
     );
 
@@ -624,7 +647,8 @@ const ignored = 1;
   });
 
   test("wrapParagraph leaves no short last line", () => {
-    const words = "Active when vite is installed; owns its cache and registers Vite as a build tool.".split(
+    const words = split(
+      "Active when vite is installed; owns its cache and registers Vite as a build tool.",
       " ",
     );
 
@@ -639,7 +663,7 @@ const ignored = 1;
   });
 
   test("wrapParagraph wraps the words after a lone bracket", () => {
-    const words = "See [ and then a few more words.".split(" ");
+    const words = split("See [ and then a few more words.", " ");
 
     expect(wrapParagraph(words, 10)).toEqual([
       "See [ and",
@@ -649,15 +673,16 @@ const ignored = 1;
   });
 
   test("wrapParagraph wraps the words after a lone backtick", () => {
-    const words = "See ` and then {@link Foo bar} here and a few more words.".split(
+    const words = split(
+      "See ` and then {@link Foo bar} here and a few more words.",
       " ",
     );
 
     const lines = wrapParagraph(words, 16);
 
-    expect(lines.join(" ")).toBe(words.join(" "));
+    expect(join(lines, " ")).toBe(join(words, " "));
     expect(lines).toContain("{@link Foo bar}");
-    expect(lines.every((line) => line.length <= 19)).toBe(true);
+    expect(every(lines, (line) => line.length <= 19)).toBe(true);
   });
 });
 

@@ -1,5 +1,7 @@
-import { flatMap, includes } from "@auaust/toolkit/array";
+import { flatMap, includes, join as toolkitJoin } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { join, map } from "@auaust/toolkit/iterable";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   anchorGlobs,
@@ -14,7 +16,7 @@ function addAttribute(
   attribute: string,
 ): void {
   for (const glob of flatMap(globs, anchorGlobs)) {
-    if (glob.startsWith("!")) {
+    if (startsWith(glob, "!")) {
       throw new Error(`${glob}: .gitattributes patterns cannot negate`);
     }
 
@@ -43,7 +45,7 @@ export const fillAttributesBlock: DirectiveFill = async ({ args, config }) => {
   const [
     files,
     resources,
-  ] = await Promise.all([config.resolve("files"), config.resolve("resources")]);
+  ] = await awaitAll([config.resolve("files"), config.resolve("resources")]);
 
   const attributes = new Map<Glob, string[]>();
 
@@ -67,7 +69,7 @@ export const fillAttributesBlock: DirectiveFill = async ({ args, config }) => {
 
   return join(
     map(attributes, ([glob, values]) => {
-      return `${glob} ${values.join(" ")}`;
+      return `${glob} ${toolkitJoin(values, " ")}`;
     }),
     "\n",
   );

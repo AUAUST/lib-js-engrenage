@@ -1,3 +1,4 @@
+import { filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 import type { OptionPath } from "@auaust/nexus/options";
 
@@ -13,7 +14,7 @@ export function listDeclaredOptionPaths({
 }): OptionPath[] {
   const nodes = [...entries(declared.namespaces), ...entries(declared.domains)];
 
-  return nodes.flatMap(([path, node]) => {
+  return flatMap(nodes, ([path, node]) => {
     const option = getOwn(optionPaths, path);
 
     if (option === undefined) {
@@ -22,11 +23,14 @@ export function listDeclaredOptionPaths({
 
     const { contributed, ...own } = node;
 
-    const fields = entries({ ...own, ...contributed })
-      .filter(([, value]) => value !== undefined)
-      .map(([field]): OptionPath => {
+    const fields = map(
+      filter(entries({ ...own, ...contributed }), ([, value]) => {
+        return value !== undefined;
+      }),
+      ([field]): OptionPath => {
         return [...option, field];
-      });
+      },
+    );
 
     return [option, ...fields];
   });

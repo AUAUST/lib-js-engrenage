@@ -1,4 +1,6 @@
+import { filter, join, last } from "@auaust/toolkit/array";
 import { hasOwn, keys } from "@auaust/toolkit/object";
+import { split, trim, trimStart } from "@auaust/toolkit/string";
 
 import {
   changeVerbs,
@@ -21,18 +23,18 @@ interface Block {
 const outsideFormat = "Text outside the changeset format, which holds only `- <Verb>[!] <change>` lines, each with an optional indented `Migrate:` note";
 
 function isNested(line: string) {
-  return line.trimStart() !== line;
+  return trimStart(line) !== line;
 }
 
 function listBlocks(lines: readonly string[]): Block[] {
   const blocks: Block[] = [];
 
   for (const [index, line] of lines.entries()) {
-    if (line.trim() === "") {
+    if (trim(line) === "") {
       continue;
     }
 
-    const current = blocks.at(-1);
+    const current = last(blocks);
 
     if (current == null || !isNested(line)) {
       blocks.push({
@@ -53,10 +55,9 @@ function listBlocks(lines: readonly string[]): Block[] {
 }
 
 function countWords({ text, steps }: MigrationNote) {
-  return [text, ...steps]
-    .join(" ")
-    .split(/\s+/u)
-    .filter((word) => word !== "").length;
+  return filter(split(join([text, ...steps], " "), /\s+/u), (word) => {
+    return word !== "";
+  }).length;
 }
 
 function readChange(source: string, firstLine: number): ChangeLine | undefined {
@@ -104,7 +105,7 @@ function checkBlock(
   let change: ChangeLine | undefined;
 
   try {
-    change = readChange(lines.slice(start, end).join("\n"), line);
+    change = readChange(join(lines.slice(start, end), "\n"), line);
   } catch (error) {
     if (error instanceof ChangelogFormatError) {
       return { problems: [error] };
@@ -122,7 +123,7 @@ function checkBlock(
   if (!hasOwn(changeVerbs, change.verb)) {
     problems.push(
       new ChangelogFormatError(
-        `\`${change.verb}\` is no changelog verb: ${keys(changeVerbs).join(", ")}`,
+        `\`${change.verb}\` is no changelog verb: ${join(keys(changeVerbs), ", ")}`,
         line,
       ),
     );
@@ -158,7 +159,7 @@ export function checkChangesetSummary(
   summary: string,
   firstLine: number,
 ): CheckedSummary {
-  const lines = summary.split(/\r?\n/u);
+  const lines = split(summary, /\r?\n/u);
   const changes: ChangeLine[] = [];
   const problems: ChangelogFormatError[] = [];
 

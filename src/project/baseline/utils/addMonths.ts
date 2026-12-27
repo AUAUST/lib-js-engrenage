@@ -1,4 +1,6 @@
 import { floor } from "@auaust/toolkit/math";
+import { toNumber } from "@auaust/toolkit/number";
+import { padStart, split } from "@auaust/toolkit/string";
 
 import { monthsPerYear } from "#project/baseline/constants";
 
@@ -8,13 +10,13 @@ import { monthsPerYear } from "#project/baseline/constants";
  * the day even when the new month lacks it.
  */
 export function addMonths(date: string, months: number): string {
-  const [year = 0, month = 1, day = ""] = date.split("-");
+  const [year = 0, month = 1, day = ""] = split(date, "-");
 
-  const index = Number(year) * monthsPerYear + Number(month) - 1 + months;
+  const index = toNumber(year) * monthsPerYear + toNumber(month) - 1 + months;
 
-  const newYear = String(floor(index / monthsPerYear)).padStart(4, "0");
+  const newYear = padStart(String(floor(index / monthsPerYear)), 4, "0");
 
-  const newMonth = String((index % monthsPerYear) + 1).padStart(2, "0");
+  const newMonth = padStart(String((index % monthsPerYear) + 1), 2, "0");
 
   return `${newYear}-${newMonth}-${day}`;
 }

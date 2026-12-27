@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/string";
+
 import type { File, Glob } from "#types";
 
 const globCharacters = "*?[]{}()!+@\\";
@@ -15,7 +17,7 @@ export function escapeGlob(path: File): Glob {
   for (const character of path) {
     if (character === "\\") {
       glob += escapedBackslash;
-    } else if (globCharacters.includes(character)) {
+    } else if (includes(globCharacters, character)) {
       glob += `[${character}]`;
     } else {
       glob += character;

@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import {
   formatChangeLine,
   type ChangelogRelease,
@@ -17,10 +19,13 @@ export function renderMigrationNotes(
     return `${name} holds no migration notes from ${from} to ${to}.`;
   }
 
-  return [
-    `Migration notes of ${name} from ${from} to ${to}:`,
-    ...releases.map(({ version, changes }) => {
-      return [`## ${version}`, ...changes.map(formatChangeLine)].join("\n");
-    }),
-  ].join("\n\n");
+  return join(
+    [
+      `Migration notes of ${name} from ${from} to ${to}:`,
+      ...map(releases, ({ version, changes }) => {
+        return join([`## ${version}`, ...map(changes, formatChangeLine)], "\n");
+      }),
+    ],
+    "\n\n",
+  );
 }

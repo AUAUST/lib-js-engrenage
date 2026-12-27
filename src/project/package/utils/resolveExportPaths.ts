@@ -1,4 +1,5 @@
 import { entries } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import type { Paths } from "#project/tsconfig";
 import type { File, PackageName } from "#types";
@@ -16,7 +17,7 @@ export function resolveExportPaths(
   const paths: Paths = {};
 
   for (const [subpath, target] of entries(exposed)) {
-    if (subpath !== "." && !subpath.startsWith("./")) {
+    if (subpath !== "." && !startsWith(subpath, "./")) {
       throw new Error(
         `Invalid src.exports subpath '${subpath}': it must be '.' or start with './'`,
       );

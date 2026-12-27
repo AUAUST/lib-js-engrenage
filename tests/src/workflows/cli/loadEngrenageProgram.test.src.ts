@@ -5,6 +5,10 @@ import { promisify } from "node:util";
 import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { last } from "@auaust/toolkit/array";
+import { assign } from "@auaust/toolkit/object";
+import { split, trim } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -69,7 +73,7 @@ function createStaleProject(barrel: string, files: Record<string, string>) {
       ...properties
     } = parse(loadFailureSchema, JSON.parse(output));
 
-    return Object.assign(
+    return assign(
       name === "SyntaxError" ? new SyntaxError() : new Error(),
       properties,
     );
@@ -198,7 +202,7 @@ async function runInstalled(
   );
 
   return {
-    printed: stdout.trim().split("\n").at(-1),
+    printed: last(split(trim(stdout), "\n")),
     stderr,
     code,
     checkout,

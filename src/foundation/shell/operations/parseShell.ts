@@ -21,8 +21,10 @@ import type {
   ShSyntaxError,
 } from "sh-syntax/sync";
 
-import { isArray } from "@auaust/toolkit";
-import { once } from "@auaust/toolkit/function";
+import { isArray, once } from "@auaust/toolkit";
+import { flatMap, map, some } from "@auaust/toolkit/array";
+import { values as toolkitValues } from "@auaust/toolkit/object";
+import { includes, startsWith, trim } from "@auaust/toolkit/string";
 
 import { hasBraceExpansion } from "#foundation/shell/utils/hasBraceExpansion.ts";
 import { hasTilde } from "#foundation/shell/utils/hasTilde.ts";
@@ -59,8 +61,8 @@ const loadParser = once(requireParser);
 
 function isQuotedDelimiter(delimiter: Word | null) {
   return (
-    delimiter?.parts.some((part) => {
-      return part.type !== "Lit" || part.value.includes("\\");
+    some(delimiter?.parts, (part) => {
+      return part.type !== "Lit" || includes(part.value, "\\");
     }) ?? false
   );
 }
@@ -79,7 +81,7 @@ function isPattern(parts: readonly WordPart[]) {
     return false;
   }
 
-  return parts.some(hasGlob);
+  return some(parts, hasGlob);
 }
 
 function isCommandPath(parts: readonly WordPart[]) {
@@ -87,7 +89,7 @@ function isCommandPath(parts: readonly WordPart[]) {
 
   return (
     first?.type === "Lit" &&
-    first.value.startsWith("=") &&
+    startsWith(first.value, "=") &&
     (first.value.length > 1 || others.length > 0)
   );
 }
@@ -167,7 +169,7 @@ function createReader(
       return void readStatements(value.stmts, sink, []);
     }
 
-    for (const child of Object.values(value)) {
+    for (const child of toolkitValues(value)) {
       walk(child, sink);
     }
   }
@@ -234,11 +236,11 @@ function createReader(
   }
 
   function readRedirects(statement: Stmt, sink: ShellCommand[]) {
-    return statement.redirs.map((redirect): ShellRedirect => {
+    return map(statement.redirs, (redirect): ShellRedirect => {
       const target = redirect.word;
 
       return {
-        operator: slice(redirect.start, target?.start ?? redirect.end).trim(),
+        operator: trim(slice(redirect.start, target?.start ?? redirect.end)),
         target: target == null
           ? { kind: "literal", text: "" }
           : readWord(target, sink),
@@ -257,7 +259,7 @@ function createReader(
       ? command.assigns
       : [...command.assigns, ...command.args];
 
-    return assigns.flatMap((assign): ShellAssignment[] => {
+    return flatMap(assigns, (assign): ShellAssignment[] => {
       if (assign.name == null) {
         walk(assign, sink);
 
@@ -295,7 +297,7 @@ function createReader(
     const assignments = readAssignments(command, nested);
 
     const words = command.type === "CallExpr"
-      ? command.args.map((word) => readArgument(word, nested))
+      ? map(command.args, (word) => readArgument(word, nested))
       : command.variant == null
         ? []
         : [{ kind: "literal", text: command.variant.value } as const];

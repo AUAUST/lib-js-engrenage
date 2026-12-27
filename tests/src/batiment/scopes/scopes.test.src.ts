@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { find, map, sort } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { discoverWorkspaces } from "#batiment/context/operations/discoverWorkspaces.ts";
@@ -59,7 +60,7 @@ async function resolveGrants(files: Record<string, string>) {
 function summarize(
   diagnostics: readonly { readonly code: string; readonly path?: string }[],
 ) {
-  return diagnostics.map(({ code, path }) => {
+  return map(diagnostics, ({ code, path }) => {
     return { code, path };
   });
 }
@@ -108,7 +109,7 @@ describe("createScopeTree", () => {
     });
 
     expect(
-      diagnostics.map(({ code, path }) => {
+      map(diagnostics, ({ code, path }) => {
         return { code, path };
       }),
     ).toEqual([
@@ -116,7 +117,7 @@ describe("createScopeTree", () => {
       { code: "nested-workspace", path: "extensions/a/b" },
     ]);
 
-    expect(keys(scopes).sort()).toEqual([".", "extensions/a", "src/theme"]);
+    expect(sort(keys(scopes))).toEqual([".", "extensions/a", "src/theme"]);
 
     expect(scopes["."]?.namespaces).toEqual([
       {
@@ -202,7 +203,7 @@ describe("scopes", () => {
       { code: "missing-workspace", path: "extensions/b" },
     ]);
 
-    expect(keys(scopes).sort()).toEqual([".", "tools/c"]);
+    expect(sort(keys(scopes))).toEqual([".", "tools/c"]);
   });
 
   test("reports an unmatched metafile under extra report, leaving it no scope", async () => {
@@ -232,7 +233,7 @@ describe("scopes", () => {
       },
     ]);
 
-    expect(keys(scopes).sort()).toEqual([".", "extensions/a"]);
+    expect(sort(keys(scopes))).toEqual([".", "extensions/a"]);
   });
 
   test("places a workspace's top-level namespace from the registration it inherits, without a `.namespace.json`", async () => {
@@ -267,7 +268,7 @@ describe("scopes", () => {
     ]);
 
     expect(
-      scopes.theme?.namespaces.map(({ name, kind }) => [name, kind.name]),
+      map(scopes.theme?.namespaces, ({ name, kind }) => [name, kind.name]),
     ).toEqual([["src", "src"]]);
   });
 
@@ -301,7 +302,7 @@ describe("scopes", () => {
     ]);
 
     expect(
-      scopes["."]?.namespaces.find(({ name }) => name === "data")?.kind.name,
+      find(scopes["."]?.namespaces, ({ name }) => name === "data")?.kind.name,
     ).toBe("static");
   });
 
@@ -314,7 +315,7 @@ describe("scopes", () => {
 
     const namespaces = scopes["."]?.namespaces ?? [];
 
-    expect(namespaces.find(({ name }) => name === "data")?.purpose).toBe(
+    expect(find(namespaces, ({ name }) => name === "data")?.purpose).toBe(
       "Shipped files.",
     );
 

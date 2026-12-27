@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { join, some } from "@auaust/toolkit/array";
+import { endsWith, includes, split } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -11,14 +14,17 @@ describe("attributes directive", () => {
       createTemporaryProject({
         "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };\n',
         "package.json": '{ "type": "module" }',
-        ".gitattributes": [
-          "# @attributes",
-          "stale merge=union",
-          "# @end",
-          "",
-          "*.png binary",
-          "",
-        ].join("\n"),
+        ".gitattributes": join(
+          [
+            "# @attributes",
+            "stale merge=union",
+            "# @end",
+            "",
+            "*.png binary",
+            "",
+          ],
+          "\n",
+        ),
       }),
     );
 
@@ -30,14 +36,14 @@ describe("attributes directive", () => {
 
     const content = project.read(".gitattributes");
 
-    const lines = content.split("\n");
+    const lines = split(content, "\n");
 
     expect(lines).toContain("/pnpm-lock.yaml linguist-generated -diff");
     expect(lines).toContain("/.ai/friction.yml merge=union");
     expect(lines).toContain("/.ai/backlog/*.yml merge=union");
     expect(lines).not.toContain("stale merge=union");
 
-    expect(content.endsWith("# @end\n\n*.png binary\n")).toBe(true);
+    expect(endsWith(content, "# @end\n\n*.png binary\n")).toBe(true);
   });
 
   test("expands a brace glob into one line per alternative", async () => {
@@ -53,11 +59,11 @@ describe("attributes directive", () => {
 
     await config.context.filesystem.flush();
 
-    const lines = project.read(".gitattributes").split("\n");
+    const lines = split(project.read(".gitattributes"), "\n");
 
     expect(lines).toContain("/src/types/a.ts linguist-generated");
     expect(lines).toContain("/src/types/bc.ts linguist-generated");
     expect(lines).toContain("/src/types/bd.ts linguist-generated");
-    expect(lines.some((line) => line.includes("{"))).toBe(false);
+    expect(some(lines, (line) => includes(line, "{"))).toBe(false);
   });
 });

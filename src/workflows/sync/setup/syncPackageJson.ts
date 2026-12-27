@@ -1,9 +1,19 @@
 import { posix } from "node:path";
 
-import { assemble, toArray } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  flatMap,
+  join,
+  map,
+  some,
+  toArray,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { noRoles } from "#batiment/roles/constants";
 import { rootScope } from "#batiment/scopes/constants";
@@ -43,12 +53,12 @@ function toNodeMajor(runtime: Runtime): number {
 async function createEnginesFields(
   config: LoadedConfig,
 ): Promise<PackageField[]> {
-  const [names, execution] = await Promise.all([
+  const [names, execution] = await awaitAll([
     listNamespaceEnvironments(config, (kind) => kind.code === "published"),
     config.resolve("environments.execution"),
   ]);
 
-  const majors = names.flatMap((name) => {
+  const majors = flatMap(names, (name) => {
     const runtime = getOwn(execution, name)?.runtime;
 
     return runtime === undefined ? [] : toNodeMajor(runtime);
@@ -72,7 +82,8 @@ function createBinFields(
   executables: Readonly<Record<string, BinExecutable>>,
   outDir: string,
 ): PackageField[] {
-  return entries(executables).flatMap(
+  return flatMap(
+    entries(executables),
     ([command, executable]): PackageField[] => {
       return [
         {
@@ -104,11 +115,12 @@ function createSelfLinkFields(
 
   if (name === undefined) {
     throw new Error(
-      `The bin commands ${commands
-        .map((command) => {
+      `The bin commands ${join(
+        map(commands, (command) => {
           return `'${command}'`;
-        })
-        .join(", ")} need a package name for the package to link itself`,
+        }),
+        ", ",
+      )} need a package name for the package to link itself`,
     );
   }
 
@@ -141,7 +153,7 @@ async function createPublishedFields(
     return [];
   }
 
-  const [data, source, bin, roles, filesystem] = await Promise.all([
+  const [data, source, bin, roles, filesystem] = await awaitAll([
     resolve("data"),
     resolve("src"),
     resolve("bin"),
@@ -151,7 +163,7 @@ async function createPublishedFields(
 
   const shipped = await findDirectories(
     filesystem,
-    toArray(concat(data.dirs, sourcemap ? source.dirs : [])),
+    assemble(data.dirs, sourcemap ? source.dirs : []),
   );
 
   const included = toArray(
@@ -160,13 +172,14 @@ async function createPublishedFields(
 
   const targets = await listTsconfigTargets(config);
 
-  const unshipped = targets
-    .filter(({ key, file }) => {
+  const unshipped = map(
+    filter(targets, ({ key, file }) => {
       return (
-        key !== "base" && included.some((dir) => file.startsWith(`${dir}/`))
+        key !== "base" && some(included, (dir) => startsWith(file, `${dir}/`))
       );
-    })
-    .map(({ file }) => `!${file}`);
+    }),
+    ({ file }) => `!${file}`,
+  );
 
   const files = [...included, ...unshipped];
 
@@ -189,7 +202,7 @@ async function createFields(
 ): Promise<PackageField[]> {
   const { resolve } = config;
 
-  const [{ node }, name, visibility] = await Promise.all([
+  const [{ node }, name, visibility] = await awaitAll([
     resolve("runtime"),
     resolve("name"),
     resolve("visibility"),
@@ -228,7 +241,7 @@ export async function syncPackageJson(config: LoadedConfig) {
 
   const root = context.root;
 
-  const [traits, name, bin] = await Promise.all([
+  const [traits, name, bin] = await awaitAll([
     config.resolve("traits"),
     config.resolve("name"),
     config.resolve("bin"),
@@ -251,7 +264,11 @@ export async function syncPackageJson(config: LoadedConfig) {
         }
 
         if (!traits.published) {
-          const written = new Set(fields.map(({ location: [field] }) => field));
+          const written = new Set(
+            map(fields, ({ location: [field] }) => {
+              return field;
+            }),
+          );
 
           for (const field of privateFields) {
             if (

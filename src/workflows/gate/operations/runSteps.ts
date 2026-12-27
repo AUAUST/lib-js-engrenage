@@ -1,5 +1,6 @@
 import { iterable } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { describeThrown } from "#foundation/thrown";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
@@ -100,7 +101,7 @@ async function runConcurrently(
   changes: GateChanges,
 ): Promise<StepsOutcome> {
   const { result: outcomes, duration } = await measureGateTask([group], () => {
-    return Promise.all(
+    return awaitAll(
       iterable.map(steps, (step) => {
         return runStep(group, step, changes);
       }),

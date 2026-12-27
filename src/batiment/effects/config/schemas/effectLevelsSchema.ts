@@ -1,6 +1,7 @@
 import { array, check, pipe } from "valibot";
 
 import { isString } from "@auaust/toolkit";
+import { every, indexOf, join, map } from "@auaust/toolkit/array";
 
 import { effectLevelSchema } from "#batiment/effects/config/schemas/effectLevelSchema.ts";
 import { defaultEffectLevels } from "#batiment/effects/constants";
@@ -11,24 +12,24 @@ function nameOf(level: EffectLevel): string {
 }
 
 function keepsDefaultLevels(levels: EffectLevel[]): boolean {
-  const names = levels.map(nameOf);
+  const names = map(levels, nameOf);
 
-  const positions = defaultEffectLevels.map((level) => names.indexOf(level));
+  const positions = map(defaultEffectLevels, (level) => indexOf(names, level));
 
-  return positions.every((position, index) => {
+  return every(positions, (position, index) => {
     return position > (positions[index - 1] ?? -1);
   });
 }
 
 function namesLevelsOnce(levels: EffectLevel[]): boolean {
-  return new Set(levels.map(nameOf)).size === levels.length;
+  return new Set(map(levels, nameOf)).size === levels.length;
 }
 
 export const effectLevelsSchema = pipe(
   array(effectLevelSchema),
   check(
     keepsDefaultLevels,
-    `The effect levels must contain ${defaultEffectLevels.join(", ")} in that order`,
+    `The effect levels must contain ${join(defaultEffectLevels, ", ")} in that order`,
   ),
   check(namesLevelsOnce, "The effect levels must name each level once"),
 );

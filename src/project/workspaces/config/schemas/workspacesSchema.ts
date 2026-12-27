@@ -3,6 +3,7 @@ import { picklist, string } from "valibot";
 
 import { declare, declareObject, declareRecord } from "@auaust/nexus/options";
 import { entries } from "@auaust/toolkit/object";
+import { includes } from "@auaust/toolkit/string";
 
 import { workspaceSchema } from "#project/workspaces/config/schemas/workspaceSchema.ts";
 import { directoryPlaceholder } from "#project/workspaces/constants";
@@ -22,7 +23,7 @@ export const workspacesSchema = declareObject(
         for (const [glob, { name }] of entries(globs)) {
           if (
             new Minimatch(glob).hasMagic() &&
-            !name.includes(directoryPlaceholder)
+            !includes(name, directoryPlaceholder)
           ) {
             throw new Error(
               `${path}.${glob}.name must contain ${directoryPlaceholder}, so every workspace its wildcard matches gets its own package name`,

@@ -1,3 +1,4 @@
+import { find, join, map } from "@auaust/toolkit/array";
 import type { EntryOf, SlotOf } from "@auaust/nexus/extensions";
 
 import type { ConfigResolver, Extension } from "#project/config/types";
@@ -31,7 +32,7 @@ export async function selectEntry<Slot extends SlotOf<Extension>>(
 
   const active = await registry.contributions(slot, config);
 
-  const match = active.find(({ entry }) => {
+  const match = find(active, ({ entry }) => {
     return preferred !== undefined && entry.name === preferred;
   });
 
@@ -46,12 +47,12 @@ export async function selectEntry<Slot extends SlotOf<Extension>>(
   }
 
   if (others.length > 0) {
-    const names = active.map(({ extension, entry }) => {
+    const names = map(active, ({ extension, entry }) => {
       return `"${entry.name ?? ""}" from ${extension.name}`;
     });
 
     throw new Error(
-      `Config key "${key}" is unset, but slot "${slot}" has several active entries: ${names.join(", ")}; set it to one of them or false`,
+      `Config key "${key}" is unset, but slot "${slot}" has several active entries: ${join(names, ", ")}; set it to one of them or false`,
     );
   }
 

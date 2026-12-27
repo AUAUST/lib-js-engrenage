@@ -1,5 +1,7 @@
-import { iterable } from "@auaust/toolkit";
-import { toArray } from "@auaust/toolkit/array";
+import { iterable, toArray } from "@auaust/toolkit";
+import { filter, join } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { split } from "@auaust/toolkit/string";
 
 import { runGit, type ChangeMode } from "#tools/git";
 import type { Directory } from "#types";
@@ -29,7 +31,7 @@ export async function checkVerifiedTree(
     return;
   }
 
-  const outputs = await Promise.all(
+  const outputs = await awaitAll(
     iterable.map(changed, ([before, after]) => {
       return runGit(root, ["diff-tree", "-r", "--name-only", before, after]);
     }),
@@ -37,15 +39,12 @@ export async function checkVerifiedTree(
 
   const paths = toArray(
     iterable.unique(
-      outputs
-        .join("\n")
-        .split("\n")
-        .filter((path) => path !== ""),
+      filter(split(join(outputs, "\n"), "\n"), (path) => path !== ""),
     ),
   );
 
   return {
     step: "verification",
-    output: `Files changed while the gate verified them; run it again:\n${paths.join("\n")}`,
+    output: `Files changed while the gate verified them; run it again:\n${join(paths, "\n")}`,
   };
 }

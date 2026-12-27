@@ -1,6 +1,9 @@
 import type { TSESTree } from "@typescript-eslint/types";
 import type { SourceCode } from "eslint";
 
+import { some } from "@auaust/toolkit/array";
+import { trim } from "@auaust/toolkit/string";
+
 import { splitDocTag, type TagDeclaration } from "#project/docs";
 import { findJsdocBlock } from "#tools/eslint/defaults/utils/findJsdocBlock.ts";
 import { readJsdocBlock } from "#tools/eslint/defaults/utils/readJsdocBlock.ts";
@@ -23,8 +26,8 @@ export function hasDocBody(
   const { description, tags } = readJsdocBlock(sourceCode, comment);
 
   return (
-    description.trim() !== "" ||
-    tags.some(({ name, text }) => {
+    trim(description) !== "" ||
+    some(tags, ({ name, text }) => {
       const declaration = declarations.get(name);
 
       if (declaration?.body !== "text" || declaration.output === "internal") {

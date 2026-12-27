@@ -1,3 +1,6 @@
+import { join } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
 import { planBarrelBlock } from "#tools/typescript/operations/planBarrelBlock.ts";
 import type { DirectiveFill } from "#project/config";
@@ -18,16 +21,16 @@ export const fillBarrelBlock: DirectiveFill = async ({
 
   if (role === undefined || args.length > 1) {
     throw new Error(
-      `Expected a single role in the barrel marker of ${file}, got "${args.join(" ")}"`,
+      `Expected a single role in the barrel marker of ${file}, got "${join(args, " ")}"`,
     );
   }
 
-  const [plan, render] = await Promise.all([
+  const [plan, render] = await awaitAll([
     planBarrelBlock(config, file, role),
     createBarrelRenderer(config),
   ]);
 
   const { lines } = await render(plan, new Map());
 
-  return lines.join("\n");
+  return join(lines, "\n");
 };

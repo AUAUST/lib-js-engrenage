@@ -1,4 +1,5 @@
 import { every, filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import type { LoadedConfig } from "#project/config";
 import type { IntegrationEntry } from "#tools/vscode/ports";
@@ -10,7 +11,7 @@ import type { IntegrationEntry } from "#tools/vscode/ports";
 export async function listIntegrations(
   config: LoadedConfig,
 ): Promise<IntegrationEntry[]> {
-  const [contributions, { hasDependency }] = await Promise.all([
+  const [contributions, { hasDependency }] = await awaitAll([
     config.context.registry.contributions("vscode.integrations", config),
     config.resolve("dependencies"),
   ]);

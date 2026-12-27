@@ -1,3 +1,5 @@
+import { filter } from "@auaust/toolkit/array";
+
 import { listUnstagedFiles } from "#tools/git/operations/listUnstagedFiles.ts";
 import type { Directory, Files } from "#types";
 
@@ -12,5 +14,5 @@ export async function listPartiallyStagedFiles(
 ): Promise<Files> {
   const modified = new Set(await listUnstagedFiles(root));
 
-  return files.filter((file) => modified.has(file));
+  return filter(files, (file) => modified.has(file));
 }

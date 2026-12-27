@@ -2,6 +2,9 @@ import valid from "semver/functions/valid.js";
 import { looseObject, optional, record, string } from "valibot";
 import { parseAllDocuments } from "yaml";
 
+import { find, flatMap, map } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { validate } from "#foundation/options";
 import type { File } from "#types";
 
@@ -27,13 +30,13 @@ const rootImporter = ".";
 function parseLockfile(content: string, file: File): unknown[] {
   const documents = parseAllDocuments(content);
 
-  const [error] = documents.flatMap(({ errors }) => errors);
+  const [error] = flatMap(documents, ({ errors }) => errors);
 
   if (error != null) {
     throw new Error(`Cannot read ${file}`, { cause: error });
   }
 
-  return documents.map((document) => document.toJS());
+  return map(documents, (document) => document.toJS());
 }
 
 function findInDocument(
@@ -66,11 +69,14 @@ export function findLockedVersion(
   name: string,
   file: File,
 ): string | undefined {
-  const locked = parseLockfile(content, file)
-    .map((document) => findInDocument(document, name, file))
-    .find((version) => version != null);
+  const locked = find(
+    map(parseLockfile(content, file), (document) => {
+      return findInDocument(document, name, file);
+    }),
+    (version) => version != null,
+  );
 
-  const [version] = locked?.split("(", 1) ?? [];
+  const [version] = split(locked, "(", 1) ?? [];
 
   return version == null ? undefined : (valid(version) ?? undefined);
 }

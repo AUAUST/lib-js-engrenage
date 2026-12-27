@@ -1,4 +1,5 @@
-import { assemble, map, sort } from "@auaust/toolkit/array";
+import { assemble, filter, join, map, sort } from "@auaust/toolkit/array";
+import { raw, startsWith } from "@auaust/toolkit/string";
 
 import type { TypeSource } from "#scripts/codegen/types";
 import type { Directory } from "#types";
@@ -14,7 +15,7 @@ export function findConfigTypeImports(
   const specifiers = new Map<string, string[]>();
 
   for (const [used, source] of sources) {
-    if (used === name || !new RegExp(String.raw`\b${used}\b`).test(code)) {
+    if (used === name || !new RegExp(raw`\b${used}\b`).test(code)) {
       continue;
     }
 
@@ -29,12 +30,12 @@ export function findConfigTypeImports(
   }
 
   const lines = (internal: boolean) => {
-    const listed = [...specifiers.keys()].filter((specifier) => {
-      return specifier.startsWith("#") === internal;
+    const listed = filter([...specifiers.keys()], (specifier) => {
+      return startsWith(specifier, "#") === internal;
     });
 
     return map(sort(listed), (specifier) => {
-      return `import type { ${sort(specifiers.get(specifier) ?? []).join(", ")} } from "${specifier}";`;
+      return `import type { ${join(sort(specifiers.get(specifier) ?? []), ", ")} } from "${specifier}";`;
     });
   };
 

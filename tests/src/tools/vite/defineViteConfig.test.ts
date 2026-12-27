@@ -7,6 +7,7 @@ import {
   createVitestLayer,
   defineVitestConfig,
 } from "@auaust/engrenage/vitest";
+import { join as toolkitJoin } from "@auaust/toolkit/array";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -161,22 +162,25 @@ describe("defineViteConfig", () => {
     const project = createTemporaryProject({
       "package.json": JSON.stringify({ name: "root", type: "module" }),
       "pnpm-workspace.yaml": "packages:\n  - app\n",
-      "engrenage.config.ts": [
-        "export default {",
-        "  define: { values: { __ROOT__: true } },",
-        "  workspaces: {",
-        "    globs: {",
-        "      app: {",
-        '        name: "app",',
-        "        define: {",
-        "          values: ({ packageJson }) => ({ __APP__: packageJson.name }),",
-        "        },",
-        "      },",
-        "    },",
-        "  },",
-        "};",
-        "",
-      ].join("\n"),
+      "engrenage.config.ts": toolkitJoin(
+        [
+          "export default {",
+          "  define: { values: { __ROOT__: true } },",
+          "  workspaces: {",
+          "    globs: {",
+          "      app: {",
+          '        name: "app",',
+          "        define: {",
+          "          values: ({ packageJson }) => ({ __APP__: packageJson.name }),",
+          "        },",
+          "      },",
+          "    },",
+          "  },",
+          "};",
+          "",
+        ],
+        "\n",
+      ),
       "app/.workspace.json": "{}",
       "app/package.json": JSON.stringify({ name: "app", type: "module" }),
     });

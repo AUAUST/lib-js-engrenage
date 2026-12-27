@@ -1,3 +1,6 @@
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { workflowsDirectory } from "#tools/github/constants";
 import { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";
@@ -31,11 +34,11 @@ async function findMissingWorkflows(
 
   const workflows = await renderWorkflowSet(context, name);
 
-  const exist = await Promise.all(
-    workflows.map(({ file }) => filesystem.exists(file)),
+  const exist = await awaitAll(
+    map(workflows, ({ file }) => filesystem.exists(file)),
   );
 
-  return workflows.filter((_, index) => !exist[index]);
+  return filter(workflows, (_, index) => !exist[index]);
 }
 
 export function createWorkflowsStep(): Step {

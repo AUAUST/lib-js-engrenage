@@ -1,4 +1,5 @@
-import { flatMap, isNonEmptyArray } from "@auaust/toolkit/array";
+import { flatMap, isNonEmptyArray, join } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import type { Extension } from "#project/config/types";
 
@@ -23,7 +24,7 @@ export async function checkCompatibility(
     return;
   }
 
-  const [{ default: satisfies }, { default: validRange }] = await Promise.all([
+  const [{ default: satisfies }, { default: validRange }] = await awaitAll([
     import("semver/functions/satisfies.js"),
     import("semver/ranges/valid.js"),
   ]);
@@ -43,6 +44,6 @@ export async function checkCompatibility(
   });
 
   if (isNonEmptyArray(findings)) {
-    throw new Error(`Incompatible extensions:\n${findings.join("\n")}`);
+    throw new Error(`Incompatible extensions:\n${join(findings, "\n")}`);
   }
 }

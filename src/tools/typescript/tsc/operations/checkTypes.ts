@@ -1,3 +1,6 @@
+import { filter, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { packages } from "#constants";
 import { runGateBinary, type GateResult } from "#project/gate";
 import { resolveTscArguments } from "#tools/typescript/operations/resolveTscArguments.ts";
@@ -8,8 +11,8 @@ import type { LoadedConfig } from "#project/config";
 export async function checkTypes(config: LoadedConfig): Promise<GateResult> {
   const { runs, skipped, skippedTests } = await resolveTscArguments(config, []);
 
-  const results = await Promise.all(
-    runs.map((args) => {
+  const results = await awaitAll(
+    map(runs, (args) => {
       return runGateBinary(
         config.context.root,
         packages.typescript,
@@ -19,16 +22,19 @@ export async function checkTypes(config: LoadedConfig): Promise<GateResult> {
     }),
   );
 
-  const failed = results.filter(({ ok }) => !ok);
+  const failed = filter(results, ({ ok }) => !ok);
 
-  const warnings = [
-    describeUncheckedTests(skippedTests),
-    describeUncheckedInstances(skipped),
-  ].filter((warning) => warning !== undefined);
+  const warnings = filter(
+    [describeUncheckedTests(skippedTests), describeUncheckedInstances(skipped)],
+    (warning) => warning !== undefined,
+  );
 
   return {
     ok: failed.length === 0,
-    output: failed.map(({ output }) => output).join("\n"),
-    ...(warnings.length === 0 ? {} : { warnings: warnings.join("\n") }),
+    output: join(
+      map(failed, ({ output }) => output),
+      "\n",
+    ),
+    ...(warnings.length === 0 ? {} : { warnings: join(warnings, "\n") }),
   };
 }

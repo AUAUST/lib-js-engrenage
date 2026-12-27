@@ -1,3 +1,4 @@
+import { filter, join, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { formatMarkdownTable } from "#foundation/markdown";
@@ -23,23 +24,24 @@ const stages = {
 export function renderChangesetConventions(): string {
   const verbs = formatMarkdownTable(
     ["Verb", "Change"],
-    entries(changeVerbs).map(([verb, meaning]) => {
+    map(entries(changeVerbs), ([verb, meaning]) => {
       return [`\`${verb}\``, meaning];
     }),
   );
 
   const bumps = formatMarkdownTable(
     ["Bump", "Applies to"],
-    entries(bumpLevels).map(([level, uses]) => {
-      const breaking = entries(breakingBumps)
-        .filter(([, bump]) => {
+    map(entries(bumpLevels), ([level, uses]) => {
+      const breaking = map(
+        filter(entries(breakingBumps), ([, bump]) => {
           return bump === level;
-        })
-        .map(([stage]) => {
+        }),
+        ([stage]) => {
           return `${stages[stage]}, each breaking change`;
-        });
+        },
+      );
 
-      return [`\`${level}\``, [...breaking, ...uses].join(". ")];
+      return [`\`${level}\``, join([...breaking, ...uses], ". ")];
     }),
   );
 
@@ -47,5 +49,5 @@ export function renderChangesetConventions(): string {
 
   const caps = `A \`Migrate:\` note holds at most ${migrationCaps.words} words, code spans and paths included, and ${migrationCaps.steps} numbered steps.`;
 
-  return [verbs, bumps, marks, caps].join("\n\n");
+  return join([verbs, bumps, marks, caps], "\n\n");
 }

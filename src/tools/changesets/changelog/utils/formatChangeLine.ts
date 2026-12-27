@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import type { ChangeLine } from "#tools/changesets/changelog/types";
 
 /**
@@ -21,9 +23,12 @@ export function formatChangeLine({
 
   const note = migration.text === "" ? "" : ` ${migration.text}`;
 
-  return [
-    line,
-    `  - Migrate:${note}`,
-    ...migration.steps.map((step, index) => `    ${index + 1}. ${step}`),
-  ].join("\n");
+  return join(
+    [
+      line,
+      `  - Migrate:${note}`,
+      ...map(migration.steps, (step, index) => `    ${index + 1}. ${step}`),
+    ],
+    "\n",
+  );
 }

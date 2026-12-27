@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import { listLefthookFiles } from "#tools/lefthook/operations/listLefthookFiles.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { File } from "#types";
@@ -14,7 +16,7 @@ export async function findLefthookFile(
 
   if (others.length > 0) {
     throw new Error(
-      `Several lefthook files found: ${[file, ...others].join(" and ")}. Keep one of them.`,
+      `Several lefthook files found: ${join([file, ...others], " and ")}. Keep one of them.`,
     );
   }
 

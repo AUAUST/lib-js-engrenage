@@ -2,6 +2,9 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { createProjectConfig, type ConfigResolver } from "#project/config";
 import {
   discoverDeclaredEnvironment,
@@ -48,9 +51,9 @@ function loadProject() {
 async function compareDiscoveries(config: ConfigResolver) {
   const entries = await listEnvironmentEntries(config);
 
-  return Promise.all(
-    entries.map(async ({ entry: { name } }) => {
-      const [alone, { dirs, rootFiles, active }] = await Promise.all([
+  return awaitAll(
+    map(entries, async ({ entry: { name } }) => {
+      const [alone, { dirs, rootFiles, active }] = await awaitAll([
         discoverEnvironment(config, name),
         discoverDeclaredEnvironment(config, name),
       ]);

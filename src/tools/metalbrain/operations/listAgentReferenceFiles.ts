@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { metalbrain, packageJsonFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
 import { markdownComment } from "#foundation/markdown/constants";
@@ -28,7 +31,8 @@ async function refuseMarkers(config: LoadedConfig): Promise<void> {
 
     if (
       content !== undefined &&
-      listBlockMarkers(content, markdownBlocks).some(
+      some(
+        listBlockMarkers(content, markdownBlocks),
         ({ directive }) => directive === "reference",
       )
     ) {
@@ -57,7 +61,7 @@ export async function listAgentReferenceFiles(
     return [];
   }
 
-  const [{ listReferenceFiles }, { hasPreferredAgents }] = await Promise.all([
+  const [{ listReferenceFiles }, { hasPreferredAgents }] = await awaitAll([
     loadMetalbrain(root, "instructions"),
     loadMetalbrain(root, "runtimes"),
   ]);

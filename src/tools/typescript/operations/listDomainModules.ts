@@ -1,5 +1,7 @@
 import { basename, matchesGlob, posix } from "node:path";
 
+import { find, flat, flatMap, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import {
@@ -25,8 +27,8 @@ function nameRoleFiles(node: StructureNode) {
   return (file: File): string | undefined => {
     const name = posix.relative(node.path, file);
 
-    const nested = named.find(([, globs]) => {
-      return globs.some((glob) => matchesGlob(name, glob));
+    const nested = find(named, ([, globs]) => {
+      return some(globs, (glob) => matchesGlob(name, glob));
     });
 
     return nested?.[0] ?? node.role;
@@ -43,7 +45,7 @@ export async function listDomainModules(
   const { roles, indexFile } = environment;
   const location = locateDomain(environment, domain);
 
-  const atRoot = listNamespaceDirectories(environment).some(({ node }) => {
+  const atRoot = some(listNamespaceDirectories(environment), ({ node }) => {
     return node === domain;
   });
 
@@ -73,20 +75,21 @@ export async function listDomainModules(
       : [];
   }
 
-  const fileModules = entries(domain.roleFiles ?? {}).flatMap(
+  const fileModules = flatMap(
+    entries(domain.roleFiles ?? {}),
     ([role, files]) => {
-      return files.flatMap((file) => toModule(file, role));
+      return flatMap(files, (file) => toModule(file, role));
     },
   );
 
-  const directoryModules = await Promise.all(
-    collectRoleNodes(domain).map(async (node) => {
+  const directoryModules = await awaitAll(
+    map(collectRoleNodes(domain), async (node) => {
       const files = await listRoleModules(filesystem, node, isModule);
 
       const roleOf = nameRoleFiles(node);
 
-      const modules = await Promise.all(
-        files.map(async (file) => {
+      const modules = await awaitAll(
+        map(files, async (file) => {
           const isStaleBarrel = (
             basename(file) === indexFile &&
             (await isGeneratedBarrel(filesystem, file))
@@ -96,9 +99,9 @@ export async function listDomainModules(
         }),
       );
 
-      return modules.flat();
+      return flat(modules);
     }),
   );
 
-  return [...fileModules, ...directoryModules.flat()];
+  return [...fileModules, ...flat(directoryModules)];
 }

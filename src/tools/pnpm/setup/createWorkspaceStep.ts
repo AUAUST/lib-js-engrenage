@@ -1,4 +1,5 @@
 import { iterable, object } from "@auaust/toolkit";
+import { join } from "@auaust/toolkit/array";
 
 import { pnpmWorkspaceFile } from "#constants";
 import { workspaceSettings } from "#tools/pnpm/constants";
@@ -23,14 +24,17 @@ function renderWorkspace({
     return `  - ${JSON.stringify(pattern)}`;
   });
 
-  return [
-    "allowBuilds:",
-    ...builds,
-    "minimumReleaseAgeExclude:",
-    ...excluded,
-    `verifyDepsBeforeRun: ${verifyDepsBeforeRun}`,
-    "",
-  ].join("\n");
+  return join(
+    [
+      "allowBuilds:",
+      ...builds,
+      "minimumReleaseAgeExclude:",
+      ...excluded,
+      `verifyDepsBeforeRun: ${verifyDepsBeforeRun}`,
+      "",
+    ],
+    "\n",
+  );
 }
 
 function addMissingSettings(content: string): string {

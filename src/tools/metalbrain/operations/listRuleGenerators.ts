@@ -3,6 +3,9 @@ import { fileURLToPath } from "node:url";
 
 import { looseObject, string } from "valibot";
 
+import { filter, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { engrenage } from "#constants";
 import { resolvePackageRoot } from "#foundation/data";
 import { parseJson } from "#foundation/json";
@@ -28,12 +31,12 @@ export async function listRuleGenerators(
 
   const contributed = await registry.contributions("agents.rules", config);
 
-  const contributions = contributed.filter(({ extension }) => {
-    return !except.includes(extension.name);
+  const contributions = filter(contributed, ({ extension }) => {
+    return !includes(except, extension.name);
   });
 
-  return Promise.all(
-    contributions.map(async ({ entry, extension }) => {
+  return awaitAll(
+    map(contributions, async ({ entry, extension }) => {
       // @debt a listed extension declaring no root is taken for engrenage's, since nothing says which package registers it
       const manifest = fileURLToPath(
         new URL(

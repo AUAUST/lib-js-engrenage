@@ -1,3 +1,4 @@
+import { join, map } from "@auaust/toolkit/array";
 import type { Registry } from "@auaust/nexus/extensions";
 
 import type { ConfigResolver, Extension } from "#project/config/types";
@@ -8,7 +9,7 @@ export function checkDirectiveNames(
   const findings: string[] = [];
 
   const markers = new Map(
-    registry.list("markers").map(({ key, owner }) => [key, owner]),
+    map(registry.list("markers"), ({ key, owner }) => [key, owner] as const),
   );
 
   if (markers.has("end")) {
@@ -32,6 +33,6 @@ export function checkDirectiveNames(
   }
 
   if (findings.length > 0) {
-    throw new Error(`Invalid extensions:\n${findings.join("\n")}`);
+    throw new Error(`Invalid extensions:\n${join(findings, "\n")}`);
   }
 }

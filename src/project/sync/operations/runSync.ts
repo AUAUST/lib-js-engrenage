@@ -1,4 +1,11 @@
-import { includes, map } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  findLastIndex,
+  includes,
+  join,
+  map,
+} from "@auaust/toolkit/array";
 
 import { loadLazy } from "#foundation/modules";
 import { assertStateMoved } from "#project/sync/operations/assertStateMoved.ts";
@@ -24,15 +31,15 @@ export async function runSync(
 
   const active = map(contributions, ({ entry }) => entry.name);
 
-  const unknown = names?.find((name) => !includes(active, name));
+  const unknown = find(names, (name) => !includes(active, name));
 
   if (unknown !== undefined) {
     throw new Error(
-      `Unknown sync target "${unknown}"; active targets: ${active.join(", ")}`,
+      `Unknown sync target "${unknown}"; active targets: ${join(active, ", ")}`,
     );
   }
 
-  const selected = contributions.filter(({ entry }) => {
+  const selected = filter(contributions, ({ entry }) => {
     return (
       names === undefined ||
       includes(names, entry.name) ||
@@ -40,7 +47,7 @@ export async function runSync(
     );
   });
 
-  const lastGenerator = selected.findLastIndex(({ entry }) => {
+  const lastGenerator = findLastIndex(selected, ({ entry }) => {
     return entry.stage === "generate";
   });
 

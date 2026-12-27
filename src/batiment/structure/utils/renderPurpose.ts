@@ -1,3 +1,6 @@
+import { filter, join } from "@auaust/toolkit/array";
+import { raw } from "@auaust/toolkit/string";
+
 import { renderDebtNote } from "#batiment/structure/utils/renderDebtNote.ts";
 
 export function renderPurpose({
@@ -7,8 +10,12 @@ export function renderPurpose({
   purpose: string | undefined;
   debt: string | undefined;
 }): string {
-  return [purpose, renderDebtNote(debt)]
-    .filter((part) => part !== undefined)
-    .join("  ")
-    .replaceAll("|", String.raw`\|`);
+  return join(
+    filter([purpose, renderDebtNote(debt)], (part) => {
+      return part !== undefined;
+    }),
+    "  ",
+  ).replaceAll("|", () => {
+    return raw`\|`;
+  });
 }

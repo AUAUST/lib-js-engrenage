@@ -1,3 +1,4 @@
+import { includes, join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { readTextFile, relativeWithin } from "#foundation/filesystem";
@@ -22,7 +23,7 @@ export async function checkSuppressions(
 
   const file = relativeWithin(root, path);
 
-  if (!files.includes(file)) {
+  if (!includes(files, file)) {
     return { ok: true, output: "" };
   }
 
@@ -51,6 +52,6 @@ export async function checkSuppressions(
 
   return {
     ok: added.length === 0,
-    output: `Fix these violations instead of suppressing them in ${file}:\n${added.join("\n")}`,
+    output: `Fix these violations instead of suppressing them in ${file}:\n${join(added, "\n")}`,
   };
 }

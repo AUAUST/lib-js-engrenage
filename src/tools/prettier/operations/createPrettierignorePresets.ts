@@ -1,4 +1,5 @@
-import { assemble, flatMap, includes } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, includes } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import {
   anchorGlobs,
@@ -20,7 +21,7 @@ async function createProjectPrettierIgnores(
   const [
     resources,
     files,
-  ] = await Promise.all([config.resolve("resources"), config.resolve("files")]);
+  ] = await awaitAll([config.resolve("resources"), config.resolve("files")]);
 
   const generatedResources = flatMap(
     resources.list({ generated: true }),
@@ -28,7 +29,7 @@ async function createProjectPrettierIgnores(
   );
 
   const codegen = flatMap(
-    files.generated.filter((glob) => !includes(generatedResources, glob)),
+    filter(files.generated, (glob) => !includes(generatedResources, glob)),
     anchorGlobs,
   );
 

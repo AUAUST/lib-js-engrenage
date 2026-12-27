@@ -1,3 +1,6 @@
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listScopeConfigs } from "#project/workspaces";
 import { resolveSourceDeclarationsFile } from "#tools/typescript/operations/resolveSourceDeclarationsFile.ts";
 import type { ConfigResolver } from "#project/config";
@@ -12,8 +15,8 @@ export async function listDefineDeclarations(
 ): Promise<readonly DefineDeclarations[]> {
   const scopes = await listScopeConfigs(config);
 
-  const declarations = await Promise.all(
-    scopes.map(async (scoped): Promise<readonly DefineDeclarations[]> => {
+  const declarations = await awaitAll(
+    map(scopes, async (scoped): Promise<readonly DefineDeclarations[]> => {
       const { types } = await scoped.resolve("define");
 
       const file = types
@@ -24,5 +27,5 @@ export async function listDefineDeclarations(
     }),
   );
 
-  return declarations.flat();
+  return flat(declarations);
 }

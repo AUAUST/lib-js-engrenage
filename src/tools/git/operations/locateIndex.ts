@@ -1,4 +1,5 @@
 import { cacheAsync } from "@auaust/toolkit/function";
+import { trim } from "@auaust/toolkit/string";
 
 import { resolve } from "#foundation/filesystem";
 import { runGit } from "#tools/git/operations/runGit.ts";
@@ -14,6 +15,6 @@ export const locateIndex = cacheAsync(
   async (root: Directory): Promise<File> => {
     const path = await runGit(root, ["rev-parse", "--git-path", "index"]);
 
-    return resolve(root, path.trim());
+    return resolve(root, trim(path));
   },
 );

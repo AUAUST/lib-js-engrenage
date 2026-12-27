@@ -1,5 +1,6 @@
 import nodeReleases from "node-releases/data/processed/envs.json" with { type: "json" };
 
+import { includes } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { Runtime } from "#project/baseline/types";
@@ -26,7 +27,7 @@ export function resolveNodeRuntime(
   major: number,
   subject: string,
 ): Extract<Runtime, { kind: "node" }> {
-  if (!listNodeMajors().includes(major)) {
+  if (!includes(listNodeMajors(), major)) {
     throw new Error(
       `${subject} is Node ${major}, which node-releases does not list. Update node-releases or check the major`,
     );

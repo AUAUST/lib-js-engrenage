@@ -1,4 +1,5 @@
 import { intersection } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
@@ -63,7 +64,7 @@ export async function hashTrees(
       ? await hashStaged(root, include, env)
       : undefined;
 
-    const [staged] = await Promise.all([
+    const [staged] = await awaitAll([
       mode === "staged" && include.length === 0
         ? writeIndexTree(root)
         : stagedWithInclude,

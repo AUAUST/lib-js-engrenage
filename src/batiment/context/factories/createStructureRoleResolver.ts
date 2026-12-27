@@ -1,8 +1,16 @@
 import { join } from "node:path";
 
-import { object } from "@auaust/toolkit";
+import { freeze, object } from "@auaust/toolkit";
+import {
+  filter,
+  find,
+  flatMap,
+  includes,
+  map,
+  join as toolkitJoin,
+} from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
-import { freeze, record, values } from "@auaust/toolkit/object";
+import { record, values } from "@auaust/toolkit/object";
 
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
 import { listStructureFilesAtAnyDepth } from "#batiment/context/operations/listStructureFilesAtAnyDepth.ts";
@@ -53,7 +61,7 @@ export function createStructureRoleResolver({
             scopes,
           });
     },
-    (scopes) => scopes.join("\0"),
+    (scopes) => toolkitJoin(scopes, "\0"),
   );
 
   function roleOf(
@@ -64,16 +72,19 @@ export function createStructureRoleResolver({
     const aliased = aliases[directory];
     const local = aliased ?? directory;
 
-    const role = [
-      ...parent.owned.filter((owned) => getLocalRoleName(owned) === local),
-      local,
-    ].find((candidate) => contracts[candidate] !== undefined);
+    const role = find(
+      [
+        ...filter(parent.owned, (owned) => getLocalRoleName(owned) === local),
+        local,
+      ],
+      (candidate) => contracts[candidate] !== undefined,
+    );
 
     if (role === undefined || contracts[role]?.file !== undefined) {
       return;
     }
 
-    return aliased === undefined && values(aliases).includes(role)
+    return aliased === undefined && includes(values(aliases), role)
       ? undefined
       : role;
   }
@@ -95,7 +106,7 @@ export function createStructureRoleResolver({
   ): Pick<StructureNode, "fileNames"> {
     const { roles: contracts } = rolesFor(scopes);
 
-    const resolved = (contracts[owner]?.roles ?? []).flatMap((nested) => {
+    const resolved = flatMap(contracts[owner]?.roles ?? [], (nested) => {
       const file = contracts[nested]?.file;
 
       return file === undefined || !isLocatedRoleFile(file)
@@ -135,14 +146,17 @@ export function createStructureRoleResolver({
       : [];
 
     // @debt the directory role passes as a `NamedFileRole` matching any file; a location-constraint type naming file and directory roles alike would state it
-    const owned = [
-      ...named,
-      {
-        name: role,
-        contract,
-        globs: [anyFile],
-      },
-    ].filter(constrainsFileRole);
+    const owned = filter(
+      [
+        ...named,
+        {
+          name: role,
+          contract,
+          globs: [anyFile],
+        },
+      ],
+      constrainsFileRole,
+    );
 
     if (owned.length === 0) {
       return {};
@@ -154,7 +168,7 @@ export function createStructureRoleResolver({
       : await listStructureFilesAtAnyDepth(filesystem, path);
 
     return getStructureCardinality(
-      files.map((file) => {
+      map(files, (file) => {
         return [
           join(path, file),
           matchFileRole(file, {

@@ -1,3 +1,7 @@
+import { filter, flat, join, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { endsWith } from "@auaust/toolkit/string";
+
 import { everyTypescriptExtension } from "#batiment/typescript/constants";
 import { withExtensions } from "#foundation/filesystem";
 import { hasOption } from "#foundation/processes";
@@ -18,14 +22,16 @@ async function listUnconfiguredInstances(
 ): Promise<readonly SkippedInstance[]> {
   const { placements, instances } = await listActiveInstances(config);
 
-  const unconfigured = await Promise.all(
-    instances
-      .filter(({ tsconfig }) => !tsconfig)
-      .map(async ({ instance }) => {
+  const unconfigured = await awaitAll(
+    map(
+      filter(instances, ({ tsconfig }) => {
+        return !tsconfig;
+      }),
+      async ({ instance }) => {
         const holdsTypescript = (
-          instance.files.some((file) => {
-            return everyTypescriptExtension.some((extension) => {
-              return file.endsWith(extension);
+          some(instance.files, (file) => {
+            return some(everyTypescriptExtension, (extension) => {
+              return endsWith(file, extension);
             });
           }) ||
           (await holdsInstanceFile({
@@ -37,14 +43,15 @@ async function listUnconfiguredInstances(
         );
 
         return holdsTypescript ? [{ instance, reason: "no tsconfig" }] : [];
-      }),
+      },
+    ),
   );
 
-  return unconfigured.flat();
+  return flat(unconfigured);
 }
 
 function describe(skipped: readonly SkippedInstance[]): string[] {
-  return skipped.map(({ instance, reason }) => {
+  return map(skipped, ({ instance, reason }) => {
     return describeSkippedInstance(instance, reason);
   });
 }
@@ -53,7 +60,7 @@ async function listSkippedTsconfigs(config: LoadedConfig): Promise<{
   skipped: readonly string[];
   skippedTests: readonly string[];
 }> {
-  const [{ checked, skipped }, unconfigured] = await Promise.all([
+  const [{ checked, skipped }, unconfigured] = await awaitAll([
     partitionInstanceTsconfigs(config),
     listUnconfiguredInstances(config),
   ]);
@@ -64,7 +71,7 @@ async function listSkippedTsconfigs(config: LoadedConfig): Promise<{
     throw new Error(
       unchecked.length === 0
         ? "No environment is type-checked: none holds a file in its languages"
-        : `No environment is type-checked: ${describe(unchecked).join(", ")}`,
+        : `No environment is type-checked: ${join(describe(unchecked), ", ")}`,
     );
   }
 
@@ -74,8 +81,8 @@ async function listSkippedTsconfigs(config: LoadedConfig): Promise<{
   }
 
   return {
-    skipped: describe(unchecked.filter((entry) => !isTests(entry))),
-    skippedTests: describe(unchecked.filter(isTests)),
+    skipped: describe(filter(unchecked, (entry) => !isTests(entry))),
+    skippedTests: describe(filter(unchecked, isTests)),
   };
 }
 

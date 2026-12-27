@@ -1,5 +1,7 @@
 import { posix } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+
 import type { ReadableFilesystem } from "#batiment/files";
 import type { Directory } from "#types";
 
@@ -11,5 +13,5 @@ export async function listStructureFiles(
     recursive: false,
   });
 
-  return files.map((file) => posix.basename(file));
+  return map(files, (file) => posix.basename(file));
 }

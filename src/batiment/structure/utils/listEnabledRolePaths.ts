@@ -1,4 +1,4 @@
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { flatMap, isNonEmptyArray } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 import type { OptionPath } from "@auaust/nexus/options";
 
@@ -20,10 +20,10 @@ export function listEnabledRolePaths({
     option: OptionPath,
   ): OptionPath[] {
     return [
-      ...entries(node.namespaces).flatMap(([name, child]) => {
+      ...flatMap(entries(node.namespaces), ([name, child]) => {
         return visitNamespace(child, [...option, "namespaces", name]);
       }),
-      ...entries(node.domains).flatMap(([name, child]) => {
+      ...flatMap(entries(node.domains), ([name, child]) => {
         return visitChildren(child, [...option, "domains", name]);
       }),
     ];

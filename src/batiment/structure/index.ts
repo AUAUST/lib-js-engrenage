@@ -28,6 +28,7 @@ export { createRootFileLocator } from "#batiment/structure/utils/createRootFileL
 export { createStrayClassifier } from "#batiment/structure/utils/createStrayClassifier.ts";
 export { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
 export { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
+export { createVariantResolver } from "#batiment/structure/utils/createVariantResolver.ts";
 export { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
 export { describeNamespaces } from "#batiment/structure/utils/describeNamespaces.ts";
 export { describeStray } from "#batiment/structure/utils/describeStray.ts";

@@ -1,4 +1,5 @@
 import { ExecutableError } from "@auaust/extendo/executables";
+import { trim } from "@auaust/toolkit/string";
 
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
@@ -23,7 +24,7 @@ export async function readObject(
       `${revision}^{${type}}`,
     ]);
 
-    return hash.trim();
+    return trim(hash);
   } catch (error) {
     if (
       error instanceof ExecutableError &&

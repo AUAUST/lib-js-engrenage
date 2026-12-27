@@ -3,6 +3,7 @@ import {
   type OptionOrigin,
   type OptionPath,
 } from "@auaust/nexus/options";
+import { filter, map } from "@auaust/toolkit/array";
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import {
@@ -100,9 +101,14 @@ export function flattenStructure({
     option: OptionPath,
   ) {
     const dropped = new Set(
-      keys(node.namespaces)
-        .filter((name) => hasOwn(node.domains, name))
-        .map((name) => dropLowerKind(path, option, name)),
+      map(
+        filter(keys(node.namespaces), (name) => {
+          return hasOwn(node.domains, name);
+        }),
+        (name) => {
+          return dropLowerKind(path, option, name);
+        },
+      ),
     );
 
     for (const [name, namespace] of entries(node.namespaces)) {

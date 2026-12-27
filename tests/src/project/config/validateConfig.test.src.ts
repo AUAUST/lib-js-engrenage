@@ -2,7 +2,7 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { map } from "@auaust/toolkit/array";
+import { map, join as toolkitJoin } from "@auaust/toolkit/array";
 
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -39,7 +39,7 @@ describe("validateConfig", () => {
     const names = map(config.context.registry.extensions, ({ name }) => name);
 
     await expect(validateConfig(config)).rejects.toThrow(
-      `Unknown key "sources"\nRegistered extensions: ${names.join(", ")}`,
+      `Unknown key "sources"\nRegistered extensions: ${toolkitJoin(names, ", ")}`,
     );
   });
 

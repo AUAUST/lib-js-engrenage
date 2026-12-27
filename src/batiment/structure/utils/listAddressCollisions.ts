@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import type { StructureDiagnostic } from "#batiment/report";
@@ -16,7 +16,7 @@ export function listAddressCollisions(
   structure: ResolvedStructure,
 ): StructureDiagnostic[] {
   return flatMap(values(structure), (namespace) => {
-    return (namespace?.diagnostics ?? []).filter(({ code }) => {
+    return filter(namespace?.diagnostics ?? [], ({ code }) => {
       return addressCollisionCodes.has(code);
     });
   });

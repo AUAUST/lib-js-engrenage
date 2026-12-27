@@ -1,4 +1,11 @@
-import { map, toDeduplicated } from "@auaust/toolkit/array";
+import {
+  filter,
+  flat,
+  flatMap,
+  map,
+  toDeduplicated,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { listImportableEnvironments } from "#project/structure/operations/listImportableEnvironments.ts";
 import type { ConfigResolver } from "#project/config";
@@ -17,18 +24,18 @@ export async function listImportedScopes(
 
   const { scopeDir } = config.context;
 
-  const own = environments.instances.filter(({ scope, active }) => {
+  const own = filter(environments.instances, ({ scope, active }) => {
     return active && scope === scopeDir;
   });
 
-  const importable = await Promise.all(
+  const importable = await awaitAll(
     map(own, ({ environment }) => {
       return listImportableEnvironments(config, environment);
     }),
   );
 
   return toDeduplicated(
-    importable.flat().flatMap(({ scope }) => {
+    flatMap(flat(importable), ({ scope }) => {
       return scope === scopeDir ? [] : [scope];
     }),
   );

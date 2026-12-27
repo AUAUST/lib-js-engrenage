@@ -1,3 +1,7 @@
+import { includes, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { includes as toolkitIncludes, trimEnd } from "@auaust/toolkit/string";
+
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import { agentsFile } from "#tools/metalbrain/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
@@ -16,7 +20,7 @@ async function loadParts(context: StepContext) {
     records,
     runtimes,
     source,
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadMetalbrain(root, "backlog/constants"),
     loadMetalbrain(root, "instructions/constants"),
     loadMetalbrain(root, "commands"),
@@ -76,24 +80,24 @@ export function createBacklogStep(): Step {
       if (
         !(await filesystem.exists(backlogRecordIndex)) ||
         !(await filesystem.exists(scratchpadFile)) ||
-        !(instructions?.includes(sectionReference) ?? false)
+        !(toolkitIncludes(instructions, sectionReference) ?? false)
       ) {
         return true;
       }
 
       const inputs = await loadInstructionInputs(source);
 
-      const [missingRules, { skills: skillTemplates }] = await Promise.all([
+      const [missingRules, { skills: skillTemplates }] = await awaitAll([
         getMissingRuleTemplates(inputs),
         getInstructionTemplates(inputs),
       ]);
 
-      if (missingRules.some(({ name }) => name === "backlog")) {
+      if (some(missingRules, ({ name }) => name === "backlog")) {
         return true;
       }
 
       for (const { name, files } of skillTemplates) {
-        if (!skills.includes(name)) {
+        if (!includes(skills, name)) {
           continue;
         }
 
@@ -135,10 +139,10 @@ export function createBacklogStep(): Step {
         throw new Error(`Create ${agentsFile} before setting up the backlog`);
       }
 
-      if (!instructions.includes(sectionReference)) {
+      if (!toolkitIncludes(instructions, sectionReference)) {
         await filesystem.write(
           agentsFile,
-          `${instructions.trimEnd()}\n\n${formatReferenceMarker(sectionReference)}\n${endMarker}\n`,
+          `${trimEnd(instructions)}\n\n${formatReferenceMarker(sectionReference)}\n${endMarker}\n`,
         );
       }
 

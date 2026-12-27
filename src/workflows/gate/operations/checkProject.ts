@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
 
 import { loadLazy } from "#foundation/modules";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
@@ -15,13 +15,13 @@ function assertSkippable(
   skip: readonly string[],
   steps: readonly GateStep[],
 ): void {
-  const names = new Set(steps.map(({ name }) => name));
+  const names = new Set(map(steps, ({ name }) => name));
 
-  const unknown = skip.filter((name) => !names.has(name));
+  const unknown = filter(skip, (name) => !names.has(name));
 
   if (unknown.length > 0) {
     throw new Error(
-      `No whole-project check is named ${unknown.join(", ")}; the checks are ${[...names].join(", ")}`,
+      `No whole-project check is named ${join(unknown, ", ")}; the checks are ${join([...names], ", ")}`,
     );
   }
 }
@@ -71,12 +71,12 @@ export async function checkProject(
   assertSkippable(skip, [...generators, ...steps, ...configured]);
 
   function kept(step: GateStep): boolean {
-    return !skip.includes(step.name);
+    return !includes(skip, step.name);
   }
 
-  const generating = generators.filter(kept);
-  const checking = steps.filter(kept);
-  const commands = configured.filter(kept);
+  const generating = filter(generators, kept);
+  const checking = filter(steps, kept);
+  const commands = filter(configured, kept);
 
   const generateOutcome = await runSteps(generating, noChanges, {
     group: "generate",

@@ -1,3 +1,5 @@
+import { trim } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
 
@@ -11,7 +13,7 @@ export async function readOriginUrl(
   try {
     const url = await runGit(root, ["remote", "get-url", "origin"]);
 
-    return url.trim();
+    return trim(url);
   } catch {
     // @debt treats any git failure as a missing `origin` remote instead of telling a missing remote from a git failure
     return;

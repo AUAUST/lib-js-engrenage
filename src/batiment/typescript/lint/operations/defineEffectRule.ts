@@ -1,5 +1,7 @@
 import type { Rule } from "eslint";
 
+import { indexOf } from "@auaust/toolkit/array";
+
 import {
   chargeEffect,
   type EffectCeilings,
@@ -78,7 +80,8 @@ export function defineEffectRule({
 
       function exceeds(level: string | undefined, ceiling: string) {
         return (
-          level === undefined || levels.indexOf(level) > levels.indexOf(ceiling)
+          level === undefined ||
+          indexOf(levels, level) > indexOf(levels, ceiling)
         );
       }
 

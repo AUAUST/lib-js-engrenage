@@ -1,4 +1,5 @@
 import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import type { ReadableFilesystem } from "#batiment/files";
 import type { ImportReader, ResolvedSpecifier } from "#batiment/structure";
@@ -76,7 +77,7 @@ export function createTypescriptImportReader({
     }
 
     return new Map(
-      await Promise.all(
+      await awaitAll(
         map(sources, async (source): Promise<[string, string[]]> => {
           const { file } = source;
 

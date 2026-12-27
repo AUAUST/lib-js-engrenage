@@ -2,9 +2,9 @@ import { compileFunction } from "node:vm";
 
 import type { Rule, Scope, SourceCode } from "eslint";
 
-import { camel, isString, iterable, pascal } from "@auaust/toolkit";
-import { includes, join, last, toArray } from "@auaust/toolkit/array";
-import { split, toLowerCase } from "@auaust/toolkit/string";
+import { camel, isNotString, iterable, pascal } from "@auaust/toolkit";
+import { at, includes, join, last, map, some } from "@auaust/toolkit/array";
+import { split, startsWith, toLowerCase } from "@auaust/toolkit/string";
 
 import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
@@ -68,7 +68,7 @@ function findVariables(
   ) {
     const variable = scope.set.get(node.name);
 
-    if (variable?.identifiers.includes(node) === true) {
+    if (variable !== undefined && includes(variable.identifiers, node)) {
       variables.push(variable);
     }
   }
@@ -82,13 +82,13 @@ function isExportedDeclaration(
 ) {
   const declaration = definition.parent ?? definition.node;
 
-  return last(sourceCode.getAncestors(declaration))?.type.startsWith("Export");
+  return startsWith(last(sourceCode.getAncestors(declaration))?.type, "Export");
 }
 
 function declaresName(scope: Scope.Scope, name: string): boolean {
   return (
     scope.set.has(name) ||
-    scope.childScopes.some((child) => {
+    some(scope.childScopes, (child) => {
       return declaresName(child, name);
     })
   );
@@ -101,14 +101,14 @@ function isRenameSafe(
 ) {
   return (
     variables.length > 0 &&
-    !variables.some(({ scope, defs }) => {
+    !some(variables, ({ scope, defs }) => {
       return (
         unsafeScopeTypes.has(scope.type) ||
-        defs.some((definition) => {
+        some(defs, (definition) => {
           return isExportedDeclaration(sourceCode, definition);
         }) ||
         declaresName(scope, name) ||
-        scope.through.some((reference) => {
+        some(scope.through, (reference) => {
           return reference.identifier.name === name;
         })
       );
@@ -129,7 +129,7 @@ function renamedText(
   const property = (
     parent?.type === "AssignmentPattern" && parent.left === identifier
   )
-    ? ancestors.at(-2)
+    ? at(ancestors, -2)
     : parent;
 
   if (property?.type === "Property" && property.shorthand) {
@@ -160,9 +160,10 @@ function fixFormat(
   if (
     !("messageId" in descriptor) ||
     !includes(formatMessages, descriptor.messageId) ||
-    !isString(descriptor.data?.name) ||
-    !isString(descriptor.data.processedName) ||
-    !isString(descriptor.data.formats)
+    descriptor.data === undefined ||
+    isNotString(descriptor.data.name) ||
+    isNotString(descriptor.data.processedName) ||
+    isNotString(descriptor.data.formats)
   ) {
     return null;
   }
@@ -209,16 +210,14 @@ function fixFormat(
   }
 
   return (fixer) => {
-    return toArray(
-      iterable.map(identifiers, (identifier) => {
-        return identifier.type === "JSXIdentifier"
-          ? fixer.replaceText(identifier, newName)
-          : fixer.replaceText(
-              identifier,
-              renamedText(sourceCode, identifier, name, newName),
-            );
-      }),
-    );
+    return map(identifiers, (identifier) => {
+      return identifier.type === "JSXIdentifier"
+        ? fixer.replaceText(identifier, newName)
+        : fixer.replaceText(
+            identifier,
+            renamedText(sourceCode, identifier, name, newName),
+          );
+    });
   };
 }
 

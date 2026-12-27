@@ -1,6 +1,6 @@
 import { isMap, isScalar, isSeq, type Document } from "yaml";
 
-import { filter } from "@auaust/toolkit/array";
+import { filter, some } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { pnpmWorkspaceFile } from "#constants";
@@ -40,7 +40,7 @@ export function addWorkspaceSettings(document: Document): boolean {
   const missing = filter(
     workspaceSettings.minimumReleaseAgeExclude,
     (pattern) => {
-      return !excluded?.items.some((item) => {
+      return !some(excluded?.items, (item) => {
         return isScalar(item) && item.value === pattern;
       });
     },

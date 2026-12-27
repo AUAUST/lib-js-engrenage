@@ -1,3 +1,7 @@
+import { filter, includes } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { split } from "@auaust/toolkit/string";
+
 import { listChangedFiles } from "#tools/git/operations/listChangedFiles.ts";
 import { locateRepositoryRoot } from "#tools/git/operations/locateRepositoryRoot.ts";
 import { readCommit } from "#tools/git/operations/readCommit.ts";
@@ -17,12 +21,12 @@ async function listUncommitted(root: Directory) {
 }
 
 async function listCommittedChanges(root: Directory, from: string, to: string) {
-  const commits = await Promise.all([
+  const commits = await awaitAll([
     readCommit(root, from),
     readCommit(root, to),
   ]);
 
-  if (commits.includes(undefined)) {
+  if (includes(commits, undefined)) {
     return;
   }
 
@@ -36,7 +40,7 @@ async function listCommittedChanges(root: Directory, from: string, to: string) {
     to,
   ]);
 
-  return output.split("\0").filter((path) => path !== "");
+  return filter(split(output, "\0"), (path) => path !== "");
 }
 
 /**

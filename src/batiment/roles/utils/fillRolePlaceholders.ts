@@ -1,6 +1,7 @@
-import { toArray } from "@auaust/toolkit/array";
+import { pascal, toArray } from "@auaust/toolkit";
+import { last, map } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
-import { pascal, uncapitalize } from "@auaust/toolkit/string";
+import { uncapitalize } from "@auaust/toolkit/string";
 
 import { rolePlaceholderPattern } from "#batiment/roles/constants";
 import type { RoleLocation } from "#batiment/roles/types";
@@ -12,11 +13,11 @@ export function fillRolePlaceholders(
   module?: string,
 ): Globs {
   const values = {
-    domain: location.lineage.at(-1)?.name,
+    domain: last(location.lineage)?.name,
     name: module,
   };
 
-  return toArray(globs).map((glob) => {
+  return map(toArray(globs), (glob) => {
     return glob.replaceAll(
       new RegExp(rolePlaceholderPattern, "g"),
       (placeholder, name: string) => {

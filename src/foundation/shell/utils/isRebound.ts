@@ -1,6 +1,9 @@
 import type { Lit } from "sh-syntax";
 
 import { isArray } from "@auaust/toolkit";
+import { some } from "@auaust/toolkit/array";
+import { values } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { isNode } from "#foundation/shell/utils/isNode.ts";
 import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter.ts";
@@ -8,15 +11,15 @@ import { readPlainParameter } from "#foundation/shell/utils/readPlainParameter.t
 function bindsName(text: string, name: string) {
   return (
     text === name ||
-    text.startsWith(`${name}=`) ||
-    text.startsWith(`${name}+=`) ||
-    text.startsWith(`${name}[`)
+    startsWith(text, `${name}=`) ||
+    startsWith(text, `${name}+=`) ||
+    startsWith(text, `${name}[`)
   );
 }
 
 export function isRebound(value: unknown, name: string, own: Lit): boolean {
   if (isArray(value)) {
-    return value.some((item) => isRebound(item, name, own));
+    return some(value, (item) => isRebound(item, name, own));
   }
 
   if (!isNode(value) || value === own) {
@@ -31,5 +34,5 @@ export function isRebound(value: unknown, name: string, own: Lit): boolean {
     return readPlainParameter(value) === undefined;
   }
 
-  return Object.values(value).some((child) => isRebound(child, name, own));
+  return some(values(value), (child) => isRebound(child, name, own));
 }

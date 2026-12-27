@@ -1,4 +1,6 @@
+import { filter, map } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
 import type {
@@ -18,9 +20,12 @@ export function getEnvironmentCoverage(
   return freeze({
     environment: getDirectoryEnvironment(placements, dir),
     nested: freeze(
-      entries(placements.dirs)
-        .filter(([placed]) => placed.startsWith(`${dir}/`))
-        .map(([placed, environment]) => freeze({ environment, dir: placed })),
+      map(
+        filter(entries(placements.dirs), ([placed]) => {
+          return startsWith(placed, `${dir}/`);
+        }),
+        ([placed, environment]) => freeze({ environment, dir: placed }),
+      ),
     ),
   });
 }

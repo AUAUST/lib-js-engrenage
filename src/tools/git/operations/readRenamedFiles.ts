@@ -1,3 +1,5 @@
+import { split } from "@auaust/toolkit/string";
+
 import { readHead } from "#tools/git/operations/readHead.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
@@ -39,7 +41,7 @@ export async function readRenamedFiles(
     );
   });
 
-  const fields = output.split("\0");
+  const fields = split(output, "\0");
 
   const renamed = new Map<File, File>();
 

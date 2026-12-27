@@ -5,6 +5,21 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncAgents } from "@auaust/engrenage/metalbrain";
 import { components, createRolePreset, entry } from "@auaust/engrenage/roles";
+import {
+  at,
+  filter,
+  find,
+  findLast,
+  indexOf,
+  map as toolkitMap,
+} from "@auaust/toolkit/array";
+import {
+  endsWith,
+  includes,
+  split,
+  startsWith,
+  trim,
+} from "@auaust/toolkit/string";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -120,10 +135,9 @@ describe("project map", () => {
       }),
     );
 
-    const rows = project
-      .read(overviewFile)
-      .split("\n")
-      .filter((line) => line.startsWith("| `handlers` |"));
+    const rows = filter(split(project.read(overviewFile), "\n"), (line) => {
+      return startsWith(line, "| `handlers` |");
+    });
 
     expect(rows).toHaveLength(2);
 
@@ -283,20 +297,27 @@ describe("project map", () => {
 
       const overview = project.read(overviewFile);
 
-      const lines = overview.split("\n");
+      const lines = split(overview, "\n");
 
       function cells(prefix: string) {
-        return lines
-          .findLast((line) => line.startsWith(prefix))
-          ?.split("|")
-          .map((cell) => cell.trim());
+        return toolkitMap(
+          split(
+            findLast(lines, (line) => {
+              return startsWith(line, prefix);
+            }),
+            "|",
+          ),
+          (cell) => {
+            return trim(cell);
+          },
+        );
       }
 
-      const column = cells("| from / to |")?.indexOf("data") ?? -1;
+      const column = indexOf(cells("| from / to |"), "data") ?? -1;
 
       expect(cells("| `src` |")?.[column]).toBe("yes");
 
-      expect(overview.includes("## Test files")).toBe(published);
+      expect(includes(overview, "## Test files")).toBe(published);
       expect(overview).toContain("the package name and its subpaths");
 
       expect(overview).toContain("the target's index and public roles");
@@ -312,7 +333,7 @@ describe("project map", () => {
       expect(overview).toContain("| source |");
       expect(overview).toContain("| dist |");
 
-      const never = cells("| `**/*.test.ts` |")?.at(-2);
+      const never = at(cells("| `**/*.test.ts` |"), -2);
 
       expect(never).toContain("`scripts`");
       expect(never).toContain("`tooling`");
@@ -347,18 +368,24 @@ describe("project map", () => {
     );
 
     const overview = project.read(overviewFile);
-    const lines = overview.split("\n");
+    const lines = split(overview, "\n");
 
-    const columns = lines
-      .find((line) => line.startsWith("| from / to |"))
-      ?.split(" | ");
+    const columns = split(
+      find(lines, (line) => {
+        return startsWith(line, "| from / to |");
+      }),
+      " | ",
+    );
 
-    const cells = lines
-      .find((line) => line.endsWith("project-map/theme/src.md` |"))
-      ?.split(" | ");
+    const cells = split(
+      find(lines, (line) => {
+        return endsWith(line, "project-map/theme/src.md` |");
+      }),
+      " | ",
+    );
 
     const cell = (category: string) => {
-      return cells?.[columns?.indexOf(category) ?? -1];
+      return cells?.[indexOf(columns, category) ?? -1];
     };
 
     expect(cell("public-entries")).toBe("yes");
@@ -459,14 +486,14 @@ describe("project map", () => {
 
     const [core, admin] = src!.root.children;
 
-    const coreDomain = core?.children.find(({ name }) => name === "core");
+    const coreDomain = find(core?.children, ({ name }) => name === "core");
 
     expect(
-      coreDomain?.children.find(({ name }) => name === "components")?.kind,
+      find(coreDomain?.children, ({ name }) => name === "components")?.kind,
     ).not.toBe("role");
 
     expect(
-      admin?.children.find(({ name }) => name === "components")?.kind,
+      find(admin?.children, ({ name }) => name === "components")?.kind,
     ).toBe("role");
 
     const overview = project.read(overviewFile);
@@ -476,10 +503,10 @@ describe("project map", () => {
     expect(overview).toContain("| `src` › `admin/` | The App Home UI. |");
     expect(overview).toContain("| `src` › `storefront/` |  |");
 
-    const lines = project.read(sourceFile).split("\n");
+    const lines = split(project.read(sourceFile), "\n");
 
     const row = (prefix: string) => {
-      return lines.find((line) => line.includes(prefix)) ?? "";
+      return find(lines, (line) => includes(line, prefix)) ?? "";
     };
 
     expect(row("src  ")).not.toContain("admin/");
@@ -571,28 +598,30 @@ describe("project map", () => {
 
     await syncProject(project);
 
-    const lines = project.read(overviewFile).split("\n");
+    const lines = split(project.read(overviewFile), "\n");
 
-    const header = lines.find((line) => line.startsWith("| from / to |"));
+    const header = find(lines, (line) => startsWith(line, "| from / to |"));
 
-    const column = header
-      ?.split("|")
-      .map((cell) => {
-        return cell.trim();
-      })
-      .indexOf("data");
+    const column = indexOf(
+      toolkitMap(split(header, "|"), (cell) => {
+        return trim(cell);
+      }),
+      "data",
+    );
 
-    const rows = lines.filter((line) => {
-      return /^\| `[^*]/u.test(line) && line.endsWith(".md` |");
+    const rows = filter(lines, (line) => {
+      return /^\| `[^*]/u.test(line) && endsWith(line, ".md` |");
     });
 
     expect(column).toBeGreaterThan(0);
     expect(rows.length).toBeGreaterThan(1);
 
     for (const row of rows) {
-      expect(row.split("|").map((cell) => cell.trim())[column ?? -1]).toBe(
-        "never",
-      );
+      expect(
+        toolkitMap(split(row, "|"), (cell) => {
+          return trim(cell);
+        })[column ?? -1],
+      ).toBe("never");
     }
   });
 
@@ -601,12 +630,12 @@ describe("project map", () => {
 
     const many = await sync(10);
 
-    expect(many.project.read(sourceFile)?.split("\n")).toHaveLength(
-      few.project.read(sourceFile)?.split("\n").length ?? 0,
+    expect(split(many.project.read(sourceFile), "\n")).toHaveLength(
+      split(few.project.read(sourceFile), "\n")?.length ?? 0,
     );
 
-    expect(many.project.read(overviewFile)?.split("\n")).toHaveLength(
-      few.project.read(overviewFile)?.split("\n").length ?? 0,
+    expect(split(many.project.read(overviewFile), "\n")).toHaveLength(
+      split(few.project.read(overviewFile), "\n")?.length ?? 0,
     );
   });
 

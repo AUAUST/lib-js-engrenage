@@ -2,6 +2,8 @@ import { matchesGlob } from "node:path";
 
 import { expect, test } from "vitest";
 
+import { some } from "@auaust/toolkit/array";
+
 import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
 import { escapeGlob } from "#foundation/filesystem/utils/escapeGlob.ts";
 
@@ -39,7 +41,7 @@ test("answers as matchesGlob with any of the globs", () => {
   for (const path of paths) {
     expect([path, matches(path)]).toEqual([
       path,
-      globs.some((glob) => matchesGlob(path, glob)),
+      some(globs, (glob) => matchesGlob(path, glob)),
     ]);
   }
 });

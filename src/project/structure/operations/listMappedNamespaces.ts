@@ -1,4 +1,5 @@
 import { flat, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, freeze, getOwn, values } from "@auaust/toolkit/object";
 
 import { resolveRoles } from "#batiment/roles";
@@ -25,12 +26,12 @@ export async function listMappedNamespaces(
     key,
     dir,
   }: Scope): Promise<readonly MappedNamespace[]> {
-    const [structures, scoped] = await Promise.all([
+    const [structures, scoped] = await awaitAll([
       context.walk(dir),
       key === rootScope ? config : config.context.scope(dir),
     ]);
 
-    const [roles, contract] = await Promise.all([
+    const [roles, contract] = await awaitAll([
       scoped.resolve("environmentRoles"),
       scoped.resolve("roles.contract"),
     ]);
@@ -61,7 +62,7 @@ export async function listMappedNamespaces(
       });
     }
 
-    return Promise.all(
+    return awaitAll(
       flatMap(entries(structures), ([name, structure]) => {
         const discovered = getOwn(getOwn(namespaces, dir) ?? {}, name);
 
@@ -72,5 +73,5 @@ export async function listMappedNamespaces(
     );
   }
 
-  return freeze(flat(await Promise.all(map(values(tree.scopes), listScope))));
+  return freeze(flat(await awaitAll(map(values(tree.scopes), listScope))));
 }

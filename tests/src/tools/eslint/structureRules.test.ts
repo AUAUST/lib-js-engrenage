@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { defineEslintConfig } from "@auaust/engrenage/eslint";
 import { entry } from "@auaust/engrenage/roles";
+import { find, includes } from "@auaust/toolkit/array";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -27,12 +28,12 @@ async function createLinter(
   return async (file: string) => {
     const messages = await lint(
       file,
-      (ruleId) => ["no-console", "no-alert"].includes(ruleId),
+      (ruleId) => includes(["no-console", "no-alert"], ruleId),
       source,
     );
 
     function severityOf(rule: string) {
-      return messages.find(({ ruleId }) => ruleId === rule)?.severity ?? off;
+      return find(messages, ({ ruleId }) => ruleId === rule)?.severity ?? off;
     }
 
     return {

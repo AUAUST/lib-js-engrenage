@@ -9,6 +9,9 @@ import {
 } from "typescript";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { filter, includes, map } from "@auaust/toolkit/array";
+import { entries, fromEntries } from "@auaust/toolkit/object";
+
 import { getDirectoryEnvironment } from "#batiment/environments";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -71,8 +74,8 @@ function createApp({
         : {},
     ),
     "extensions/a/src/index.tsx": "",
-    ...Object.fromEntries(
-      Object.entries(written).map(([file, content]) => {
+    ...fromEntries(
+      map(entries(written), ([file, content]) => {
         return [`extensions/a/${file}`, content];
       }),
     ),
@@ -133,15 +136,18 @@ describe("shopify-app", () => {
     ).toBe("shopify-extensions");
 
     expect(
-      environments.instances
-        .filter(({ dirs }) => dirs.includes("extensions/a/src"))
-        .map(({ environment, scope, active }) => {
+      map(
+        filter(environments.instances, ({ dirs }) => {
+          return includes(dirs, "extensions/a/src");
+        }),
+        ({ environment, scope, active }) => {
           return {
             environment,
             scope,
             active,
           };
-        }),
+        },
+      ),
     ).toEqual([
       {
         environment: "shopify-extensions",
@@ -344,7 +350,7 @@ describe("shopify-app", () => {
     );
 
     expect(
-      parsed?.fileNames.map((file) => file.slice(project.root.length + 1)),
+      map(parsed?.fileNames, (file) => file.slice(project.root.length + 1)),
     ).toEqual(expect.arrayContaining(written));
   });
 

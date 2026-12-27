@@ -1,4 +1,5 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { record, values } from "@auaust/toolkit/object";
 import type { DirectoryDescription } from "@auaust/metalbrain/instructions";
 
@@ -16,7 +17,7 @@ function recordById<Value>(
   read: (namespace: MappedNamespace) => Value,
 ): Readonly<Record<string, Value>> {
   return record(
-    namespaces.map((namespace) => {
+    map(namespaces, (namespace) => {
       return [namespace.id, read(namespace)] as const;
     }),
   );
@@ -38,7 +39,7 @@ export async function describeProjectDirectories(
     effects,
     aliases,
     foreign,
-  ] = await Promise.all([
+  ] = await awaitAll([
     listMappedNamespaces(config),
     config.resolve("scopes"),
     config.resolve("importGrants"),

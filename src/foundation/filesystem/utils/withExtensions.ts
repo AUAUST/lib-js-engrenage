@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import type { Glob } from "#types";
 
 /**
@@ -9,6 +11,6 @@ export function withExtensions(
   extensions: readonly string[],
 ): Glob {
   return extensions.length === 1
-    ? `${stem}${extensions.join("")}`
-    : `${stem}{${extensions.join(",")}}`;
+    ? `${stem}${join(extensions, "")}`
+    : `${stem}{${join(extensions, ",")}}`;
 }

@@ -5,7 +5,9 @@ import { expect, test } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
+import { flat, flatMap, from, map } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -14,19 +16,21 @@ const namespaces = ["foundation", "project"] as const;
 function createProject(domains: number) {
   const perNamespace = domains / namespaces.length;
 
-  const files = namespaces.flatMap((namespace) => {
-    return Array.from({ length: perNamespace }, (_, index) => {
-      const domain = `src/${namespace}/d${index}`;
-      const peer = `#${namespace}/d${(index + 1) % perNamespace}`;
+  const files = flatMap(namespaces, (namespace) => {
+    return flat(
+      from({ length: perNamespace }, (_, index) => {
+        const domain = `src/${namespace}/d${index}`;
+        const peer = `#${namespace}/d${(index + 1) % perNamespace}`;
 
-      return [
-        [
-          `${domain}/index.ts`,
-          `export { value } from "#${namespace}/d${index}/utils/a.ts";\nexport { value as peer } from "${peer}";\n`,
-        ],
-        [`${domain}/utils/a.ts`, "export const value = 1;\n"],
-      ] as const;
-    }).flat();
+        return [
+          [
+            `${domain}/index.ts`,
+            `export { value } from "#${namespace}/d${index}/utils/a.ts";\nexport { value as peer } from "${peer}";\n`,
+          ],
+          [`${domain}/utils/a.ts`, "export const value = 1;\n"],
+        ] as const;
+      }),
+    );
   });
 
   return createTemporaryProject({
@@ -34,7 +38,7 @@ function createProject(domains: number) {
       name: "library",
       type: "module",
       imports: record(
-        namespaces.map((namespace) => {
+        map(namespaces, (namespace) => {
           return [`#${namespace}/*`, `./src/${namespace}/*`] as const;
         }),
       ),
@@ -54,7 +58,7 @@ async function timeLint(domains: number): Promise<number> {
     overrideConfig: await createEslintConfig(await loadConfig(project.root), {
       typeAware: false,
     }),
-    ruleFilter: ({ ruleId }) => ruleId.startsWith("batiment/import-"),
+    ruleFilter: ({ ruleId }) => startsWith(ruleId, "batiment/import-"),
   });
 
   const start = performance.now();
@@ -63,7 +67,7 @@ async function timeLint(domains: number): Promise<number> {
 
   const duration = performance.now() - start;
 
-  expect(results.flatMap(({ messages }) => messages)).toEqual([]);
+  expect(flatMap(results, ({ messages }) => messages)).toEqual([]);
 
   return duration;
 }

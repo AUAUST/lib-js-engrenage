@@ -3,6 +3,9 @@ import { existsSync } from "node:fs";
 import { ESLint } from "eslint";
 import { assert, describe, expect, test } from "vitest";
 
+import { filter, find, join, map } from "@auaust/toolkit/array";
+import { awaitAll, toPromise } from "@auaust/toolkit/async";
+
 import { createRolePreset, type Role } from "#batiment/roles";
 import { enums, schemas, types, utils } from "#project/roles";
 import { runSync } from "#project/sync";
@@ -132,7 +135,7 @@ export * as guard from "#panels/guard/entry.ts";
     const { src } = await config.resolve("structure");
 
     expect(
-      (src?.diagnostics ?? []).filter(({ code }) => {
+      filter(src?.diagnostics ?? [], ({ code }) => {
         return code === "shared-specifier";
       }),
     ).toEqual([]);
@@ -243,7 +246,7 @@ export type * from "#modules/object/utils/keys.ts";
     });
 
     expect(
-      (result?.messages ?? []).filter(({ ruleId }) => {
+      filter(result?.messages ?? [], ({ ruleId }) => {
         return ruleId === "engrenage/sort-exports";
       }),
     ).toEqual([]);
@@ -371,7 +374,7 @@ export type * from "#modules/a/utils/isA.ts";
 
     const { global } = await config.resolve("aliases");
 
-    expect(global.map(({ path }) => path)).not.toContain("tests/src/types");
+    expect(map(global, ({ path }) => path)).not.toContain("tests/src/types");
   });
 
   test("removes a generated barrel in a role without `index` and leaves it out of the domain's entry in one sync", async () => {
@@ -585,7 +588,8 @@ export type * from "#modules/guard/utils/isNull.ts";
 
     const { src } = await config.resolve("structure");
 
-    const [diagnostic, ...others] = (src?.diagnostics ?? []).filter(
+    const [diagnostic, ...others] = filter(
+      src?.diagnostics ?? [],
       ({ code }) => code === "collected-role-not-public",
     );
 
@@ -612,15 +616,18 @@ export type * from "#modules/guard/utils/isNull.ts";
               {
                 name: "shorthands",
                 load() {
-                  return Promise.resolve(
+                  return toPromise(
                     (_node: unknown, exports: readonly BarrelExport[]) => {
                       return [
                         ...exports,
-                        ...exports
-                          .filter(({ binding }) => binding === "toString")
-                          .map((exported) => {
-                            return { ...exported, name: "s" };
+                        ...map(
+                          filter(exports, ({ binding }) => {
+                            return binding === "toString";
                           }),
+                          (exported) => {
+                            return { ...exported, name: "s" };
+                          },
+                        ),
                       ];
                     },
                   );
@@ -644,12 +651,12 @@ export type * from "#modules/guard/utils/isNull.ts";
 
     const structure = await config.resolve("structure");
 
-    const [plans, render] = await Promise.all([
+    const [plans, render] = await awaitAll([
       planBarrels(config, structure),
       createBarrelRenderer(config),
     ]);
 
-    const plan = plans.find(({ file }) => {
+    const plan = find(plans, ({ file }) => {
       return file === "src/workflows/builtins/entry.ts";
     });
 
@@ -671,6 +678,6 @@ export type * from "#modules/guard/utils/isNull.ts";
       'export { default as toolsShopifyTheme } from "#tools/shopify/theme/extension";',
     );
 
-    expect(lines.join("\n")).not.toContain("roles/operations/extension");
+    expect(join(lines, "\n")).not.toContain("roles/operations/extension");
   });
 });

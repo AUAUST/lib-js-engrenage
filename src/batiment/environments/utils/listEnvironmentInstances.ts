@@ -1,4 +1,4 @@
-import { map } from "@auaust/toolkit/array";
+import { filter, flatMap, map, some } from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { getEnvironmentCoverage } from "#batiment/environments/utils/getEnvironmentCoverage.ts";
@@ -43,17 +43,17 @@ export function listEnvironmentInstances(
 ): readonly EnvironmentInstance[] {
   const findScope = createScopeFinder(scopes);
 
-  const order = [rootScope, ...scopes.filter((scope) => scope !== rootScope)];
+  const order = [rootScope, ...filter(scopes, (scope) => scope !== rootScope)];
 
   const placed = [
-    ...entries(placements.dirs).map(([path, environment]) => {
+    ...map(entries(placements.dirs), ([path, environment]) => {
       return {
         environment,
         kind: "dirs",
         path,
       } as const;
     }),
-    ...entries(placements.files).map(([path, environment]) => {
+    ...map(entries(placements.files), ([path, environment]) => {
       return {
         environment,
         kind: "files",
@@ -69,30 +69,43 @@ export function listEnvironmentInstances(
   );
 
   return freeze(
-    [...names].flatMap((name) => {
-      const own = placed
-        .filter(({ environment }) => environment === name)
-        .map((placement) => {
+    flatMap([...names], (name) => {
+      const own = map(
+        filter(placed, ({ environment }) => {
+          return environment === name;
+        }),
+        (placement) => {
           return {
             ...placement,
             scope: findScope(placement.path),
           };
-        });
+        },
+      );
 
-      return order.flatMap((scope) => {
-        const inScope = own.filter((placement) => placement.scope === scope);
+      return flatMap(order, (scope) => {
+        const inScope = filter(own, (placement) => placement.scope === scope);
 
         if (inScope.length === 0) {
           return [];
         }
 
-        const dirs = inScope
-          .filter(({ kind }) => kind === "dirs")
-          .map(({ path }) => path);
+        const dirs = map(
+          filter(inScope, ({ kind }) => {
+            return kind === "dirs";
+          }),
+          ({ path }) => {
+            return path;
+          },
+        );
 
-        const files = inScope
-          .filter(({ kind }) => kind === "files")
-          .map(({ path }) => path);
+        const files = map(
+          filter(inScope, ({ kind }) => {
+            return kind === "files";
+          }),
+          ({ path }) => {
+            return path;
+          },
+        );
 
         return [
           freeze({
@@ -101,7 +114,12 @@ export function listEnvironmentInstances(
             dirs: freeze(dirs),
             files: freeze(files),
             nested: listNested(placements, name, dirs),
-            active: files.length > 0 || dirs.some((dir) => activeDirs.has(dir)),
+            active: (
+              files.length > 0 ||
+              some(dirs, (dir) => {
+                return activeDirs.has(dir);
+              })
+            ),
           }),
         ];
       });

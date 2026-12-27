@@ -1,3 +1,5 @@
+import { trim } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
 
@@ -12,5 +14,5 @@ export async function writeIndexTree(
 ): Promise<string> {
   const output = await runGit(root, ["write-tree"], { env });
 
-  return output.trim();
+  return trim(output);
 }

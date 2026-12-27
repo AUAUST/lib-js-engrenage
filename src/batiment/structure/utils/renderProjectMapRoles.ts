@@ -1,6 +1,13 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { toArray } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  includes,
+  join,
+  map,
+  toArray,
+} from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
@@ -28,16 +35,20 @@ function renderExports(
   { index }: ResolvedRoleContract,
   fields: readonly string[],
 ): string {
-  return [
-    index === "root"
-      ? `index ${code(index)}`
-      : index
-        ? code("index")
-        : undefined,
-    ...fields,
-  ]
-    .filter((value) => value !== undefined)
-    .join(", ");
+  return join(
+    filter(
+      [
+        index === "root"
+          ? `index ${code(index)}`
+          : index
+            ? code("index")
+            : undefined,
+        ...fields,
+      ],
+      (value) => value !== undefined,
+    ),
+    ", ",
+  );
 }
 
 export function renderProjectMapRoles(
@@ -55,13 +66,13 @@ export function renderProjectMapRoles(
 
     const candidates = [
       ...entries(resolved?.roles ?? {}),
-      ...entries(structure[namespace]?.roles ?? {}).map(([name, role]) => {
+      ...map(entries(structure[namespace]?.roles ?? {}), ([name, role]) => {
         return [name, role.contract] as const;
       }),
     ];
 
     for (const [name, contract] of candidates) {
-      const existing = rows.find((row) => {
+      const existing = find(rows, (row) => {
         return row.name === name && isDeepStrictEqual(row.contract, contract);
       });
 
@@ -72,7 +83,7 @@ export function renderProjectMapRoles(
           fields: contracts[namespace]?.print(contract) ?? [],
           namespaces: [namespace],
         });
-      } else if (!existing.namespaces.includes(namespace)) {
+      } else if (!includes(existing.namespaces, namespace)) {
         existing.namespaces.push(namespace);
       }
     }
@@ -82,9 +93,9 @@ export function renderProjectMapRoles(
     "",
     "## Roles",
     "",
-    `Effect levels, purest first: ${levels.map(code).join(" < ")}. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its \`evaluation\` and \`invocation\` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only by type imports. Other domains import a role's modules one by one only when it is \`public\`, otherwise only through its domain's index. They import a \`collected\` role's modules inside sub-domains too, past their parent domains' surfaces, and a \`modules\` role's directly; no index lists them. Only a \`stateful\` role's modules keep state across calls of their exports, writing state their module declares once invoked; state a module writes only while it evaluates passes in every role.`,
+    `Effect levels, purest first: ${join(map(levels, code), " < ")}. A role's level caps both what its modules do while they evaluate and what their exports do once invoked, unless it states its \`evaluation\` and \`invocation\` ceilings apart. A role with an invocation ceiling imports at runtime only roles whose invocation ceiling is that level or a purer one. Global roles import each other, and domains only by type imports. Other domains import a role's modules one by one only when it is \`public\`, otherwise only through its domain's index. They import a \`collected\` role's modules inside sub-domains too, past their parent domains' surfaces, and a \`modules\` role's directly; no index lists them. Only a \`stateful\` role's modules keep state across calls of their exports, writing state their module declares once invoked; state a module writes only while it evaluates passes in every role.`,
     "",
-    ...levels.map((level) => {
+    ...map(levels, (level) => {
       const purpose = getOwn(purposes, level);
 
       if (purpose === undefined) {
@@ -96,36 +107,43 @@ export function renderProjectMapRoles(
     "",
     "| Role | Purpose | Files | Companions | Exports | Level | Imports | Namespaces |",
     "| --- | --- | --- | --- | --- | --- | --- | --- |",
-    ...rows.map(({ name, contract, fields, namespaces }) => {
-      const files = toArray(contract.file ?? [])
-        .map(code)
-        .join(", ");
+    ...map(rows, ({ name, contract, fields, namespaces }) => {
+      const files = join(map(toArray(contract.file ?? []), code), ", ");
 
-      const companions = toArray(contract.companions ?? [])
-        .map(code)
-        .join(", ");
+      const companions = join(
+        map(toArray(contract.companions ?? []), code),
+        ", ",
+      );
 
-      const imports = [
-        contract.typeOnly ? "type-only" : undefined,
-        contract.public ? "public" : undefined,
-        contract.collected ? "collected" : undefined,
-        contract.surface === "modules" ? "modules" : undefined,
-      ]
-        .filter((value) => value !== undefined)
-        .join(", ");
+      const imports = join(
+        filter(
+          [
+            contract.typeOnly ? "type-only" : undefined,
+            contract.public ? "public" : undefined,
+            contract.collected ? "collected" : undefined,
+            contract.surface === "modules" ? "modules" : undefined,
+          ],
+          (value) => value !== undefined,
+        ),
+        ", ",
+      );
 
       const purpose = renderPurpose(contract);
 
-      const level = [
-        renderEffectCeilings(contract.effects),
-        contract.stateful ? "stateful" : undefined,
-      ]
-        .filter((value) => {
-          return value !== undefined && value !== "";
-        })
-        .join(", ");
+      const level = join(
+        filter(
+          [
+            renderEffectCeilings(contract.effects),
+            contract.stateful ? "stateful" : undefined,
+          ],
+          (value) => {
+            return value !== undefined && value !== "";
+          },
+        ),
+        ", ",
+      );
 
-      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract, fields)} | ${level} | ${imports} | ${namespaces.map(code).join(", ")} |`;
+      return `| ${code(name)} | ${purpose} | ${files} | ${companions} | ${renderExports(contract, fields)} | ${level} | ${imports} | ${join(map(namespaces, code), ", ")} |`;
     }),
   ];
 }

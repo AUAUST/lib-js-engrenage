@@ -1,8 +1,7 @@
 import { custom, literal, object, optional, picklist, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
 
 import type { GateStage, GateStepEntry } from "#project/gate";
 import type { File, PackageName } from "#types";

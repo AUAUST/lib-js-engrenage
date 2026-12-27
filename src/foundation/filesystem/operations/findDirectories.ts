@@ -1,3 +1,6 @@
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import type { Filesystem } from "#foundation/filesystem/apis";
 import type { Directories } from "#types";
 
@@ -9,9 +12,9 @@ export async function findDirectories(
   filesystem: Filesystem,
   directories: Directories,
 ): Promise<Directories> {
-  const found = await Promise.all(
-    directories.map((directory) => filesystem.isDirectory(directory)),
+  const found = await awaitAll(
+    map(directories, (directory) => filesystem.isDirectory(directory)),
   );
 
-  return directories.filter((_, index) => found[index]);
+  return filter(directories, (_, index) => found[index]);
 }

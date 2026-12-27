@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { classNodeTypes } from "#batiment/typescript/effects/constants";
 import { isInvokedBy } from "#batiment/typescript/effects/utils/isInvokedBy.ts";
 import { isWritten } from "#batiment/typescript/effects/utils/isWritten.ts";
@@ -56,7 +58,7 @@ export function accessOf(
         site: invoked ? parent : child,
         members,
         invoked,
-        runner: invoked && classNodeTypes.includes(parent.type)
+        runner: invoked && includes(classNodeTypes, parent.type)
           ? parent
           : runnerOf([...ancestors.slice(0, index + 1), child]),
       };

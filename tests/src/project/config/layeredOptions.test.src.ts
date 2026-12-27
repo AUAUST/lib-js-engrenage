@@ -2,6 +2,8 @@ import { describe, expect, test } from "vitest";
 import type { GenericSchema } from "valibot";
 
 import { isPlainObject } from "@auaust/toolkit";
+import { filter, flat, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, keys, mapValues } from "@auaust/toolkit/object";
 import type { Declaration } from "@auaust/nexus/options";
 
@@ -75,7 +77,7 @@ function listUnmerged(
     return listUnmerged(merge.value, node.value ?? node, `${path}.*`, next);
   }
 
-  return entries(merge.entries).flatMap(([key, member]) => {
+  return flatMap(entries(merge.entries), ([key, member]) => {
     return listUnmerged(
       member,
       getOwn(node.entries ?? {}, key) ?? node,
@@ -135,8 +137,8 @@ describe("layered options", () => {
   test("merge per key wherever they take an object", async () => {
     const { registry } = createConfig().context;
 
-    const unmerged = await Promise.all(
-      registry.list("keys").map(async ({ declaration: key }) => {
+    const unmerged = await awaitAll(
+      map(registry.list("keys"), async ({ declaration: key }) => {
         const { input } = key;
 
         const { declaration } = await loadLazy(key);
@@ -147,7 +149,7 @@ describe("layered options", () => {
       }),
     );
 
-    expect(unmerged.flat()).toEqual([]);
+    expect(flat(unmerged)).toEqual([]);
   });
 
   test.each([
@@ -178,12 +180,13 @@ describe("layered options", () => {
 
       const child = await config.context.scope("theme");
 
-      const scopes = [...listInputScopes(config.context.registry)].filter(
+      const scopes = filter(
+        [...listInputScopes(config.context.registry)],
         ([, { scope }]) => scope === "inherited",
       );
 
       expect(keys(inherited)).toEqual(
-        expect.arrayContaining(scopes.map(([input]) => input)),
+        expect.arrayContaining(map(scopes, ([input]) => input)),
       );
 
       for (const [input, { key }] of scopes) {

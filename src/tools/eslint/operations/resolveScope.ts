@@ -1,5 +1,6 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { getOwn, values } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { filesIn } from "#foundation/filesystem";
 import { anyFile } from "#tools/eslint/constants";
@@ -17,7 +18,7 @@ const dirPrefix = "dir.";
 function listEnvironments({
   environments,
 }: ScopeSources): ContributedEnvironment[] {
-  return values(environments).filter((environment) => {
+  return filter(values(environments), (environment) => {
     return environment !== undefined;
   });
 }
@@ -101,7 +102,7 @@ function resolveScopeReference(
     }
   }
 
-  if (reference.startsWith(filesPrefix)) {
+  if (startsWith(reference, filesPrefix)) {
     const name = reference.slice(filesPrefix.length);
 
     return environmentOf(sources, reference, name).environment.globs ?? [];

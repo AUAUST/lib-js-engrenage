@@ -1,3 +1,5 @@
+import { filter, flatMap } from "@auaust/toolkit/array";
+
 import type { ChangelogRelease } from "#tools/changesets/changelog";
 
 /**
@@ -7,8 +9,8 @@ import type { ChangelogRelease } from "#tools/changesets/changelog";
 export function selectMigrationNotes(
   releases: readonly ChangelogRelease[],
 ): readonly ChangelogRelease[] {
-  return releases.flatMap(({ version, changes }) => {
-    const kept = changes.filter(({ breaking, migration }) => {
+  return flatMap(releases, ({ version, changes }) => {
+    const kept = filter(changes, ({ breaking, migration }) => {
       return breaking || migration != null;
     });
 

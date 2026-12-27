@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -43,10 +45,13 @@ describe("codegen apis", () => {
 
     await runDefinition(codegen.root, "apis", "fetch");
 
-    const content = [
-      project.read("data/apis/fetch.d.ts"),
-      project.read("data/apis/shared/common.d.ts"),
-    ].join("\n");
+    const content = join(
+      [
+        project.read("data/apis/fetch.d.ts"),
+        project.read("data/apis/shared/common.d.ts"),
+      ],
+      "\n",
+    );
 
     expect(content).toContain("declare function fetch(");
     expect(content).toContain("declare var Request:");

@@ -1,3 +1,6 @@
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { syncBlocks, type BlockFillers } from "#foundation/blocks";
 import { loadLazy } from "#foundation/modules";
 import { describeThrown } from "#foundation/thrown";
@@ -19,19 +22,19 @@ export async function syncDirectiveBlocks(config: LoadedConfig) {
 
   const directives = registry.list("directives");
 
-  const known = new Set(registry.list("markers").map(({ key }) => key));
+  const known = new Set(map(registry.list("markers"), ({ key }) => key));
 
-  const [findCommentSyntax, listed] = await Promise.all([
+  const [findCommentSyntax, listed] = await awaitAll([
     createCommentSyntaxFinder(config),
-    Promise.all(
-      directives.map(async ({ declaration }) => {
+    awaitAll(
+      map(directives, async ({ declaration }) => {
         return new Set<File>(await declaration.files(config));
       }),
     ),
   ]);
 
   const files = new Set(
-    listed.flatMap((set) => {
+    flatMap(listed, (set) => {
       return [...set];
     }),
   );
@@ -67,8 +70,8 @@ export async function syncDirectiveBlocks(config: LoadedConfig) {
     };
   }
 
-  await Promise.all(
-    [...files].map(async (file) => {
+  await awaitAll(
+    map([...files], async (file) => {
       const content = await filesystem.read(file);
 
       if (content === undefined) {

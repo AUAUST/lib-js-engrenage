@@ -1,3 +1,5 @@
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig, type LoadedConfig } from "#project/config";
 import type { Directory } from "#types";
 
@@ -22,7 +24,7 @@ export function createPresetConfig({
           name: "fixture",
           traits: [],
           load() {
-            return Promise.resolve(preset);
+            return toPromise(preset);
           },
         },
       ],

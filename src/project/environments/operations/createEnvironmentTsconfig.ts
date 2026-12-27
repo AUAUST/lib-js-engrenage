@@ -1,5 +1,5 @@
-import { composer } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { composer, freeze } from "@auaust/toolkit";
+import { toPromise } from "@auaust/toolkit/async";
 
 import { locateFile, type ConfigResolver } from "#project/config";
 import {
@@ -22,7 +22,7 @@ export function createEnvironmentTsconfig(
 
   function path(): Promise<File | undefined> {
     return location === undefined
-      ? Promise.resolve(undefined)
+      ? toPromise(undefined)
       : locateFile(config.context, location.file, location.configured);
   }
 

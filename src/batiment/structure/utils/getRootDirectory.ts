@@ -1,3 +1,5 @@
+import { find } from "@auaust/toolkit/array";
+
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import type {
   NamespaceDirectory,
@@ -9,7 +11,7 @@ export function getRootDirectory(
 ): NamespaceDirectory | undefined {
   const [directory] = structure.dirs;
 
-  return listNamespaceDirectories(structure).find((each) => {
+  return find(listNamespaceDirectories(structure), (each) => {
     return each.directory === directory;
   });
 }

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, map } from "@auaust/toolkit/array";
+import { getOrSet } from "@auaust/toolkit/maplike";
 import { entries, freeze, record } from "@auaust/toolkit/object";
 
 import { listStaticFileGlobs, type ResolvedRoles } from "#batiment/roles";
@@ -23,13 +24,13 @@ export function listStructureRoles(
     role: string,
     globs: readonly Glob[],
   ) {
-    const set = target.get(role) ?? new Set();
+    const set = getOrSet(target, role, () => {
+      return new Set();
+    });
 
     for (const glob of globs) {
       set.add(glob);
     }
-
-    target.set(role, set);
   }
 
   function addFileRoles(directory: Directory, roles: ResolvedRoles) {
@@ -43,7 +44,9 @@ export function listStructureRoles(
       add(
         files,
         name,
-        listStaticFileGlobs(contract.file).map((glob) => join(directory, glob)),
+        map(listStaticFileGlobs(contract.file), (glob) => {
+          return join(directory, glob);
+        }),
       );
     }
   }
@@ -62,7 +65,7 @@ export function listStructureRoles(
       add(
         ignores,
         node.role,
-        node.children.map((child) => join(child.path, anyFile)),
+        map(node.children, (child) => join(child.path, anyFile)),
       );
 
       for (const name of contract.roles ?? []) {
@@ -72,9 +75,10 @@ export function listStructureRoles(
           continue;
         }
 
-        const globs = (
-          node.fileNames?.[name] ?? listStaticFileGlobs(nested.file)
-        ).map((glob) => join(node.path, glob));
+        const globs = map(
+          node.fileNames?.[name] ?? listStaticFileGlobs(nested.file),
+          (glob) => join(node.path, glob),
+        );
 
         contracts.set(name, nested);
         add(files, name, globs);
@@ -103,7 +107,7 @@ export function listStructureRoles(
 
   return freeze(
     record(
-      [...contracts].map(([name, contract]) => {
+      map([...contracts], ([name, contract]) => {
         return [
           name,
           freeze({

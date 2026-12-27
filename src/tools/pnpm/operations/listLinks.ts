@@ -3,6 +3,8 @@ import { join } from "node:path";
 
 import { looseObject, string } from "valibot";
 
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
@@ -41,8 +43,8 @@ async function listPeerMismatches(
   directory: Directory,
   peers: Readonly<Record<string, string>>,
 ) {
-  const versions = await Promise.all(
-    keys(peers).map(async (name) => {
+  const versions = await awaitAll(
+    map(keys(peers), async (name) => {
       return {
         name,
         installed: await readInstalledVersion(root, name),
@@ -51,7 +53,7 @@ async function listPeerMismatches(
     }),
   );
 
-  return versions.flatMap(({ name, installed, linked }) => {
+  return flatMap(versions, ({ name, installed, linked }) => {
     return installed === undefined ||
       linked === undefined ||
       installed === linked
@@ -71,8 +73,8 @@ async function listPeerMismatches(
  * installs at another version than the checkout.
  */
 export async function listLinks(root: Directory): Promise<LinkState[]> {
-  return Promise.all(
-    entries(await readLinks(root)).map(async ([short, link]) => {
+  return awaitAll(
+    map(entries(await readLinks(root)), async ([short, link]) => {
       const { directory } = link;
 
       const { present, holds } = await inspectLink(root, link);
@@ -90,7 +92,7 @@ export async function listLinks(root: Directory): Promise<LinkState[]> {
 
       const manifest = await readPackageManifest(directory);
 
-      const [build, peers] = await Promise.all([
+      const [build, peers] = await awaitAll([
         checkBuildSources(directory, gitSourceHistory),
         listPeerMismatches(root, directory, manifest.peerDependencies ?? {}),
       ]);

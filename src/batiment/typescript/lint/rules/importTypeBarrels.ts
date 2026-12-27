@@ -2,7 +2,9 @@ import { posix } from "node:path";
 
 import type { Rule } from "eslint";
 
-import { isString } from "@auaust/toolkit";
+import { isNotString } from "@auaust/toolkit";
+import { join } from "@auaust/toolkit/array";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { indexRoleName } from "#batiment/roles/constants";
 import { holdsPath } from "#batiment/typescript/lint/utils/holdsPath.ts";
@@ -43,9 +45,9 @@ function spellBarrelKey(
     return;
   }
 
-  const depth = posix.relative(module.path, resolved.path).split("/").length;
+  const depth = split(posix.relative(module.path, resolved.path), "/").length;
 
-  const key = specifier.split("/").slice(0, -depth).join("/");
+  const key = join(split(specifier, "/").slice(0, -depth), "/");
 
   const barrel = resolveImport(key);
 
@@ -79,7 +81,7 @@ export function importTypeBarrels({
         ImportDeclaration({ source }) {
           const specifier = source.value;
 
-          if (!isString(specifier) || !specifier.startsWith("#")) {
+          if (isNotString(specifier) || !startsWith(specifier, "#")) {
             return;
           }
 

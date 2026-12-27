@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig } from "#project/config";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
@@ -12,7 +14,7 @@ const fixture = {
         name: "fixture",
         traits: [],
         load() {
-          return Promise.resolve({
+          return toPromise({
             namespaceKinds: {
               scripts: {
                 imports: {},

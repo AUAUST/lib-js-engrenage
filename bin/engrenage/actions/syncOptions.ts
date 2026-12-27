@@ -1,4 +1,5 @@
 import { option, type OptionDeclaration } from "@auaust/extendo";
+import { map } from "@auaust/toolkit/array";
 
 import { listSyncOptions } from "#project/sync";
 import { loadRunConfig } from "#tools/extendo";
@@ -8,7 +9,7 @@ export default async function (): Promise<readonly OptionDeclaration[]> {
     options,
   } = await listSyncOptions(await loadRunConfig({ validated: false }));
 
-  return options.map(({ name, description }) => {
+  return map(options, ({ name, description }) => {
     return option({
       name,
       type: "boolean",

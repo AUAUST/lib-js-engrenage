@@ -1,4 +1,4 @@
-import { map } from "@auaust/toolkit/array";
+import { filter, join, map } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { namespaceKindsSchema } from "#batiment/scopes";
@@ -17,11 +17,11 @@ export const namespaceKindOverridesSection = declareSection({
       ),
     );
 
-    const unknown = keys(overrides).filter((name) => !names.has(name));
+    const unknown = filter(keys(overrides), (name) => !names.has(name));
 
     if (unknown.length > 0) {
       throw new Error(
-        `The namespaceKinds config names ${unknown.join(", ")}, which no contributed namespace kind takes`,
+        `The namespaceKinds config names ${join(unknown, ", ")}, which no contributed namespace kind takes`,
       );
     }
 

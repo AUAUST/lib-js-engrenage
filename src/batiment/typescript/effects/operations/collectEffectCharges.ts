@@ -1,7 +1,8 @@
 import type { Rule, Scope } from "eslint";
 import type { Symbol, Node as TsNode, TypeChecker } from "typescript";
 
-import { isString } from "@auaust/toolkit";
+import { isNotString } from "@auaust/toolkit";
+import { filter, includes, some, toReversed } from "@auaust/toolkit/array";
 
 import {
   classNodeTypes,
@@ -38,7 +39,8 @@ function isGenerator(node: SyntaxNode): boolean {
 
 function isFunctionOrClass(node: { type: string }): boolean {
   return (
-    functionNodeTypes.includes(node.type) || classNodeTypes.includes(node.type)
+    includes(functionNodeTypes, node.type) ||
+    includes(classNodeTypes, node.type)
   );
 }
 
@@ -133,7 +135,7 @@ export function collectEffectCharges({
   }
 
   function creatorOf(runner: SyntaxNode): string | undefined {
-    for (const ancestor of sourceCode.getAncestors(runner).toReversed()) {
+    for (const ancestor of toReversed(sourceCode.getAncestors(runner))) {
       if (!isFunctionOrClass(ancestor)) {
         continue;
       }
@@ -269,7 +271,7 @@ export function collectEffectCharges({
 
       const { source } = expression;
 
-      if (source.type !== "Literal" || !isString(source.value)) {
+      if (source.type !== "Literal" || isNotString(source.value)) {
         return void chargeModule({
           node: expression,
           specifier: sourceCode.getText(source),
@@ -302,8 +304,8 @@ export function collectEffectCharges({
     "FunctionDeclaration"(declaration) {
       if (declaration.id != null && !isGenerator(declaration)) {
         recordLocal(
-          sourceCode.getDeclaredVariables(declaration).filter(({ defs }) => {
-            return defs.some(({ type }) => {
+          filter(sourceCode.getDeclaredVariables(declaration), ({ defs }) => {
+            return some(defs, ({ type }) => {
               return type === "FunctionName";
             });
           }),

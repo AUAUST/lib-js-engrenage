@@ -1,8 +1,10 @@
 import { join, posix } from "node:path";
 
-import { toArray } from "@auaust/toolkit/array";
+import { flat, map, some, toArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { unique } from "@auaust/toolkit/iterable";
 import { getOwn } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   isPlaced,
@@ -19,7 +21,7 @@ interface IndexedStructure extends Pick<NamespaceStructure, "roles"> {
 }
 
 function contains(directory: Directory, path: string): boolean {
-  return path === directory || path.startsWith(`${directory}/`);
+  return path === directory || startsWith(path, `${directory}/`);
 }
 
 function listBarrelDirectories(
@@ -33,7 +35,7 @@ function listBarrelDirectories(
     if (
       isModule(file) &&
       posix.basename(file) !== indexFile &&
-      !role.children.some((child) => contains(child.path, file))
+      !some(role.children, (child) => contains(child.path, file))
     ) {
       for (
         let directory = posix.dirname(file);
@@ -79,10 +81,10 @@ async function listNestedIndexDirectories(
   isModule: ModuleMatcher,
   located: { node: StructureNode; atRoot: boolean },
 ): Promise<Directory[]> {
-  const [own, nested] = await Promise.all([
+  const [own, nested] = await awaitAll([
     listOwnIndexDirectories(filesystem, structure, isModule, located),
-    Promise.all(
-      located.node.children.map((child) => {
+    awaitAll(
+      map(located.node.children, (child) => {
         return listNestedIndexDirectories(filesystem, structure, isModule, {
           node: child,
           atRoot: located.atRoot && child.kind === "role",
@@ -91,7 +93,7 @@ async function listNestedIndexDirectories(
     ),
   ]);
 
-  return [...own, ...nested.flat()];
+  return [...own, ...flat(nested)];
 }
 
 async function listChildIndexDirectories(
@@ -100,7 +102,7 @@ async function listChildIndexDirectories(
   isModule: ModuleMatcher,
   child: StructureNode,
 ): Promise<Directory[]> {
-  const [indexes, top] = await Promise.all([
+  const [indexes, top] = await awaitAll([
     listNestedIndexDirectories(filesystem, structure, isModule, {
       node: child,
       atRoot: child.kind === "role",
@@ -129,11 +131,11 @@ export async function listIndexDirectories(
 
   const structure = { indexFile, roles };
 
-  const children = await Promise.all(
-    node.children.map((child) => {
+  const children = await awaitAll(
+    map(node.children, (child) => {
       return listChildIndexDirectories(filesystem, structure, isModule, child);
     }),
   );
 
-  return children.flat();
+  return flat(children);
 }

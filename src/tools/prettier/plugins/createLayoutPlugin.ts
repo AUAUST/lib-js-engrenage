@@ -11,9 +11,11 @@ import {
   filterMap,
   findLast,
   flatMap,
-  sort,
+  some,
+  toSorted,
 } from "@auaust/toolkit/array";
 import { mapValues, values } from "@auaust/toolkit/object";
+import { trim } from "@auaust/toolkit/string";
 
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
 import type { TagDeclaration } from "#project/docs";
@@ -52,7 +54,7 @@ function isProgram(value: unknown): value is TSESTree.Program {
 // @debt the ignored node is the outermost one starting after the comment, an approximation of Prettier's own comment attachment
 function findIgnoredRanges(program: TSESTree.Program): readonly Range[] {
   const comments = filter(program.comments ?? [], (comment) => {
-    return comment.value.trim() === "prettier-ignore";
+    return trim(comment.value) === "prettier-ignore";
   });
 
   const ignored = new Map<TSESTree.Comment, TSESTree.Node>();
@@ -86,7 +88,7 @@ function findIgnoredRanges(program: TSESTree.Program): readonly Range[] {
 }
 
 function isContentCharacter(character: string): boolean {
-  return character.trim() !== "";
+  return trim(character) !== "";
 }
 
 function toReplacement(
@@ -150,14 +152,14 @@ function applyEdits(
   const replacements = filterMap(edits, (edit) => {
     const offset = edit.kind === "replace" ? edit.start : edit.offset;
 
-    const ignored = ignoredRanges.some(({ start, end }) => {
+    const ignored = some(ignoredRanges, ({ start, end }) => {
       return offset >= start && offset < end;
     });
 
     return ignored ? undefined : toReplacement(text, edit);
   });
 
-  const ordered = sort([...replacements], (first, second) => {
+  const ordered = toSorted(replacements, (first, second) => {
     return second.start - first.start || second.end - first.end;
   });
 

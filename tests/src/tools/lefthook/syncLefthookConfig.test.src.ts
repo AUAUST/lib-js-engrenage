@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
+import { join } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncLefthookConfig } from "#tools/lefthook/setup/syncLefthookConfig.ts";
@@ -247,20 +249,23 @@ describe("syncLefthookConfig", () => {
 
   test("copies an anchor of a rewritten command into the aliases outside it", async () => {
     const project = createProject(
-      [
-        "pre-commit:",
-        "  commands:",
-        "    engrenage:",
-        "      only:",
-        "        - &agent",
-        '          run: test -n "$OTHER"',
-        "      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer",
-        "    lint:",
-        "      only:",
-        "        - *agent",
-        "      run: echo lint",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "pre-commit:",
+          "  commands:",
+          "    engrenage:",
+          "      only:",
+          "        - &agent",
+          '          run: test -n "$OTHER"',
+          "      run: pnpm --silent --config.verify-deps-before-run=false engrenage gate --staged --defer",
+          "    lint:",
+          "      only:",
+          "        - *agent",
+          "      run: echo lint",
+          "",
+        ],
+        "\n",
+      ),
     );
 
     const config = await loadConfig(project.root);
@@ -281,15 +286,18 @@ describe("syncLefthookConfig", () => {
 
   test("copies an anchor of a removed command into the aliases outside it", async () => {
     const project = createProject(
-      [
-        "pre-commit:",
-        "  commands:",
-        "    engrenage:",
-        "      run: &gate stale",
-        "    lint:",
-        "      run: *gate",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "pre-commit:",
+          "  commands:",
+          "    engrenage:",
+          "      run: &gate stale",
+          "    lint:",
+          "      run: *gate",
+          "",
+        ],
+        "\n",
+      ),
       "export default {};\n",
     );
 

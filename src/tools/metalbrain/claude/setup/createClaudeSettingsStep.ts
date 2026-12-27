@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import {
   claudeFile,
@@ -27,7 +29,7 @@ export function createClaudeSettingsStep(): Step {
       const agents = await source.loadAgents();
 
       return (
-        agents.preferred?.includes("claude") === true &&
+        includes(agents.preferred, "claude") === true &&
         agents.claudeSettings !== false &&
         (await filesystem.exists(claudeFile)) &&
         !(await filesystem.exists(claudeSettingsFile))

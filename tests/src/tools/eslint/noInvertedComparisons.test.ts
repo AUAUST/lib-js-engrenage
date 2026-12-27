@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 
 const file = "src/feature/utils/check.ts";
@@ -16,7 +18,7 @@ async function createLinter() {
 
     const messages = await lint(file, ruleId, source);
 
-    return messages.map(({ fix }) => {
+    return map(messages, ({ fix }) => {
       return fix === undefined
         ? undefined
         : `${source.slice(0, fix.range[0])}${fix.text}${source.slice(fix.range[1])}`;

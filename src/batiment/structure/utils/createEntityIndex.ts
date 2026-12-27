@@ -1,8 +1,9 @@
-import { extname, matchesGlob, posix, relative, resolve } from "node:path";
+import { extname, posix, relative, resolve } from "node:path";
 
-import { assemble, toSorted } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, map } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, freeze, getOwn, values } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   getFileEnvironment,
@@ -15,11 +16,12 @@ import {
   indexRoleName,
   noRoles,
 } from "#batiment/roles/constants";
-import { getNamespaceId, type Scope, type TestVariant } from "#batiment/scopes";
+import { getNamespaceId, type Scope } from "#batiment/scopes";
 import { projectRoot } from "#batiment/structure/constants";
 import { classifyEntityFile } from "#batiment/structure/utils/classifyEntityFile.ts";
 import { createRootFileLocator } from "#batiment/structure/utils/createRootFileLocator.ts";
 import { createStructureEntity } from "#batiment/structure/utils/createStructureEntity.ts";
+import { createVariantResolver } from "#batiment/structure/utils/createVariantResolver.ts";
 import { extendEntityLineage } from "#batiment/structure/utils/extendEntityLineage.ts";
 import { extendRoleLocation } from "#batiment/structure/utils/extendRoleLocation.ts";
 import { getAliasSpecifier } from "#batiment/structure/utils/getAliasSpecifier.ts";
@@ -43,14 +45,6 @@ import type { Directory, File, Globs } from "#types";
 
 const selfSubpath = ".";
 const noNamedFileRoles: readonly NamedFileRole[] = freeze([]);
-
-function sortVariants(
-  variants: readonly TestVariant[],
-): readonly TestVariant[] {
-  return toSorted(variants, (first, second) => {
-    return second.marker.length - first.marker.length;
-  });
-}
 
 /**
  * Indexes the files of `scope` from its walked `structure`; `rootFiles` holds,
@@ -97,27 +91,20 @@ export function createEntityIndex({
   const { namespaces } = scope;
 
   const publicEntries = new Map(
-    namespaces
-      .filter(({ kind }) => kind.entries === true)
-      .flatMap(({ name }) => entries(getOwn(structure, name)?.entries ?? {}))
-      .map(([subpath, file]) => [file, subpath] as const),
+    map(
+      flatMap(
+        filter(namespaces, ({ kind }) => {
+          return kind.entries === true;
+        }),
+        ({ name }) => {
+          return entries(getOwn(structure, name)?.entries ?? {});
+        },
+      ),
+      ([subpath, file]) => [file, subpath] as const,
+    ),
   );
 
-  const variants = new Map(
-    namespaces.map(({ id, kind }) => {
-      return [id, sortVariants(kind.variants ?? [])] as const;
-    }),
-  );
-
-  function variantOf(namespace: string | undefined, path: string) {
-    if (namespace !== undefined) {
-      return variants.get(namespace)?.find(({ name }) => {
-        return (getOwn(testPatterns, name) ?? []).some((glob) => {
-          return matchesGlob(path, glob);
-        });
-      })?.name;
-    }
-  }
+  const variantOf = createVariantResolver(scope, testPatterns);
 
   function rolesOf(name: string): ResolvedRoles {
     return getOwn(namespaceRoles, name) ?? noRoles;
@@ -140,25 +127,29 @@ export function createEntityIndex({
 
     const extension = extname(indexFile ?? "");
     const entry = publicEntries.get(`${node.path}/${namespace.entryFile}`);
-    const directories = node.children.filter(({ kind }) => kind === "role");
+    const directories = filter(node.children, ({ kind }) => kind === "role");
 
-    const roles = directories
-      .filter(({ role }) => {
+    const roles = map(
+      filter(directories, ({ role }) => {
         return (
           role !== undefined && isPublicRole(role, contracts[role], publicRoles)
         );
-      })
-      .map(({ path }) => aliasSpecifierOf(`${path}/*${extension}`));
+      }),
+      ({ path }) => aliasSpecifierOf(`${path}/*${extension}`),
+    );
 
-    const roleFiles = entries(node.roleFiles ?? {}).flatMap(([role, files]) => {
-      return isPublicRole(role, contracts[role], publicRoles) ? files : [];
-    });
+    const roleFiles = flatMap(
+      entries(node.roleFiles ?? {}),
+      ([role, files]) => {
+        return isPublicRole(role, contracts[role], publicRoles) ? files : [];
+      },
+    );
 
     const [index, ...barrels] = indexFile === undefined
       ? []
-      : [node, ...directories].map(({ path }) => posix.join(path, indexFile));
+      : map([node, ...directories], ({ path }) => posix.join(path, indexFile));
 
-    const packaged = [...roleFiles, ...barrels].map((file) => {
+    const packaged = map([...roleFiles, ...barrels], (file) => {
       const subpath = publicEntries.get(file);
 
       return subpath === undefined || packageName === undefined
@@ -167,15 +158,18 @@ export function createEntityIndex({
     });
 
     return freeze(
-      [
-        index === undefined ? undefined : aliasSpecifierOf(index),
-        ...roles,
-        ...roleFiles.map((file) => aliasSpecifierOf(file)),
-        ...packaged,
-        entry === undefined || packageName === undefined
-          ? undefined
-          : `${packageName}${entry.slice(selfSubpath.length)}`,
-      ].filter((specifier) => specifier !== undefined),
+      filter(
+        [
+          index === undefined ? undefined : aliasSpecifierOf(index),
+          ...roles,
+          ...map(roleFiles, (file) => aliasSpecifierOf(file)),
+          ...packaged,
+          entry === undefined || packageName === undefined
+            ? undefined
+            : `${packageName}${entry.slice(selfSubpath.length)}`,
+        ],
+        (specifier) => specifier !== undefined,
+      ),
     );
   }
 
@@ -270,7 +264,7 @@ export function createEntityIndex({
       });
 
       for (const child of node.children) {
-        if (child.path.startsWith(`${directory}/`)) {
+        if (startsWith(child.path, `${directory}/`)) {
           visit(child, entity, namespace, { ...node, path: directory });
         }
       }
@@ -374,7 +368,7 @@ export function createEntityIndex({
   });
 
   const structures = new Map(
-    values(structure).flatMap((namespace) => {
+    flatMap(values(structure), (namespace) => {
       return namespace === undefined
         ? []
         : [[getNamespaceId(scope.key, namespace.name), namespace] as const];
@@ -384,7 +378,7 @@ export function createEntityIndex({
   return {
     entityOf: describe,
     scopeOf(file) {
-      return toProjectPath(file).startsWith("../") ? undefined : scope.dir;
+      return startsWith(toProjectPath(file), "../") ? undefined : scope.dir;
     },
     structureOf(file) {
       const namespace = describe(file)?.namespace;

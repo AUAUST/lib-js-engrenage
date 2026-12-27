@@ -1,4 +1,5 @@
-import { includes } from "@auaust/toolkit/array";
+import { filter, flat, flatMap, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { loadLazy } from "#foundation/modules";
 import type { LoadedConfig } from "#project/config";
@@ -22,23 +23,26 @@ export async function listPackageScripts(
     return scripts === undefined || includes(scripts, script);
   }
 
-  const listed = await Promise.all(
-    contributions.map(async ({ entry, extension }) => {
+  const listed = await awaitAll(
+    map(contributions, async ({ entry, extension }) => {
       if ("runner" in entry) {
         const resolve = await loadLazy(entry);
 
         const resolved = await resolve(config);
 
-        return resolved
-          .filter(({ script }) => isSelected(script))
-          .map(({ script, origin }): ListedScript => {
+        return map(
+          filter(resolved, ({ script }) => {
+            return isSelected(script);
+          }),
+          ({ script, origin }): ListedScript => {
             return {
               script,
               command: `${entry.runner} ${script}`,
               promise: entry.promise,
               origin: `${origin} (${extension.name})`,
             };
-          });
+          },
+        );
       }
 
       if (!isSelected(entry.script)) {
@@ -64,10 +68,9 @@ export async function listPackageScripts(
     }),
   );
 
-  const runners = contributions
-    .map(({ entry }) => entry)
-    .filter((entry) => "runner" in entry)
-    .map(({ runner }) => runner);
+  const runners = flatMap(contributions, ({ entry }) => {
+    return "runner" in entry ? [entry.runner] : [];
+  });
 
-  return { scripts: listed.flat(), runners };
+  return { scripts: flat(listed), runners };
 }

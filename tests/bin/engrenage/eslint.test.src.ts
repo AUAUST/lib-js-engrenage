@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+import { split, trim } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -14,11 +17,14 @@ function createProject() {
       name: "eslint",
       bin: { eslint: "./bin.mjs" },
     }),
-    "node_modules/eslint/bin.mjs": [
-      'import { appendFileSync } from "node:fs";',
-      'appendFileSync(new URL("./runs.jsonl", import.meta.url), `${JSON.stringify(process.argv.slice(2))}\\n`);',
-      "",
-    ].join("\n"),
+    "node_modules/eslint/bin.mjs": join(
+      [
+        'import { appendFileSync } from "node:fs";',
+        'appendFileSync(new URL("./runs.jsonl", import.meta.url), `${JSON.stringify(process.argv.slice(2))}\\n`);',
+        "",
+      ],
+      "\n",
+    ),
   });
 
   mockCwd(project.root);
@@ -29,11 +35,12 @@ function createProject() {
 function readRecordedRuns(
   project: ReturnType<typeof createProject>,
 ): unknown[] {
-  return project
-    .read("node_modules/eslint/runs.jsonl")
-    .trim()
-    .split("\n")
-    .map((line) => JSON.parse(line));
+  return map(
+    split(trim(project.read("node_modules/eslint/runs.jsonl")), "\n"),
+    (line) => {
+      return JSON.parse(line);
+    },
+  );
 }
 
 const flagArguments = ["--flag", "unstable_native_nodejs_ts_config"];

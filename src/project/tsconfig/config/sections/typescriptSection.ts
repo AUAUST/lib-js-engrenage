@@ -1,5 +1,4 @@
-import { composer, object } from "@auaust/toolkit";
-import { once } from "@auaust/toolkit/function";
+import { composer, object, once } from "@auaust/toolkit";
 
 import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";

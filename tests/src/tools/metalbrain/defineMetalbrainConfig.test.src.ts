@@ -4,6 +4,8 @@ import { expect, test } from "vitest";
 
 import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
 import { loadConfig } from "@auaust/metalbrain/config";
+import { find } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 
 import { loadConfig as loadProjectConfig } from "#project/config";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
@@ -51,7 +53,7 @@ test("leaving out one built-in extension's instructions leaves out only them", a
   const { instructions } = await hosted.loadContributions();
 
   const activeOf = (name: string) => {
-    return instructions.find(({ entry }) => entry.name === name)?.active;
+    return find(instructions, ({ entry }) => entry.name === name)?.active;
   };
 
   expect(activeOf("changesets")).toBe(false);
@@ -67,7 +69,7 @@ test("from another directory, the changesets rule and the host's answers are as 
 
   const { config, hosted } = await loadSource(project);
 
-  const own = createHostFunctions(() => Promise.resolve(config));
+  const own = createHostFunctions(() => toPromise(config));
 
   const marker = "<!-- @changesets -->\n<!-- @end -->\n";
 

@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { sort } from "@auaust/toolkit/array";
+import { filter, includes, sort } from "@auaust/toolkit/array";
 import { entries, hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import type { JsonValue } from "#foundation/json";
@@ -21,12 +21,12 @@ export function mergeGenerated<Value extends JsonValue>(
 ): Record<string, Value> {
   const previous = (
     recorded ??
-    keys(current).filter((key) => {
+    filter(keys(current), (key) => {
       return hasOwn(generated, key) && matches(current[key], generated[key]);
     })
   );
 
-  const hand = entries(current).filter(([key]) => !previous.includes(key));
+  const hand = filter(entries(current), ([key]) => !includes(previous, key));
 
   for (const [key, value] of hand) {
     if (hasOwn(generated, key) && !isDeepStrictEqual(value, generated[key])) {
@@ -36,7 +36,7 @@ export function mergeGenerated<Value extends JsonValue>(
     }
   }
 
-  const kept = hand.filter(([key]) => !hasOwn(generated, key));
+  const kept = filter(hand, ([key]) => !hasOwn(generated, key));
 
   return record(sortByKey([...kept, ...entries(generated)]));
 }

@@ -1,4 +1,4 @@
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray, map } from "@auaust/toolkit/array";
 
 import { ensureIncludes, hasOption } from "#foundation/processes";
 import { createTsconfig } from "#project/tsconfig";
@@ -42,7 +42,7 @@ export async function resolveTscProjectArguments(
 
   const projects = isNonEmptyArray(references) ? references : [project];
 
-  return projects.map((checked) => {
+  return map(projects, (checked) => {
     return withNoEmit(["--project", checked, ...args]);
   });
 }

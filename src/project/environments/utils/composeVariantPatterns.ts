@@ -1,3 +1,4 @@
+import { map } from "@auaust/toolkit/array";
 import { freeze, record } from "@auaust/toolkit/object";
 import type { OutputOf } from "@auaust/nexus/options";
 
@@ -17,7 +18,7 @@ export function composeVariantPatterns(
 ): Readonly<Partial<Record<string, Globs>>> {
   return freeze(
     record(
-      variants.map(({ name, marker }) => {
+      map(variants, ({ name, marker }) => {
         const globs: Globs = option.enabled
           ? freeze([`${option.location}${option.suffix}${marker}${extension}`])
           : freeze([]);

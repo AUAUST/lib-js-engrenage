@@ -7,6 +7,7 @@ import { setTimeout } from "node:timers/promises";
 import { describe, expect, test, vi } from "vitest";
 
 import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { gateIdentity } from "#tests/constants.ts";
@@ -60,7 +61,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 6.8 }) }, () => {
     const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
 
     try {
-      const reports = await Promise.all([
+      const reports = await awaitAll([
         runGate(config, { mode: "worktree" }),
         runGate(config, { mode: "worktree" }),
       ]);

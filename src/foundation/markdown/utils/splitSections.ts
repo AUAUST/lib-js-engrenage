@@ -2,14 +2,17 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { frontmatterFromMarkdown } from "mdast-util-frontmatter";
 import { frontmatter } from "micromark-extension-frontmatter";
 
+import { flatMap, map, last as toolkitLast } from "@auaust/toolkit/array";
+import { endsWith, trim } from "@auaust/toolkit/string";
+
 import type { MarkdownSection } from "#foundation/markdown/types";
 
 function trimLineEnding(source: string) {
-  if (source.endsWith("\r\n")) {
+  if (endsWith(source, "\r\n")) {
     return source.slice(0, -2);
   }
 
-  return source.endsWith("\n") ? source.slice(0, -1) : source;
+  return endsWith(source, "\n") ? source.slice(0, -1) : source;
 }
 
 /**
@@ -20,37 +23,40 @@ export function splitSections(
   content: string,
   depth: number,
 ): readonly MarkdownSection[] {
-  const headings = fromMarkdown(content, {
-    extensions: [frontmatter()],
-    mdastExtensions: [frontmatterFromMarkdown()],
-  }).children.flatMap((node) => {
-    const start = node.position?.start.offset;
+  const headings = flatMap(
+    fromMarkdown(content, {
+      extensions: [frontmatter()],
+      mdastExtensions: [frontmatterFromMarkdown()],
+    }).children,
+    (node) => {
+      const start = node.position?.start.offset;
 
-    if (
-      node.type !== "heading" ||
-      node.depth !== depth ||
-      start === undefined ||
-      content[start] !== "#"
-    ) {
-      return [];
-    }
+      if (
+        node.type !== "heading" ||
+        node.depth !== depth ||
+        start === undefined ||
+        content[start] !== "#"
+      ) {
+        return [];
+      }
 
-    const [first] = node.children;
-    const last = node.children.at(-1);
+      const [first] = node.children;
+      const last = toolkitLast(node.children);
 
-    const name = content
-      .slice(
-        first?.position?.start.offset ?? 0,
-        last?.position?.end.offset ?? 0,
-      )
-      .trim();
+      const name = trim(
+        content.slice(
+          first?.position?.start.offset ?? 0,
+          last?.position?.end.offset ?? 0,
+        ),
+      );
 
-    return { name, start };
-  });
+      return { name, start };
+    },
+  );
 
   const bounds = [{ name: undefined, start: 0 }, ...headings];
 
-  return bounds.map(({ name, start }, index) => {
+  return map(bounds, ({ name, start }, index) => {
     const next = bounds[index + 1]?.start;
 
     return {

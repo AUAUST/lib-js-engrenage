@@ -1,3 +1,4 @@
+import { awaitAll } from "@auaust/toolkit/async";
 import type { ProjectSource } from "@auaust/metalbrain/commands";
 
 import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
@@ -18,7 +19,7 @@ export async function loadStepSource(
       const [
         agents,
         { preferred },
-      ] = await Promise.all([source.loadAgents(), context.resolve("agents")]);
+      ] = await awaitAll([source.loadAgents(), context.resolve("agents")]);
 
       return {
         ...agents,

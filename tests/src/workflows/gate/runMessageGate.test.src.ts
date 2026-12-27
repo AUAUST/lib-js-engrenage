@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { repeat } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
@@ -20,15 +22,15 @@ function checkMessage(
   });
 }
 
-const longest = `fix: ${"a".repeat(67)}`;
+const longest = `fix: ${repeat("a", 67)}`;
 
 describe("runMessageGate", () => {
   test.each([
     "fix: thing\n",
     "fix: thing\n\nCloses #1\n",
     "fix: thing\n\nCloses #1\nCloses #2\nTowards #3\n",
-    `${longest}\n\nCloses a/${"b".repeat(100)}#1\n`,
-    `# ${"c".repeat(100)}\n\n${longest}\n`,
+    `${longest}\n\nCloses a/${repeat("b", 100)}#1\n`,
+    `# ${repeat("c", 100)}\n\n${longest}\n`,
     "brain: thing\n\nCloses #1\n# ------------------------ >8 ------------------------\nany diff\n",
     "Merge branch 'main' of https://github.com/x/y\n",
     'Revert "fix: thing"\n\nThis reverts commit abc.\n',

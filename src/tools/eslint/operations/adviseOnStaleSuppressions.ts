@@ -1,3 +1,4 @@
+import { join } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import {
@@ -50,6 +51,6 @@ export async function adviseOnStaleSuppressions(
   }
 
   return output.replace(staleAdvice, () => {
-    return `${file} suppresses violations that no longer occur. Prune them, and the entries of files moved or deleted since, with \`pnpm engrenage eslint:fix ${suppressed.join(" ")}\`.`;
+    return `${file} suppresses violations that no longer occur. Prune them, and the entries of files moved or deleted since, with \`pnpm engrenage eslint:fix ${join(suppressed, " ")}\`.`;
   });
 }

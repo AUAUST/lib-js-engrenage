@@ -2,7 +2,8 @@ import { boolean } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { declare } from "@auaust/nexus/options";
-import { map, toSorted } from "@auaust/toolkit/array";
+import { filter, map, toSorted } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
 import type {
   EntryShape,
@@ -45,7 +46,7 @@ const gated = {
       gated: {
         input: "gated",
         load() {
-          return Promise.resolve(gatedSection);
+          return toPromise(gatedSection);
         },
       },
     },
@@ -143,7 +144,7 @@ describe("createProjectConfig", () => {
   });
 
   test("collects nested extension lists flattened in listed order", () => {
-    const [a, b, c] = ["a", "b", "c"].map((name) => {
+    const [a, b, c] = map(["a", "b", "c"], (name) => {
       return { name };
     });
 
@@ -162,9 +163,9 @@ describe("createProjectConfig", () => {
     }).context.registry;
 
     expect(
-      builtin
-        .registered("sync.targets")
-        .filter(({ extension }) => extension.name === "tools/vscode"),
+      filter(builtin.registered("sync.targets"), ({ extension }) => {
+        return extension.name === "tools/vscode";
+      }),
     ).toEqual([]);
 
     expect(builtin.get("keys", "vscode")).toBeDefined();
@@ -182,8 +183,8 @@ describe("createProjectConfig", () => {
           name: "external-fixture",
           contributes: {
             "docs.tags": [
-              { name: "left", load: () => Promise.resolve(() => []) },
-              { name: "kept", load: () => Promise.resolve(() => []) },
+              { name: "left", load: () => toPromise(() => []) },
+              { name: "kept", load: () => toPromise(() => []) },
             ],
           },
         },
@@ -191,10 +192,14 @@ describe("createProjectConfig", () => {
     }).context.registry;
 
     expect(
-      listed
-        .registered("docs.tags")
-        .filter(({ extension }) => extension.name === "external-fixture")
-        .map(({ entry }) => entry.name),
+      map(
+        filter(listed.registered("docs.tags"), ({ extension }) => {
+          return extension.name === "external-fixture";
+        }),
+        ({ entry }) => {
+          return entry.name;
+        },
+      ),
     ).toEqual(["kept"]);
   });
 
@@ -302,7 +307,7 @@ describe("createProjectConfig", () => {
     });
 
     expect(
-      context.registry.registered("presets").map(({ entry }) => entry.name),
+      map(context.registry.registered("presets"), ({ entry }) => entry.name),
     ).toContain("versioned-preset");
   });
 
@@ -328,7 +333,7 @@ describe("createProjectConfig", () => {
       name: "entry",
       flags: { mode: "strict" },
       load() {
-        return Promise.resolve(undefined);
+        return toPromise(undefined);
       },
     };
 
@@ -372,7 +377,7 @@ describe("createProjectConfig", () => {
               needsEslint: {
                 input: "needsEslint",
                 load() {
-                  return Promise.resolve(gatedSection);
+                  return toPromise(gatedSection);
                 },
               },
             },

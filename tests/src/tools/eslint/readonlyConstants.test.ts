@@ -4,6 +4,7 @@ import { expect, test } from "vitest";
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { constants, entry } from "@auaust/engrenage/roles";
+import { map } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -39,7 +40,7 @@ test("readonly-constants follows the file of the constants role", async () => {
       filePath: project.resolve(file),
     });
 
-    return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+    return map(result?.messages ?? [], ({ ruleId }) => ruleId);
   }
 
   expect(await lint("src/consts.ts")).toContain("batiment/readonly-constants");
@@ -80,7 +81,7 @@ test("readonly-constants accepts frozen values and reports mutable ones", async 
       { filePath: project.resolve("src/constants.ts") },
     );
 
-    return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+    return map(result?.messages ?? [], ({ ruleId }) => ruleId);
   }
 
   expect(await lint("export const pattern = freeze(/x/);\n")).not.toContain(
@@ -143,7 +144,7 @@ export const schema = null as unknown as ${type};
       { filePath: project.resolve("src/constants.ts") },
     );
 
-    return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+    return map(result?.messages ?? [], ({ ruleId }) => ruleId);
   }
 
   expect(await lint("Schema<readonly string[]>")).not.toContain(

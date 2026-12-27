@@ -1,6 +1,8 @@
 import { parse } from "valibot";
 import { expect, test } from "vitest";
 
+import { isFrozen } from "@auaust/toolkit/object";
+
 import { role, rolesSchema } from "#batiment/roles";
 
 test("role returns its definition frozen, accepted as a source role", () => {
@@ -12,7 +14,7 @@ test("role returns its definition frozen, accepted as a source role", () => {
 
   const declared = role(definition);
 
-  expect(Object.isFrozen(declared)).toBe(true);
+  expect(isFrozen(declared)).toBe(true);
   expect(declared).toEqual(definition);
   expect(parse(rolesSchema.schema, [declared])).toEqual([definition]);
 });

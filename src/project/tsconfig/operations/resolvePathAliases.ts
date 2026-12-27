@@ -2,8 +2,10 @@ import { glob as globFiles, stat } from "node:fs/promises";
 import { relative } from "node:path";
 
 import { iterable } from "@auaust/toolkit";
-import { sort } from "@auaust/toolkit/array";
+import { filter, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries } from "@auaust/toolkit/object";
+import { endsWith, includes, split } from "@auaust/toolkit/string";
 
 import { resolve, toPosixPath } from "#foundation/filesystem";
 import { isPackageAlias } from "#project/tsconfig/utils/isPackageAlias.ts";
@@ -23,7 +25,7 @@ function toEntryName(
 }
 
 function countWildcards(pattern: string): number {
-  return pattern.split("*").length - 1;
+  return split(pattern, "*").length - 1;
 }
 
 function assertWildcards(alias: string, targets: readonly string[]) {
@@ -60,7 +62,7 @@ export async function resolvePathAliases(
       continue;
     }
 
-    const hasPattern = aliasPattern.includes("*");
+    const hasPattern = includes(aliasPattern, "*");
 
     if (targets.length === 0) {
       throw new Error(`Alias '${aliasPattern}' has no configured paths`);
@@ -81,7 +83,7 @@ export async function resolvePathAliases(
       const prefix = pattern.slice(0, wildcard);
       const suffix = pattern.slice(wildcard + 1);
 
-      const isDirectoryEntry = hasPattern && pattern.endsWith("*/index.ts");
+      const isDirectoryEntry = hasPattern && endsWith(pattern, "*/index.ts");
 
       const matches = await Array.fromAsync(
         globFiles(pattern, {
@@ -89,15 +91,15 @@ export async function resolvePathAliases(
         }),
       );
 
-      const isFile = await Promise.all(
-        matches.map(async (match) => {
+      const isFile = await awaitAll(
+        map(matches, async (match) => {
           const stats = await stat(resolve(rootPath, match));
 
           return stats.isFile();
         }),
       );
 
-      const files = sort(matches.filter((_, index) => isFile[index]));
+      const files = sort(filter(matches, (_, index) => isFile[index]));
 
       for (const file of files) {
         const path = toPosixPath(file);

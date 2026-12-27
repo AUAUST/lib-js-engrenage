@@ -4,6 +4,9 @@ import { gfmTableFromMarkdown } from "mdast-util-gfm-table";
 import { frontmatter } from "micromark-extension-frontmatter";
 import { gfmTable } from "micromark-extension-gfm-table";
 
+import { first, flatMap, last } from "@auaust/toolkit/array";
+import { trim } from "@auaust/toolkit/string";
+
 import type { MarkdownBlock, MarkdownItem } from "#foundation/markdown/types";
 
 type MarkdownNode = ReturnType<typeof fromMarkdown>["children"][number];
@@ -16,7 +19,7 @@ function rangeOf({ position }: MarkdownNode) {
 }
 
 function listItems(nodes: readonly MarkdownNode[]): MarkdownItem[] {
-  return nodes.flatMap((node): MarkdownItem | [] => {
+  return flatMap(nodes, (node): MarkdownItem | [] => {
     const range = rangeOf(node);
 
     if (range === undefined) {
@@ -24,7 +27,7 @@ function listItems(nodes: readonly MarkdownNode[]): MarkdownItem[] {
     }
 
     const nested = node.type === "listItem"
-      ? node.children.flatMap((child) => {
+      ? flatMap(node.children, (child) => {
           return child.type === "list" ? child.children : [];
         })
       : [];
@@ -39,52 +42,55 @@ function listItems(nodes: readonly MarkdownNode[]): MarkdownItem[] {
  * unnamed kind as `other`.
  */
 export function listBlocks(content: string): readonly MarkdownBlock[] {
-  return fromMarkdown(content, {
-    extensions: [frontmatter(), gfmTable()],
-    mdastExtensions: [frontmatterFromMarkdown(), gfmTableFromMarkdown()],
-  }).children.flatMap((node): MarkdownBlock | [] => {
-    const range = rangeOf(node);
+  return flatMap(
+    fromMarkdown(content, {
+      extensions: [frontmatter(), gfmTable()],
+      mdastExtensions: [frontmatterFromMarkdown(), gfmTableFromMarkdown()],
+    }).children,
+    (node): MarkdownBlock | [] => {
+      const range = rangeOf(node);
 
-    if (range === undefined) {
-      return [];
-    }
+      if (range === undefined) {
+        return [];
+      }
 
-    const { start, end } = range;
+      const { start, end } = range;
 
-    if (node.type === "heading") {
-      const name = content
-        .slice(
-          node.children.at(0)?.position?.start.offset ?? start,
-          node.children.at(-1)?.position?.end.offset ?? start,
-        )
-        .trim();
+      if (node.type === "heading") {
+        const name = trim(
+          content.slice(
+            first(node.children)?.position?.start.offset ?? start,
+            last(node.children)?.position?.end.offset ?? start,
+          ),
+        );
+
+        return {
+          kind: "heading",
+          depth: node.depth,
+          name,
+          start,
+          end,
+        };
+      }
+
+      if (node.type === "list" || node.type === "table") {
+        return {
+          kind: node.type,
+          items: listItems(
+            node.type === "table" ? node.children.slice(1) : node.children,
+          ),
+          start,
+          end,
+        };
+      }
 
       return {
-        kind: "heading",
-        depth: node.depth,
-        name,
+        kind: node.type === "code" || node.type === "paragraph"
+          ? node.type
+          : "other",
         start,
         end,
       };
-    }
-
-    if (node.type === "list" || node.type === "table") {
-      return {
-        kind: node.type,
-        items: listItems(
-          node.type === "table" ? node.children.slice(1) : node.children,
-        ),
-        start,
-        end,
-      };
-    }
-
-    return {
-      kind: node.type === "code" || node.type === "paragraph"
-        ? node.type
-        : "other",
-      start,
-      end,
-    };
-  });
+    },
+  );
 }

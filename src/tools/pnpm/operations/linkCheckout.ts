@@ -3,6 +3,9 @@ import { join, normalize } from "node:path";
 
 import { looseObject, optional, record, string } from "valibot";
 
+import { map } from "@auaust/toolkit/array";
+import { toLowerCase } from "@auaust/toolkit/string";
+
 import { packageJsonFile } from "#constants";
 import { pathExists, resolve } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
@@ -42,7 +45,7 @@ async function isDependency(root: Directory, name: string) {
 }
 
 async function requireBuild(checkout: Directory, manifest: PackageManifest) {
-  const executables = listExecutables(manifest).map(([, file]) => {
+  const executables = map(listExecutables(manifest), ([, file]) => {
     return normalize(file);
   });
 
@@ -84,7 +87,7 @@ export async function linkCheckout(
 
   const origin = await readOriginRepository(checkout);
 
-  if (origin?.toLowerCase() !== repository.toLowerCase()) {
+  if (toLowerCase(origin) !== toLowerCase(repository)) {
     throw new Error(
       `The checkout ${checkout} has ${origin === undefined ? "no GitHub `origin`" : `origin ${origin}`}, not ${repository}`,
     );

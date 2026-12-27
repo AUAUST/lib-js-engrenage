@@ -1,5 +1,4 @@
-import { isFunction } from "@auaust/toolkit";
-import { once } from "@auaust/toolkit/function";
+import { isFunction, once } from "@auaust/toolkit";
 import type { MetalbrainInput } from "@auaust/metalbrain/config";
 
 import { createRootedDefiner } from "#foundation/config";

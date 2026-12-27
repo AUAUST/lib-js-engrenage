@@ -8,6 +8,8 @@ import {
 } from "typescript";
 import { expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 
@@ -44,7 +46,7 @@ export const everyExtension = extensions["*"];
     types: [],
   });
 
-  const messages = getPreEmitDiagnostics(program).map(({ messageText }) => {
+  const messages = map(getPreEmitDiagnostics(program), ({ messageText }) => {
     return flattenDiagnosticMessageText(messageText, "\n");
   });
 

@@ -1,5 +1,10 @@
 import { join, posix } from "node:path";
 
+import { flatMap, map, some, join as toolkitJoin } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { groupByToMap } from "@auaust/toolkit/iterable";
+import { endsWith } from "@auaust/toolkit/string";
+
 import { namespaceMetadataFile } from "#batiment/scopes/constants";
 import {
   listNamespaceDirectories,
@@ -30,16 +35,15 @@ function createPatternAlias(
 }
 
 function assertUniqueRootFiles(namespace: string, files: readonly Alias[]) {
-  for (const [key, shared] of Map.groupBy(files, (alias) => alias.key)) {
+  for (const [key, shared] of groupByToMap(files, (alias) => alias.key)) {
     if (shared.length > 1) {
       throw new Error(
-        `${shared
-          .map(({ path }) => {
+        `${toolkitJoin(
+          map(shared, ({ path }) => {
             return path;
-          })
-          .join(
-            " and ",
-          )} share the alias ${key} in several directories of the ${namespace} namespace, which address their root files by name alone: rename or move all but one, or set \`qualified\` in the ${namespaceMetadataFile} of their directories to address each file under its directory name`,
+          }),
+          " and ",
+        )} share the alias ${key} in several directories of the ${namespace} namespace, which address their root files by name alone: rename or move all but one, or set \`qualified\` in the ${namespaceMetadataFile} of their directories to address each file under its directory name`,
       );
     }
   }
@@ -56,8 +60,8 @@ export async function createSourceAliases(
   const { indexFile, entryFile } = structure;
   const namespaceDirectories = listNamespaceDirectories(structure);
 
-  const aliases = await Promise.all(
-    namespaceDirectories.map(async (directory) => {
+  const aliases = await awaitAll(
+    map(namespaceDirectories, async (directory) => {
       function keyOf(path: string): string {
         const key = posix.relative(directory.directory, path);
 
@@ -68,13 +72,13 @@ export async function createSourceAliases(
         recursive: false,
       });
 
-      const files = listed.flatMap((file): Alias[] => {
+      const files = flatMap(listed, (file): Alias[] => {
         const name = posix.basename(file);
 
         if (
           name === indexFile ||
           name === entryFile ||
-          declarations.some((suffix) => name.endsWith(suffix))
+          some(declarations, (suffix) => endsWith(name, suffix))
         ) {
           return [];
         }
@@ -87,7 +91,7 @@ export async function createSourceAliases(
       });
 
       const held = [
-        ...directory.node.children.map((child) => {
+        ...map(directory.node.children, (child) => {
           return createPatternAlias(scope, keyOf(child.path), child.path);
         }),
         ...(await createExactAliases(filesystem, {
@@ -105,9 +109,9 @@ export async function createSourceAliases(
     }),
   );
 
-  const files = aliases.flatMap((each) => each.files);
+  const files = flatMap(aliases, (each) => each.files);
 
   assertUniqueRootFiles(structure.name, files);
 
-  return [...aliases.flatMap(({ held }) => held), ...files];
+  return [...flatMap(aliases, ({ held }) => held), ...files];
 }

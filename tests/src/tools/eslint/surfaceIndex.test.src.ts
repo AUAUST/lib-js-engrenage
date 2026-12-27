@@ -9,6 +9,9 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+import { keys } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint } from "#project/roles";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -57,7 +60,7 @@ describe("getSurfaceIndex", () => {
     const functions = project.resolve("src/project/feature/utils/functions.ts");
 
     const program = createProgram(
-      Object.keys(files).map((file) => project.resolve(file)),
+      map(keys(files), (file) => project.resolve(file)),
       {
         module: ModuleKind.ESNext,
         moduleResolution: ModuleResolutionKind.Bundler,
@@ -70,7 +73,7 @@ describe("getSurfaceIndex", () => {
     function reachesOf(name: string) {
       const symbol = symbolNamed(program, functions, name);
 
-      return (["package", "domain", "module"] as const).filter((reach) => {
+      return filter(["package", "domain", "module"] as const, (reach) => {
         return surface.isExported(symbol, reach);
       });
     }

@@ -8,6 +8,8 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
@@ -55,7 +57,8 @@ function listDiagnostics(tsconfig: string) {
     noEmit: true,
   });
 
-  return [...parsed.errors, ...getPreEmitDiagnostics(program)].map(
+  return map(
+    [...parsed.errors, ...getPreEmitDiagnostics(program)],
     ({ messageText }) => {
       return flattenDiagnosticMessageText(messageText, "\n");
     },
@@ -95,7 +98,7 @@ describe("namespaces spanning several environments", () => {
       { filePath: project.resolve("src/core/index.ts") },
     );
 
-    expect(result?.messages.map(({ ruleId }) => ruleId)).toContain(
+    expect(map(result?.messages, ({ ruleId }) => ruleId)).toContain(
       "batiment/import-surfaces",
     );
   });

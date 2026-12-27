@@ -1,4 +1,6 @@
-import { isString } from "@auaust/toolkit/string";
+import { every, map, some } from "@auaust/toolkit/array";
+import { isString } from "@auaust/toolkit/guard";
+import { includes, split } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
 import { readJsonValue } from "#foundation/json";
@@ -17,16 +19,16 @@ const prepareLocation: [string, string] = ["scripts", "prepare"];
 
 const restoreScript = `pnpm ${restoreLinksCommand}`;
 
-const restoreWords = restoreLinksCommand.split(" ");
+const restoreWords = split(restoreLinksCommand, " ");
 
 function isRestore({ words }: ShellCommand) {
-  const texts = words.map(readShellLiteral);
+  const texts = map(words, readShellLiteral);
 
   const command = texts[0] === "pnpm" ? texts.slice(1) : texts;
 
   return (
     command.length === restoreWords.length &&
-    command.every((text, index) => {
+    every(command, (text, index) => {
       return text === restoreWords[index];
     })
   );
@@ -46,15 +48,15 @@ export async function syncPrepare(config: LoadedConfig) {
       update(content, path) {
         const prepare = readJsonValue(content, path, prepareLocation);
 
-        if (prepare !== undefined && !isString(prepare)) {
+        if (isString(prepare)) {
+          if (
+            includes(prepare, restoreLinksCommand) &&
+            some(parseShell(prepare), isRestore)
+          ) {
+            return content;
+          }
+        } else if (prepare !== undefined) {
           throw new Error(`${path} scripts.prepare is no string`);
-        }
-
-        if (
-          prepare?.includes(restoreLinksCommand) === true &&
-          parseShell(prepare).some(isRestore)
-        ) {
-          return content;
         }
 
         return writePackageJsonValue(

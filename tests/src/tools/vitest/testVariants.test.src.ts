@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { startVitest } from "vitest/node";
 
+import { find, map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createVitestConfig } from "#tools/vitest/operations/createVitestConfig.ts";
@@ -41,7 +43,7 @@ async function collect(root: string, mode: "test" | "build") {
   );
 
   try {
-    return vitest.state.getFiles().map((file) => {
+    return map(vitest.state.getFiles(), (file) => {
       return [
         file.name,
         file.result?.state,
@@ -113,7 +115,7 @@ describe("test variants", () => {
   test("runs the plain and dist variants through the package in build mode", async () => {
     const files = await collect(createLibrary().root, "build");
 
-    expect(files.map(([name, state]) => [name, state])).toEqual(
+    expect(map(files, ([name, state]) => [name, state])).toEqual(
       expect.arrayContaining([
         ["tests/built.test.dist.ts", "pass"],
         ["tests/plain.test.ts", "pass"],
@@ -133,7 +135,7 @@ describe("test variants", () => {
 
     const files = await collect(project.root, "build");
 
-    const failed = files.find(([name]) => name === "tests/plain.test.ts");
+    const failed = find(files, ([name]) => name === "tests/plain.test.ts");
 
     expect(failed?.[1]).toBe("fail");
     expect(failed?.[2]).toContain("resolves to the source");

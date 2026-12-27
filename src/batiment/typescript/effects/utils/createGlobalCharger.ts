@@ -1,5 +1,8 @@
 import type { SourceCode } from "eslint";
 
+import { flatMap, join, some } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import {
   rankGlobal,
   type EffectGlobals,
@@ -54,7 +57,7 @@ export function createGlobalCharger({
   function chargeGlobal(root: SyntaxNode, name: string) {
     const ancestors = sourceCode.getAncestors(root);
 
-    if (ancestors.some(({ type }) => typeNodeTypes.has(type))) {
+    if (some(ancestors, ({ type }) => typeNodeTypes.has(type))) {
       return;
     }
 
@@ -64,7 +67,7 @@ export function createGlobalCharger({
       return;
     }
 
-    const written = [...name.split("."), ...access.members];
+    const written = [...split(name, "."), ...access.members];
 
     let path = written;
 
@@ -94,7 +97,7 @@ export function createGlobalCharger({
         operation: access.invoked || passed ? "invoke" : "read",
         sideEffect: false,
         hint: passed ? "pass" : undefined,
-        binding: written.join("."),
+        binding: join(written, "."),
         unit: `the global \`${global}\``,
         target: { evaluation: effects.levels[0], invocation: level },
       });
@@ -120,7 +123,7 @@ export function createGlobalCharger({
 
     const references = [
       ...scope.through,
-      ...scope.variables.flatMap(({ defs, references: used }) => {
+      ...flatMap(scope.variables, ({ defs, references: used }) => {
         return defs.length === 0 ? used : [];
       }),
     ];

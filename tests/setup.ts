@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, vi } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 import { startsWith } from "@auaust/toolkit/string";
 
@@ -27,7 +28,7 @@ beforeEach(() => {
 
 afterEach(() => {
   if (unexpectedStderr.length > 0) {
-    throw new Error(`Unexpected stderr output:\n${unexpectedStderr.join("")}`);
+    throw new Error(`Unexpected stderr output:\n${join(unexpectedStderr, "")}`);
   }
 });
 

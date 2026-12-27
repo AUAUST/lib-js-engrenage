@@ -1,6 +1,7 @@
 import { getRunContext } from "@auaust/extendo";
 import { createExecutable } from "@auaust/extendo/executables";
-import { flat, map, toArray } from "@auaust/toolkit/array";
+import { flat, join, map, toArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import {
   listBlockingDiagnostics,
@@ -21,7 +22,7 @@ import type { Invocation, Prompter } from "#project/steps";
 import type { Directory } from "#types";
 
 function describe({ command, args }: Invocation): string {
-  return [command, ...args].join(" ");
+  return join([command, ...args], " ");
 }
 
 async function invokeCommand(root: Directory, invocation: Invocation) {
@@ -94,9 +95,7 @@ export default async function ({ yes }: { yes: boolean }): Promise<void> {
   const filesystems = await formatChanges(config);
 
   reportSyncResults(
-    flat(
-      await Promise.all(filesystems.map((filesystem) => filesystem.flush())),
-    ),
+    flat(await awaitAll(map(filesystems, (filesystem) => filesystem.flush()))),
     config.context.reporter,
   );
 

@@ -1,5 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { max } from "@auaust/toolkit/math";
+
 import { packages } from "#constants";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runGateBinary } from "#project/gate";
@@ -99,7 +102,7 @@ describe("runGateTests", () => {
 
     vi.mocked(runGateBinary).mockImplementation(async () => {
       running += 1;
-      concurrent = Math.max(concurrent, running);
+      concurrent = max(concurrent, running);
 
       await new Promise(setImmediate);
 
@@ -114,7 +117,7 @@ describe("runGateTests", () => {
     });
 
     expect(
-      vi.mocked(runGateBinary).mock.calls.map(([, , [command]]) => command),
+      map(vi.mocked(runGateBinary).mock.calls, ([, , [command]]) => command),
     ).toEqual(["run", "related"]);
 
     expect(concurrent).toBe(1);

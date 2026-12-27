@@ -1,3 +1,5 @@
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { zod } from "#constants";
 import { createUpstreamRules } from "#tools/eslint/defaults/operations/createUpstreamRules.ts";
 import { docLength } from "#tools/eslint/defaults/rules/docLength.ts";
@@ -45,7 +47,7 @@ export async function createDefaultsPlugin(
     tsconfigPath,
     typescript,
     { tsconfig },
-  ] = await Promise.all([
+  ] = await awaitAll([
     config.resolve("docs"),
     config.resolve("entities"),
     config.resolve("format"),

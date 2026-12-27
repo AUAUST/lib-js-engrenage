@@ -1,5 +1,7 @@
 import ignore from "ignore";
 
+import { endsWith } from "@auaust/toolkit/string";
+
 import { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
 import type { Globs } from "#types";
 
@@ -23,7 +25,7 @@ export function createIgnoreMatcher(
 
     return (
       matcher.ignores(normal) ||
-      (!normal.endsWith("/") && matcher.ignores(`${normal}/`))
+      (!endsWith(normal, "/") && matcher.ignores(`${normal}/`))
     );
   };
 }

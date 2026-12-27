@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 
 import { assemble } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -28,7 +29,7 @@ async function createPackageFields(
     { node },
     { published },
     visibility,
-  ] = await Promise.all([
+  ] = await awaitAll([
     scoped.resolve("name"),
     scoped.resolve("version"),
     scoped.resolve("license"),
@@ -55,7 +56,7 @@ async function createPackageFields(
 }
 
 export async function syncWorkspaceFiles(config: LoadedConfig) {
-  const [configs, scopes, scopeExports] = await Promise.all([
+  const [configs, scopes, scopeExports] = await awaitAll([
     listScopeConfigs(config),
     config.resolve("aliases.scopes"),
     resolveScopeExports(config),

@@ -1,3 +1,5 @@
+import { filter, flat, map as toolkitMap } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { map } from "@auaust/toolkit/iterable";
 import { record, values } from "@auaust/toolkit/object";
 
@@ -11,13 +13,14 @@ import * as builtins from "#workflows/builtins/entry.ts";
 export async function composeInputSchemas(
   config: LoadedConfig,
 ): Promise<Record<string, ConfigSchema>> {
-  const owners = new Set(values(builtins).map(({ name }) => name));
+  const owners = new Set(toolkitMap(values(builtins), ({ name }) => name));
 
-  const declared = await Promise.all(
-    config.context.registry
-      .list("keys")
-      .filter(({ owner }) => owners.has(owner.name))
-      .map(async ({ key, declaration: keyDeclaration }) => {
+  const declared = await awaitAll(
+    toolkitMap(
+      filter(config.context.registry.list("keys"), ({ owner }) => {
+        return owners.has(owner.name);
+      }),
+      async ({ key, declaration: keyDeclaration }) => {
         const { input } = keyDeclaration;
 
         if (input === undefined) {
@@ -37,12 +40,13 @@ export async function composeInputSchemas(
             schema: declaration.schema,
           },
         ];
-      }),
+      },
+    ),
   );
 
   const schemas = new Map<string, { key: string; schema: ConfigSchema }>();
 
-  for (const { key, input, schema } of declared.flat()) {
+  for (const { key, input, schema } of flat(declared)) {
     const known = schemas.get(input);
 
     if (known === undefined) {

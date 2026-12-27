@@ -2,6 +2,9 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, last } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -179,7 +182,7 @@ describe("loadConfig", () => {
 
     const { generated } = await config.resolve("files");
 
-    expect(generated.filter((glob) => glob.startsWith("src/"))).toEqual([
+    expect(filter(generated, (glob) => startsWith(glob, "src/"))).toEqual([
       "src/generated/**",
     ]);
 
@@ -393,7 +396,7 @@ describe("loadConfig", () => {
     const owner = registry.owner("slots", "externalFixture.entries");
 
     expect(owner?.name).toBe("external-fixture");
-    expect(registry.extensions.at(-1)).toBe(owner);
+    expect(last(registry.extensions)).toBe(owner);
   });
 
   test("reads the key of a listed extension through the open resolver", async () => {
@@ -441,7 +444,7 @@ describe("loadConfig", () => {
     const invalid = createProjectConfig({
       root: fixture,
       raw: {
-        extensions: extensions.filter(({ name }) => {
+        extensions: filter(extensions, ({ name }) => {
           return name === "external-fixture";
         }),
         externalFixture: { label: 1 },

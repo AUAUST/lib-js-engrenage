@@ -1,3 +1,5 @@
+import { every } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 import type { BinaryTrapFinder } from "@auaust/metalbrain/runtimes";
 
 import { readShellLiteral } from "#foundation/shell";
@@ -11,8 +13,8 @@ export function createEslintFixFinder(command: string): BinaryTrapFinder {
     if (
       name === "engrenage" &&
       readShellLiteral(subcommand) === command &&
-      files.every((arg) => {
-        return readShellLiteral(arg)?.startsWith("-");
+      every(files, (arg) => {
+        return startsWith(readShellLiteral(arg), "-");
       })
     ) {
       return `\`pnpm engrenage ${command}\` without files lints the whole project: name the files to lint`;

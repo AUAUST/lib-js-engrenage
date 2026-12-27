@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { launch } from "@auaust/extendo/launch";
+import { awaitAll } from "@auaust/toolkit/async";
 
 await launch(async () => {
   const { loadEngrenageProgram } = await import("#workflows/cli");
@@ -10,7 +11,7 @@ await launch(async () => {
 
     return {
       root: createBatiment(async () => {
-        const [{ createCommandHost }, { loadRunConfig }] = await Promise.all([
+        const [{ createCommandHost }, { loadRunConfig }] = await awaitAll([
           import("#project/structure"),
           import("#tools/extendo"),
         ]);

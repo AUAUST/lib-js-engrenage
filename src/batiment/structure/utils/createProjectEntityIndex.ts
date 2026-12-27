@@ -1,5 +1,7 @@
 import { relative, resolve } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { memoize, once } from "@auaust/toolkit/function";
 import { values } from "@auaust/toolkit/object";
 
@@ -27,7 +29,7 @@ export function createProjectEntityIndex({
   indexScope(scope: Scope): Promise<EntityIndex>;
 }): ProjectEntityIndex {
   const scopes = new Map(
-    values(tree.scopes).map((scope) => [scope.dir, scope] as const),
+    map(values(tree.scopes), (scope) => [scope.dir, scope] as const),
   );
 
   const findScope = createScopeFinder(scopes.keys());
@@ -46,8 +48,8 @@ export function createProjectEntityIndex({
 
   const load = once(async (): Promise<EntityIndex> => {
     const indexes = new Map(
-      await Promise.all(
-        [...scopes].map(async ([dir, scope]) => {
+      await awaitAll(
+        map([...scopes], async ([dir, scope]) => {
           return [dir, await indexOnce(scope)] as const;
         }),
       ),

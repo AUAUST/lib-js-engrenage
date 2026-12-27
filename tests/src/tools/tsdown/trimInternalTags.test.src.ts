@@ -2,6 +2,9 @@ import { SourceMap } from "node:module";
 
 import { describe, expect, test } from "vitest";
 
+import { indexOf, join } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { trimInternalTags } from "#tools/tsdown/utils/trimInternalTags.ts";
 
 function trim(code: string) {
@@ -14,36 +17,42 @@ function trim(code: string) {
   return result;
 }
 
-const chunk = [
-  "/**",
-  " * Reads a value.",
-  " *",
-  " * @secret",
-  " * @stable",
-  " */",
-  "declare function read(): string;",
-  "/**",
-  " * @secret only here",
-  " */",
-  "declare const hidden: number;",
-  "export { hidden, read };",
-  "",
-].join("\n");
+const chunk = join(
+  [
+    "/**",
+    " * Reads a value.",
+    " *",
+    " * @secret",
+    " * @stable",
+    " */",
+    "declare function read(): string;",
+    "/**",
+    " * @secret only here",
+    " */",
+    "declare const hidden: number;",
+    "export { hidden, read };",
+    "",
+  ],
+  "\n",
+);
 
 describe("trimInternalTags", () => {
   test("removes internal tags and keeps public ones in the same block", () => {
     expect(trim(chunk).code).toBe(
-      [
-        "/**",
-        " * Reads a value.",
-        " *",
-        " * @stable",
-        " */",
-        "declare function read(): string;",
-        "declare const hidden: number;",
-        "export { hidden, read };",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "/**",
+          " * Reads a value.",
+          " *",
+          " * @stable",
+          " */",
+          "declare function read(): string;",
+          "declare const hidden: number;",
+          "export { hidden, read };",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
@@ -57,7 +66,7 @@ describe("trimInternalTags", () => {
   test("maps a declaration below removed lines to its source line", () => {
     const { code, map } = trim(chunk);
 
-    const line = code.split("\n").indexOf("declare const hidden: number;");
+    const line = indexOf(split(code, "\n"), "declare const hidden: number;");
 
     const entry = new SourceMap({
       version: 3,
@@ -70,7 +79,7 @@ describe("trimInternalTags", () => {
     }).findEntry(line, 0);
 
     expect("originalLine" in entry && entry.originalLine).toBe(
-      chunk.split("\n").indexOf("declare const hidden: number;"),
+      indexOf(split(chunk, "\n"), "declare const hidden: number;"),
     );
   });
 });

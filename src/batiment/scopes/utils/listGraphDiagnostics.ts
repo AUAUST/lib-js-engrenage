@@ -1,4 +1,4 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { findGraphCycles } from "#batiment/scopes/utils/findGraphCycles.ts";
@@ -17,7 +17,7 @@ function createDiagnostic(
   return freeze({
     severity: "error",
     code,
-    message: `${message}: ${path.join(" → ")}`,
+    message: `${message}: ${join(path, " → ")}`,
     files: freeze([]),
   });
 }
@@ -27,7 +27,7 @@ function linkNamespaces(
 ): ReadonlyMap<string, readonly string[]> {
   return new Map(
     map(namespaces, (importer) => {
-      const targets = namespaces.filter((target) => {
+      const targets = filter(namespaces, (target) => {
         return (
           target.id !== importer.id &&
           resolveNamespaceGrant(importer, target) !== undefined
@@ -54,7 +54,7 @@ export function listGraphDiagnostics(
     }),
   );
 
-  const published = packages.filter((entry) => entry.published);
+  const published = filter(packages, (entry) => entry.published);
   const publishedScopes = new Set(map(published, ({ scope }) => scope));
 
   return freeze([
@@ -73,15 +73,18 @@ export function listGraphDiagnostics(
       );
     }),
     ...flatMap(published, ({ scope, installed }) => {
-      return installed
-        .filter((dependency) => !publishedScopes.has(dependency))
-        .map((dependency) => {
+      return map(
+        filter(installed, (dependency) => {
+          return !publishedScopes.has(dependency);
+        }),
+        (dependency) => {
           return createDiagnostic(
             "published-on-private",
             "published scope depending on an unpublished one",
             [scope, dependency],
           );
-        });
+        },
+      );
     }),
   ]);
 }

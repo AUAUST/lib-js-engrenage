@@ -1,3 +1,6 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import type { Extension, MissingSlotPackage } from "#project/config/types";
 import type { Directory } from "#types";
@@ -14,8 +17,9 @@ export async function loadBuiltinExtensions(root: Directory): Promise<{
 }> {
   const missing: MissingSlotPackage[] = [];
 
-  const builtins = await Promise.all(
-    listBuiltinExtensions().map(
+  const builtins = await awaitAll(
+    map(
+      listBuiltinExtensions(),
       async ({ loadPackageSlots, ...extension }): Promise<Extension> => {
         const loaded = await loadPackageSlots?.(root);
 

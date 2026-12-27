@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -41,13 +42,14 @@ async function createLinter() {
 
     expect(result?.fatalErrorCount).toBe(0);
 
-    return (result?.messages ?? [])
-      .filter(({ ruleId }) => {
+    return map(
+      filter(result?.messages ?? [], ({ ruleId }) => {
         return ruleId === "engrenage/no-complex-concise-arrows";
-      })
-      .map(({ line, fix }) => {
+      }),
+      ({ line, fix }) => {
         return { line, fix: fix?.text };
-      });
+      },
+    );
   };
 }
 

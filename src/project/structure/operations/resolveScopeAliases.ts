@@ -1,4 +1,5 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, find, flatMap, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -26,34 +27,35 @@ export async function resolveScopeAliases(
     return config.resolve("aliases");
   }
 
-  const entries = scope.namespaces.filter(({ kind }) => kind.entries === true);
+  const entries = filter(scope.namespaces, ({ kind }) => kind.entries === true);
 
   if (entries.length > 1) {
     throw new Error(
-      `Workspace ${scope.dir} holds several namespaces of package entries, ${entries
-        .map(({ name }) => {
+      `Workspace ${scope.dir} holds several namespaces of package entries, ${join(
+        map(entries, ({ name }) => {
           return name;
-        })
-        .join(" and ")}, whose source aliases would share one table`,
+        }),
+        " and ",
+      )}, whose source aliases would share one table`,
     );
   }
 
   const context = await config.resolve("structure.context");
 
-  const [scoped, structure, isTestFile] = await Promise.all([
+  const [scoped, structure, isTestFile] = await awaitAll([
     config.context.scope(scope.dir),
     context.walk(scope.dir),
     createTestFileMatcher(config),
   ]);
 
-  const [switches, { aliases }, extensionsOf] = await Promise.all([
+  const [switches, { aliases }, extensionsOf] = await awaitAll([
     scoped.input("aliases"),
     // @debt the source aliases' options come from `src.options` whatever the name of the workspace's entries namespace
     scoped.resolve("src.options"),
     createLanguageExtensions(scoped, isModuleLanguage),
   ]);
 
-  const source = entries.find(({ name }) => {
+  const source = find(entries, ({ name }) => {
     return getOwn(structure, name) !== undefined;
   });
 
@@ -73,9 +75,14 @@ export async function resolveScopeAliases(
     },
     bundled: false,
     namespaces: record(
-      scope.namespaces
-        .filter(({ kind }) => isAliasedNamespaceKind(kind))
-        .map(({ name, dirs }) => [name, dirs]),
+      map(
+        filter(scope.namespaces, ({ kind }) => {
+          return isAliasedNamespaceKind(kind);
+        }),
+        ({ name, dirs }) => {
+          return [name, dirs];
+        },
+      ),
     ),
     data: flatMap(scope.namespaces, ({ kind, dirs }) => {
       return kind.name === dataNamespaceKind.name ? dirs : [];

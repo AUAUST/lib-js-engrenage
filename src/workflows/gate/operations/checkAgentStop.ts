@@ -2,6 +2,9 @@ import { createHash } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
+import { join, map } from "@auaust/toolkit/array";
+import { trim } from "@auaust/toolkit/string";
+
 import { readTextFile, resolveWithin } from "#foundation/filesystem";
 import { listIgnoredOutputs } from "#project/generators";
 import { hashTrees } from "#tools/git";
@@ -52,7 +55,7 @@ export async function checkAgentStop(
 
   const stopped = await readTextFile(marker);
 
-  if (stopped?.trim() === tree) {
+  if (trim(stopped) === tree) {
     return;
   }
 
@@ -60,5 +63,5 @@ export async function checkAgentStop(
 
   await writeFile(marker, `${tree}\n`);
 
-  return `${failures.map(formatGateEntry).join("\n")}\nFix them and stop again. If you must stop now, list these failures in your report and stop again without changing any file: the commit gate still refuses this tree.\n`;
+  return `${join(map(failures, formatGateEntry), "\n")}\nFix them and stop again. If you must stop now, list these failures in your report and stop again without changing any file: the commit gate still refuses this tree.\n`;
 }

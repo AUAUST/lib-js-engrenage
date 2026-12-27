@@ -1,6 +1,8 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 import type { Program, Node as TsNode, TypeChecker } from "typescript";
 
+import { every, map, some } from "@auaust/toolkit/array";
+
 import { defineStructureRule } from "#batiment/typescript";
 import { specDocTier } from "#project/docs/constants";
 import { getSurfaceIndex } from "#tools/eslint/defaults/utils/getSurfaceIndex.ts";
@@ -47,7 +49,7 @@ export function defineDocRequirementRule({
   const declarations: ReadonlyMap<
     string,
     TagDeclaration
-  > = new Map(docs.tags.map((tag) => [tag.name, tag] as const));
+  > = new Map(map(docs.tags, (tag) => [tag.name, tag] as const));
 
   const rule = defineStructureRule({
     entities,
@@ -140,7 +142,7 @@ export function defineDocRequirementRule({
 
         return signatures === undefined
           ? isDocumented(statement)
-          : signatures.some((signature) => {
+          : some(signatures, (signature) => {
               return isDocumented(signature);
             });
       }
@@ -156,7 +158,7 @@ export function defineDocRequirementRule({
         const type = checker.getTypeAtLocation(tsNodeOf(node));
         const symbol = type.aliasSymbol ?? type.getSymbol();
 
-        return (symbol?.declarations ?? []).some((declaration) => {
+        return some(symbol?.declarations ?? [], (declaration) => {
           const file = declaration.getSourceFile();
 
           return (
@@ -187,7 +189,7 @@ export function defineDocRequirementRule({
           return false;
         }
 
-        return checker.getBaseTypes(type).some((base) => {
+        return some(checker.getBaseTypes(type), (base) => {
           const property = checker.getPropertyOfType(base, name);
 
           return (
@@ -253,8 +255,8 @@ export function defineDocRequirementRule({
         }
 
         if (
-          !unit.statements.every(isStatementDocumented) &&
-          !unit.statements.every(isPlainAlias)
+          !every(unit.statements, isStatementDocumented) &&
+          !every(unit.statements, isPlainAlias)
         ) {
           context.report({
             loc: {

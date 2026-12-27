@@ -1,5 +1,6 @@
-import { toArray } from "@auaust/toolkit/array";
-import { entries, freeze } from "@auaust/toolkit/object";
+import { freeze, toArray } from "@auaust/toolkit";
+import { map } from "@auaust/toolkit/array";
+import { entries } from "@auaust/toolkit/object";
 
 import { filesIn } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
@@ -19,7 +20,7 @@ export const generatorsSection = declareSection({
     const generators = reading.resolve({});
 
     return freeze(
-      entries(generators).map(([name, { command, inputs, outputs }]) => {
+      map(entries(generators), ([name, { command, inputs, outputs }]) => {
         return freeze({
           name,
           command,

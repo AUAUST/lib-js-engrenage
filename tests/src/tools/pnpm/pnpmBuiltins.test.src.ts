@@ -2,6 +2,10 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
+import { flatMap, toSorted } from "@auaust/toolkit/array";
+import { entries } from "@auaust/toolkit/object";
+import { split } from "@auaust/toolkit/string";
+
 import { pnpmBuiltins } from "#tools/pnpm/constants";
 
 function readCommandTable(): readonly string[] {
@@ -9,7 +13,7 @@ function readCommandTable(): readonly string[] {
 
   const [, table = ""] = /^Commands:\n(.*?)\n\n/msu.exec(help) ?? [];
 
-  return table.split("\n").flatMap((line) => {
+  return flatMap(split(table, "\n"), (line) => {
     const [
       ,
       name = "",
@@ -18,16 +22,16 @@ function readCommandTable(): readonly string[] {
 
     const [, aliases] = /\[alias(?:es)?: ([^\]]+)\]/u.exec(description) ?? [];
 
-    return [name, ...(aliases?.split(", ") ?? [])];
+    return [name, ...(split(aliases, ", ") ?? [])];
   });
 }
 
 describe("pnpmBuiltins", () => {
   test("pins each command and alias of the installed pnpm's command table", () => {
-    const pinned = Object.entries(pnpmBuiltins).flatMap(([name, aliases]) => {
+    const pinned = flatMap(entries(pnpmBuiltins), ([name, aliases]) => {
       return [name, ...aliases];
     });
 
-    expect(readCommandTable().toSorted()).toEqual(pinned.toSorted());
+    expect(toSorted(readCommandTable())).toEqual(toSorted(pinned));
   });
 });

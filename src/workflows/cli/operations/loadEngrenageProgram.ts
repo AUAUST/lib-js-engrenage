@@ -17,7 +17,8 @@ import {
 } from "@auaust/extendo/engine";
 import { defaultExtensions } from "@auaust/extendo/extensions";
 import { scenarioOutput, type Output } from "@auaust/extendo/scenarios";
-import { equals } from "@auaust/toolkit/array";
+import { equals, every, map, some } from "@auaust/toolkit/array";
+import { awaitAllSettled } from "@auaust/toolkit/async";
 import type { ProgramLaunch } from "@auaust/extendo/launch";
 
 import { explainStaleBarrel, resolveRunDebug } from "#tools/extendo";
@@ -86,19 +87,20 @@ async function invokesOnly(
   paths: readonly CommandPath[],
   settings: ResolutionSettings,
 ): Promise<boolean> {
-  const resolutions = await Promise.allSettled(
-    splitInvocations(process.argv.slice(2)).map((args) => {
+  const [resolutions, failures] = await awaitAllSettled(
+    map(splitInvocations(process.argv.slice(2)), (args) => {
       return resolveInvocation(declaration, args, settings);
     }),
   );
 
-  return resolutions.every((settled) => {
+  if (failures.length > 0) {
+    return false;
+  }
+
+  return every(resolutions, (resolution) => {
     return (
-      settled.status === "fulfilled" &&
-      settled.value.kind === "invocation" &&
-      paths.some((path) => {
-        return equals(path, settled.value.path);
-      })
+      resolution.kind === "invocation" &&
+      some(paths, (path) => equals(path, resolution.path))
     );
   });
 }

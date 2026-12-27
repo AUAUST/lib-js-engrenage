@@ -1,7 +1,12 @@
 import { sortPackageJson } from "sort-package-json";
 
 import { isPlainObject } from "@auaust/toolkit";
-import { findIndex, findLastIndex, includes } from "@auaust/toolkit/array";
+import {
+  findIndex,
+  findLastIndex,
+  includes,
+  indexOf,
+} from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import {
@@ -74,7 +79,7 @@ function scriptInsertionIndex(
 
   const order = keys(sorted.scripts);
 
-  const following = order.slice(order.indexOf(script) + 1);
+  const following = order.slice(indexOf(order, script) + 1);
 
   const index = findIndex(properties, (existing) => {
     return includes(following, existing);

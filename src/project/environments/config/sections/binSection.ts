@@ -1,5 +1,4 @@
-import { composer } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { composer, freeze } from "@auaust/toolkit";
 
 import { declareSection } from "#foundation/options";
 import { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";

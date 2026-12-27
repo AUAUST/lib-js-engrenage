@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, find, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+
 import { declareSection } from "#foundation/options";
 import {
   createProjectConfig,
@@ -24,7 +27,7 @@ const themeExtension: Extension = {
     keys: {
       "theme-data.options": {
         load() {
-          return Promise.resolve(themeDataOptionsSection);
+          return toPromise(themeDataOptionsSection);
         },
       },
     },
@@ -87,7 +90,7 @@ function loadProject({
 }
 
 function listNames(entries: readonly { readonly name: string }[]) {
-  return entries.map(({ name }) => name);
+  return map(entries, ({ name }) => name);
 }
 
 async function listRegistered(config: ReturnType<typeof loadProject>) {
@@ -95,7 +98,7 @@ async function listRegistered(config: ReturnType<typeof loadProject>) {
 
   const { environments } = await context.discover();
 
-  return environments.registered.map(({ scope, registration, preset }) => {
+  return map(environments.registered, ({ scope, registration, preset }) => {
     return [scope, registration.name, preset.name];
   });
 }
@@ -152,7 +155,7 @@ describe("scope contributions", () => {
 
     const kinds = await child.resolve("namespaceKinds");
 
-    expect(kinds.find(({ name }) => name === "theme-kind")?.inward).toBe(
+    expect(find(kinds, ({ name }) => name === "theme-kind")?.inward).toBe(
       "sealed",
     );
   });
@@ -193,9 +196,11 @@ describe("scope contributions", () => {
 
     expect(registered).toContainEqual(["theme", "theme-data", "data"]);
 
-    expect(registered.filter(([, name]) => name === "theme-data")).toHaveLength(
-      1,
-    );
+    expect(
+      filter(registered, ([, name]) => {
+        return name === "theme-data";
+      }),
+    ).toHaveLength(1);
 
     const context = await config.resolve("structure.context");
 

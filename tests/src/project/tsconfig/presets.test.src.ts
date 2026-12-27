@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, map } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { createFilesystem } from "#foundation/filesystem/factories/createFilesystem.ts";
 import { apiGroupRoots } from "#project/baseline/constants";
@@ -36,7 +37,8 @@ function createApisProject(source: string, groups?: string[]): string {
       compilerOptions: {
         target: "ESNext",
         lib: ["ESNext"],
-        types: (groups ?? ["timers", "performance", "crypto"]).map(
+        types: map(
+          groups ?? ["timers", "performance", "crypto"],
           (group) => `@auaust/engrenage/apis/${group}`,
         ),
       },
@@ -173,9 +175,12 @@ describe("tsconfig presets", () => {
 
     const { compilerOptions } = showConfig(project);
 
-    const files = runTsc("--listFilesOnly", "-p", project)
-      .split(/\r?\n/)
-      .filter((file) => file.startsWith(library));
+    const files = filter(
+      split(runTsc("--listFilesOnly", "-p", project), /\r?\n/),
+      (file) => {
+        return startsWith(file, library);
+      },
+    );
 
     expect(compilerOptions).toMatchObject({
       paths: {},

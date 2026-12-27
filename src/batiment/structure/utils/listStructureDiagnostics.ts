@@ -1,4 +1,4 @@
-import { assemble, flatMap } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, join, map } from "@auaust/toolkit/array";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import { describeStray } from "#batiment/structure/utils/describeStray.ts";
@@ -33,7 +33,7 @@ function listNodeFindings(
           files: [],
         },
       ],
-    (node.strays ?? []).map((stray) => {
+    map(node.strays ?? [], (stray) => {
       const { code, file } = stray;
       const cause = describeStray(stray);
       const message = `${file} matches no role of ${id}`;
@@ -48,7 +48,7 @@ function listNodeFindings(
         files: [file],
       };
     }),
-    (node.cardinality ?? []).map((violation) => {
+    map(node.cardinality ?? [], (violation) => {
       return {
         ...located,
         code: "cardinality" as const,
@@ -72,26 +72,26 @@ export function listStructureDiagnostics(
   return [
     ...flatMap(nodes, (node) => listNodeFindings(id, node, namespace)),
     ...listSharedPathDiagnostics(id, namespace),
-    ...namespace.unreached.map(({ path, kind, config, files }) => {
+    ...map(namespace.unreached, ({ path, kind, config, files }) => {
       const sources = assemble(config && ["the config"], files);
 
       return {
         severity: "error" as const,
         code: "unreached" as const,
-        message: `unreached ${kind}, declared by ${sources.join(", ")}`,
+        message: `unreached ${kind}, declared by ${join(sources, ", ")}`,
         namespace: id,
         path,
         files,
       };
     }),
-    ...nodes
-      .filter((node) => {
+    ...map(
+      filter(nodes, (node) => {
         return (
           (node.kind === "domain" || node === namespace.root) &&
           node.purpose === undefined
         );
-      })
-      .map((node) => {
+      }),
+      (node) => {
         const root = node === namespace.root;
 
         return {
@@ -104,6 +104,7 @@ export function listStructureDiagnostics(
           path: root ? (namespace.dirs[0] ?? id) : node.path,
           files: [],
         };
-      }),
+      },
+    ),
   ];
 }

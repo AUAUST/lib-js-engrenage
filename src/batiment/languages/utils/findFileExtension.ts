@@ -1,3 +1,5 @@
+import { endsWith } from "@auaust/toolkit/string";
+
 import type { File } from "#types";
 
 /**
@@ -11,7 +13,7 @@ export function findFileExtension(
 
   for (const extension of extensions) {
     if (
-      file.endsWith(extension) &&
+      endsWith(file, extension) &&
       (found === undefined || extension.length > found.length)
     ) {
       found = extension;

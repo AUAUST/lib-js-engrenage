@@ -4,7 +4,7 @@ import { relative } from "node:path";
 import { array, boolean, number, object, optional, string } from "valibot";
 
 import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
-import { includes } from "@auaust/toolkit/array";
+import { filter, includes, join, map, some } from "@auaust/toolkit/array";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { packages } from "#constants";
@@ -56,7 +56,7 @@ export async function reportClones(
 
   if (
     scanned.length === 0 ||
-    ("files" in scope && !scope.files.some((file) => includes(scanned, file)))
+    ("files" in scope && !some(scope.files, (file) => includes(scanned, file)))
   ) {
     return;
   }
@@ -117,33 +117,43 @@ export async function reportClones(
     duplicates,
   } = validate(reportSchema, parseJson(content, reportPath), reportPath);
 
-  const lines = duplicates
-    .filter(({ isNew }) => isNew)
-    .map(({ firstFile, secondFile, kind, method = kind }) => {
-      return {
-        kind: method,
-        locations: [firstFile, secondFile].map(({ name, start, end }) => {
-          return {
-            file: relative(root, name),
-            start,
-            end,
-          };
+  const lines = map(
+    filter(
+      map(
+        filter(duplicates, ({ isNew }) => {
+          return isNew;
         }),
-      };
-    })
-    .filter(({ locations }) => {
-      return (
-        !("files" in scope) ||
-        locations.some(({ file }) => includes(scope.files, file))
+        ({ firstFile, secondFile, kind, method = kind }) => {
+          return {
+            kind: method,
+            locations: map([firstFile, secondFile], ({ name, start, end }) => {
+              return {
+                file: relative(root, name),
+                start,
+                end,
+              };
+            }),
+          };
+        },
+      ),
+      ({ locations }) => {
+        return (
+          !("files" in scope) ||
+          some(locations, ({ file }) => includes(scope.files, file))
+        );
+      },
+    ),
+    ({ kind, locations }) => {
+      const pair = join(
+        map(locations, ({ file, start, end }) => {
+          return `${file}:${start}-${end}`;
+        }),
+        " ~ ",
       );
-    })
-    .map(({ kind, locations }) => {
-      const pair = locations
-        .map(({ file, start, end }) => `${file}:${start}-${end}`)
-        .join(" ~ ");
 
       return `${pair} (${kind})`;
-    });
+    },
+  );
 
-  return lines.length === 0 ? undefined : lines.join("\n");
+  return lines.length === 0 ? undefined : join(lines, "\n");
 }

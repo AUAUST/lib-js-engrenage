@@ -1,3 +1,6 @@
+import { join } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listScopeConfigs } from "#project/workspaces";
 import { barrelHeader } from "#tools/typescript/constants";
 import { createBarrelRenderer } from "#tools/typescript/operations/createBarrelRenderer.ts";
@@ -20,7 +23,7 @@ export async function syncBarrelFiles(config: LoadedConfig) {
   for (const scoped of await listScopeConfigs(config)) {
     const structure = await scoped.resolve("structure");
 
-    const [plans, render] = await Promise.all([
+    const [plans, render] = await awaitAll([
       planBarrels(scoped, structure),
       createBarrelRenderer(scoped),
     ]);
@@ -30,7 +33,7 @@ export async function syncBarrelFiles(config: LoadedConfig) {
 
       rendered.set(plan.file, exports);
 
-      const body = lines.length === 0 ? "export {};" : lines.join("\n");
+      const body = lines.length === 0 ? "export {};" : join(lines, "\n");
 
       await filesystem.write(plan.file, `${barrelHeader}\n\n${body}\n`);
     }

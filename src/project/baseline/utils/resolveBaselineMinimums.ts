@@ -1,7 +1,9 @@
 import { getCompatibleVersions } from "baseline-browser-mapping";
 import nodeReleases from "node-releases/data/processed/envs.json" with { type: "json" };
 
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, toNumber } from "@auaust/toolkit";
+import { map } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
 
 import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot.ts";
 
@@ -9,11 +11,11 @@ import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSn
 function toV8Version(chrome: number): [number, number] {
   const digits = String(chrome);
 
-  return [Number(digits.slice(0, -1)), Number(digits.slice(-1))];
+  return [toNumber(digits.slice(0, -1)), toNumber(digits.slice(-1))];
 }
 
 function reachesV8(v8: string, [major, minor]: [number, number]): boolean {
-  const [nodeMajor = 0, nodeMinor = 0] = v8.split(".").map(Number);
+  const [nodeMajor = 0, nodeMinor = 0] = map(split(v8, "."), Number);
 
   return nodeMajor > major || (nodeMajor === major && nodeMinor >= minor);
 }

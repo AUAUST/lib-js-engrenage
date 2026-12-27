@@ -5,6 +5,8 @@ import { parse } from "yaml";
 
 import { createConfigLoader, type ConfigLoader } from "@auaust/nexus/config";
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
+import { every, some } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { files, project } from "#constants";
 import {
@@ -39,7 +41,7 @@ function readWorkspacePackages(content: string, file: File): readonly Glob[] {
     return [];
   }
 
-  if (!isArray(packages) || !packages.every((glob) => isString(glob))) {
+  if (!isArray(packages) || !every(packages, (glob) => isString(glob))) {
     throw new TypeError(`packages in ${file} must be a list of globs`);
   }
 
@@ -76,14 +78,14 @@ function isWorkspacePackage(
 
   const path = relativeWithin(root, directory);
 
-  const included = packages.some((glob) => {
-    return !glob.startsWith("!") && minimatch(path, glob);
+  const included = some(packages, (glob) => {
+    return !startsWith(glob, "!") && minimatch(path, glob);
   });
 
   return (
     included &&
-    !packages.some((glob) => {
-      return glob.startsWith("!") && minimatch(path, glob.slice(1));
+    !some(packages, (glob) => {
+      return startsWith(glob, "!") && minimatch(path, glob.slice(1));
     })
   );
 }

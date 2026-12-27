@@ -1,14 +1,17 @@
 import { basename, posix } from "node:path";
 
-import { object } from "@auaust/toolkit";
-import { assemble, flat, sort } from "@auaust/toolkit/array";
-import { freeze, getOwn, keys, record } from "@auaust/toolkit/object";
+import { freeze, object } from "@auaust/toolkit";
+import { assemble, filter, find, flat, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { getOwn, keys, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createStructureDomainResolver } from "#batiment/context/factories/createStructureDomainResolver.ts";
 import { createStructureRoleResolver } from "#batiment/context/factories/createStructureRoleResolver.ts";
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
 import { createStructureWalker } from "#batiment/context/operations/createStructureWalker.ts";
 import { describeNamespace } from "#batiment/context/utils/describeNamespace.ts";
+import { dropCollects } from "#batiment/context/utils/dropCollects.ts";
 import {
   listForeignPlacements,
   type EnvironmentPlacements,
@@ -45,21 +48,6 @@ import type { StructureDiagnostic } from "#batiment/report";
 import type { Directories, Directory } from "#types";
 
 const namespaceRoot = ".";
-
-function dropCollects(
-  node: StructureNode,
-  dropped: ReadonlyMap<Directory, ReadonlySet<string>>,
-): StructureNode {
-  const roles = dropped.get(node.path);
-
-  return freeze({
-    ...node,
-    ...(roles === undefined || node.collects === undefined
-      ? {}
-      : { collects: node.collects.filter((role) => !roles.has(role)) }),
-    children: node.children.map((child) => dropCollects(child, dropped)),
-  });
-}
 
 export async function resolveNamespaceStructure({
   name,
@@ -115,7 +103,7 @@ export async function resolveNamespaceStructure({
   function listStrays(
     assigned: Parameters<typeof listStrayFiles>[0],
   ): readonly StrayFile[] {
-    return listStrayFiles(assigned).map((file) => classifyStray(name, file));
+    return map(listStrayFiles(assigned), (file) => classifyStray(name, file));
   }
 
   const roleResolver = createStructureRoleResolver({
@@ -162,8 +150,9 @@ export async function resolveNamespaceStructure({
     });
   }
 
-  const walked = await Promise.all(
-    directories.map(
+  const walked = await awaitAll(
+    map(
+      directories,
       async ({ directory, options: directoryOptions, qualified }) => {
         const declaration = directoryOptions.namespaces[namespaceRoot];
         const scopes = declaration?.roles.enable ?? [];
@@ -197,12 +186,18 @@ export async function resolveNamespaceStructure({
           classifyMirror,
           listStrays,
           stops: [
-            ...listForeignPlacements(placements, directory).map(
+            ...map(
+              listForeignPlacements(placements, directory),
               ({ dir }) => dir,
             ),
-            ...directories
-              .map((other) => other.directory)
-              .filter((other) => other.startsWith(`${directory}/`)),
+            ...filter(
+              map(directories, (other) => {
+                return other.directory;
+              }),
+              (other) => {
+                return startsWith(other, `${directory}/`);
+              },
+            ),
           ],
         });
 
@@ -251,12 +246,17 @@ export async function resolveNamespaceStructure({
   );
 
   function sourcesOf(path: Directory) {
-    return walked
-      .map(({ domainResolver }) => domainResolver.sourcesOf(path))
-      .find((found) => found !== undefined);
+    return find(
+      map(walked, ({ domainResolver }) => {
+        return domainResolver.sourcesOf(path);
+      }),
+      (found) => {
+        return found !== undefined;
+      },
+    );
   }
 
-  const children = flat(walked.map((each) => each.children));
+  const children = flat(map(walked, (each) => each.children));
 
   if (layout?.nature === "static") {
     diagnostics.push(...listLayoutDiagnostics(id, layout, children));
@@ -279,7 +279,7 @@ export async function resolveNamespaceStructure({
     ...(keys(rootRoleFiles).length === 0 ? {} : { roleFiles: rootRoleFiles }),
     ...(rootStrays.length === 0 ? {} : { strays: rootStrays }),
     children: spansDirectories
-      ? walked.map((each): StructureNode => {
+      ? map(walked, (each): StructureNode => {
           const directoryName = posix.relative(scope, each.directory);
 
           const layer = getStructureLayer(
@@ -311,14 +311,14 @@ export async function resolveNamespaceStructure({
 
   const structureRoles = listStructureRoles(
     resolvedRoot,
-    walked.map(({ directory }) => directory),
+    map(walked, ({ directory }) => directory),
     rolesIn,
   );
 
   const dropped = new Map<Directory, ReadonlySet<string>>();
 
   for (const { path, collects } of collectStructureNodes(resolvedRoot)) {
-    const invalid = (collects ?? []).filter((role) => {
+    const invalid = filter(collects ?? [], (role) => {
       const contract = getOwn(structureRoles, role)?.contract;
 
       return contract === undefined || !contract.public || !contract.collected;
@@ -369,7 +369,8 @@ export async function resolveNamespaceStructure({
       strictness,
       ...object.defined({ layout }),
       root: rootNode,
-      unclassified: collectStructureNodes(rootNode).filter(
+      unclassified: filter(
+        collectStructureNodes(rootNode),
         ({ kind }) => kind === "unclassified",
       ),
       roles: structureRoles,

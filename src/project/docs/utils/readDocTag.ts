@@ -1,4 +1,5 @@
 import { isPromise } from "@auaust/toolkit";
+import { find, join, map } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
 
 import { splitDocTag } from "#project/docs/utils/splitDocTag.ts";
@@ -34,9 +35,9 @@ function readValue(
   }
 
   if (result.issues !== undefined) {
-    const issues = result.issues.map(({ message }) => message);
+    const issues = map(result.issues, ({ message }) => message);
 
-    return { message: `@${declaration.name}: ${issues.join("; ")}` };
+    return { message: `@${declaration.name}: ${join(issues, "; ")}` };
   }
 
   return { value: result.value };
@@ -46,7 +47,7 @@ export function readDocTag(
   tags: readonly TagDeclaration[],
   tag: JsdocTag,
 ): ReadDocTag {
-  const declaration = tags.find(({ name }) => name === tag.name);
+  const declaration = find(tags, ({ name }) => name === tag.name);
 
   if (declaration === undefined) {
     return { ok: false, message: `@${tag.name} is not a declared doc tag.` };

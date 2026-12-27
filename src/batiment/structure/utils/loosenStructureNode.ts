@@ -1,3 +1,4 @@
+import { map } from "@auaust/toolkit/array";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import type { StructureKind, StructureNode } from "#batiment/structure/types";
@@ -6,7 +7,7 @@ export function loosenStructureNode(
   node: StructureNode,
   unclassified: StructureKind,
 ): StructureNode {
-  const children = node.children.map((child) => {
+  const children = map(node.children, (child) => {
     return loosenStructureNode(child, unclassified);
   });
 

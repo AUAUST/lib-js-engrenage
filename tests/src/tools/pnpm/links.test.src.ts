@@ -13,6 +13,7 @@ import { dirname } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { captureAction } from "@auaust/extendo/testing";
+import { toPromise } from "@auaust/toolkit/async";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -38,7 +39,7 @@ const installedLibrary = "../.pnpm/extendo/node_modules/@auaust/extendo";
 const shim = "#!/bin/sh\nexec node ../.pnpm/engrenage/node_modules/@auaust/engrenage/dist/bin/engrenage.mjs\n";
 
 function repositories() {
-  return Promise.resolve(
+  return toPromise(
     new Map([
       ["engrenage", "AUAUST/engrenage"],
       ["extendo", "AUAUST/extendo"],

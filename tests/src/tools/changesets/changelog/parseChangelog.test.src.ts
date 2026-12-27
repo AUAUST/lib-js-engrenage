@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { getReleaseLine, parseChangelog } from "#tools/changesets/changelog";
 
 describe("parseChangelog", () => {
@@ -43,41 +45,47 @@ describe("parseChangelog", () => {
   });
 
   test("fails on a selected release holding no change line, reading the rest", () => {
-    const changelog = [
-      "# pkg",
-      "",
-      "## 0.9.0",
-      "",
-      "### Minor Changes",
-      "",
-      "- Remove! the foo option (6c96561d0)",
-      "",
-      "## 0.8.0",
-      "",
-      "### Patch Changes",
-      "",
-      "  ",
-      "",
-      "## 0.7.0",
-      "",
-      "### Patch Changes",
-      "",
-      "- 5c9da0d: Add foo",
-      "",
-    ].join("\n");
+    const changelog = join(
+      [
+        "# pkg",
+        "",
+        "## 0.9.0",
+        "",
+        "### Minor Changes",
+        "",
+        "- Remove! the foo option (6c96561d0)",
+        "",
+        "## 0.8.0",
+        "",
+        "### Patch Changes",
+        "",
+        "  ",
+        "",
+        "## 0.7.0",
+        "",
+        "### Patch Changes",
+        "",
+        "- 5c9da0d: Add foo",
+        "",
+      ],
+      "\n",
+    );
 
     expect(() => {
       return parseChangelog(changelog);
     }).toThrow("Release 0.7.0 holds no `- <Verb> <change>` line (line 15)");
 
     expect(
-      parseChangelog(changelog, {
-        reads: (version) => {
-          return version !== "0.7.0";
+      map(
+        parseChangelog(changelog, {
+          reads: (version) => {
+            return version !== "0.7.0";
+          },
+        }),
+        ({ version, changes }) => {
+          return [version, changes.length];
         },
-      }).map(({ version, changes }) => {
-        return [version, changes.length];
-      }),
+      ),
     ).toEqual([
       ["0.9.0", 1],
       ["0.8.0", 0],

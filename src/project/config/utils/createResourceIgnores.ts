@@ -1,4 +1,12 @@
-import { filterMap, flatMap, includes } from "@auaust/toolkit/array";
+import {
+  filter,
+  filterMap,
+  flatMap,
+  includes,
+  some,
+} from "@auaust/toolkit/array";
+import { getOrSet } from "@auaust/toolkit/maplike";
+import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { anchorGlobs } from "#project/config/utils/anchorGlobs.ts";
 import type { LocatedResource } from "#project/config/types";
@@ -17,20 +25,20 @@ export function createResourceIgnores(
       ? filterMap(location.globs, (glob) => {
           const directory = glob.slice(0, -"/**".length);
 
-          return glob.endsWith("/**") && !/[*?[\]{}!]/u.test(directory)
+          return endsWith(glob, "/**") && !/[*?[\]{}!]/u.test(directory)
             ? directory
             : undefined;
         })
       : [];
   });
 
-  const segments = covered.filter((glob) => !/[/*?[!]/.test(glob));
+  const segments = filter(covered, (glob) => !/[/*?[!]/.test(glob));
 
   function isCovered(path: string): boolean {
     return (
-      directories.some((directory) => {
-        return path.startsWith(`${directory}/`) && path !== `${directory}/**`;
-      }) || path.split("/").some((segment) => includes(segments, segment))
+      some(directories, (directory) => {
+        return startsWith(path, `${directory}/`) && path !== `${directory}/**`;
+      }) || some(split(path, "/"), (segment) => includes(segments, segment))
     );
   }
 
@@ -44,14 +52,12 @@ export function createResourceIgnores(
 
   for (const { title, location } of resources) {
     const lines = "globs" in location
-      ? flatMap(location.globs, anchorGlobs).filter((line) => {
-          return line.startsWith("!") || !isCovered(line.slice(1));
+      ? filter(flatMap(location.globs, anchorGlobs), (line) => {
+          return startsWith(line, "!") || !isCovered(line.slice(1));
         })
       : listPathLine("file" in location ? location.file : location.directory);
 
-    const group = groups.get(title) ?? [];
-
-    groups.set(title, group);
+    const group = getOrSet(groups, title, () => []);
 
     for (const line of lines) {
       if (emitted.has(line)) {

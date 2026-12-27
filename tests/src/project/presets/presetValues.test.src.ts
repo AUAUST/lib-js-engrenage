@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { find, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig } from "#project/config";
 import { constants, types } from "#project/roles";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -13,7 +16,7 @@ const fixture = {
         name: "fixture",
         traits: [],
         load() {
-          return Promise.resolve({
+          return toPromise({
             src: {
               roles: [constants()],
               generated: ["preset/**"],
@@ -52,7 +55,7 @@ async function resolveSource(input: Readonly<Record<string, unknown>>) {
   const source = await createFixtureConfig(input).resolve("src.options");
 
   return {
-    roles: "roles" in source ? source.roles.map(({ name }) => name) : [],
+    roles: "roles" in source ? map(source.roles, ({ name }) => name) : [],
     generated: "generated" in source ? source.generated : [],
   };
 }
@@ -107,11 +110,11 @@ describe("preset values", () => {
 
     const environments = await config.resolve("environments");
 
-    expect(environments.map(({ name }) => name)).toEqual(
+    expect(map(environments, ({ name }) => name)).toEqual(
       expect.arrayContaining(["a", "b", "c"]),
     );
 
-    expect(environments.find(({ name }) => name === "a")).toMatchObject({
+    expect(find(environments, ({ name }) => name === "a")).toMatchObject({
       dirs: ["tuned"],
       bundled: true,
     });

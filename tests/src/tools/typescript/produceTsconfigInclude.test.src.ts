@@ -7,6 +7,9 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
+import { filter, map, toSorted } from "@auaust/toolkit/array";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
@@ -88,9 +91,11 @@ async function syncPlacedProject(
       },
     );
 
-    return parsed?.fileNames
-      .map((file) => file.slice(project.root.length + 1))
-      .toSorted();
+    return toSorted(
+      map(parsed?.fileNames, (file) => {
+        return file.slice(project.root.length + 1);
+      }),
+    );
   };
 }
 
@@ -195,7 +200,7 @@ describe("produceTsconfigInclude", () => {
 
     const dist: readonly string[] = read("tests/tsconfig.dist.json").include;
 
-    expect(dist.filter((glob) => glob.startsWith("../src/"))).toEqual([]);
+    expect(filter(dist, (glob) => startsWith(glob, "../src/"))).toEqual([]);
   });
 
   test("adds no entry while src has no declarations file", async () => {
@@ -223,7 +228,7 @@ describe("produceTsconfigInclude", () => {
 
     expect(include).toContain("**/*.d.ts");
 
-    expect(include.filter((glob) => glob.endsWith("env.d.ts"))).toEqual([]);
+    expect(filter(include, (glob) => endsWith(glob, "env.d.ts"))).toEqual([]);
   });
 
   test("writes the define block into the declarations file of src only", async () => {
@@ -604,8 +609,8 @@ describe("produceTsconfigInclude", () => {
         project.read("packages/app/src/tsconfig.json"),
       ).include;
 
-      expect(include.filter((glob) => glob.endsWith("env.d.ts"))).toEqual(
-        expected.map((file) => `../../../${file}`),
+      expect(filter(include, (glob) => endsWith(glob, "env.d.ts"))).toEqual(
+        map(expected, (file) => `../../../${file}`),
       );
     },
   );

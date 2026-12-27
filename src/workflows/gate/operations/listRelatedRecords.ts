@@ -1,4 +1,7 @@
 import { renderDenseEntry } from "@auaust/extendo/reports";
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { raw } from "@auaust/toolkit/string";
 
 import { readStagedChanges, type CommitMessage } from "#tools/git";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
@@ -9,7 +12,7 @@ const typePrefix = /^[a-z]+:\s*/u;
 
 function createDebtPattern(debtMarker: string) {
   return new RegExp(
-    String.raw`(?:\/\/|\/\*+|^\s*\*|#|<!--)\s*${debtMarker}\s+(\S.*?)\s*(?:\*\/|-->)?\s*$`,
+    raw`(?:\/\/|\/\*+|^\s*\*|#|<!--)\s*${debtMarker}\s+(\S.*?)\s*(?:\*\/|-->)?\s*$`,
     "u",
   );
 }
@@ -38,7 +41,7 @@ export async function listRelatedRecords(
     { debtMarker },
     { formatRecordTree },
     { findSimilarRecords },
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadMetalbrain(root, "backlog/constants"),
     loadMetalbrain(root, "debt/constants"),
     loadMetalbrain(root, "kinds"),
@@ -49,7 +52,7 @@ export async function listRelatedRecords(
 
   const { files, added } = await readStagedChanges(root);
 
-  const statements = added.flatMap((line) => {
+  const statements = flatMap(added, (line) => {
     return debtComment.exec(line)?.[1] ?? [];
   });
 
@@ -67,7 +70,7 @@ export async function listRelatedRecords(
     "Matching entries that might be related:",
     ...renderDenseEntry(
       formatRecordTree(
-        related.map(({ record }) => {
+        map(related, ({ record }) => {
           return record;
         }),
       ),

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { filter, map } from "@auaust/toolkit/array";
+import { filter, find, map } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
@@ -61,7 +62,7 @@ export default {
 
 function listStepMeasures(since: number): PerformanceEntry[] {
   return filter(performance.getEntriesByType("measure"), (entry) => {
-    return entry.startTime >= since && entry.name.split(":").length === 3;
+    return entry.startTime >= since && split(entry.name, ":").length === 3;
   });
 }
 
@@ -80,7 +81,7 @@ describe(
 
         const measures = listStepMeasures(since);
 
-        const alone = measures.find(({ name }) => {
+        const alone = find(measures, ({ name }) => {
           return name === "gate:checks alone:alone";
         });
 
@@ -92,7 +93,7 @@ describe(
         const others = filter(measures, (entry) => entry !== alone);
 
         const shared = filter(others, ({ name }) => {
-          return phaseGroups.has(name.split(":")[1] ?? "");
+          return phaseGroups.has(split(name, ":")[1] ?? "");
         });
 
         expect(map(shared, ({ name }) => name)).toEqual(

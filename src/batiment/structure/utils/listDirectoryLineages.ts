@@ -1,3 +1,4 @@
+import { map, some } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
@@ -17,7 +18,7 @@ export function listDirectoryLineages(
   const { root } = structure;
   const directories = listNamespaceDirectories(structure);
 
-  const spansDirectories = directories.some(({ node }) => {
+  const spansDirectories = some(directories, ({ node }) => {
     return node !== root;
   });
 
@@ -29,7 +30,7 @@ export function listDirectoryLineages(
     isolated: spansDirectories && root.relation === "isolated",
   });
 
-  return directories.map(({ directory, node }) => {
+  return map(directories, ({ directory, node }) => {
     const member: LineageMember = freeze({
       path: directory,
       kind: "directory",

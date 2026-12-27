@@ -1,6 +1,13 @@
 import { matchesGlob, posix } from "node:path";
 
-import { flatMap, map } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  flatMap,
+  includes,
+  map,
+  some,
+} from "@auaust/toolkit/array";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import {
@@ -43,12 +50,12 @@ function listNamedRoles(
     published: roles.published,
   });
 
-  return entries(registry.contracts).map(([role, { file }]) => {
+  return map(entries(registry.contracts), ([role, { file }]) => {
     return {
       name,
       namespace: getNamespaceId(scope, name),
       role,
-      globs: listStaticFileGlobs(file).filter((glob) => !isCatchAllGlob(glob)),
+      globs: filter(listStaticFileGlobs(file), (glob) => !isCatchAllGlob(glob)),
     };
   });
 }
@@ -77,7 +84,7 @@ export function createStrayClassifier({
   function findEnvironment(file: File): RegisteredEnvironment | undefined {
     const environment = getFileEnvironment(placements, file);
 
-    const candidates = registered.filter(({ registration }) => {
+    const candidates = filter(registered, ({ registration }) => {
       return registration.name === environment;
     });
 
@@ -86,7 +93,7 @@ export function createStrayClassifier({
       map(candidates, (candidate) => candidate.scope),
     )(file);
 
-    return candidates.find((candidate) => candidate.scope === owner);
+    return find(candidates, (candidate) => candidate.scope === owner);
   }
 
   return function classifyStray(name, file) {
@@ -96,7 +103,7 @@ export function createStrayClassifier({
     if (language !== undefined && environment !== undefined) {
       const selected = map(environment.languages, (choice) => choice.name);
 
-      if (!selected.includes(language.name)) {
+      if (!includes(selected, language.name)) {
         return freeze({
           code: "unselected-language",
           file,
@@ -107,16 +114,17 @@ export function createStrayClassifier({
       }
     }
 
-    const roles = namedRoles
-      .filter((candidate) => {
+    const roles = map(
+      filter(namedRoles, (candidate) => {
         return (
           candidate.name !== name &&
-          candidate.globs.some((glob) => {
+          some(candidate.globs, (glob) => {
             return matchesGlob(posix.basename(file), glob);
           })
         );
-      })
-      .map(({ namespace, role }) => freeze({ namespace, role }));
+      }),
+      ({ namespace, role }) => freeze({ namespace, role }),
+    );
 
     return roles.length === 0
       ? freeze({ code: "unclassified-file", file })

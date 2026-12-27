@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, flatMap, map } from "@auaust/toolkit/array";
+import { entries, fromEntries } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import { runStructureCheck } from "#project/structure/operations/runStructureCheck.ts";
@@ -14,22 +17,25 @@ function graphDiagnostics(report: StructureReport) {
     "published-on-private",
   ]);
 
-  return report.diagnostics
-    .filter(({ code }) => codes.has(code))
-    .map(({ severity, code, message }) => {
+  return map(
+    filter(report.diagnostics, ({ code }) => {
+      return codes.has(code);
+    }),
+    ({ severity, code, message }) => {
       return {
         severity,
         code,
         message,
       };
-    });
+    },
+  );
 }
 
 function loadWorkspaces(
   packages: Readonly<Record<string, object>>,
   preset: Readonly<Record<string, object>> = {},
 ) {
-  const files = Object.entries(packages).flatMap(([dir, manifest]) => {
+  const files = flatMap(entries(packages), ([dir, manifest]) => {
     return [
       [`${dir}/.workspace.json`, JSON.stringify(preset[dir] ?? {})],
       [`${dir}/package.json`, JSON.stringify({ name: dir, ...manifest })],
@@ -40,7 +46,7 @@ function loadWorkspaces(
     "package.json": '{ "name": "project", "type": "module" }',
     "src/index.ts": "",
     "engrenage.config.ts": 'export default { workspaces: { globs: { "{lib,theme}": { name: "{dir}" } } } };\n',
-    ...Object.fromEntries(files),
+    ...fromEntries(files),
   });
 
   return loadConfig(project.root);
@@ -71,9 +77,11 @@ describe("reportStructure", () => {
   test("keeps its facts, environments and node paths included, through JSON", async () => {
     const { facts } = await reportStructure(await loadProject());
 
-    expect(facts.structure.src?.root.children.map(({ path }) => path)).toEqual([
-      "src/feature",
-    ]);
+    expect(
+      map(facts.structure.src?.root.children, ({ path }) => {
+        return path;
+      }),
+    ).toEqual(["src/feature"]);
 
     const serialized = JSON.stringify(facts);
 
@@ -93,7 +101,11 @@ describe("reportStructure", () => {
     expect(facts.structure["theme/src"]?.dirs).toEqual(["theme/src"]);
     expect(facts.structure.src?.dirs).toEqual(["src"]);
 
-    expect(diagnostics.filter(({ severity }) => severity === "error")).toEqual([
+    expect(
+      filter(diagnostics, ({ severity }) => {
+        return severity === "error";
+      }),
+    ).toEqual([
       {
         severity: "error",
         code: "unclassified",
@@ -121,7 +133,7 @@ describe("reportStructure", () => {
     } = await reportStructure(await loadConfig(project.root));
 
     expect(
-      diagnostics.filter(({ severity }) => severity === "error"),
+      filter(diagnostics, ({ severity }) => severity === "error"),
     ).toMatchObject([
       {
         code: "unclassified-file",
@@ -145,7 +157,7 @@ describe("reportStructure", () => {
     } = await reportStructure(await loadConfig(project.root));
 
     expect(
-      diagnostics.filter(({ severity }) => severity === "error"),
+      filter(diagnostics, ({ severity }) => severity === "error"),
     ).toMatchObject([
       {
         code: "shared-structure-path",

@@ -1,8 +1,7 @@
 import { array, custom } from "valibot";
 
 import { createConfigLoader } from "@auaust/nexus/config";
-import { isPlainObject } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isPlainObject } from "@auaust/toolkit";
 
 import { eslint } from "#constants";
 import { validate } from "#foundation/options";

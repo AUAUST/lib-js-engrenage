@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, Files } from "#types";
 
@@ -23,5 +26,5 @@ export async function listCommitFiles(
     commit,
   ]);
 
-  return output.split("\0").filter((path) => path !== "");
+  return filter(split(output, "\0"), (path) => path !== "");
 }

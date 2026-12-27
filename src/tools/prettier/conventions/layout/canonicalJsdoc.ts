@@ -1,6 +1,22 @@
 import type { TSESTree } from "@typescript-eslint/types";
 
-import { assemble, filterMap, sort } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filterMap,
+  find,
+  findIndex,
+  join,
+  last,
+  map,
+  sort,
+} from "@auaust/toolkit/array";
+import {
+  repeat,
+  startsWith,
+  split as toolkitSplit,
+  trim,
+  trimStart,
+} from "@auaust/toolkit/string";
 
 import {
   findCommentLines,
@@ -25,11 +41,11 @@ const verbatimPattern = /^(?:\||#{1,6}(?:\s|$)|>)/;
 const lineStartPattern = /^(?:[-*+]|\d+[.)]|#{1,6}|[|>].*|```.*)$/;
 
 function isBlank(text: string): boolean {
-  return text.trim() === "";
+  return trim(text) === "";
 }
 
 function getColumns(indent: string, tabWidth: number): number {
-  return indent.split("").reduce((columns, character) => {
+  return toolkitSplit(indent, "").reduce((columns, character) => {
     return columns + (character === "\t" ? tabWidth : 1);
   }, 0);
 }
@@ -37,12 +53,12 @@ function getColumns(indent: string, tabWidth: number): number {
 function getWords(text: string): string[] {
   const words: string[] = [];
 
-  for (const word of text.split(/\s+/)) {
+  for (const word of toolkitSplit(text, /\s+/)) {
     if (word === "") {
       continue;
     }
 
-    const previous = words.at(-1);
+    const previous = last(words);
 
     if (previous != null && lineStartPattern.test(word)) {
       words[words.length - 1] = `${previous} ${word}`;
@@ -55,9 +71,9 @@ function getWords(text: string): string[] {
 }
 
 function printParagraph({ prefix, words }: Paragraph, width: number): string[] {
-  const continuation = " ".repeat(prefix.length);
+  const continuation = repeat(" ", prefix.length);
 
-  return wrapParagraph(words, width - prefix.length).map((line, index) => {
+  return map(wrapParagraph(words, width - prefix.length), (line, index) => {
     return `${index === 0 ? prefix : continuation}${line}`;
   });
 }
@@ -83,14 +99,14 @@ function wrapDescription(
     paragraph = undefined;
   }
 
-  for (const line of description.split("\n")) {
-    const content = line.trimStart();
+  for (const line of toolkitSplit(description, "\n")) {
+    const content = trimStart(line);
 
-    if (fenced || content.startsWith("```")) {
+    if (fenced || startsWith(content, "```")) {
       flush();
       lines.push(line);
 
-      if (content.startsWith("```")) {
+      if (startsWith(content, "```")) {
         fenced = !fenced;
       }
 
@@ -137,7 +153,8 @@ function wrapDescription(
 
   flush();
 
-  return (pendingHead === undefined ? lines : [pendingHead, ...lines]).join(
+  return join(
+    pendingHead === undefined ? lines : [pendingHead, ...lines],
     "\n",
   );
 }
@@ -175,7 +192,7 @@ function formatTag(
   tag: JsdocTag,
   width: number,
 ): JsdocTag {
-  const declaration = tags.find(({ name }) => name === tag.name);
+  const declaration = find(tags, ({ name }) => name === tag.name);
 
   if (declaration === undefined) {
     return tag;
@@ -189,11 +206,14 @@ function formatTag(
 
   const name = `@${tag.name}`;
 
-  const head = assemble(
-    [name],
-    split.type !== undefined && [`{${split.type}}`],
-    split.subject !== undefined && [split.subject],
-  ).join(" ");
+  const head = join(
+    assemble(
+      [name],
+      split.type !== undefined && [`{${split.type}}`],
+      split.subject !== undefined && [split.subject],
+    ),
+    " ",
+  );
 
   const printed = printTagBody(
     declaration,
@@ -218,7 +238,7 @@ function printBlock(block: JsdocBlock): string {
 }
 
 function getRank(tags: readonly TagDeclaration[], tag: JsdocTag): number {
-  const index = tags.findIndex(({ name }) => name === tag.name);
+  const index = findIndex(tags, ({ name }) => name === tag.name);
 
   return index === -1 ? tags.length : index;
 }
@@ -250,7 +270,7 @@ const canonicalJsdoc: LayoutConvention = (
       ...block,
       description: wrapDescription(block.description, width),
       tags: sort(
-        block.tags.map((tag) => formatTag(tags, tag, width)),
+        map(block.tags, (tag) => formatTag(tags, tag, width)),
         (first, second) => getRank(tags, first) - getRank(tags, second),
       ),
     });

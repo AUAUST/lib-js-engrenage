@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { ChangeMode } from "#tools/git/types";
@@ -24,5 +27,5 @@ export async function listRemovedFiles(
     "-z",
   ]);
 
-  return output.split("\0").filter((path) => path !== "");
+  return filter(split(output, "\0"), (path) => path !== "");
 }

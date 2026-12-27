@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, test } from "vitest";
 
 import { defineConfig, type ConfigInput } from "@auaust/engrenage/config";
+import { toPromise } from "@auaust/toolkit/async";
 import type { Resolvable } from "@auaust/engrenage";
 
 declare global {
@@ -117,7 +118,7 @@ describe("defineConfig", () => {
     });
 
     expectTypeOf(defineConfig).toBeCallableWith(() => {
-      return Promise.resolve({
+      return toPromise({
         agents: {
           instructionFiles: ".agents/**/*.md",
         },
@@ -141,7 +142,7 @@ describe("defineConfig", () => {
 
     // @ts-expect-error: callbacks only reject keys without a valid sibling
     defineConfig(() => {
-      return Promise.resolve({
+      return toPromise({
         src: {
           generatedd: [],
         },

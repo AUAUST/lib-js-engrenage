@@ -1,5 +1,7 @@
 import type { Scope } from "eslint";
 
+import { some } from "@auaust/toolkit/array";
+
 import {
   freshTypes,
   reassignableKinds,
@@ -26,7 +28,7 @@ export function isHidden(variable: Scope.Variable): boolean {
   }
 
   return reassignableKinds.has(definition.parent.kind)
-    ? variable.references.some(({ writeExpr }) => {
+    ? some(variable.references, ({ writeExpr }) => {
         return writeExpr != null && !isFresh(writeExpr);
       })
     : !isFresh(definition.node.init);

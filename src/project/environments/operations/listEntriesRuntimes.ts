@@ -1,3 +1,5 @@
+import { flatMap } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
@@ -11,12 +13,12 @@ import type { EnvironmentRuntime } from "#project/environments/types";
 export async function listEntriesRuntimes(
   config: ConfigResolver,
 ): Promise<readonly EnvironmentRuntime[]> {
-  const [names, execution] = await Promise.all([
+  const [names, execution] = await awaitAll([
     listNamespaceEnvironments(config, (kind) => kind.entries === true),
     config.resolve("environments.execution"),
   ]);
 
-  return names.flatMap((name) => {
+  return flatMap(names, (name) => {
     const runtime = getOwn(execution, name)?.runtime;
 
     return runtime === undefined ? [] : { name, runtime };

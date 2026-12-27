@@ -1,4 +1,5 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { flatMap, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, freeze, fromEntries } from "@auaust/toolkit/object";
 
 import { getNamespaceId } from "#batiment/scopes";
@@ -33,9 +34,9 @@ export async function listForeignNamespaces(
   });
 
   return freeze(
-    await Promise.all(
+    await awaitAll(
       map(foreign, async ({ scope, name, namespace }) => {
-        const registered = environments.registered.some((environment) => {
+        const registered = some(environments.registered, (environment) => {
           return (
             environment.scope === scope &&
             environment.registration.name === name

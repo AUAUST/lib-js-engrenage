@@ -1,3 +1,4 @@
+import { flatMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { renderNamespaceMap } from "#batiment/structure/utils/renderNamespaceMap.ts";
@@ -49,7 +50,7 @@ export function describeNamespaces({
   effects: ResolvedEffects;
   aliases: readonly Alias[];
 }): readonly NamespaceDescription[] {
-  const maps = entries(structure).flatMap(([id, namespace]) => {
+  const maps = flatMap(entries(structure), ([id, namespace]) => {
     return namespace === undefined
       ? []
       : {
@@ -72,7 +73,7 @@ export function describeNamespaces({
   return [
     {
       name,
-      paths: maps.flatMap((map) => map.paths),
+      paths: flatMap(maps, (map) => map.paths),
       text: renderProjectMap({
         notice,
         structure,

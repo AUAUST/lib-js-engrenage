@@ -1,5 +1,5 @@
-import { difference, isNonEmptyArray, map } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isNonEmptyArray } from "@auaust/toolkit";
+import { difference, map } from "@auaust/toolkit/array";
 
 import { declareSection } from "#foundation/options";
 import { agentsSchema } from "#tools/metalbrain/config/schemas/agentsSchema.ts";

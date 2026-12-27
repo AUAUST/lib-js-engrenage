@@ -1,6 +1,6 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { map } from "@auaust/toolkit/array";
+import { includes, map, some } from "@auaust/toolkit/array";
 
 import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
 import { visitNodes } from "#tools/prettier/utils/visitNodes.ts";
@@ -42,7 +42,7 @@ function getSiblingObjects(
   if (
     (parent?.type === AST_NODE_TYPES.CallExpression ||
       parent?.type === AST_NODE_TYPES.NewExpression) &&
-    parent.arguments.includes(container)
+    includes(parent.arguments, container)
   ) {
     return collectObjects(parent.arguments);
   }
@@ -70,7 +70,7 @@ function requiresNewlines(node: TSESTree.ObjectExpression): boolean {
   return (
     isMultiline(node) ||
     node.properties.length >= 3 ||
-    node.properties.some((property) => {
+    some(node.properties, (property) => {
       return (
         property.type === AST_NODE_TYPES.Property &&
         property.value.type === AST_NODE_TYPES.ObjectExpression
@@ -86,7 +86,7 @@ const objectCurlyNewline: LayoutConvention = (program) => {
     if (
       node.type === AST_NODE_TYPES.ObjectExpression &&
       node.properties.length > 0 &&
-      getSiblingObjects(node, ancestors).some(requiresNewlines)
+      some(getSiblingObjects(node, ancestors), requiresNewlines)
     ) {
       edits.push({
         kind: "line-break",

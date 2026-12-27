@@ -4,6 +4,16 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
+import {
+  filter,
+  flatMap,
+  indexOf,
+  map,
+  join as toolkitJoin,
+} from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+import { raw, split, trim } from "@auaust/toolkit/string";
+
 import { createProjectConfig, type LoadedConfig } from "#project/config";
 import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges, type SyncDone } from "#project/sync";
@@ -31,7 +41,7 @@ function createTarget(
     stage: "write",
     ...edges,
     load() {
-      return Promise.resolve(() => {
+      return toPromise(() => {
         runs.push(name);
       });
     },
@@ -62,7 +72,7 @@ function createFixture(...targets: readonly unknown[]) {
       files: {
         shared: {
           locate() {
-            return Promise.resolve({ file: "shared.txt" });
+            return toPromise({ file: "shared.txt" });
           },
         },
       },
@@ -76,7 +86,7 @@ function createFixture(...targets: readonly unknown[]) {
       "sync.done": [
         {
           load() {
-            return Promise.resolve((payload: SyncDone) => {
+            return toPromise((payload: SyncDone) => {
               done.push(payload);
             });
           },
@@ -102,7 +112,7 @@ describe("runSync", () => {
 
     expect(runs).toEqual(["producer", "reader"]);
 
-    expect(done.map(({ targets }) => targets)).toEqual([
+    expect(map(done, ({ targets }) => targets)).toEqual([
       ["producer", "reader", "blocks"],
     ]);
   });
@@ -133,27 +143,23 @@ describe("runSync", () => {
                   name: "writer",
                   stage: "write",
                   load() {
-                    return Promise.resolve(
-                      async ({ context }: LoadedConfig) => {
-                        await context.filesystem.write(
-                          "data.json",
-                          '{\n  "list": [\n    "a"\n  ]\n}\n',
-                        );
-                      },
-                    );
+                    return toPromise(async ({ context }: LoadedConfig) => {
+                      await context.filesystem.write(
+                        "data.json",
+                        '{\n  "list": [\n    "a"\n  ]\n}\n',
+                      );
+                    });
                   },
                 },
               ],
               "sync.done": [
                 {
                   load() {
-                    return Promise.resolve(
-                      async ({ config: done }: SyncDone) => {
-                        seen.push(
-                          await done.context.filesystem.read("data.json"),
-                        );
-                      },
-                    );
+                    return toPromise(async ({ config: done }: SyncDone) => {
+                      seen.push(
+                        await done.context.filesystem.read("data.json"),
+                      );
+                    });
                   },
                 },
               ],
@@ -223,12 +229,12 @@ describe("runSync", () => {
           name: "checked-fixture",
           contributes: {
             "sync.targets": [
-              ...["first", "second"].map((name) => {
+              ...map(["first", "second"], (name) => {
                 return {
                   name,
                   stage: "check",
                   load() {
-                    return Promise.resolve(() => {
+                    return toPromise(() => {
                       throw new Error(`${name} violation`);
                     });
                   },
@@ -238,7 +244,7 @@ describe("runSync", () => {
                 name: "writer",
                 stage: "write",
                 load() {
-                  return Promise.resolve(async ({ context }: typeof config) => {
+                  return toPromise(async ({ context }: typeof config) => {
                     await context.filesystem.write("written.txt", "content\n");
                   });
                 },
@@ -252,11 +258,15 @@ describe("runSync", () => {
 
     const failures = await runSync(config);
 
-    expect(failures.map(({ target }) => target)).toEqual(["first", "second"]);
+    expect(map(failures, ({ target }) => target)).toEqual(["first", "second"]);
 
     await settleChanges(config, { check: false, failures });
 
-    expect(reporter.messages.filter(({ level }) => level === "error")).toEqual([
+    expect(
+      filter(reporter.messages, ({ level }) => {
+        return level === "error";
+      }),
+    ).toEqual([
       {
         level: "error",
         text: "failed: first\nfirst violation",
@@ -288,7 +298,7 @@ describe("runSync", () => {
               name: "broken",
               stage: "write",
               load() {
-                return Promise.resolve(() => {
+                return toPromise(() => {
                   throw new Error("broken write");
                 });
               },
@@ -297,7 +307,7 @@ describe("runSync", () => {
               name: "later",
               stage: "check",
               load() {
-                return Promise.resolve(() => {
+                return toPromise(() => {
                   runs.push("later");
                 });
               },
@@ -353,7 +363,7 @@ describe("runSync with generated sources", () => {
               "sync.done": [
                 {
                   load() {
-                    return Promise.resolve((payload: SyncDone) => {
+                    return toPromise((payload: SyncDone) => {
                       done.push(payload);
                     });
                   },
@@ -373,7 +383,7 @@ describe("runSync with generated sources", () => {
       name: "generator",
       stage: "generate",
       load() {
-        return Promise.resolve(async (config: LoadedConfig) => {
+        return toPromise(async (config: LoadedConfig) => {
           await config.resolve("structure");
 
           await generate(config);
@@ -425,7 +435,7 @@ describe("runSync with generated sources", () => {
       createTemporaryProject({
         "package.json": '{ "name": "@fixture/project", "type": "module" }',
         "tsconfig.json": "{}",
-        "engrenage.config.ts": String.raw`import { entrypoint, index } from ${JSON.stringify(import.meta.resolve("#project/roles"))};
+        "engrenage.config.ts": raw`import { entrypoint, index } from ${JSON.stringify(import.meta.resolve("#project/roles"))};
 
 export default {
   preset: "library",
@@ -479,12 +489,12 @@ export default {
           name: "reader",
           stage: "write",
           load() {
-            return Promise.resolve(async (loaded: LoadedConfig) => {
+            return toPromise(async (loaded: LoadedConfig) => {
               const { src } = await loaded.resolve("structure");
 
               domains.push(
-                (src?.root.children ?? []).flatMap(({ children }) => {
-                  return children.map(({ name }) => name);
+                flatMap(src?.root.children ?? [], ({ children }) => {
+                  return map(children, ({ name }) => name);
                 }),
               );
             });
@@ -504,12 +514,15 @@ export default {
     function createSkillProject(done: SyncDone[]) {
       return createSourceProject(
         {
-          [skill]: [
-            "<!-- @reference @auaust/metalbrain/skills/analysis.md -->",
-            "Stale fragment.",
-            "<!-- @end -->",
-            "",
-          ].join("\n"),
+          [skill]: toolkitJoin(
+            [
+              "<!-- @reference @auaust/metalbrain/skills/analysis.md -->",
+              "Stale fragment.",
+              "<!-- @end -->",
+              "",
+            ],
+            "\n",
+          ),
         },
         [],
         done,
@@ -536,12 +549,12 @@ export default {
       const content = readFileSync(join(config.context.root, skill), "utf-8");
 
       expect(content).not.toContain("Stale fragment.");
-      expect(content).toContain(fragment.trim().split("\n")[0]);
+      expect(content).toContain(split(trim(fragment), "\n")[0]);
 
       const [{ targets }] = done;
 
-      expect(targets.indexOf("blocks")).toBeGreaterThan(
-        targets.indexOf("agents"),
+      expect(indexOf(targets, "blocks")).toBeGreaterThan(
+        indexOf(targets, "agents"),
       );
     });
 
@@ -550,7 +563,7 @@ export default {
 
       await runSync(createSkillProject(done), { names: ["blocks"] });
 
-      expect(done[0]?.targets.filter((name) => name === "blocks")).toEqual([
+      expect(filter(done[0]?.targets, (name) => name === "blocks")).toEqual([
         "blocks",
       ]);
     });

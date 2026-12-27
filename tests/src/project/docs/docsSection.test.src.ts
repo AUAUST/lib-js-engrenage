@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { find, indexOf, last, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig, type Extension } from "#project/config";
 import { stable, type TagDeclaration } from "#project/docs";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -15,7 +18,7 @@ function createExtension(name: string): Extension {
         {
           name,
           load() {
-            return Promise.resolve([relates]);
+            return toPromise([relates]);
           },
         },
       ],
@@ -39,15 +42,15 @@ async function resolveTags(
 
   const { tags } = await config.resolve("docs");
 
-  return tags.map(({ name }) => name);
+  return map(tags, ({ name }) => name);
 }
 
 describe("docs section", () => {
   test("ends the contributed list with an extension's tags", async () => {
     const names = await resolveTags({});
 
-    expect(names.at(-1)).toBe("relates");
-    expect(names.indexOf("description")).toBe(0);
+    expect(last(names)).toBe("relates");
+    expect(indexOf(names, "description")).toBe(0);
   });
 
   test("replaces an appended tag in place", async () => {
@@ -67,10 +70,15 @@ describe("docs section", () => {
 
     const { tags } = await config.resolve("docs");
 
-    const names = tags.map(({ name }) => name);
+    const names = map(tags, ({ name }) => name);
 
-    expect(names.indexOf("stable")).toBe(names.indexOf("experimental") - 1);
-    expect(tags.find(({ name }) => name === "stable")?.output).toBe("internal");
+    expect(indexOf(names, "stable")).toBe(indexOf(names, "experimental") - 1);
+
+    expect(
+      find(tags, ({ name }) => {
+        return name === "stable";
+      })?.output,
+    ).toBe("internal");
   });
 
   test("drops an excluded tag", async () => {

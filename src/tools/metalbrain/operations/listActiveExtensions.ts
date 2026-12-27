@@ -1,3 +1,6 @@
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import type { Extension, LoadedConfig } from "#project/config";
 
 export async function listActiveExtensions(
@@ -5,11 +8,11 @@ export async function listActiveExtensions(
 ): Promise<readonly Extension[]> {
   const { extensions } = config.context.registry;
 
-  const active = await Promise.all(
-    extensions.map(({ name }) => {
+  const active = await awaitAll(
+    map(extensions, ({ name }) => {
       return config.context.registry.isActive(name, config);
     }),
   );
 
-  return extensions.filter((_, index) => active[index]);
+  return filter(extensions, (_, index) => active[index]);
 }

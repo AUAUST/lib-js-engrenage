@@ -1,4 +1,5 @@
 import { isString } from "@auaust/toolkit";
+import { find } from "@auaust/toolkit/array";
 
 import { defaultEffectLevels } from "#batiment/effects/constants";
 import type { DocTag } from "#project/docs/types";
@@ -11,5 +12,5 @@ export function readEffectLevel({ name, value }: DocTag): string | undefined {
     return isString(value) ? value : undefined;
   }
 
-  return defaultEffectLevels.find((level) => level === name);
+  return find(defaultEffectLevels, (level) => level === name);
 }

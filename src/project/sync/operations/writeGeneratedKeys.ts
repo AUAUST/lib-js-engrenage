@@ -1,5 +1,5 @@
 import { diamond } from "@auaust/toolkit";
-import { sort } from "@auaust/toolkit/array";
+import { filter, sort, toSorted } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { readSyncRecord } from "#project/sync/operations/readSyncRecord.ts";
@@ -22,10 +22,10 @@ export async function writeGeneratedKeys(
 
   const current = await readSyncRecord(config);
 
-  const kept = entries(current).filter(([name]) => name !== part);
+  const kept = filter(entries(current), ([name]) => name !== part);
 
   const parts = sort(
-    keys === undefined ? kept : [...kept, [part, sort([...keys], diamond)]],
+    keys === undefined ? kept : [...kept, [part, toSorted(keys, diamond)]],
     ([a], [b]) => diamond(a, b),
   );
 

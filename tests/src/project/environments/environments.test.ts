@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
+import { filter } from "@auaust/toolkit/array";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -122,7 +123,7 @@ describe("environments", () => {
     const { generated } = await config.resolve("files");
 
     expect(
-      generated.filter((glob) => {
+      filter(generated, (glob) => {
         return /^(?:lib|src|tests|scripts)\//u.test(glob);
       }),
     ).toEqual(["lib/types/**", "src/types/**", "tests/snapshots/**"]);

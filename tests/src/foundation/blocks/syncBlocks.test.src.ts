@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { syncBlocks } from "#foundation/blocks/utils/syncBlocks.ts";
 
 const markdownBlocks = {
@@ -16,36 +18,42 @@ const fillers = {
 
 describe("syncBlocks", () => {
   test("fills each block up to the next marker, ignoring inline mentions", async () => {
-    const content = [
-      "# Local title",
-      "<!-- @reference ./first.md -->",
-      "stale text",
-      "<!-- @reference ./second.md -->",
-      "<!-- @end -->",
-      "Mentions `<!-- @end -->` inline.",
-      "",
-    ].join("\n");
-
-    expect(await syncBlocks(content, markdownBlocks, fillers)).toBe(
+    const content = join(
       [
         "# Local title",
         "<!-- @reference ./first.md -->",
-        "",
-        "## ./first.md",
-        "",
+        "stale text",
         "<!-- @reference ./second.md -->",
-        "",
-        "## ./second.md",
-        "",
         "<!-- @end -->",
         "Mentions `<!-- @end -->` inline.",
         "",
-      ].join("\n"),
+      ],
+      "\n",
+    );
+
+    expect(await syncBlocks(content, markdownBlocks, fillers)).toBe(
+      join(
+        [
+          "# Local title",
+          "<!-- @reference ./first.md -->",
+          "",
+          "## ./first.md",
+          "",
+          "<!-- @reference ./second.md -->",
+          "",
+          "## ./second.md",
+          "",
+          "<!-- @end -->",
+          "Mentions `<!-- @end -->` inline.",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
   test("uses the filler of each directive", async () => {
-    const content = ["<!-- @list ./*.md -->", "<!-- @end -->", ""].join("\n");
+    const content = join(["<!-- @list ./*.md -->", "<!-- @end -->", ""], "\n");
 
     expect(
       await syncBlocks(content, markdownBlocks, {
@@ -54,14 +62,10 @@ describe("syncBlocks", () => {
         },
       }),
     ).toBe(
-      [
-        "<!-- @list ./*.md -->",
-        "",
-        "list ./*.md",
-        "",
-        "<!-- @end -->",
-        "",
-      ].join("\n"),
+      join(
+        ["<!-- @list ./*.md -->", "", "list ./*.md", "", "<!-- @end -->", ""],
+        "\n",
+      ),
     );
   });
 
@@ -98,13 +102,16 @@ describe("syncBlocks", () => {
   });
 
   test("keeps a block whose filler returns undefined", async () => {
-    const content = [
-      "<!-- @reference ./kept.md -->",
-      "local text",
-      "<!-- @reference ./first.md -->",
-      "<!-- @end -->",
-      "",
-    ].join("\n");
+    const content = join(
+      [
+        "<!-- @reference ./kept.md -->",
+        "local text",
+        "<!-- @reference ./first.md -->",
+        "<!-- @end -->",
+        "",
+      ],
+      "\n",
+    );
 
     expect(
       await syncBlocks(content, markdownBlocks, {
@@ -113,16 +120,19 @@ describe("syncBlocks", () => {
         },
       }),
     ).toBe(
-      [
-        "<!-- @reference ./kept.md -->",
-        "local text",
-        "<!-- @reference ./first.md -->",
-        "",
-        "## ./first.md",
-        "",
-        "<!-- @end -->",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "<!-- @reference ./kept.md -->",
+          "local text",
+          "<!-- @reference ./first.md -->",
+          "",
+          "## ./first.md",
+          "",
+          "<!-- @end -->",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 

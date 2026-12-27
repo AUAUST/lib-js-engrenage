@@ -1,4 +1,5 @@
-import { findLast } from "@auaust/toolkit/array";
+import { filter, findLast } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { listLocalFiles, listTreeChanges } from "#tools/git";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
@@ -20,7 +21,7 @@ async function listAgentFiles(root: Directory): Promise<Globs> {
     { recordFiles },
     { handoffsDirectory, reportsDirectory },
     { issueDraftsDirectory },
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadMetalbrain(root, "kinds/constants"),
     loadMetalbrain(root, "instructions/constants"),
     loadMetalbrain(root, "planning"),
@@ -79,7 +80,7 @@ export async function listPendingChanges(
 
   const pending = new Set(changed);
 
-  const pendingFiles = files.filter((file) => pending.has(file));
+  const pendingFiles = filter(files, (file) => pending.has(file));
 
   if (written.length !== changed.length || pendingFiles.length === 0) {
     return;
@@ -87,7 +88,7 @@ export async function listPendingChanges(
 
   return {
     files: pendingFiles,
-    removed: removed.filter((file) => pending.has(file)),
+    removed: filter(removed, (file) => pending.has(file)),
     warnings: passed.warnings,
   };
 }

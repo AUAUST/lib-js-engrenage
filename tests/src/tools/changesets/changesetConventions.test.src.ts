@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
 import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
+import { includes } from "@auaust/toolkit/string";
 
 import { resolveDataFile } from "#foundation/data";
 import { splitFrontmatter } from "#foundation/markdown";
@@ -76,7 +77,8 @@ test.each([{ installed: true }, { installed: false }])(
     );
 
     expect(
-      (await renderer.render(body, "rules/changesets.md")).includes(
+      includes(
+        await renderer.render(body, "rules/changesets.md"),
         "`Deprecate`",
       ),
     ).toBe(installed);

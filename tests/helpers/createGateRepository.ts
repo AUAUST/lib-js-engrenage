@@ -1,3 +1,4 @@
+import { includes } from "@auaust/toolkit/array";
 import { map } from "@auaust/toolkit/iterable";
 import { record } from "@auaust/toolkit/object";
 
@@ -24,7 +25,7 @@ export function createGateRepository(
         },
       }),
       "engrenage.config.ts": `export default { environments: { src: { execution: { syntax: "2026-10" } } }, src: { structure: { purpose: "The code." } }, tooling: { structure: { purpose: "The config." } }, agents: { gate: { commands: ${JSON.stringify(commands)} } } };\n`,
-      ...(modules.includes(metalbrain) && {
+      ...(includes(modules, metalbrain) && {
         ".config/metalbrain.mjs": "export default {};\n",
       }),
       ".gitignore": "node_modules\n.runs*\n.env.*\n!.env.example\n",

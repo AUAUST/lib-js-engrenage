@@ -1,5 +1,5 @@
-import { toArray, toDeduplicated } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, toArray } from "@auaust/toolkit";
+import { toDeduplicated } from "@auaust/toolkit/array";
 
 import type { ReexportMode } from "#batiment/typescript/types";
 

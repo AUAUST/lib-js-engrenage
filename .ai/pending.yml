@@ -41,9 +41,9 @@ entries:
     why: only measurable once pushed and run in CI
     owner: "#1229"
     created: 2026-12-26T23:59:57Z
-  - id: PD-1bfb6e
-    subject: nexus work goes on its local main
-    what: "dispatch AUAUST/lib-js-nexus#10 and nexus fixes on main. Stated by the user: \"nexus is free on main\", answering \"May agents keep working directly on nexus's local main?\""
-    why: nothing is released from it yet
-    owner: "#1435"
-    created: 2026-12-27T02:11:16Z
+  - id: PD-73d164
+    subject: extendo workarounds for its eslint defects
+    what: "in extendo, once on engrenage 0.36.0: close BL-32478b and BL-16a105, and drop the config block order and its debt marker in eslint.config.ts"
+    why: waits on the engrenage release holding de652e9e2
+    owner: extendo
+    created: 2026-12-27T15:47:09Z

@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import { packages } from "#constants";
 import { runGateBinary, type GateResult } from "#project/gate";
 import { adviseOnStaleSuppressions } from "#tools/eslint/operations/adviseOnStaleSuppressions.ts";
@@ -26,5 +28,5 @@ export async function runEslintInParts(
     }
   }
 
-  return { ok: failures.length === 0, output: failures.join("\n") };
+  return { ok: failures.length === 0, output: join(failures, "\n") };
 }

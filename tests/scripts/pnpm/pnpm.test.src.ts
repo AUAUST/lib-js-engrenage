@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { captureAction } from "@auaust/extendo/testing";
+import { map } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
 
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
 import { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
@@ -18,7 +20,7 @@ function bump(part: "major" | "minor" | "patch", by = 1): string {
     major = 0,
     minor = 0,
     patch = 0,
-  ] = readSharedPnpmRange().floor.split(".").map(Number);
+  ] = map(split(readSharedPnpmRange().floor, "."), Number);
 
   if (part === "major") {
     return `${major + by}.0.0`;
@@ -48,7 +50,7 @@ describe("pnpm", () => {
         { verbosity: "verbose" },
       );
 
-      expect(reports.map(({ kind }) => kind)).toStrictEqual([level]);
+      expect(map(reports, ({ kind }) => kind)).toStrictEqual([level]);
       expect(exitCode).toBe(fails ? 1 : 0);
     },
   );

@@ -1,4 +1,5 @@
 import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import type {
@@ -41,7 +42,7 @@ export async function createDefine(
 
   const own = await listExpressions(config, excludedScope);
 
-  const scoped = await Promise.all(
+  const scoped = await awaitAll(
     map(imported, async (scope) => {
       const resolver = await config.context.scope(scope);
 

@@ -5,6 +5,7 @@ import {
   type OptionOrigin,
   type OptionPath,
 } from "@auaust/nexus/options";
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
 import {
   entries,
   freeze,
@@ -65,13 +66,13 @@ export function mergeStructureMetadata({
       source: StructureSource;
     }
   >(
-    entries(declared.namespaces).map(([path, namespace]) => {
-      return [path, { ...namespace, source: "config" }];
+    map(entries(declared.namespaces), ([path, namespace]) => {
+      return [path, { ...namespace, source: "config" }] as const;
     }),
   );
 
   const domains = new Map<string, StructureOptions["domains"][string]>(
-    entries(declared.domains).map(([path, domain]) => {
+    map(entries(declared.domains), ([path, domain]) => {
       return [
         path,
         {
@@ -79,27 +80,30 @@ export function mergeStructureMetadata({
           source: "config",
           sources: freeze(
             record(
-              [
-                ...sourcedFields.filter((field) => {
-                  return domain[field] !== undefined;
-                }),
-                ...keys(domain.contributed),
-              ].map((field) => {
-                return [
-                  field,
-                  freeze({
-                    files: freeze([]),
-                    config: freeze({
-                      key,
-                      path: [...optionPath(path), field],
-                    }),
+              map(
+                [
+                  ...filter(sourcedFields, (field) => {
+                    return domain[field] !== undefined;
                   }),
-                ] as const;
-              }),
+                  ...keys(domain.contributed),
+                ],
+                (field) => {
+                  return [
+                    field,
+                    freeze({
+                      files: freeze([]),
+                      config: freeze({
+                        key,
+                        path: [...optionPath(path), field],
+                      }),
+                    }),
+                  ] as const;
+                },
+              ),
             ),
           ),
         },
-      ];
+      ] as const;
     }),
   );
 
@@ -141,7 +145,7 @@ export function mergeStructureMetadata({
   }
 
   for (const { path, kind, fields, contributed, files } of metadata) {
-    const sources = files.join(", ");
+    const sources = join(files, ", ");
 
     function pick<Value>(
       field: string,
@@ -199,7 +203,7 @@ export function mergeStructureMetadata({
     }
 
     if (kind === "namespace") {
-      const matching = globs.filter((glob) => {
+      const matching = filter(globs, (glob) => {
         return glob !== path && matchesGlob(path, glob);
       });
 
@@ -250,7 +254,7 @@ export function mergeStructureMetadata({
       sources: freeze({
         ...existing?.sources,
         ...record(
-          sourcedFields.flatMap((field) => {
+          flatMap(sourcedFields, (field) => {
             const located = fields[field];
 
             return located === undefined
@@ -266,7 +270,7 @@ export function mergeStructureMetadata({
   }
 
   const metadataAt = new Map(
-    metadata.map((located) => {
+    map(metadata, (located) => {
       return [located.path, located] as const;
     }),
   );
@@ -284,7 +288,7 @@ export function mergeStructureMetadata({
 
     const finding = {
       code: "children-domains-namespace" as const,
-      message: `${namespaceName}:${path} is declared as a namespace by ${files.join(", ")}, but ${parent}'s children are domains; keeping the namespace`,
+      message: `${namespaceName}:${path} is declared as a namespace by ${join(files, ", ")}, but ${parent}'s children are domains; keeping the namespace`,
     };
 
     const declaring = metadataAt.get(parent)?.fields.children;
@@ -296,7 +300,7 @@ export function mergeStructureMetadata({
     }
   }
 
-  const resolvedNamespaces = [...namespaces].map(([path, namespace]) => {
+  const resolvedNamespaces = map([...namespaces], ([path, namespace]) => {
     return [
       path,
       freeze({
@@ -306,7 +310,7 @@ export function mergeStructureMetadata({
     ] as const;
   });
 
-  const resolvedDomains = [...domains].map(([path, domain]) => {
+  const resolvedDomains = map([...domains], ([path, domain]) => {
     return [path, freeze(domain)] as const;
   });
 

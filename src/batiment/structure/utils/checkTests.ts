@@ -1,3 +1,4 @@
+import { includes } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { crossesScopes } from "#batiment/structure/utils/crossesScopes.ts";
@@ -21,7 +22,7 @@ export function checkTests(
   const category = getImportCategory(edge, entries);
 
   return category !== undefined &&
-    variants[variant]?.includes(category) === true
+    includes(variants[variant], category) === true
     ? freeze({
         cause: "testVariant",
         boundary: undefined,

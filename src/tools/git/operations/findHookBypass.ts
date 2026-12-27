@@ -1,3 +1,6 @@
+import { map, some } from "@auaust/toolkit/array";
+import { split, startsWith } from "@auaust/toolkit/string";
+
 import {
   parseShell,
   readShellProgram,
@@ -36,7 +39,7 @@ const globalValueFlags = new Set([
 ]);
 
 function findEnvironmentBypass(assignment: string) {
-  const [name = "", value = ""] = assignment.split(/=(.*)/s);
+  const [name = "", value = ""] = split(assignment, /=(.*)/s);
 
   if (name === "LEFTHOOK_EXCLUDE") {
     return assignment;
@@ -59,7 +62,7 @@ function findCommitBypass(args: readonly string[]) {
       return "git commit --no-verify";
     }
 
-    if (arg.startsWith("--")) {
+    if (startsWith(arg, "--")) {
       if (longValueFlags.has(arg)) {
         index++;
       }
@@ -92,10 +95,10 @@ function findCommitBypass(args: readonly string[]) {
 function findGitBypass(words: readonly string[]) {
   let index = 1;
 
-  while (index < words.length && words[index].startsWith("-")) {
+  while (index < words.length && startsWith(words[index], "-")) {
     const flag = words[index];
 
-    if (flag === "-c" || flag.startsWith("-c")) {
+    if (flag === "-c" || startsWith(flag, "-c")) {
       const value = flag === "-c" ? words[index + 1] : flag.slice(2);
 
       if (hooksPathPattern.test(value ?? "")) {
@@ -115,8 +118,8 @@ function findGitBypass(words: readonly string[]) {
 
   if (
     subcommand === "config" &&
-    !args.some((arg) => arg.startsWith("--get")) &&
-    args.some((arg) => hooksPathPattern.test(arg))
+    !some(args, (arg) => startsWith(arg, "--get")) &&
+    some(args, (arg) => hooksPathPattern.test(arg))
   ) {
     return "git config core.hooksPath";
   }
@@ -131,7 +134,7 @@ function findCommandBypass({ assignments, words: shellWords }: ShellCommand) {
     }
   }
 
-  const words = shellWords.map(readShellText);
+  const words = map(shellWords, readShellText);
 
   let index = 0;
 

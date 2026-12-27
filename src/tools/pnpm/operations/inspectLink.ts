@@ -1,3 +1,6 @@
+import { every, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { pathExists } from "#foundation/filesystem";
 import { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.ts";
 import { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
@@ -9,13 +12,13 @@ import type { Directory } from "#types";
 async function readExecutablesHold(root: Directory, directory: Directory) {
   const links = listExecutableLinks(root, await readPackageManifest(directory));
 
-  const held = await Promise.all(
-    links.map(async ({ path, target }) => {
+  const held = await awaitAll(
+    map(links, async ({ path, target }) => {
       return (await readSymlinkTarget(path)) === target;
     }),
   );
 
-  return held.every(Boolean);
+  return every(held, Boolean);
 }
 
 /**
@@ -26,7 +29,7 @@ export async function inspectLink(
   root: Directory,
   link: Link,
 ): Promise<LinkInspection> {
-  const [{ path, target, resolved }, present] = await Promise.all([
+  const [{ path, target, resolved }, present] = await awaitAll([
     readPackageSymlink(root, link.package),
     pathExists(link.directory),
   ]);

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { last } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
@@ -99,7 +101,7 @@ describe(
 
       expect(staged.failures).toMatchObject(failing);
 
-      expect(staged.warnings.at(-1)?.output).toContain("on another branch");
+      expect(last(staged.warnings)?.output).toContain("on another branch");
 
       project.write("src/index.ts", finished);
 

@@ -5,6 +5,9 @@ import { describe, expect, test } from "vitest";
 import { createEslintConfig, defineRoleRule } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { entry } from "@auaust/engrenage/roles";
+import { map, sort } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -105,13 +108,13 @@ async function createLinter() {
     {
       roleRules: {
         "checked": {
-          own: () => Promise.resolve(ownRule),
+          own: () => toPromise(ownRule),
         },
         "config/sections": {
-          entity: () => Promise.resolve(sectionsRule),
+          entity: () => toPromise(sectionsRule),
         },
         "config": {
-          modules: () => Promise.resolve(modulesRule),
+          modules: () => toPromise(modulesRule),
         },
       },
     },
@@ -124,7 +127,7 @@ async function createLinter() {
         return (
           ruleId === "no-console" ||
           ruleId === "no-alert" ||
-          ruleId.startsWith("roles/")
+          startsWith(ruleId, "roles/")
         );
       },
       source,
@@ -136,7 +139,7 @@ async function createRuleLinter() {
   const lint = await createLinter();
 
   return async (filePath: string) => {
-    return (await lint(filePath)).map(({ ruleId }) => ruleId).sort();
+    return sort(map(await lint(filePath), ({ ruleId }) => ruleId));
   };
 }
 
@@ -179,7 +182,7 @@ describe("role rules", () => {
       'import type { A } from "#project/feature/utils/three.ts";\nimport "./four.ts";\nimport "eslint";\n',
     );
 
-    expect(messages.map(({ message }) => message)).toEqual([
+    expect(map(messages, ({ message }) => message)).toEqual([
       "three.ts: utils in project/feature, path",
       "#project/feature/utils/three.ts: utils in project/feature, type",
       "./four.ts: config in project/feature, runtime",

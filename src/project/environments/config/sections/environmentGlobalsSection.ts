@@ -1,6 +1,8 @@
 import { array, parse, record, string } from "valibot";
 
 import { closedObjectSchema } from "@auaust/nexus/options";
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 
 import { effectGlobalsSchema } from "#batiment/effects";
@@ -35,7 +37,7 @@ export const environmentGlobalsSection = declareSection({
     _input,
     config: ConfigResolver,
   ): Promise<Readonly<Record<string, EnvironmentGlobals>>> {
-    const [execution, { apis, hosts }] = await Promise.all([
+    const [execution, { apis, hosts }] = await awaitAll([
       config.resolve("environments.execution"),
       readShippedGlobals(),
     ]);
@@ -49,12 +51,12 @@ export const environmentGlobalsSection = declareSection({
         const { aliases, globals } = hosts[host];
 
         const reached = host === "isomorphic"
-          ? groups.map((group) => getOwn(apis, group))
+          ? map(groups, (group) => getOwn(apis, group))
           : values(apis);
 
         return freeze({
           aliases,
-          ranks: [globals, ...reached].filter((ranks) => ranks !== undefined),
+          ranks: filter([globals, ...reached], (ranks) => ranks !== undefined),
         });
       }),
     );

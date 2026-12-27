@@ -1,3 +1,6 @@
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listScopeConfigs } from "#project/workspaces";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedGenerator } from "#project/generators/types";
@@ -11,9 +14,9 @@ export async function listGenerators(
 ): Promise<readonly ResolvedGenerator[]> {
   const scopes = await listScopeConfigs(config);
 
-  const generators = await Promise.all(
-    scopes.map((scope) => scope.resolve("generators")),
+  const generators = await awaitAll(
+    map(scopes, (scope) => scope.resolve("generators")),
   );
 
-  return generators.flat();
+  return flat(generators);
 }

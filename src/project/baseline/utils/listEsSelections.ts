@@ -1,3 +1,4 @@
+import { join, last, toSorted } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { baselineWidelyAvailableMonths } from "#project/baseline/constants";
@@ -33,11 +34,11 @@ export function listEsSelections(
 
   const selections: { from: string; lib: readonly string[] }[] = [];
 
-  for (const from of [...months].sort()) {
+  for (const from of toSorted(months)) {
     const library = selectEsLibraries(from, editions);
-    const previous = selections.at(-1)?.lib;
+    const previous = last(selections)?.lib;
 
-    if (library !== undefined && library.join() !== previous?.join()) {
+    if (library !== undefined && join(library) !== join(previous)) {
       selections.push({ from, lib: library });
     }
   }

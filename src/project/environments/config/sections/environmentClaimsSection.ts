@@ -1,5 +1,7 @@
 import { array, is, object, optional, string, union } from "valibot";
 
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, record } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -23,7 +25,7 @@ function readAdjustedDirs(input: unknown): Directories {
 
   const { prepend = [], append = [] } = input.dirs;
 
-  return [prepend, append].flat();
+  return flat([prepend, append]);
 }
 
 export const environmentClaimsSection = declareSection({
@@ -33,8 +35,8 @@ export const environmentClaimsSection = declareSection({
   ): Promise<Readonly<Record<string, EnvironmentClaim>>> {
     const environments = await listEnvironmentEntries(config);
 
-    const claims = await Promise.all(
-      environments.map(async (environment) => {
+    const claims = await awaitAll(
+      map(environments, async (environment) => {
         const { entry } = environment;
 
         const input = await config.input(getOptionsKey(environment));

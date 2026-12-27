@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
@@ -11,5 +13,5 @@ export async function listDefineFiles(
 ): Promise<readonly File[]> {
   const declarations = await listDefineDeclarations(config);
 
-  return declarations.map(({ file }) => file);
+  return map(declarations, ({ file }) => file);
 }

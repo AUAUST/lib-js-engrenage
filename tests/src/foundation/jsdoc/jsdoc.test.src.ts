@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import {
   countDescriptionWords,
   findCommentLines,
@@ -32,7 +34,7 @@ describe("parseJsdoc", () => {
     );
 
     expect(
-      parsed.tags.map(({ name, text }) => {
+      map(parsed.tags, ({ name, text }) => {
         return { name, text };
       }),
     ).toEqual([
@@ -40,7 +42,7 @@ describe("parseJsdoc", () => {
       { name: "returns", text: "the parsed value" },
     ]);
 
-    expect(parsed.tags.map((tag) => block.slice(...tag.range))).toEqual([
+    expect(map(parsed.tags, (tag) => block.slice(...tag.range))).toEqual([
       "@param value - the value\n   *   to parse",
       "@returns the parsed value",
     ]);
@@ -55,8 +57,8 @@ describe("parseJsdoc", () => {
       parsed.range[1] + 100,
     ]);
 
-    expect(shifted.tags.map((tag) => tag.range)).toEqual(
-      parsed.tags.map(({ range: [start, end] }) => {
+    expect(map(shifted.tags, (tag) => tag.range)).toEqual(
+      map(parsed.tags, ({ range: [start, end] }) => {
         return [start + 100, end + 100];
       }),
     );
@@ -69,12 +71,12 @@ describe("parseJsdoc", () => {
     expect(parsed.description).toBe("Text.");
 
     expect(
-      parsed.tags.map(({ name, text }) => {
+      map(parsed.tags, ({ name, text }) => {
         return { name, text };
       }),
     ).toEqual([{ name: "deprecated", text: "" }]);
 
-    expect(parsed.tags.map((tag) => text.slice(...tag.range))).toEqual([
+    expect(map(parsed.tags, (tag) => text.slice(...tag.range))).toEqual([
       "@deprecated",
     ]);
 
@@ -118,7 +120,7 @@ describe("parseJsdoc", () => {
     );
 
     expect(
-      parsed.tags.map(({ name, text }) => {
+      map(parsed.tags, ({ name, text }) => {
         return { name, text };
       }),
     ).toEqual([{ name: "tag", text: "value" }]);
@@ -142,7 +144,7 @@ describe("printJsdoc", () => {
     expect(printJsdoc(parsed)).toBe("/**\n * Text.\n *\n * @tag value\n */");
 
     expect(
-      parsed.tags.map((tag) => {
+      map(parsed.tags, (tag) => {
         return text.slice(...tag.range);
       }),
     ).toEqual(["@tag value"]);

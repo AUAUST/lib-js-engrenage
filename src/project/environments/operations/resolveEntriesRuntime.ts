@@ -1,5 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 
+import { find } from "@auaust/toolkit/array";
+
 import { listEntriesRuntimes } from "#project/environments/operations/listEntriesRuntimes.ts";
 import type { Runtime } from "#project/baseline";
 import type { ConfigResolver } from "#project/config";
@@ -15,7 +17,7 @@ export async function resolveEntriesRuntime(
 ): Promise<Runtime | undefined> {
   const [first, ...others] = await listEntriesRuntimes(config);
 
-  const other = others.find(({ runtime }) => {
+  const other = find(others, ({ runtime }) => {
     return !isDeepStrictEqual(runtime, first?.runtime);
   });
 

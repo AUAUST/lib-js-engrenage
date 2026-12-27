@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { createFilesystem } from "#foundation/filesystem";
 import { createProjectConfig, type ConfigContext } from "#project/config";
 import { getOptionsKey, listEnvironmentEntries } from "#project/environments";
@@ -67,7 +69,7 @@ describe("raw options", () => {
 
     const entries = await listEnvironmentEntries(config);
 
-    const keys = entries.map(getOptionsKey);
+    const keys = map(entries, getOptionsKey);
 
     expect(keys).toEqual(
       expect.arrayContaining(["data.options", "static.options"]),

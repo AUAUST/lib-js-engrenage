@@ -1,5 +1,8 @@
 import { join } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { noRoles } from "#batiment/roles/constants";
 import type { ConfigResolver } from "#project/config";
 import type { ScriptsLayout } from "#tools/extendo/types";
@@ -17,12 +20,12 @@ export async function resolveScriptsLayout(
   const [
     { discoverEnvironment },
     { getExecutableFile, getProgramFile },
-  ] = await Promise.all([
+  ] = await awaitAll([
     import("#project/environments"),
     import("#batiment/roles"),
   ]);
 
-  const [{ active, dirs }, { scripts: roles = noRoles }] = await Promise.all([
+  const [{ active, dirs }, { scripts: roles = noRoles }] = await awaitAll([
     discoverEnvironment(config, "scripts"),
     config.resolve("environmentRoles"),
   ]);
@@ -34,7 +37,7 @@ export async function resolveScriptsLayout(
   }
 
   return {
-    directories: dirs.map((dir) => {
+    directories: map(dirs, (dir) => {
       return join(config.context.root, dir);
     }),
     entry,

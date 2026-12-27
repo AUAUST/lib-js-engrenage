@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
@@ -12,11 +14,11 @@ export async function readEnvironments(
   const entries = await listEnvironmentEntries(config);
 
   return freeze(
-    await Promise.all(
-      entries.map(async (contributed) => {
+    await awaitAll(
+      map(entries, async (contributed) => {
         const { name } = contributed.entry;
 
-        const [environment, { kind: namespace }] = await Promise.all([
+        const [environment, { kind: namespace }] = await awaitAll([
           readEnvironment(config, name),
           discoverDeclaredEnvironment(config, name),
         ]);

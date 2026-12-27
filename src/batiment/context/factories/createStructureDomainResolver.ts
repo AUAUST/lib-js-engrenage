@@ -1,6 +1,13 @@
 import { join, matchesGlob } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  find,
+  includes,
+  last,
+  map,
+} from "@auaust/toolkit/array";
 import { defined, entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
@@ -55,14 +62,15 @@ export function createStructureDomainResolver({
   function describe(subpath: string) {
     const directory = subpath.slice(subpath.lastIndexOf("/") + 1);
     const namespace = namespaces[subpath];
-    const exact = domains.find(([glob]) => glob === subpath)?.[1];
+    const exact = find(domains, ([glob]) => glob === subpath)?.[1];
 
     const metadata: DomainDeclaration[] = assemble(
-      domains
-        .filter(([glob]) => {
+      map(
+        filter(domains, ([glob]) => {
           return glob !== subpath && matchesGlob(subpath, glob);
-        })
-        .map(([, declared]) => declared),
+        }),
+        ([, declared]) => declared,
+      ),
       exact !== undefined && [exact],
     );
 
@@ -70,7 +78,7 @@ export function createStructureDomainResolver({
       directory,
       namespace,
       exact,
-      declared: metadata.at(-1)?.source,
+      declared: last(metadata)?.source,
       metadata: metadata.reduce<Partial<DomainDeclaration>>(
         (merged, declared) => {
           return {
@@ -152,7 +160,7 @@ export function createStructureDomainResolver({
       fieldSources.set(path, metadata.sources);
     }
 
-    const unknown = (metadata.publicRoles ?? []).filter((role) => {
+    const unknown = filter(metadata.publicRoles ?? [], (role) => {
       return !hasOwn(contracts, role);
     });
 
@@ -164,8 +172,8 @@ export function createStructureDomainResolver({
       );
     }
 
-    const publicRoles = (metadata.publicRoles ?? []).filter((role) => {
-      return !unknown.includes(role);
+    const publicRoles = filter(metadata.publicRoles ?? [], (role) => {
+      return !includes(unknown, role);
     });
 
     const files = await assignRoleFiles(filesystem, path, roles);
@@ -173,11 +181,10 @@ export function createStructureDomainResolver({
     const strays = listStrays(files);
     const assigned = group ? [] : files;
 
-    const owned = listNamedFileRoles(
-      keys(contracts),
-      (role) => contracts[role],
-      undefined,
-    ).filter(constrainsFileRole);
+    const owned = filter(
+      listNamedFileRoles(keys(contracts), (role) => contracts[role], undefined),
+      constrainsFileRole,
+    );
 
     const cardinality = group ? {} : getStructureCardinality(assigned, owned);
 

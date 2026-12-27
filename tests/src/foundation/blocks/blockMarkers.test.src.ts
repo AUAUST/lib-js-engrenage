@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { formatBlockMarker } from "#foundation/blocks/utils/formatBlockMarker.ts";
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
 import type { BlockSyntax } from "#foundation/blocks";
@@ -18,17 +20,21 @@ describe("block markers", () => {
   });
 
   test("lists each marker of two blocks with its line", () => {
-    const content = [
-      "# Title",
-      "<!-- @reference a -->",
-      "<!-- @end -->",
-      "<!-- @reference b -->",
-      "text",
-      "<!-- @end -->",
-    ].join("\n");
+    const content = join(
+      [
+        "# Title",
+        "<!-- @reference a -->",
+        "<!-- @end -->",
+        "<!-- @reference b -->",
+        "text",
+        "<!-- @end -->",
+      ],
+      "\n",
+    );
 
     expect(
-      listBlockMarkers(content, markdownBlocks).map(
+      map(
+        listBlockMarkers(content, markdownBlocks),
         ({ directive, args, line }) => {
           return {
             directive,
@@ -62,10 +68,13 @@ describe("block markers", () => {
   });
 
   test("lists the marker lines of a content with CRLF line endings", () => {
-    const content = ["<!-- @reference a -->", "<!-- @end -->", ""].join("\r\n");
+    const content = join(
+      ["<!-- @reference a -->", "<!-- @end -->", ""],
+      "\r\n",
+    );
 
     expect(
-      listBlockMarkers(content, markdownBlocks).map(({ directive, line }) => {
+      map(listBlockMarkers(content, markdownBlocks), ({ directive, line }) => {
         return { directive, line };
       }),
     ).toEqual([

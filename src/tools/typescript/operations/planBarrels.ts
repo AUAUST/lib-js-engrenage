@@ -1,6 +1,7 @@
 import { posix } from "node:path";
 
-import { filterMap } from "@auaust/toolkit/array";
+import { filter, filterMap, flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { values } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -79,8 +80,8 @@ async function planEnvironment(
     return barrels;
   }
 
-  const entryOnly = await Promise.all(
-    collectStructureNodes(root).map(async (node) => {
+  const entryOnly = await awaitAll(
+    map(collectStructureNodes(root), async (node) => {
       const hasGeneratedEntry = (
         node.kind === "domain" &&
         node.public === true &&
@@ -93,8 +94,8 @@ async function planEnvironment(
     }),
   );
 
-  const domainEntries = await Promise.all(
-    entryOnly.flat().map(async (domain): Promise<BarrelPlan> => {
+  const domainEntries = await awaitAll(
+    map(flat(entryOnly), async (domain): Promise<BarrelPlan> => {
       const own = await listDomainModules(
         filesystem,
         domain,
@@ -110,7 +111,7 @@ async function planEnvironment(
         isModule,
       );
 
-      const listed = new Set(own.map(({ file }) => file));
+      const listed = new Set(map(own, ({ file }) => file));
 
       return {
         file: posix.join(domain.path, entryFile),
@@ -118,7 +119,7 @@ async function planEnvironment(
         ...(await routeRoleBarrels(filesystem, environment, domain, {
           modules: [
             ...own,
-            ...collected.filter(({ file }) => !listed.has(file)),
+            ...filter(collected, ({ file }) => !listed.has(file)),
           ],
           accepts: (_, contract) => isCollected(contract),
           isModule,
@@ -147,9 +148,9 @@ export async function planBarrels(
       context: { filesystem },
     },
     isModule,
-  ] = await Promise.all([config.context.scope(rootScope), createModuleMatcher(config)]);
+  ] = await awaitAll([config.context.scope(rootScope), createModuleMatcher(config)]);
 
-  const plans = await Promise.all(
+  const plans = await awaitAll(
     filterMap(values(structure), (environment) => {
       if (environment !== undefined) {
         return planEnvironment(filesystem, environment, isModule);
@@ -157,5 +158,5 @@ export async function planBarrels(
     }),
   );
 
-  return plans.flat();
+  return flat(plans);
 }

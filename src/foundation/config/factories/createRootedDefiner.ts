@@ -3,19 +3,20 @@ import { fileURLToPath } from "node:url";
 
 import { isString } from "@auaust/toolkit";
 import { assign } from "@auaust/toolkit/object";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
 
 import type { Definer } from "#foundation/config/apis";
 import type { Directory } from "#types";
 
 function directoryOf(root: Directory | URL): Directory {
-  if (isString(root) && !root.startsWith("file:")) {
+  if (isString(root) && !startsWith(root, "file:")) {
     return root;
   }
 
   const url = new URL(root);
   const path = fileURLToPath(url);
 
-  return url.pathname.endsWith("/") ? path : dirname(path);
+  return endsWith(url.pathname, "/") ? path : dirname(path);
 }
 
 /**

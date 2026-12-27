@@ -1,5 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 import { toOptionKey } from "@auaust/extendo/engine";
+import { map } from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
 
 import {
@@ -52,7 +53,7 @@ async function syncProject(
     flags: readSyncFlags(
       options,
       record(
-        options.map(({ name }) => {
+        map(options, ({ name }) => {
           return [name, values[toOptionKey(name)]];
         }),
       ),

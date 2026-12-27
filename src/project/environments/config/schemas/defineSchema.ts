@@ -1,7 +1,7 @@
 import { boolean, custom, union } from "valibot";
 
 import { declare, declareObject, type Resolution } from "@auaust/nexus/options";
-import { isFunction } from "@auaust/toolkit";
+import { isFunction, isNotFunction } from "@auaust/toolkit";
 
 import { validate } from "#foundation/options";
 import { defaultDefineTypes } from "#project/config/constants";
@@ -43,7 +43,7 @@ export const defineSchema = declareObject(
             filesystem: Filesystem;
           }>,
         ) {
-          if (!isFunction(input)) {
+          if (isNotFunction(input)) {
             return input;
           }
 

@@ -2,6 +2,8 @@ import { picklist, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { declare, declareList } from "@auaust/nexus/options";
+import { map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 
 import { noEffects } from "#batiment/effects/constants";
 import { resolveRoles } from "#batiment/roles";
@@ -17,7 +19,7 @@ const audience = {
   name: "audience",
   member: "role",
   load() {
-    return Promise.resolve(
+    return toPromise(
       declare(picklist(["staff", "public"]), {
         optional: { value: "public" },
       }),
@@ -29,7 +31,7 @@ const owners = {
   name: "owners",
   member: "role",
   load() {
-    return Promise.resolve(
+    return toPromise(
       declareList(string(), {
         optional: { value: [] },
       }),
@@ -53,7 +55,7 @@ function createExtension(
         {
           name: `${name}-pages`,
           load() {
-            return Promise.resolve(
+            return toPromise(
               createRolePreset({ name: `${name}-pages`, ...presetOptions }),
             );
           },
@@ -162,7 +164,7 @@ describe("contributed role fields", () => {
 
     await config.resolve("environmentRoles");
 
-    expect(config.context.findings().map(({ message }) => message)).toEqual([
+    expect(map(config.context.findings(), ({ message }) => message)).toEqual([
       "the default roles of src: src.roles.fixture-pages.owners lists bob more than once",
       `${config.context.root}: src.roles.forms.owners lists ada more than once`,
       `${config.context.root}: src.roles.forms.roles.inputs.owners lists eve more than once`,
@@ -192,7 +194,7 @@ describe("contributed role fields", () => {
 
     await context.walkAll();
 
-    expect(config.context.findings().map(({ message }) => message)).toEqual([
+    expect(map(config.context.findings(), ({ message }) => message)).toEqual([
       `${config.context.root}: src.structure.namespaces.admin.namespaces.billing.roles.enable.forms.owners lists ada more than once`,
     ]);
   });
@@ -201,17 +203,13 @@ describe("contributed role fields", () => {
     const completed = {
       ...audience,
       complete() {
-        return Promise.resolve(
-          (value: string, { name, options }: FieldOwner) => {
-            if (options.public && value === "staff") {
-              throw new Error(
-                `The public role ${name} takes no staff audience`,
-              );
-            }
+        return toPromise((value: string, { name, options }: FieldOwner) => {
+          if (options.public && value === "staff") {
+            throw new Error(`The public role ${name} takes no staff audience`);
+          }
 
-            return options.public ? "everyone" : value;
-          },
-        );
+          return options.public ? "everyone" : value;
+        });
       },
     } satisfies FieldEntry;
 
@@ -251,7 +249,7 @@ describe("contributed role fields", () => {
     const printed = {
       ...audience,
       print() {
-        return Promise.resolve((value: string) => `audience \`${value}\``);
+        return toPromise((value: string) => `audience \`${value}\``);
       },
     } satisfies FieldEntry;
 
@@ -285,7 +283,7 @@ describe("contributed role fields", () => {
             ...audience,
             member: "domain",
             complete() {
-              return Promise.resolve((value: string) => value);
+              return toPromise((value: string) => value);
             },
           },
         ]),

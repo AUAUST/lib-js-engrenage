@@ -1,5 +1,8 @@
 import { join } from "node:path";
 
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listFixedRoleFiles } from "#project/structure/operations/listFixedRoleFiles.ts";
 import { listIndexDirectories } from "#project/structure/operations/listIndexDirectories.ts";
 import { createFileAlias } from "#project/structure/utils/createFileAlias.ts";
@@ -35,7 +38,7 @@ export async function createExactAliases(
 ): Promise<Alias[]> {
   const { indexFile } = structure;
 
-  const [indexes, files] = await Promise.all([
+  const [indexes, files] = await awaitAll([
     listIndexDirectories(filesystem, structure, isModule, directory),
     listFixedRoleFiles(filesystem, structure, directory),
   ]);
@@ -43,7 +46,7 @@ export async function createExactAliases(
   return [
     ...(indexFile === undefined
       ? []
-      : indexes.map((path): Alias => {
+      : map(indexes, (path): Alias => {
           return {
             key: `#${keyOf(path)}`,
             target: getAliasTarget(scope, join(path, indexFile)),
@@ -51,7 +54,7 @@ export async function createExactAliases(
             path,
           };
         })),
-    ...files.flatMap((path) => {
+    ...flatMap(files, (path) => {
       return createFileAlias(scope, path, {
         key: keyOf(path),
         label,

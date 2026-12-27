@@ -1,6 +1,7 @@
 import { rm } from "node:fs/promises";
 import { dirname } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
 import { omit } from "@auaust/toolkit/object";
 
 import { pathExists, resolve } from "#foundation/filesystem";
@@ -61,7 +62,7 @@ export async function unlinkCheckout(
 
   await pointPackageExecutables(root, installed);
 
-  const kept = listExecutableLinks(root, installed).map((executable) => {
+  const kept = map(listExecutableLinks(root, installed), (executable) => {
     return executable.path;
   });
 

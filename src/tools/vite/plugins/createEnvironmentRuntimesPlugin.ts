@@ -2,10 +2,17 @@ import { dirname, resolve } from "node:path";
 
 import type { EnvironmentOptions, UserConfig } from "vite";
 
-import { toArray } from "@auaust/toolkit/array";
+import { isArray, isString, toArray } from "@auaust/toolkit";
+import { filter, includes, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { unique } from "@auaust/toolkit/iterable";
-import { getOwn, hasOwn } from "@auaust/toolkit/object";
-import { isString } from "@auaust/toolkit/string";
+import {
+  fromEntries,
+  getOwn,
+  hasOwn,
+  entries as toolkitEntries,
+  values,
+} from "@auaust/toolkit/object";
 
 import { resolveBuildTarget, type Runtime } from "#project/baseline";
 import { hostConsumers } from "#tools/vite/constants";
@@ -22,9 +29,7 @@ function listInputOption(input: InputOption | undefined): readonly File[] {
     return [];
   }
 
-  return isString(input) || Array.isArray(input)
-    ? toArray(input)
-    : Object.values(input);
+  return isString(input) || isArray(input) ? toArray(input) : values(input);
 }
 
 /**
@@ -98,8 +103,9 @@ export function createEnvironmentRuntimesPlugin(
       ? inputs
       : ["index.html"];
 
-    const environments = await Promise.all(
-      [...unique(files.map((file) => dirname(resolve(root, file))))].map(
+    const environments = await awaitAll(
+      map(
+        [...unique(map(files, (file) => dirname(resolve(root, file))))],
         resolveDirectoryEnvironment,
       ),
     );
@@ -107,15 +113,15 @@ export function createEnvironmentRuntimesPlugin(
     const [
       environment,
       ...others
-    ] = [...unique(environments.filter((found) => found !== undefined))];
+    ] = [...unique(filter(environments, (found) => found !== undefined))];
 
     if (others.length > 0) {
       throw new Error(
-        `The Vite environment ${key} has inputs in the engrenage environments ${[environment, ...others].join(", ")}: split its inputs, or name it after the environment it runs`,
+        `The Vite environment ${key} has inputs in the engrenage environments ${join([environment, ...others], ", ")}: split its inputs, or name it after the environment it runs`,
       );
     }
 
-    return environments.includes(undefined) ? undefined : environment;
+    return includes(environments, undefined) ? undefined : environment;
   }
 
   async function configureEnvironment(
@@ -174,8 +180,8 @@ export function createEnvironmentRuntimesPlugin(
     async config(config, { command }) {
       const { client = {}, ...others } = config.environments ?? {};
 
-      const entries = await Promise.all(
-        Object.entries({ client, ...others }).map(async ([key, options]) => {
+      const entries = await awaitAll(
+        map(toolkitEntries({ client, ...others }), async ([key, options]) => {
           return [
             key,
             await configureEnvironment(
@@ -189,7 +195,7 @@ export function createEnvironmentRuntimesPlugin(
       );
 
       return {
-        environments: Object.fromEntries(entries),
+        environments: fromEntries(entries),
       };
     },
   };

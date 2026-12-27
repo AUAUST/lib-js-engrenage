@@ -1,5 +1,5 @@
 import { styled, type ReportText } from "@auaust/extendo/reports";
-import { flatMap } from "@auaust/toolkit/array";
+import { flatMap, join, map } from "@auaust/toolkit/array";
 
 import { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
 import type { GateCoverage, GateTimings } from "#workflows/gate/types";
@@ -32,7 +32,7 @@ export function formatGateCoverage(
   }
 
   const steps = flatMap(listStageGroups(groups), (group) => {
-    return group.steps.map(({ name }) => name);
+    return map(group.steps, ({ name }) => name);
   });
 
   if (steps.length === 0) {
@@ -41,6 +41,6 @@ export function formatGateCoverage(
 
   return [
     styled("success", "Gate passed:"),
-    ` ${steps.join(", ")} on ${formatScope(scope)}`,
+    ` ${join(steps, ", ")} on ${formatScope(scope)}`,
   ];
 }

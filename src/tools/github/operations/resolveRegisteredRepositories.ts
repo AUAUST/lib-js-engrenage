@@ -1,6 +1,9 @@
 import { join } from "node:path";
 
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries } from "@auaust/toolkit/object";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { readManifestRepository } from "#tools/github/operations/readManifestRepository.ts";
 import { readRepository } from "#tools/github/operations/readRepository.ts";
@@ -10,7 +13,7 @@ function splitPackageName(name: PackageName) {
   const [
     scope,
     unscoped,
-  ] = name.startsWith("@") ? name.split("/", 2) : [undefined, name];
+  ] = startsWith(name, "@") ? split(name, "/", 2) : [undefined, name];
 
   return { scope, unscoped: unscoped ?? name };
 }
@@ -39,12 +42,12 @@ export async function resolveRegisteredRepositories({
 
     const siblings = scope === undefined
       ? []
-      : (dependencies ?? []).filter((dependency) => {
+      : filter(dependencies ?? [], (dependency) => {
           return splitPackageName(dependency).scope === scope;
         });
 
-    const resolved = await Promise.all(
-      siblings.map(async (dependency) => {
+    const resolved = await awaitAll(
+      map(siblings, async (dependency) => {
         return [
           splitPackageName(dependency).unscoped,
           await readManifestRepository(join(root, "node_modules", dependency)),

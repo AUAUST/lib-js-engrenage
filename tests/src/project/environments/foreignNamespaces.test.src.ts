@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, flatMap, map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
 import { reportStructure } from "#project/structure";
@@ -68,14 +71,14 @@ describe(
         project: prettierIgnores,
       } = await createPrettierignorePresets(config);
 
-      expect(prettierIgnores?.().flatMap(({ globs }) => globs)).toContain(
+      expect(flatMap(prettierIgnores?.(), ({ globs }) => globs)).toContain(
         "/fonts/**",
       );
 
       expect(await listScannedFiles(config)).not.toContain("fonts/tool.ts");
 
       expect(
-        (await listTsconfigRegistrations(config)).map(({ name }) => name),
+        map(await listTsconfigRegistrations(config), ({ name }) => name),
       ).not.toContain("fonts");
 
       expect(await createProjectCommentLister(config)()).toContainEqual(
@@ -109,7 +112,7 @@ describe(
       const { diagnostics } = await reportStructure(config);
 
       expect(
-        diagnostics.filter(({ path }) => path?.startsWith("fonts") === true),
+        filter(diagnostics, ({ path }) => startsWith(path, "fonts") === true),
       ).toEqual([]);
     });
 

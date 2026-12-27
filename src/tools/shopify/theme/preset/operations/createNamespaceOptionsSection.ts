@@ -1,3 +1,4 @@
+import { find } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection, type Section } from "#foundation/options";
@@ -13,7 +14,7 @@ import type { Directories } from "#types";
 export function createNamespaceOptionsSection(
   name: string,
 ): Section<{ readonly dirs: Directories; readonly kind: string }> {
-  const namespace = themeNamespaces.find((theme) => theme.name === name);
+  const namespace = find(themeNamespaces, (theme) => theme.name === name);
 
   if (namespace === undefined) {
     throw new Error(`No Shopify theme namespace is named ${name}`);

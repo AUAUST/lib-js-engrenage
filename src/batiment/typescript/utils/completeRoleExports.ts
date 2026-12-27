@@ -1,5 +1,4 @@
-import { isString } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isString } from "@auaust/toolkit";
 
 import type { FieldOwner } from "#batiment/languages";
 import type {

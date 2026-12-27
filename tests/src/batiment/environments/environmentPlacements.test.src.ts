@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, find, flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys, record } from "@auaust/toolkit/object";
 
 import {
@@ -43,7 +44,7 @@ async function place(
 
   const registered = [
     ...resolveRegisteredEnvironments(presets, registrations, "."),
-    ...entries(workspaces).flatMap(([scope, scoped]) => {
+    ...flatMap(entries(workspaces), ([scope, scoped]) => {
       return resolveRegisteredEnvironments(presets, scoped, scope);
     }),
   ];
@@ -93,7 +94,7 @@ describe("environment placements", () => {
     expect(environment).toBe("server");
 
     expect(
-      registered.find(({ registration }) => {
+      find(registered, ({ registration }) => {
         return registration.name === environment;
       })?.languages,
     ).toEqual([{ name: "typescript" }]);
@@ -217,7 +218,7 @@ async function discoverConfigured({
   return {
     placements: environments.placements,
     instances: environments.instances,
-    diagnostics: diagnostics.map(({ code, path }) => {
+    diagnostics: map(diagnostics, ({ code, path }) => {
       return { code, path };
     }),
   };
@@ -247,7 +248,7 @@ describe("environment instance activity", () => {
     });
 
     const activity = record(
-      instances.map(({ environment, active }) => [environment, active]),
+      map(instances, ({ environment, active }) => [environment, active]),
     );
 
     expect(activity).toMatchObject({
@@ -272,7 +273,7 @@ describe("environment instance activity", () => {
     });
 
     expect(
-      instances.find(({ environment }) => environment === "web")?.active,
+      find(instances, ({ environment }) => environment === "web")?.active,
     ).toBe(true);
   });
 });
@@ -330,11 +331,14 @@ describe("environment placements across workspaces", () => {
     });
 
     expect(
-      instances
-        .filter(({ environment }) => environment === "tooling")
-        .map(({ scope, files }) => {
-          return { scope, files };
+      map(
+        filter(instances, ({ environment }) => {
+          return environment === "tooling";
         }),
+        ({ scope, files }) => {
+          return { scope, files };
+        },
+      ),
     ).toEqual([
       { scope: ".", files: ["vite.config.ts"] },
       { scope: "theme", files: ["theme/vite.config.ts"] },

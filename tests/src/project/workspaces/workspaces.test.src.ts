@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { flatMap, join, map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -223,7 +226,7 @@ describe("workspaces", () => {
 
     expect(process.exitCode).toBe(1);
 
-    expect(messages.map(({ text }) => text)).toContain(
+    expect(map(messages, ({ text }) => text)).toContain(
       "outdated: extensions/action-b/package.json",
     );
 
@@ -241,13 +244,14 @@ describe("workspaces", () => {
     const groups = await (await loadConfig(project.root)).resolve("workspaces");
 
     expect(
-      groups
-        .flatMap(({ workspaces }) => {
+      map(
+        flatMap(groups, ({ workspaces }) => {
           return workspaces;
-        })
-        .map(({ name }) => {
-          return name;
         }),
+        ({ name }) => {
+          return name;
+        },
+      ),
     ).toEqual(["@scope/theme"]);
   });
 
@@ -272,7 +276,7 @@ describe("workspaces", () => {
 
     const messages = await lint("src/index.ts", "batiment/import-workspaces");
 
-    expect(messages.map(({ message }) => message)).toEqual([
+    expect(map(messages, ({ message }) => message)).toEqual([
       "`.` imports `extensions/action-a`, a scope inside it. Move the shared code to `.`.",
     ]);
   });
@@ -328,9 +332,12 @@ describe("workspaces", () => {
     async function lintImports(...specifiers: string[]) {
       const { lint } = await createProjectLinter(config, {
         ...declaring,
-        "extensions/action-a/src/imports.ts": specifiers
-          .map((specifier) => `import "${specifier}";\n`)
-          .join(""),
+        "extensions/action-a/src/imports.ts": join(
+          map(specifiers, (specifier) => {
+            return `import "${specifier}";\n`;
+          }),
+          "",
+        ),
       });
 
       const messages = await lint(
@@ -343,7 +350,7 @@ describe("workspaces", () => {
         },
       );
 
-      return messages.map(({ message }) => message);
+      return map(messages, ({ message }) => message);
     }
 
     test("refuses a relative path into the root, even a declared one, without suggesting a root alias", async () => {
@@ -460,10 +467,10 @@ describe("imports between scopes", () => {
     );
 
     const messages = await lint(file, (ruleId) => {
-      return ruleId.startsWith("batiment/import-");
+      return startsWith(ruleId, "batiment/import-");
     });
 
-    expect(messages.map(({ message }) => message)).toEqual(expected);
+    expect(map(messages, ({ message }) => message)).toEqual(expected);
   });
 });
 

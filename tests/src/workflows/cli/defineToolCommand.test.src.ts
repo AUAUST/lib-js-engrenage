@@ -3,6 +3,9 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { program } from "@auaust/extendo";
 import { runProgram } from "@auaust/extendo/engine";
 import { scenarioOutput } from "@auaust/extendo/scenarios";
+import { join } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+import { toNumber } from "@auaust/toolkit/number";
 import { defined } from "@auaust/toolkit/object";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -21,7 +24,7 @@ function defineFakeCommand(
     binary: "fake",
     ...defined({ message }),
     action() {
-      return Promise.resolve(action);
+      return toPromise(action);
     },
   });
 }
@@ -34,12 +37,15 @@ const commands = {
   fakeChecked: defineFakeCommand((args) => args, "Checking fakes..."),
 };
 
-const recordingBinary = [
-  'import { writeFileSync } from "node:fs";',
-  'writeFileSync(new URL("./args.json", import.meta.url), JSON.stringify(process.argv.slice(2)));',
-  'process.exitCode = process.argv.includes("--pass") ? 0 : 3;',
-  "",
-].join("\n");
+const recordingBinary = join(
+  [
+    'import { writeFileSync } from "node:fs";',
+    'writeFileSync(new URL("./args.json", import.meta.url), JSON.stringify(process.argv.slice(2)));',
+    'process.exitCode = process.argv.includes("--pass") ? 0 : 3;',
+    "",
+  ],
+  "\n",
+);
 
 const fakeTool = {
   "node_modules/fake-tool/package.json": JSON.stringify({
@@ -55,12 +61,15 @@ const hangingTool = {
   "node_modules/fake-tool/package.json": fakeTool[
     "node_modules/fake-tool/package.json"
   ],
-  "node_modules/fake-tool/bin.mjs": [
-    'import { writeFileSync } from "node:fs";',
-    'writeFileSync(new URL("./pid", import.meta.url), String(process.pid));',
-    "setInterval(() => {}, 1000);",
-    "",
-  ].join("\n"),
+  "node_modules/fake-tool/bin.mjs": join(
+    [
+      'import { writeFileSync } from "node:fs";',
+      'writeFileSync(new URL("./pid", import.meta.url), String(process.pid));',
+      "setInterval(() => {}, 1000);",
+      "",
+    ],
+    "\n",
+  ),
 };
 
 function isRunning(pid: number): boolean {
@@ -174,7 +183,7 @@ describe("defineToolCommand", () => {
 
     await vi.waitFor(() => project.read("node_modules/fake-tool/pid"));
 
-    const pid = Number(project.read("node_modules/fake-tool/pid"));
+    const pid = toNumber(project.read("node_modules/fake-tool/pid"));
 
     controller.abort();
 

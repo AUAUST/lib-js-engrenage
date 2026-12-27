@@ -1,3 +1,5 @@
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { readManifestRepository } from "#tools/github";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { FileLocation } from "#project/config";
@@ -20,7 +22,7 @@ export async function locateGithubSnapshotFile(
   const [
     { locateGithubSnapshot },
     { metalbrainStateDirectory },
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadMetalbrain(root, "planning"),
     loadMetalbrain(root, "workspace/constants"),
   ]);

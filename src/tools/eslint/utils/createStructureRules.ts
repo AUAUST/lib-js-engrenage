@@ -1,4 +1,4 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, flatMap, map } from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 
 import { isInsideScope, type Scope } from "#batiment/scopes";
@@ -32,7 +32,7 @@ export function createStructureRules(
     }
 
     return map(directories, (directory): Config => {
-      const nested = placed.filter((other) => {
+      const nested = filter(placed, (other) => {
         return other !== directory && isInsideScope(other, directory);
       });
 

@@ -1,6 +1,7 @@
 import { matchesGlob } from "node:path";
 
 import { isString } from "@auaust/toolkit";
+import { find } from "@auaust/toolkit/array";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
 
 import type {
@@ -17,7 +18,7 @@ function findRank(ranks: EffectRanks, unit: string): EffectRank | undefined {
     return exact;
   }
 
-  const pattern = keys(ranks).find((glob) => matchesGlob(unit, glob));
+  const pattern = find(keys(ranks), (glob) => matchesGlob(unit, glob));
 
   return pattern === undefined ? undefined : getOwn(ranks, pattern);
 }

@@ -1,7 +1,17 @@
 import { posix } from "node:path";
 
-import { assemble, flat, map } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  flat,
+  flatMap,
+  join,
+  map,
+  some,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, freeze, getOwn } from "@auaust/toolkit/object";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
 
 import { findFileExtension } from "#batiment/languages";
 import {
@@ -33,7 +43,7 @@ function createDefinedAliases(
   bundled: boolean,
 ): Alias[] {
   return map(entries(option.define), ([key, target]): Alias => {
-    if (!key.startsWith(bundlerPrefix) && !bundled) {
+    if (!startsWith(key, bundlerPrefix) && !bundled) {
       throw new Error(
         `${source} defines the bundler alias ${key}, which needs the src environment's bundler pass, environments.src.bundled`,
       );
@@ -113,9 +123,7 @@ export async function resolveAliases({
 
   if (collisions.length > 0) {
     throw new Error(
-      `Aliases derive from a structure giving several members one address:\n${collisions
-        .map(renderStructureDiagnostic)
-        .join("\n")}`,
+      `Aliases derive from a structure giving several members one address:\n${join(map(collisions, renderStructureDiagnostic), "\n")}`,
     );
   }
 
@@ -126,7 +134,7 @@ export async function resolveAliases({
   // @debt restates for any language the module matcher `createModuleMatcher` (`tools/typescript`) builds for TypeScript barrels; one project-level matcher would keep aliases and barrels from drifting
   function isModule(file: string): boolean {
     return (
-      !declarations.some((suffix) => file.endsWith(suffix)) &&
+      !some(declarations, (suffix) => endsWith(file, suffix)) &&
       !isTestFile(file) &&
       findFileExtension(file, extensionsOf(file)) !== undefined
     );
@@ -149,10 +157,12 @@ export async function resolveAliases({
 
     const indexes = structure === undefined
       ? []
-      : await Promise.all(
-          listNamespaceDirectories(structure)
-            .filter(({ directory }) => directory === dir)
-            .map((directory) => {
+      : await awaitAll(
+          map(
+            filter(listNamespaceDirectories(structure), ({ directory }) => {
+              return directory === dir;
+            }),
+            (directory) => {
               return createExactAliases(filesystem, {
                 scope,
                 structure,
@@ -162,7 +172,8 @@ export async function resolveAliases({
                 keyOf: (path) => posix.relative(scope, path),
                 label,
               });
-            }),
+            },
+          ),
         );
 
     return [
@@ -172,23 +183,23 @@ export async function resolveAliases({
         source: label,
         path: dir,
       },
-      ...indexes.flat(),
+      ...flat(indexes),
     ];
   }
 
   const roots = flat(
-    await Promise.all(
-      entries(namespaces).flatMap(([name, dirs]) => {
+    await awaitAll(
+      flatMap(entries(namespaces), ([name, dirs]) => {
         return name === generatedSource
           ? []
-          : dirs.map((dir) => createRootAliases(name, dir));
+          : map(dirs, (dir) => createRootAliases(name, dir));
       }),
     ),
   );
 
   const dataAliases = flat(
-    await Promise.all(
-      data.map(async (dir): Promise<Alias[]> => {
+    await awaitAll(
+      map(data, async (dir): Promise<Alias[]> => {
         return (await filesystem.isDirectory(dir))
           ? [
               {

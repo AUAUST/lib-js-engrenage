@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import { listLocalFiles, type ChangeMode } from "#tools/git";
 import { listLocalFilePatterns } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
@@ -29,7 +31,7 @@ export async function listLocalSteps(
 
       return {
         ok: protectedFiles.length === 0,
-        output: `Local files cannot be committed:\n${protectedFiles.join("\n")}\nUse git restore --staged -- <paths> to unstage them, or git rm --cached -- <paths> to stop tracking them.`,
+        output: `Local files cannot be committed:\n${join(protectedFiles, "\n")}\nUse git restore --staged -- <paths> to unstage them, or git rm --cached -- <paths> to stop tracking them.`,
       };
     },
   };

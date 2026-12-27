@@ -3,6 +3,8 @@ import { expect, test } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
+import { filter, map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -40,9 +42,14 @@ test("tooling imports src internals like scripts do, but never bin", async () =>
       filePath: project.resolve("tooling/helper.ts"),
     });
 
-    return (result?.messages ?? [])
-      .map(({ ruleId }) => ruleId)
-      .filter((ruleId) => ruleId?.startsWith("batiment/import-") === true);
+    return filter(
+      map(result?.messages ?? [], ({ ruleId }) => {
+        return ruleId;
+      }),
+      (ruleId) => {
+        return startsWith(ruleId, "batiment/import-") === true;
+      },
+    );
   }
 
   expect(await lint('export { value } from "#project/feature";\n')).toEqual([]);

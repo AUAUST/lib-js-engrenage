@@ -3,6 +3,7 @@ import { ESLint, type Linter } from "eslint";
 import { createEslintConfig, type Options } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { isString } from "@auaust/toolkit";
+import { filter } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -65,7 +66,7 @@ export async function createProjectLinter(
       ? await eslint.lintFiles([filePath])
       : await eslint.lintText(source, { filePath });
 
-    return (result?.messages ?? []).filter((message) => {
+    return filter(result?.messages ?? [], (message) => {
       return isSelected(message.ruleId);
     });
   }

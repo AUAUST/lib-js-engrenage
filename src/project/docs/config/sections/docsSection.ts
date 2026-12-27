@@ -1,11 +1,21 @@
-import { isArray, isFunction, iterable } from "@auaust/toolkit";
+import {
+  freeze,
+  isArray,
+  isFunction,
+  isNonEmptyArray,
+  iterable,
+} from "@auaust/toolkit";
 import {
   difference,
+  filter,
+  flatMap,
+  includes,
   intersection,
-  isNonEmptyArray,
+  join,
   map,
 } from "@auaust/toolkit/array";
-import { entries, freeze, getOwn } from "@auaust/toolkit/object";
+import { awaitAll } from "@auaust/toolkit/async";
+import { entries, getOwn } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
 import { declareSection } from "#foundation/options";
@@ -26,7 +36,7 @@ async function collectTags(
     config,
   );
 
-  const sets = await Promise.all(
+  const sets = await awaitAll(
     iterable.map(contributions, async ({ entry, extension }) => {
       const set = await loadLazy(entry);
 
@@ -53,7 +63,7 @@ async function collectTags(
     }
   }
 
-  return sets.flatMap(({ declarations }) => declarations);
+  return flatMap(sets, ({ declarations }) => declarations);
 }
 
 function assertUniqueNames(
@@ -91,7 +101,7 @@ function adjustTags(
   );
 
   if (isNonEmptyArray(both)) {
-    throw new Error(`docs.tags both appends and excludes ${both.join(", ")}`);
+    throw new Error(`docs.tags both appends and excludes ${join(both, ", ")}`);
   }
 
   const names = map(contributed, ({ name }) => name);
@@ -100,7 +110,7 @@ function adjustTags(
 
   if (isNonEmptyArray(unknown)) {
     throw new Error(
-      `docs.tags excludes ${unknown.join(", ")}, which no active extension declares`,
+      `docs.tags excludes ${join(unknown, ", ")}, which no active extension declares`,
     );
   }
 
@@ -110,13 +120,16 @@ function adjustTags(
     }),
   );
 
-  const kept = contributed
-    .filter(({ name }) => !exclude.includes(name))
-    .map((declaration) => {
+  const kept = map(
+    filter(contributed, ({ name }) => {
+      return !includes(exclude, name);
+    }),
+    (declaration) => {
       return appended.get(declaration.name) ?? declaration;
-    });
+    },
+  );
 
-  const added = append.filter(({ name }) => !names.includes(name));
+  const added = filter(append, ({ name }) => !includes(names, name));
 
   return [...kept, ...added];
 }

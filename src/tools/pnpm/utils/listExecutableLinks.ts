@@ -1,5 +1,7 @@
 import { join, relative } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+
 import { executablesDirectory, modulesDirectory } from "#tools/pnpm/constants";
 import { listExecutables } from "#tools/pnpm/utils/listExecutables.ts";
 import type { PackageManifest } from "#tools/pnpm/types";
@@ -16,7 +18,7 @@ export function listExecutableLinks(
 ): { path: string; target: string }[] {
   const directory = join(root, executablesDirectory);
 
-  return listExecutables(manifest).map(([executable, file]) => {
+  return map(listExecutables(manifest), ([executable, file]) => {
     return {
       path: join(directory, executable),
       target: relative(

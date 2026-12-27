@@ -1,3 +1,5 @@
+import { filter, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import {
   freeze,
   fromEntries,
@@ -28,7 +30,7 @@ export async function loadMemberFields({
   declared: Readonly<Record<string, unknown>>;
   report: FindingReporter;
 }): Promise<MemberFields> {
-  const contributed = contributions.filter(({ entry }) => {
+  const contributed = filter(contributions, ({ entry }) => {
     return entry.member === member;
   });
 
@@ -40,13 +42,13 @@ export async function loadMemberFields({
     }
   }
 
-  const loaded = await Promise.all(
-    contributed.map(async ({ entry }) => {
-      const [declaration, complete, print] = await Promise.all([
-        entry.load(),
-        entry.complete?.(),
-        entry.print?.(),
-      ]);
+  const loaded = await awaitAll(
+    map(contributed, async ({ entry }) => {
+      const [
+        declaration,
+        complete,
+        print,
+      ] = await awaitAll([entry.load(), entry.complete?.(), entry.print?.()]);
 
       return {
         name: entry.name,
@@ -58,7 +60,7 @@ export async function loadMemberFields({
   );
 
   const declarations: MemberFields["declarations"] = fromEntries(
-    loaded.map(({ name, declaration }) => [name, declaration] as const),
+    map(loaded, ({ name, declaration }) => [name, declaration] as const),
   );
 
   function resolveFields(
@@ -66,13 +68,13 @@ export async function loadMemberFields({
     placement: OptionPlacement,
     set: boolean,
   ): Readonly<Record<string, unknown>> {
-    const names = keys(declarations).filter((name) => {
+    const names = filter(keys(declarations), (name) => {
       return (getOwn(source, name) !== undefined) === set;
     });
 
     return freeze(
       fromEntries(
-        names.map((name) => {
+        map(names, (name) => {
           const value = declarations[name]?.resolve(getOwn(source, name), {
             report,
             ...placement,
@@ -97,7 +99,7 @@ export async function loadMemberFields({
     complete(values: object, owner: FieldOwner) {
       return freeze(
         fromEntries(
-          loaded.map(({ name, complete }) => {
+          map(loaded, ({ name, complete }) => {
             const value = getOwn(values, name);
 
             return [
@@ -109,7 +111,7 @@ export async function loadMemberFields({
       );
     },
     print(source: object) {
-      return loaded.flatMap(({ name, print }) => {
+      return flatMap(loaded, ({ name, print }) => {
         return print?.(getOwn(source, name) as never) ?? [];
       });
     },

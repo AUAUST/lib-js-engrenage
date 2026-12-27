@@ -1,6 +1,8 @@
 import { matchesGlob, posix } from "node:path";
 
+import { filter, find, flatMap, map, some, sort } from "@auaust/toolkit/array";
 import { hasOwn, keys } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { collectStructureNodes } from "#batiment/structure/utils/collectStructureNodes.ts";
 import type {
@@ -38,22 +40,33 @@ function listUnreachedIn({
   merged,
   metadata,
 }: DirectoryDeclarations): Unreached[] {
-  const subpaths = collectStructureNodes(node)
-    .map((each) => {
-      return { subpath: posix.relative(directory, each.path), kind: each.kind };
-    })
-    .filter(({ subpath }) => {
-      return subpath !== ".." && !subpath.startsWith("../");
-    })
-    .map(({ subpath, kind }) => {
+  const subpaths = map(
+    filter(
+      map(collectStructureNodes(node), (each) => {
+        return {
+          subpath: posix.relative(directory, each.path),
+          kind: each.kind,
+        };
+      }),
+      ({ subpath }) => {
+        return subpath !== ".." && !startsWith(subpath, "../");
+      },
+    ),
+    ({ subpath, kind }) => {
       return { subpath: subpath === "" ? "." : subpath, kind };
-    });
+    },
+  );
 
-  const reached = new Set([".", ...subpaths.map(({ subpath }) => subpath)]);
+  const reached = new Set([".", ...map(subpaths, ({ subpath }) => subpath)]);
 
-  const domainSubpaths = subpaths
-    .filter(({ kind }) => kind === "domain")
-    .map(({ subpath }) => subpath);
+  const domainSubpaths = map(
+    filter(subpaths, ({ kind }) => {
+      return kind === "domain";
+    }),
+    ({ subpath }) => {
+      return subpath;
+    },
+  );
 
   function entry(path: string, kind: "namespace" | "domain"): Unreached {
     return {
@@ -63,22 +76,28 @@ function listUnreachedIn({
         kind === "namespace" ? declared.namespaces : declared.domains,
         path,
       ),
-      files: metadata.find((located) => located.path === path)?.files ?? [],
+      files: find(metadata, (located) => located.path === path)?.files ?? [],
     };
   }
 
   return [
-    ...keys(merged.namespaces)
-      .filter((path) => !reached.has(path))
-      .map((path) => entry(path, "namespace")),
-    ...keys(merged.domains)
-      .filter((path) => {
+    ...map(
+      filter(keys(merged.namespaces), (path) => {
+        return !reached.has(path);
+      }),
+      (path) => {
+        return entry(path, "namespace");
+      },
+    ),
+    ...map(
+      filter(keys(merged.domains), (path) => {
         return (
           !reached.has(path) &&
-          !domainSubpaths.some((subpath) => matchesGlob(subpath, path))
+          !some(domainSubpaths, (subpath) => matchesGlob(subpath, path))
         );
-      })
-      .map((path) => entry(path, "domain")),
+      }),
+      (path) => entry(path, "domain"),
+    ),
   ];
 }
 
@@ -88,14 +107,15 @@ export function listUnreachedDeclarations(
   const found = new Map<string, { entry: Unreached; count: number }>();
 
   function countDeclaring({ path, kind }: Unreached): number {
-    return directories.filter(({ prefix, declared }) => {
-      return keys(
-        kind === "namespace" ? declared.namespaces : declared.domains,
-      ).some((key) => addressOf(prefix, key) === path);
+    return filter(directories, ({ prefix, declared }) => {
+      return some(
+        keys(kind === "namespace" ? declared.namespaces : declared.domains),
+        (key) => addressOf(prefix, key) === path,
+      );
     }).length;
   }
 
-  for (const unreached of directories.flatMap(listUnreachedIn)) {
+  for (const unreached of flatMap(directories, listUnreachedIn)) {
     const key = `${unreached.kind}:${unreached.path}`;
     const previous = found.get(key);
 
@@ -110,10 +130,17 @@ export function listUnreachedDeclarations(
     });
   }
 
-  return [...found.values()]
-    .filter(({ entry, count }) => {
-      return !entry.config || count === countDeclaring(entry);
-    })
-    .map(({ entry }) => entry)
-    .sort((left, right) => left.path.localeCompare(right.path));
+  return sort(
+    map(
+      filter([...found.values()], ({ entry, count }) => {
+        return !entry.config || count === countDeclaring(entry);
+      }),
+      ({ entry }) => {
+        return entry;
+      },
+    ),
+    (left, right) => {
+      return left.path.localeCompare(right.path);
+    },
+  );
 }

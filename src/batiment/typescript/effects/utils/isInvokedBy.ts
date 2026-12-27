@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { classNodeTypes } from "#batiment/typescript/effects/constants";
 import type { SyntaxNode } from "#batiment/typescript/effects/types";
 
@@ -21,7 +23,7 @@ export function isInvokedBy(parent: SyntaxNode, child: SyntaxNode): boolean {
   }
 
   return (
-    classNodeTypes.includes(type) &&
+    includes(classNodeTypes, type) &&
     "superClass" in parent &&
     parent.superClass === child
   );

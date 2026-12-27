@@ -1,4 +1,5 @@
-import { map } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { readManifestRepository } from "#tools/github";
 import { loadMetalbrain } from "#tools/metalbrain/package";
@@ -27,7 +28,7 @@ export async function locateGeneratedRules(
     repository,
     { planningSheetRule },
     { rulesDirectory },
-  ] = await Promise.all([
+  ] = await awaitAll([
     registry.contributions("agents.rules", config),
     readManifestRepository(root),
     loadMetalbrain(root, "planning/constants"),
@@ -44,7 +45,7 @@ export async function locateGeneratedRules(
   }
 
   return {
-    globs: names.flatMap((name) => {
+    globs: flatMap(names, (name) => {
       return [
         `${rulesDirectory}/${name}.md`,
         `${rulesDirectory}/${name}/**/*.md`,

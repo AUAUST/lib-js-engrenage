@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import type { TsdownPlugin } from "tsdown";
 
-import { assemble, isNonEmptyArray } from "@auaust/toolkit/array";
+import { assemble, filter, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { flatMap } from "@auaust/toolkit/iterable";
 import { defined, keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -182,9 +182,14 @@ export async function createTsdownConfig(
 
   const { tags } = await config.resolve("docs");
 
-  const internalTags = tags
-    .filter(({ output }) => output === "internal")
-    .map(({ name }) => name);
+  const internalTags = map(
+    filter(tags, ({ output }) => {
+      return output === "internal";
+    }),
+    ({ name }) => {
+      return name;
+    },
+  );
 
   return {
     cwd: root,

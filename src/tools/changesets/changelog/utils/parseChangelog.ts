@@ -1,14 +1,17 @@
+import { flatMap, some } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { listBlocks, splitSections } from "#foundation/markdown";
 import { ChangelogFormatError } from "#tools/changesets/changelog/errors/ChangelogFormatError.ts";
 import { parseChangeLines } from "#tools/changesets/changelog/utils/parseChangeLines.ts";
 import type { ChangelogRelease } from "#tools/changesets/changelog/types";
 
 function countLines(text: string): number {
-  return text.split("\n").length;
+  return split(text, "\n").length;
 }
 
 function holdsContent(source: string): boolean {
-  return listBlocks(source).some(({ kind }) => {
+  return some(listBlocks(source), ({ kind }) => {
     return kind !== "heading";
   });
 }
@@ -25,7 +28,7 @@ export function parseChangelog(
   markdown: string,
   { reads = () => true }: { reads?(version: string): boolean } = {},
 ): readonly ChangelogRelease[] {
-  return splitSections(markdown, 2).flatMap(({ name, start, source }) => {
+  return flatMap(splitSections(markdown, 2), ({ name, start, source }) => {
     if (name == null || !reads(name)) {
       return [];
     }

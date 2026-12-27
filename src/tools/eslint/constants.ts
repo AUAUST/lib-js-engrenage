@@ -9,8 +9,8 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction, isString } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction, isString } from "@auaust/toolkit";
+import { flatMap } from "@auaust/toolkit/array";
 
 import { eslint } from "#constants";
 import type { PackEntry } from "#tools/eslint/ports";
@@ -59,7 +59,7 @@ export const eslintFlags = freeze([
  * `eslintFlags` as ESLint command-line arguments.
  */
 export const eslintFlagArguments = freeze(
-  eslintFlags.flatMap((flag) => {
+  flatMap(eslintFlags, (flag) => {
     return ["--flag", flag];
   }),
 );

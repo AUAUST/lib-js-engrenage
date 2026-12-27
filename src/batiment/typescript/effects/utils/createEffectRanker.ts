@@ -8,6 +8,9 @@ import type {
   TypeChecker,
 } from "typescript";
 
+import { every } from "@auaust/toolkit/array";
+import { includes } from "@auaust/toolkit/string";
+
 import {
   rankMember,
   rankUnit,
@@ -89,7 +92,7 @@ export function createEffectRanker({
     // @debt A `/node_modules/` substring decides what is external; a symlinked workspace package resolves to its real path and may fall through `entityOf` unranked and unreported.
     return (
       program.isSourceFileFromExternalLibrary(file) ||
-      file.fileName.includes("/node_modules/")
+      includes(file.fileName, "/node_modules/")
     );
   }
 
@@ -123,7 +126,7 @@ export function createEffectRanker({
     const declarations = symbol.getDeclarations() ?? [];
 
     return declarations.length > 0 &&
-      declarations.every((declaration) => {
+      every(declarations, (declaration) => {
         return !isLibrary(declaration.getSourceFile());
       })
       ? fallback

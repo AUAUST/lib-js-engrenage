@@ -1,7 +1,6 @@
 import { posix } from "node:path";
 
-import { isError } from "@auaust/toolkit/error";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isError } from "@auaust/toolkit";
 
 import { parseJson } from "#foundation/json";
 import type { ReadableFilesystem } from "#batiment/files";

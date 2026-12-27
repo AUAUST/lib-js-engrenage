@@ -1,3 +1,4 @@
+import { join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { restoreLinksCommand, unlinkCommand } from "#tools/pnpm/constants";
@@ -36,6 +37,6 @@ export async function checkLinks({ context }: LoadedConfig): Promise<void> {
   }
 
   if (broken.length > 0) {
-    throw new Error(["Linked checkouts are broken:", ...broken].join("\n"));
+    throw new Error(join(["Linked checkouts are broken:", ...broken], "\n"));
   }
 }

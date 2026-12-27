@@ -2,6 +2,10 @@ import { picklist } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { declare } from "@auaust/nexus/options";
+import { filter, find, join, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+import { entries, fromEntries, keys } from "@auaust/toolkit/object";
+import { raw } from "@auaust/toolkit/string";
 
 import { collectStructureNodes } from "#batiment/structure";
 import { createProjectConfig, type Extension } from "#project/config";
@@ -17,7 +21,7 @@ function createField(
     name,
     member,
     load() {
-      return Promise.resolve(
+      return toPromise(
         declare(picklist(["staff", "partners", "public"]), {
           optional: { value: "public" },
         }),
@@ -77,13 +81,16 @@ async function readDomains(options: Parameters<typeof createConfig>[0]) {
   }
 
   return {
-    errors: src.diagnostics.filter(({ severity }) => severity === "error"),
-    audiences: Object.fromEntries(
-      collectStructureNodes(src.root)
-        .filter(({ kind }) => kind === "domain")
-        .map(({ path, contributed = {} }) => {
-          return [path, Reflect.get(contributed, "audience") as unknown];
+    errors: filter(src.diagnostics, ({ severity }) => severity === "error"),
+    audiences: fromEntries(
+      map(
+        filter(collectStructureNodes(src.root), ({ kind }) => {
+          return kind === "domain";
         }),
+        ({ path, contributed = {} }) => {
+          return [path, Reflect.get(contributed, "audience") as unknown];
+        },
+      ),
     ),
   };
 }
@@ -115,7 +122,7 @@ describe("fields extensions add to domains and namespaces", () => {
 
     const [feature] = src?.root.children ?? [];
 
-    expect(Object.entries(feature?.contributed ?? {})).toContainEqual([
+    expect(entries(feature?.contributed ?? {})).toContainEqual([
       "constructor",
       "public",
     ]);
@@ -183,7 +190,7 @@ describe("fields extensions add to domains and namespaces", () => {
 
       await expect(config.resolve("src.options")).rejects.toThrow(
         new RegExp(
-          String.raw`feature\.domains\.nested[\s\S]*${Object.keys(domain).join("")}`,
+          raw`feature\.domains\.nested[\s\S]*${join(keys(domain), "")}`,
         ),
       );
     },
@@ -252,16 +259,17 @@ describe("fields extensions add to domains and namespaces", () => {
       },
     }).resolve("structure");
 
-    const audiences = (
-      src === undefined ? [] : collectStructureNodes(src.root)
-    ).map((node) => {
-      return [
-        node.path,
-        Reflect.get(node.contributed ?? {}, "audience") as unknown,
-      ];
-    });
+    const audiences = map(
+      src === undefined ? [] : collectStructureNodes(src.root),
+      (node) => {
+        return [
+          node.path,
+          Reflect.get(node.contributed ?? {}, "audience") as unknown,
+        ];
+      },
+    );
 
-    expect(Object.fromEntries(audiences)).toMatchObject({
+    expect(fromEntries(audiences)).toMatchObject({
       ".": "staff",
       "src/group": "partners",
       "src/group/member": undefined,
@@ -326,7 +334,7 @@ describe("fields extensions add to domains and namespaces", () => {
         .resolve("structure.context")
         .then((context) => context.discover());
 
-      const namespace = tree.scopes["."]?.namespaces.find(({ name }) => {
+      const namespace = find(tree.scopes["."]?.namespaces, ({ name }) => {
         return name === "fonts";
       });
 
@@ -335,9 +343,14 @@ describe("fields extensions add to domains and namespaces", () => {
       );
 
       expect(
-        tree.diagnostics
-          .filter(({ severity }) => severity === "error")
-          .map(({ code }) => code),
+        map(
+          filter(tree.diagnostics, ({ severity }) => {
+            return severity === "error";
+          }),
+          ({ code }) => {
+            return code;
+          },
+        ),
       ).toEqual(codes);
     },
   );

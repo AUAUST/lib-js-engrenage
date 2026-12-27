@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
@@ -64,7 +66,7 @@ describe("listLocalFilePatterns", () => {
                       name: "fixture",
                       traits: [],
                       load() {
-                        return Promise.resolve({
+                        return toPromise({
                           git: {
                             local: { files: ["lower/"] },
                           },

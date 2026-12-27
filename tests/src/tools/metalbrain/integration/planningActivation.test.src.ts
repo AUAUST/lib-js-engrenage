@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -33,7 +35,7 @@ async function describePlanning(repository: string, options?: string) {
 
   return {
     snapshot: resources.get("state.github") !== undefined,
-    files: installed.filter((file) => {
+    files: filter(installed, (file) => {
       return /planning|issue-drafts|planner|consultant/u.test(file);
     }),
   };

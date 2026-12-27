@@ -1,6 +1,8 @@
 import { relative } from "node:path";
 
 import { isString } from "@auaust/toolkit";
+import { join } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { packageJsonFile } from "#constants";
 import { isScopedName } from "#project/package";
@@ -14,7 +16,7 @@ import type { StepContext } from "#project/steps";
  * @throws {Error} The package is published, private and unscoped.
  */
 export async function checkVisibility(context: StepContext): Promise<void> {
-  const [{ published }, visibility, name] = await Promise.all([
+  const [{ published }, visibility, name] = await awaitAll([
     context.getTraits(),
     context.resolve("visibility"),
     context.readPackageJson(["name"]),
@@ -33,10 +35,13 @@ export async function checkVisibility(context: StepContext): Promise<void> {
     : `\`visibility: "public"\` in ${relative(root, configFile)}`;
 
   throw new Error(
-    [
-      `The package ${label} is unscoped, so npm cannot make it private. Nothing was written; before running engrenage init again, either:`,
-      `- scope its \`name\` in ${packageJsonFile}, as in @scope/name`,
-      `- state ${statement}, for anyone to install it`,
-    ].join("\n"),
+    join(
+      [
+        `The package ${label} is unscoped, so npm cannot make it private. Nothing was written; before running engrenage init again, either:`,
+        `- scope its \`name\` in ${packageJsonFile}, as in @scope/name`,
+        `- state ${statement}, for anyone to install it`,
+      ],
+      "\n",
+    ),
   );
 }

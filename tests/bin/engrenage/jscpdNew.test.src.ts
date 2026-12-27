@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
@@ -75,7 +77,10 @@ async function listClones(...options: string[]): Promise<string> {
     messages,
   } = await runDefinition(engrenage, "jscpd:new", "HEAD~1", ...options);
 
-  return messages.map(({ text }) => text).join("\n");
+  return join(
+    map(messages, ({ text }) => text),
+    "\n",
+  );
 }
 
 describe(

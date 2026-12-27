@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { expect, test } from "vitest";
 
 import { loadInstructionRegistry } from "@auaust/metalbrain/commands";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
@@ -24,10 +25,10 @@ test("an installed engrenage, metalbrain running from elsewhere, contributes its
 
   const { href } = pathToFileURL(`${installed}/`);
 
-  const contributed = registry.filter(({ origin }) => origin.href === href);
+  const contributed = filter(registry, ({ origin }) => origin.href === href);
 
-  expect(contributed.map(({ entry }) => entry.name)).toEqual(
-    agentContributions.instructions.map((entry) => entry.name),
+  expect(map(contributed, ({ entry }) => entry.name)).toEqual(
+    map(agentContributions.instructions, (entry) => entry.name),
   );
 });
 

@@ -1,3 +1,4 @@
+import { awaitAll } from "@auaust/toolkit/async";
 import { flatMap } from "@auaust/toolkit/iterable";
 
 import { listLocationGlobs, type LoadedConfig } from "#project/config";
@@ -13,7 +14,7 @@ export async function listLintIgnoredGlobs(
   const [
     resources,
     files,
-  ] = await Promise.all([config.resolve("resources"), config.resolve("files")]);
+  ] = await awaitAll([config.resolve("resources"), config.resolve("files")]);
 
   return [
     ...flatMap(resources.list({ committed: false }), ({ location }) => {

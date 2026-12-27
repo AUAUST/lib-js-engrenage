@@ -1,4 +1,5 @@
-import { filterMap, pluck } from "@auaust/toolkit/array";
+import { filter, filterMap, pluck, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
@@ -9,7 +10,7 @@ async function loadParts({ context: { root } }: StepContext) {
     { loadInstructionInputs },
     { addAgentRules, getMissingRuleTemplates },
     { hasPreferredAgents },
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadMetalbrain(root, "commands"),
     loadMetalbrain(root, "instructions"),
     loadMetalbrain(root, "runtimes"),
@@ -48,7 +49,7 @@ export function createAgentRulesStep(): Step {
         await loadInstructionInputs(source),
       );
 
-      return missing.some((template) => template.default);
+      return some(missing, (template) => template.default);
     },
     async plan(context) {
       const { multiselect } = context;
@@ -63,7 +64,7 @@ export function createAgentRulesStep(): Step {
 
       const templates = await getMissingRuleTemplates(inputs);
 
-      const missing = templates.filter(({ name }) => name !== "backlog");
+      const missing = filter(templates, ({ name }) => name !== "backlog");
 
       const names = await multiselect(
         "Choose rules to add",

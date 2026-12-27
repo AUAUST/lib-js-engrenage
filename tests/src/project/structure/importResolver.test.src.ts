@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -187,13 +189,16 @@ describe("createImportResolver", () => {
 
   test("resolves the aliases a workspace's package.json imports declares by hand", async () => {
     const project = createTemporaryProject({
-      "engrenage.config.ts": [
-        "export default {",
-        '  environments: { src: { execution: { globals: "node", syntax: 24 } } },',
-        '  workspaces: { globs: { "extensions/*": { name: "@project/{dir}" } } },',
-        "};",
-        "",
-      ].join("\n"),
+      "engrenage.config.ts": join(
+        [
+          "export default {",
+          '  environments: { src: { execution: { globals: "node", syntax: 24 } } },',
+          '  workspaces: { globs: { "extensions/*": { name: "@project/{dir}" } } },',
+          "};",
+          "",
+        ],
+        "\n",
+      ),
       "package.json": '{ "name": "@project/root", "type": "module" }',
       "tsconfig.json": "{}",
       "src/index.ts": "",

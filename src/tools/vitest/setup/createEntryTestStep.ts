@@ -1,4 +1,5 @@
 import { isString } from "@auaust/toolkit";
+import { join } from "@auaust/toolkit/array";
 
 import { vitest } from "#constants";
 import type { Step } from "#project/steps";
@@ -34,16 +35,19 @@ export function createEntryTestStep(): Step {
 
       await filesystem.write(
         `${directory}/src/entry.test.ts`,
-        [
-          'import { expect, test } from "vitest";',
-          "",
-          `import * as library from ${JSON.stringify(name)};`,
-          "",
-          'test("the package entry loads", () => {',
-          "  expect(library).toBeDefined();",
-          "});",
-          "",
-        ].join("\n"),
+        join(
+          [
+            'import { expect, test } from "vitest";',
+            "",
+            `import * as library from ${JSON.stringify(name)};`,
+            "",
+            'test("the package entry loads", () => {',
+            "  expect(library).toBeDefined();",
+            "});",
+            "",
+          ],
+          "\n",
+        ),
       );
     },
   };

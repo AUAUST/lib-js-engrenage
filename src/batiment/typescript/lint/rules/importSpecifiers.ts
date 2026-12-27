@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { find, flatMap, map } from "@auaust/toolkit/array";
 import { freeze, values } from "@auaust/toolkit/object";
 
 import { defineBoundaryRule } from "#batiment/typescript/lint/utils/defineBoundaryRule.ts";
@@ -24,12 +25,12 @@ function violation(cause: BoundaryCause, fix?: string): BoundaryViolation {
 export function importSpecifiers(host: LintHost): Rule.RuleModule {
   const { root, entities, structure } = host;
 
-  const unclassified = values(structure).flatMap((environment) => {
-    return environment?.unclassified.map(({ path }) => path) ?? [];
+  const unclassified = flatMap(values(structure), (environment) => {
+    return map(environment?.unclassified, ({ path }) => path) ?? [];
   });
 
   function unknownPath(file: File): BoundaryViolation {
-    const directory = unclassified.find((candidate) => {
+    const directory = find(unclassified, (candidate) => {
       return holdsPath(candidate, toProjectPath(root, file));
     });
 

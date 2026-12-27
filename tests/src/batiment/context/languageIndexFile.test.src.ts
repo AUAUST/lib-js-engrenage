@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+
 import { collectStructureNodes } from "#batiment/structure";
 import { createProjectConfig, type Extension } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -45,9 +47,14 @@ async function listDomainPaths(
 
   return src === undefined
     ? []
-    : collectStructureNodes(src.root)
-        .filter(({ kind }) => kind === "domain")
-        .map(({ path }) => path);
+    : map(
+        filter(collectStructureNodes(src.root), ({ kind }) => {
+          return kind === "domain";
+        }),
+        ({ path }) => {
+          return path;
+        },
+      );
 }
 
 describe("the index file of an environment", () => {

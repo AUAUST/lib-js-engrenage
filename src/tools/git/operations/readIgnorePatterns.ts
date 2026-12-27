@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split, startsWith, trim } from "@auaust/toolkit/string";
+
 import type { Filesystem } from "#foundation/filesystem";
 import type { File, Globs } from "#types";
 
@@ -8,8 +11,8 @@ export async function readIgnorePatterns(
   const content = await filesystem.read(file);
 
   return (
-    content?.split(/\r?\n/u).filter((line) => {
-      return line.trim() !== "" && !line.startsWith("#");
+    filter(split(content, /\r?\n/u), (line) => {
+      return trim(line) !== "" && !startsWith(line, "#");
     }) ?? []
   );
 }

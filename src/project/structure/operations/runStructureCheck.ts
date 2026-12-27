@@ -1,3 +1,5 @@
+import { filter, join, map } from "@auaust/toolkit/array";
+
 import { renderStructureDiagnostic } from "#batiment/structure";
 import { reportStructure } from "#project/structure/operations/reportStructure.ts";
 import type { LoadedConfig } from "#project/config";
@@ -8,17 +10,17 @@ export async function runStructureCheck(
 ): Promise<GateResult> {
   const { diagnostics } = await reportStructure(config);
 
-  const errors = diagnostics.filter(({ severity }) => severity === "error");
+  const errors = filter(diagnostics, ({ severity }) => severity === "error");
 
-  const warnings = diagnostics.filter(({ severity }) => {
+  const warnings = filter(diagnostics, ({ severity }) => {
     return severity === "warning";
   });
 
   return {
     ok: errors.length === 0,
-    output: errors.map(renderStructureDiagnostic).join("\n"),
+    output: join(map(errors, renderStructureDiagnostic), "\n"),
     ...(warnings.length === 0
       ? {}
-      : { warnings: warnings.map(renderStructureDiagnostic).join("\n") }),
+      : { warnings: join(map(warnings, renderStructureDiagnostic), "\n") }),
   };
 }

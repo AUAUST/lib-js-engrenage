@@ -1,5 +1,7 @@
-import { toArray } from "@auaust/toolkit/array";
+import { filter, toArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { concat, unique } from "@auaust/toolkit/iterable";
+import { split } from "@auaust/toolkit/string";
 
 import { resolveDiffBase } from "#tools/git/operations/resolveDiffBase.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
@@ -14,7 +16,7 @@ const diffArguments = [
 ] as const;
 
 function splitPaths(output: string): Files {
-  return output.split("\0").filter((path) => path !== "");
+  return filter(split(output, "\0"), (path) => path !== "");
 }
 
 /**
@@ -36,7 +38,7 @@ export async function listChangedFiles(
 
   const base = await resolveDiffBase(root, head);
 
-  const [tracked, untracked] = await Promise.all([
+  const [tracked, untracked] = await awaitAll([
     runGit(root, ["diff", base, ...diffArguments]),
     runGit(root, ["ls-files", "--others", "--exclude-standard", "-z"]),
   ]);

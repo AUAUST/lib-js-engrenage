@@ -1,5 +1,8 @@
 import { posix } from "node:path";
 
+import { filter } from "@auaust/toolkit/array";
+import { endsWith, includes, startsWith } from "@auaust/toolkit/string";
+
 import type { Alias } from "#batiment/structure/types";
 
 function findModuleExtension(
@@ -10,7 +13,7 @@ function findModuleExtension(
 
   for (const extension of extensions) {
     if (
-      path.endsWith(extension) &&
+      endsWith(path, extension) &&
       (found === undefined || extension.length > found.length)
     ) {
       found = extension;
@@ -32,8 +35,8 @@ function matchTarget(key: string, target: string, path: string) {
   const suffix = target.slice(star + 1);
 
   if (
-    path.startsWith(prefix) &&
-    path.endsWith(suffix) &&
+    startsWith(path, prefix) &&
+    endsWith(path, suffix) &&
     path.length >= prefix.length + suffix.length
   ) {
     return key.replace("*", () => {
@@ -55,8 +58,8 @@ export function getAliasSpecifier(
   const pathExtension = findModuleExtension(path, extensions);
 
   const ordered = [
-    ...aliases.filter(({ key }) => !key.includes("*")),
-    ...aliases.filter(({ key }) => key.includes("*")),
+    ...filter(aliases, ({ key }) => !includes(key, "*")),
+    ...filter(aliases, ({ key }) => includes(key, "*")),
   ];
 
   for (const { key, target } of ordered) {

@@ -7,8 +7,10 @@ import { parse } from "yaml";
 
 import { fakeExecutables } from "@auaust/extendo/testing";
 import { scratchpadPlaceholder } from "@auaust/metalbrain/backlog/constants";
-import { sort } from "@auaust/toolkit/array";
+import { filter, find, join, map, sort } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
+import { split, startsWith } from "@auaust/toolkit/string";
 import type {
   ExecutableAnswer,
   ExecutableCall,
@@ -35,7 +37,7 @@ import manifest from "#package.json" with { type: "json" };
 
 vi.mock(import("#tools/pnpm/operations/resolveLatestPnpm.ts"), () => {
   return {
-    resolveLatestPnpm: () => Promise.resolve(readTestPnpmVersions().latest),
+    resolveLatestPnpm: () => toPromise(readTestPnpmVersions().latest),
   };
 });
 
@@ -43,9 +45,9 @@ const visibilityQuestion = "Who can install the package?";
 
 function answerSelect(question: string, answer: string): Prompter["select"] {
   return (message, values, initial) => {
-    const chosen = values.find((value) => value === answer);
+    const chosen = find(values, (value) => value === answer);
 
-    return Promise.resolve(
+    return toPromise(
       message === question && chosen !== undefined ? chosen : initial,
     );
   };
@@ -60,11 +62,12 @@ function linkPackages({
 }
 
 function listActions(calls: readonly (readonly [ExecutableCall])[]) {
-  return calls
-    .map(([call]) => call)
-    .filter(({ command, args }) => {
-      return `${command} ${args.join(" ")}` !== "git remote get-url origin";
-    });
+  return filter(
+    map(calls, ([call]) => call),
+    ({ command, args }) => {
+      return `${command} ${join(args, " ")}` !== "git remote get-url origin";
+    },
+  );
 }
 
 function createProject(files: Record<string, string>) {
@@ -92,11 +95,12 @@ async function run(...args: string[]) {
 }
 
 function printed(level?: (typeof messages)[number]["level"]) {
-  return messages
-    .filter((message) => {
+  return map(
+    filter(messages, (message) => {
       return level === undefined || message.level === level;
-    })
-    .map(({ text }) => text);
+    }),
+    ({ text }) => text,
+  );
 }
 
 beforeEach(() => {
@@ -286,9 +290,14 @@ describe("engrenage init", () => {
     );
 
     expect(
-      respond.mock.calls
-        .map(([call]) => call)
-        .filter(({ command }) => command !== "git"),
+      filter(
+        map(respond.mock.calls, ([call]) => {
+          return call;
+        }),
+        ({ command }) => {
+          return command !== "git";
+        },
+      ),
     ).toEqual([
       {
         command: "pnpm",
@@ -361,7 +370,7 @@ describe("engrenage init", () => {
       });
 
       const confirm = vi.fn((message: string) => {
-        return Promise.resolve(message !== declined);
+        return toPromise(message !== declined);
       });
 
       vi.spyOn(prompts, "createPrompter").mockReturnValue({
@@ -494,7 +503,7 @@ describe("engrenage init", () => {
         ...prompter,
         text: (message, initial) => {
           return message === "Package name?"
-            ? Promise.resolve(name)
+            ? toPromise(name)
             : prompter.text(message, initial);
         },
       });
@@ -502,7 +511,7 @@ describe("engrenage init", () => {
       await run("init", "--yes");
 
       expect(
-        respond.mock.calls.filter(([{ command }]) => command !== "git"),
+        filter(respond.mock.calls, ([{ command }]) => command !== "git"),
       ).toEqual([
         [
           {
@@ -859,7 +868,7 @@ test("leaves an empty library no file outside every role", async () => {
   const { diagnostics } = await reportStructure(await loadConfig(project.root));
 
   expect(
-    diagnostics.filter(({ code }) => {
+    filter(diagnostics, ({ code }) => {
       return (
         code === "unclassified-file" ||
         code === "mislocated-file" ||
@@ -877,9 +886,9 @@ test("sets up no agent file without metalbrain, then ranks an empty library's op
   vi.spyOn(prompts, "createPrompter").mockReturnValue({
     ...prompts.createPrompter({ yes: true }),
     multiselect: (message, values, initial = []) => {
-      return Promise.resolve(
+      return toPromise(
         message === "Which coding agents do you use?"
-          ? values.filter((value) => value === "claude")
+          ? filter(values, (value) => value === "claude")
           : [...initial],
       );
     },
@@ -904,10 +913,12 @@ test("sets up no agent file without metalbrain, then ranks an empty library's op
     failures: await runSync(config, { names: ["agents"] }),
   });
 
-  const row = project
-    .read(".claude/rules/project-map.md")
-    .split("\n")
-    .find((line) => line.startsWith("| `operations`"));
+  const row = find(
+    split(project.read(".claude/rules/project-map.md"), "\n"),
+    (line) => {
+      return startsWith(line, "| `operations`");
+    },
+  );
 
   expect(row).toContain("| evaluation confined, invocation effectful |");
 });
@@ -922,7 +933,7 @@ test.each([".config/engrenage.ts", ".config/engrenage.config.ts"])(
 
     await run("init", "--yes");
 
-    expect(printed().join("\n")).not.toContain("is accepted where it is");
+    expect(join(printed(), "\n")).not.toContain("is accepted where it is");
   },
 );
 
@@ -996,7 +1007,7 @@ test("uses an interactive selection for this init without rewriting an existing 
   vi.spyOn(prompts, "createPrompter").mockReturnValue({
     ...prompter,
     multiselect(_message, values) {
-      return Promise.resolve([...values]);
+      return toPromise([...values]);
     },
   });
 
@@ -1024,7 +1035,7 @@ test("declining backlog setup leaves no backlog instructions or files", async ()
   );
 
   const confirm = vi.fn((message: string) => {
-    return Promise.resolve(!message.startsWith("Set up the shared backlog"));
+    return toPromise(!startsWith(message, "Set up the shared backlog"));
   });
 
   vi.spyOn(prompts, "createPrompter").mockReturnValue({
@@ -1049,7 +1060,9 @@ test("declining backlog setup leaves no backlog instructions or files", async ()
 
   expect(project.read("AGENTS.md")).not.toContain("## Backlog");
 
-  expect(printed().join("\n")).not.toContain("Instruction fragments reference");
+  expect(join(printed(), "\n")).not.toContain(
+    "Instruction fragments reference",
+  );
 });
 
 test("adds a scratchpad to an existing backlog setup", async () => {

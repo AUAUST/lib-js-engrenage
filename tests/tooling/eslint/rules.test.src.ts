@@ -1,7 +1,10 @@
 import { ESLint } from "eslint";
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 import { assign } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config";
 import { entrypoint } from "#project/roles";
@@ -40,10 +43,10 @@ async function createLinter() {
       typeAware: false,
       roleRules: {
         "config/definers": {
-          "definer-entries": () => Promise.resolve(definerEntries),
+          "definer-entries": () => toPromise(definerEntries),
         },
         "config/sections": {
-          "section-declarations": () => Promise.resolve(sectionDeclarations),
+          "section-declarations": () => toPromise(sectionDeclarations),
         },
       },
     }),
@@ -55,21 +58,21 @@ async function createLinter() {
       filePath: project.resolve(filePath),
     });
 
-    return (result?.messages ?? []).filter(({ ruleId }) => {
-      return ruleId?.startsWith("roles/") === true;
+    return filter(result?.messages ?? [], ({ ruleId }) => {
+      return startsWith(ruleId, "roles/") === true;
     });
   }
 
   async function lint(filePath: string, source: string) {
     const messages = await report(filePath, source);
 
-    return messages.map(({ ruleId }) => ruleId);
+    return map(messages, ({ ruleId }) => ruleId);
   }
 
   async function messageIds(filePath: string, source: string) {
     const messages = await report(filePath, source);
 
-    return messages.map(({ messageId }) => messageId);
+    return map(messages, ({ messageId }) => messageId);
   }
 
   return assign(lint, { messageIds });

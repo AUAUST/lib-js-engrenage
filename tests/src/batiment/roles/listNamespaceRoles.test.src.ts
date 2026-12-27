@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { noEffects } from "#batiment/effects/constants";
@@ -35,7 +36,7 @@ describe("listNamespaceRoles", () => {
       defaults: [index(), utils()],
     });
 
-    expect(roles.map(({ name }) => name)).toEqual(["index", "utils"]);
+    expect(map(roles, ({ name }) => name)).toEqual(["index", "utils"]);
 
     expect(roles[1]?.effects).toBe("pure");
   });
@@ -47,7 +48,7 @@ describe("listNamespaceRoles", () => {
       defaults: [index(), utils()],
     });
 
-    expect(roles.map(({ name }) => name)).toEqual(["utils"]);
+    expect(map(roles, ({ name }) => name)).toEqual(["utils"]);
   });
 
   test("rejects omitting a role that is no default", () => {

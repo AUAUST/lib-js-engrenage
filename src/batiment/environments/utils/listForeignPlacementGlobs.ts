@@ -1,6 +1,8 @@
 import { escape } from "minimatch";
 
+import { filter, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { getDirectoryEnvironment } from "#batiment/environments/utils/getDirectoryEnvironment.ts";
 import { listForeignPlacements } from "#batiment/environments/utils/listForeignPlacements.ts";
@@ -18,14 +20,15 @@ export function listForeignPlacementGlobs(
 ): Globs {
   const environment = getDirectoryEnvironment(placements, dir);
 
-  const files = entries(placements.files)
-    .filter(([file, owner]) => {
-      return owner !== environment && file.startsWith(`${dir}/`);
-    })
-    .map(([file]) => escape(file));
+  const files = map(
+    filter(entries(placements.files), ([file, owner]) => {
+      return owner !== environment && startsWith(file, `${dir}/`);
+    }),
+    ([file]) => escape(file),
+  );
 
   return [
-    ...listForeignPlacements(placements, dir).map((placement) => {
+    ...map(listForeignPlacements(placements, dir), (placement) => {
       return `${escape(placement.dir)}/**`;
     }),
     ...files,

@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { jsonIndentation } from "#project/format/constants";
 import { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
 
@@ -92,7 +94,8 @@ describe("writePackageJsonValue", () => {
       '{\n  "scripts": {\n    "prebuild": "a",\n    "build": "b",\n    "postbuild": "c",\n    "ci-lint": "d",\n    "test": "e"\n  }\n}\n',
     );
 
-    const scripts = [...content.matchAll(/^ {4}"([^"]+)"/gmu)].map(
+    const scripts = map(
+      [...content.matchAll(/^ {4}"([^"]+)"/gmu)],
       ([, name]) => {
         return name;
       },

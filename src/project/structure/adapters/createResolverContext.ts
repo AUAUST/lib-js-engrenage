@@ -1,3 +1,5 @@
+import { filter, find, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import {
   defined,
   entries,
@@ -73,8 +75,9 @@ async function readWorkspaceExpectations(
 ): Promise<readonly WorkspaceExpectation[]> {
   const { globs } = await config.resolve("workspaces.options");
 
-  return Promise.all(
-    entries(globs).map(
+  return awaitAll(
+    map(
+      entries(globs),
       async ([glob, option]): Promise<WorkspaceExpectation> => {
         async function declare(
           field: "purpose" | "debt",
@@ -100,7 +103,7 @@ async function readWorkspaceExpectations(
         const [
           purpose,
           debt,
-        ] = await Promise.all([declare("purpose"), declare("debt")]);
+        ] = await awaitAll([declare("purpose"), declare("debt")]);
 
         return freeze(
           defined({
@@ -119,8 +122,8 @@ async function readOrigins(
   key: string,
   paths: readonly OptionPath[],
 ): Promise<ReadonlyMap<string, OptionOrigin>> {
-  const origins = await Promise.all(
-    paths.map(async (path) => {
+  const origins = await awaitAll(
+    map(paths, async (path) => {
       return [getOptionKey(path), await config.origin(key, path)] as const;
     }),
   );
@@ -223,8 +226,8 @@ async function readContributedStatements(
   name: string,
   contributed: object,
 ): Promise<NamespacePlacement["contributed"]> {
-  const statements = await Promise.all(
-    entries(contributed).map(async ([field, value]: [string, unknown]) => {
+  const statements = await awaitAll(
+    map(entries(contributed), async ([field, value]: [string, unknown]) => {
       return [field, await readStatement(config, name, field, value)] as const;
     }),
   );
@@ -246,13 +249,13 @@ async function readRegisteredPlacements(
 ): Promise<readonly NamespacePlacement[]> {
   const registrations = await config.resolve("environments");
 
-  const contributed = new Set(entries.map(({ entry }) => entry.name));
+  const contributed = new Set(map(entries, ({ entry }) => entry.name));
 
-  const placements = await Promise.all(
-    registrations.map(async (registration) => {
+  const placements = await awaitAll(
+    map(registrations, async (registration) => {
       const { name, purpose, debt, contributed: fields = {} } = registration;
 
-      const kind = presets.find((preset) => {
+      const kind = find(presets, (preset) => {
         return preset.name === registration.preset;
       })?.namespace;
 
@@ -261,7 +264,7 @@ async function readRegisteredPlacements(
 
         if (stated.length > 0) {
           throw new Error(
-            `environments.${name} sets ${stated.join(", ")} for a top-level namespace, which it places none of: its preset "${registration.preset}" names no namespace kind or an environment named ${name} is contributed`,
+            `environments.${name} sets ${join(stated, ", ")} for a top-level namespace, which it places none of: its preset "${registration.preset}" names no namespace kind or an environment named ${name} is contributed`,
           );
         }
 
@@ -291,13 +294,13 @@ async function readRegisteredPlacements(
     }),
   );
 
-  return freeze(placements.filter((placement) => placement !== undefined));
+  return freeze(filter(placements, (placement) => placement !== undefined));
 }
 
 async function readScopeRegistry(
   config: ConfigResolver,
 ): Promise<ScopeRegistry> {
-  const [entries, claims, kinds, presets] = await Promise.all([
+  const [entries, claims, kinds, presets] = await awaitAll([
     listEnvironmentEntries(config),
     config.resolve("environments.claims"),
     config.resolve("namespaceKinds"),
@@ -308,8 +311,8 @@ async function readScopeRegistry(
     kinds,
     presets,
     namespaces: freeze([
-      ...(await Promise.all(
-        entries.map((contributed) => readPlacement(config, contributed)),
+      ...(await awaitAll(
+        map(entries, (contributed) => readPlacement(config, contributed)),
       )),
       ...(await readRegisteredPlacements(config, entries, presets)),
     ]),
@@ -331,7 +334,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       workspaces,
       { extra },
       structureContract,
-    ] = await Promise.all([
+    ] = await awaitAll([
       readIgnoredGlobs(config),
       readScopeRegistry(config),
       readWorkspaceExpectations(config),
@@ -360,19 +363,14 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
   async function scope(dir: Directory): Promise<ScopeDeclarations> {
     const scoped = await config.context.scope(dir);
 
-    const [
-      entries,
-      namespaces,
-      { internals },
-      { published },
-    ] = await Promise.all([
+    const [entries, namespaces, { internals }, { published }] = await awaitAll([
       listEnvironmentEntries(scoped),
       readScopeNamespaces(scoped),
       scoped.resolve("structure.options"),
       scoped.resolve("traits"),
     ]);
 
-    const structured = entries.filter(({ entry }) => {
+    const structured = filter(entries, ({ entry }) => {
       const discovered = getOwn(namespaces, entry.name);
 
       return (
@@ -383,8 +381,8 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
     return freeze({
       addresses: createPackageAddressResolver({ internals }),
       namespaces: freeze(
-        await Promise.all(
-          structured.map(({ entry }) => {
+        await awaitAll(
+          map(structured, ({ entry }) => {
             return readNamespaceDeclarations(scoped, entry.name, published);
           }),
         ),

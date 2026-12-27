@@ -3014,3 +3014,13 @@ entries:
     tried: full gate in a fresh clone, as CI runs it
     stopped: findings.test.src.ts imported engrenage from dist, absent before a build; the checkout holding dist hid it
     created: 2026-12-27T15:25:22Z
+  - id: FR-00a269
+    subject: commit of agent records while an agent runs
+    tried: committing a log file as a debugger ran its gate
+    stopped: gate waited, the agent changed the file, commit refused; committed after its report
+    created: 2026-12-27T15:47:11Z
+  - id: FR-9950ae
+    subject: tests passing only in the original checkout
+    tried: ran the suite in a scratch clone of the checkout
+    stopped: restatedContracts.test.src.ts fails there on unmodified source; confirmed it passes in the checkout
+    created: 2026-12-27T19:05:07Z

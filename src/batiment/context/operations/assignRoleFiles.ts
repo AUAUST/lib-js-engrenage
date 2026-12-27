@@ -1,5 +1,7 @@
 import { join } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+
 import { listStructureFiles } from "#batiment/context/operations/listStructureFiles.ts";
 import { matchFileRole } from "#batiment/structure";
 import type { ReadableFilesystem } from "#batiment/files";
@@ -13,7 +15,7 @@ export async function assignRoleFiles(
 ): Promise<(readonly [File, string | undefined])[]> {
   const files = await listStructureFiles(filesystem, path);
 
-  return files.map((file) => {
+  return map(files, (file) => {
     return [
       join(path, file),
       matchFileRole(file, {

@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 import { isArray, isString } from "@auaust/toolkit";
+import { every } from "@auaust/toolkit/array";
 
 const repositoryRoot = fileURLToPath(new URL("../../", import.meta.url));
 
@@ -43,7 +44,7 @@ export async function recordLoadedModules(
 
   const loaded: unknown = JSON.parse(stdout);
 
-  if (!isArray(loaded) || !loaded.every(isString)) {
+  if (!isArray(loaded) || !every(loaded, isString)) {
     throw new Error(`Expected the loaded module URLs, got ${stdout}`);
   }
 

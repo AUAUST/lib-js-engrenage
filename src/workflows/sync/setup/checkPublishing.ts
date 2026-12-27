@@ -1,7 +1,8 @@
 import { looseObject, optional, string } from "valibot";
 
-import { flatMap } from "@auaust/toolkit/array";
-import { startsWith } from "@auaust/toolkit/string";
+import { flatMap, join, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { split, startsWith, trim } from "@auaust/toolkit/string";
 
 import { packageJsonFile } from "#constants";
 import { parseJson } from "#foundation/json";
@@ -73,8 +74,8 @@ function listNpmrcViolations(
   content: string | undefined,
   { published, visibility }: Publishing,
 ): string[] {
-  return flatMap((content ?? "").split("\n"), (line): string[] => {
-    const setting = line.trim();
+  return flatMap(split(content ?? "", "\n"), (line): string[] => {
+    const setting = trim(line);
 
     if (
       setting === "" ||
@@ -86,17 +87,15 @@ function listNpmrcViolations(
 
     const separator = setting.indexOf("=");
 
-    const key = (
-      separator === -1 ? setting : setting.slice(0, separator)
-    ).trim();
+    const key = trim(separator === -1 ? setting : setting.slice(0, separator));
 
     const settingName = key.slice(key.lastIndexOf(":") + 1);
 
-    if (credentialSettings.some((credential) => credential === settingName)) {
+    if (some(credentialSettings, (credential) => credential === settingName)) {
       return [`${file}: holds the credential ${key}`];
     }
 
-    const value = separator === -1 ? "" : setting.slice(separator + 1).trim();
+    const value = separator === -1 ? "" : trim(setting.slice(separator + 1));
 
     if (
       published &&
@@ -137,7 +136,7 @@ async function listChangesetViolations(
 export async function checkPublishing(config: LoadedConfig) {
   const { filesystem, root } = config.context;
 
-  const [traits, visibility, groups] = await Promise.all([
+  const [traits, visibility, groups] = await awaitAll([
     config.resolve("traits"),
     config.resolve("visibility"),
     config.resolve("workspaces"),
@@ -175,10 +174,13 @@ export async function checkPublishing(config: LoadedConfig) {
 
   if (violations.length > 0) {
     throw new Error(
-      [
-        `The publishing configuration could publish the package against its ${publishing.published ? `${visibility} visibility` : "unpublished state"}:`,
-        ...violations.map((violation) => `- ${violation}`),
-      ].join("\n"),
+      join(
+        [
+          `The publishing configuration could publish the package against its ${publishing.published ? `${visibility} visibility` : "unpublished state"}:`,
+          ...map(violations, (violation) => `- ${violation}`),
+        ],
+        "\n",
+      ),
     );
   }
 }

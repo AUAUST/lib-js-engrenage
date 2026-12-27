@@ -1,3 +1,5 @@
+import { join } from "@auaust/toolkit/array";
+
 import {
   findImportCycles,
   renderImportCycles,
@@ -16,5 +18,5 @@ export async function checkImportCycles(
 
   return cycles.length === 0
     ? { ok: true, output: "" }
-    : { ok: false, output: renderImportCycles(cycles).join("\n") };
+    : { ok: false, output: join(renderImportCycles(cycles), "\n") };
 }

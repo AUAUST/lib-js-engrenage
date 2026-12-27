@@ -1,4 +1,5 @@
-import { flat, pluck } from "@auaust/toolkit/array";
+import { filter, flat, join, pluck, some } from "@auaust/toolkit/array";
+import { split, startsWith, trim } from "@auaust/toolkit/string";
 
 import { gitignoreFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
@@ -25,23 +26,25 @@ async function resolveFile(
 }
 
 function isEntry(line: string): boolean {
-  const trimmed = line.trim();
+  const trimmed = trim(line);
 
-  return trimmed !== "" && !trimmed.startsWith("#");
+  return trimmed !== "" && !startsWith(trimmed, "#");
 }
 
 function removeCovered(content: string, covered: ReadonlySet<string>): string {
   const groups: string[] = [];
 
-  for (const group of content.split(/\n\s*\n/)) {
-    const lines = group.split("\n").filter((line) => !covered.has(line.trim()));
+  for (const group of split(content, /\n\s*\n/)) {
+    const lines = filter(split(group, "\n"), (line) => {
+      return !covered.has(trim(line));
+    });
 
-    if (lines.some(isEntry)) {
-      groups.push(lines.join("\n").trim());
+    if (some(lines, isEntry)) {
+      groups.push(trim(join(lines, "\n")));
     }
   }
 
-  return groups.join("\n\n");
+  return join(groups, "\n\n");
 }
 
 export function createGitignoreStep(): Step {
@@ -55,7 +58,8 @@ export function createGitignoreStep(): Step {
 
       return (
         content === undefined ||
-        !listBlockMarkers(content, toBlockSyntax(ignoreComments)).some(
+        !some(
+          listBlockMarkers(content, toBlockSyntax(ignoreComments)),
           ({ directive }) => {
             return directive === "ignore";
           },

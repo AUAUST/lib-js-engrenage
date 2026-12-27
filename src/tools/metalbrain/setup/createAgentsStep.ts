@@ -1,3 +1,5 @@
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { loadStepSource } from "#tools/metalbrain/adapters/loadStepSource.ts";
 import { agentsFile } from "#tools/metalbrain/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
@@ -20,7 +22,7 @@ export function createAgentsStep(): Step {
       const [
         { loadInstructionInputs, writeAgentFiles },
         { installAgentsFile },
-      ] = await Promise.all([
+      ] = await awaitAll([
         loadMetalbrain(root, "commands"),
         loadMetalbrain(root, "instructions"),
       ]);

@@ -1,4 +1,11 @@
-import { assemble, map, toDeduplicated } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  map,
+  some,
+  toDeduplicated,
+} from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   getEnvironmentCoverage,
@@ -7,7 +14,7 @@ import {
 import type { Directory } from "#types";
 
 function isWithin(path: Directory, dir: Directory): boolean {
-  return path === dir || path.startsWith(`${dir}/`);
+  return path === dir || startsWith(path, `${dir}/`);
 }
 
 // @debt maps placements to the namespace directory holding them here, beside listNamespaceEnvironments' own walk over the same coverage, instead of one environments helper both read
@@ -27,12 +34,12 @@ export function listDirectoryEnvironments(
         nested,
       } = getEnvironmentCoverage(placements, directory);
 
-      const inner = directories.filter((other) => {
+      const inner = filter(directories, (other) => {
         return other !== directory && isWithin(other, directory);
       });
 
-      const own = nested.filter(({ dir }) => {
-        return !inner.some((other) => isWithin(dir, other));
+      const own = filter(nested, ({ dir }) => {
+        return !some(inner, (other) => isWithin(dir, other));
       });
 
       return [

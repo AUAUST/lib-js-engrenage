@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { includes } from "@auaust/toolkit/string";
+
 import { metalbrain, packageJsonFile } from "#constants";
 import { readTextFile, resolve } from "#foundation/filesystem";
 import { readJsonValue } from "#foundation/json";
@@ -18,8 +21,8 @@ export async function declaresMetalbrain(
 
   return (
     content !== undefined &&
-    content.includes(metalbrain) &&
-    dependencyFields.some((field) => {
+    includes(content, metalbrain) &&
+    some(dependencyFields, (field) => {
       return (
         readJsonValue(content, manifest, [field, metalbrain]) !== undefined
       );

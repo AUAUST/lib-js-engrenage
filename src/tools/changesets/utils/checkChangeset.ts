@@ -4,7 +4,9 @@ import { picklist, record, safeParse, string } from "valibot";
 import { parseDocument } from "yaml";
 
 import { isString } from "@auaust/toolkit";
+import { indexOf, map, some } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { split as toolkitSplit } from "@auaust/toolkit/string";
 
 import { splitFrontmatter } from "#foundation/markdown";
 import { checkChangesetSummary } from "#tools/changesets/changelog";
@@ -59,7 +61,7 @@ function checkBumps(
 
     const level = getBreakingBump(version);
 
-    breaks ||= bumpRanks.indexOf(bump) >= bumpRanks.indexOf(level);
+    breaks ||= indexOf(bumpRanks, bump) >= indexOf(bumpRanks, level);
 
     if (bump === level && !breaking) {
       problems.push(
@@ -98,12 +100,12 @@ export function checkChangeset(
     return [releases];
   }
 
-  const offset = split.source.split(/\r?\n/u).length - 1;
+  const offset = toolkitSplit(split.source, /\r?\n/u).length - 1;
 
   const { changes, problems } = checkChangesetSummary(split.body, offset + 1);
 
   if (problems.length > 0) {
-    return problems.map(({ message }) => message);
+    return map(problems, ({ message }) => message);
   }
 
   if (changes.length === 0) {
@@ -114,7 +116,7 @@ export function checkChangeset(
 
   return checkBumps(
     releases,
-    changes.some(({ breaking }) => breaking),
+    some(changes, ({ breaking }) => breaking),
     versions,
   );
 }

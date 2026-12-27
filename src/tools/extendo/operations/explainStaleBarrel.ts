@@ -3,9 +3,10 @@ import { createRequire, findPackageJSON } from "node:module";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { isPlainObject, isString } from "@auaust/toolkit";
-import { isError } from "@auaust/toolkit/error";
+import { isError, isPlainObject, isString } from "@auaust/toolkit";
+import { find, some } from "@auaust/toolkit/array";
 import { get } from "@auaust/toolkit/object";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { resolveSubpathImport } from "#foundation/modules";
 import {
@@ -42,8 +43,8 @@ function readBarrel(file: string): string | undefined {
   const content = readFileSync(file, "utf-8");
 
   const isBarrel = (
-    content.startsWith(barrelHeader) ||
-    content.split("\n").some((line) => line.startsWith(barrelMarker))
+    startsWith(content, barrelHeader) ||
+    some(split(content, "\n"), (line) => startsWith(line, barrelMarker))
   );
 
   return isBarrel ? content : undefined;
@@ -59,11 +60,11 @@ function readImports(manifest: string): SubpathImports {
 }
 
 function resolveListed(importer: string, specifier: string) {
-  if (specifier.startsWith(".")) {
+  if (startsWith(specifier, ".")) {
     return resolve(dirname(importer), specifier);
   }
 
-  if (!specifier.startsWith("#")) {
+  if (!startsWith(specifier, "#")) {
     return;
   }
 
@@ -83,7 +84,7 @@ function findListingLine(
   importer: string,
   missing: string,
 ): string | undefined {
-  return content.split("\n").find((line) => {
+  return find(split(content, "\n"), (line) => {
     const specifier = specifierPattern.exec(line)?.groups?.specifier;
 
     return (

@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { functionNodeTypes } from "#batiment/typescript/effects/constants";
 import { isInvokedBy } from "#batiment/typescript/effects/utils/isInvokedBy.ts";
 import type { SyntaxNode } from "#batiment/typescript/effects/types";
@@ -18,7 +20,7 @@ export function runnerOf(chain: readonly SyntaxNode[]): SyntaxNode | undefined {
 
     const parent = chain[index - 1];
 
-    if (functionNodeTypes.includes(ancestor.type)) {
+    if (includes(functionNodeTypes, ancestor.type)) {
       if (parent !== undefined && isInvokedBy(parent, ancestor)) {
         continue;
       }

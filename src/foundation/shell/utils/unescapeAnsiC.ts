@@ -1,3 +1,5 @@
+import { toUpperCase } from "@auaust/toolkit/string";
+
 const escapes = /\\(?:([abeEfnrtv\\'"?])|([0-7]{1,3})|x([\dA-Fa-f]{1,2})|u([\dA-Fa-f]{1,4})|U([\dA-Fa-f]{1,8})|c(.))/gs;
 
 const characters: Readonly<Record<string, string>> = {
@@ -13,7 +15,7 @@ const characters: Readonly<Record<string, string>> = {
 };
 
 function readControl(char: string) {
-  return char === "?" ? 0x7f : char.toUpperCase().charCodeAt(0) & 0x1f;
+  return char === "?" ? 0x7f : toUpperCase(char).charCodeAt(0) & 0x1f;
 }
 
 function readCodePoint(match: string, codePoint: number) {

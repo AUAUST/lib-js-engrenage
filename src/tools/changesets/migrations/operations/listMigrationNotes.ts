@@ -3,6 +3,8 @@ import gt from "semver/functions/gt.js";
 import lte from "semver/functions/lte.js";
 import valid from "semver/functions/valid.js";
 
+import { toSorted } from "@auaust/toolkit/array";
+
 import { readTextFile } from "#foundation/filesystem";
 import {
   ChangelogFormatError,
@@ -56,7 +58,7 @@ export async function listMigrationNotes(
     });
 
     return selectMigrationNotes(
-      releases.toSorted((first, second) => {
+      toSorted(releases, (first, second) => {
         return compare(first.version, second.version);
       }),
     );

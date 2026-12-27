@@ -1,5 +1,6 @@
-import { flat, toArray } from "@auaust/toolkit/array";
-import { flatMap, map } from "@auaust/toolkit/iterable";
+import { flat, map as toolkitMap } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { flatMap } from "@auaust/toolkit/iterable";
 
 import { formatChanges } from "#project/sync/operations/formatChanges.ts";
 import type { LoadedConfig } from "#project/config";
@@ -13,19 +14,21 @@ export async function collectChanges(
 
   if (!check) {
     return flat(
-      await Promise.all(filesystems.map((filesystem) => filesystem.flush())),
+      await awaitAll(
+        toolkitMap(filesystems, (filesystem) => {
+          return filesystem.flush();
+        }),
+      ),
     );
   }
 
-  return toArray(
-    map(
-      flatMap(filesystems, (filesystem) => filesystem.discard()),
-      ({ file }): SyncResult => {
-        return {
-          file,
-          status: "outdated",
-        };
-      },
-    ),
+  return toolkitMap(
+    flatMap(filesystems, (filesystem) => filesystem.discard()),
+    ({ file }): SyncResult => {
+      return {
+        file,
+        status: "outdated",
+      };
+    },
   );
 }

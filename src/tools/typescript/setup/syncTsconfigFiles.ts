@@ -1,6 +1,7 @@
 import { iterable } from "@auaust/toolkit";
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
+import { endsWith } from "@auaust/toolkit/string";
 import type { ManagedListOption } from "@auaust/nexus/options";
 
 import { applyJsonEdits, type JsonEdit } from "#foundation/json";
@@ -41,7 +42,7 @@ function listPaths({
   ] as const;
 
   return flatMap(unmanagedLists, ([path, option]) => {
-    return option === false ? [path.join(".")] : [];
+    return option === false ? [join(path, ".")] : [];
   });
 }
 
@@ -96,12 +97,17 @@ function removeDroppedOptions(
 ): JsonEdit[] {
   const configured = keys(target.compilerOptions);
 
-  return (recorded ?? [])
-    .filter((name) => !configured.includes(name))
-    .map((name): JsonEdit => {
-      return { path: ["compilerOptions", name], value: undefined };
-    })
-    .filter((edit) => !isLeftAlone(edit, kept));
+  return filter(
+    map(
+      filter(recorded ?? [], (name) => {
+        return !includes(configured, name);
+      }),
+      (name): JsonEdit => {
+        return { path: ["compilerOptions", name], value: undefined };
+      },
+    ),
+    (edit) => !isLeftAlone(edit, kept),
+  );
 }
 
 async function createEdits(
@@ -118,7 +124,7 @@ async function createEdits(
     },
   );
 
-  const inheritedPaths = map(inherited, ({ path }) => path.join("."));
+  const inheritedPaths = map(inherited, ({ path }) => join(path, "."));
 
   const edits: JsonEdit[] = [];
 
@@ -126,17 +132,17 @@ async function createEdits(
     edits.push(...(await produce(config, target)));
   }
 
-  const produced = edits.filter((edit) => {
+  const produced = filter(edits, (edit) => {
     return !isLeftAlone(edit, inheritedPaths);
   });
 
-  const managed = [...produced, ...inherited].filter((edit) => {
+  const managed = filter([...produced, ...inherited], (edit) => {
     return !isLeftAlone(edit, leftAlone);
   });
 
   const dropped = removeDroppedOptions(target, recorded, [
     ...leftAlone,
-    ...map(managed, ({ path }) => path.join(".")),
+    ...map(managed, ({ path }) => join(path, ".")),
   ]);
 
   const custom = iterable.map(
@@ -185,7 +191,7 @@ async function listDeclaredTsconfigFiles(
 
   const files: File[] = [];
 
-  for (const key of [...registrations.map(({ name }) => name), "tests.dist"]) {
+  for (const key of [...map(registrations, ({ name }) => name), "tests.dist"]) {
     const { file } = await resolveEnvironmentTsconfig(config, key);
 
     if (file !== undefined) {
@@ -201,7 +207,7 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
 
   const targets = await listTsconfigTargets(config);
 
-  const synced = new Set(targets.map(({ file }) => file));
+  const synced = new Set(map(targets, ({ file }) => file));
 
   const declared = await listDeclaredTsconfigFiles(config);
 
@@ -215,10 +221,10 @@ export async function syncTsconfigFiles(config: LoadedConfig) {
     await writeTsconfig(config, target);
   }
 
-  const current = new Set(targets.map(toCompilerOptionsPart));
+  const current = new Set(map(targets, toCompilerOptionsPart));
 
   for (const part of await listGeneratedParts(config)) {
-    if (part.endsWith(compilerOptionsPartSuffix) && !current.has(part)) {
+    if (endsWith(part, compilerOptionsPartSuffix) && !current.has(part)) {
       await writeGeneratedKeys(config, part, undefined);
     }
   }

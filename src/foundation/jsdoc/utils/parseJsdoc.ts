@@ -1,8 +1,15 @@
+import { filter, join, last, map, some } from "@auaust/toolkit/array";
 import { min } from "@auaust/toolkit/math";
+import {
+  startsWith,
+  split as toolkitSplit,
+  trimEnd,
+  trimStart,
+} from "@auaust/toolkit/string";
 
 import { isJsdocComment } from "#foundation/jsdoc/utils/isJsdocComment.ts";
 import { listCodeRanges } from "#foundation/markdown";
-import type { JsdocBlock } from "#foundation/jsdoc/types";
+import type { JsdocBlock, JsdocTag } from "#foundation/jsdoc/types";
 
 const indentPattern = /^[\t ]*/;
 const spacePattern = /^\s*/;
@@ -41,7 +48,7 @@ export function parseJsdoc(text: string, offset = 0): JsdocBlock {
 }
 
 function splitLines(text: string): CommentLine[] {
-  const lines = text.split("\n");
+  const lines = toolkitSplit(text, "\n");
   const split: CommentLine[] = [];
 
   let lineStart = 0;
@@ -62,7 +69,7 @@ function splitLines(text: string): CommentLine[] {
     rest = rest.slice(spacing);
 
     if (index === lines.length - 1) {
-      rest = rest.trimEnd().slice(0, -closing.length);
+      rest = trimEnd(rest).slice(0, -closing.length);
     }
 
     split.push({
@@ -77,20 +84,27 @@ function splitLines(text: string): CommentLine[] {
 }
 
 function readDelimiter(rest: string): string {
-  return rest.startsWith("*") && !rest.startsWith(closing) ? "*" : "";
+  return startsWith(rest, "*") && !startsWith(rest, closing) ? "*" : "";
 }
 
 function listTagStarts(lines: readonly CommentLine[]): number[][] {
-  const body = lines.map(({ content }) => content).join("\n");
+  const body = join(
+    map(lines, ({ content }) => content),
+    "\n",
+  );
+
   const code = listCodeRanges(body);
 
-  const starts = [...body.matchAll(tagStartPattern)]
-    .map(({ index }) => index)
-    .filter((index) => {
-      return !code.some(({ start, end }) => {
+  const starts = filter(
+    map([...body.matchAll(tagStartPattern)], ({ index }) => {
+      return index;
+    }),
+    (index) => {
+      return !some(code, ({ start, end }) => {
         return start <= index && index < end;
       });
-    });
+    },
+  );
 
   const perLine: number[][] = [];
 
@@ -101,11 +115,12 @@ function listTagStarts(lines: readonly CommentLine[]): number[][] {
     const to = from + content.length;
 
     perLine.push(
-      starts
-        .filter((index) => {
+      map(
+        filter(starts, (index) => {
           return from <= index && index < to;
-        })
-        .map((index) => index - from),
+        }),
+        (index) => index - from,
+      ),
     );
 
     lineStart = to + 1;
@@ -129,7 +144,7 @@ function splitTags(
 
     if (tagStarts[0] !== 0) {
       const piece = content.slice(0, tagStarts[0]);
-      const owner = tags.at(-1);
+      const owner = last(tags);
 
       if (owner == null) {
         descriptionLines.push(piece);
@@ -141,34 +156,33 @@ function splitTags(
 
     for (const [index, tagStart] of tagStarts.entries()) {
       const piece = content.slice(tagStart, tagStarts[index + 1]);
-      const [name = ""] = piece.slice(1).split(/\s/, 1);
+      const [name = ""] = toolkitSplit(piece.slice(1), /\s/, 1);
 
       tags.push({
         name,
-        lines: [piece.slice(name.length + 1).trimStart()],
+        lines: [trimStart(piece.slice(name.length + 1))],
         start: contentStart + tagStart,
-        end: contentStart + tagStart + piece.trimEnd().length,
+        end: contentStart + tagStart + trimEnd(piece).length,
       });
     }
   }
 
   return {
-    description: descriptionLines
-      .join("\n")
-      .replace(/^(?:[\t ]*\n)+/, "")
-      .trimEnd(),
-    tags: tags.map(({ name, lines, start, end }) => {
+    description: trimEnd(
+      join(descriptionLines, "\n").replace(/^(?:[\t ]*\n)+/, ""),
+    ),
+    tags: map(tags, ({ name, lines, start, end }) => {
       return {
         name,
-        text: lines.join("\n").trimEnd(),
+        text: trimEnd(join(lines, "\n")),
         range: [start, end],
-      };
+      } satisfies JsdocTag;
     }),
   };
 }
 
 function getPieceEnd(piece: string, pieceStart: number): number | undefined {
-  const trimmed = piece.trimEnd();
+  const trimmed = trimEnd(piece);
 
   return trimmed === "" ? undefined : pieceStart + trimmed.length;
 }

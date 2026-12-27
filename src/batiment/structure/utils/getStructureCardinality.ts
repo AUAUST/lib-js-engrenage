@@ -1,4 +1,4 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, flatMap } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import type {
@@ -20,7 +20,8 @@ export function getStructureCardinality(
     }
   }
 
-  const violations = owned.flatMap(
+  const violations = flatMap(
+    owned,
     ({ name, contract, globs }): CardinalityViolation[] => {
       const files = filesByRole.get(name) ?? [];
 

@@ -1,8 +1,7 @@
 import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
 
 import { typescript } from "#constants";
 import type { TypescriptOptions } from "#batiment/typescript";

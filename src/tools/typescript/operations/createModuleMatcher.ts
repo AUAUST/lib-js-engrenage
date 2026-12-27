@@ -1,3 +1,6 @@
+import { awaitAll } from "@auaust/toolkit/async";
+import { endsWith } from "@auaust/toolkit/string";
+
 import { declarationExtension } from "#batiment/typescript/constants";
 import {
   createLanguageFileMatcher,
@@ -17,14 +20,14 @@ import type { File } from "#types";
 export async function createModuleMatcher(
   config: ConfigResolver,
 ): Promise<ModuleMatcher> {
-  const [isTypescriptFile, isTestFile] = await Promise.all([
+  const [isTypescriptFile, isTestFile] = await awaitAll([
     createLanguageFileMatcher(config, typescript),
     createTestFileMatcher(config),
   ]);
 
   return (file: File) => {
     return (
-      !file.endsWith(declarationExtension) &&
+      !endsWith(file, declarationExtension) &&
       !isTestFile(file) &&
       isTypescriptFile(file)
     );

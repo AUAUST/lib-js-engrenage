@@ -5,6 +5,7 @@ import {
   renderOptionPath,
   type Declaration,
 } from "@auaust/nexus/options";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -106,7 +107,7 @@ export async function loadStructureContract(
 ): Promise<StructureContract> {
   const nodes = declareStructureNodes();
 
-  const [namespace, domain] = await Promise.all([
+  const [namespace, domain] = await awaitAll([
     loadMemberContract<
       InferOutput<typeof nodes.metadata.namespace.schema>,
       ResolvedNamespaceFields

@@ -1,3 +1,5 @@
+import { toNumber } from "@auaust/toolkit/number";
+
 import type { Version } from "#project/package/types";
 
 /**
@@ -15,8 +17,8 @@ export function parseVersion(specifier: string): Version | undefined {
   const [, major, minor = "0", patch = "0"] = match;
 
   return {
-    major: Number(major),
-    minor: Number(minor),
-    patch: Number(patch),
+    major: toNumber(major),
+    minor: toNumber(minor),
+    patch: toNumber(patch),
   };
 }

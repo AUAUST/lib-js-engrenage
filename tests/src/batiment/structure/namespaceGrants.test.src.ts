@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { find, map } from "@auaust/toolkit/array";
+
 import { resolveNamespaceGrants } from "#batiment/structure";
 import type { NamespaceInstance, NamespaceKind } from "#batiment/scopes";
 
@@ -8,7 +10,7 @@ import environments from "#project/environments/extension";
 const kinds = environments.contributes.namespaceKinds;
 
 function getKind(name: string): NamespaceKind {
-  const kind = kinds.find((candidate) => candidate.name === name);
+  const kind = find(kinds, (candidate) => candidate.name === name);
 
   if (kind === undefined) {
     throw new Error(`No built-in kind ${name}`);
@@ -32,7 +34,7 @@ function createInstance(
   };
 }
 
-const root = kinds.map((kind) => createInstance(kind.name, kind));
+const root = map(kinds, (kind) => createInstance(kind.name, kind));
 
 describe("resolveNamespaceGrants", () => {
   test("derives the built-in kinds' grants over the root environments", () => {

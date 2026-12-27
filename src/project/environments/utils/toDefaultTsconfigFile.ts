@@ -2,6 +2,8 @@ import { posix } from "node:path";
 
 import { Minimatch } from "minimatch";
 
+import { find } from "@auaust/toolkit/array";
+
 import { rootScope } from "#batiment/scopes/constants";
 import { tsconfigFile } from "#constants";
 import type { EnvironmentRegistration } from "#batiment/environments";
@@ -17,7 +19,7 @@ export function toDefaultTsconfigFile(
   key: TsconfigKey,
   registration: EnvironmentRegistration | undefined,
 ): File {
-  const directory = registration?.dirs.find((dir) => {
+  const directory = find(registration?.dirs, (dir) => {
     return dir !== rootScope && !new Minimatch(dir).hasMagic();
   });
 

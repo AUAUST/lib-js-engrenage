@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { load, type ContextPort } from "#batiment/context";
 import { createProjectConfig, type RawConfig } from "#project/config";
 import { createResolverContext } from "#project/structure/adapters/createResolverContext.ts";
@@ -63,7 +66,7 @@ function withoutAddresses(port: ContextPort): ContextPort {
 }
 
 function listBlocking(structure: NamespaceStructure | undefined) {
-  return structure?.diagnostics.filter(({ blocking }) => blocking);
+  return filter(structure?.diagnostics, ({ blocking }) => blocking);
 }
 
 describe("public addresses of a scope's files", () => {
@@ -88,7 +91,7 @@ describe("public addresses of a scope's files", () => {
     const [
       root,
       workspace,
-    ] = await Promise.all([context.walk("."), context.walk("packages/a")]);
+    ] = await awaitAll([context.walk("."), context.walk("packages/a")]);
 
     expect(root.src?.entries).toMatchObject({
       "./feature/internals": "src/feature/index.ts",

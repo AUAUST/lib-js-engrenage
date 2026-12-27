@@ -1,9 +1,12 @@
+import { join, some } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import type { JsonEdit } from "#foundation/json";
 
 export function isLeftAlone(edit: JsonEdit, leftAlone: readonly string[]) {
-  const path = edit.path.join(".");
+  const path = join(edit.path, ".");
 
-  return leftAlone.some((alone) => {
-    return path === alone || path.startsWith(`${alone}.`);
+  return some(leftAlone, (alone) => {
+    return path === alone || startsWith(path, `${alone}.`);
   });
 }

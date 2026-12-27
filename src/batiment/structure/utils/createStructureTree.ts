@@ -3,7 +3,7 @@ import {
   type TreeEntry,
   type TreeNode,
 } from "@auaust/extendo/reports";
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, join, map, some } from "@auaust/toolkit/array";
 
 import { describeStray } from "#batiment/structure/utils/describeStray.ts";
 import { findStructureAliases } from "#batiment/structure/utils/findStructureAliases.ts";
@@ -41,25 +41,28 @@ function renderGlobalRoles(
 ): readonly string[] {
   const roles = globalRoles.get(node) ?? [];
 
-  return roles.length === 0 ? [] : [`(global roles: ${roles.join(" ")})`];
+  return roles.length === 0 ? [] : [`(global roles: ${join(roles, " ")})`];
 }
 
 function listDiagnostics(node: StructureNode): TreeRow[] {
-  return [
-    ...(node.strays ?? []).map((stray) => {
-      return `${stray.file}  ${strayLabels[stray.code]} (${describeStray(stray) ?? "file outside any role"})`;
-    }),
-    ...listNodeViolations(node),
-  ].map((line) => {
-    return { line };
-  });
+  return map(
+    [
+      ...map(node.strays ?? [], (stray) => {
+        return `${stray.file}  ${strayLabels[stray.code]} (${describeStray(stray) ?? "file outside any role"})`;
+      }),
+      ...listNodeViolations(node),
+    ],
+    (line) => {
+      return { line };
+    },
+  );
 }
 
 function listRows(node: StructureNode, options: TreeOptions): TreeRow[] {
   if (options.detailed) {
     return [
       ...listDiagnostics(node),
-      ...node.children.map((child) => {
+      ...map(node.children, (child) => {
         return {
           line: renderStructureLabel({ node: child, ...options }),
           node: child,
@@ -72,16 +75,16 @@ function listRows(node: StructureNode, options: TreeOptions): TreeRow[] {
     return [];
   }
 
-  return node.children
-    .filter(({ kind, purpose, debt }) => {
+  return map(
+    filter(node.children, ({ kind, purpose, debt }) => {
       return (
         kind === "namespace" ||
         kind === "directory" ||
         kind === "mirror" ||
         (kind === "domain" && (purpose !== undefined || debt !== undefined))
       );
-    })
-    .map((child) => {
+    }),
+    (child) => {
       return {
         line: renderStructureLabel({
           node: child,
@@ -91,11 +94,12 @@ function listRows(node: StructureNode, options: TreeOptions): TreeRow[] {
         }),
         node: child,
       };
-    });
+    },
+  );
 }
 
 function listNodes(node: StructureNode, options: TreeOptions): TreeNode[] {
-  return listRows(node, options).map(({ line, node: child }) => {
+  return map(listRows(node, options), ({ line, node: child }) => {
     return {
       label: line,
       children: child === undefined ? [] : listNodes(child, options),
@@ -118,7 +122,7 @@ export function createStructureTree({
 }): TreeEntry {
   const { root } = namespace;
 
-  const spansDirectories = root.children.some(({ kind }) => {
+  const spansDirectories = some(root.children, ({ kind }) => {
     return kind === "directory";
   });
 
@@ -136,7 +140,7 @@ export function createStructureTree({
       label: renderStructureLabel({
         node: root,
         ...options,
-        name: spansDirectories ? id : `${namespace.dirs.join("/ ")}/`,
+        name: spansDirectories ? id : `${join(namespace.dirs, "/ ")}/`,
         extras: assemble(
           detailed && [`(${namespace.strictness})`],
           renderGlobalRoles(root, options),

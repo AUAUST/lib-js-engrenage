@@ -1,5 +1,6 @@
 import { ESLint, type Linter } from "eslint";
 
+import { map } from "@auaust/toolkit/array";
 import type { Directory, File } from "@auaust/engrenage";
 
 export function createConfigLinter(
@@ -24,6 +25,6 @@ export function createConfigLinter(
   return async (file: File, source: string) => {
     const [result] = await eslint.lintText(source, { filePath: file });
 
-    return (result?.messages ?? []).map(({ message }) => message);
+    return map(result?.messages ?? [], ({ message }) => message);
   };
 }

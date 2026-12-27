@@ -87,6 +87,7 @@ const strictUtils = utils({
 export default defineConfig({
   preset: "library",
   visibility: "private",
+  extensions: ["@auaust/toolkit"],
   github: {
     testShards: 4,
     lintJob: true,

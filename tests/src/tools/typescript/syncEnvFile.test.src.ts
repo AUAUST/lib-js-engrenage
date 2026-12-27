@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -55,22 +57,25 @@ describe("syncEnvFile", () => {
     );
 
     expect(project.read("src/env.d.ts")).toBe(
-      [
-        'declare module "giget" {}',
-        "",
-        "// @define",
-        "/** Whether the build includes development checks. */",
-        "declare const __DEV__: boolean;",
-        "",
-        "/**",
-        " * The package version.",
-        " *",
-        " * Read from package.json.",
-        " */",
-        "declare const __VERSION__: `${number}.${number}.${number}`;",
-        "// @end",
-        "",
-      ].join("\n"),
+      join(
+        [
+          'declare module "giget" {}',
+          "",
+          "// @define",
+          "/** Whether the build includes development checks. */",
+          "declare const __DEV__: boolean;",
+          "",
+          "/**",
+          " * The package version.",
+          " *",
+          " * Read from package.json.",
+          " */",
+          "declare const __VERSION__: `${number}.${number}.${number}`;",
+          "// @end",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
@@ -113,13 +118,15 @@ describe("syncEnvFile", () => {
     );
 
     expect(project.read("src/env.d.ts")).toBe(
-      ["// @define", "declare const __ROOT__: boolean;", "// @end", ""].join(
+      join(
+        ["// @define", "declare const __ROOT__: boolean;", "// @end", ""],
         "\n",
       ),
     );
 
     expect(project.read("app/src/env.d.ts")).toBe(
-      ["// @define", "declare const __APP__: string;", "// @end", ""].join(
+      join(
+        ["// @define", "declare const __APP__: string;", "// @end", ""],
         "\n",
       ),
     );

@@ -5,11 +5,14 @@ import { flatConfigsToPlugins } from "eslint-typegen/core";
 import { builtinRules } from "eslint/use-at-your-own-risk";
 import { format, resolveConfig } from "prettier";
 
+import { isModuleEntry } from "@auaust/nexus/extensions";
 import { iterable, pascal } from "@auaust/toolkit";
-import { map, sort } from "@auaust/toolkit/array";
+import { filter, join, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
+import { loadLazy } from "#foundation/modules";
 import { createRuleDeclarations } from "#scripts/codegen/operations/createRuleDeclarations.ts";
 import { createEslintConfig } from "#tools/eslint";
 import { rolesPluginName } from "#tools/eslint/constants";
@@ -42,14 +45,41 @@ const linterImport = 'import type { Linter } from "eslint";';
 
 const ruleImport = 'import type { Rule } from "#tools/eslint/types/Rule.ts";';
 
+/**
+ * Loads the plugins of the packages the project lists, which `syncPackRuleTypes`
+ * types for that project alone.
+ */
+async function loadListedPlugins(
+  config: LoadedConfig,
+): Promise<ReadonlySet<unknown>> {
+  const contributions = await config.context.registry.contributions(
+    "eslint.packs",
+    config,
+  );
+
+  const listed = filter(
+    map(contributions, ({ entry }) => {
+      return entry;
+    }),
+    isModuleEntry,
+  );
+
+  return new Set(await awaitAll(map(listed, (entry) => loadLazy(entry))));
+}
+
 async function readRuleSources(config: LoadedConfig): Promise<RuleSource[]> {
   const configuredPlugins = await flatConfigsToPlugins(
     await createEslintConfig(config),
   );
 
-  const shippedPlugins = entries(configuredPlugins).filter(([prefix]) => {
-    return prefix !== rolesPluginName;
-  });
+  const listedPlugins = await loadListedPlugins(config);
+
+  const shippedPlugins = filter(
+    entries(configuredPlugins),
+    ([prefix, plugin]) => {
+      return prefix !== rolesPluginName && !listedPlugins.has(plugin);
+    },
+  );
 
   const pluginSources = map(shippedPlugins, ([prefix, plugin]) => {
     return {
@@ -79,12 +109,15 @@ async function createSourceModule(source: RuleSource): Promise<string> {
   const declarations = await createRuleDeclarations(source);
 
   return ownsTypes(source)
-    ? [generatedHeader, linterImport, declarations].join("\n")
-    : [
-        generatedHeader,
-        ruleImport,
-        declarations.replaceAll(ruleEntry, "Rule<"),
-      ].join("\n");
+    ? join([generatedHeader, linterImport, declarations], "\n")
+    : join(
+        [
+          generatedHeader,
+          ruleImport,
+          declarations.replaceAll(ruleEntry, "Rule<"),
+        ],
+        "\n",
+      );
 }
 
 function createRulesModule(sources: RuleSource[]): string {
@@ -97,14 +130,17 @@ function createRulesModule(sources: RuleSource[]): string {
 
   const names = iterable.map(sources, ({ name }) => name);
 
-  return [
-    generatedHeader,
-    ...imports,
-    `import type { LibraryRules } from "#tools/eslint/types/LibraryRules.ts";`,
-    ruleImport,
-    "",
-    `export interface Rules extends Partial<Record<string, Rule>>, ${iterable.join(names, ", ")}, LibraryRules {}`,
-  ].join("\n");
+  return join(
+    [
+      generatedHeader,
+      ...imports,
+      `import type { LibraryRules } from "#tools/eslint/types/LibraryRules.ts";`,
+      ruleImport,
+      "",
+      `export interface Rules extends Partial<Record<string, Rule>>, ${iterable.join(names, ", ")}, LibraryRules {}`,
+    ],
+    "\n",
+  );
 }
 
 async function formatModule(path: string, content: string): Promise<string> {
@@ -131,7 +167,7 @@ export async function generateRuleTypes({
     [rulesFile, createRulesModule(sources)],
   ]);
 
-  const generatedSources = sources.filter(({ prefix }) => {
+  const generatedSources = filter(sources, ({ prefix }) => {
     return !selfTypedPlugins.has(prefix);
   });
 
@@ -153,7 +189,7 @@ export async function generateRuleTypes({
   );
 
   // @debt names the barrel `sync barrels` generates in the directory by its file name rather than reading the environment's index file
-  const staleFiles = map(existingFiles, toPosixPath).filter((file) => {
+  const staleFiles = filter(map(existingFiles, toPosixPath), (file) => {
     return !modules.has(file) && basename(file) !== "index.ts";
   });
 
@@ -185,7 +221,7 @@ export async function generateRuleTypes({
   }
 
   if (!check) {
-    await Promise.all(staleFiles.map((file) => rm(resolve(rootPath, file))));
+    await awaitAll(map(staleFiles, (file) => rm(resolve(rootPath, file))));
   }
 
   return sort(outdated);

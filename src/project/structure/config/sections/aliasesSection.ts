@@ -1,3 +1,5 @@
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -35,7 +37,7 @@ export const aliasesSection = declareSection({
       execution,
       extensionsOf,
       isTestFile,
-    ] = await Promise.all([
+    ] = await awaitAll([
       readEnvironments(config),
       config.resolve("data"),
       config.resolve("traits"),
@@ -51,11 +53,12 @@ export const aliasesSection = declareSection({
       options: { global, src: option.aliases },
       bundled: getOwn(execution, "src")?.bundled ?? false,
       namespaces: record(
-        environments
-          .filter(({ namespace, environment }) => {
+        map(
+          filter(environments, ({ namespace, environment }) => {
             return environment.active && isAliasedNamespaceKind(namespace);
-          })
-          .map(({ entry, environment }) => [entry.name, environment.dirs]),
+          }),
+          ({ entry, environment }) => [entry.name, environment.dirs],
+        ),
       ),
       // @debt the root's `data` alias follows the `data` environment and the `published` trait while a workspace's follows its namespace kind (`aliasScopesSection`), so an unpublished project whose `data` namespace is of kind `shipped` still gets an alias its grants forbid
       data: data.active && !traits.published ? data.dirs : [],

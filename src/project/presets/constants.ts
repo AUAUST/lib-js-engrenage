@@ -9,8 +9,7 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
 
 import type { PresetEntry } from "#project/presets/ports";
 

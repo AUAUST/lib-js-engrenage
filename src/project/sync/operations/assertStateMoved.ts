@@ -1,5 +1,8 @@
 import { posix } from "node:path";
 
+import { join } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { formerStateDirectory } from "#project/sync/constants";
 import type { LoadedConfig } from "#project/config";
 
@@ -21,7 +24,7 @@ export async function assertStateMoved(config: LoadedConfig): Promise<void> {
   const moves: string[] = [];
 
   for (const { key } of registry.list("files")) {
-    const location = key.startsWith("state.")
+    const location = startsWith(key, "state.")
       ? resources.get(key)?.location
       : undefined;
 
@@ -41,10 +44,13 @@ export async function assertStateMoved(config: LoadedConfig): Promise<void> {
 
   if (moves.length > 0) {
     throw new Error(
-      [
-        `State files left ${formerStateDirectory}/. Move each, then sync again:`,
-        ...moves,
-      ].join("\n"),
+      join(
+        [
+          `State files left ${formerStateDirectory}/. Move each, then sync again:`,
+          ...moves,
+        ],
+        "\n",
+      ),
     );
   }
 }

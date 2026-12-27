@@ -17,7 +17,7 @@ import {
 } from "typescript";
 import type { Rule, SourceCode } from "eslint";
 
-import { last } from "@auaust/toolkit/array";
+import { last, some } from "@auaust/toolkit/array";
 
 import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
@@ -59,13 +59,13 @@ function containsType(
 
   function signatureContains(signature: Signature): boolean {
     return (
-      signature.parameters.some((parameter) => {
+      some(signature.parameters, (parameter) => {
         return contains(checker.getTypeOfSymbol(parameter));
       }) || contains(signature.getReturnType())
     );
   }
 
-  if (type === target || type.aliasTypeArguments?.some(contains) === true) {
+  if (type === target || some(type.aliasTypeArguments, contains) === true) {
     return true;
   }
 
@@ -74,7 +74,7 @@ function containsType(
   }
 
   if (isUnionOrIntersectionType(type) || isTemplateLiteralType(type)) {
-    return type.types.some(contains);
+    return some(type.types, contains);
   }
 
   if (isIndexedAccessType(type)) {
@@ -90,19 +90,19 @@ function containsType(
   }
 
   if (isTypeReference(type)) {
-    return checker.getTypeArguments(type).some(contains);
+    return some(checker.getTypeArguments(type), contains);
   }
 
   return (
     isObjectType(type) &&
-    (checker.getPropertiesOfType(type).some((property) => {
+    (some(checker.getPropertiesOfType(type), (property) => {
       return contains(checker.getTypeOfSymbol(property));
     }) ||
-      checker.getIndexInfosOfType(type).some((info) => {
+      some(checker.getIndexInfosOfType(type), (info) => {
         return contains(info.type);
       }) ||
-      type.getCallSignatures().some(signatureContains) ||
-      type.getConstructSignatures().some(signatureContains))
+      some(type.getCallSignatures(), signatureContains) ||
+      some(type.getConstructSignatures(), signatureContains))
   );
 }
 

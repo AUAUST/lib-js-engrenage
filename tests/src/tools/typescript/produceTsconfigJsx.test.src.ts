@@ -9,6 +9,8 @@ import {
 } from "typescript";
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
@@ -91,7 +93,7 @@ async function syncProject(
         noEmit: true,
       });
 
-      return getPreEmitDiagnostics(program).map(({ code }) => code);
+      return map(getPreEmitDiagnostics(program), ({ code }) => code);
     },
   };
 }

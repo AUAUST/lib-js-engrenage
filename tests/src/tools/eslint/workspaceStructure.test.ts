@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
@@ -27,7 +30,7 @@ const files = {
 };
 
 function isBatiment(ruleId: string): boolean {
-  return ruleId.startsWith("batiment/");
+  return startsWith(ruleId, "batiment/");
 }
 
 describe("structure rules in a workspace", () => {
@@ -35,7 +38,7 @@ describe("structure rules in a workspace", () => {
     const { lint } = await createProjectLinter(config, files);
 
     async function report(file: string) {
-      return (await lint(file, isBatiment)).map(({ message }) => message);
+      return map(await lint(file, isBatiment), ({ message }) => message);
     }
 
     expect(await report("theme/src/shape/errors/thing.ts")).toEqual([]);

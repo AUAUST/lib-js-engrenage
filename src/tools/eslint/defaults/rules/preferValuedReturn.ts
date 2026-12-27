@@ -1,5 +1,7 @@
 import type { Rule } from "eslint";
 
+import { at, last as toolkitLast } from "@auaust/toolkit/array";
+
 import { stateTypeAwareness } from "#tools/eslint/defaults/utils/stateTypeAwareness.ts";
 import type { RuleModule } from "#tools/eslint/types";
 
@@ -99,10 +101,10 @@ const rule: RuleModule = {
           return;
         }
 
-        const last = node.body.at(-1);
+        const last = toolkitLast(node.body);
 
         // @debt the cast and the redundant node.type check work around the visitor parameter being widened to Rule.Node instead of typing the listener on the BlockStatement node
-        const guard = findGuard(node.body.at(-2) as Rule.Node | undefined);
+        const guard = findGuard(at(node.body, -2) as Rule.Node | undefined);
 
         if (
           guard === undefined ||

@@ -1,5 +1,8 @@
 import { expect, test, vi } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+import { includes } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -32,8 +35,8 @@ async function sync(options: string) {
 
   await runSync(loaded, { names: ["agents"] });
 
-  const hints = reporter.messages.filter(({ text }) => {
-    return text.includes("compass");
+  const hints = filter(reporter.messages, ({ text }) => {
+    return includes(text, "compass");
   });
 
   return { agentsFile: await fillBlocks(loaded, "AGENTS.md"), hints };
@@ -57,5 +60,5 @@ test("asks agents to draft a missing Compass and reports it, naming the option",
 
   expect(agentsFile).toContain("`compass`");
 
-  expect(hints.map(({ level }) => level)).toEqual(["info"]);
+  expect(map(hints, ({ level }) => level)).toEqual(["info"]);
 });

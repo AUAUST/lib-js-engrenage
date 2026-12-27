@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import { formatChangeLine } from "#tools/changesets/changelog/utils/formatChangeLine.ts";
 import type {
   ReleasedChangeset,
@@ -12,13 +14,14 @@ export function getDependencyReleaseLine(
   _changesets: readonly ReleasedChangeset[],
   dependencies: readonly UpdatedDependency[],
 ): string {
-  return dependencies
-    .map(({ name, newVersion }) => {
+  return join(
+    map(dependencies, ({ name, newVersion }) => {
       return formatChangeLine({
         verb: "Change",
         breaking: false,
         description: `the \`${name}\` dependency to \`${newVersion}\``,
       });
-    })
-    .join("\n");
+    }),
+    "\n",
+  );
 }

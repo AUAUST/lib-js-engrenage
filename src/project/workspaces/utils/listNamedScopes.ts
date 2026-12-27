@@ -1,3 +1,5 @@
+import { flatMap, includes } from "@auaust/toolkit/array";
+
 import type { Directories, Directory, PackageName } from "#types";
 
 /**
@@ -8,11 +10,7 @@ export function listNamedScopes(
   scope: Directory,
   packages: readonly PackageName[] = [],
 ): Directories {
-  return names
-    .entries()
-    .filter(([other, name]) => {
-      return other !== scope && packages.includes(name);
-    })
-    .map(([other]) => other)
-    .toArray();
+  return flatMap([...names], ([other, name]) => {
+    return other !== scope && includes(packages, name) ? [other] : [];
+  });
 }

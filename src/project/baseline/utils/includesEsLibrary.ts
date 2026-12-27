@@ -1,3 +1,4 @@
+import { find, includes, indexOf, some } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
 
 import { editions as generatedEditions } from "#project/baseline/editions";
@@ -14,13 +15,13 @@ export function includesEsLibrary(
     Record<string, Readonly<Record<string, string | null>>>
   > = generatedEditions,
 ): boolean {
-  if (selection.includes(library)) {
+  if (includes(selection, library)) {
     return true;
   }
 
   const names = keys(editions);
 
-  const edition = entries(editions).find(([name, libraries]) => {
+  const edition = find(entries(editions), ([name, libraries]) => {
     return name === library || library in libraries;
   })?.[0];
 
@@ -28,9 +29,9 @@ export function includesEsLibrary(
     return false;
   }
 
-  return selection.some((name) => {
+  return some(selection, (name) => {
     return (
-      names.includes(name) && names.indexOf(name) >= names.indexOf(edition)
+      includes(names, name) && indexOf(names, name) >= indexOf(names, edition)
     );
   });
 }

@@ -1,6 +1,17 @@
 import { resolveListOption } from "@auaust/nexus/options";
-import { map, toDeduplicated } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  flatMap,
+  includes,
+  map,
+  toDeduplicated,
+  first as toolkitFirst,
+  toSorted,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { listStaticFileGlobs } from "#batiment/roles";
 import { getNamespaceId } from "#batiment/scopes";
@@ -38,7 +49,7 @@ function isDirectoryWithin(directory: Directory, ancestor: Directory): boolean {
   return (
     ancestor === "." ||
     directory === ancestor ||
-    directory.startsWith(`${ancestor}/`)
+    startsWith(directory, `${ancestor}/`)
   );
 }
 
@@ -51,7 +62,7 @@ async function createDirectoryReach(
   config: ConfigResolver,
   name: string,
 ): Promise<(directory: Directory) => boolean> {
-  const [{ directories }, namespaces] = await Promise.all([
+  const [{ directories }, namespaces] = await awaitAll([
     config.resolve("importGrants"),
     readScopeNamespaces(config),
   ]);
@@ -61,23 +72,29 @@ async function createDirectoryReach(
   // @debt reads the grants of the namespace named after the environment, so an environment placed in a namespace of another name keeps every directory its importable environments hold
   const reaches = directories[getNamespaceId(scopeDir, name)] ?? {};
 
-  const holders = entries(namespaces).flatMap(([namespace, { dirs }]) => {
+  const holders = flatMap(entries(namespaces), ([namespace, { dirs }]) => {
     return map(dirs, (dir) => [dir, namespace] as const);
   });
 
   return (directory) => {
     const [, target] = (
-      holders
-        .filter(([dir]) => isDirectoryWithin(directory, dir))
-        .toSorted(([first], [second]) => second.length - first.length)
-        .at(0) ?? []
+      toolkitFirst(
+        toSorted(
+          filter(holders, ([dir]) => {
+            return isDirectoryWithin(directory, dir);
+          }),
+          ([first], [second]) => {
+            return second.length - first.length;
+          },
+        ),
+      ) ?? []
     );
 
     const reached = target === undefined
       ? undefined
       : getOwn(reaches, getNamespaceId(scopeDir, target));
 
-    return reached === undefined || reached.includes(directory);
+    return reached === undefined || includes(reached, directory);
   };
 }
 
@@ -94,7 +111,7 @@ async function listImportedDeclarations(
 ): Promise<readonly File[]> {
   const scoped = await config.context.scope(scope);
 
-  const [importable, context, isReached] = await Promise.all([
+  const [importable, context, isReached] = await awaitAll([
     listImportableEnvironments(scoped, name),
     config.resolve("structure.context"),
     createDirectoryReach(scoped, name),
@@ -102,12 +119,12 @@ async function listImportedDeclarations(
 
   const { environments } = await context.discover();
 
-  const candidates = importable.flatMap((entry) => {
+  const candidates = flatMap(importable, (entry) => {
     if (entry.scope === scope && entry.environment === name) {
       return [];
     }
 
-    const instance = environments.instances.find((candidate) => {
+    const instance = find(environments.instances, (candidate) => {
       return (
         candidate.scope === entry.scope &&
         candidate.environment === entry.environment
@@ -116,7 +133,7 @@ async function listImportedDeclarations(
 
     const dirs = instance === undefined
       ? []
-      : instance.dirs.filter((dir) => {
+      : filter(instance.dirs, (dir) => {
           return entry.scope !== scope || isReached(dir);
         });
 
@@ -125,11 +142,11 @@ async function listImportedDeclarations(
 
   const files = toDeduplicated(candidates);
 
-  const existing = await Promise.all(
+  const existing = await awaitAll(
     map(files, (file) => config.context.filesystem.exists(file)),
   );
 
-  return files.filter((_file, index) => existing[index]);
+  return filter(files, (_file, index) => existing[index]);
 }
 
 async function listEnvironmentGlobs(
@@ -140,7 +157,7 @@ async function listEnvironmentGlobs(
 
   const { environments } = await context.discover();
 
-  const registered = environments.registered.find((candidate) => {
+  const registered = find(environments.registered, (candidate) => {
     return candidate.scope === scope && candidate.registration.name === name;
   });
 

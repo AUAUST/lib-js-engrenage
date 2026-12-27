@@ -1,3 +1,4 @@
+import { find, join as toolkitJoin } from "@auaust/toolkit/array";
 import { cache, memoize } from "@auaust/toolkit/function";
 import { join, map } from "@auaust/toolkit/iterable";
 import { getOwn, keys } from "@auaust/toolkit/object";
@@ -8,7 +9,7 @@ import type { DirectiveFill, LoadedConfig } from "#project/config";
 import type { File, GlobGroup, IgnorePresets } from "#types";
 
 function renderGroup({ title, globs }: GlobGroup): string {
-  return [`# ${title}`, ...globs].join("\n");
+  return toolkitJoin([`# ${title}`, ...globs], "\n");
 }
 
 async function createPresets(
@@ -17,7 +18,7 @@ async function createPresets(
 ): Promise<IgnorePresets> {
   const located = await locateIgnoreFiles(config);
 
-  const contribution = located.find((ignoreFile) => ignoreFile.file === file);
+  const contribution = find(located, (ignoreFile) => ignoreFile.file === file);
 
   if (contribution === undefined) {
     throw new Error("No ignore.files contribution declares the file");
@@ -61,7 +62,7 @@ export const fillIgnoreBlock: DirectiveFill = async ({
 
   if (preset === undefined) {
     throw new Error(
-      `Unknown preset "${name}", expected one of: ${keys(presets).join(", ")}`,
+      `Unknown preset "${name}", expected one of: ${toolkitJoin(keys(presets), ", ")}`,
     );
   }
 

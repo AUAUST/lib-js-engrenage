@@ -1,6 +1,8 @@
 import type { Doc } from "prettier";
 
 import { isArray, isObject } from "@auaust/toolkit";
+import { last } from "@auaust/toolkit/array";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
 
 import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
 import { isParenthesized } from "#tools/prettier/utils/isParenthesized.ts";
@@ -44,7 +46,7 @@ const prefixWrapperTypes = new Set([
 // @debt the operand's doc is found as the last part of the doc Prettier prints a prefix wrapper in, a shape no API exposes
 function lastPart(target: Doc): Doc | undefined {
   if (isArray(target)) {
-    return target.at(-1);
+    return last(target);
   }
 
   return isObject(target) && target.type === "label"
@@ -74,7 +76,7 @@ function keepsBreak(node: AstNode, printed: Doc | undefined): boolean {
 
   return (
     ownBreakTypes.has(type) ||
-    (type.startsWith("TS") && !type.endsWith("Expression"))
+    (startsWith(type, "TS") && !endsWith(type, "Expression"))
   );
 }
 

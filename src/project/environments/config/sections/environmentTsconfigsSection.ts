@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -15,14 +17,14 @@ export const environmentTsconfigsSection = declareSection({
     config: ConfigResolver,
     reading,
   ): Promise<Readonly<Record<string, ResolvedEnvironmentTsconfig>>> {
-    const [registrations, withTsconfig] = await Promise.all([
+    const [registrations, withTsconfig] = await awaitAll([
       config.resolve("environments"),
       listTsconfigRegistrations(config),
     ]);
 
     const registered = input ?? {};
 
-    const names = new Set(withTsconfig.map(({ name }) => name));
+    const names = new Set(map(withTsconfig, ({ name }) => name));
 
     for (const { name, preset } of registrations) {
       if (
@@ -37,7 +39,7 @@ export const environmentTsconfigsSection = declareSection({
 
     return freeze(
       record(
-        withTsconfig.map((registration) => {
+        map(withTsconfig, (registration) => {
           const { name } = registration;
 
           const option = reading

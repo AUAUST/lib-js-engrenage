@@ -1,6 +1,8 @@
 import { join } from "node:path";
 
-import { filterMap, map, sort } from "@auaust/toolkit/array";
+import { filter, filterMap, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { gitignoreFile } from "#constants";
 import { pathExists, resolveWithin } from "#foundation/filesystem";
@@ -25,7 +27,7 @@ export async function listNestedIgnoreFiles(
     return [];
   }
 
-  const [listed, status] = await Promise.all([
+  const [listed, status] = await awaitAll([
     runGit(base, [
       "ls-files",
       "-z",
@@ -49,17 +51,17 @@ export async function listNestedIgnoreFiles(
   ]);
 
   const selfIgnored = filterMap(
-    status.split("\0"),
+    split(status, "\0"),
     (entry) => {
       return (
-        entry.startsWith(ignoredStatus) && entry.endsWith(`/${gitignoreFile}`)
+        startsWith(entry, ignoredStatus) && endsWith(entry, `/${gitignoreFile}`)
       );
     },
     (entry) => resolveWithin(repository, entry.slice(ignoredStatus.length)),
   );
 
   const read = map(
-    listed.split("\0").filter((file) => file !== ""),
+    filter(split(listed, "\0"), (file) => file !== ""),
     (file) => resolveWithin(base, file),
   );
 

@@ -1,5 +1,8 @@
 import { globSync } from "node:fs";
 
+import { find } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { rootScope } from "#batiment/scopes/constants";
 import { loadStructurePlugin } from "#batiment/typescript";
 import { createGlobMatcher } from "#foundation/filesystem";
@@ -32,7 +35,7 @@ export async function createStructureLint(
     tool,
     tests,
     environments,
-  ] = await Promise.all([
+  ] = await awaitAll([
     loadStructurePlugin(),
     config.resolve("structure"),
     config.resolve("entities"),
@@ -47,7 +50,7 @@ export async function createStructureLint(
     readEnvironments(config),
   ]);
 
-  const testEnvironment = environments.find(({ entry }) => {
+  const testEnvironment = find(environments, ({ entry }) => {
     return entry.name === "tests";
   });
 

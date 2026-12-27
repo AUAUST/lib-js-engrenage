@@ -9,6 +9,7 @@ import {
   type Node,
 } from "yaml";
 
+import { flatMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import {
@@ -102,7 +103,7 @@ export async function syncLefthookConfig(config: LoadedConfig) {
     throw new Error(`${file} must contain a YAML mapping`);
   }
 
-  const targets = entries(gateHooks).flatMap(([hook, run]) => {
+  const targets = flatMap(entries(gateHooks), ([hook, run]) => {
     const commands = renderGateCommand(variables, run);
 
     return [

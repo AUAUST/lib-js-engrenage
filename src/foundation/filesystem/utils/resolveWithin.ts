@@ -1,5 +1,7 @@
 import { sep } from "node:path";
 
+import { join } from "@auaust/toolkit/array";
+
 import { isWithin } from "#foundation/filesystem/utils/isWithin.ts";
 import { resolve } from "#foundation/filesystem/utils/resolve.ts";
 import type { Directory } from "#types";
@@ -18,7 +20,7 @@ export function resolveWithin(
   const path = resolve(basePath, ...paths);
 
   if (!isWithin(basePath, path)) {
-    throw new Error(`Path "${paths.join(sep)}" escapes ${basePath}`);
+    throw new Error(`Path "${join(paths, sep)}" escapes ${basePath}`);
   }
 
   return path;

@@ -6,6 +6,7 @@ import { loadInstructionInputs } from "@auaust/metalbrain/commands";
 import { addAgentRules } from "@auaust/metalbrain/instructions";
 import metalbrain from "@auaust/metalbrain/package.json" with { type: "json" };
 import { addAgentSkills } from "@auaust/metalbrain/runtimes";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
@@ -89,10 +90,12 @@ describe("listed packages", () => {
 
     const { registry } = (await loadConfig(project.root)).context;
 
-    const names = registry
-      .registered("agents.instructions")
-      .filter(({ extension }) => extension.name === name)
-      .map(({ entry }) => entry.name);
+    const names = map(
+      filter(registry.registered("agents.instructions"), ({ extension }) => {
+        return extension.name === name;
+      }),
+      ({ entry }) => entry.name,
+    );
 
     expect(names).toEqual(["subject", "guide-agent"]);
   });
@@ -132,7 +135,7 @@ describe("listed packages", () => {
       unlist(project);
 
       expect(
-        installed.filter((file) => existsSync(project.resolve(file))),
+        filter(installed, (file) => existsSync(project.resolve(file))),
       ).toEqual([]);
     },
   );

@@ -10,7 +10,8 @@ import type {
   sys,
 } from "typescript";
 
-import { pluck } from "@auaust/toolkit/array";
+import { filter, map, pluck } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { once } from "@auaust/toolkit/function";
 
 import { createAccessors } from "#foundation/accessors";
@@ -72,7 +73,7 @@ function parseTsconfig(
     throw new Error(`Unable to read ${path}`);
   }
 
-  const errors = parsed.errors.filter(({ code }) => {
+  const errors = filter(parsed.errors, ({ code }) => {
     return code !== noInputsDiagnostic;
   });
 
@@ -134,8 +135,8 @@ async function loadTsconfigFiles(
       return files;
     }
 
-    await Promise.all(
-      [...missing].map(async (file) => {
+    await awaitAll(
+      map([...missing], async (file) => {
         files.set(
           file,
           isWithin(root, file)

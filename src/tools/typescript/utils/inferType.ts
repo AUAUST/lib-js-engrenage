@@ -1,5 +1,11 @@
-import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
-import { deduplicate, isNonEmptyArray, map } from "@auaust/toolkit/array";
+import {
+  isArray,
+  isBoolean,
+  isNonEmptyArray,
+  isPlainObject,
+  isString,
+} from "@auaust/toolkit";
+import { deduplicate, join, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { identifierPattern } from "#tools/typescript/constants";
@@ -19,7 +25,7 @@ function renderArray(
   });
 
   if (exact) {
-    return `readonly [${types.join(", ")}]`;
+    return `readonly [${join(types, ", ")}]`;
   }
 
   if (!isNonEmptyArray(types)) {
@@ -29,8 +35,8 @@ function renderArray(
   const union = deduplicate(types);
 
   return union.length === 1
-    ? `${union.join("")}[]`
-    : `(${union.join(" | ")})[]`;
+    ? `${join(union, "")}[]`
+    : `(${join(union, " | ")})[]`;
 }
 
 function renderObject(
@@ -53,7 +59,7 @@ function renderObject(
   }
 
   return isNonEmptyArray(properties)
-    ? `{\n${properties.join("\n")}\n${indent}}`
+    ? `{\n${join(properties, "\n")}\n${indent}}`
     : "{}";
 }
 

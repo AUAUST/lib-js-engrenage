@@ -2,6 +2,9 @@ import { glob } from "node:fs/promises";
 import { isAbsolute, posix, relative } from "node:path";
 
 import { getRunContext } from "@auaust/extendo";
+import { find, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { escapeRegExp, startsWith } from "@auaust/toolkit/string";
 
 import { successMessage } from "#constants";
 import { pathExists, resolve, toPosixPath } from "#foundation/filesystem";
@@ -13,7 +16,7 @@ import { runNodeFile } from "#workflows/cli/operations/runNodeFile.ts";
 import type { Directory, KnownPackageName } from "#types";
 import type { ToolAction, ToolRuns } from "#workflows/cli/types";
 
-const globSyntax = new RegExp(`[${RegExp.escape(globCharacters)}]`, "u");
+const globSyntax = new RegExp(`[${escapeRegExp(globCharacters)}]`, "u");
 
 async function matchesAny(pattern: string, cwd: Directory): Promise<boolean> {
   const matches = glob(pattern, { cwd });
@@ -31,7 +34,7 @@ async function rebaseOperand(
   from: Directory,
   to: Directory,
 ): Promise<string> {
-  if (arg.startsWith("-")) {
+  if (startsWith(arg, "-")) {
     return arg;
   }
 
@@ -66,8 +69,8 @@ async function rebaseOperands(
     return [...args];
   }
 
-  return Promise.all(
-    args.map((arg) => {
+  return awaitAll(
+    map(args, (arg) => {
       return rebaseOperand(arg, invoked, cwd);
     }),
   );
@@ -129,10 +132,10 @@ export async function runTool(
     }
   } else {
     // @debt concurrent runs share the terminal, so their diagnostics interleave with no label naming the run that reported them, and nothing bounds how many run at once
-    exitCodes.push(...(await Promise.all(runs.map(run))));
+    exitCodes.push(...(await awaitAll(map(runs, run))));
   }
 
-  process.exitCode = exitCodes.find((code) => code !== 0) ?? 0;
+  process.exitCode = find(exitCodes, (code) => code !== 0) ?? 0;
 
   if (message !== undefined && process.exitCode === 0) {
     reporter.info(successMessage);

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, find, join } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { describeProjectDirectories } from "#project/structure/operations/describeProjectDirectories.ts";
@@ -21,7 +21,7 @@ async function loadProject(
 
   const project = createTemporaryProject({
     "package.json": '{ "name": "project", "type": "module" }',
-    "engrenage.config.ts": `export default { ${options.join(", ")} };\n`,
+    "engrenage.config.ts": `export default { ${join(options, ", ")} };\n`,
     ...files,
   });
 
@@ -43,7 +43,7 @@ describe("reference environment", () => {
       ".claude/rules",
     );
 
-    const map = descriptions.find(({ name }) => {
+    const map = find(descriptions, ({ name }) => {
       return name === "project-map/reference";
     });
 
@@ -51,7 +51,7 @@ describe("reference environment", () => {
     expect(map?.text).toContain("reference/  [domains]");
     expect(map?.text).toMatch(/shopify\/?\s+The Shopify platform\./u);
 
-    const overview = descriptions.find(({ name }) => name === "project-map");
+    const overview = find(descriptions, ({ name }) => name === "project-map");
 
     expect(overview?.paths).toContain("reference/**");
     expect(overview?.text).toContain("| `reference` | Outside platforms. |");

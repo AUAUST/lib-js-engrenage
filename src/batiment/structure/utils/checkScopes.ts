@@ -1,3 +1,4 @@
+import { includes } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { isInsideScope } from "#batiment/scopes";
@@ -41,7 +42,7 @@ export function checkScopes(
     return violation("scopePath");
   }
 
-  if (scopes.get(scope)?.includes(targetScope) !== true) {
+  if (includes(scopes.get(scope), targetScope) !== true) {
     return violation("scope");
   }
 

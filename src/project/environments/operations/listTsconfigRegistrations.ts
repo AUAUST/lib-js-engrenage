@@ -1,3 +1,5 @@
+import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { EnvironmentRegistration } from "#batiment/environments";
@@ -10,14 +12,25 @@ import type { ConfigResolver } from "#project/config";
 export async function listTsconfigRegistrations(
   config: ConfigResolver,
 ): Promise<readonly EnvironmentRegistration[]> {
-  const [registrations, presets] = await Promise.all([
+  const [registrations, presets] = await awaitAll([
     config.resolve("environments"),
     config.resolve("environmentPresets"),
   ]);
 
   const withTsconfig = new Set(
-    presets.filter(({ tsconfig }) => tsconfig === true).map(({ name }) => name),
+    map(
+      filter(presets, ({ tsconfig }) => {
+        return tsconfig === true;
+      }),
+      ({ name }) => {
+        return name;
+      },
+    ),
   );
 
-  return freeze(registrations.filter(({ preset }) => withTsconfig.has(preset)));
+  return freeze(
+    filter(registrations, ({ preset }) => {
+      return withTsconfig.has(preset);
+    }),
+  );
 }

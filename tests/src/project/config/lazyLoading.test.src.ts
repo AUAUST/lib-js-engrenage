@@ -2,7 +2,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { includes, startsWith } from "@auaust/toolkit/string";
 
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
@@ -24,16 +26,21 @@ async function recordLoadedFiles(
 ): Promise<string[]> {
   const urls = await recordLoadedModules(script, setup);
 
-  return urls
-    .filter((url) => url.startsWith("file:"))
-    .map((url) => fileURLToPath(url).slice(repositoryRoot.length));
+  return map(
+    filter(urls, (url) => {
+      return startsWith(url, "file:");
+    }),
+    (url) => {
+      return fileURLToPath(url).slice(repositoryRoot.length);
+    },
+  );
 }
 
 function within(files: readonly string[], directory: string, except?: string) {
-  return files.filter((file) => {
+  return filter(files, (file) => {
     return (
-      file.startsWith(directory) &&
-      (except === undefined || !file.startsWith(except))
+      startsWith(file, directory) &&
+      (except === undefined || !startsWith(file, except))
     );
   });
 }
@@ -53,7 +60,7 @@ describe("lazy loading", () => {
       ...within(files, "src/project/", "src/project/config/"),
     ];
 
-    expect(checked.filter((file) => !allowed.test(file))).toEqual([]);
+    expect(filter(checked, (file) => !allowed.test(file))).toEqual([]);
   });
 
   test("loads no tool engine while locating the file resources", async () => {
@@ -63,7 +70,7 @@ describe("lazy loading", () => {
 
     const engines = /^src\/tools\/[^/]+\/(?:setup|adapters|plugins|conventions|rules)\/|(?:^|\/)node_modules\/(?:eslint|prettier|tsdown|vite|jscpd)\//u;
 
-    expect(files.filter((file) => engines.test(file))).toEqual([]);
+    expect(filter(files, (file) => engines.test(file))).toEqual([]);
   });
 
   test("loads neither structure lint nor the TypeScript compiler while resolving a project's structure", async () => {
@@ -79,7 +86,7 @@ describe("lazy loading", () => {
     );
 
     expect(
-      files.filter((file) => {
+      filter(files, (file) => {
         return /^src\/batiment\/typescript\/lint\/|(?:^|\/)node_modules\/typescript\//u.test(
           file,
         );
@@ -95,7 +102,7 @@ describe("lazy loading", () => {
     expect(files).toContain("src/tools/eslint/roles/operations/extension.ts");
 
     expect(
-      files.filter((file) => {
+      filter(files, (file) => {
         return /(?:^|\/)node_modules\/(?:[^/]+\/)?eslint[^/]*\//u.test(file);
       }),
     ).toEqual([]);
@@ -116,7 +123,7 @@ describe("lazy loading", () => {
     ];
 
     expect(
-      contributors.filter((file) => file.includes("/operations/")),
+      filter(contributors, (file) => includes(file, "/operations/")),
     ).toEqual([]);
   });
 
@@ -131,7 +138,7 @@ describe("lazy loading", () => {
 
       const foreign = within(files, "src/tools/", `src/tools/${tool}/`);
 
-      expect(foreign.filter((file) => !allowed.test(file))).toEqual([]);
+      expect(filter(foreign, (file) => !allowed.test(file))).toEqual([]);
     },
   );
 });

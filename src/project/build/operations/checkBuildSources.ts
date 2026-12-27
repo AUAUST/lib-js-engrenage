@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 
 import { array, boolean, looseObject, optional, string } from "valibot";
 
+import { some } from "@auaust/toolkit/array";
+
 import { isMissingError, resolveWithin } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
@@ -69,7 +71,7 @@ export async function checkBuildSources(
 
   const consumed = new Set(sources);
 
-  if (changed === undefined || changed.some((file) => consumed.has(file))) {
+  if (changed === undefined || some(changed, (file) => consumed.has(file))) {
     return {
       kind: "outdated",
       commit,

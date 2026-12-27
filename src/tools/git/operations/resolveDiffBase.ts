@@ -1,4 +1,5 @@
 import { cacheAsync } from "@auaust/toolkit/function";
+import { trim } from "@auaust/toolkit/string";
 
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
@@ -8,7 +9,7 @@ const hashEmptyTree = cacheAsync(async (root: Directory): Promise<string> => {
     input: "",
   });
 
-  return tree.trim();
+  return trim(tree);
 });
 
 /**

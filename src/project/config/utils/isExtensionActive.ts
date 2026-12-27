@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { readConfigPath } from "#project/config/utils/readConfigPath.ts";
 import type { ConfigResolver, Extension } from "#project/config/types";
 
@@ -16,7 +18,7 @@ export async function isExtensionActive(
   if ("language" in when) {
     const languages = await config.resolve("environments.languages");
 
-    return languages.includes(when.language);
+    return includes(languages, when.language);
   }
 
   if (

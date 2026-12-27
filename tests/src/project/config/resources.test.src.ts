@@ -2,6 +2,9 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, join, map } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
+
 import { stateDirectory } from "#project/config/constants";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -66,7 +69,7 @@ describe("file resources", () => {
 
     const resources = await config.resolve("resources");
 
-    expect(resources.list().map(({ name }) => name)).not.toContain("gated");
+    expect(map(resources.list(), ({ name }) => name)).not.toContain("gated");
 
     expect(resources.get("gated")).toBeUndefined();
 
@@ -117,7 +120,7 @@ describe("file resources", () => {
     expect(() => resources.list({ committed: false })).toThrow(failure);
 
     expect(
-      resources.list({ generated: true }).map(({ name }) => name),
+      map(resources.list({ generated: true }), ({ name }) => name),
     ).not.toContain("broken");
   });
 
@@ -151,7 +154,7 @@ describe("file resources", () => {
     });
 
     expect(
-      resources.list({ appendOnly: true }).map(({ name }) => name),
+      map(resources.list({ appendOnly: true }), ({ name }) => name),
     ).toEqual(["log"]);
   });
 
@@ -185,7 +188,7 @@ describe("file resources", () => {
             "needs.out": {
               committed: false,
               locate: () => {
-                return Promise.resolve({ file: "needs.out" });
+                return toPromise({ file: "needs.out" });
               },
             },
           },
@@ -253,17 +256,25 @@ describe("file resources", () => {
     const resources = await config.resolve("resources");
 
     expect(
-      resources
-        .list({ committed: false })
-        .filter(({ name }) => name === "scoped.out")
-        .map(({ location }) => location),
+      map(
+        filter(resources.list({ committed: false }), ({ name }) => {
+          return name === "scoped.out";
+        }),
+        ({ location }) => {
+          return location;
+        },
+      ),
     ).toEqual([{ file: "theme/scoped.out" }]);
 
     expect(
-      resources
-        .list()
-        .filter(({ name }) => name === "package.json")
-        .map(({ location }) => location),
+      map(
+        filter(resources.list(), ({ name }) => {
+          return name === "package.json";
+        }),
+        ({ location }) => {
+          return location;
+        },
+      ),
     ).toEqual([{ file: "package.json" }]);
 
     expect(resources.get("scoped.out")).toBeUndefined();
@@ -374,21 +385,24 @@ describe("state resources", () => {
     const { config } = createStateProject();
 
     expect(await fillBlocks(config, ".gitignore")).toBe(
-      [
-        "# @ignore project",
-        "",
-        "# Coverage",
-        "/coverage",
-        "",
-        "# Linked checkouts",
-        "/.config/engrenage/links.json",
-        "",
-        "# state-fixture",
-        `/${stateDirectory}/manifest.json`,
-        "",
-        "# @end",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "# @ignore project",
+          "",
+          "# Coverage",
+          "/coverage",
+          "",
+          "# Linked checkouts",
+          "/.config/engrenage/links.json",
+          "",
+          "# state-fixture",
+          `/${stateDirectory}/manifest.json`,
+          "",
+          "# @end",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 });

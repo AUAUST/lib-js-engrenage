@@ -1,3 +1,6 @@
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { getEnvironmentCoverage } from "#batiment/environments";
 import { filesIn } from "#foundation/filesystem";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
@@ -32,16 +35,16 @@ export async function listPlacementGlobs(
 
   const { environments } = await context.discover();
 
-  const globs = await Promise.all(
-    dirs.map(async (dir) => {
+  const globs = await awaitAll(
+    map(dirs, async (dir) => {
       const {
         environment,
         nested,
       } = getEnvironmentCoverage(environments.placements, dir);
 
-      const listed = await Promise.all([
+      const listed = await awaitAll([
         listEnvironmentFiles(config, environment, dir),
-        ...nested.map((placement) => {
+        ...map(nested, (placement) => {
           return listEnvironmentFiles(
             config,
             placement.environment,
@@ -50,9 +53,9 @@ export async function listPlacementGlobs(
         }),
       ]);
 
-      return listed.flat();
+      return flat(listed);
     }),
   );
 
-  return globs.flat();
+  return flat(globs);
 }

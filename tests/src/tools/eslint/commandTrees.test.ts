@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -40,15 +41,18 @@ async function createLinter() {
         filePath: project.resolve(filePath),
       });
 
-      return (result?.messages ?? [])
-        .map(({ ruleId }) => ruleId)
-        .filter((ruleId) => {
+      return filter(
+        map(result?.messages ?? [], ({ ruleId }) => {
+          return ruleId;
+        }),
+        (ruleId) => {
           return (
             ruleId === "batiment/domain-content" ||
             ruleId === "batiment/index-declarations" ||
             ruleId === "batiment/role-exports"
           );
-        });
+        },
+      );
     },
   };
 }

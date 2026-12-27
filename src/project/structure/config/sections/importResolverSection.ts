@@ -2,8 +2,10 @@ import { statSync } from "node:fs";
 import { posix } from "node:path";
 
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
-import { toDeduplicated } from "@auaust/toolkit/array";
+import { filter, flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
@@ -33,11 +35,11 @@ function listTargets(target: unknown): string[] {
   }
 
   if (isArray(target)) {
-    return target.flatMap(listTargets);
+    return flatMap(target, listTargets);
   }
 
   return isPlainObject(target)
-    ? entries(target).flatMap(([condition, candidate]) => {
+    ? flatMap(entries(target), ([condition, candidate]) => {
         return sourceConditions.has(condition) ? listTargets(candidate) : [];
       })
     : [];
@@ -49,13 +51,13 @@ function listDeclaredAliases(
   generated: ResolvedAliases,
 ): Alias[] {
   const known = new Set(
-    [...generated.global, ...generated.src].map(({ key }) => key),
+    map([...generated.global, ...generated.src], ({ key }) => key),
   );
 
-  return entries(imports ?? {}).flatMap(([key, target]): Alias[] => {
+  return flatMap(entries(imports ?? {}), ([key, target]): Alias[] => {
     return known.has(key)
       ? []
-      : toDeduplicated(listTargets(target)).map((candidate) => {
+      : map(toDeduplicated(listTargets(target)), (candidate) => {
           return {
             key,
             target: candidate,
@@ -75,12 +77,12 @@ function listExportedSubpaths(
 
   const subpaths = isString(exports) || isArray(exports)
     ? []
-    : entries(exports).filter(([key]) => key.startsWith("."));
+    : filter(entries(exports), ([key]) => startsWith(key, "."));
 
   return subpaths.length === 0
     ? { ".": true }
     : record(
-        subpaths.map(([key, target]) => {
+        map(subpaths, ([key, target]) => {
           return [key, target !== null] as const;
         }),
       );
@@ -105,7 +107,7 @@ export const importResolverSection = declareSection({
     _input,
     config: ConfigResolver,
   ): Promise<ReturnType<typeof createImportResolver>> {
-    const [scopes, rootPackageJson, languages] = await Promise.all([
+    const [scopes, rootPackageJson, languages] = await awaitAll([
       config.resolve("aliases.scopes"),
       config.resolve("packageJson"),
       readSelectedLanguages(config),
@@ -113,8 +115,8 @@ export const importResolverSection = declareSection({
 
     const { root } = config.context;
 
-    const imports = await Promise.all(
-      entries(scopes).map(async ([dir, aliases]) => {
+    const imports = await awaitAll(
+      map(entries(scopes), async ([dir, aliases]) => {
         const packageJson = dir === rootScope
           ? rootPackageJson
           : await readWorkspacePackageJson(config, dir);

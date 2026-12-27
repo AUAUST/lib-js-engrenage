@@ -1,4 +1,5 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { hasOwn } from "@auaust/toolkit/object";
 
 import { resolveWithin } from "#foundation/filesystem";
@@ -47,7 +48,7 @@ export async function syncWorkflowFiles(config: LoadedConfig) {
 
   const workflows = await renderWorkflowSet(config, name);
 
-  const syncs = workflows.map(({ file, content }) => {
+  const syncs = map(workflows, ({ file, content }) => {
     return {
       file,
       update() {
@@ -56,11 +57,11 @@ export async function syncWorkflowFiles(config: LoadedConfig) {
     };
   });
 
-  const exist = await Promise.all(
-    syncs.map(({ file }) => filesystem.exists(file)),
+  const exist = await awaitAll(
+    map(syncs, ({ file }) => filesystem.exists(file)),
   );
 
-  if (!exist.some(Boolean)) {
+  if (!some(exist, Boolean)) {
     return;
   }
 

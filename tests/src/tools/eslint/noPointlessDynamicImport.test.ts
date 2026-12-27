@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { createEslintConfig } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { entry } from "@auaust/engrenage/roles";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -47,11 +48,12 @@ async function createLinter() {
 
     expect(result?.fatalErrorCount).toBe(0);
 
-    return (result?.messages ?? [])
-      .filter(({ ruleId }) => {
+    return map(
+      filter(result?.messages ?? [], ({ ruleId }) => {
         return ruleId === "engrenage/no-pointless-dynamic-import";
-      })
-      .map(({ message }) => message);
+      }),
+      ({ message }) => message,
+    );
   };
 }
 

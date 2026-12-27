@@ -1,7 +1,8 @@
 import type { TsdownPlugin } from "tsdown";
 
-import { isString, iterable } from "@auaust/toolkit";
-import { filter, isNonEmptyArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray, isString, iterable } from "@auaust/toolkit";
+import { filter, from } from "@auaust/toolkit/array";
+import { trimEnd } from "@auaust/toolkit/string";
 
 const declarationChunk = /\.d\.[cm]?ts$/;
 
@@ -17,7 +18,7 @@ export function createEmptyNamespacesPlugins(name: string): TsdownPlugin[] {
         order: "pre",
         handler(code, { fileName }) {
           if (declarationChunk.test(fileName)) {
-            const names = Array.from(code.matchAll(emptyNamespace), (match) => {
+            const names = from(code.matchAll(emptyNamespace), (match) => {
               return match[1];
             });
 
@@ -46,7 +47,7 @@ export function createEmptyNamespacesPlugins(name: string): TsdownPlugin[] {
           });
 
           return {
-            code: `${code.trimEnd()}\n${iterable.join(declarations, "\n")}\n`,
+            code: `${trimEnd(code)}\n${iterable.join(declarations, "\n")}\n`,
             map: null,
           };
         },

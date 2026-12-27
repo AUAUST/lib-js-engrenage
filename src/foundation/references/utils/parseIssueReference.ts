@@ -1,3 +1,6 @@
+import { toNumber } from "@auaust/toolkit/number";
+import { raw } from "@auaust/toolkit/string";
+
 import {
   issueUrlSource,
   numberSource,
@@ -10,7 +13,7 @@ const fullPattern = new RegExp(
   `^(?:${issueUrlSource}/?|${qualifiedIssueSource})$`,
 );
 
-const stemPattern = new RegExp(String.raw`^(?:([^.]+)\.)?(${numberSource})$`);
+const stemPattern = new RegExp(raw`^(?:([^.]+)\.)?(${numberSource})$`);
 
 const markedStemPattern = /^#(?:(\d+)|\{([^{}]+)\})$/;
 
@@ -27,7 +30,7 @@ export function parseIssueReference(text: string): IssueReference | undefined {
 
     return {
       repository: urlRepository ?? repository,
-      number: Number(urlNumber ?? number),
+      number: toNumber(urlNumber ?? number),
     };
   }
 
@@ -44,6 +47,6 @@ export function parseIssueReference(text: string): IssueReference | undefined {
 
   return {
     repository,
-    number: Number(number),
+    number: toNumber(number),
   };
 }

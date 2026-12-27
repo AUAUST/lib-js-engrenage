@@ -1,7 +1,6 @@
-import { composer } from "@auaust/toolkit";
-import { toArray } from "@auaust/toolkit/array";
+import { composer, freeze, toArray } from "@auaust/toolkit";
+import { awaitAll } from "@auaust/toolkit/async";
 import { concat, unique } from "@auaust/toolkit/iterable";
-import { freeze } from "@auaust/toolkit/object";
 
 import { createFilesystem } from "#foundation/filesystem";
 import { declareSection } from "#foundation/options";
@@ -46,7 +45,7 @@ export const gitSection = declareSection({
           ignored: () => listIgnoredGlobs(repositoryRoot, root),
           excludeFiles: () => listExcludeFiles(repositoryRoot),
           ignoreFiles: async () => {
-            const [rootFile, nested] = await Promise.all([
+            const [rootFile, nested] = await awaitAll([
               locateGitignore(),
               listNestedIgnoreFiles(repositoryRoot, root),
             ]);

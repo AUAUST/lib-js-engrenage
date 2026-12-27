@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry, type Role } from "@auaust/engrenage/roles";
+import { map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -21,7 +23,7 @@ async function createLinter(config = "", roles: readonly Role[] = []) {
       filePath,
       (ruleId) => {
         return (
-          ruleId.startsWith("batiment/import-") ||
+          startsWith(ruleId, "batiment/import-") ||
           ruleId === "batiment/type-only-roles" ||
           ruleId === "@typescript-eslint/no-import-type-side-effects"
         );
@@ -29,7 +31,7 @@ async function createLinter(config = "", roles: readonly Role[] = []) {
       source,
     );
 
-    return messages.map(({ ruleId }) => ruleId);
+    return map(messages, ({ ruleId }) => ruleId);
   };
 }
 

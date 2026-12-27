@@ -1,3 +1,5 @@
+import { split, startsWith } from "@auaust/toolkit/string";
+
 import { handoverType } from "#tools/git/constants";
 import { findMainBranch } from "#tools/git/operations/findMainBranch.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
@@ -35,7 +37,7 @@ export async function listUncompletedHandovers(
 
   const handovers: HandoverCommit[] = [];
 
-  for (const record of output.split("\0")) {
+  for (const record of split(output, "\0")) {
     if (record === "") {
       continue;
     }
@@ -45,11 +47,11 @@ export async function listUncompletedHandovers(
       parentList = "",
       abbreviated = "",
       subject = "",
-    ] = record.split("\x1f");
+    ] = split(record, "\x1f");
 
-    const parents = parentList.split(" ");
+    const parents = split(parentList, " ");
 
-    const handover = subject.startsWith(`${handoverType}: `);
+    const handover = startsWith(subject, `${handoverType}: `);
 
     if (completed.has(hash) || (!handover && parents.length === 1)) {
       for (const parent of parents) {

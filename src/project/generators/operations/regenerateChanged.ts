@@ -1,4 +1,6 @@
 import { iterable } from "@auaust/toolkit";
+import { filter, includes, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { createGlobMatcher } from "#foundation/filesystem";
 import { listGenerators } from "#project/generators/operations/listGenerators.ts";
@@ -13,13 +15,13 @@ async function isStale(
   { inputs, outputs }: ResolvedGenerator,
   touched: Files,
 ): Promise<boolean> {
-  if (touched.some(createGlobMatcher(inputs))) {
+  if (some(touched, createGlobMatcher(inputs))) {
     return true;
   }
 
   const { filesystem } = config.context;
 
-  const matched = await Promise.all(
+  const matched = await awaitAll(
     iterable.map(outputs, async (output) => {
       const files = await filesystem.glob(output);
 
@@ -27,7 +29,7 @@ async function isStale(
     }),
   );
 
-  return matched.includes(false);
+  return includes(matched, false);
 }
 
 // @debt a generator reruns only when the change set touches its inputs, so an output an earlier run left from other inputs stays stale while the tree holds no change to them; freshness keyed on its inputs' contents would not depend on the change set
@@ -44,7 +46,7 @@ export async function regenerateChanged(
 
   const touched = [...files, ...removed];
 
-  const stale = await Promise.all(
+  const stale = await awaitAll(
     iterable.map(generators, (generator) => {
       return isStale(config, generator, touched);
     }),
@@ -52,6 +54,6 @@ export async function regenerateChanged(
 
   return runGenerators(
     config.context.root,
-    generators.filter((_generator, index) => stale[index]),
+    filter(generators, (_generator, index) => stale[index]),
   );
 }

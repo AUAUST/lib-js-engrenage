@@ -10,6 +10,8 @@ import {
   type Symbol as TypeScriptSymbol,
 } from "typescript";
 
+import { every } from "@auaust/toolkit/array";
+
 const mutableCollections = new Set([
   "Array",
   "Map",
@@ -33,7 +35,7 @@ function isTypeOnlySchemaMember(
   return (
     name === "~types" ||
     (name === "types" &&
-      standardSchemaMembers.every((member) => {
+      every(standardSchemaMembers, (member) => {
         return type.getProperty(member) !== undefined;
       }))
   );
@@ -55,7 +57,7 @@ export function isDeeplyReadonly(
   seen.add(type);
 
   if (type.isUnionOrIntersection()) {
-    return type.types.every((member) => {
+    return every(type.types, (member) => {
       return isDeeplyReadonly(member, checker, seen);
     });
   }
@@ -87,20 +89,20 @@ export function isDeeplyReadonly(
     name === "ReadonlyMap" ||
     name === "ReadonlySet"
   ) {
-    return checker
-      .getTypeArguments(type as TypeReference)
-      .every((element) => isDeeplyReadonly(element, checker, seen));
+    return every(checker.getTypeArguments(type as TypeReference), (element) => {
+      return isDeeplyReadonly(element, checker, seen);
+    });
   }
 
   return (
-    checker.getPropertiesOfType(type).every((property) => {
+    every(checker.getPropertiesOfType(type), (property) => {
       return (
         isTypeOnlySchemaMember(property, type) ||
         (isPropertyReadonlyInType(type, property.escapedName, checker) &&
           isDeeplyReadonly(checker.getTypeOfSymbol(property), checker, seen))
       );
     }) &&
-    checker.getIndexInfosOfType(type).every((info) => {
+    every(checker.getIndexInfosOfType(type), (info) => {
       return info.isReadonly && isDeeplyReadonly(info.type, checker, seen);
     })
   );

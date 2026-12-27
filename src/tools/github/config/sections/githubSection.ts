@@ -1,5 +1,5 @@
-import { once } from "@auaust/toolkit/function";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, once } from "@auaust/toolkit";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { declareSection } from "#foundation/options";
 import { githubSchema } from "#tools/github/config/schemas/githubSchema.ts";
@@ -14,7 +14,7 @@ export const githubSection = declareSection({
     config: ConfigResolver,
     reading,
   ): Promise<ResolvedGithub> {
-    const [traits, { hasDependency }] = await Promise.all([
+    const [traits, { hasDependency }] = await awaitAll([
       config.resolve("traits"),
       config.resolve("dependencies"),
     ]);

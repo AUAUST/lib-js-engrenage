@@ -1,5 +1,7 @@
 import { posix } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
@@ -60,8 +62,8 @@ export async function discoverNamespaceMetafiles({
   const namespaces: DiscoveredNamespace[] = [];
   const diagnostics: StructureDiagnostic[] = [];
 
-  for (const result of await Promise.all(
-    files.map((file) => readNamespace(filesystem, file, contract)),
+  for (const result of await awaitAll(
+    map(files, (file) => readNamespace(filesystem, file, contract)),
   )) {
     if ("code" in result) {
       diagnostics.push(result);

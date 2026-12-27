@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+
 import {
   collectStructureNodes,
   flattenStructure,
@@ -39,9 +41,11 @@ async function resolveSource({
   }
 
   return {
-    blocking: src.diagnostics.filter(({ blocking }) => blocking === true),
+    blocking: filter(src.diagnostics, ({ blocking }) => blocking === true),
     nodes: new Map(
-      collectStructureNodes(src.root).map((node) => [node.path, node]),
+      map(collectStructureNodes(src.root), (node) => {
+        return [node.path, node] as const;
+      }),
     ),
   };
 }

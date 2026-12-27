@@ -1,3 +1,5 @@
+import { find } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
@@ -20,12 +22,12 @@ export async function resolveEnvironmentTsconfig(
 ): Promise<ResolvedEnvironmentTsconfig> {
   // @debt "tests.dist" is no registration, so it is special-cased here and in testsSection, toDefaultTsconfigFile, listTsconfigTargets, syncTsconfigFiles, toTsconfigEnvironment, createTsconfigListWarnings and the extends, include, paths and skipLibCheck producers; a single lookup from tsconfig key to its environment would remove the branches
   if (key === "tests.dist") {
-    const [tests, registrations] = await Promise.all([
+    const [tests, registrations] = await awaitAll([
       config.resolve("tests.options"),
       config.resolve("environments"),
     ]);
 
-    const registration = registrations.find(({ name }) => name === "tests");
+    const registration = find(registrations, ({ name }) => name === "tests");
 
     return createEnvironmentTsconfig(
       config,

@@ -1,7 +1,7 @@
 import { join, posix } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { every, isNonEmptyArray } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
 
 import { project as pluginPrefix } from "#constants";
@@ -79,7 +79,7 @@ async function resolveSharedEntriesRuntime(
 ): Promise<Runtime | undefined> {
   const [first, ...others] = await listEntriesRuntimes(config);
 
-  return others.every(({ runtime }) => {
+  return every(others, ({ runtime }) => {
     return isDeepStrictEqual(runtime, first?.runtime);
   })
     ? first?.runtime

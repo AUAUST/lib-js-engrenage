@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { declareSection } from "#foundation/options";
 import {
   listLanguageFiles,
@@ -15,18 +18,18 @@ export const workspacesSection = declareSection({
   ): Promise<readonly ResolvedWorkspaceGroup[]> {
     const { root, filesystem } = config.context;
 
-    const [options, context, selected] = await Promise.all([
+    const [options, context, selected] = await awaitAll([
       config.resolve("workspaces.options"),
       config.resolve("structure.context"),
       readSelectedLanguages(config),
     ]);
 
-    const modules = selected.filter((language) => language.modules === true);
+    const modules = filter(selected, (language) => language.modules === true);
 
     const [
       { expected },
       names,
-    ] = await Promise.all([context.discover(), readScopeNames(config)]);
+    ] = await awaitAll([context.discover(), readScopeNames(config)]);
 
     return resolveWorkspaces({
       root,

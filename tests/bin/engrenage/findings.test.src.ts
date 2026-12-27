@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
@@ -80,9 +83,9 @@ const findings = [
   "currentOption",
 ];
 
-const once = findings.map(() => 1);
+const once = map(findings, () => 1);
 
-const none = findings.map(() => 0);
+const none = map(findings, () => 0);
 
 function createProject(source = config) {
   const project = hostMetalbrain(
@@ -99,13 +102,18 @@ function createProject(source = config) {
 }
 
 function countFindings(output: string): readonly number[] {
-  return findings.map((finding) => output.split(finding).length - 1);
+  return map(findings, (finding) => split(output, finding).length - 1);
 }
 
 async function runCounting(...args: string[]) {
   const { messages } = await runDefinition(engrenage, ...args);
 
-  return countFindings(messages.map(({ text }) => text).join("\n"));
+  return countFindings(
+    join(
+      map(messages, ({ text }) => text),
+      "\n",
+    ),
+  );
 }
 
 function runHook(root: string) {

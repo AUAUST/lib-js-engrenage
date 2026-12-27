@@ -1,7 +1,16 @@
 import { posix } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  flatMap,
+  includes,
+  join,
+  map,
+  some,
+} from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   listForeignPlacements,
@@ -14,7 +23,7 @@ import type { DeclaredStructure } from "#batiment/structure/types";
 import type { Directories, Directory } from "#types";
 
 function isWithin(path: Directory, directory: Directory): boolean {
-  return path === directory || path.startsWith(`${directory}/`);
+  return path === directory || startsWith(path, `${directory}/`);
 }
 
 export function listDirectoriesRootDiagnostics({
@@ -39,25 +48,26 @@ export function listDirectoriesRootDiagnostics({
     files: freeze([]),
   } as const;
 
-  const names = directories.map((directory) => {
+  const names = map(directories, (directory) => {
     return posix.relative(scope, directory);
   });
 
-  const unknownLayers = (declaration?.layers ?? []).filter((layer) => {
-    return layer !== fallbackLayer && !names.includes(layer);
+  const unknownLayers = filter(declaration?.layers ?? [], (layer) => {
+    return layer !== fallbackLayer && !includes(names, layer);
   });
 
-  const nested = directories.flatMap((outer) => {
+  const nested = flatMap(directories, (outer) => {
     const foreign = listForeignPlacements(placements, outer);
 
-    return directories
-      .filter((inner) => {
+    return map(
+      filter(directories, (inner) => {
         return (
-          inner.startsWith(`${outer}/`) &&
-          !foreign.some(({ dir }) => isWithin(inner, dir))
+          startsWith(inner, `${outer}/`) &&
+          !some(foreign, ({ dir }) => isWithin(inner, dir))
         );
-      })
-      .map((inner) => [outer, inner] as const);
+      }),
+      (inner) => [outer, inner] as const,
+    );
   });
 
   return freeze(
@@ -66,7 +76,7 @@ export function listDirectoriesRootDiagnostics({
         freeze({
           ...located,
           code: "directories-root-children" as const,
-          message: `${namespace} spans the directories ${names.join(", ")}, so its root holds directories and takes no children; set children in each directory's ${namespaceMetadataFile}`,
+          message: `${namespace} spans the directories ${join(names, ", ")}, so its root holds directories and takes no children; set children in each directory's ${namespaceMetadataFile}`,
           config: configOf("children"),
         }),
       ],
@@ -74,7 +84,7 @@ export function listDirectoriesRootDiagnostics({
         freeze({
           ...located,
           code: "directories-root-roles" as const,
-          message: `${namespace} spans the directories ${names.join(", ")}, so its root enables no roles, ignoring ${declaration.roles.enable.join(", ")}; enable them in each directory's ${namespaceMetadataFile}`,
+          message: `${namespace} spans the directories ${join(names, ", ")}, so its root enables no roles, ignoring ${join(declaration.roles.enable, ", ")}; enable them in each directory's ${namespaceMetadataFile}`,
           config: configOf("roles"),
         }),
       ],
@@ -82,11 +92,11 @@ export function listDirectoriesRootDiagnostics({
         freeze({
           ...located,
           code: "unknown-directory-layer" as const,
-          message: `${namespace} orders its directories ${names.join(", ")} with root layers naming ${unknownLayers.join(", ")}, none of them; name only its directories, or ${fallbackLayer} for the rest`,
+          message: `${namespace} orders its directories ${join(names, ", ")} with root layers naming ${join(unknownLayers, ", ")}, none of them; name only its directories, or ${fallbackLayer} for the rest`,
           config: configOf("layers"),
         }),
       ],
-      nested.map(([outer, inner]) => {
+      map(nested, ([outer, inner]) => {
         return freeze({
           ...located,
           code: "nested-namespace-directory" as const,

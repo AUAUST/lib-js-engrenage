@@ -1,3 +1,5 @@
+import { filter, some } from "@auaust/toolkit/array";
+
 import type { GateEntry } from "#workflows/gate/types";
 
 /**
@@ -7,8 +9,8 @@ export function mergeWarnings(
   earlier: readonly GateEntry[],
   current: readonly GateEntry[],
 ): readonly GateEntry[] {
-  const kept = earlier.filter((warning) => {
-    return !current.some(({ step, output }) => {
+  const kept = filter(earlier, (warning) => {
+    return !some(current, ({ step, output }) => {
       return step === warning.step && output === warning.output;
     });
   });

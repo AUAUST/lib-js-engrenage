@@ -1,3 +1,5 @@
+import { map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { inspectLink } from "#tools/pnpm/operations/inspectLink.ts";
@@ -33,13 +35,13 @@ export async function restoreLinks(
 ): Promise<{ restored: string[]; missing: string[] }> {
   const links = await readLinks(root);
 
-  const inspected = await Promise.all(
-    entries(links).map(async ([short, link]) => {
+  const inspected = await awaitAll(
+    map(entries(links), async ([short, link]) => {
       return [short, link, await inspectLink(root, link)] as const;
     }),
   );
 
-  const refreshed = inspected.map(([short, link, inspection]) => {
+  const refreshed = map(inspected, ([short, link, inspection]) => {
     return [
       short,
       { ...link, installed: readRestoredTarget(link, inspection) },
@@ -47,7 +49,7 @@ export async function restoreLinks(
   });
 
   if (
-    refreshed.some(([short, { installed }]) => {
+    some(refreshed, ([short, { installed }]) => {
       return installed !== links[short]?.installed;
     })
   ) {

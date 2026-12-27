@@ -1,3 +1,5 @@
+import { trim } from "@auaust/toolkit/string";
+
 import { changesetsCli } from "#constants";
 import { accessByVisibility } from "#project/package/constants";
 import { configFile } from "#tools/changesets/constants";
@@ -20,7 +22,7 @@ async function readBaseBranch(root: Directory): Promise<string> {
   if ((await readHead(root)) === undefined) {
     const branch = await runGit(root, ["symbolic-ref", "--short", "HEAD"]);
 
-    return branch.trim();
+    return trim(branch);
   }
 
   return (await findMainBranch(root)) ?? defaultBranch;

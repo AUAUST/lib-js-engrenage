@@ -1,4 +1,4 @@
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, join } from "@auaust/toolkit/array";
 
 import type { ResolvedRoleExports } from "#batiment/typescript/types";
 
@@ -14,5 +14,5 @@ export function printRoleExports({
     types !== undefined && [`types \`${types}\``],
   );
 
-  return styles.length === 0 ? undefined : styles.join(", ");
+  return styles.length === 0 ? undefined : join(styles, ", ");
 }

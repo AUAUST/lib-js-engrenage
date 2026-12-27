@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
@@ -101,7 +103,7 @@ describe("runSyncCheck", () => {
 
     const structure = await config.resolve("structure");
 
-    expect(structure.src?.diagnostics.map(({ code }) => code)).toContain(
+    expect(map(structure.src?.diagnostics, ({ code }) => code)).toContain(
       "unclassified",
     );
 

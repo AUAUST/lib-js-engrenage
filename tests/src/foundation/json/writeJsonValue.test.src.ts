@@ -1,6 +1,8 @@
 import { parse } from "jsonc-parser";
 import { describe, expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+
 import { writeJsonValue } from "#foundation/json/utils/writeJsonValue.ts";
 
 describe("writeJsonValue", () => {
@@ -47,7 +49,7 @@ test.each([0, 1, 2])(
       hooks: {
         PreToolUse: [
           {
-            hooks: members.filter((_member, position) => position !== index),
+            hooks: filter(members, (_member, position) => position !== index),
           },
         ],
       },
@@ -97,7 +99,8 @@ test.each([0, 1, 2])(
     }
 
     expect(parse(output)).toEqual({
-      nested: [{ first: true }, { middle: true }, { last: true }].filter(
+      nested: filter(
+        [{ first: true }, { middle: true }, { last: true }],
         (_member, position) => position !== index,
       ),
       custom: true,

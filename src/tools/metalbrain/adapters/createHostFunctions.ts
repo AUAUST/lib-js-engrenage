@@ -1,4 +1,5 @@
 import { difference, filterMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import type { HookGuards } from "@auaust/metalbrain/claude";
 import type { HostFunctions } from "@auaust/metalbrain/config";
 
@@ -76,7 +77,7 @@ export function createHostFunctions(
 
       const config = await load();
 
-      const [active, ownFeatures] = await Promise.all([
+      const [active, ownFeatures] = await awaitAll([
         listActiveExtensions(config),
         loadOwnFeatures(config),
       ]);

@@ -1,6 +1,7 @@
-import { iterable } from "@auaust/toolkit";
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray, iterable } from "@auaust/toolkit";
+import { filter, find, join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { split, trim, trimEnd } from "@auaust/toolkit/string";
 
 import { identifierPattern } from "#tools/typescript/constants";
 import { listDefineDeclarations } from "#tools/typescript/operations/listDefineDeclarations.ts";
@@ -12,14 +13,14 @@ function renderDescription(description: string | undefined): string {
     return "";
   }
 
-  const lines = description.trim().split("\n");
+  const lines = split(trim(description), "\n");
 
   if (lines.length === 1) {
-    return `/** ${lines.join("")} */\n`;
+    return `/** ${join(lines, "")} */\n`;
   }
 
   const body = iterable.map(lines, (line) => {
-    return ` * ${line}`.trimEnd();
+    return trimEnd(` * ${line}`);
   });
 
   return `/**\n${iterable.join(body, "\n")}\n */\n`;
@@ -57,7 +58,7 @@ export const fillDefineBlock: DirectiveFill = async ({
 
   const declarations = await listDefineDeclarations(config);
 
-  const scope = declarations.find((declaration) => {
+  const scope = find(declarations, (declaration) => {
     return declaration.file === file;
   });
 
@@ -69,7 +70,7 @@ export const fillDefineBlock: DirectiveFill = async ({
 
   const { values } = await scope.config.resolve("define");
 
-  const declared = entries(values).filter(([name]) => {
+  const declared = filter(entries(values), ([name]) => {
     return identifierPattern.test(name);
   });
 

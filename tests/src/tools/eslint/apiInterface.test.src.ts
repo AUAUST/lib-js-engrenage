@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { entrypoint } from "#project/roles";
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -24,7 +26,7 @@ async function createLinter() {
       source,
     );
 
-    return messages.map(({ messageId }) => messageId);
+    return map(messages, ({ messageId }) => messageId);
   };
 }
 

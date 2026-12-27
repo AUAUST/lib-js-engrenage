@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { raw } from "@auaust/toolkit/string";
+
 import { parseShell } from "#foundation/shell/operations/parseShell.ts";
 
 function readHeredoc(source: string) {
@@ -68,7 +71,7 @@ describe("parseShell", () => {
       `for n in 1 "2 3"; do for r in a; do gh "$n" \${r}x$n; done; done`,
     );
 
-    expect(commands.map(({ words }) => words)).toEqual([
+    expect(map(commands, ({ words }) => words)).toEqual([
       [
         { kind: "literal", text: "gh" },
         { kind: "literal", text: "1" },
@@ -106,7 +109,7 @@ describe("parseShell", () => {
   test("reads brace expansions and tildes as expansions, ANSI-C quotes as their text", () => {
     expect(
       parseShell(
-        String.raw`gh {770,731} {1..3} a{"x",y} \{a,b} "{a,b}" {} ~/x a~ $'a\n\'b\x41\u00e9\cA\q'`,
+        raw`gh {770,731} {1..3} a{"x",y} \{a,b} "{a,b}" {} ~/x a~ $'a\n\'b\x41\u00e9\cA\q'`,
       )[0]?.words,
     ).toEqual([
       { kind: "literal", text: "gh" },

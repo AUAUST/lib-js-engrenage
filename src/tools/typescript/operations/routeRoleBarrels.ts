@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import { filterMap } from "@auaust/toolkit/array";
+import { filter, filterMap, map, some } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { planOwnerBarrels } from "#tools/typescript/operations/planOwnerBarrels.ts";
@@ -43,7 +43,7 @@ export async function routeRoleBarrels(
     isModule,
   );
 
-  const planned = new Set(ownerBarrels.map(({ file }) => file));
+  const planned = new Set(map(ownerBarrels, ({ file }) => file));
 
   const barrelled = filterMap(collectRoleNodes(owner), (node) => {
     const contract = node.role === undefined
@@ -69,10 +69,10 @@ export async function routeRoleBarrels(
   });
 
   return {
-    modules: modules.filter(({ file }) => {
-      return !barrelled.some(({ node }) => isBelow(node.path, file));
+    modules: filter(modules, ({ file }) => {
+      return !some(barrelled, ({ node }) => isBelow(node.path, file));
     }),
-    reexports: barrelled.map(({ barrel, contract }) => {
+    reexports: map(barrelled, ({ barrel, contract }) => {
       return {
         file: barrel,
         typeOnly: contract.typeOnly,

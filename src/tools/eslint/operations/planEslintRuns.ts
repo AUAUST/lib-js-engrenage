@@ -1,3 +1,8 @@
+import { filter, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { getOrSet } from "@auaust/toolkit/maplike";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
+
 import {
   createGlobMatcher,
   isWithin,
@@ -31,8 +36,8 @@ function splitOperands(args: readonly string[]): {
   while (index < end) {
     const arg = args[index] ?? "";
 
-    if (arg.startsWith("-")) {
-      const takesValue = eslintValueOptions.some((option) => option === arg);
+    if (startsWith(arg, "-")) {
+      const takesValue = some(eslintValueOptions, (option) => option === arg);
 
       options.push(...args.slice(index, takesValue ? index + 2 : index + 1));
 
@@ -60,7 +65,7 @@ async function expandOperands(
     if (await filesystem.isDirectory(path)) {
       const listed = await filesystem.list(path, { skip: ignored });
 
-      return listed.filter((file) => !isIgnored(file));
+      return filter(listed, (file) => !isIgnored(file));
     }
 
     if (await filesystem.exists(path)) {
@@ -69,11 +74,11 @@ async function expandOperands(
 
     const matched = await filesystem.glob(path, { exclude: ignored });
 
-    const directories = await Promise.all(
-      matched.map((match) => filesystem.isDirectory(match)),
+    const directories = await awaitAll(
+      map(matched, (match) => filesystem.isDirectory(match)),
     );
 
-    return matched.filter((_, index) => !directories[index]);
+    return filter(matched, (_, index) => !directories[index]);
   }
 
   const files = new Set<File>();
@@ -106,11 +111,9 @@ function groupByTsconfig(
   for (const file of files) {
     const tsconfig = findTsconfig(file);
 
-    const group = groups.get(tsconfig) ?? [];
+    const group = getOrSet(groups, tsconfig, () => []);
 
     group.push(file);
-
-    groups.set(tsconfig, group);
   }
 
   const outside = groups.get(undefined);
@@ -156,12 +159,17 @@ export async function planEslintRuns(
   // @debt `<directory>/**` misses the directory's dot entries under glob matching, so each tree's directory is skipped whole as well
   const ignored = [
     ...trees,
-    ...trees
-      .filter((glob) => glob.endsWith(treeSuffix))
-      .map((glob) => glob.slice(0, -treeSuffix.length)),
+    ...map(
+      filter(trees, (glob) => {
+        return endsWith(glob, treeSuffix);
+      }),
+      (glob) => {
+        return glob.slice(0, -treeSuffix.length);
+      },
+    ),
   ];
 
-  const [{ files, unmatched }, findTsconfig] = await Promise.all([
+  const [{ files, unmatched }, findTsconfig] = await awaitAll([
     expandOperands(config, operands.length === 0 ? ["."] : operands, ignored),
     createEnvironmentTsconfigFinder(config),
   ]);
@@ -176,7 +184,7 @@ export async function planEslintRuns(
     return [[...args]];
   }
 
-  return groups.map((group) => {
+  return map(groups, (group) => {
     return [...options, "--", ...group];
   });
 }

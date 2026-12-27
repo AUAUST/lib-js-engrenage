@@ -7,6 +7,8 @@ import {
 } from "typescript";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
+import { filter, find, map } from "@auaust/toolkit/array";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -229,7 +231,7 @@ describe("runtime tsconfig fields", () => {
 
     const targets = await listTsconfigTargets(config);
 
-    const source = targets.find(({ key }) => key === "src");
+    const source = find(targets, ({ key }) => key === "src");
 
     if (source === undefined) {
       throw new Error("No src tsconfig target");
@@ -240,7 +242,7 @@ describe("runtime tsconfig fields", () => {
     await produceTsconfigTypes(config, source);
 
     expect(
-      config.context.findings().filter(({ message }) => {
+      filter(config.context.findings(), ({ message }) => {
         return (
           message ===
           `${config.context.root}: environments.src.tsconfig.lib excludes Absent, absent from its defaults`
@@ -315,7 +317,7 @@ describe("runtime tsconfig fields", () => {
 
     const parsed = parseSourceTsconfig(project.root);
 
-    expect(parsed?.errors.map(({ code }) => code)).not.toContain(5053);
+    expect(map(parsed?.errors, ({ code }) => code)).not.toContain(5053);
   });
 
   test("replaces a lib inherited from the base tsconfig", async () => {

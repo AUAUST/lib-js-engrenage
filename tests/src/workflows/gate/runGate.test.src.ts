@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { map } from "@auaust/toolkit/array";
+import { find, flatMap, last, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -40,18 +40,21 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
     ]);
 
     expect(
-      timings.groups.find(({ name }) => name === "checks")?.steps,
+      find(timings.groups, ({ name }) => name === "checks")?.steps,
     ).toContainEqual({ name: "typecheck", duration: expect.any(Number) });
 
-    expect(map(timings.groups.at(-1)?.steps ?? [], ({ name }) => name)).toEqual(
-      ["staging", "identity", "verification", "stamp"],
-    );
+    expect(map(last(timings.groups)?.steps ?? [], ({ name }) => name)).toEqual([
+      "staging",
+      "identity",
+      "verification",
+      "stamp",
+    ]);
 
     expect(
       performance.getEntriesByName("gate:checks:typecheck"),
     ).not.toHaveLength(0);
 
-    expect(performance.getEntriesByName("gate").at(-1)?.duration).toBeCloseTo(
+    expect(last(performance.getEntriesByName("gate"))?.duration).toBeCloseTo(
       timings.duration,
       0,
     );
@@ -78,7 +81,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
       mode: "staged",
     });
 
-    expect(failures.map(({ step }) => step)).toEqual(["typecheck"]);
+    expect(map(failures, ({ step }) => step)).toEqual(["typecheck"]);
 
     expect(failures[0]?.output).toContain("src/index.ts(1,14): error TS2322");
   });
@@ -118,10 +121,10 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
       mode: "staged",
     });
 
-    expect(failures.map(({ step }) => step)).toContain("batiment map --check");
+    expect(map(failures, ({ step }) => step)).toContain("batiment map --check");
 
     expect(
-      failures.find(({ step }) => step === "batiment map --check")?.output,
+      find(failures, ({ step }) => step === "batiment map --check")?.output,
     ).toContain("src/a.ts -> src/b.ts -> src/a.ts");
   });
 
@@ -137,7 +140,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
     });
 
     expect(
-      failures.find(({ step }) => step === "batiment map --check")?.output,
+      find(failures, ({ step }) => step === "batiment map --check")?.output,
     ).toBe("tests/nowhere  unclassified (unknown root key)");
   });
 
@@ -155,7 +158,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
     });
 
     expect(
-      failures.find(({ step }) => {
+      find(failures, ({ step }) => {
         return step === "sync --check";
       })?.output,
     ).toContain("outdated: src/tsconfig.json");
@@ -215,7 +218,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
       mode: "all",
     });
 
-    expect(failures.map(({ step }) => step)).toEqual(["prettier"]);
+    expect(map(failures, ({ step }) => step)).toEqual(["prettier"]);
 
     expect(project.read("src/index.ts")).toBe(
       "export const value: number = 2\n",
@@ -291,7 +294,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
     expect(failures).toEqual([]);
 
     expect(
-      timings.groups.flatMap(({ steps }) => steps.map(({ name }) => name)),
+      flatMap(timings.groups, ({ steps }) => map(steps, ({ name }) => name)),
     ).not.toContain("typecheck");
 
     await expect(
@@ -332,7 +335,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
       mode: "worktree",
     });
 
-    expect(failures.map(({ step }) => step)).toEqual(["typecheck", "exit 3"]);
+    expect(map(failures, ({ step }) => step)).toEqual(["typecheck", "exit 3"]);
   });
 
   test("passes a failing file inside an agent worktree under the ignore defaults", async () => {

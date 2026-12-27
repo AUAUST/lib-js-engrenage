@@ -1,8 +1,9 @@
 import { pipe, record, regex, string } from "valibot";
 
 import { declare } from "@auaust/nexus/options";
+import { raw } from "@auaust/toolkit/string";
 
-const segment = String.raw`(?:[^/.][^/]*|\.[^/.][^/]*|\.\.[^/]+)`;
+const segment = raw`(?:[^/.][^/]*|\.[^/.][^/]*|\.\.[^/]+)`;
 
 const relativePathSchema = pipe(
   string(),

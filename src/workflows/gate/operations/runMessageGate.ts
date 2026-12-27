@@ -1,5 +1,7 @@
 import { writeFile } from "node:fs/promises";
 
+import { join, map, some } from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 import type { ResolvedAgents } from "@auaust/metalbrain/runtimes";
 
 import { readTextFile } from "#foundation/filesystem";
@@ -36,15 +38,15 @@ const typePattern = /^([a-z]+): \S/u;
 const generatedSubjectPattern = /^(?:Merge |Revert "|(?:fixup|squash|amend)! )/u;
 
 const unknownContext: ReferenceContext = {
-  repository: () => Promise.resolve(undefined),
-  registry: () => Promise.resolve(new Map()),
+  repository: () => toPromise(undefined),
+  registry: () => toPromise(new Map()),
 };
 
 // @debt recognizes only the trailer and line Claude Code writes; another harness's attribution counts as body text, refused whatever `agents.attribution` says
 const attributionPatterns = [/^co-authored-by:/iu, /\bgenerated with\b/iu];
 
 function isAttribution(line: string) {
-  return attributionPatterns.some((pattern) => pattern.test(line));
+  return some(attributionPatterns, (pattern) => pattern.test(line));
 }
 
 function listSubjectFailures(subject: string): string[] {
@@ -55,7 +57,7 @@ function listSubjectFailures(subject: string): string[] {
   }
 
   return [
-    `Start the commit subject with \`<type>: \`, the type one of ${commitTypes.join(", ")}.`,
+    `Start the commit subject with \`<type>: \`, the type one of ${join(commitTypes, ", ")}.`,
   ];
 }
 
@@ -134,7 +136,7 @@ async function listDisclosures(
     (await findDisclosure(
       config,
       "The commit message",
-      [subject, ...body].join("\n"),
+      join([subject, ...body], "\n"),
     ))
   );
 
@@ -154,7 +156,7 @@ async function listWarnings(
 
     return lines.length === 0
       ? []
-      : [{ step: relatedStep, output: lines.join("\n") }];
+      : [{ step: relatedStep, output: join(lines, "\n") }];
   } catch (error) {
     return [
       {
@@ -202,7 +204,7 @@ export async function runMessageGate(
 
   return {
     failures: [
-      ...listFailures(commit, options).map((output): GateEntry => {
+      ...map(listFailures(commit, options), (output): GateEntry => {
         return { step, output };
       }),
       ...(await listDisclosures(commit, config)),

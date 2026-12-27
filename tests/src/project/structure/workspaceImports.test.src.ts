@@ -11,6 +11,10 @@ import {
 } from "typescript";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { trim } from "@auaust/toolkit/string";
+
 import { checkScopes } from "#batiment/structure";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -187,19 +191,21 @@ describe("workspace imports by package name", () => {
     const project = await createLinkedProject({ [rootName]: "workspace:*" });
 
     function resolveModule(specifier: string) {
-      return execFileSync(
-        process.execPath,
-        [
-          "--input-type=module",
-          "--eval",
-          `console.log(import.meta.resolve(${JSON.stringify(specifier)}))`,
-        ],
-        {
-          cwd: project.resolve("extensions/home/src"),
-          encoding: "utf-8",
-          stdio: "pipe",
-        },
-      ).trim();
+      return trim(
+        execFileSync(
+          process.execPath,
+          [
+            "--input-type=module",
+            "--eval",
+            `console.log(import.meta.resolve(${JSON.stringify(specifier)}))`,
+          ],
+          {
+            cwd: project.resolve("extensions/home/src"),
+            encoding: "utf-8",
+            stdio: "pipe",
+          },
+        ),
+      );
     }
 
     expect(resolveModule(`${rootName}/ui`)).toBe(
@@ -288,7 +294,7 @@ describe("root environments per runtime in one src namespace", () => {
 
     const synced = await loadConfig(project.root);
 
-    const [resolveImport, grants, entities] = await Promise.all([
+    const [resolveImport, grants, entities] = await awaitAll([
       synced.resolve("importResolver"),
       synced.resolve("importGrants"),
       synced.resolve("entities"),
@@ -331,7 +337,7 @@ describe("root environments per runtime in one src namespace", () => {
     const { src } = await (await loadConfig(project.root)).resolve("structure");
 
     expect(
-      src?.diagnostics.filter(({ code }) => code === "shared-specifier"),
+      filter(src?.diagnostics, ({ code }) => code === "shared-specifier"),
     ).toMatchObject([
       {
         blocking: true,

@@ -1,6 +1,7 @@
 import { matchesGlob } from "node:path";
 
-import { flatMap, map } from "@auaust/toolkit/array";
+import { flat, flatMap, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import type { CommentLister, SourceComment } from "@auaust/metalbrain/debt";
 
 import { findFileExtension } from "#batiment/languages";
@@ -16,7 +17,7 @@ async function collectSyntaxes(
 ): Promise<ReadonlyMap<string, CommentSyntax>> {
   const scopes = await listScopeConfigs(config);
 
-  const contributions = await Promise.all(
+  const contributions = await awaitAll(
     map(scopes, (scope) => {
       return scope.context.registry.contributions("languages.comments", scope);
     }),
@@ -24,7 +25,7 @@ async function collectSyntaxes(
 
   const syntaxes = new Map<string, CommentSyntax>();
 
-  for (const { entry } of contributions.flat()) {
+  for (const { entry } of flat(contributions)) {
     if (!syntaxes.has(entry.name)) {
       syntaxes.set(entry.name, entry);
     }
@@ -36,10 +37,10 @@ async function collectSyntaxes(
 async function createSyntaxFinder(
   config: LoadedConfig,
 ): Promise<(file: File) => CommentSyntax | undefined> {
-  const [selected, syntaxes] = await Promise.all([
-    readSelectedLanguages(config),
-    collectSyntaxes(config),
-  ]);
+  const [
+    selected,
+    syntaxes,
+  ] = await awaitAll([readSelectedLanguages(config), collectSyntaxes(config)]);
 
   const languages = [...selected, ...config.context.languages.languages];
 
@@ -67,7 +68,7 @@ async function listUncheckedGlobs(config: LoadedConfig): Promise<Globs> {
   const [
     resources,
     files,
-  ] = await Promise.all([config.resolve("resources"), config.resolve("files")]);
+  ] = await awaitAll([config.resolve("resources"), config.resolve("files")]);
 
   return [
     ...flatMap(resources.list({ committed: false }), ({ location }) => {
@@ -92,19 +93,19 @@ export function createProjectCommentLister(
   return async () => {
     const { root, filesystem } = config.context;
 
-    const [files, findSyntax, unchecked] = await Promise.all([
+    const [files, findSyntax, unchecked] = await awaitAll([
       listUnignoredFiles(root),
       createSyntaxFinder(config),
       listUncheckedGlobs(config),
     ]);
 
-    const comments = await Promise.all(
+    const comments = await awaitAll(
       map(files, async (file): Promise<SourceComment[]> => {
         const syntax = findSyntax(file);
 
         if (
           syntax === undefined ||
-          unchecked.some((glob) => matchesGlob(file, glob))
+          some(unchecked, (glob) => matchesGlob(file, glob))
         ) {
           return [];
         }
@@ -121,6 +122,6 @@ export function createProjectCommentLister(
       }),
     );
 
-    return comments.flat();
+    return flat(comments);
   };
 }

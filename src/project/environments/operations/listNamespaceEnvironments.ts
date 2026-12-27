@@ -1,3 +1,4 @@
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, freeze } from "@auaust/toolkit/object";
 
 import { getEnvironmentCoverage } from "#batiment/environments";
@@ -19,7 +20,7 @@ export async function listNamespaceEnvironments(
   const [
     { environments },
     namespaces,
-  ] = await Promise.all([context.discover(), readScopeNamespaces(config)]);
+  ] = await awaitAll([context.discover(), readScopeNamespaces(config)]);
 
   const names = new Set<string>();
 

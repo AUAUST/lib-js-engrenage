@@ -1,6 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
+import { endsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { readEnvironmentLanguages } from "#project/environments";
@@ -74,7 +76,7 @@ function createThemeWorkspace({ root, preset }: ThemeWorkspaceOptions) {
 }
 
 function listNames(entries: readonly { readonly name: string }[]) {
-  return entries.map(({ name }) => name);
+  return map(entries, ({ name }) => name);
 }
 
 async function discover(config: LoadedConfig) {
@@ -86,7 +88,7 @@ async function discover(config: LoadedConfig) {
 async function listRegistered(config: LoadedConfig) {
   const { environments } = await discover(config);
 
-  return environments.registered.map(({ scope, registration, preset }) => {
+  return map(environments.registered, ({ scope, registration, preset }) => {
     return [scope, registration.name, preset.name];
   });
 }
@@ -106,7 +108,7 @@ describe("shopify-theme preset", () => {
     const { namespaces } = await discover(config);
 
     expect(
-      themeNamespaces.map((name) => {
+      map(themeNamespaces, (name) => {
         return [name, namespaces.theme?.[name]?.kind.name];
       }),
     ).toEqual([
@@ -132,7 +134,7 @@ describe("shopify-theme preset", () => {
 
     const files = await config.resolve("files");
 
-    expect(files.private.filter((glob) => glob.endsWith(".liquid"))).toEqual(
+    expect(filter(files.private, (glob) => endsWith(glob, ".liquid"))).toEqual(
       [],
     );
   });

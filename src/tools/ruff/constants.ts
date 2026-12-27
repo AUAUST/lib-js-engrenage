@@ -1,8 +1,7 @@
 import { array, custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
 
 import { pythonLanguage } from "#project/languages/constants";
 import type { TomlTable } from "#foundation/toml";

@@ -3,6 +3,7 @@ import {
   renderDenseEntry,
   type Reporter,
 } from "@auaust/extendo/reports";
+import { join, map as toolkitMap } from "@auaust/toolkit/array";
 import { map } from "@auaust/toolkit/iterable";
 
 import {
@@ -32,7 +33,7 @@ export async function runSyncCheck(config: LoadedConfig): Promise<GateResult> {
   if (blocking.length > 0) {
     return {
       ok: false,
-      output: blocking.map(renderStructureDiagnostic).join("\n"),
+      output: join(toolkitMap(blocking, renderStructureDiagnostic), "\n"),
     };
   }
 
@@ -48,10 +49,10 @@ export async function runSyncCheck(config: LoadedConfig): Promise<GateResult> {
 
   return {
     ok: outdated.length === 0 && failures.length === 0,
-    output: [
-      ...map(outdated, formatSyncResult),
-      ...map(failures, formatSyncFailure),
-    ].join("\n"),
-    ...(problems.length > 0 && { warnings: problems.join("\n") }),
+    output: join(
+      [...map(outdated, formatSyncResult), ...map(failures, formatSyncFailure)],
+      "\n",
+    ),
+    ...(problems.length > 0 && { warnings: join(problems, "\n") }),
   };
 }

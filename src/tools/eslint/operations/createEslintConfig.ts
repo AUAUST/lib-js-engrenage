@@ -6,6 +6,7 @@ import unusedImports from "eslint-plugin-unused-imports";
 import { defineConfig } from "eslint/config";
 
 import { filter, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, record, values } from "@auaust/toolkit/object";
 import type { Maybe, MaybeArray } from "@auaust/toolkit/types";
 
@@ -57,12 +58,12 @@ export async function createEslintConfig(
   const [
     { scopes },
     scopeConfigs,
-  ] = await Promise.all([config.resolve("scopes"), listScopeConfigs(config)]);
+  ] = await awaitAll([config.resolve("scopes"), listScopeConfigs(config)]);
 
   const loaders = {
     ...roleRuleLoaders,
     ...record(
-      entries(roleRuleOptions).map(([role, roleLoaders]) => {
+      map(entries(roleRuleOptions), ([role, roleLoaders]) => {
         return [
           role,
           { ...getOwn(roleRuleLoaders, role), ...roleLoaders },
@@ -71,8 +72,8 @@ export async function createEslintConfig(
     ),
   };
 
-  const scopeRules = await Promise.all(
-    scopeConfigs.map((scoped) => {
+  const scopeRules = await awaitAll(
+    map(scopeConfigs, (scoped) => {
       const { scopeDir } = scoped.context;
 
       return createScopeRules({
@@ -93,10 +94,10 @@ export async function createEslintConfig(
   const configs: MaybeArray<Config>[] = [];
 
   if (ignore) {
-    const [ignored, git] = await Promise.all([
-      listLintIgnoredGlobs(config),
-      config.resolve("git"),
-    ]);
+    const [
+      ignored,
+      git,
+    ] = await awaitAll([listLintIgnoredGlobs(config), config.resolve("git")]);
 
     configs.push(
       createIgnoreRules({

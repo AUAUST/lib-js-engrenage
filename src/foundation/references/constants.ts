@@ -1,6 +1,8 @@
-export const numberSource = String.raw`[1-9]\d*`;
+import { raw } from "@auaust/toolkit/string";
 
-export const repositorySource = String.raw`[A-Za-z\d](?:[A-Za-z\d_-]*[A-Za-z\d])?/[\w.-]+`;
+export const numberSource = raw`[1-9]\d*`;
+
+export const repositorySource = raw`[A-Za-z\d](?:[A-Za-z\d_-]*[A-Za-z\d])?/[\w.-]+`;
 
 /**
  * Matches `<owner>/<repo>#<n>`, capturing the repository and the number.
@@ -10,7 +12,7 @@ export const qualifiedIssueSource = `(${repositorySource})#(${numberSource})`;
 /**
  * Matches an issue's GitHub URL, capturing the repository and the number.
  */
-export const issueUrlSource = String.raw`https?://(?:www\.)?github\.com/(${repositorySource})/(?:issues|pull)/(${numberSource})`;
+export const issueUrlSource = raw`https?://(?:www\.)?github\.com/(${repositorySource})/(?:issues|pull)/(${numberSource})`;
 
 /**
  * Matches a keyword relating a commit to an issue, in lowercase: GitHub's closing

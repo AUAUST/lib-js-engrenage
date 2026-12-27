@@ -26,8 +26,17 @@ import {
   type TypeAliasDeclaration,
 } from "typescript";
 
-import { assemble, isNonEmptyArray } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isNonEmptyArray } from "@auaust/toolkit";
+import {
+  assemble,
+  filter,
+  find,
+  flatMap,
+  last,
+  map,
+  some,
+} from "@auaust/toolkit/array";
+import { getOrSet } from "@auaust/toolkit/maplike";
 
 import { isJsdocComment, parseJsdoc } from "#foundation/jsdoc";
 import { declareSection } from "#foundation/options";
@@ -68,7 +77,7 @@ interface Locals {
 function hasModifier(statement: Statement, modifier: SyntaxKind): boolean {
   return (
     canHaveModifiers(statement) &&
-    (getModifiers(statement)?.some(({ kind }) => kind === modifier) ?? false)
+    (some(getModifiers(statement), ({ kind }) => kind === modifier) ?? false)
   );
 }
 
@@ -108,12 +117,12 @@ function bindingNames(name: BindingName): string[] {
   }
 
   if (isArrayBindingPattern(name)) {
-    return name.elements.flatMap((element) => {
+    return flatMap(name.elements, (element) => {
       return isOmittedExpression(element) ? [] : bindingNames(element.name);
     });
   }
 
-  return name.elements.flatMap((element) => bindingNames(element.name));
+  return flatMap(name.elements, (element) => bindingNames(element.name));
 }
 
 function readBlock(
@@ -122,9 +131,14 @@ function readBlock(
   statement: Statement,
   tags: readonly TagDeclaration[],
 ): DocumentedBlock[] {
-  const comment = (getLeadingCommentRanges(text, statement.pos) ?? [])
-    .filter(({ pos, end }) => isJsdocComment(text.slice(pos, end)))
-    .at(-1);
+  const comment = last(
+    filter(
+      getLeadingCommentRanges(text, statement.pos) ?? [],
+      ({ pos, end }) => {
+        return isJsdocComment(text.slice(pos, end));
+      },
+    ),
+  );
 
   if (comment === undefined) {
     return [];
@@ -187,7 +201,7 @@ function listLocals(statements: readonly Statement[]): Locals {
     const name = statement.name?.text;
 
     const overloaded = isFunctionDeclaration(statement) && name !== undefined
-      ? byName.get(name)?.find(({ kind }) => kind === "function")
+      ? find(byName.get(name), ({ kind }) => kind === "function")
       : undefined;
 
     if (overloaded === undefined) {
@@ -206,7 +220,7 @@ function listLocals(statements: readonly Statement[]): Locals {
 
 function signaturesOf({ kind, statements }: Local): Statement[] {
   return kind === "function" && statements.length > 1
-    ? statements.filter((statement) => {
+    ? filter(statements, (statement) => {
         return isFunctionDeclaration(statement) && statement.body === undefined;
       })
     : statements;
@@ -227,10 +241,10 @@ function listExports(
       return [];
     }
 
-    return exportClause.elements.flatMap(({ name, propertyName = name }) => {
+    return flatMap(exportClause.elements, ({ name, propertyName = name }) => {
       const found = locals.byName.get(propertyName.text) ?? [];
 
-      return found.map((local): [string, Local] => [name.text, local]);
+      return map(found, (local): [string, Local] => [name.text, local]);
     });
   }
 
@@ -247,7 +261,7 @@ function listExports(
 
     // @debt `SourceDeclaration.kind` has no member for a default-exported expression, so it is reported as `const`
     return isNonEmptyArray(found)
-      ? found.map((local): [string, Local] => ["default", local])
+      ? map(found, (local): [string, Local] => ["default", local])
       : [
           [
             "default",
@@ -266,10 +280,10 @@ function listExports(
 
   const isDefault = hasModifier(statement, SyntaxKind.DefaultKeyword);
 
-  return (locals.byStatement.get(statement) ?? []).flatMap((local) => {
+  return flatMap(locals.byStatement.get(statement) ?? [], (local) => {
     return isDefault
       ? [["default", local] as [string, Local]]
-      : local.names.map((name): [string, Local] => [name, local]);
+      : map(local.names, (name): [string, Local] => [name, local]);
   });
 }
 
@@ -282,9 +296,9 @@ function readDeclarations(
 
   const locals = listLocals(source.statements);
 
-  return source.statements.flatMap((statement) => {
-    return listExports(statement, locals).map(([name, local]) => {
-      const blocks = signaturesOf(local).flatMap((signature) => {
+  return flatMap(source.statements, (statement) => {
+    return map(listExports(statement, locals), ([name, local]) => {
+      const blocks = flatMap(signaturesOf(local), (signature) => {
         return readBlock(file, text, signature, tags);
       });
 
@@ -292,7 +306,7 @@ function readDeclarations(
         name,
         kind: local.kind,
         tags: blocks[0]?.exported ?? [],
-        signatures: blocks.map(({ signature }) => signature),
+        signatures: map(blocks, ({ signature }) => signature),
       };
     });
   });
@@ -319,9 +333,7 @@ export const declarationsSection = declareSection({
     }
 
     function of(file: File): Promise<readonly SourceDeclaration[]> {
-      const declarations = cache.get(file) ?? read(file);
-
-      cache.set(file, declarations);
+      const declarations = getOrSet(cache, file, () => read(file));
 
       return declarations;
     }

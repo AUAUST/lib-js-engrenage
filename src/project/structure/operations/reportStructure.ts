@@ -1,3 +1,5 @@
+import { awaitAll } from "@auaust/toolkit/async";
+
 import {
   assembleStructureReport,
   type StructureReport,
@@ -12,7 +14,7 @@ export async function reportStructure(
 ): Promise<StructureReport> {
   const context = await config.resolve("structure.context");
 
-  const [structure, tree, packages] = await Promise.all([
+  const [structure, tree, packages] = await awaitAll([
     context.walkAll(),
     config.resolve("scopes"),
     readScopePackages(config),
@@ -23,7 +25,7 @@ export async function reportStructure(
     tree,
     packages,
     async readImports() {
-      const [sources, resolveImport] = await Promise.all([
+      const [sources, resolveImport] = await awaitAll([
         listModuleSources(config),
         config.resolve("importResolver"),
       ]);

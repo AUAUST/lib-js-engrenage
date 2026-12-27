@@ -1,5 +1,6 @@
 import { matchesGlob } from "node:path";
 
+import { find, some } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import {
@@ -12,7 +13,7 @@ import type { NamedFileRole } from "#batiment/structure/types";
 import type { Globs } from "#types";
 
 function matchesAny(name: string, globs: Globs) {
-  return globs.some((glob) => matchesGlob(name, glob));
+  return some(globs, (glob) => matchesGlob(name, glob));
 }
 
 export function matchFileRole(
@@ -27,7 +28,7 @@ export function matchFileRole(
     roles: ResolvedRoles | undefined;
   },
 ): string | undefined {
-  const nested = named.find(({ globs }) => matchesAny(name, globs));
+  const nested = find(named, ({ globs }) => matchesAny(name, globs));
 
   if (nested !== undefined) {
     return nested.name;
@@ -45,7 +46,7 @@ export function matchFileRole(
     return indexRoleName;
   }
 
-  return entries(roles.roles).find(([, contract]) => {
+  return find(entries(roles.roles), ([, contract]) => {
     return matchesAny(name, listStaticFileGlobs(contract.file));
   })?.[0];
 }

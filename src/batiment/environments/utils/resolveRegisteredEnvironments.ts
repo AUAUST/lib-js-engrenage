@@ -1,8 +1,7 @@
 import { posix } from "node:path";
 
-import { isString } from "@auaust/toolkit";
-import { map } from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isString } from "@auaust/toolkit";
+import { filter, map } from "@auaust/toolkit/array";
 
 import { rootScope } from "#batiment/scopes/constants";
 import type { EnvironmentPreset } from "#batiment/environments/ports";
@@ -26,10 +25,14 @@ export function resolveRegisteredEnvironments<
   registrations: readonly Registration[],
   scope: Directory,
 ): readonly RegisteredEnvironment<Preset, Registration>[] {
-  const byName = new Map(presets.map((preset) => [preset.name, preset]));
+  const byName = new Map(
+    map(presets, (preset) => {
+      return [preset.name, preset] as const;
+    }),
+  );
 
   return freeze(
-    registrations.map((registration) => {
+    map(registrations, (registration) => {
       const preset = byName.get(registration.preset);
 
       if (preset === undefined) {
@@ -48,9 +51,14 @@ export function resolveRegisteredEnvironments<
           }),
         ),
         dirs: freeze(
-          registration.dirs
-            .filter((directory) => directory !== rootScope)
-            .map((directory) => posix.join(scope, directory)),
+          map(
+            filter(registration.dirs, (directory) => {
+              return directory !== rootScope;
+            }),
+            (directory) => {
+              return posix.join(scope, directory);
+            },
+          ),
         ),
         files: freeze(
           map(registration.files, (glob) => posix.join(scope, glob)),

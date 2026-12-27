@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { endsWith } from "@auaust/toolkit/string";
+
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 
 const typeImport = "engrenage/consistent-type-imports";
@@ -38,7 +40,7 @@ describe("scope rules", () => {
       "theme/src/api/thing.ts": "export const thing = 1;\n",
     });
 
-    const sorted = (ruleId: string) => ruleId.endsWith("/sort-imports");
+    const sorted = (ruleId: string) => endsWith(ruleId, "/sort-imports");
 
     expect(
       await lint(

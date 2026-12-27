@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/string";
+
 import { runGit } from "#tests/helpers/runGit.ts";
 import type { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 
@@ -14,7 +16,7 @@ export function commitProject(
   function commit(message: string): void {
     git("add", "-A");
 
-    if (git("ls-files", "--stage").includes("160000 ")) {
+    if (includes(git("ls-files", "--stage"), "160000 ")) {
       throw new Error("The test repository staged an embedded repository.");
     }
 

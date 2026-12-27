@@ -1,4 +1,12 @@
-import { assemble } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  flat,
+  flatMap,
+  join,
+  map,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { createGlobMatcher } from "#foundation/filesystem";
 import { createPackageJson } from "#project/package";
@@ -17,15 +25,17 @@ async function readVersions(
 ): Promise<ReadonlyMap<PackageName, string | undefined>> {
   const { root, filesystem } = config.context;
 
-  const [packageJson, groups] = await Promise.all([
+  const [packageJson, groups] = await awaitAll([
     config.resolve("packageJson"),
     config.resolve("workspaces"),
   ]);
 
-  const workspaces = await Promise.all(
-    groups
-      .flatMap(({ workspaces }) => workspaces)
-      .map(async ({ name, packageJson: path }) => {
+  const workspaces = await awaitAll(
+    map(
+      flatMap(groups, ({ workspaces }) => {
+        return workspaces;
+      }),
+      async ({ name, packageJson: path }) => {
         const content = await filesystem.read(path);
 
         return [
@@ -36,7 +46,8 @@ async function readVersions(
             content,
           }).optional.version,
         ] as const;
-      }),
+      },
+    ),
   );
 
   return new Map(
@@ -61,10 +72,11 @@ export async function checkChangesets(
 
   const isChangeset = createGlobMatcher([changesetGlob]);
 
-  const files: Files = (
-    changes?.files.filter((file) => isChangeset(file)) ??
-    (await filesystem.glob(changesetGlob))
-  ).filter((file) => file !== readmeFile);
+  const files: Files = filter(
+    filter(changes?.files, (file) => isChangeset(file)) ??
+      (await filesystem.glob(changesetGlob)),
+    (file) => file !== readmeFile,
+  );
 
   if (files.length === 0) {
     return { ok: true, output: "" };
@@ -72,18 +84,18 @@ export async function checkChangesets(
 
   const versions = await readVersions(config);
 
-  const reports = await Promise.all(
-    files.map(async (file) => {
+  const reports = await awaitAll(
+    map(files, async (file) => {
       const problems = checkChangeset(
         (await filesystem.read(file)) ?? "",
         versions,
       );
 
-      return problems.map((problem) => `${file}: ${problem}`);
+      return map(problems, (problem) => `${file}: ${problem}`);
     }),
   );
 
-  const output = reports.flat();
+  const output = flat(reports);
 
-  return { ok: output.length === 0, output: output.join("\n") };
+  return { ok: output.length === 0, output: join(output, "\n") };
 }

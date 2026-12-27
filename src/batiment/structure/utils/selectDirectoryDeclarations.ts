@@ -1,6 +1,8 @@
 import { posix } from "node:path";
 
+import { flatMap, map, some } from "@auaust/toolkit/array";
 import { entries, freeze, getOwn, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 import type { OptionPath } from "@auaust/nexus/options";
 
 import type {
@@ -12,7 +14,7 @@ import type { Directories, Directory } from "#types";
 const namespaceRoot = ".";
 
 function isWithin(path: string, name: string): boolean {
-  return path === name || path.startsWith(`${name}/`);
+  return path === name || startsWith(path, `${name}/`);
 }
 
 // @debt a config key naming a qualified directory itself, and `qualified` set in a metafile other than a spanning namespace's directory, are dropped without a diagnostic
@@ -42,8 +44,8 @@ export function selectDirectoryDeclarations({
   readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
 }[] {
   const qualified = new Map(
-    directories.flatMap((directory) => {
-      const isQualified = metadata.some((located) => {
+    flatMap(directories, (directory) => {
+      const isQualified = some(metadata, (located) => {
         return (
           located.directory === directory &&
           located.path === namespaceRoot &&
@@ -59,20 +61,20 @@ export function selectDirectoryDeclarations({
 
   const names = [...qualified.values()];
 
-  return directories.map((directory) => {
+  return map(directories, (directory) => {
     const name = qualified.get(directory);
 
     function select<Node>(
       nodes: Readonly<Record<string, Node>>,
     ): (readonly [string, string, Node])[] {
-      return entries(nodes).flatMap(([path, node]) => {
+      return flatMap(entries(nodes), ([path, node]) => {
         if (name !== undefined) {
-          return path.startsWith(`${name}/`)
+          return startsWith(path, `${name}/`)
             ? [[path, path.slice(name.length + 1), node] as const]
             : [];
         }
 
-        return names.some((each) => isWithin(path, each))
+        return some(names, (each) => isWithin(path, each))
           ? []
           : [[path, path, node] as const];
       });
@@ -86,14 +88,14 @@ export function selectDirectoryDeclarations({
       qualifiedName: name,
       declared: freeze({
         namespaces: freeze(
-          record(namespaces.map(([, key, node]) => [key, node])),
+          record(map(namespaces, ([, key, node]) => [key, node])),
         ),
-        domains: freeze(record(domains.map(([, key, node]) => [key, node]))),
+        domains: freeze(record(map(domains, ([, key, node]) => [key, node]))),
       }),
       optionPaths: freeze({
         ...optionPaths,
         ...record(
-          [...namespaces, ...domains].flatMap(([path, key]) => {
+          flatMap([...namespaces, ...domains], ([path, key]) => {
             const option = getOwn(optionPaths, path);
 
             return option === undefined ? [] : [[key, option] as const];

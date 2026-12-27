@@ -1,4 +1,5 @@
-import { map } from "@auaust/toolkit/array";
+import { every, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import {
   isWithin,
@@ -14,7 +15,7 @@ export async function locateWorkflowFiles(
   const [
     { workflows },
     git,
-  ] = await Promise.all([config.resolve("github"), config.resolve("git")]);
+  ] = await awaitAll([config.resolve("github"), config.resolve("git")]);
 
   if (workflows === false) {
     return;
@@ -26,7 +27,7 @@ export async function locateWorkflowFiles(
     return resolveWithin(git.root, `${workflowsDirectory}/${file}`);
   });
 
-  if (!files.every((file) => isWithin(root, file))) {
+  if (!every(files, (file) => isWithin(root, file))) {
     return;
   }
 

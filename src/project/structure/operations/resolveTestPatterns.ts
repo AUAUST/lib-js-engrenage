@@ -1,3 +1,6 @@
+import { flatMap } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listNamespaces } from "#batiment/scopes";
 import {
   composeVariantPatterns,
@@ -13,14 +16,14 @@ import type { Globs } from "#types";
 export async function resolveTestPatterns(
   config: ConfigResolver,
 ): Promise<Readonly<Partial<Record<string, Globs>>>> {
-  const [option, tree, extension] = await Promise.all([
+  const [option, tree, extension] = await awaitAll([
     config.resolve("tests.options"),
     config.resolve("scopes"),
     readTestsExtension(config),
   ]);
 
   // @debt every kind's variants take their location from the tests environment's options, so a variant kind placed outside `tests.options.location` matches no file
-  const variants = listNamespaces(tree).flatMap(({ kind }) => {
+  const variants = flatMap(listNamespaces(tree), ({ kind }) => {
     return kind.variants ?? [];
   });
 

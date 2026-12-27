@@ -1,3 +1,5 @@
+import { startsWith } from "@auaust/toolkit/string";
+
 import { isWithin } from "#foundation/filesystem";
 import type { Plugin } from "#tools/vite";
 import type { Directory, PackageName } from "#types";
@@ -23,7 +25,7 @@ export function createOutDirGuard(
   },
 ): Plugin {
   function isSelfReference(source: string): boolean {
-    return source === packageName || source.startsWith(`${packageName}/`);
+    return source === packageName || startsWith(source, `${packageName}/`);
   }
 
   return {

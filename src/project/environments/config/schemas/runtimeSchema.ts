@@ -1,4 +1,5 @@
 import { declare, declareObject } from "@auaust/nexus/options";
+import { toNumber } from "@auaust/toolkit/number";
 
 import { engrenage } from "#constants";
 import { nodeMajorSchema } from "#project/baseline/constants";
@@ -23,7 +24,7 @@ export const runtimeSchema = declareObject(
             );
           }
 
-          return Number(major);
+          return toNumber(major);
         },
       },
     }),

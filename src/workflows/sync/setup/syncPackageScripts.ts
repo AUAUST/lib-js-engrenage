@@ -1,6 +1,6 @@
 import { resolveListOption } from "@auaust/nexus/options";
-import { isPlainObject } from "@auaust/toolkit";
-import { includes, toArray } from "@auaust/toolkit/array";
+import { isPlainObject, toArray } from "@auaust/toolkit";
+import { filter, includes, map, some } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
@@ -34,7 +34,7 @@ function refuseReservedNames(
   { scripts }: ScriptCatalogue,
 ): void {
   for (const name of names) {
-    const listed = scripts.filter(({ script }) => script === name);
+    const listed = filter(scripts, ({ script }) => script === name);
 
     for (const { promise, origin } of listed.length > 0
       ? listed
@@ -58,7 +58,7 @@ function isStale(
 ): boolean {
   return (
     value === commands.get(name) ||
-    runners.some((runner) => value === `${runner} ${name}`)
+    some(runners, (runner) => value === `${runner} ${name}`)
   );
 }
 
@@ -97,7 +97,7 @@ export async function syncPackageScripts(config: LoadedConfig) {
   const names = resolveListOption(
     option,
     () => {
-      return toArray(new Set(catalogue.scripts.map(({ script }) => script)));
+      return toArray(new Set(map(catalogue.scripts, ({ script }) => script)));
     },
     await createListWarnings(config, "packageScripts", ["packageScripts"]),
   );
@@ -113,8 +113,11 @@ export async function syncPackageScripts(config: LoadedConfig) {
   const excluded = listExcludedItems(option);
 
   const managed = new Map(
-    names.map((name) => {
-      return [name, commands.get(name) ?? appendedScript(name).command];
+    map(names, (name) => {
+      return [
+        name,
+        commands.get(name) ?? appendedScript(name).command,
+      ] as const;
     }),
   );
 

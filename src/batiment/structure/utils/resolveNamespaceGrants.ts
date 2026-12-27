@@ -1,3 +1,4 @@
+import { filter, flatMap, includes, map, some } from "@auaust/toolkit/array";
 import { freeze, keys, record } from "@auaust/toolkit/object";
 
 import {
@@ -17,29 +18,41 @@ export function resolveNamespaceGrants(
 > {
   // @debt only the root scope's namespaces hold the package entries, since the `internal-aliases` category names the root's aliases; each scope's own entries wait on per-scope aliases
   const entries = freeze(
-    namespaces
-      .filter(({ scope, kind }) => {
+    map(
+      filter(namespaces, ({ scope, kind }) => {
         return scope === rootScope && kind.entries === true;
-      })
-      .map(({ id }) => id),
+      }),
+      ({ id }) => id,
+    ),
   );
 
-  const relations = namespaces.map((importer) => {
-    const targets = namespaces
-      .filter((target) => target.id !== importer.id)
-      .map((target) => {
+  const relations = map(namespaces, (importer) => {
+    const targets = map(
+      filter(namespaces, (target) => {
+        return target.id !== importer.id;
+      }),
+      (target) => {
         return [target, resolveNamespaceGrant(importer, target)] as const;
-      });
+      },
+    );
 
-    const forbidden = targets
-      .filter(([, grant]) => grant === undefined)
-      .map(([target]) => getNamespaceCategory(target.id, entries));
+    const forbidden = map(
+      filter(targets, ([, grant]) => {
+        return grant === undefined;
+      }),
+      ([target]) => {
+        return getNamespaceCategory(target.id, entries);
+      },
+    );
 
-    const surface = targets
-      .filter(([, grant]) => grant?.relation === "surface")
-      .map(([target]) => target.id);
+    const surface = map(
+      filter(targets, ([, grant]) => {
+        return grant?.relation === "surface";
+      }),
+      ([target]) => target.id,
+    );
 
-    const directories = targets.flatMap(([target, grant]) => {
+    const directories = flatMap(targets, ([target, grant]) => {
       return grant?.dirs === undefined
         ? []
         : [[target.id, grant.dirs] as const];
@@ -53,47 +66,65 @@ export function resolveNamespaceGrants(
     ] as const;
   });
 
-  const consumers = relations
-    .filter(([, , surface]) => surface.some((id) => entries.includes(id)))
-    .map(([name]) => name);
+  const consumers = map(
+    filter(relations, ([, , surface]) => {
+      return some(surface, (id) => includes(entries, id));
+    }),
+    ([name]) => name,
+  );
 
   const reaches = freeze({
     "public-entries": freeze(["internal-aliases", ...consumers]),
     "internal-aliases": freeze(["public-entries"]),
   } as const satisfies Record<string, readonly ImportCategory[]>);
 
-  const variants = namespaces.flatMap(({ kind }) => {
+  const variants = flatMap(namespaces, ({ kind }) => {
     return kind.variants ?? [];
   });
 
   return freeze({
     namespaces: freeze(
-      record(relations.map(([name, forbidden]) => [name, forbidden] as const)),
+      record(map(relations, ([name, forbidden]) => [name, forbidden] as const)),
     ),
     surface: freeze(
       record(
-        relations
-          .filter(([, , surface]) => surface.length > 0)
-          .map(([name, , surface]) => [name, surface] as const),
+        map(
+          filter(relations, ([, , surface]) => {
+            return surface.length > 0;
+          }),
+          ([name, , surface]) => {
+            return [name, surface] as const;
+          },
+        ),
       ),
     ),
     directories: freeze(
       record(
-        relations
-          .filter(([, , , directories]) => keys(directories).length > 0)
-          .map(([name, , , directories]) => [name, directories] as const),
+        map(
+          filter(relations, ([, , , directories]) => {
+            return keys(directories).length > 0;
+          }),
+          ([name, , , directories]) => {
+            return [name, directories] as const;
+          },
+        ),
       ),
     ),
     elements: freeze(
-      namespaces
-        .filter(({ kind }) => kind.structure === "domains")
-        .map(({ id }) => id),
+      map(
+        filter(namespaces, ({ kind }) => {
+          return kind.structure === "domains";
+        }),
+        ({ id }) => {
+          return id;
+        },
+      ),
     ),
     entries,
     variants: published
       ? freeze(
           record(
-            variants.map(({ name, through }) => {
+            map(variants, ({ name, through }) => {
               return [name, reaches[through]] as const;
             }),
           ),

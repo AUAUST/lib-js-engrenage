@@ -2,6 +2,8 @@ import { basename, extname } from "node:path";
 
 import type { Rule } from "eslint";
 
+import { filter } from "@auaust/toolkit/array";
+
 import { fillRolePlaceholders } from "#batiment/roles";
 import { indexRoleName } from "#batiment/roles/constants";
 import { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
@@ -28,13 +30,16 @@ export function roleCompanions({
         return {};
       }
 
-      const missing = fillRolePlaceholders(
-        companions,
-        location,
-        basename(context.filename, extname(context.filename)),
-      ).filter((companion) => {
-        return !hasCompanion(companion);
-      });
+      const missing = filter(
+        fillRolePlaceholders(
+          companions,
+          location,
+          basename(context.filename, extname(context.filename)),
+        ),
+        (companion) => {
+          return !hasCompanion(companion);
+        },
+      );
 
       return {
         Program() {

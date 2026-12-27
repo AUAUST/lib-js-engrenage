@@ -1,5 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { flatMap } from "@auaust/toolkit/array";
+
 import { unwrapExport } from "#tools/eslint/defaults/utils/unwrapExport.ts";
 
 type InlineFunction =
@@ -34,7 +36,7 @@ function listTypeLiterals(
 
   return type.type === AST_NODE_TYPES.TSUnionType ||
     type.type === AST_NODE_TYPES.TSIntersectionType
-    ? type.types.flatMap(listTypeLiterals)
+    ? flatMap(type.types, listTypeLiterals)
     : [];
 }
 
@@ -60,7 +62,7 @@ function listFunctions(
     return isInlineFunction(node) ? [node] : [];
   }
 
-  return node.declarations.flatMap(({ id, init }) => {
+  return flatMap(node.declarations, ({ id, init }) => {
     return id.type === AST_NODE_TYPES.Identifier &&
       id.name === name &&
       isInlineFunction(init)
@@ -81,8 +83,8 @@ export function listInlineOptions(
     return listTypeLiterals(holder.typeAnnotation?.typeAnnotation);
   }
 
-  return listFunctions(holder, name).flatMap(({ params }) => {
-    return params.flatMap((parameter) => {
+  return flatMap(listFunctions(holder, name), ({ params }) => {
+    return flatMap(params, (parameter) => {
       return listTypeLiterals(parameterType(parameter));
     });
   });

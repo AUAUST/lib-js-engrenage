@@ -2,7 +2,8 @@ import { posix } from "node:path";
 
 import { looseObject } from "valibot";
 
-import { sort } from "@auaust/toolkit/array";
+import { filter, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze, keys, mapValues, omit } from "@auaust/toolkit/object";
 
 import { readMetafile } from "#batiment/context/operations/readMetafile.ts";
@@ -102,12 +103,15 @@ export async function discoverWorkspaces({
     { exclude: ignored },
   );
 
-  const read = await Promise.all(
-    files
-      .filter((file) => posix.basename(file) === workspaceMetadataFile)
-      .map((file) => {
-        return readWorkspace(filesystem, file);
+  const read = await awaitAll(
+    map(
+      filter(files, (file) => {
+        return posix.basename(file) === workspaceMetadataFile;
       }),
+      (file) => {
+        return readWorkspace(filesystem, file);
+      },
+    ),
   );
 
   const workspaces: DiscoveredWorkspace[] = [];
@@ -121,12 +125,17 @@ export async function discoverWorkspaces({
     }
   }
 
-  const scopes = new Set([rootScope, ...workspaces.map(({ dir }) => dir)]);
+  const scopes = new Set([rootScope, ...map(workspaces, ({ dir }) => dir)]);
 
-  const discovered = await Promise.all(
-    files
-      .filter((file) => posix.basename(file) === environmentMetadataFile)
-      .map((file) => readEnvironment(filesystem, file, scopes)),
+  const discovered = await awaitAll(
+    map(
+      filter(files, (file) => {
+        return posix.basename(file) === environmentMetadataFile;
+      }),
+      (file) => {
+        return readEnvironment(filesystem, file, scopes);
+      },
+    ),
   );
 
   const environments: DiscoveredEnvironment[] = [];

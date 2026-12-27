@@ -1,6 +1,6 @@
 import { array, optional, string } from "valibot";
 
-import { includes, sort } from "@auaust/toolkit/array";
+import { includes, toSorted } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { validate } from "#foundation/options";
@@ -32,5 +32,5 @@ export function deriveInfoRules(configs: readonly Config[]): string[] {
     }
   }
 
-  return sort([...infoRules]);
+  return toSorted(infoRules);
 }

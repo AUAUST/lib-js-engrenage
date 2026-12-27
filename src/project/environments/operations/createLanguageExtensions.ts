@@ -1,4 +1,5 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { getFileEnvironment } from "#batiment/environments";
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
@@ -20,16 +21,16 @@ export async function createLanguageExtensions(
 
   const { environments } = await context.discover();
 
-  const registered = environments.registered.filter(({ scope }) => {
+  const registered = filter(environments.registered, ({ scope }) => {
     return scope === config.context.scopeDir;
   });
 
-  const selected = await Promise.all(
+  const selected = await awaitAll(
     map(registered, async ({ registration: { name } }) => {
       const languages = await readEnvironmentLanguages(config, name);
 
       const extensions = flatMap(
-        languages.filter(includes),
+        filter(languages, includes),
         (language) => language.extensions,
       );
 

@@ -1,6 +1,9 @@
 import { expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, keys, record } from "@auaust/toolkit/object";
+import { repeat, split } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -28,7 +31,7 @@ const changesets = {
     "  Migrate: delete `a.json`",
     "  Migrate: delete `b.json`",
   ],
-  "words.md": ["- Fix the sync target", `  Migrate: ${"word ".repeat(51)}`],
+  "words.md": ["- Fix the sync target", `  Migrate: ${repeat("word ", 51)}`],
   "prose.md": ["Fixes the sync target", "- Fix the sync target"],
   "unmarked.md": ["- Remove the old entry"],
   "marked.md": ["- Remove! the old entry"],
@@ -53,10 +56,10 @@ test("fails each changeset breaking the changeset format, naming its file, line 
     "engrenage.config.ts": "export default {};",
     ".changeset/README.md": "# Changesets\n",
     ...record(
-      entries(changesets).map(([name, lines]) => {
+      map(entries(changesets), ([name, lines]) => {
         return [
           `.changeset/${name}`,
-          `---\n"project": ${bumps[name] ?? "patch"}\n---\n\n${lines.join("\n")}\n`,
+          `---\n"project": ${bumps[name] ?? "patch"}\n---\n\n${join(lines, "\n")}\n`,
         ];
       }),
     ),
@@ -65,8 +68,8 @@ test("fails each changeset breaking the changeset format, naming its file, line 
   const config = await loadConfig(project.root);
 
   const results = record(
-    await Promise.all(
-      keys(changesets).map(async (name) => {
+    await awaitAll(
+      map(keys(changesets), async (name) => {
         const { output } = await checkChangesets(config, {
           files: [`.changeset/${name}`, ".changeset/README.md"],
           removed: [],
@@ -93,7 +96,7 @@ test("fails each changeset breaking the changeset format, naming its file, line 
 
   expect(ok).toBe(false);
 
-  expect(output.split("\n").map((line) => line.split(":")[0])).toEqual([
+  expect(map(split(output, "\n"), (line) => split(line, ":")[0])).toEqual([
     ".changeset/marked.md",
     ".changeset/notes.md",
     ".changeset/prose.md",

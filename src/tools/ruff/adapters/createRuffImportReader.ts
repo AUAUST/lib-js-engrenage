@@ -2,6 +2,7 @@ import { array, record, string } from "valibot";
 
 import { filterMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { trim } from "@auaust/toolkit/string";
 
 import { isWithin, relativeWithin, resolve } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
@@ -50,7 +51,7 @@ export function createRuffImportReader(
         throw new Error(`\`${importGraph}\` failed in ${dir}:\n${stderr}`);
       }
 
-      if (stdout.trim() === "") {
+      if (trim(stdout) === "") {
         continue;
       }
 

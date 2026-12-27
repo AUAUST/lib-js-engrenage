@@ -1,5 +1,7 @@
 import type { Rule } from "eslint";
 
+import { every, includes } from "@auaust/toolkit/array";
+
 import { indexRoleName } from "#batiment/roles/constants";
 import { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
 import type { LintHost } from "#batiment/typescript/lint/ports";
@@ -61,18 +63,21 @@ export function indexDeclarations({ entities }: LintHost): Rule.RuleModule {
               continue;
             }
 
-            const isValue = [
-              "FunctionDeclaration",
-              "ClassDeclaration",
-              "ExpressionStatement",
-              "TSEnumDeclaration",
-              "VariableDeclaration",
-            ].includes(declaration.type);
+            const isValue = includes(
+              [
+                "FunctionDeclaration",
+                "ClassDeclaration",
+                "ExpressionStatement",
+                "TSEnumDeclaration",
+                "VariableDeclaration",
+              ],
+              declaration.type,
+            );
 
             const isMetadata = (
               declaration.type === "VariableDeclaration" &&
               declaration.kind === "const" &&
-              (declaration.declarations ?? []).every(({ id }) => {
+              every(declaration.declarations ?? [], ({ id }) => {
                 return id.type === "Identifier" && metadata.test(id.name ?? "");
               })
             );

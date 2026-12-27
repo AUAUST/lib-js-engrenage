@@ -1,3 +1,5 @@
+import { find } from "@auaust/toolkit/array";
+
 import { readSelectedLanguages } from "#project/environments/operations/readSelectedLanguages.ts";
 import type { LanguageEntry } from "#batiment/languages";
 import type { ConfigResolver } from "#project/config";
@@ -12,5 +14,5 @@ export async function readSelectedLanguage(
 ): Promise<LanguageEntry | undefined> {
   const languages = await readSelectedLanguages(config);
 
-  return languages.find((candidate) => candidate.name === name);
+  return find(languages, (candidate) => candidate.name === name);
 }

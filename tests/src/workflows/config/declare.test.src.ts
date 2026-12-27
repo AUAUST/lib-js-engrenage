@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { syncDirectiveBlocks } from "#project/sync/setup/syncDirectiveBlocks.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -62,15 +64,18 @@ describe("declare", () => {
     expect(vitestConfig.define).toEqual({ __NAME__: '"package"' });
 
     expect(project.read("src/env.d.ts")).toBe(
-      [
-        "// @define",
-        "declare const __NAME__: string;",
-        "",
-        "/** Whether Vite runs in development mode. */",
-        "declare const isDev: boolean;",
-        "// @end",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "// @define",
+          "declare const __NAME__: string;",
+          "",
+          "/** Whether Vite runs in development mode. */",
+          "declare const isDev: boolean;",
+          "// @end",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 

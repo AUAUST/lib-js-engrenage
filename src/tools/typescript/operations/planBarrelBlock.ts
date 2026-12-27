@@ -1,5 +1,6 @@
 import { basename, dirname } from "node:path";
 
+import { filter, find, join, some } from "@auaust/toolkit/array";
 import { getOwn, keys, values } from "@auaust/toolkit/object";
 
 import {
@@ -91,7 +92,7 @@ async function listBlockExports(
   );
 
   return routeRoleBarrels(filesystem, environment, owner, {
-    modules: modules.filter(({ file }) => isBelow(directory, file)),
+    modules: filter(modules, ({ file }) => isBelow(directory, file)),
     accepts: (name) => name === role,
     isModule,
   });
@@ -106,8 +107,8 @@ export async function planBarrelBlock(
 
   const structure = await config.resolve("structure");
 
-  const environment = values(structure).find((candidate) => {
-    return candidate?.dirs.some((directory) => isBelow(directory, file));
+  const environment = find(values(structure), (candidate) => {
+    return some(candidate?.dirs, (directory) => isBelow(directory, file));
   });
 
   if (environment === undefined) {
@@ -124,7 +125,7 @@ export async function planBarrelBlock(
 
   if (contract === undefined) {
     throw new Error(
-      `Unknown role "${role}" in the barrel marker of ${file}, expected one of: ${keys(environment.roles).join(", ")}`,
+      `Unknown role "${role}" in the barrel marker of ${file}, expected one of: ${join(keys(environment.roles), ", ")}`,
     );
   }
 
@@ -140,10 +141,10 @@ export async function planBarrelBlock(
   const directory = dirname(file);
 
   const owner = (
-    listNamespaceDirectories(environment).find((top) => {
+    find(listNamespaceDirectories(environment), (top) => {
       return top.directory === directory;
     })?.node ??
-    collectStructureNodes(environment.root).find((node) => {
+    find(collectStructureNodes(environment.root), (node) => {
       return node.path === directory;
     })
   );

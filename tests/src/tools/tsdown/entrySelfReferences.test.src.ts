@@ -3,6 +3,8 @@ import { pathToFileURL } from "node:url";
 import { build } from "tsdown";
 import { describe, expect, test } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -38,15 +40,21 @@ async function buildProject(options?: Options) {
       },
       include: ["src"],
     }),
-    "src/index.ts": [
-      'export * as object from "./object/index.ts";',
-      'import { shared } from "./shared.ts";',
-      "export const value = shared;",
-    ].join("\n"),
-    "src/object/index.ts": [
-      'import { shared } from "../shared.ts";',
-      "export const keys = () => shared;",
-    ].join("\n"),
+    "src/index.ts": join(
+      [
+        'export * as object from "./object/index.ts";',
+        'import { shared } from "./shared.ts";',
+        "export const value = shared;",
+      ],
+      "\n",
+    ),
+    "src/object/index.ts": join(
+      [
+        'import { shared } from "../shared.ts";',
+        "export const keys = () => shared;",
+      ],
+      "\n",
+    ),
     "src/shared.ts": 'export const shared = "shared";',
   });
 

@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
+import { awaitAll, sleep } from "@auaust/toolkit/async";
+import { raw } from "@auaust/toolkit/string";
+
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
 import { withProcessLock } from "#foundation/processes/operations/withProcessLock.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -71,9 +74,7 @@ describe("withProcessLock", () => {
         async () => {
           events.push(`${name} start`);
 
-          await new Promise((resolve) => {
-            setTimeout(resolve, 200);
-          });
+          await sleep(200);
 
           events.push(`${name} end`);
         },
@@ -86,7 +87,7 @@ describe("withProcessLock", () => {
       expect(existsSync(file)).toBe(true);
     });
 
-    await Promise.all([first, hold("second")]);
+    await awaitAll([first, hold("second")]);
 
     expect(events).toEqual([
       "first start",
@@ -211,7 +212,7 @@ describe("withProcessLock", () => {
 
     const file = project.resolve("lock");
 
-    const script = String.raw`
+    const script = raw`
       const { withProcessLock } = await import(${JSON.stringify(source)});
       await withProcessLock(${JSON.stringify(file)}, { label: "child", timeout: 1000, onWait() {} }, () => {
         setInterval(() => {}, 1000);

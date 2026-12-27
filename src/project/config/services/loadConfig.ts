@@ -1,7 +1,7 @@
 import { findRunContext } from "@auaust/extendo";
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
 import { isPlainObject, isString } from "@auaust/toolkit";
-import { flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
 import type { FoundConfig } from "@auaust/nexus/config";
 
@@ -73,7 +73,7 @@ async function createConfig(
 
   const packages = new Map<PackageName, Extension>();
 
-  for (const name of listed.filter((option) => isString(option))) {
+  for (const name of filter(listed, (option) => isString(option))) {
     packages.set(
       name,
       await loadPackageExtension(name, {

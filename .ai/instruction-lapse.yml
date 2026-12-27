@@ -117,6 +117,8 @@ taps:
   - {id: IL-0cf59e, at: 2026-12-27T09:24:18Z, note: formatting by hand}
   - {id: IL-69b331, at: 2026-12-27T14:12:00Z, note: brief without its Thoroughness line}
   - {id: IL-feda62, at: 2026-12-27T14:15:27Z, note: gh issue view in a dispatched consultant}
+  - {id: IL-69b331, at: 2026-12-27T15:47:17Z, note: dispatch brief without Thoroughness line}
+  - {id: IL-374800, at: 2026-12-27T19:05:25Z, note: commit gate skipped in a scratch clone}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -753,3 +755,8 @@ entries:
     happened: "the commit closing #1453 landed in engrenage while the nexus commit it rests on had been refused, both in one command"
     expected: the closing commit made only once the other checkout had its commit
     created: 2026-12-27T13:41:32Z
+  - id: IL-3868c1
+    subject: unverified claim in a handoff
+    happened: a handoff listed 2 remaining lint errors as verified, from the last of three lint groups in a log holding 19
+    expected: count failures over the whole log, or mark the count a lead
+    created: 2026-12-27T19:34:55Z

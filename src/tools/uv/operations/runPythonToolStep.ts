@@ -1,3 +1,5 @@
+import { includes, join } from "@auaust/toolkit/array";
+
 import { ensurePythonTool } from "#tools/uv/operations/ensurePythonTool.ts";
 import { selectPythonDirectories } from "#tools/uv/operations/selectPythonDirectories.ts";
 import { spawnUv } from "#tools/uv/operations/spawnUv.ts";
@@ -44,7 +46,7 @@ export async function runPythonToolStep(
         stderr,
       } = await spawnUv(["run", tool, ...args], { cwd });
 
-      if (exitCode === undefined || !passing.includes(exitCode)) {
+      if (exitCode === undefined || !includes(passing, exitCode)) {
         failures.push(`In ${dir}:\n${stdout}${stderr}`);
       }
     }
@@ -52,6 +54,6 @@ export async function runPythonToolStep(
 
   return {
     ok: failures.length === 0,
-    output: failures.join("\n"),
+    output: join(failures, "\n"),
   };
 }

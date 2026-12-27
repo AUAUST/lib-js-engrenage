@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { reportStructure } from "#project/structure";
 import { createWorkspaceProject } from "#tests/helpers/createWorkspaceProject.ts";
@@ -22,7 +24,7 @@ describe("listTestsRootDiagnostics", () => {
     } = await reportStructure(await loadConfig(project.root));
 
     expect(
-      diagnostics.filter(({ code }) => code === "shared-tests-root-key"),
+      filter(diagnostics, ({ code }) => code === "shared-tests-root-key"),
     ).toMatchObject([
       {
         namespace: "theme/tests",

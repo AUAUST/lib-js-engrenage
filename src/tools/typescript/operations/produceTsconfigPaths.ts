@@ -1,4 +1,4 @@
-import { map } from "@auaust/toolkit/array";
+import { filter, map } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -39,7 +39,8 @@ export async function produceTsconfigPaths(
 
   const { name } = await config.resolve("packageJson");
 
-  const generated = entries(resolveExportPaths(name, exposed)).map(
+  const generated = map(
+    entries(resolveExportPaths(name, exposed)),
     ([alias, targets]) => {
       return [
         alias,
@@ -48,7 +49,8 @@ export async function produceTsconfigPaths(
     },
   );
 
-  const others = entries(await readTsconfigPaths(config, file)).filter(
+  const others = filter(
+    entries(await readTsconfigPaths(config, file)),
     ([alias]) => !isPackageAlias(name, alias),
   );
 

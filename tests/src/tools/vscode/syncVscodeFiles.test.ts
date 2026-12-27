@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { validate } from "@auaust/engrenage/options/internals";
 import { syncVscodeFiles } from "@auaust/engrenage/vscode";
+import { raw } from "@auaust/toolkit/string";
 
 import { eslintPackageJson } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -70,7 +71,7 @@ describe("syncVscodeFiles", () => {
       },
     ]);
 
-    expect(project.read(".vscode/settings.json")).toBe(String.raw`{
+    expect(project.read(".vscode/settings.json")).toBe(raw`{
   // Kept by the project.
   "editor.codeActionsOnSave": {
     "source.addMissingImports": "explicit",

@@ -1,5 +1,6 @@
-import { toSorted } from "@auaust/toolkit/array";
+import { filter, toSorted } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
+import { endsWith, includes, split, startsWith } from "@auaust/toolkit/string";
 
 import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
 
@@ -19,7 +20,7 @@ export function resolveSubpathImport(
   }
 
   const patterns = toSorted(
-    entries(imports).filter(([pattern]) => pattern.includes("*")),
+    filter(entries(imports), ([pattern]) => includes(pattern, "*")),
     ([first], [second]) => {
       return (
         second.indexOf("*") - first.indexOf("*") || second.length - first.length
@@ -34,13 +35,13 @@ export function resolveSubpathImport(
       continue;
     }
 
-    const [prefix = "", suffix = "", ...rest] = pattern.split("*");
+    const [prefix = "", suffix = "", ...rest] = split(pattern, "*");
 
     if (
       rest.length === 0 &&
       specifier.length >= prefix.length + suffix.length &&
-      specifier.startsWith(prefix) &&
-      specifier.endsWith(suffix)
+      startsWith(specifier, prefix) &&
+      endsWith(specifier, suffix)
     ) {
       const captured = specifier.slice(
         prefix.length,

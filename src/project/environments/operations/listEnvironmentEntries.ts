@@ -1,3 +1,4 @@
+import { map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { ConfigResolver } from "#project/config";
@@ -11,5 +12,5 @@ export async function listEnvironmentEntries(
     config,
   );
 
-  return freeze(environments.map(({ entry }) => freeze({ entry })));
+  return freeze(map(environments, ({ entry }) => freeze({ entry })));
 }

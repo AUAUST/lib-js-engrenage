@@ -1,3 +1,5 @@
+import { filter, join } from "@auaust/toolkit/array";
+
 import type { EffectCeilings } from "#batiment/effects";
 
 /**
@@ -12,10 +14,14 @@ export function renderEffectCeilings({
     return evaluation;
   }
 
-  return [
-    evaluation === undefined ? undefined : `evaluation ${evaluation}`,
-    invocation === undefined ? undefined : `invocation ${invocation}`,
-  ]
-    .filter((part) => part !== undefined)
-    .join(", ");
+  return join(
+    filter(
+      [
+        evaluation === undefined ? undefined : `evaluation ${evaluation}`,
+        invocation === undefined ? undefined : `invocation ${invocation}`,
+      ],
+      (part) => part !== undefined,
+    ),
+    ", ",
+  );
 }

@@ -7,6 +7,7 @@ import { promisify } from "node:util";
 import { describe, expect, test } from "vitest";
 
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
+import { join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -31,15 +32,18 @@ function createExtensionProject(
       name: "consumer",
       type: "module",
     }),
-    "engrenage.config.ts": [
-      `import extension from "${packageName}";`,
-      "",
-      "export default {",
-      "  extensions: [extension],",
-      ...config,
-      "};",
-      "",
-    ].join("\n"),
+    "engrenage.config.ts": join(
+      [
+        `import extension from "${packageName}";`,
+        "",
+        "export default {",
+        "  extensions: [extension],",
+        ...config,
+        "};",
+        "",
+      ],
+      "\n",
+    ),
     ...files,
   });
 

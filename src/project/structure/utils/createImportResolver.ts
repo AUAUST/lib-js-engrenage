@@ -1,8 +1,17 @@
 import { extname, posix, relative } from "node:path";
 
-import { assemble, toSorted } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  find,
+  flatMap,
+  join,
+  map,
+  toSorted,
+} from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
+import { endsWith, includes, split, startsWith } from "@auaust/toolkit/string";
 
 import { createScopeFinder } from "#batiment/scopes";
 import { resolve, toPosixPath } from "#foundation/filesystem";
@@ -24,8 +33,8 @@ function matchPattern(key: string, specifier: string): string | undefined {
   const prefix = key.slice(0, star);
   const suffix = key.slice(star + 1);
 
-  return specifier.startsWith(prefix) &&
-    specifier.endsWith(suffix) &&
+  return startsWith(specifier, prefix) &&
+    endsWith(specifier, suffix) &&
     specifier.length >= prefix.length + suffix.length
     ? specifier.slice(prefix.length, specifier.length - suffix.length)
     : undefined;
@@ -40,14 +49,14 @@ function listModuleCandidates(
 
   return assemble(
     [path],
-    extensions.map((candidate) => {
+    map(extensions, (candidate) => {
       return `${path}${candidate}`;
     }),
     extension !== "" &&
-      extensions.map((candidate) => {
+      map(extensions, (candidate) => {
         return `${stem}${candidate}`;
       }),
-    extensions.map((candidate) => {
+    map(extensions, (candidate) => {
       return posix.join(path, `index${candidate}`);
     }),
   );
@@ -60,10 +69,10 @@ function comparePatternKeys(first: string, second: string): number {
 }
 
 function orderAliases(aliases: readonly Alias[]): readonly Alias[] {
-  const exact = aliases.filter(({ key }) => !key.includes("*"));
+  const exact = filter(aliases, ({ key }) => !includes(key, "*"));
 
   const patterns = toSorted(
-    aliases.filter(({ key }) => key.includes("*")),
+    filter(aliases, ({ key }) => includes(key, "*")),
     (first, second) => comparePatternKeys(first.key, second.key),
   );
 
@@ -84,23 +93,24 @@ function isExported(
     return exact;
   }
 
-  const [key] = keys(exports)
-    .filter((candidate) => {
+  const [key] = toSorted(
+    filter(keys(exports), (candidate) => {
       return (
-        candidate.includes("*") &&
+        includes(candidate, "*") &&
         matchPattern(candidate, subpath) !== undefined
       );
-    })
-    .toSorted(comparePatternKeys);
+    }),
+    comparePatternKeys,
+  );
 
   return key !== undefined && getOwn(exports, key) === true;
 }
 
 function packageNameOf(specifier: string): string {
-  const segments = specifier.split("/");
+  const segments = split(specifier, "/");
 
-  return specifier.startsWith(scopePrefix)
-    ? segments.slice(0, 2).join("/")
+  return startsWith(specifier, scopePrefix)
+    ? join(segments.slice(0, 2), "/")
     : (segments[0] ?? specifier);
 }
 
@@ -126,13 +136,13 @@ export function createImportResolver({
   const findScope = createScopeFinder(keys(scopes));
 
   const owners = new Map(
-    entries(scopes).flatMap(([dir, { packageName }]) => {
+    flatMap(entries(scopes), ([dir, { packageName }]) => {
       return packageName === undefined ? [] : [[packageName, dir] as const];
     }),
   );
 
   const ordered = new Map(
-    entries(scopes).map(([dir, { aliases }]) => {
+    map(entries(scopes), ([dir, { aliases }]) => {
       return [dir, orderAliases(aliases)] as const;
     }),
   );
@@ -147,9 +157,9 @@ export function createImportResolver({
         const captured = matchPattern(key, specifier);
 
         if (captured !== undefined) {
-          return aliases
-            .filter((alias) => alias.key === key)
-            .map((alias) => {
+          return map(
+            filter(aliases, (alias) => alias.key === key),
+            (alias) => {
               const path = posix.join(
                 scope,
                 alias.target.replace("*", () => captured),
@@ -160,12 +170,13 @@ export function createImportResolver({
                 path,
                 alias,
                 expanded: path,
-              };
-            });
+              } satisfies ResolvedSpecifier;
+            },
+          );
         }
       }
 
-      if (specifier.startsWith(aliasPrefix)) {
+      if (startsWith(specifier, aliasPrefix)) {
         return [];
       }
 
@@ -197,7 +208,7 @@ export function createImportResolver({
       return [
         {
           kind: "package",
-          name: specifier.startsWith("node:") ? specifier : name,
+          name: startsWith(specifier, "node:") ? specifier : name,
         },
       ];
     },
@@ -221,7 +232,7 @@ export function createImportResolver({
       return;
     }
 
-    const path = listModuleCandidates(resolved.path, extensions).find(isFile);
+    const path = find(listModuleCandidates(resolved.path, extensions), isFile);
 
     return path === undefined ? undefined : { ...resolved, path };
   }
@@ -229,7 +240,7 @@ export function createImportResolver({
   return function resolveImport(specifier, from) {
     const file = toPosixPath(relative(root, resolve(root, from)));
 
-    const candidates = specifier.startsWith(".")
+    const candidates = startsWith(specifier, ".")
       ? [expandRelative(posix.dirname(file), specifier)]
       : classify(findScope(file), specifier);
 

@@ -10,7 +10,19 @@ import {
   testfixtures,
   testsetup,
 } from "@auaust/engrenage/roles";
+import {
+  filter,
+  find,
+  first,
+  flatMap,
+  join,
+  last,
+  map,
+  some,
+  sort,
+} from "@auaust/toolkit/array";
 import { record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -62,7 +74,7 @@ type StructureNode = NonNullable<
 >["root"];
 
 function flatten(node: StructureNode): StructureNode[] {
-  return [node, ...node.children.flatMap(flatten)];
+  return [node, ...flatMap(node.children, flatten)];
 }
 
 async function describeSource(
@@ -72,8 +84,8 @@ async function describeSource(
   const config = await loadConfig(createProject(options, extra).root);
 
   const nodes = new Map(
-    flatten((await config.resolve("structure")).src!.root).map((node) => {
-      return [node.path, node];
+    map(flatten((await config.resolve("structure")).src!.root), (node) => {
+      return [node.path, node] as const;
     }),
   );
 
@@ -106,7 +118,7 @@ describe("structure", () => {
     const { structure, nodes } = await describeSource(declaration);
 
     const summary = record(
-      [...nodes].map(([path, { kind, source }]) => {
+      map([...nodes], ([path, { kind, source }]) => {
         return [path, [kind, source]] as const;
       }),
     );
@@ -129,7 +141,7 @@ describe("structure", () => {
 
     expect(nodes.has("src/empty")).toBe(false);
 
-    expect(structure.unclassified.map(({ path }) => path)).toEqual([
+    expect(map(structure.unclassified, ({ path }) => path)).toEqual([
       "src/mystery",
     ]);
   });
@@ -177,7 +189,7 @@ describe("structure", () => {
     const { nodes } = await describeSource(declaration);
 
     expect(
-      ["base", "mid", "top"].map((name) => {
+      map(["base", "mid", "top"], (name) => {
         return nodes.get(`src/zone/${name}`)?.layer;
       }),
     ).toEqual([0, 1, 2]);
@@ -248,7 +260,7 @@ describe("structure", () => {
     });
 
     expect(
-      ["low", "high"].map((name) => {
+      map(["low", "high"], (name) => {
         return nodes.get(`src/feature/parts/${name}`)?.layer;
       }),
     ).toEqual([0, 1]);
@@ -329,7 +341,7 @@ describe("structure", () => {
     });
 
     expect(
-      structure.diagnostics.filter(({ code }) => {
+      filter(structure.diagnostics, ({ code }) => {
         return code === "unknown-public-role";
       }),
     ).toMatchObject([
@@ -349,7 +361,7 @@ describe("structure", () => {
     });
 
     expect(
-      structure.diagnostics.filter(({ code }) => {
+      filter(structure.diagnostics, ({ code }) => {
         return code === "private-domain-entry";
       }),
     ).toMatchObject([
@@ -368,7 +380,7 @@ describe("structure", () => {
       "src/errors/.domain.json": '{ "purpose": "Errors." }',
     });
 
-    const conflicts = structure.diagnostics.filter(({ code }) => {
+    const conflicts = filter(structure.diagnostics, ({ code }) => {
       return code === "config-metafile-conflict";
     });
 
@@ -383,7 +395,7 @@ describe("structure", () => {
       },
     ]);
 
-    expect(conflicts[0]?.config?.path.at(-1)).toBe("purpose");
+    expect(last(conflicts[0]?.config?.path)).toBe("purpose");
     expect(nodes.get("src/errors")?.purpose).toBe("Errors.");
   });
 
@@ -493,13 +505,13 @@ describe("structure", () => {
     async (_verdict, options, paths) => {
       const { structure } = await describeSource(options);
 
-      const unclassified = structure.diagnostics.filter(({ code }) => {
+      const unclassified = filter(structure.diagnostics, ({ code }) => {
         return code === "unclassified";
       });
 
       expect(
-        unclassified.map(({ severity, path }) => [severity, path]),
-      ).toEqual(paths.map((path) => ["error", path]));
+        map(unclassified, ({ severity, path }) => [severity, path]),
+      ).toEqual(map(paths, (path) => ["error", path]));
     },
   );
 
@@ -540,7 +552,8 @@ describe("structure", () => {
         "src/entry.ts": "",
         "src/a/b/index.ts": "",
         ...record(
-          ["tests/src/a/x.test.ts", "tests/fixtures/any/f.txt", ...extra].map(
+          map(
+            ["tests/src/a/x.test.ts", "tests/fixtures/any/f.txt", ...extra],
             (file) => [file, ""],
           ),
         ),
@@ -554,7 +567,7 @@ describe("structure", () => {
       return {
         structure,
         nodes: new Map(
-          flatten(structure.root).map((node) => [node.path, node]),
+          map(flatten(structure.root), (node) => [node.path, node] as const),
         ),
       };
     }
@@ -580,7 +593,7 @@ describe("structure", () => {
       });
 
       expect(
-        structure.unclassified.map(({ path, reason }) => [path, reason]),
+        map(structure.unclassified, ({ path, reason }) => [path, reason]),
       ).toEqual([
         ["tests/hello", "unknown root key"],
         ["tests/src/a/c", "missing counterpart"],
@@ -602,7 +615,9 @@ describe("structure", () => {
       const structure = await loadStructure(project.root);
 
       const nodes = new Map(
-        flatten(structure.tests!.root).map((node) => [node.path, node]),
+        map(flatten(structure.tests!.root), (node) => {
+          return [node.path, node] as const;
+        }),
       );
 
       expect(nodes.get("tests/src/a/utils")).toMatchObject({
@@ -635,7 +650,7 @@ describe("structure", () => {
         },
       ]);
 
-      const mirrored = flatten(structure.tests!.root).find(({ path }) => {
+      const mirrored = find(flatten(structure.tests!.root), ({ path }) => {
         return path === "tests/src/a";
       });
 
@@ -652,7 +667,7 @@ describe("structure", () => {
         kind: "mirror",
       });
 
-      expect(structure.unclassified.map(({ path }) => path)).toEqual([
+      expect(map(structure.unclassified, ({ path }) => path)).toEqual([
         "tests/hello",
       ]);
     });
@@ -669,7 +684,7 @@ describe("files outside any role", () => {
       extra,
     );
 
-    return structure.diagnostics.filter(({ code }) => {
+    return filter(structure.diagnostics, ({ code }) => {
       return code === "unclassified-file";
     });
   }
@@ -699,7 +714,7 @@ describe("files outside any role", () => {
       "src/feature/Widget.vue": "",
     });
 
-    expect(reported.flatMap(({ files }) => files).sort()).toEqual([
+    expect(sort(flatMap(reported, ({ files }) => files))).toEqual([
       "src/feature/Widget.vue",
       "src/stray.ts",
       "src/zone/stray.ts",
@@ -732,12 +747,16 @@ describe("files outside any role", () => {
     const { src } = await loadStructure(project.root);
 
     expect(
-      src!.diagnostics.filter(({ severity }) => {
+      filter(src!.diagnostics, ({ severity }) => {
         return severity === "error";
       }),
     ).toEqual([]);
 
-    expect(src!.root.children.map(({ path }) => path)).toEqual(["src/feature"]);
+    expect(
+      map(src!.root.children, ({ path }) => {
+        return path;
+      }),
+    ).toEqual(["src/feature"]);
   });
 });
 
@@ -745,8 +764,8 @@ describe("files outside any role, by cause", () => {
   async function listFindings(project: { root: string }) {
     const structure = await loadStructure(project.root);
 
-    return structure.src!.diagnostics.filter(({ files }) => {
-      return files.some((file) => file.startsWith("src/feature/"));
+    return filter(structure.src!.diagnostics, ({ files }) => {
+      return some(files, (file) => startsWith(file, "src/feature/"));
     });
   }
 
@@ -803,11 +822,11 @@ describe("tooling structure", () => {
 
     const structure = await loadStructure(project.root);
 
-    const names = structure.tooling?.root.children.map(({ name }) => name);
+    const names = map(structure.tooling?.root.children, ({ name }) => name);
 
     expect(names).toEqual(["eslint"]);
 
-    expect(structure.tooling?.root.children.at(0)?.kind).toBe("domain");
+    expect(first(structure.tooling?.root.children)?.kind).toBe("domain");
   });
 });
 
@@ -835,8 +854,8 @@ describe("inline roles", () => {
     const config = await loadConfig(project.root);
 
     return new Map(
-      flatten((await config.resolve("structure")).src!.root).map((node) => {
-        return [node.path, node];
+      map(flatten((await config.resolve("structure")).src!.root), (node) => {
+        return [node.path, node] as const;
       }),
     );
   }
@@ -993,7 +1012,7 @@ describe("unique roles", () => {
     const structure = await loadStructure(project.root);
 
     return new Map(
-      flatten(structure.src!.root).map((node) => [node.path, node]),
+      map(flatten(structure.src!.root), (node) => [node.path, node] as const),
     );
   }
 
@@ -1085,7 +1104,7 @@ describe("required roles", () => {
     const structure = await loadStructure(project.root);
 
     return new Map(
-      flatten(structure.src!.root).map((node) => [node.path, node]),
+      map(flatten(structure.src!.root), (node) => [node.path, node] as const),
     );
   }
 
@@ -1183,15 +1202,18 @@ describe("layouts", () => {
   test("a contributed static layout, selected by name, classifies its entries and reports the rest", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "project", "type": "module" }',
-      "engrenage.config.ts": [
-        "export default {",
-        `  scripts: { layout: "theme", roles: ${renderCodeRoles(sections())} },`,
-        "  extensions: [{",
-        '    name: "fixture",',
-        `    contributes: { layouts: [{ name: "theme", load: () => Promise.resolve(${JSON.stringify(layout)}) }] },`,
-        "  }],",
-        "};",
-      ].join("\n"),
+      "engrenage.config.ts": join(
+        [
+          "export default {",
+          `  scripts: { layout: "theme", roles: ${renderCodeRoles(sections())} },`,
+          "  extensions: [{",
+          '    name: "fixture",',
+          `    contributes: { layouts: [{ name: "theme", load: () => Promise.resolve(${JSON.stringify(layout)}) }] },`,
+          "  }],",
+          "};",
+        ],
+        "\n",
+      ),
       "scripts/sections/a.ts": "",
       "scripts/widgets/b.ts": "",
     });
@@ -1199,14 +1221,14 @@ describe("layouts", () => {
     const structure = await loadStructure(project.root);
 
     const children = record(
-      structure.scripts!.root.children.map((child) => {
+      map(structure.scripts!.root.children, (child) => {
         return [child.name, child.kind] as const;
       }),
     );
 
     expect(children).toEqual({ sections: "role", widgets: "unclassified" });
 
-    const codes = structure.scripts!.diagnostics.map(({ code }) => code);
+    const codes = map(structure.scripts!.diagnostics, ({ code }) => code);
 
     expect(codes).toEqual(
       expect.arrayContaining(["unlisted-layout-entry", "missing-layout-entry"]),
@@ -1293,7 +1315,7 @@ describe("namespaces spanning several directories", () => {
     expect(src!.unreached).toEqual([]);
 
     expect(
-      src!.diagnostics.filter(({ code }) => code.startsWith("metafile-")),
+      filter(src!.diagnostics, ({ code }) => startsWith(code, "metafile-")),
     ).toEqual([]);
   });
 
@@ -1303,7 +1325,7 @@ describe("namespaces spanning several directories", () => {
     const { src } = await loadStructure(project.root);
 
     expect(
-      src!.diagnostics.filter(({ code }) => {
+      filter(src!.diagnostics, ({ code }) => {
         return code === "directories-root-children";
       }),
     ).toMatchObject([
@@ -1330,7 +1352,7 @@ describe("namespaces spanning several directories", () => {
     ]);
 
     expect(
-      src!.diagnostics.filter(({ code }) => {
+      filter(src!.diagnostics, ({ code }) => {
         return code === "unknown-directory-layer";
       }),
     ).toMatchObject([
@@ -1359,7 +1381,7 @@ describe("namespaces spanning several directories", () => {
     const { src } = await loadStructure(project.root);
 
     expect(
-      src!.diagnostics.filter(({ code }) => code === "shared-structure-path"),
+      filter(src!.diagnostics, ({ code }) => code === "shared-structure-path"),
     ).toMatchObject([
       {
         blocking: true,
@@ -1394,10 +1416,10 @@ describe("namespaces spanning several directories", () => {
       { path: "storefront", qualified: true },
     ]);
 
-    expect(src!.root.children.at(0)).not.toHaveProperty("qualified");
+    expect(first(src!.root.children)).not.toHaveProperty("qualified");
 
     expect(
-      flatten(src!.root).find(({ path }) => path === "admin/ui"),
+      find(flatten(src!.root), ({ path }) => path === "admin/ui"),
     ).toMatchObject({ purpose: "The admin UI." });
 
     expect(src!.entries).toMatchObject({
@@ -1408,7 +1430,7 @@ describe("namespaces spanning several directories", () => {
     expect(src!.unreached).toEqual([]);
 
     expect(
-      src!.diagnostics.filter(({ code }) => {
+      filter(src!.diagnostics, ({ code }) => {
         return (
           code === "shared-structure-path" ||
           code === "qualified-address-collision"
@@ -1427,7 +1449,7 @@ describe("namespaces spanning several directories", () => {
     const { src } = await loadStructure(project.root);
 
     expect(
-      src!.diagnostics.filter(({ code }) => {
+      filter(src!.diagnostics, ({ code }) => {
         return (
           code === "shared-structure-path" ||
           code === "qualified-address-collision"
@@ -1472,7 +1494,7 @@ describe("namespaces spanning several directories", () => {
     ]);
 
     expect(
-      src!.diagnostics.filter(({ code }) => {
+      filter(src!.diagnostics, ({ code }) => {
         return code === "nested-namespace-directory";
       }),
     ).toMatchObject([
@@ -1500,7 +1522,9 @@ describe("namespaces spanning several directories", () => {
       return {
         tests: structure.tests!,
         nodes: new Map(
-          flatten(structure.tests!.root).map((node) => [node.path, node]),
+          map(flatten(structure.tests!.root), (node) => {
+            return [node.path, node] as const;
+          }),
         ),
       };
     }
@@ -1535,7 +1559,7 @@ describe("namespaces spanning several directories", () => {
       });
 
       expect(
-        tests.unclassified.map(({ path, reason }) => [path, reason]),
+        map(tests.unclassified, ({ path, reason }) => [path, reason]),
       ).toEqual([["tests/src/ui", "missing counterpart"]]);
     });
 
@@ -1571,7 +1595,7 @@ describe("namespaces spanning several directories", () => {
       );
 
       expect(
-        tests.diagnostics.filter(({ code }) => {
+        filter(tests.diagnostics, ({ code }) => {
           return code === "shared-tests-root-key";
         }),
       ).toMatchObject([

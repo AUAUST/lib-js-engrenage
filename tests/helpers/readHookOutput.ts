@@ -1,6 +1,8 @@
 import { object, optional, parse, string } from "valibot";
 import { expect } from "vitest";
 
+import { split, trim } from "@auaust/toolkit/string";
+
 const outputSchema = object({
   systemMessage: string(),
   hookSpecificOutput: optional(
@@ -12,7 +14,7 @@ const outputSchema = object({
  * Parses the one line a hook failing open prints.
  */
 export function readHookOutput(stdout: string) {
-  const lines = stdout.trim().split("\n");
+  const lines = split(trim(stdout), "\n");
 
   expect(lines).toHaveLength(1);
 

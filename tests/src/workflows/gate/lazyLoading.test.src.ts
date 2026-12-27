@@ -1,5 +1,7 @@
 import { expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
+
 import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
 
 const eslintModules = /\/src\/tools\/eslint\/index\.ts$|\/node_modules\/(?:eslint|typescript-eslint|@typescript-eslint\/[^/]+)\//u;
@@ -12,5 +14,5 @@ test("importing the gate loads no ESLint engine", async () => {
     expect.stringContaining("/src/workflows/gate/index.ts"),
   );
 
-  expect(urls.filter((url) => eslintModules.test(url))).toEqual([]);
+  expect(filter(urls, (url) => eslintModules.test(url))).toEqual([]);
 });

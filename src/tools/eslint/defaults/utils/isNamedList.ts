@@ -1,10 +1,12 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { endsWith } from "@auaust/toolkit/string";
+
 function isNamedType(node: TSESTree.TypeNode): boolean {
   return (
     (node.type === AST_NODE_TYPES.TSTypeReference &&
       node.typeArguments === undefined) ||
-    node.type.endsWith("Keyword")
+    endsWith(node.type, "Keyword")
   );
 }
 

@@ -1,3 +1,5 @@
+import { raw } from "@auaust/toolkit/string";
+
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import type { RuleFacts } from "#tools/eslint/defaults/types";
 import type { RuleModule } from "#tools/eslint/types";
@@ -153,7 +155,7 @@ export function createUpstreamRules({ format }: RuleFacts) {
       {
         args: "after-used",
         caughtErrors: "none",
-        argsIgnorePattern: String.raw`^(?:_|(?:ignored|unused)(?:[A-Z\d_]|$))`,
+        argsIgnorePattern: raw`^(?:_|(?:ignored|unused)(?:[A-Z\d_]|$))`,
         ignoreRestSiblings: true,
       },
     ]),
@@ -224,7 +226,7 @@ export function createUpstreamRules({ format }: RuleFacts) {
           allowDefaultCaseForExhaustiveSwitch: true,
           considerDefaultExhaustiveForUnions: true,
           requireDefaultForNonUnion: false,
-          defaultCaseCommentPattern: String.raw`[Ff]alls?\s?[Tt]hrough`,
+          defaultCaseCommentPattern: raw`[Ff]alls?\s?[Tt]hrough`,
         },
       ],
     ),

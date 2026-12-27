@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 
 import type { Rule } from "eslint";
 
+import { join, last, map } from "@auaust/toolkit/array";
 import { freeze, getOwn } from "@auaust/toolkit/object";
 
 import {
@@ -88,7 +89,7 @@ export function defineBoundaryRule({
 
     const environment = directory?.path ?? importer?.path ?? projectRoot;
 
-    const owner = importer?.lineage.at(-1)?.path ?? environment;
+    const owner = last(importer?.lineage)?.path ?? environment;
     const boundaryPath = boundary?.path ?? environment;
     const path = toProjectPath(root, file);
 
@@ -116,7 +117,7 @@ export function defineBoundaryRule({
       target: within(boundaryPath, targetPath),
       targetDomain: target?.domain ?? within(environment, targetPath),
       boundary: boundaryName,
-      order: boundary?.layers?.join(" < ") ?? "",
+      order: join(boundary?.layers, " < ") ?? "",
       specifier,
       fix: fix === undefined
         ? `the index of \`${boundaryName}\``
@@ -125,7 +126,10 @@ export function defineBoundaryRule({
       targetPath,
       namespace: importer?.namespace ?? "",
       targetNamespace: target?.namespace ?? "",
-      directories: directories.map((each) => `\`${each}\``).join(", "),
+      directories: join(
+        map(directories, (each) => `\`${each}\``),
+        ", ",
+      ),
       category: category === undefined ? "" : labelCategory(category),
       scope: edge.scope ?? "",
       targetScope: edge.targetScope ?? "",

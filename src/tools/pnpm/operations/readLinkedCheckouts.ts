@@ -1,4 +1,6 @@
-import { entries } from "@auaust/toolkit/object";
+import { filter, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { entries, fromEntries } from "@auaust/toolkit/object";
 import type { LinkedCheckout } from "@auaust/metalbrain/planning";
 
 import { pathExists } from "#foundation/filesystem";
@@ -17,24 +19,25 @@ export async function readLinkedCheckouts(
 ): Promise<Record<string, LinkedCheckout>> {
   const linked = entries(await readLinks(root));
 
-  const presence = await Promise.all(
-    linked.map(([, { directory }]) => pathExists(directory)),
+  const presence = await awaitAll(
+    map(linked, ([, { directory }]) => pathExists(directory)),
   );
 
-  const missing = linked.filter((_, index) => !presence[index]);
+  const missing = filter(linked, (_, index) => !presence[index]);
 
   if (missing.length > 0) {
     throw new Error(
-      missing
-        .map(([short, { directory }]) => {
+      join(
+        map(missing, ([short, { directory }]) => {
           return `The checkout ${directory} linked to ${short} is missing: run \`${unlinkCommand} ${short}\``;
-        })
-        .join("\n"),
+        }),
+        "\n",
+      ),
     );
   }
 
-  return Object.fromEntries(
-    linked.map(([short, { directory }]) => {
+  return fromEntries(
+    map(linked, ([short, { directory }]) => {
       return [short, { directory }];
     }),
   );

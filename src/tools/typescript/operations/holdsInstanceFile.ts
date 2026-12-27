@@ -1,3 +1,5 @@
+import { flatMap } from "@auaust/toolkit/array";
+
 import {
   listForeignPlacementGlobs,
   type EnvironmentInstance,
@@ -28,7 +30,7 @@ export async function holdsInstanceFile({
   const matched = await config.context.filesystem.glob(filesIn(dirs, files), {
     exclude: [
       ...(await git.ignored),
-      ...dirs.flatMap((dir) => listForeignPlacementGlobs(placements, dir)),
+      ...flatMap(dirs, (dir) => listForeignPlacementGlobs(placements, dir)),
     ],
   });
 

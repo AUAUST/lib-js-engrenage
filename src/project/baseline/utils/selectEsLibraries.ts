@@ -1,3 +1,4 @@
+import { every, filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries, values } from "@auaust/toolkit/object";
 
 import { editions as generatedEditions } from "#project/baseline/editions";
@@ -20,7 +21,7 @@ export function selectEsLibraries(
 
   for (const [position, [, libraries]] of list.entries()) {
     if (
-      !values(libraries).every((date) => {
+      !every(values(libraries), (date) => {
         return qualifiesAtSnapshot(date, snapshot);
       })
     ) {
@@ -35,12 +36,13 @@ export function selectEsLibraries(
   if (baseEdition !== undefined) {
     return [
       baseEdition[0],
-      ...list.slice(base + 1).flatMap(([, libraries]) => {
-        return entries(libraries)
-          .filter(([, date]) => {
+      ...flatMap(list.slice(base + 1), ([, libraries]) => {
+        return map(
+          filter(entries(libraries), ([, date]) => {
             return qualifiesAtSnapshot(date, snapshot);
-          })
-          .map(([name]) => name);
+          }),
+          ([name]) => name,
+        );
       }),
     ];
   }

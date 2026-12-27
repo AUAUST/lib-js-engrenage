@@ -2,14 +2,17 @@ import { format } from "prettier";
 import { describe, expect, test } from "vitest";
 
 import { entry } from "@auaust/engrenage/roles";
+import { join, map } from "@auaust/toolkit/array";
+import { fromEntries } from "@auaust/toolkit/object";
+import { endsWith } from "@auaust/toolkit/string";
 
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
 const names = ["Alpha", "Beta", "Gamma", "Delta"];
 
-const typeModules = Object.fromEntries(
-  names.map((name) => {
+const typeModules = fromEntries(
+  map(names, (name) => {
     return [
       `src/project/feature/types/${name}.ts`,
       `export type ${name} = "${name}";\n`,
@@ -17,9 +20,12 @@ const typeModules = Object.fromEntries(
   }),
 );
 
-const typesBarrel = names
-  .map((name) => `export type * from "#project/feature/types/${name}.ts";\n`)
-  .join("");
+const typesBarrel = join(
+  map(names, (name) => {
+    return `export type * from "#project/feature/types/${name}.ts";\n`;
+  }),
+  "",
+);
 
 async function createFixer() {
   const { fix } = await createProjectLinter(
@@ -43,8 +49,8 @@ async function createFixer() {
       (ruleId) => {
         return (
           ruleId === "batiment/import-type-barrels" ||
-          ruleId.endsWith("no-duplicates") ||
-          ruleId.endsWith("no-import-type-side-effects")
+          endsWith(ruleId, "no-duplicates") ||
+          endsWith(ruleId, "no-import-type-side-effects")
         );
       },
       source,
@@ -54,17 +60,18 @@ async function createFixer() {
   };
 }
 
-const typeUse = `export type All = ${names.join(" | ")};\n`;
+const typeUse = `export type All = ${join(names, " | ")};\n`;
 
 describe("type barrel imports", () => {
   test("merge imports of a type-only role's modules into one barrel import", async () => {
     const fixImports = await createFixer();
 
-    const source = names
-      .map((name) => {
+    const source = join(
+      map(names, (name) => {
         return `import type { ${name} } from "#project/feature/types/${name}.ts";\n`;
-      })
-      .join("");
+      }),
+      "",
+    );
 
     expect(
       await fixImports(
@@ -72,7 +79,7 @@ describe("type barrel imports", () => {
         `${source}\n${typeUse}`,
       ),
     ).toBe(
-      `import type { ${names.join(", ")} } from "#project/feature/types";\n\n${typeUse}`,
+      `import type { ${join(names, ", ")} } from "#project/feature/types";\n\n${typeUse}`,
     );
   });
 

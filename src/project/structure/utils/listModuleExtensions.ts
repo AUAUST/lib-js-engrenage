@@ -1,4 +1,4 @@
-import { toDeduplicated } from "@auaust/toolkit/array";
+import { filter, flatMap, toDeduplicated } from "@auaust/toolkit/array";
 
 /**
  * The extensions of `languages` whose files are modules, in their order.
@@ -7,9 +7,9 @@ export function listModuleExtensions(
   languages: readonly LanguageEntry[],
 ): readonly string[] {
   return toDeduplicated(
-    languages
-      .filter(isModuleLanguage)
-      .flatMap((language) => language.extensions),
+    flatMap(filter(languages, isModuleLanguage), (language) => {
+      return language.extensions;
+    }),
   );
 }
 

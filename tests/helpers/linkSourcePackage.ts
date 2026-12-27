@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { inject } from "vitest";
 
 import { isString } from "@auaust/toolkit";
+import { map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import manifest from "#package.json" with { type: "json" };
@@ -40,7 +41,7 @@ export function linkSourcePackage(target: string): void {
   }
 
   const exports = record(
-    entries(manifest.exports).map(([path, target]) => {
+    map(entries(manifest.exports), ([path, target]) => {
       const source = getOwn(sources, path);
 
       return [path, isString(source) ? `./${source}` : target];

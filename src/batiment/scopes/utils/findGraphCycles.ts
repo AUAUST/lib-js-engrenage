@@ -1,4 +1,10 @@
-import { flatMap, toDeduplicated } from "@auaust/toolkit/array";
+import {
+  flatMap,
+  includes,
+  map,
+  toDeduplicated,
+  toSorted,
+} from "@auaust/toolkit/array";
 
 function findComponents(
   graph: ReadonlyMap<string, readonly string[]>,
@@ -27,7 +33,7 @@ function findComponents(
       if (nextOrder === undefined) {
         visit(next);
         lower(node, reach.get(next) ?? position);
-      } else if (stack.includes(next)) {
+      } else if (includes(stack, next)) {
         lower(node, nextOrder);
       }
     }
@@ -106,19 +112,19 @@ export function findGraphCycles(
   links: ReadonlyMap<string, readonly string[]>,
 ): (readonly string[])[] {
   const graph = new Map(
-    [...links.keys()].sort().map((node) => {
-      return [node, toDeduplicated(links.get(node) ?? []).toSorted()] as const;
+    map(toSorted(links.keys()), (node) => {
+      return [node, toSorted(toDeduplicated(links.get(node) ?? []))] as const;
     }),
   );
 
   const cycles = flatMap(
     findComponents(graph),
     (component): (readonly string[])[] => {
-      const [start] = [...component].sort();
+      const [start] = toSorted(component);
 
       if (
         start === undefined ||
-        (component.length === 1 && graph.get(start)?.includes(start) !== true)
+        (component.length === 1 && includes(graph.get(start), start) !== true)
       ) {
         return [];
       }
@@ -127,7 +133,7 @@ export function findGraphCycles(
     },
   );
 
-  return cycles.toSorted((a, b) => {
+  return toSorted(cycles, (a, b) => {
     return (a[0] ?? "").localeCompare(b[0] ?? "");
   });
 }

@@ -1,3 +1,5 @@
+import { filter, some } from "@auaust/toolkit/array";
+
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import type { StructureNode } from "#batiment/structure";
 import type { Filesystem } from "#foundation/filesystem";
@@ -11,10 +13,10 @@ export async function listRoleModules(
 ): Promise<Files> {
   const files = await filesystem.list(node.path);
 
-  return files.filter((file) => {
+  return filter(files, (file) => {
     return (
       isModule(file) &&
-      !node.children.some((child) => isBelow(child.path, file))
+      !some(node.children, (child) => isBelow(child.path, file))
     );
   });
 }

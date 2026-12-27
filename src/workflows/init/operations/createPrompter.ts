@@ -7,7 +7,9 @@ import {
   text as textPrompt,
 } from "@clack/prompts";
 
+import { filter, find, includes, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
+import { trim } from "@auaust/toolkit/string";
 
 import type { Prompter } from "#project/steps";
 
@@ -18,7 +20,7 @@ function abort(): never {
 }
 
 function requireValue(value: string | undefined): string | undefined {
-  return value === undefined || value.trim() === ""
+  return value === undefined || trim(value) === ""
     ? "Enter a value"
     : undefined;
 }
@@ -56,7 +58,7 @@ export function createPrompter({ yes }: { yes: boolean }): Prompter {
       return initial;
     }
 
-    const options = values.map((value): { value: string } => {
+    const options = map(values, (value): { value: string } => {
       return {
         value,
       };
@@ -72,7 +74,7 @@ export function createPrompter({ yes }: { yes: boolean }): Prompter {
       abort();
     }
 
-    const chosen = values.find((value) => value === answer);
+    const chosen = find(values, (value) => value === answer);
 
     if (chosen === undefined) {
       throw new Error(`${answer} is not one of the offered choices`);
@@ -96,7 +98,7 @@ export function createPrompter({ yes }: { yes: boolean }): Prompter {
       abort();
     }
 
-    return answer.trim();
+    return trim(answer);
   }
 
   async function multiselect<Value extends string>(
@@ -110,7 +112,7 @@ export function createPrompter({ yes }: { yes: boolean }): Prompter {
 
     const answer = await multiselectPrompt({
       message,
-      options: values.map((value): { value: string } => {
+      options: map(values, (value): { value: string } => {
         return {
           value,
         };
@@ -123,7 +125,7 @@ export function createPrompter({ yes }: { yes: boolean }): Prompter {
       abort();
     }
 
-    return values.filter((value) => answer.includes(value));
+    return filter(values, (value) => includes(answer, value));
   }
 
   return freeze({

@@ -1,6 +1,9 @@
 import { mkdir, rm, stat, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute } from "node:path";
 
+import { filter, map, some, toSorted } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import {
   isMissingError,
   isWithin,
@@ -42,7 +45,7 @@ async function describeRevision(
 
   const changed = await history.listUncommitted(root);
 
-  const uncommitted = changed.some((file) => {
+  const uncommitted = some(changed, (file) => {
     return consumed.has(file);
   });
 
@@ -91,13 +94,13 @@ export function createBuildSources({
       return;
     }
 
-    const candidates = [...consumed].sort();
+    const candidates = toSorted(consumed);
 
-    const present = await Promise.all(
-      candidates.map((source) => isFile(resolveWithin(root, source))),
+    const present = await awaitAll(
+      map(candidates, (source) => isFile(resolveWithin(root, source))),
     );
 
-    const sources = candidates.filter((_source, index) => present[index]);
+    const sources = filter(candidates, (_source, index) => present[index]);
 
     const written: BuildSourcesRecord = {
       sources,

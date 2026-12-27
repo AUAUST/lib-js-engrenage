@@ -1,5 +1,5 @@
-import { isError } from "@auaust/toolkit/error";
-import { inspect, isString } from "@auaust/toolkit/string";
+import { isError, isString } from "@auaust/toolkit";
+import { inspect } from "@auaust/toolkit/string";
 
 /**
  * The text reporting a caught or rejected `value`: an error's message, a string

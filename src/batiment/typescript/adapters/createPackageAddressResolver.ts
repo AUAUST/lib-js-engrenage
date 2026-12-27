@@ -1,6 +1,6 @@
 import { basename, extname } from "node:path";
 
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, join, map } from "@auaust/toolkit/array";
 import {
   defined,
   entries,
@@ -8,6 +8,7 @@ import {
   getOwn,
   record,
 } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { entryRoleName } from "#batiment/roles/constants";
 import {
@@ -32,10 +33,10 @@ function toSubpath(segments: readonly string[], node: StructureNode): string {
   const declared = node.contributed?.specifier;
 
   if (declared === undefined) {
-    return `${subpathPrefix}${segments.join("/")}`;
+    return `${subpathPrefix}${join(segments, "/")}`;
   }
 
-  return declared.startsWith(subpathPrefix)
+  return startsWith(declared, subpathPrefix)
     ? declared
     : `${subpathPrefix}${declared}`;
 }
@@ -48,14 +49,14 @@ function collectRoleSubpaths(
   roles: Roles,
   atRoot = subpath === rootSubpath,
 ): (readonly [string, File])[] {
-  return entries(node.roleFiles ?? {}).flatMap(([role, files]) => {
+  return flatMap(entries(node.roleFiles ?? {}), ([role, files]) => {
     const contract = getOwn(roles, role)?.contract;
 
     if (contract === undefined || !isPlaced(contract.subpath, atRoot)) {
       return [];
     }
 
-    return files.map((file) => {
+    return map(files, (file) => {
       return [`${subpath}/${basename(file, extname(file))}`, file] as const;
     });
   });
@@ -65,7 +66,7 @@ function collectDeclaredExports(
   subpath: string,
   node: StructureNode,
 ): (readonly [string, File])[] {
-  return entries(node.contributed?.exports ?? {}).map(([name, file]) => {
+  return map(entries(node.contributed?.exports ?? {}), ([name, file]) => {
     return [`${subpath}/${name}`, `${node.path}/${file}`] as const;
   });
 }
@@ -83,7 +84,7 @@ function collectRoleBarrels(
     return [];
   }
 
-  return node.children.flatMap((child) => {
+  return flatMap(node.children, (child) => {
     const contract = child.kind === "role" && child.role !== undefined
       ? getOwn(roles, child.role)?.contract
       : undefined;
@@ -107,11 +108,11 @@ function listPrivateExports({
   root,
   sourcesOf,
 }: WalkedNamespace): StructureDiagnostic[] {
-  return collectStructureNodes(root)
-    .filter((node) => {
+  return map(
+    filter(collectStructureNodes(root), (node) => {
       return node.contributed?.exports !== undefined && node.public !== true;
-    })
-    .map(({ path }) => {
+    }),
+    ({ path }) => {
       const source = sourcesOf(path)?.["exports"];
 
       return freeze({
@@ -123,7 +124,8 @@ function listPrivateExports({
         files: freeze(assemble(source?.files)),
         ...defined({ config: source?.config }),
       });
-    });
+    },
+  );
 }
 
 /**
@@ -143,7 +145,7 @@ export function createPackageAddressResolver({
     const rootEntry = getRootEntryFile(namespace);
     const directories = listNamespaceDirectories(namespace);
 
-    const rootEntries = directories.flatMap(({ node }) => {
+    const rootEntries = flatMap(directories, ({ node }) => {
       return getOwn(node.roleFiles ?? {}, entryRoleName) ?? [];
     });
 
@@ -151,7 +153,7 @@ export function createPackageAddressResolver({
       node: StructureNode,
       segments: readonly string[],
     ): (readonly [string, File])[] {
-      return node.children.flatMap((child) => {
+      return flatMap(node.children, (child) => {
         if (child.kind === "namespace") {
           return collectEntries(child, segments);
         }
@@ -191,10 +193,15 @@ export function createPackageAddressResolver({
     }
 
     for (const [subpath, file] of [
-      ...rootEntries
-        .filter((file) => file === rootEntry)
-        .map((file) => [rootSubpath, file] as const),
-      ...directories.flatMap(({ node }) => {
+      ...map(
+        filter(rootEntries, (file) => {
+          return file === rootEntry;
+        }),
+        (file) => {
+          return [rootSubpath, file] as const;
+        },
+      ),
+      ...flatMap(directories, ({ node }) => {
         const subpath = node.qualified === true
           ? `${subpathPrefix}${qualifyPath(node, rootSubpath)}`
           : rootSubpath;

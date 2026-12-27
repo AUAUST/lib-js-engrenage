@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { createRolePreset, entry } from "@auaust/engrenage/roles";
-import { assemble } from "@auaust/toolkit/array";
+import { assemble, filter, sort } from "@auaust/toolkit/array";
 
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
@@ -47,7 +47,7 @@ async function sharedSpecifiers(...args: Parameters<typeof loadSource>) {
 
   const { src } = await config.resolve("structure");
 
-  return (src?.diagnostics ?? []).filter(({ code }) => {
+  return filter(src?.diagnostics ?? [], ({ code }) => {
     return code === "shared-specifier";
   });
 }
@@ -117,7 +117,7 @@ describe("domain entries", () => {
     const { src } = await config.resolve("structure");
 
     expect(
-      (src?.diagnostics ?? []).filter(({ code }) => {
+      filter(src?.diagnostics ?? [], ({ code }) => {
         return code === "private-domain-exports";
       }),
     ).toMatchObject([
@@ -372,7 +372,7 @@ describe("domain entries", () => {
       "{ internals: true }",
     );
 
-    expect(assemble(diagnostic?.files).sort()).toEqual([
+    expect(sort(assemble(diagnostic?.files))).toEqual([
       "src/tools/alpha/index.ts",
       "src/tools/beta/entry.ts",
     ]);

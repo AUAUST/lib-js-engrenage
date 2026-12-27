@@ -1,5 +1,8 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { entries, fromEntries } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
@@ -153,8 +156,8 @@ describe("reportClones", () => {
       "mu",
     ];
 
-    const modules = Object.fromEntries(
-      names.map((name) => {
+    const modules = fromEntries(
+      map(names, (name) => {
         return [
           `src/modules/first/utils/${name}.ts`,
           `export function ${name}() {}\n`,
@@ -197,7 +200,7 @@ describe("reportClones", () => {
       ["jscpd"],
     );
 
-    for (const [file, content] of Object.entries(modules)) {
+    for (const [file, content] of entries(modules)) {
       project.write(file, content);
     }
 

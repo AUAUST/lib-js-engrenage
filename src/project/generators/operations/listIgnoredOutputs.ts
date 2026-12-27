@@ -1,3 +1,5 @@
+import { filter, flatMap, sort } from "@auaust/toolkit/array";
+
 import { createGlobMatcher } from "#foundation/filesystem";
 import { listGenerators } from "#project/generators/operations/listGenerators.ts";
 import type { LoadedConfig } from "#project/config";
@@ -10,7 +12,7 @@ import type { Files } from "#types";
 export async function listIgnoredOutputs(config: LoadedConfig): Promise<Files> {
   const generators = await listGenerators(config);
 
-  const outputs = generators.flatMap(({ outputs }) => outputs);
+  const outputs = flatMap(generators, ({ outputs }) => outputs);
 
   if (outputs.length === 0) {
     return [];
@@ -24,5 +26,5 @@ export async function listIgnoredOutputs(config: LoadedConfig): Promise<Files> {
 
   const files = await filesystem.glob(outputs);
 
-  return [...files].filter((file) => isIgnored(file)).sort();
+  return sort(filter([...files], (file) => isIgnored(file)));
 }

@@ -1,5 +1,8 @@
 import { expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+import { fromEntries } from "@auaust/toolkit/object";
+
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { createLefthookStep } from "#tools/lefthook/setup/createLefthookStep.ts";
@@ -15,7 +18,7 @@ test.each([
   "tells whether a project holding %j lacks the step: %s",
   async (files, missing) => {
     const { root } = createTemporaryProject(
-      Object.fromEntries(files.map((file) => [file, "pre-commit: {}\n"])),
+      fromEntries(map(files, (file) => [file, "pre-commit: {}\n"])),
     );
 
     const context = await createStepContext({

@@ -1,13 +1,16 @@
 import type { WordPart } from "sh-syntax";
 
+import { join, map } from "@auaust/toolkit/array";
+
 const braceSequence = /\{(?:-?\d+\.\.-?\d+|[A-Za-z]\.\.[A-Za-z])(?:\.\.-?\d+)?\}/;
 
 function readUnquoted(parts: readonly WordPart[]) {
-  return parts
-    .map((part) => {
+  return join(
+    map(parts, (part) => {
       return part.type === "Lit" ? part.value.replaceAll(/\\./gs, "_") : "_";
-    })
-    .join("");
+    }),
+    "",
+  );
 }
 
 function hasBraceList(text: string) {

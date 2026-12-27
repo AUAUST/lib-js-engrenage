@@ -1,5 +1,5 @@
 import { loadListedPackage } from "@auaust/nexus/extensions";
-import { map } from "@auaust/toolkit/array";
+import { join, map } from "@auaust/toolkit/array";
 
 import { findInstalledPackage } from "#foundation/data";
 import type { Extension, MissingSlotPackage } from "#project/config/types";
@@ -75,7 +75,7 @@ export async function loadPackageExtension(
     });
 
     throw new Error(
-      `Package "${name}", listed in the extensions of ${source}, exports none of the paths engrenage reads here, or maps them to missing files: ${[...absentPaths].join(", ")}\n${reasons.join("\n")}`,
+      `Package "${name}", listed in the extensions of ${source}, exports none of the paths engrenage reads here, or maps them to missing files: ${join([...absentPaths], ", ")}\n${join(reasons, "\n")}`,
       { cause },
     );
   }

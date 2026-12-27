@@ -1,5 +1,6 @@
-import { isString, iterable } from "@auaust/toolkit";
+import { isNotString, iterable } from "@auaust/toolkit";
 import { assemble, filter, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { loadLazy } from "#foundation/modules";
 import { fixedOptions } from "#tools/prettier/constants";
@@ -36,7 +37,7 @@ export async function createPrettierConfig(
   config: LoadedConfig,
   options: Config = {},
 ): Promise<Config> {
-  const [conventions, docs, contributions] = await Promise.all([
+  const [conventions, docs, contributions] = await awaitAll([
     config.resolve("format"),
     config.resolve("docs"),
     config.context.registry.contributions("prettier.plugins", config),
@@ -44,13 +45,13 @@ export async function createPrettierConfig(
 
   const entries = map(contributions, ({ entry }) => entry);
 
-  const contributed = await Promise.all(iterable.map(entries, loadLazy));
+  const contributed = await awaitAll(iterable.map(entries, loadLazy));
 
   const plugins = assemble(options.plugins, contributed);
 
   // @debt plugins named by a string or URL are loaded by Prettier, so the layout plugin cannot wrap their parsers nor the printer plugin chain their `estree` printer, and both shadow them with Prettier's own
   const loaded = filter(plugins, (plugin): plugin is Plugin => {
-    return !isString(plugin) && !(plugin instanceof URL);
+    return isNotString(plugin) && !(plugin instanceof URL);
   });
 
   return {

@@ -6,8 +6,9 @@ import {
   SyntaxKind,
 } from "typescript";
 
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { filter, isNonEmptyArray } from "@auaust/toolkit/array";
 import { min } from "@auaust/toolkit/math";
+import { includes } from "@auaust/toolkit/string";
 
 import {
   findCommentLines,
@@ -75,7 +76,7 @@ function trimTags(
   const lines = findCommentLines(code, [start, end]);
   const from = lines?.[0] ?? start;
   const block = parseJsdoc(code.slice(from, end), from);
-  const tags = block.tags.filter(({ name }) => !internal.has(name));
+  const tags = filter(block.tags, ({ name }) => !internal.has(name));
 
   if (tags.length === block.tags.length) {
     return;
@@ -91,7 +92,7 @@ function trimTags(
     return;
   }
 
-  if (lines === undefined && !code.slice(start, end).includes("\n")) {
+  if (lines === undefined && !includes(code.slice(start, end), "\n")) {
     for (const tag of block.tags) {
       if (!internal.has(tag.name)) {
         continue;

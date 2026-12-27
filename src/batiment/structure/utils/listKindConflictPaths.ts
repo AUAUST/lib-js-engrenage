@@ -1,3 +1,4 @@
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { entries, hasOwn, keys } from "@auaust/toolkit/object";
 import type { OptionPath } from "@auaust/nexus/options";
 
@@ -14,20 +15,23 @@ export function listKindConflictPaths({
     node: NamespaceDeclaration | DomainDeclaration,
     option: OptionPath,
   ): OptionPath[] {
-    const conflicts = keys(node.namespaces)
-      .filter((name) => hasOwn(node.domains, name))
-      .flatMap((name) => {
+    const conflicts = flatMap(
+      filter(keys(node.namespaces), (name) => {
+        return hasOwn(node.domains, name);
+      }),
+      (name) => {
         return [
           [...option, "namespaces", name],
           [...option, "domains", name],
         ];
-      });
+      },
+    );
 
-    const namespaces = entries(node.namespaces).flatMap(([name, child]) => {
+    const namespaces = flatMap(entries(node.namespaces), ([name, child]) => {
       return visit(child, [...option, "namespaces", name]);
     });
 
-    const domains = entries(node.domains).flatMap(([name, child]) => {
+    const domains = flatMap(entries(node.domains), ([name, child]) => {
       return visit(child, [...option, "domains", name]);
     });
 

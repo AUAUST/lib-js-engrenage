@@ -1,5 +1,7 @@
 import { basename } from "node:path";
 
+import { filter, map } from "@auaust/toolkit/array";
+
 import { environmentMetadataFile } from "#batiment/environments/constants";
 import {
   domainMetadataFile,
@@ -24,9 +26,10 @@ const unowned: ReadonlySet<string> = new Set([
 export function listStrayFiles(
   assigned: readonly (readonly [File, string | undefined])[],
 ): File[] {
-  return assigned
-    .filter(([file, role]) => {
+  return map(
+    filter(assigned, ([file, role]) => {
       return role === undefined && !unowned.has(basename(file));
-    })
-    .map(([file]) => file);
+    }),
+    ([file]) => file,
+  );
 }

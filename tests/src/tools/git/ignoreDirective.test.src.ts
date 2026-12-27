@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 
-import { map } from "@auaust/toolkit/array";
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -21,15 +22,18 @@ describe("ignore directive", () => {
             outDir: "dist",
           },
         }),
-        ".gitignore": [
-          "# @ignore env",
-          "stale",
-          "# @ignore project",
-          "# @end",
-          "",
-          ".local-notes",
-          "",
-        ].join("\n"),
+        ".gitignore": join(
+          [
+            "# @ignore env",
+            "stale",
+            "# @ignore project",
+            "# @end",
+            "",
+            ".local-notes",
+            "",
+          ],
+          "\n",
+        ),
       }),
     );
 
@@ -45,33 +49,36 @@ describe("ignore directive", () => {
     ]);
 
     expect(project.read(".gitignore")).toBe(
-      [
-        "# @ignore env",
-        "",
-        "# Environment",
-        ".env",
-        ".env.*",
-        "!.env.example",
-        "",
-        "# @ignore project",
-        "",
-        "# Output",
-        "/dist",
-        "",
-        "# Coverage",
-        "/coverage",
-        "",
-        "# Agent stats",
-        "/.ai/stats",
-        "",
-        "# Linked checkouts",
-        "/.config/engrenage/links.json",
-        "",
-        "# @end",
-        "",
-        ".local-notes",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "# @ignore env",
+          "",
+          "# Environment",
+          ".env",
+          ".env.*",
+          "!.env.example",
+          "",
+          "# @ignore project",
+          "",
+          "# Output",
+          "/dist",
+          "",
+          "# Coverage",
+          "/coverage",
+          "",
+          "# Agent stats",
+          "/.ai/stats",
+          "",
+          "# Linked checkouts",
+          "/.config/engrenage/links.json",
+          "",
+          "# @end",
+          "",
+          ".local-notes",
+          "",
+        ],
+        "\n",
+      ),
     );
 
     await runSync(config, { names: ["blocks"] });
@@ -105,27 +112,30 @@ describe("ignore directive", () => {
     await config.context.filesystem.flush();
 
     expect(project.read(".gitignore")).toBe(
-      [
-        "# @ignore project",
-        "",
-        "# Output",
-        "/dist",
-        "",
-        "# Cache",
-        "/.cache",
-        "",
-        "# Coverage",
-        "/coverage",
-        "",
-        "# Agent stats",
-        "/.ai/stats",
-        "",
-        "# Linked checkouts",
-        "/.config/engrenage/links.json",
-        "",
-        "# @end",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "# @ignore project",
+          "",
+          "# Output",
+          "/dist",
+          "",
+          "# Cache",
+          "/.cache",
+          "",
+          "# Coverage",
+          "/coverage",
+          "",
+          "# Agent stats",
+          "/.ai/stats",
+          "",
+          "# Linked checkouts",
+          "/.config/engrenage/links.json",
+          "",
+          "# @end",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
@@ -135,21 +145,24 @@ describe("ignore directive", () => {
     });
 
     expect(await fillBlocks(config, ".gitignore")).toBe(
-      [
-        "# @ignore project",
-        "",
-        "# Coverage",
-        "/coverage",
-        "",
-        "# Linked checkouts",
-        "/.config/engrenage/links.json",
-        "",
-        "# External fixture",
-        "/external-output",
-        "",
-        "# @end",
-        "",
-      ].join("\n"),
+      join(
+        [
+          "# @ignore project",
+          "",
+          "# Coverage",
+          "/coverage",
+          "",
+          "# Linked checkouts",
+          "/.config/engrenage/links.json",
+          "",
+          "# External fixture",
+          "/external-output",
+          "",
+          "# @end",
+          "",
+        ],
+        "\n",
+      ),
     );
   });
 
@@ -168,10 +181,10 @@ describe("ignore directive", () => {
 
     await config.context.filesystem.flush();
 
-    const lines = project.read(".gitignore").split("\n");
+    const lines = split(project.read(".gitignore"), "\n");
 
-    const titles = lines.filter((line) => {
-      return line.startsWith("# ") && !line.startsWith("# @");
+    const titles = filter(lines, (line) => {
+      return startsWith(line, "# ") && !startsWith(line, "# @");
     });
 
     expect(titles).toEqual(
@@ -183,7 +196,7 @@ describe("ignore directive", () => {
 
   test("ignores agent worktrees by default", () => {
     expect(
-      defaultIgnores.flatMap(({ globs }) => {
+      flatMap(defaultIgnores, ({ globs }) => {
         return globs;
       }),
     ).toContain(".claude/worktrees");

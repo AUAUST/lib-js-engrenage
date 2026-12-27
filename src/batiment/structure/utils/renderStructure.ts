@@ -1,5 +1,5 @@
 import { renderDenseEntry } from "@auaust/extendo/reports";
-import { assemble, flatMap } from "@auaust/toolkit/array";
+import { assemble, filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import { createStructureTree } from "#batiment/structure/utils/createStructureTree.ts";
@@ -26,9 +26,12 @@ export function renderStructure(
               detailed: true,
             }),
           ),
-          namespace.diagnostics
-            .filter(({ code }) => code === "unreached")
-            .map(renderStructureDiagnostic),
+          map(
+            filter(namespace.diagnostics, ({ code }) => {
+              return code === "unreached";
+            }),
+            renderStructureDiagnostic,
+          ),
         );
   });
 }

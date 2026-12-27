@@ -1,3 +1,5 @@
+import { toPromise } from "@auaust/toolkit/async";
+
 import { createDiscoveredSection } from "#tests/helpers/createDiscoveredSection.ts";
 import { createOptionsSection } from "#tests/helpers/createOptionsSection.ts";
 import type { Extension } from "#project/config";
@@ -12,13 +14,13 @@ export function createLiquid(owns: readonly string[] = []): Extension {
       keys: {
         "liquid": {
           load() {
-            return Promise.resolve(createDiscoveredSection("liquid"));
+            return toPromise(createDiscoveredSection("liquid"));
           },
         },
         "liquid.options": {
           input: "liquid",
           load() {
-            return Promise.resolve(createOptionsSection(["liquid"]));
+            return toPromise(createOptionsSection(["liquid"]));
           },
         },
       },

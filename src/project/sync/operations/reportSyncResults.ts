@@ -1,3 +1,4 @@
+import { some } from "@auaust/toolkit/array";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { formatSyncResult } from "#foundation/filesystem";
@@ -8,7 +9,7 @@ export function reportSyncResults(results: SyncResults, reporter: Reporter) {
     reporter.log(formatSyncResult(result));
   }
 
-  if (results.some(({ status }) => status === "outdated")) {
+  if (some(results, ({ status }) => status === "outdated")) {
     process.exitCode = 1;
   }
 }

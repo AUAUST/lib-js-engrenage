@@ -3,6 +3,9 @@ import { existsSync } from "node:fs";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { filter, first, join, last, map, some } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
@@ -12,11 +15,10 @@ import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import engrenage from "#bin/engrenage";
 
-const emptyBlock = [
-  "<!-- @reference ./.claude/shared.md -->",
-  "<!-- @end -->",
-  "",
-].join("\n");
+const emptyBlock = join(
+  ["<!-- @reference ./.claude/shared.md -->", "<!-- @end -->", ""],
+  "\n",
+);
 
 function createProject() {
   const project = hostMetalbrain(
@@ -62,13 +64,13 @@ describe(
 
       expect(process.exitCode).toBeUndefined();
 
-      expect(messages.at(0)).toStrictEqual({
+      expect(first(messages)).toStrictEqual({
         level: "info",
         text: "Checking synced files...",
         data: undefined,
       });
 
-      expect(messages.at(-1)?.text).toBe("All good!");
+      expect(last(messages)?.text).toBe("All good!");
     });
 
     test("reports the agent findings of a check to the run's reporter", async () => {
@@ -78,13 +80,13 @@ describe(
 
       const { messages } = await runDefinition(engrenage, "sync", "--check");
 
-      const findings = messages.filter(({ text }) => {
-        return text.startsWith("claude · ");
+      const findings = filter(messages, ({ text }) => {
+        return startsWith(text, "claude · ");
       });
 
       expect(findings).not.toEqual([]);
 
-      expect(findings.some(({ level }) => level === "log")).toBe(false);
+      expect(some(findings, ({ level }) => level === "log")).toBe(false);
     });
 
     test("checks only the selected targets and the fill targets without writing", async () => {
@@ -96,7 +98,7 @@ describe(
 
       expect(process.exitCode).toBe(1);
 
-      expect(messages.map(({ text }) => text)).toEqual([
+      expect(map(messages, ({ text }) => text)).toEqual([
         "Checking synced files...",
         "outdated: .vscode/settings.json",
         "outdated: AGENTS.md",
@@ -133,19 +135,22 @@ describe(
       project.write("AGENTS.md", agents);
 
       execSync(
-        [
-          "mkdir -p .config/engrenage .config/metalbrain",
-          "find .engrenage -name github.json -exec mv {} .config/metalbrain/ ';'",
-          "find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'",
-          "find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'",
-          "rm -r .engrenage",
-        ].join("\n"),
+        join(
+          [
+            "mkdir -p .config/engrenage .config/metalbrain",
+            "find .engrenage -name github.json -exec mv {} .config/metalbrain/ ';'",
+            "find .engrenage -name word-caps.json -exec mv {} .config/metalbrain/ ';'",
+            "find .engrenage -name '*.json' -exec mv {} .config/engrenage/ ';'",
+            "rm -r .engrenage",
+          ],
+          "\n",
+        ),
         { cwd: project.root, stdio: "pipe" },
       );
 
       const { messages } = await runDefinition(engrenage, "sync", "--check");
 
-      expect(messages.at(-1)?.text).toBe("All good!");
+      expect(last(messages)?.text).toBe("All good!");
     });
 
     test("stops before writing on a blocking structure diagnostic of a workspace", async () => {

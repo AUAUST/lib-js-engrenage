@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { values } from "@auaust/toolkit/object";
 
 import type { ConfigResolver, LoadedConfig } from "#project/config";
@@ -11,8 +13,8 @@ export async function listScopeConfigs(
 ): Promise<readonly LoadedConfig[]> {
   const { scopes } = await config.resolve("scopes");
 
-  return Promise.all(
-    values(scopes).map(({ dir }) => {
+  return awaitAll(
+    map(values(scopes), ({ dir }) => {
       return config.context.scope(dir);
     }),
   );

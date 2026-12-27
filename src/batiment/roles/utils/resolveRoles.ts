@@ -1,5 +1,6 @@
-import { object } from "@auaust/toolkit";
-import { entries, freeze, record } from "@auaust/toolkit/object";
+import { freeze, object } from "@auaust/toolkit";
+import { filter, includes, join } from "@auaust/toolkit/array";
+import { entries, record } from "@auaust/toolkit/object";
 
 import { registerRoles } from "#batiment/roles/utils/registerRoles.ts";
 import type {
@@ -54,14 +55,14 @@ export function resolveRoles({
   const resolved: Record<string, ResolvedRoleContract> = {};
 
   for (const [name, contract] of entries(registry.contracts)) {
-    if (contract.optIn && !scopes.includes(name)) {
+    if (contract.optIn && !includes(scopes, name)) {
       continue;
     }
 
     for (const [position, level] of entries(contract.effects)) {
-      if (level !== undefined && !effects.levels.includes(level)) {
+      if (level !== undefined && !includes(effects.levels, level)) {
         throw new Error(
-          `The role ${name} is ranked ${level} for its ${position}, which is not one of the effect levels of ${namespace}: ${effects.levels.join(", ")}`,
+          `The role ${name} is ranked ${level} for its ${position}, which is not one of the effect levels of ${namespace}: ${join(effects.levels, ", ")}`,
         );
       }
     }
@@ -71,7 +72,7 @@ export function resolveRoles({
       : freeze({ ...contract, typeOnly: false });
   }
 
-  const aliases = entries(registry.aliases).filter(([, target]) => {
+  const aliases = filter(entries(registry.aliases), ([, target]) => {
     return target in resolved;
   });
 

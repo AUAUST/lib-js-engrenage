@@ -5,6 +5,7 @@ import {
   toDeduplicated,
   toSorted,
 } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, mapValues } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
@@ -26,7 +27,7 @@ export async function listPerFileIgnores(
   );
 
   // @debt a slot's type reaches a program only when some file imports the port declaring it, so the entry type is named here for tsconfigs whose files never import it otherwise
-  const ignores = await Promise.all(
+  const ignores = await awaitAll(
     map(contributions, async ({ entry }: { entry: PerFileIgnoreEntry }) => {
       const files = await (await loadLazy(entry))(config);
 

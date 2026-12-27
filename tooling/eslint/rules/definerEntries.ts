@@ -1,5 +1,7 @@
 import { basename, extname, resolve } from "node:path";
 
+import { findLast } from "@auaust/toolkit/array";
+
 import { readEntryExports } from "#tooling/eslint/operations/readEntryExports.ts";
 import { defineRoleRule } from "#tools/eslint";
 
@@ -10,7 +12,7 @@ export const definerEntries = defineRoleRule({
     notExported: "Export `{{name}}` from the entry `{{entry}}`.",
   },
   create(context, entity, { entryFile }) {
-    const domain = entity.lineage.findLast(({ kind }) => kind === "domain");
+    const domain = findLast(entity.lineage, ({ kind }) => kind === "domain");
 
     if (entryFile === undefined || domain === undefined) {
       return {};

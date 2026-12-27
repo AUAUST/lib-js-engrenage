@@ -1,5 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 import { dataEntry, lineEntry } from "@auaust/extendo/reports";
+import { map, some } from "@auaust/toolkit/array";
 
 import {
   listAddressCollisions,
@@ -45,7 +46,7 @@ export default async function ({
   reporter.log(
     dataEntry(
       { facts: report.facts, diagnostics: report.diagnostics },
-      lines.map((line) => {
+      map(lines, (line) => {
         return lineEntry(line);
       }),
     ),
@@ -67,7 +68,7 @@ export default async function ({
 
   if (
     check &&
-    report.diagnostics.some(({ severity }) => {
+    some(report.diagnostics, ({ severity }) => {
       return severity === "error";
     })
   ) {

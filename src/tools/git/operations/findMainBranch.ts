@@ -1,3 +1,6 @@
+import { find, map } from "@auaust/toolkit/array";
+import { split, trim } from "@auaust/toolkit/string";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
 
@@ -20,18 +23,18 @@ export async function findMainBranch(
     "init.defaultBranch",
   ]);
 
-  const candidates = [configured.trim(), "main", "master"];
+  const candidates = [trim(configured), "main", "master"];
 
   const output = await runGit(root, [
     "for-each-ref",
     "--format=%(refname) %(symref:lstrip=3)",
     remoteHead,
-    ...candidates.map((branch) => `refs/heads/${branch}`),
+    ...map(candidates, (branch) => `refs/heads/${branch}`),
   ]);
 
   const references = new Map(
-    output.split("\n").map((line) => {
-      const [name = "", target = ""] = line.split(" ");
+    map(split(output, "\n"), (line) => {
+      const [name = "", target = ""] = split(line, " ");
 
       return [name, target] as const;
     }),
@@ -43,5 +46,5 @@ export async function findMainBranch(
     return published;
   }
 
-  return candidates.find((branch) => references.has(`refs/heads/${branch}`));
+  return find(candidates, (branch) => references.has(`refs/heads/${branch}`));
 }

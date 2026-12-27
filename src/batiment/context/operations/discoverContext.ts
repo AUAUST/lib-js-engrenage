@@ -1,5 +1,6 @@
 import { renderOptionPath } from "@auaust/nexus/options";
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, find, flatMap, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined, freeze, record } from "@auaust/toolkit/object";
 
 import { discoverEnvironments } from "#batiment/context/operations/discoverEnvironments.ts";
@@ -35,8 +36,8 @@ async function matchWorkspaces(
 ): Promise<readonly ExpectedWorkspaces[]> {
   const dirs = new Set(map(discovered, ({ dir }) => dir));
 
-  const listed = await Promise.all(
-    workspaces.map(async ({ glob }) => {
+  const listed = await awaitAll(
+    map(workspaces, async ({ glob }) => {
       return {
         glob,
         matched: await findDirectories(filesystem, await filesystem.glob(glob)),
@@ -47,7 +48,7 @@ async function matchWorkspaces(
   const claimed = new Map<Directory, Glob>();
 
   return freeze(
-    listed.map(({ glob, matched }) => {
+    map(listed, ({ glob, matched }) => {
       for (const dir of matched) {
         const other = claimed.get(dir);
 
@@ -62,8 +63,8 @@ async function matchWorkspaces(
 
       return freeze({
         glob,
-        dirs: freeze(matched.filter((dir) => dirs.has(dir))),
-        missing: freeze(matched.filter((dir) => !dirs.has(dir))),
+        dirs: freeze(filter(matched, (dir) => dirs.has(dir))),
+        missing: freeze(filter(matched, (dir) => !dirs.has(dir))),
       });
     }),
   );
@@ -95,8 +96,8 @@ async function placeNamespaces({
   ignored: Globs;
   filesystem: ReadableFilesystem;
 }) {
-  return Promise.all(
-    registry.namespaces.map(async (placement) => {
+  return awaitAll(
+    map(registry.namespaces, async (placement) => {
       const { name, dirs, files } = placement;
 
       const discovery = await discoverNamespace({
@@ -144,8 +145,8 @@ export async function discoverContext(
   );
 
   const matched = map(discovered.workspaces, (workspace) => {
-    const glob = expected.find(({ dirs }) => {
-      return dirs.includes(workspace.dir);
+    const glob = find(expected, ({ dirs }) => {
+      return includes(dirs, workspace.dir);
     })?.glob;
 
     return { workspace, glob };
@@ -153,13 +154,13 @@ export async function discoverContext(
 
   // @debt discoverWorkspaces still counts an unmatched workspace's directory as a scope root when it refuses `.environment.json` metafiles there, though under `report` the directory is no scope
   const unmatched = root.extraWorkspaces === "report"
-    ? matched.filter(({ glob }) => glob === undefined)
+    ? filter(matched, ({ glob }) => glob === undefined)
     : [];
 
-  const accepted = matched.filter((entry) => !unmatched.includes(entry));
+  const accepted = filter(matched, (entry) => !includes(unmatched, entry));
 
-  const workspaces = await Promise.all(
-    accepted.map(async ({ workspace, glob }) => {
+  const workspaces = await awaitAll(
+    map(accepted, async ({ workspace, glob }) => {
       const registry = await port.registry(
         freeze({ ...workspace, ...defined({ glob }) }),
       );
@@ -179,10 +180,10 @@ export async function discoverContext(
     }),
   ];
 
-  const placed = await Promise.all(
-    scopes.map(async (scope) => {
+  const placed = await awaitAll(
+    map(scopes, async (scope) => {
       const kinds = new Map(
-        scope.registry.kinds.map((kind) => [kind.name, kind]),
+        map(scope.registry.kinds, (kind) => [kind.name, kind] as const),
       );
 
       return {
@@ -221,12 +222,12 @@ export async function discoverContext(
     ...environments.diagnostics,
   ];
 
-  const resolved = placed.map(({ dir, kinds, namespaces }) => {
+  const resolved = map(placed, ({ dir, kinds, namespaces }) => {
     return {
       dir,
-      namespaces: namespaces.map(({ placement, configured, discovery }) => {
-        const metafiles = namespaceMetafiles.namespaces.filter((metafile) => {
-          return discovery.dirs.includes(metafile.dir);
+      namespaces: map(namespaces, ({ placement, configured, discovery }) => {
+        const metafiles = filter(namespaceMetafiles.namespaces, (metafile) => {
+          return includes(discovery.dirs, metafile.dir);
         });
 
         const kind = resolveNamespaceKind({
@@ -246,7 +247,7 @@ export async function discoverContext(
     };
   });
 
-  const active = resolved.map(({ dir, namespaces }) => {
+  const active = map(resolved, ({ dir, namespaces }) => {
     const scope = map(namespaces, ({ placement, discovery }) => {
       return {
         name: placement.name,
@@ -255,9 +256,11 @@ export async function discoverContext(
       };
     });
 
-    return namespaces
-      .filter(({ discovery }) => discovery.active)
-      .map(({ placement, discovery, metafiles }) => {
+    return map(
+      filter(namespaces, ({ discovery }) => {
+        return discovery.active;
+      }),
+      ({ placement, discovery, metafiles }) => {
         const statements = discovery.kind.structure === undefined
           ? describeUnstructuredNamespace({
               dir: discovery.dirs[0] ?? getNamespaceId(dir, placement.name),
@@ -283,7 +286,8 @@ export async function discoverContext(
             ...statements,
           },
         };
-      });
+      },
+    );
   });
 
   const [rootNamespaces = [], ...workspaceNamespaces] = active;
@@ -292,9 +296,10 @@ export async function discoverContext(
     namespaces: map(rootNamespaces, ({ placement, namespace }) => {
       return { ...namespace, ...defined({ title: placement.title }) };
     }),
-    workspaces: workspaces.map(
+    workspaces: map(
+      workspaces,
       ({ workspace: { dir, file, purpose, debt }, glob }, index) => {
-        const declared = root.workspaces.find((workspace) => {
+        const declared = find(root.workspaces, (workspace) => {
           return workspace.glob === glob;
         });
 
@@ -327,12 +332,12 @@ export async function discoverContext(
     workspaces: freeze(map(workspaces, ({ workspace }) => workspace)),
     namespaces: freeze(
       record(
-        resolved.map(({ dir, namespaces }) => {
+        map(resolved, ({ dir, namespaces }) => {
           return [
             dir,
             freeze(
               record(
-                namespaces.map(({ placement, discovery }) => {
+                map(namespaces, ({ placement, discovery }) => {
                   return [placement.name, discovery] as const;
                 }),
               ),

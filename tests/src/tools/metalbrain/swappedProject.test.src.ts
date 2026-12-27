@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 import { listReferences } from "@auaust/metalbrain/instructions";
+import { join as toolkitJoin } from "@auaust/toolkit/array";
+import { trim } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -194,7 +196,7 @@ test(
 
     await listRelatedRecords(config, { subject: "feat: entry", body: [] });
 
-    const tree = runGit(project.root, "write-tree").trim();
+    const tree = trim(runGit(project.root, "write-tree"));
 
     const identity = {
       head: tree,
@@ -252,7 +254,7 @@ test(
       ]),
     );
 
-    expect(references.join("\n")).not.toContain(
+    expect(toolkitJoin(references, "\n")).not.toContain(
       "@auaust/metalbrain/metalbrain/",
     );
 

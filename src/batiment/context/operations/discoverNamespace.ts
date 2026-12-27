@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import { map } from "@auaust/toolkit/array";
+import { filter, map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { hasUnignoredFile } from "#batiment/context/operations/hasUnignoredFile.ts";
@@ -40,7 +40,7 @@ export async function discoverNamespace({
 }> {
   const reconciled = reconcileEnvironmentDirs(name, dirs, claims);
 
-  const kept = reconciled.filter((directory) => directory !== rootScope);
+  const kept = filter(reconciled, (directory) => directory !== rootScope);
 
   const walked = map(kept, (directory) => posix.join(scope, directory));
 

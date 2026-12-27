@@ -2,6 +2,8 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 import { isArray, isString } from "@auaust/toolkit";
+import { filter, map, toSorted } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { isWithin, pathExists, resolveWithin } from "#foundation/filesystem";
 import type { BuildRecord } from "#project/build/apis";
@@ -14,7 +16,7 @@ async function readManifest(manifest: File): Promise<string[]> {
 
   const content: unknown = JSON.parse(await readFile(manifest, "utf-8"));
 
-  return isArray(content) ? content.filter(isString) : [];
+  return isArray(content) ? filter(content, isString) : [];
 }
 
 // @debt the plugin hooks wrapping this module in tsdown and Vite are untested; no test runs a real build with `clean: "emitted"`
@@ -39,10 +41,15 @@ export function createEmittedManifest({
 
     const previous = await readManifest(manifest);
 
-    await Promise.all(
-      previous
-        .filter((file) => isWithin(outDir, file))
-        .map((file) => rm(resolveWithin(outDir, file), { force: true })),
+    await awaitAll(
+      map(
+        filter(previous, (file) => {
+          return isWithin(outDir, file);
+        }),
+        (file) => {
+          return rm(resolveWithin(outDir, file), { force: true });
+        },
+      ),
     );
   }
 
@@ -63,7 +70,7 @@ export function createEmittedManifest({
 
     await mkdir(dirname(manifest), { recursive: true });
 
-    await writeFile(manifest, JSON.stringify([...emitted].sort()));
+    await writeFile(manifest, JSON.stringify(toSorted(emitted)));
   }
 
   return {

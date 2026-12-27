@@ -1,3 +1,4 @@
+import { find, includes, last } from "@auaust/toolkit/array";
 import { min } from "@auaust/toolkit/math";
 import { freeze } from "@auaust/toolkit/object";
 
@@ -24,7 +25,7 @@ function isOnSurface({ public: exposed, role }: Entity): boolean {
 function isAtDirectoryRoot({ lineage }: Entity): boolean {
   const directory = getLineageDirectory(lineage);
 
-  return directory !== undefined && lineage.at(-1) === directory;
+  return directory !== undefined && last(lineage) === directory;
 }
 
 function divergence(
@@ -62,7 +63,7 @@ function privateRole(
   return violation(
     "privateRole",
     exposer,
-    exposer === target.lineage.at(-1) ? target.surface[0] : undefined,
+    exposer === last(target.lineage) ? target.surface[0] : undefined,
   );
 }
 
@@ -80,7 +81,7 @@ function checkConsumerReach(
   target: Entity,
   kind: ImportKind,
 ): BoundaryViolation | undefined {
-  const targetOwner = target.lineage.at(-1);
+  const targetOwner = last(target.lineage);
   const global = isAtDirectoryRoot(target);
 
   if (
@@ -111,21 +112,21 @@ export function checkBoundary(
 
   if (
     target.namespace !== undefined &&
-    surface[namespace]?.includes(target.namespace) === true
+    includes(surface[namespace], target.namespace) === true
   ) {
     return checkConsumerReach(importer, target, kind);
   }
 
   const importerLineage = importer.lineage;
   const targetLineage = target.lineage;
-  const owner = importerLineage.at(-1);
-  const targetOwner = targetLineage.at(-1);
+  const owner = last(importerLineage);
+  const targetOwner = last(targetLineage);
   const atRoot = isAtDirectoryRoot(importer);
   const global = isAtDirectoryRoot(target);
 
   // @debt a file at an environment root outside the global roles and the root entry is never checked
   if (
-    !elements.includes(namespace) ||
+    !includes(elements, namespace) ||
     target.namespace !== namespace ||
     owner === undefined ||
     targetOwner === undefined ||
@@ -142,7 +143,7 @@ export function checkBoundary(
   }
 
   function reachSurface(split: number): BoundaryViolation | undefined {
-    const exposer = targetLineage.slice(split).find((member) => {
+    const exposer = find(targetLineage.slice(split), (member) => {
       return member.kind === "domain";
     });
 
@@ -217,7 +218,7 @@ export function checkBoundary(
       // @debt an entry collects a role from every domain past layers and directory order, so a lower directory's entry re-exports a higher directory's modules
       if (
         target.role !== undefined &&
-        importer.collects.includes(target.role) &&
+        includes(importer.collects, target.role) &&
         target.public
       ) {
         return;

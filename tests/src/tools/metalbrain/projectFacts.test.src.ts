@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadInstructionInputs } from "@auaust/metalbrain/commands";
 import { getMissingRuleTemplates } from "@auaust/metalbrain/instructions";
+import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -34,7 +35,11 @@ async function renderRules(options: string) {
     instructions,
   });
 
-  return new Map(templates.map((template) => [template.name, template]));
+  return new Map(
+    map(templates, (template) => {
+      return [template.name, template] as const;
+    }),
+  );
 }
 
 describe("rules taken from the project's configs", () => {

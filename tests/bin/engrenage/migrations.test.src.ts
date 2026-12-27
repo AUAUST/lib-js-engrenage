@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -10,42 +12,48 @@ import engrenage from "#bin/engrenage";
 
 const engrenageDirectory = "node_modules/@auaust/engrenage";
 
-const changelog = [
-  "# @auaust/engrenage",
-  "",
-  "## 0.4.0",
-  "",
-  "### Minor Changes",
-  "",
-  "- Remove! the `legacy` option (a1b2c3d4e)",
-  "- Add a `fresh` option (b2c3d4e5f)",
-  "",
-  "## 0.3.0",
-  "",
-  "### Minor Changes",
-  "",
-  "- Change the config file name (c3d4e5f6a)",
-  "  - Migrate: rename `old.config.ts` to `new.config.ts`",
-  "",
-  "## 0.2.0",
-  "",
-  "### Minor Changes",
-  "",
-  "- Change! the default preset (d4e5f6a7b)",
-  "  - Migrate: set `preset` to keep the former one",
-  "",
-].join("\n");
+const changelog = join(
+  [
+    "# @auaust/engrenage",
+    "",
+    "## 0.4.0",
+    "",
+    "### Minor Changes",
+    "",
+    "- Remove! the `legacy` option (a1b2c3d4e)",
+    "- Add a `fresh` option (b2c3d4e5f)",
+    "",
+    "## 0.3.0",
+    "",
+    "### Minor Changes",
+    "",
+    "- Change the config file name (c3d4e5f6a)",
+    "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+    "",
+    "## 0.2.0",
+    "",
+    "### Minor Changes",
+    "",
+    "- Change! the default preset (d4e5f6a7b)",
+    "  - Migrate: set `preset` to keep the former one",
+    "",
+  ],
+  "\n",
+);
 
-const notesFrom020 = [
-  "Migration notes of @auaust/engrenage from 0.2.0 to 0.4.0:",
-  "",
-  "## 0.3.0",
-  "- Change the config file name (c3d4e5f6a)",
-  "  - Migrate: rename `old.config.ts` to `new.config.ts`",
-  "",
-  "## 0.4.0",
-  "- Remove! the `legacy` option (a1b2c3d4e)",
-].join("\n");
+const notesFrom020 = join(
+  [
+    "Migration notes of @auaust/engrenage from 0.2.0 to 0.4.0:",
+    "",
+    "## 0.3.0",
+    "- Change the config file name (c3d4e5f6a)",
+    "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+    "",
+    "## 0.4.0",
+    "- Remove! the `legacy` option (a1b2c3d4e)",
+  ],
+  "\n",
+);
 
 const changelogPath = `${engrenageDirectory}/CHANGELOG.md`;
 
@@ -66,35 +74,41 @@ function createProject(files?: Record<string, string>) {
 }
 
 function lockEngrenage(version: string): string {
-  return [
+  return join(
+    [
+      "lockfileVersion: '9.0'",
+      "",
+      "importers:",
+      "",
+      "  .:",
+      "    devDependencies:",
+      "      '@auaust/engrenage':",
+      "        specifier: ^0.2.0",
+      `        version: ${version}`,
+      "",
+    ],
+    "\n",
+  );
+}
+
+const packageManagerDocument = join(
+  [
+    "---",
     "lockfileVersion: '9.0'",
     "",
     "importers:",
     "",
     "  .:",
-    "    devDependencies:",
-    "      '@auaust/engrenage':",
-    "        specifier: ^0.2.0",
-    `        version: ${version}`,
+    "    packageManagerDependencies:",
+    "      pnpm:",
+    "        specifier: ^12.26.0",
+    "        version: 12.26.0",
     "",
-  ].join("\n");
-}
-
-const packageManagerDocument = [
-  "---",
-  "lockfileVersion: '9.0'",
-  "",
-  "importers:",
-  "",
-  "  .:",
-  "    packageManagerDependencies:",
-  "      pnpm:",
-  "        specifier: ^12.26.0",
-  "        version: 12.26.0",
-  "",
-  "---",
-  "",
-].join("\n");
+    "---",
+    "",
+  ],
+  "\n",
+);
 
 function commitAll(root: string): void {
   for (const args of [
@@ -127,7 +141,7 @@ describe("engrenage migrations", () => {
       messages,
     } = await runDefinition(engrenage, "migrations", "--from", "0.2.0");
 
-    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+    expect(map(messages, ({ text }) => text)).toStrictEqual([notesFrom020]);
   });
 
   test("stops at --to, and fails past the installed version", async () => {
@@ -142,14 +156,17 @@ describe("engrenage migrations", () => {
       "0.3.0",
     );
 
-    expect(messages.map(({ text }) => text)).toStrictEqual([
-      [
-        "Migration notes of @auaust/engrenage from 0.2.0 to 0.3.0:",
-        "",
-        "## 0.3.0",
-        "- Change the config file name (c3d4e5f6a)",
-        "  - Migrate: rename `old.config.ts` to `new.config.ts`",
-      ].join("\n"),
+    expect(map(messages, ({ text }) => text)).toStrictEqual([
+      join(
+        [
+          "Migration notes of @auaust/engrenage from 0.2.0 to 0.3.0:",
+          "",
+          "## 0.3.0",
+          "- Change the config file name (c3d4e5f6a)",
+          "  - Migrate: rename `old.config.ts` to `new.config.ts`",
+        ],
+        "\n",
+      ),
     ]);
 
     await expect(
@@ -168,16 +185,19 @@ describe("engrenage migrations", () => {
     const missing = createProject({});
 
     const github = createProject({
-      [changelogPath]: [
-        "# @auaust/engrenage",
-        "",
-        "## 0.4.0",
-        "",
-        "### Minor Changes",
-        "",
-        "- [#12](https://github.com/o/r/pull/12) [`a1b2c3d`](https://github.com/o/r/commit/a1b2c3d) Thanks [@someone](https://github.com/someone)! - Fresh option",
-        "",
-      ].join("\n"),
+      [changelogPath]: join(
+        [
+          "# @auaust/engrenage",
+          "",
+          "## 0.4.0",
+          "",
+          "### Minor Changes",
+          "",
+          "- [#12](https://github.com/o/r/pull/12) [`a1b2c3d`](https://github.com/o/r/commit/a1b2c3d) Thanks [@someone](https://github.com/someone)! - Fresh option",
+          "",
+        ],
+        "\n",
+      ),
     });
 
     for (const project of [missing, github]) {
@@ -191,22 +211,25 @@ describe("engrenage migrations", () => {
 
   test("fails naming the release and path when a release in range holds no change line", async () => {
     const project = createProject({
-      [changelogPath]: [
-        changelog,
-        "## 0.1.0",
-        "",
-        "### Minor Changes",
-        "",
-        "- 5c9da0d: Drop the `legacy` preset",
-        "",
-      ].join("\n"),
+      [changelogPath]: join(
+        [
+          changelog,
+          "## 0.1.0",
+          "",
+          "### Minor Changes",
+          "",
+          "- 5c9da0d: Drop the `legacy` preset",
+          "",
+        ],
+        "\n",
+      ),
     });
 
     const {
       messages,
     } = await runDefinition(engrenage, "migrations", "--from", "0.2.0");
 
-    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+    expect(map(messages, ({ text }) => text)).toStrictEqual([notesFrom020]);
 
     const failure = runDefinition(engrenage, "migrations", "--from", "0.0.1");
 
@@ -226,7 +249,7 @@ describe("engrenage migrations", () => {
 
     const { messages } = await runDefinition(engrenage, "migrations");
 
-    expect(messages.map(({ text }) => text)).toStrictEqual([notesFrom020]);
+    expect(map(messages, ({ text }) => text)).toStrictEqual([notesFrom020]);
   });
 
   test("fails naming --from for a package without a recorded upgrade", async () => {
@@ -250,9 +273,12 @@ describe("engrenage sync migrations", () => {
 
     const { messages } = await runDefinition(engrenage, "sync", "migrations");
 
-    expect(messages.map(({ text }) => text).join("\n")).not.toContain(
-      "Migration notes",
-    );
+    expect(
+      join(
+        map(messages, ({ text }) => text),
+        "\n",
+      ),
+    ).not.toContain("Migration notes");
 
     expect(
       JSON.parse(project.read(".config/engrenage/migrations.json")),
@@ -276,7 +302,7 @@ describe("engrenage sync migrations", () => {
 
       const { messages } = await runDefinition(engrenage, "sync", "migrations");
 
-      expect(messages.map(({ text }) => text)).toContain(notesFrom020);
+      expect(map(messages, ({ text }) => text)).toContain(notesFrom020);
 
       expect(
         JSON.parse(project.read(".config/engrenage/migrations.json")),
@@ -296,9 +322,12 @@ describe("engrenage sync migrations", () => {
 
     const { messages } = await runDefinition(engrenage, "sync", "migrations");
 
-    expect(messages.map(({ text }) => text).join("\n")).not.toContain(
-      "Migration notes",
-    );
+    expect(
+      join(
+        map(messages, ({ text }) => text),
+        "\n",
+      ),
+    ).not.toContain("Migration notes");
 
     expect(
       JSON.parse(project.read(".config/engrenage/migrations.json")),
@@ -317,7 +346,7 @@ describe("engrenage sync migrations", () => {
 
     const upgrade = await runDefinition(engrenage, "sync", "migrations");
 
-    expect(upgrade.messages.map(({ text }) => text)).toContain(notesFrom020);
+    expect(map(upgrade.messages, ({ text }) => text)).toContain(notesFrom020);
 
     expect(
       JSON.parse(project.read(".config/engrenage/migrations.json")),
@@ -327,11 +356,11 @@ describe("engrenage sync migrations", () => {
 
     const later = await runDefinition(engrenage, "sync", "migrations");
 
-    expect(later.messages.map(({ text }) => text)).not.toContain(notesFrom020);
+    expect(map(later.messages, ({ text }) => text)).not.toContain(notesFrom020);
 
     const reread = await runDefinition(engrenage, "migrations");
 
-    expect(reread.messages.map(({ text }) => text)).toStrictEqual([
+    expect(map(reread.messages, ({ text }) => text)).toStrictEqual([
       notesFrom020,
     ]);
   });

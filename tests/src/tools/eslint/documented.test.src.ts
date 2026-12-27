@@ -2,6 +2,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, operations, ports } from "#project/roles";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -66,11 +68,14 @@ async function createProject(settings = 'preset: "library"') {
   return async (file: string, rule = "engrenage/documented") => {
     const messages = await listAdvisoryMessages(config, project.resolve(file));
 
-    return messages
-      .filter(({ ruleId }) => ruleId === rule)
-      .map(({ line, message }) => {
+    return map(
+      filter(messages, ({ ruleId }) => {
+        return ruleId === rule;
+      }),
+      ({ line, message }) => {
         return { line, message };
-      });
+      },
+    );
   };
 }
 
@@ -107,7 +112,7 @@ describe("docs.documented", () => {
     ]);
 
     expect(
-      (await list("src/project/feature/utils/bounds.ts")).map(({ message }) => {
+      map(await list("src/project/feature/utils/bounds.ts"), ({ message }) => {
         return message;
       }),
     ).toEqual([required("bounds"), required("upper")]);

@@ -1,3 +1,5 @@
+import { filter, flatMap, join, map } from "@auaust/toolkit/array";
+import { groupByToMap } from "@auaust/toolkit/iterable";
 import { freeze } from "@auaust/toolkit/object";
 
 import { getNamespaceId } from "#batiment/scopes";
@@ -23,19 +25,20 @@ export function listTestsRootDiagnostics(
     return key === namespace ? owner : `the ${key} directory of ${owner}`;
   }
 
-  const shared = [
-    ...Map.groupBy(listMirrorRoots(tests), ({ key }) => key),
-  ].filter(([, roots]) => roots.length > 1);
+  const shared = filter(
+    [...groupByToMap(listMirrorRoots(tests), ({ key }) => key)],
+    ([, roots]) => roots.length > 1,
+  );
 
   return freeze(
-    shared.map(([key, roots]) => {
+    map(shared, ([key, roots]) => {
       return freeze({
         severity: "error" as const,
         code: "shared-tests-root-key" as const,
-        message: `${id} root key ${key} names ${roots.map(describeRoot).join(" and ")}, each mirrored under its own root key: rename one`,
+        message: `${id} root key ${key} names ${join(map(roots, describeRoot), " and ")}, each mirrored under its own root key: rename one`,
         blocking: true as const,
         namespace: id,
-        files: freeze(roots.flatMap(({ dirs }) => dirs)),
+        files: freeze(flatMap(roots, ({ dirs }) => dirs)),
       });
     }),
   );

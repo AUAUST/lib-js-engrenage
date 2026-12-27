@@ -1,6 +1,7 @@
-import { composer, isNumber, isString } from "@auaust/toolkit";
-import { once } from "@auaust/toolkit/function";
-import { freeze, record } from "@auaust/toolkit/object";
+import { composer, freeze, isNumber, isString, once } from "@auaust/toolkit";
+import { includes, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { record } from "@auaust/toolkit/object";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { resolveRegisteredEnvironments } from "#batiment/environments";
@@ -80,29 +81,32 @@ export const executionSection = declareSection({
     _input,
     config: ConfigResolver,
   ): Promise<Readonly<Record<string, ResolvedExecution>>> {
-    const [registrations, presets, { node }, entries] = await Promise.all([
+    const [registrations, presets, { node }, entries] = await awaitAll([
       config.resolve("environments"),
       config.resolve("environmentPresets"),
       config.resolve("runtime"),
       listNamespaceEnvironments(config, (kind) => kind.entries === true),
     ]);
 
-    const executed = resolveRegisteredEnvironments(
-      presets,
-      registrations,
-      config.context.scopeDir,
-    ).map(({ registration, preset }) => {
-      const execution: Execution = {
-        ...preset.execution,
-        ...registration.execution,
-      };
+    const executed = map(
+      resolveRegisteredEnvironments(
+        presets,
+        registrations,
+        config.context.scopeDir,
+      ),
+      ({ registration, preset }) => {
+        const execution: Execution = {
+          ...preset.execution,
+          ...registration.execution,
+        };
 
-      return {
-        name: registration.name,
-        execution,
-        bundled: registration.bundled ?? preset.bundled,
-      };
-    });
+        return {
+          name: registration.name,
+          execution,
+          bundled: registration.bundled ?? preset.bundled,
+        };
+      },
+    );
 
     // @debt `build.tool` is read structurally because `environments` sits below `build`; the bundling capability could live in a lower shared domain
     async function readToolBundled(): Promise<boolean> {
@@ -112,8 +116,8 @@ export const executionSection = declareSection({
     }
 
     const toolBundled = (
-      executed.some(({ name, bundled }) => {
-        return bundled === undefined && entries.includes(name);
+      some(executed, ({ name, bundled }) => {
+        return bundled === undefined && includes(entries, name);
       })
     )
       ? await readToolBundled()
@@ -121,7 +125,7 @@ export const executionSection = declareSection({
 
     return freeze(
       record(
-        executed.map(({ name, execution, bundled }) => {
+        map(executed, ({ name, execution, bundled }) => {
           assertExecution(name, execution);
 
           return [
@@ -132,7 +136,7 @@ export const executionSection = declareSection({
                   globals: execution.globals,
                   apis: execution.apis ?? [],
                   module: execution.module,
-                  bundled: bundled ?? (entries.includes(name) && toolBundled),
+                  bundled: bundled ?? (includes(entries, name) && toolBundled),
                 },
                 composer.getters({
                   runtime: once(() => {

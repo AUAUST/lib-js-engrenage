@@ -1,6 +1,7 @@
 import { resolveListOption } from "@auaust/nexus/options";
 import { isArray, isString, iterable } from "@auaust/toolkit";
-import { filter, toArray } from "@auaust/toolkit/array";
+import { filter, map } from "@auaust/toolkit/array";
+import { startsWith, toLowerCase } from "@auaust/toolkit/string";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { engrenage } from "#constants";
@@ -46,9 +47,10 @@ async function createDefaultTypes(
     };
   }
 
-  const library = (
-    (await resolveTsconfigLibrary(config, target)) || runtime.lib
-  ).map((name) => name.toLowerCase());
+  const library = map(
+    (await resolveTsconfigLibrary(config, target)) || runtime.lib,
+    (name) => toLowerCase(name),
+  );
 
   return () => {
     return [
@@ -85,30 +87,25 @@ function listBaselineTypes(
   reporter: Reporter,
 ): readonly string[] {
   // @debt includesEsLibrary only knows the generated editions: a lib it does not know (`esnext.*`, `ESNext`, `DOM`) never counts as including a library group
-  return toArray(
-    iterable.map(
-      iterable.filter(apis, (api) => {
-        if (!isLibraryGroup(api)) {
-          return true;
-        }
+  return map(
+    iterable.filter(apis, (api) => {
+      if (!isLibraryGroup(api)) {
+        return true;
+      }
 
-        const name = apiLibraryGroups[api].slice(
-          "lib.".length,
-          -".d.ts".length,
-        );
+      const name = apiLibraryGroups[api].slice("lib.".length, -".d.ts".length);
 
-        if (!includesEsLibrary(library, name)) {
-          return true;
-        }
+      if (!includesEsLibrary(library, name)) {
+        return true;
+      }
 
-        reporter.warn(
-          `The ${target.key} environment's execution.apis lists ${api}, whose lib ${name} is already in its tsconfig lib: it is left out of types; remove it from execution.apis`,
-        );
+      reporter.warn(
+        `The ${target.key} environment's execution.apis lists ${api}, whose lib ${name} is already in its tsconfig lib: it is left out of types; remove it from execution.apis`,
+      );
 
-        return false;
-      }),
-      (api) => `${apiTypesPrefix}${api}`,
-    ),
+      return false;
+    }),
+    (api) => `${apiTypesPrefix}${api}`,
   );
 }
 
@@ -131,7 +128,7 @@ async function removeBaselineTypes(
 
   // @debt the removed prefix is stated apart from what listDefaultTypes writes for a baseline runtime, so a new kind of baseline type must be added in both places
   const kept = filter(current, (type) => {
-    return !isString(type) || !type.startsWith(apiTypesPrefix);
+    return !isString(type) || !startsWith(type, apiTypesPrefix);
   });
 
   if (kept.length === current.length) {

@@ -1,3 +1,6 @@
+import { some } from "@auaust/toolkit/array";
+import { trim } from "@auaust/toolkit/string";
+
 import { listBlockMarkers } from "#foundation/blocks";
 import { toBlockSyntax } from "#project/sync";
 import {
@@ -16,7 +19,8 @@ export function createGitattributesStep(): Step {
 
       return (
         content === undefined ||
-        !listBlockMarkers(content, toBlockSyntax(gitattributesComments)).some(
+        !some(
+          listBlockMarkers(content, toBlockSyntax(gitattributesComments)),
           ({ directive }) => {
             return directive === "attributes";
           },
@@ -24,9 +28,7 @@ export function createGitattributesStep(): Step {
       );
     },
     async plan({ filesystem }) {
-      const existing = (
-        (await filesystem.read(gitattributesFile)) ?? ""
-      ).trim();
+      const existing = trim((await filesystem.read(gitattributesFile)) ?? "");
 
       await filesystem.write(
         gitattributesFile,

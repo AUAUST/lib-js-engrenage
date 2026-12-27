@@ -1,3 +1,5 @@
+import { filter, find, map } from "@auaust/toolkit/array";
+
 import { checkPeerOrder } from "#batiment/structure/utils/checkPeerOrder.ts";
 import { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
 import type { NamespaceStructure } from "#batiment/structure/types";
@@ -15,7 +17,7 @@ export function listImportableDirectories(
 ): readonly Directory[] {
   const lineages = listDirectoryLineages(structure);
 
-  const own = lineages.find((each) => each.directory === directory);
+  const own = find(lineages, (each) => each.directory === directory);
 
   if (own === undefined) {
     throw new Error(
@@ -25,8 +27,8 @@ export function listImportableDirectories(
 
   const [container, from] = own.lineage;
 
-  return lineages
-    .filter(({ lineage: [, to] }) => {
+  return map(
+    filter(lineages, ({ lineage: [, to] }) => {
       return (
         to === from ||
         (container !== undefined &&
@@ -34,6 +36,7 @@ export function listImportableDirectories(
           to !== undefined &&
           checkPeerOrder(container, from, to) === undefined)
       );
-    })
-    .map((each) => each.directory);
+    }),
+    (each) => each.directory,
+  );
 }

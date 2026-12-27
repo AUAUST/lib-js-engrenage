@@ -12,6 +12,9 @@ import {
   checkAgentFiles,
   checkProjectAgents,
 } from "@auaust/metalbrain/commands";
+import { join, map } from "@auaust/toolkit/array";
+import { awaitAll, toPromise } from "@auaust/toolkit/async";
+import { includes } from "@auaust/toolkit/string";
 
 import { loadConfig, type LoadedConfig } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -28,7 +31,7 @@ import engrenage from "#bin/engrenage";
 
 const succeeding = command({
   name: "succeeding",
-  action: () => Promise.resolve(() => {}),
+  action: () => toPromise(() => {}),
 });
 
 const loaded: LoadedConfig[] = [];
@@ -36,7 +39,7 @@ const loaded: LoadedConfig[] = [];
 const loading = command({
   name: "loading",
   action: () => {
-    return Promise.resolve(async () => {
+    return toPromise(async () => {
       const { reporter } = getRunContext();
 
       reporter.info("before the config");
@@ -81,7 +84,7 @@ async function loadFreshRun() {
   const [
     { runProgram: runFresh },
     { resolveRunDebug: resolveFresh },
-  ] = await Promise.all([
+  ] = await awaitAll([
     import("@auaust/extendo/engine"),
     import("#tools/extendo"),
   ]);
@@ -133,7 +136,9 @@ describe(
         return run(createSyncProgram(), "sync", "--check");
       });
 
-      expect(stderr.mock.calls.map(String).join("")).not.toContain("claude · ");
+      expect(join(map(stderr.mock.calls, String), "")).not.toContain(
+        "claude · ",
+      );
 
       const reporter = createTestReporter();
 
@@ -150,7 +155,7 @@ describe(
       expect(findings).not.toEqual([]);
 
       expect(reporter.messages).toEqual(
-        findings.map(({ agent, status, message }) => {
+        map(findings, ({ agent, status, message }) => {
           return {
             level: "info",
             text: `${agent} · ${status} · ${message}`,
@@ -233,7 +238,7 @@ describe("loadRunConfig", () => {
       await run(createLoadingProgram(), "loading");
 
       expect(printed()).not.toContain("before the config");
-      expect(printed().includes("after the config")).toBe(shown);
+      expect(includes(printed(), "after the config")).toBe(shown);
     },
   );
 

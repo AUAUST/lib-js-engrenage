@@ -2,6 +2,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test } from "vitest";
 
+import { filter, map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -49,20 +51,21 @@ describe("docs.docLength and docs.docOverrun", () => {
         project.resolve(file),
       );
 
-      return messages
-        .filter(({ ruleId }) => {
+      return map(
+        filter(messages, ({ ruleId }) => {
           return (
             ruleId === "engrenage/doc-length" ||
             ruleId === "engrenage/doc-overrun"
           );
-        })
-        .map(({ ruleId, line, message }) => {
+        }),
+        ({ ruleId, line, message }) => {
           return {
             ruleId,
             line,
             message,
           };
-        });
+        },
+      );
     }
 
     expect(

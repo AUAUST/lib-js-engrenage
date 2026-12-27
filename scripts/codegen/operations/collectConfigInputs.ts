@@ -1,4 +1,5 @@
 import { isArray, isObject, pascal } from "@auaust/toolkit";
+import { filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries, values } from "@auaust/toolkit/object";
 
 import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
@@ -53,7 +54,7 @@ function childrenOf(schema: ConfigSchema): ConfigSchema[] {
     return [target];
   }
 
-  return ["wrapped", "item", "key", "value"].flatMap((property) => {
+  return flatMap(["wrapped", "item", "key", "value"], (property) => {
     const child = (schema as unknown as Record<string, unknown>)[property];
 
     return isConfigSchema(child) ? [child] : [];
@@ -136,8 +137,11 @@ function selectInputs(
   const selected = new Map<ConfigSchema, DeclaredInput>();
 
   const wanted = [
-    ...values(sections).map(getCoreConfigSchema),
-    ...[...counts].filter(([, count]) => count > 1).map(([core]) => core),
+    ...map(values(sections), getCoreConfigSchema),
+    ...map(
+      filter([...counts], ([, count]) => count > 1),
+      ([core]) => core,
+    ),
     ...extended,
   ];
 

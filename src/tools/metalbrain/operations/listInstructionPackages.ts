@@ -1,5 +1,13 @@
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
-import { deduplicate, map } from "@auaust/toolkit/array";
+import {
+  deduplicate,
+  filter,
+  find,
+  flatMap,
+  includes,
+  map,
+} from "@auaust/toolkit/array";
+import { fromEntries } from "@auaust/toolkit/object";
 import type { ExtensionsOption } from "@auaust/metalbrain/config";
 
 import { engrenage } from "#constants";
@@ -11,7 +19,7 @@ import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExt
  */
 function listInlineNames(option: unknown): readonly string[] {
   if (isArray(option)) {
-    return option.flatMap(listInlineNames);
+    return flatMap(option, listInlineNames);
   }
 
   return isPlainObject(option) && isString(option["name"])
@@ -47,8 +55,8 @@ export async function listInstructionPackages(
 
   const inlineNames = listInlineNames(await config.input("extensions"));
 
-  const inline = [...registered, ...leftOut].find(({ extension }) => {
-    return inlineNames.includes(extension.name);
+  const inline = find([...registered, ...leftOut], ({ extension }) => {
+    return includes(inlineNames, extension.name);
   });
 
   if (inline !== undefined) {
@@ -57,7 +65,7 @@ export async function listInstructionPackages(
     );
   }
 
-  const inactive = registered.filter(({ extension: { name } }) => {
+  const inactive = filter(registered, ({ extension: { name } }) => {
     return !activeNames.has(name);
   });
 
@@ -69,14 +77,14 @@ export async function listInstructionPackages(
   ]);
 
   const choices = map(packages, (name) => {
-    const refused = [...leftOut, ...inactive].filter(({ extension }) => {
+    const refused = filter([...leftOut, ...inactive], ({ extension }) => {
       return packageOf(extension.name) === name;
     });
 
     return [
       name,
       {
-        "agents.instructions": Object.fromEntries(
+        "agents.instructions": fromEntries(
           map(refused, ({ entry }) => {
             return [`${entry.kind}/${entry.name}`, false];
           }),
@@ -85,5 +93,5 @@ export async function listInstructionPackages(
     ] as const;
   });
 
-  return Object.fromEntries(choices);
+  return fromEntries(choices);
 }

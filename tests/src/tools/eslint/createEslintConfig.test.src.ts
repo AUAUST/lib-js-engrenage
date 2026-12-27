@@ -5,7 +5,15 @@ import { ESLint, type Linter } from "eslint";
 import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import { flatMap, map } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  flatMap,
+  includes,
+  join,
+  map,
+} from "@auaust/toolkit/array";
+import { toPromise } from "@auaust/toolkit/async";
 import { memoize } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
@@ -49,7 +57,7 @@ function overrideSections(
   ): Promise<ConfigSections[Key]>;
   function resolve(key: ConfigKey): Promise<unknown> {
     return overrides.has(key)
-      ? Promise.resolve(overrides.get(key))
+      ? toPromise(overrides.get(key))
       : config.resolve(key);
   }
 
@@ -263,7 +271,7 @@ describe("createEslintConfig", () => {
 
     const rules = map(result?.messages ?? [], (message) => message.ruleId);
 
-    expect(rules.includes("@typescript-eslint/no-array-delete")).toBe(enabled);
+    expect(includes(rules, "@typescript-eslint/no-array-delete")).toBe(enabled);
 
     expect(result?.fatalErrorCount).toBe(0);
   });
@@ -312,7 +320,7 @@ describe("createEslintConfig", () => {
     );
 
     expect(
-      rules.filter((rule) => rule === "engrenage/no-loose-equal"),
+      filter(rules, (rule) => rule === "engrenage/no-loose-equal"),
     ).toHaveLength(1);
   });
 
@@ -1063,7 +1071,7 @@ export async function run(): Promise<number> {
     expect(
       map(results, ({ messages }) => {
         return map(
-          messages.filter(({ ruleId }) => relaxedRules.has(ruleId)),
+          filter(messages, ({ ruleId }) => relaxedRules.has(ruleId)),
           (message) => {
             return `${message.line}:${message.ruleId}`;
           },
@@ -1153,7 +1161,7 @@ export const longform = {
 
     const [result] = await eslint.lintFiles(["src/typeParameters.ts"]);
 
-    const messages = (result?.messages ?? []).filter((message) => {
+    const messages = filter(result?.messages ?? [], (message) => {
       return message.ruleId === "engrenage/no-unnecessary-type-parameters";
     });
 
@@ -1172,7 +1180,7 @@ export const longform = {
       ignore: false,
     });
 
-    const naming = configs.find((config) => {
+    const naming = find(configs, (config) => {
       return config.rules?.["engrenage/naming-convention"] !== undefined;
     });
 
@@ -1427,16 +1435,19 @@ export async function run(): Promise<unknown> {
         },
         include: ["src"],
       }),
-      "src/run.ts": [
-        "class E extends Error {}",
-        "export function fail(): never {",
-        "  throw new E();",
-        "}",
-        "export function failText(): never {",
-        '  throw "text";',
-        "}",
-        "",
-      ].join("\n"),
+      "src/run.ts": join(
+        [
+          "class E extends Error {}",
+          "export function fail(): never {",
+          "  throw new E();",
+          "}",
+          "export function failText(): never {",
+          '  throw "text";',
+          "}",
+          "",
+        ],
+        "\n",
+      ),
     });
 
     const eslint = new ESLint({
@@ -1448,11 +1459,12 @@ export async function run(): Promise<unknown> {
     const [result] = await eslint.lintFiles(["src/run.ts"]);
 
     expect(
-      (result?.messages ?? [])
-        .filter((message) => {
+      map(
+        filter(result?.messages ?? [], (message) => {
           return message.ruleId === "@typescript-eslint/only-throw-error";
-        })
-        .map((message) => message.line),
+        }),
+        (message) => message.line,
+      ),
     ).toEqual([6]);
   });
 
@@ -1671,7 +1683,7 @@ export async function run(): Promise<unknown> {
       });
 
       expect(
-        reported?.messages.filter((message) => {
+        filter(reported?.messages, (message) => {
           return message.ruleId === "engrenage/no-return-undefined";
         }),
       ).toHaveLength(count);
@@ -1686,7 +1698,7 @@ export async function run(): Promise<unknown> {
 
       expect(
         map(
-          (result?.messages ?? []).filter((message) => {
+          filter(result?.messages ?? [], (message) => {
             return message.ruleId === "engrenage/prefer-valued-return";
           }),
           (message) => `${message.line}:${message.severity}`,

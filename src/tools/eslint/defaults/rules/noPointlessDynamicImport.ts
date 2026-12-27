@@ -1,3 +1,5 @@
+import { flatMap } from "@auaust/toolkit/array";
+
 import { isTypeOnlyNode } from "#batiment/typescript";
 import { createRuleMeta } from "#tools/eslint/utils/createRuleMeta.ts";
 import type { RuleModule } from "#tools/eslint/types";
@@ -12,7 +14,7 @@ export const noPointlessDynamicImport: RuleModule = {
   create(context) {
     // @debt reports only modules this file imports directly, while a target reachable through its static graph is just as pointless
     const staticSources = new Set(
-      context.sourceCode.ast.body.flatMap((statement) => {
+      flatMap(context.sourceCode.ast.body, (statement) => {
         return statement.type === "ImportDeclaration" &&
           !isTypeOnlyNode(statement)
           ? [statement.source.value]

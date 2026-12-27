@@ -1,8 +1,9 @@
 import { posix } from "node:path";
 
-import { sort } from "@auaust/toolkit/array";
-import { isError } from "@auaust/toolkit/error";
-import { freeze, mapValues } from "@auaust/toolkit/object";
+import { freeze, isError } from "@auaust/toolkit";
+import { filter, join, map, sort } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { mapValues } from "@auaust/toolkit/object";
 
 import { filesIn, toPosixPath, type ReadableFilesystem } from "#batiment/files";
 import {
@@ -164,7 +165,7 @@ function groupByDirectory(
 
     report({
       code: "shared-metafile-directory",
-      message: `${sibling.files.join(", ")} and ${metadata.files.join(", ")} share one directory; keeping ${kept.files.join(", ")}`,
+      message: `${join(sibling.files, ", ")} and ${join(metadata.files, ", ")} share one directory; keeping ${join(kept.files, ", ")}`,
       files: [...sibling.files, ...metadata.files],
     });
 
@@ -203,7 +204,7 @@ export async function readStructureMetadata({
     );
   }
 
-  for (const directory of dirs.filter((dir) => dir !== projectRoot)) {
+  for (const directory of filter(dirs, (dir) => dir !== projectRoot)) {
     const matches = await filesystem.glob(
       filesIn(
         toPosixPath(directory),
@@ -211,8 +212,8 @@ export async function readStructureMetadata({
       ),
     );
 
-    const read = await Promise.all(
-      matches.map((file) => {
+    const read = await awaitAll(
+      map(matches, (file) => {
         return readFileMetadata(filesystem, directory, file, structureContract);
       }),
     );
@@ -233,7 +234,7 @@ export async function readStructureMetadata({
       if (located.kind === "domain" && located.path === namespaceRoot) {
         report({
           code: "domain-metafile-at-root",
-          message: `${located.files.join(", ")} describes an environment root, which is a namespace; ignoring it`,
+          message: `${join(located.files, ", ")} describes an environment root, which is a namespace; ignoring it`,
           files: located.files,
         });
 
@@ -252,7 +253,7 @@ export async function readStructureMetadata({
   });
 
   return freeze({
-    metadata: freeze(resolved.map((metadata) => freeze(metadata))),
+    metadata: freeze(map(resolved, (metadata) => freeze(metadata))),
     diagnostics: freeze(diagnostics),
   });
 }

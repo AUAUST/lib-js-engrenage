@@ -1,6 +1,7 @@
-import { flat } from "@auaust/toolkit/array";
-import { once } from "@auaust/toolkit/function";
-import { entries, freeze, record, values } from "@auaust/toolkit/object";
+import { freeze, once } from "@auaust/toolkit";
+import { flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { entries, record, values } from "@auaust/toolkit/object";
 
 import type { LoadedContext } from "#batiment/context/apis";
 import type { ContextPort } from "#batiment/context/ports";
@@ -25,7 +26,7 @@ export function load(
   async function walkOnce(dir: Directory): Promise<ResolvedStructure> {
     const discovery = await discover();
 
-    const [declarations, { walkScope }] = await Promise.all([
+    const [declarations, { walkScope }] = await awaitAll([
       context.scope(dir),
       import("#batiment/context/operations/walkScope.ts"),
     ]);
@@ -54,11 +55,11 @@ export function load(
     const [
       { tree },
       { getNamespaceId },
-    ] = await Promise.all([discover(), import("#batiment/scopes")]);
+    ] = await awaitAll([discover(), import("#batiment/scopes")]);
 
-    const structures = await Promise.all(
-      values(tree.scopes).map(async ({ key, dir }) => {
-        return entries(await walk(dir)).map(([name, structure]) => {
+    const structures = await awaitAll(
+      map(values(tree.scopes), async ({ key, dir }) => {
+        return map(entries(await walk(dir)), ([name, structure]) => {
           return [getNamespaceId(key, name), structure] as const;
         });
       }),

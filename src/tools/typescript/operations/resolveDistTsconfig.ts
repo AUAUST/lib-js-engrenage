@@ -1,3 +1,5 @@
+import { some } from "@auaust/toolkit/array";
+
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
@@ -20,7 +22,7 @@ export async function resolveDistTsconfig(
 
   const targets = await listTsconfigTargets(config);
 
-  if (!targets.some(({ key }) => key === "tests.dist")) {
+  if (!some(targets, ({ key }) => key === "tests.dist")) {
     throw new Error(
       "The tests environment is inactive at the project root, so it has no dist variant",
     );

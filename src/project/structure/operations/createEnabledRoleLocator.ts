@@ -1,5 +1,6 @@
 import { renderOptionPath, type OptionPath } from "@auaust/nexus/options";
 import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { listEnabledRolePaths } from "#batiment/structure";
 import { getOptionKey } from "#foundation/options";
@@ -16,7 +17,7 @@ export async function createEnabledRoleLocator(
   { root, structure }: { root: OptionPath; structure: NamespaceDeclaration },
 ): Promise<(path: OptionPath) => string> {
   const sources = new Map(
-    await Promise.all(
+    await awaitAll(
       map(listEnabledRolePaths({ root, structure }), async (path) => {
         return [
           getOptionKey(path),

@@ -1,5 +1,7 @@
 import { posix } from "node:path";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { entries, fromEntries } from "@auaust/toolkit/object";
 
 import { getExecutableFile, type ResolvedRoles } from "#batiment/roles";
@@ -17,8 +19,9 @@ async function listConfiguredFiles(
   configured: Readonly<Record<string, File>>,
   filesystem: Filesystem,
 ): Promise<(readonly [command: string, file: File])[]> {
-  return Promise.all(
-    entries(configured).map(
+  return awaitAll(
+    map(
+      entries(configured),
       async ([command, file]): Promise<readonly [string, File]> => {
         if (!(await filesystem.exists(file))) {
           throw new Error(
@@ -55,7 +58,7 @@ export async function resolveBinExecutables({
     const configured = await listConfiguredFiles(bin.entries, filesystem);
 
     return fromEntries(
-      configured.map(([command, file]) => {
+      map(configured, ([command, file]) => {
         return [command, { file, stem: toStem(file, executableFile) }];
       }),
     );

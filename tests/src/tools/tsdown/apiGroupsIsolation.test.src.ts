@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 import { build } from "tsdown";
 import { describe, expect, test, vi } from "vitest";
 
+import { join } from "@auaust/toolkit/array";
+
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -65,12 +67,15 @@ async function buildLibrary() {
       },
       include: ["src"],
     }),
-    "src/index.ts": [
-      "export interface Resource {",
-      "  [Symbol.dispose](): void;",
-      "}",
-      "export const round = (value: number) => Math.f16round(value);",
-    ].join("\n"),
+    "src/index.ts": join(
+      [
+        "export interface Resource {",
+        "  [Symbol.dispose](): void;",
+        "}",
+        "export const round = (value: number) => Math.f16round(value);",
+      ],
+      "\n",
+    ),
   });
 
   link(project);
@@ -146,11 +151,14 @@ describe("api groups of a library", () => {
     const modern = createConsumer(
       library,
       "ESNext",
-      [
-        'import type { Resource } from "@scope/library";',
-        "export const key: keyof Resource = Symbol.dispose;",
-        "export const same: Disposable = {} as Resource;",
-      ].join("\n"),
+      join(
+        [
+          'import type { Resource } from "@scope/library";',
+          "export const key: keyof Resource = Symbol.dispose;",
+          "export const same: Disposable = {} as Resource;",
+        ],
+        "\n",
+      ),
     );
 
     expect(runTsc(modern.root)).toBe("");
@@ -158,12 +166,15 @@ describe("api groups of a library", () => {
     const legacy = createConsumer(
       library,
       "ES2023",
-      [
-        'import "@scope/library";',
-        "export const key = Symbol.dispose;",
-        "export const value: Disposable | undefined = undefined;",
-        "export const rounded = Math.f16round(1);",
-      ].join("\n"),
+      join(
+        [
+          'import "@scope/library";',
+          "export const key = Symbol.dispose;",
+          "export const value: Disposable | undefined = undefined;",
+          "export const rounded = Math.f16round(1);",
+        ],
+        "\n",
+      ),
     );
 
     const output = runTsc(legacy.root);

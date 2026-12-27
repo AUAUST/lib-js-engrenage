@@ -1,3 +1,5 @@
+import { raw } from "@auaust/toolkit/string";
+
 import {
   parseIssueReference,
   type CommitReference,
@@ -5,7 +7,7 @@ import {
 import { commitKeywordSource } from "#foundation/references/constants";
 
 const tokenPattern = new RegExp(
-  String.raw`${commitKeywordSource}(?![\w./-]):?|[^\s,]+`,
+  raw`${commitKeywordSource}(?![\w./-]):?|[^\s,]+`,
   "giu",
 );
 

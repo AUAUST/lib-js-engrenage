@@ -1,7 +1,8 @@
 import { posix } from "node:path";
 
-import { toArray } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, toArray } from "@auaust/toolkit";
+import { map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
 import { resolveWithin } from "#foundation/filesystem/utils/resolveWithin.ts";
@@ -30,7 +31,7 @@ export function createFilesystemView(
     const scoped = posix.join(prefix, pattern);
     const relative = posix.relative(prefix, scoped);
 
-    if (relative === ".." || relative.startsWith("../")) {
+    if (relative === ".." || startsWith(relative, "../")) {
       throw new Error(`Pattern "${pattern}" escapes ${base}`);
     }
 
@@ -38,11 +39,11 @@ export function createFilesystemView(
   }
 
   function scopeAll(patterns: Globs = []): Globs {
-    return patterns.map(scope);
+    return map(patterns, scope);
   }
 
   function unscope(files: Files): Files {
-    return files.map((file) => posix.relative(prefix, file));
+    return map(files, (file) => posix.relative(prefix, file));
   }
 
   function read(file: File): Promise<string | undefined> {
@@ -69,7 +70,7 @@ export function createFilesystemView(
     patterns: Glob | Globs,
     options?: { exclude?: Globs },
   ): Promise<Files> {
-    const found = await filesystem.glob(toArray(patterns).map(scope), {
+    const found = await filesystem.glob(map(toArray(patterns), scope), {
       exclude: scopeAll(options?.exclude),
     });
 

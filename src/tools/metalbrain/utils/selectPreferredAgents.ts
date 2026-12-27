@@ -1,4 +1,10 @@
-import { difference, includes, isNonEmptyArray } from "@auaust/toolkit/array";
+import {
+  difference,
+  filter,
+  includes,
+  isNonEmptyArray,
+  join,
+} from "@auaust/toolkit/array";
 import type { Agent } from "@auaust/metalbrain/workspace";
 
 /**
@@ -14,9 +20,9 @@ export function selectPreferredAgents(
 
   if (isNonEmptyArray(unknown)) {
     throw new Error(
-      `agents.preferred lists ${unknown.join(", ")}, which neither engrenage nor @auaust/metalbrain recognises; recognised agents: ${names.join(", ")}`,
+      `agents.preferred lists ${join(unknown, ", ")}, which neither engrenage nor @auaust/metalbrain recognises; recognised agents: ${join(names, ", ")}`,
     );
   }
 
-  return preferred.filter((name): name is Agent => includes(names, name));
+  return filter(preferred, (name): name is Agent => includes(names, name));
 }

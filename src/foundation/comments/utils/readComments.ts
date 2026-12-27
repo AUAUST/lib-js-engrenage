@@ -1,3 +1,5 @@
+import { split, startsWith } from "@auaust/toolkit/string";
+
 import type { CodeComment, CommentSyntax } from "#foundation/comments/types";
 
 const whitespace = /\s/u;
@@ -29,7 +31,7 @@ export function readComments(
 
   function skipBlock(next: number) {
     const skipped = content.slice(index, next);
-    const breaks = skipped.split("\n").length - 1;
+    const breaks = split(skipped, "\n").length - 1;
 
     if (breaks > 0) {
       line += breaks;
@@ -45,7 +47,7 @@ export function readComments(
     if (
       opens &&
       blockComment != null &&
-      content.startsWith(blockComment[0], index)
+      startsWith(content, blockComment[0], index)
     ) {
       const [open, close] = blockComment;
       const end = content.indexOf(close, index + open.length);
@@ -62,7 +64,7 @@ export function readComments(
     } else if (
       opens &&
       lineComment != null &&
-      content.startsWith(lineComment, index)
+      startsWith(content, lineComment, index)
     ) {
       const end = content.indexOf("\n", index);
       const stop = end === -1 ? content.length : end;

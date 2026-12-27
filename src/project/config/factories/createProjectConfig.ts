@@ -1,14 +1,9 @@
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
 import { collectExtensions } from "@auaust/nexus/extensions";
-import { isString } from "@auaust/toolkit";
-import {
-  assemble,
-  flatMap,
-  includes,
-  isNonEmptyArray,
-  map,
-} from "@auaust/toolkit/array";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isNonEmptyArray, isNotString } from "@auaust/toolkit";
+import { assemble, flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { getOrSet } from "@auaust/toolkit/maplike";
+import { startsWith } from "@auaust/toolkit/string";
 import type { Finding, OptionSource } from "@auaust/nexus/options";
 
 import { collectLanguages } from "#batiment/languages";
@@ -86,7 +81,7 @@ export function createProjectConfig({
   });
 
   const listedExtensions = map(listedOptions, (listed): Extension => {
-    if (!isString(listed)) {
+    if (isNotString(listed)) {
       return listed;
     }
 
@@ -108,7 +103,7 @@ export function createProjectConfig({
     isActive: isExtensionActive,
     explainInactive,
     matches(read, produced): boolean {
-      return produced === read || produced.startsWith(`${read}#`);
+      return produced === read || startsWith(produced, `${read}#`);
     },
   });
 
@@ -187,9 +182,9 @@ export function createProjectConfig({
       return [];
     }
 
-    const pending = presetLayers.get(preset) ?? loadPresetLayers(preset);
-
-    presetLayers.set(preset, pending);
+    const pending = getOrSet(presetLayers, preset, () => {
+      return loadPresetLayers(preset);
+    });
 
     return pending;
   }
@@ -291,7 +286,7 @@ export function createProjectConfig({
           refuse,
         },
         defaults,
-        unknownNote: `Registered extensions: ${names.join(", ")}`,
+        unknownNote: `Registered extensions: ${join(names, ", ")}`,
         report,
         ...(parent === undefined
           ? {}

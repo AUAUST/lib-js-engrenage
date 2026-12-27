@@ -1,3 +1,5 @@
+import { split, trim } from "@auaust/toolkit/string";
+
 import { listCodeRanges } from "#foundation/markdown/utils/listCodeRanges.ts";
 
 const linkTargetPattern = /\]\([^)]*\)/g;
@@ -20,7 +22,7 @@ function stripCode(text: string): string {
 }
 
 export function countWords(text: string): number {
-  const prose = stripCode(text).replaceAll(linkTargetPattern, "]").trim();
+  const prose = trim(stripCode(text).replaceAll(linkTargetPattern, "]"));
 
-  return prose === "" ? 0 : prose.split(/\s+/).length;
+  return prose === "" ? 0 : split(prose, /\s+/).length;
 }

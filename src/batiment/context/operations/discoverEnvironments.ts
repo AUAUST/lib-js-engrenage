@@ -1,7 +1,8 @@
 import { Minimatch } from "minimatch";
 
 import { renderOptionPath } from "@auaust/nexus/options";
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, find, flat, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, keys } from "@auaust/toolkit/object";
 
 import { hasUnignoredFile } from "#batiment/context/operations/hasUnignoredFile.ts";
@@ -35,7 +36,7 @@ function assertOwnPlacements(
         continue;
       }
 
-      const nested = workspaces.find((workspace) => {
+      const nested = find(workspaces, (workspace) => {
         return workspace.dir === findScope(dir) && workspace.dir !== scope;
       });
 
@@ -90,8 +91,8 @@ export async function discoverEnvironments({
     filesystem,
   });
 
-  const placed = await Promise.all(
-    keys(placements.dirs).map(async (dir) => {
+  const placed = await awaitAll(
+    map(keys(placements.dirs), async (dir) => {
       const active = await hasUnignoredFile({
         filesystem,
         ignored: [...ignored, ...listForeignPlacementGlobs(placements, dir)],
@@ -106,8 +107,11 @@ export async function discoverEnvironments({
   const instances = listEnvironmentInstances(
     registered,
     placements,
-    scopes.map(({ dir }) => dir).filter((dir) => dir !== rootScope),
-    new Set(placed.flat()),
+    filter(
+      map(scopes, ({ dir }) => dir),
+      (dir) => dir !== rootScope,
+    ),
+    new Set(flat(placed)),
   );
 
   return {

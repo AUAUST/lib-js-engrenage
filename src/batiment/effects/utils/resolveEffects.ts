@@ -1,11 +1,6 @@
-import { isString } from "@auaust/toolkit";
-import {
-  entries,
-  freeze,
-  getOwn,
-  record,
-  values,
-} from "@auaust/toolkit/object";
+import { freeze, isNotString, isString } from "@auaust/toolkit";
+import { flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { entries, getOwn, record, values } from "@auaust/toolkit/object";
 
 import {
   defaultEffectLevels,
@@ -20,7 +15,7 @@ import type {
 } from "#batiment/effects/types";
 
 function describeLevel(level: EffectLevel): readonly [string, string] {
-  if (!isString(level)) {
+  if (isNotString(level)) {
     return [level.name, level.purpose];
   }
 
@@ -28,7 +23,7 @@ function describeLevel(level: EffectLevel): readonly [string, string] {
 
   if (purpose === undefined) {
     throw new Error(
-      `The effect level ${level} is not one of ${defaultEffectLevels.join(", ")}, so it needs a purpose`,
+      `The effect level ${level} is not one of ${join(defaultEffectLevels, ", ")}, so it needs a purpose`,
     );
   }
 
@@ -57,18 +52,18 @@ export function resolveEffects({
       }
     | undefined;
 }): ResolvedEffects {
-  const described = declared.map(describeLevel);
+  const described = map(declared, describeLevel);
   const purposes = record(described);
-  const levels = described.map(([name]) => name);
+  const levels = map(described, ([name]) => name);
 
-  const sources = [ranks, defaults].filter((source) => {
-    return source !== undefined;
+  const sources = flatMap([ranks, defaults], (source) => {
+    return source === undefined ? [] : [source];
   });
 
   function assertLevel(level: string, subject: string) {
-    if (!levels.includes(level)) {
+    if (!includes(levels, level)) {
       throw new Error(
-        `${subject} is ranked ${level}, which is not one of the effect levels ${levels.join(", ")}`,
+        `${subject} is ranked ${level}, which is not one of the effect levels ${join(levels, ", ")}`,
       );
     }
   }

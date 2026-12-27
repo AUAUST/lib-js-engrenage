@@ -1,4 +1,5 @@
-import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { filter, flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -14,9 +15,9 @@ export const environmentLanguagesSection = declareSection({
 
     const { environments } = await context.discover();
 
-    const active = environments.instances.filter(({ active }) => active);
+    const active = filter(environments.instances, ({ active }) => active);
 
-    const selected = await Promise.all(
+    const selected = await awaitAll(
       map(active, async ({ scope, environment }) => {
         const languages = await readEnvironmentLanguages(
           await config.context.scope(scope),

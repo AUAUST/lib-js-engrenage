@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { listBlocks } from "#foundation/markdown";
 
 describe("listBlocks", () => {
@@ -7,7 +9,7 @@ describe("listBlocks", () => {
     const content = "Lead.\n\n### Order `a`\n\n- x\n  1. y\n- w\n\n```\n- z\n```\n\n| a |\n| - |\n| b |\n\n> q";
 
     expect(
-      listBlocks(content).map((block) => {
+      map(listBlocks(content), (block) => {
         if (block.kind === "heading") {
           return [block.kind, block.depth, block.name];
         }
@@ -18,10 +20,10 @@ describe("listBlocks", () => {
           ? [
               block.kind,
               text,
-              block.items.map(({ start, end, items }) => {
+              map(block.items, ({ start, end, items }) => {
                 return [
                   content.slice(start, end),
-                  items.map((item) => content.slice(item.start, item.end)),
+                  map(items, (item) => content.slice(item.start, item.end)),
                 ];
               }),
             ]

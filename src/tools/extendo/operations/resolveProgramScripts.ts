@@ -1,6 +1,7 @@
 import { relative } from "node:path";
 
 import { listPrograms } from "@auaust/extendo/discovery";
+import { map } from "@auaust/toolkit/array";
 
 import { resolveScriptsLayout } from "#tools/extendo/operations/resolveScriptsLayout.ts";
 import type { LoadedConfig } from "#project/config";
@@ -21,7 +22,7 @@ export async function resolveProgramScripts(
 
   const programs = await listPrograms(layout);
 
-  return programs.map(({ name, file }) => {
+  return map(programs, ({ name, file }) => {
     return {
       script: name,
       origin: `program ${relative(config.context.root, file)}`,

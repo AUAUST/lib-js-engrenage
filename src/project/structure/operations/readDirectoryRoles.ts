@@ -1,3 +1,5 @@
+import { filter, flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { readScopeNamespaces } from "#project/environments";
@@ -20,14 +22,15 @@ export async function readDirectoryRoles(
   config: ConfigResolver,
   namespace: string,
 ): Promise<ReadonlyMap<Directory, NamespaceRoles>> {
-  const [namespaces, context] = await Promise.all([
+  const [namespaces, context] = await awaitAll([
     readScopeNamespaces(config),
     config.resolve("structure.context"),
   ]);
 
   const { environments } = await context.discover();
 
-  const directories = (getOwn(namespaces, namespace)?.dirs ?? []).filter(
+  const directories = filter(
+    getOwn(namespaces, namespace)?.dirs ?? [],
     (directory) => directory !== projectRoot,
   );
 
@@ -36,13 +39,13 @@ export async function readDirectoryRoles(
     directories,
   );
 
-  const read = await Promise.all(
-    [...covered].map(async ([directory, names]) => {
+  const read = await awaitAll(
+    map([...covered], async ([directory, names]) => {
       const roles = await readEnvironmentRoles(config, namespace, names);
 
       return roles === undefined ? [] : [[directory, roles] as const];
     }),
   );
 
-  return new Map(read.flat());
+  return new Map(flat(read));
 }

@@ -1,6 +1,7 @@
-import { only } from "@auaust/toolkit/array";
+import { filter, map, only } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { entries } from "@auaust/toolkit/object";
+import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { resolveImportTarget } from "#foundation/modules";
 import type { SubpathImports } from "#project/package";
@@ -16,7 +17,7 @@ function matchSpecifier(
   target: string,
   file: File,
 ): Match | null {
-  const [targetPrefix = "", targetSuffix, ...rest] = target.split("*");
+  const [targetPrefix = "", targetSuffix, ...rest] = split(target, "*");
 
   if (targetSuffix === undefined) {
     return target === file ? { specifier, specificity: Infinity } : null;
@@ -30,8 +31,8 @@ function matchSpecifier(
 
   const fits = (
     file.length >= targetPrefix.length + targetSuffix.length &&
-    file.startsWith(targetPrefix) &&
-    file.endsWith(targetSuffix)
+    startsWith(file, targetPrefix) &&
+    endsWith(file, targetSuffix)
   );
 
   if (!fits) {
@@ -60,7 +61,7 @@ export function resolveImportSpecifier(
   imports: SubpathImports,
   file: File,
 ): string {
-  const relativeFile = file.startsWith("./") ? file : `./${file}`;
+  const relativeFile = startsWith(file, "./") ? file : `./${file}`;
 
   const matches: Match[] = [];
 
@@ -78,10 +79,10 @@ export function resolveImportSpecifier(
     }
   }
 
-  const best = max(...matches.map(({ specificity }) => specificity));
+  const best = max(...map(matches, ({ specificity }) => specificity));
 
   const matched = only(
-    matches.filter(({ specificity }) => {
+    filter(matches, ({ specificity }) => {
       return specificity === best;
     }),
   );

@@ -1,3 +1,6 @@
+import { filter, flat, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import {
   collectStructureNodes,
   type NamespaceStructure,
@@ -12,15 +15,15 @@ export async function planIndexBarrels(
   environment: NamespaceStructure,
   isModule: ModuleMatcher,
 ): Promise<BarrelPlan[]> {
-  const owners = collectStructureNodes(environment.root).filter((node) => {
+  const owners = filter(collectStructureNodes(environment.root), (node) => {
     return node.kind !== "role";
   });
 
-  const barrels = await Promise.all(
-    owners.map((owner) => {
+  const barrels = await awaitAll(
+    map(owners, (owner) => {
       return planOwnerBarrels(filesystem, environment, owner, isModule);
     }),
   );
 
-  return barrels.flat();
+  return flat(barrels);
 }

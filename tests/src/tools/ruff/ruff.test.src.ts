@@ -2,6 +2,10 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
+import { every, filter, map as toolkitMap } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { stubUv } from "#tests/doubles/stubUv.ts";
 import { createPythonProject } from "#tests/helpers/createPythonProject.ts";
@@ -102,18 +106,19 @@ esac
     async function runChecks(audience: "agents" | "everyone", file: string) {
       const { fixes, checks } = await listStageSteps(config, audience);
 
-      const steps = [...fixes, ...checks].filter(({ name }) => {
-        return name.startsWith("ruff");
+      const steps = filter([...fixes, ...checks], ({ name }) => {
+        return startsWith(name, "ruff");
       });
 
-      return Promise.all(
-        steps.map(({ run: runStep }) => {
+      return awaitAll(
+        toolkitMap(steps, ({ run: runStep }) => {
           return runStep({ files: [file], removed: [] });
         }),
       );
     }
 
-    const failures = (await runChecks("agents", "fonts/build.py")).filter(
+    const failures = filter(
+      await runChecks("agents", "fonts/build.py"),
       ({ ok }) => !ok,
     );
 
@@ -127,7 +132,7 @@ esac
       await runChecks("everyone", "fonts/build.py"),
       await runChecks("agents", "src/index.ts"),
     ]) {
-      expect(results.every(({ ok }) => ok)).toBe(true);
+      expect(every(results, ({ ok }) => ok)).toBe(true);
     }
   });
 });

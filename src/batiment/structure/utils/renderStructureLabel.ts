@@ -1,9 +1,11 @@
+import { filter, join, map } from "@auaust/toolkit/array";
+
 import { renderDebtNote } from "#batiment/structure/utils/renderDebtNote.ts";
 import { renderEffectCeilings } from "#batiment/structure/utils/renderEffectCeilings.ts";
 import type { StructureNode } from "#batiment/structure/types";
 
 function members(node: StructureNode): StructureNode[] {
-  return node.children.filter(({ kind }) => {
+  return filter(node.children, ({ kind }) => {
     return kind === "domain" || kind === "namespace";
   });
 }
@@ -19,11 +21,11 @@ function isPlain(node: StructureNode): boolean {
 function renderName(node: StructureNode): string {
   const collects = node.collects === undefined || node.collects.length === 0
     ? ""
-    : `[collects: ${node.collects.join(" ")}]`;
+    : `[collects: ${join(node.collects, " ")}]`;
 
   const publicRoles = node.publicRoles === undefined
     ? ""
-    : `[public: ${node.publicRoles.join(" ")}]`;
+    : `[public: ${join(node.publicRoles, " ")}]`;
 
   const directory = (
     node.kind === "namespace" ||
@@ -39,7 +41,7 @@ function inline(node: StructureNode): string {
 
   return children.length === 0
     ? renderName(node)
-    : `${renderName(node)}{${children.map(inline).join(" ")}}`;
+    : `${renderName(node)}{${join(map(children, inline), " ")}}`;
 }
 
 function describeKind(
@@ -88,21 +90,25 @@ export function renderStructureLabel({
   inlined?: boolean;
   extras?: readonly string[];
 }): string {
-  const plain = detailed ? [] : members(node).filter(isPlain);
+  const plain = detailed ? [] : filter(members(node), isPlain);
 
-  return [
-    name ?? (inlined ? inline(node) : renderName(node)),
-    detailed || node.kind !== "domain" ? aliases.get(node.path) : undefined,
-    node.layers?.join(" < "),
-    node.relation === "isolated" ? "[isolated]" : undefined,
-    node.childKind === "domains" ? "[domains]" : undefined,
-    plain.length === 0 ? undefined : plain.map(inline).join(" "),
-    describeKind(node, detailed, groupLabel),
-    detailed ? `[${node.source}]` : undefined,
-    node.purpose,
-    renderDebtNote(node.debt),
-    ...extras,
-  ]
-    .filter((part) => part !== undefined)
-    .join("  ");
+  return join(
+    filter(
+      [
+        name ?? (inlined ? inline(node) : renderName(node)),
+        detailed || node.kind !== "domain" ? aliases.get(node.path) : undefined,
+        join(node.layers, " < "),
+        node.relation === "isolated" ? "[isolated]" : undefined,
+        node.childKind === "domains" ? "[domains]" : undefined,
+        plain.length === 0 ? undefined : join(map(plain, inline), " "),
+        describeKind(node, detailed, groupLabel),
+        detailed ? `[${node.source}]` : undefined,
+        node.purpose,
+        renderDebtNote(node.debt),
+        ...extras,
+      ],
+      (part) => part !== undefined,
+    ),
+    "  ",
+  );
 }

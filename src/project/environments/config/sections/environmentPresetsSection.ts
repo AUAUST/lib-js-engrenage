@@ -1,3 +1,4 @@
+import { map } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
@@ -28,7 +29,7 @@ export const environmentPresetsSection = declareSection({
 
     const byName = new Map<string, EnvironmentPresetEntry>();
 
-    for (const preset of [...inherited, ...own.map(({ entry }) => entry)]) {
+    for (const preset of [...inherited, ...map(own, ({ entry }) => entry)]) {
       const known = byName.get(preset.name);
 
       if (known !== undefined && known !== preset) {

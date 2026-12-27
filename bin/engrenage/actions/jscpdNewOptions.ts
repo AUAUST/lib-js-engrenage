@@ -3,11 +3,12 @@ import {
   option,
   type OptionDeclaration,
 } from "@auaust/extendo";
+import { isInteger, toNumber } from "@auaust/toolkit/number";
 
 function parseTokenCount(value: string): number {
-  const count = Number(value);
+  const count = toNumber(value);
 
-  if (!Number.isInteger(count) || count < 1) {
+  if (!isInteger(count) || count < 1) {
     throw new CommandUsageError("Expected an integer of 1 or more.");
   }
 

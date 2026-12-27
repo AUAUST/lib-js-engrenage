@@ -1,3 +1,5 @@
+import { find, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { createUnignoredFilesystem } from "#batiment/context/factories/createUnignoredFilesystem.ts";
@@ -31,12 +33,13 @@ export async function walkScope({
 
   const instances = getOwn(discovery.tree.scopes, dir)?.namespaces ?? [];
 
-  const namespaces = await Promise.all(
-    declarations.namespaces.map(
+  const namespaces = await awaitAll(
+    map(
+      declarations.namespaces,
       async (namespace): Promise<DeclaredNamespace> => {
         const { name, declared } = namespace;
 
-        const placement = instances.find((instance) => instance.name === name);
+        const placement = find(instances, (instance) => instance.name === name);
 
         if (placement === undefined) {
           throw new Error(

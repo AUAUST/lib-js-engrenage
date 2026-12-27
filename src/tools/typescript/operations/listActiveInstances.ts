@@ -1,3 +1,6 @@
+import { filter, map, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import { listTsconfigRegistrations } from "#project/environments";
 import type {
   EnvironmentInstance,
@@ -22,10 +25,12 @@ export async function listActiveInstances(config: ConfigResolver): Promise<{
 
   const { environments } = await context.discover();
 
-  const instances = await Promise.all(
-    environments.instances
-      .filter(({ active }) => active)
-      .map(async (instance) => {
+  const instances = await awaitAll(
+    map(
+      filter(environments.instances, ({ active }) => {
+        return active;
+      }),
+      async (instance) => {
         const scope = await config.context.scope(instance.scope);
 
         const registrations = await listTsconfigRegistrations(scope);
@@ -33,11 +38,12 @@ export async function listActiveInstances(config: ConfigResolver): Promise<{
         return {
           instance,
           scope,
-          tsconfig: registrations.some(({ name }) => {
+          tsconfig: some(registrations, ({ name }) => {
             return name === instance.environment;
           }),
         };
-      }),
+      },
+    ),
   );
 
   return {

@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
-import { map } from "@auaust/toolkit/array";
+import { join, map } from "@auaust/toolkit/array";
 import { sum } from "@auaust/toolkit/math";
 
 import { resolveWithin } from "#foundation/filesystem";
@@ -78,7 +78,7 @@ async function warnUnstagedChanges(
   return [
     {
       step: "staging",
-      output: `Unstaged changes, which --worktree checks:\n${unstaged.join("\n")}`,
+      output: `Unstaged changes, which --worktree checks:\n${join(unstaged, "\n")}`,
     },
   ];
 }
@@ -122,7 +122,7 @@ async function verify(
         failures: [
           {
             step: "staging",
-            output: `Stage the whole file, since the fixes would stage its unstaged hunks:\n${partial.join("\n")}`,
+            output: `Stage the whole file, since the fixes would stage its unstaged hunks:\n${join(partial, "\n")}`,
           },
         ],
         warnings: [],

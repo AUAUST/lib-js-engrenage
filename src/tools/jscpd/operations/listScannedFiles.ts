@@ -2,10 +2,13 @@ import { matchesGlob } from "node:path";
 
 import {
   assemble,
+  filter,
   filterMap,
   flatMap,
+  some,
   toDeduplicated,
 } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { values } from "@auaust/toolkit/object";
 
 import { findFileExtension } from "#batiment/languages";
@@ -36,7 +39,7 @@ async function listForeignFiles(
 
   const { root, filesystem } = config.context;
 
-  const [unignored, candidates] = await Promise.all([
+  const [unignored, candidates] = await awaitAll([
     listUnignoredFiles(root),
     filesystem.glob(
       flatMap(scanned, ({ globs }) => globs),
@@ -46,14 +49,14 @@ async function listForeignFiles(
 
   const tracked = new Set(unignored);
 
-  return candidates.filter((file) => {
+  return filter(candidates, (file) => {
     return (
       tracked.has(file) &&
-      scanned.some(({ globs, extensions }) => {
+      some(scanned, ({ globs, extensions }) => {
         // @debt matches any selected extension the file ends with, where `LanguageRegistry.languageOf` picks the language of its longest registered one (BL-61882c)
         return (
           findFileExtension(file, extensions) !== undefined &&
-          globs.some((glob) => matchesGlob(file, glob))
+          some(globs, (glob) => matchesGlob(file, glob))
         );
       })
     );
@@ -70,7 +73,7 @@ export async function listScannedFiles(config: LoadedConfig): Promise<Files> {
   const [
     files,
     resources,
-  ] = await Promise.all([config.resolve("files"), config.resolve("resources")]);
+  ] = await awaitAll([config.resolve("files"), config.resolve("resources")]);
 
   const barrels = resources.get("typescript.barrels")?.location;
 
@@ -85,12 +88,12 @@ export async function listScannedFiles(config: LoadedConfig): Promise<Files> {
     ({ location }) => listLocationGlobs(location),
   );
 
-  const [environments, foreign] = await Promise.all([
+  const [environments, foreign] = await awaitAll([
     config.context.filesystem.glob([...files.published, ...files.private]),
     listForeignFiles(config, uncommitted),
   ]);
 
-  return toDeduplicated([...environments, ...foreign]).filter((file) => {
-    return !excluded.some((glob) => matchesGlob(file, glob));
+  return filter(toDeduplicated([...environments, ...foreign]), (file) => {
+    return !some(excluded, (glob) => matchesGlob(file, glob));
   });
 }

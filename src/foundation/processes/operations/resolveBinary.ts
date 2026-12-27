@@ -4,8 +4,7 @@ import { dirname } from "node:path";
 
 import { parse, record, string, union } from "valibot";
 
-import { isString } from "@auaust/toolkit";
-import { isError } from "@auaust/toolkit/error";
+import { isError, isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";

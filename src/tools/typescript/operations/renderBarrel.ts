@@ -4,7 +4,13 @@ import { array, boolean, exactOptional, pipe, readonly, string } from "valibot";
 
 import { closedObjectSchema } from "@auaust/nexus/options";
 import { camel } from "@auaust/toolkit";
-import { toSorted } from "@auaust/toolkit/array";
+import {
+  filter,
+  findIndex,
+  flatMap,
+  map,
+  toSorted,
+} from "@auaust/toolkit/array";
 
 import { validate } from "#foundation/options";
 import { relativeToScope, type LoadedConfig } from "#project/config";
@@ -52,7 +58,7 @@ function listCollidingDefaults(modules: readonly BarrelModule[]): Set<string> {
   const seen = new Set<string>();
   const colliding = new Set<string>();
 
-  for (const module of modules.filter(isDefaultExport)) {
+  for (const module of filter(modules, isDefaultExport)) {
     const name = getModuleName(module.file);
 
     if (seen.has(name)) {
@@ -161,14 +167,14 @@ function claimNames(
   exports: readonly BarrelExport[],
   spreads: ReadonlyMap<File, readonly BarrelExport[]>,
 ): NameClaim[] {
-  return exports.flatMap((exported) => {
+  return flatMap(exports, (exported) => {
     const name = getExportedName(exported);
 
     if (name !== undefined) {
       return { name, file: exported.file };
     }
 
-    return (spreads.get(exported.file) ?? []).flatMap((spread) => {
+    return flatMap(spreads.get(exported.file) ?? [], (spread) => {
       const spreadName = getExportedName(spread);
 
       return spreadName === undefined
@@ -195,7 +201,7 @@ function assertDistinctNames(claims: readonly NameClaim[], barrel: File) {
 }
 
 function getGroupIndex({ binding, typeOnly }: BarrelExport): number {
-  return exportGroups.findIndex((group) => {
+  return findIndex(exportGroups, (group) => {
     return (
       group.typeOnly === (typeOnly === true) &&
       group.wildcard === (binding === undefined)
@@ -242,7 +248,7 @@ export async function renderBarrel({
   const colliding = listCollidingDefaults(plan.modules);
 
   let exports: readonly BarrelExport[] = [
-    ...plan.modules.flatMap((module) => exportModule(module, colliding)),
+    ...flatMap(plan.modules, (module) => exportModule(module, colliding)),
     ...plan.reexports,
   ];
 
@@ -258,7 +264,7 @@ export async function renderBarrel({
 
   assertDistinctNames(claimNames(exports, spreads), plan.file);
 
-  const rendered = exports.map((exported) => {
+  const rendered = map(exports, (exported) => {
     return {
       exported,
       specifier: resolveImportSpecifier(
@@ -281,7 +287,7 @@ export async function renderBarrel({
   });
 
   return {
-    lines: sorted.map(({ exported, specifier }) => {
+    lines: map(sorted, ({ exported, specifier }) => {
       return renderExport(exported, specifier);
     }),
     exports,

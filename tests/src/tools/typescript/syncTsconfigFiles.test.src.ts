@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map, sort } from "@auaust/toolkit/array";
+
 import { selectEsLibraries } from "#project/baseline/utils/selectEsLibraries.ts";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -214,12 +216,10 @@ describe("syncTsconfigFiles", () => {
 
     const checked = await resync(configured({ jsx: "preserve" }));
 
-    expect(
-      checked
-        .discard()
-        .map(({ file }) => file)
-        .sort(),
-    ).toEqual([".config/engrenage/sync.json", "src/tsconfig.json"]);
+    expect(sort(map(checked.discard(), ({ file }) => file))).toEqual([
+      ".config/engrenage/sync.json",
+      "src/tsconfig.json",
+    ]);
 
     await (await resync(configured({ jsx: "preserve" }))).flush();
 
@@ -674,7 +674,7 @@ describe("syncTsconfigFiles", () => {
 
     const outdated = config.context.filesystem.discard();
 
-    expect(outdated.map(({ file }) => file).sort()).toEqual([
+    expect(sort(map(outdated, ({ file }) => file))).toEqual([
       "src/tsconfig.json",
       "tsconfig.json",
     ]);

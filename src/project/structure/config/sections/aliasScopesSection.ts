@@ -1,3 +1,5 @@
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze, record, values } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options";
@@ -16,8 +18,8 @@ export const aliasScopesSection = declareSection({
 
     const { tree } = await context.discover();
 
-    const aliases = await Promise.all(
-      values(tree.scopes).map(async (scope) => {
+    const aliases = await awaitAll(
+      map(values(tree.scopes), async (scope) => {
         return [scope.key, await resolveScopeAliases(config, scope)] as const;
       }),
     );

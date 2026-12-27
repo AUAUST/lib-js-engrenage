@@ -1,4 +1,24 @@
-import { assemble } from "@auaust/toolkit/array";
+import {
+  assemble,
+  every,
+  filter,
+  findIndex,
+  findLastIndex,
+  flatMap,
+  indexOf,
+  join,
+  map,
+  some,
+  toDeduplicated,
+  last as toolkitLast,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import {
+  split,
+  startsWith,
+  toLowerCase,
+  trimEnd,
+} from "@auaust/toolkit/string";
 
 import {
   parseRepository,
@@ -18,7 +38,7 @@ interface BodyLine {
 }
 
 function isComment(line: string) {
-  return line.startsWith("#");
+  return startsWith(line, "#");
 }
 
 async function resolveReference(
@@ -47,7 +67,7 @@ async function resolveReference(
     relation,
     issue: {
       ...issue,
-      repository: repository.toLowerCase() === current?.toLowerCase()
+      repository: toLowerCase(repository) === toLowerCase(current)
         ? undefined
         : repository,
     },
@@ -58,13 +78,13 @@ async function readLine(
   text: string,
   context: ReferenceContext,
 ): Promise<BodyLine> {
-  const references = await Promise.all(
-    (parseCommitReferenceLine(text) ?? []).map((reference) => {
+  const references = await awaitAll(
+    map(parseCommitReferenceLine(text) ?? [], (reference) => {
       return resolveReference(reference, context);
     }),
   );
 
-  const resolved = references.filter((reference) => reference !== undefined);
+  const resolved = filter(references, (reference) => reference !== undefined);
 
   return {
     text,
@@ -77,15 +97,15 @@ function isReference({ references }: BodyLine) {
 }
 
 function splitTrailers(body: readonly BodyLine[]) {
-  const start = body.findLastIndex(({ text }) => text === "") + 1;
+  const start = findLastIndex(body, ({ text }) => text === "") + 1;
 
   const last = body.slice(start);
 
-  const trailers = last.filter((line) => !isReference(line));
+  const trailers = filter(last, (line) => !isReference(line));
 
   if (
     trailers.length === 0 ||
-    !trailers.every(({ text }) => trailerPattern.test(text))
+    !every(trailers, ({ text }) => trailerPattern.test(text))
   ) {
     return {
       rest: body,
@@ -96,11 +116,11 @@ function splitTrailers(body: readonly BodyLine[]) {
 
   const before = body.slice(0, start);
 
-  const end = before.findLastIndex(({ text }) => text !== "");
+  const end = findLastIndex(before, ({ text }) => text !== "");
 
   return {
-    rest: [...before.slice(0, end + 1), ...last.filter(isReference)],
-    trailers: trailers.map(({ text }) => text),
+    rest: [...before.slice(0, end + 1), ...filter(last, isReference)],
+    trailers: map(trailers, ({ text }) => text),
     mixed: trailers.length < last.length,
   };
 }
@@ -109,12 +129,15 @@ function collapseBlankLines(lines: readonly string[]): string[] {
   const collapsed: string[] = [];
 
   for (const line of lines) {
-    if (line !== "" || (collapsed.length > 0 && collapsed.at(-1) !== "")) {
+    if (
+      line !== "" ||
+      (collapsed.length > 0 && toolkitLast(collapsed) !== "")
+    ) {
       collapsed.push(line);
     }
   }
 
-  if (collapsed.at(-1) === "") {
+  if (toolkitLast(collapsed) === "") {
     collapsed.pop();
   }
 
@@ -122,22 +145,27 @@ function collapseBlankLines(lines: readonly string[]): string[] {
 }
 
 function listReferences(rest: readonly BodyLine[]): readonly string[] {
-  const references = rest.flatMap((line) => line.references);
+  const references = flatMap(rest, (line) => line.references);
 
-  const closes = references.filter(({ relation }) => relation === "closes");
+  const closes = filter(references, ({ relation }) => relation === "closes");
 
   const closed = new Set(
-    closes.map(({ issue }) => {
+    map(closes, ({ issue }) => {
       return renderCommitReference({ relation: "towards", issue });
     }),
   );
 
-  const towards = references
-    .filter(({ relation }) => relation === "towards")
-    .map(renderCommitReference)
-    .filter((line) => !closed.has(line));
+  const towards = filter(
+    map(
+      filter(references, ({ relation }) => {
+        return relation === "towards";
+      }),
+      renderCommitReference,
+    ),
+    (line) => !closed.has(line),
+  );
 
-  return [...new Set([...closes.map(renderCommitReference), ...towards])];
+  return toDeduplicated([...map(closes, renderCommitReference), ...towards]);
 }
 
 function isCanonical(rest: readonly BodyLine[], references: readonly string[]) {
@@ -145,8 +173,8 @@ function isCanonical(rest: readonly BodyLine[], references: readonly string[]) {
 
   return (
     (start === 0 || rest[start - 1]?.text === "") &&
-    references.every((line, index) => line === rest[start + index]?.text) &&
-    !rest.slice(0, start).some(isReference)
+    every(references, (line, index) => line === rest[start + index]?.text) &&
+    !some(rest.slice(0, start), isReference)
   );
 }
 
@@ -160,8 +188,8 @@ export async function canonicalizeCommitReferences(
   message: string,
   context: ReferenceContext,
 ): Promise<string | undefined> {
-  const body = await Promise.all(
-    readCommitMessage(message).body.map((line) => readLine(line, context)),
+  const body = await awaitAll(
+    map(readCommitMessage(message).body, (line) => readLine(line, context)),
   );
 
   const { rest, trailers, mixed } = splitTrailers(body);
@@ -173,32 +201,41 @@ export async function canonicalizeCommitReferences(
   }
 
   const prose = collapseBlankLines(
-    rest.filter((line) => !isReference(line)).map(({ text }) => text),
+    map(
+      filter(rest, (line) => !isReference(line)),
+      ({ text }) => text,
+    ),
   );
 
-  const all = message.split("\n");
+  const all = split(message, "\n");
 
-  const scissors = all.indexOf(commitScissors);
+  const scissors = indexOf(all, commitScissors);
 
   const head = scissors === -1 ? all : all.slice(0, scissors);
 
-  const subject = head.findIndex((line) => {
-    return !isComment(line) && line.trimEnd() !== "";
+  const subject = findIndex(head, (line) => {
+    return !isComment(line) && trimEnd(line) !== "";
   });
 
-  const comments = head.slice(subject + 1).filter(isComment);
+  const comments = filter(head.slice(subject + 1), isComment);
 
-  const rewritten = assemble(
-    head.slice(0, subject + 1),
-    [prose, references, trailers]
-      .filter((paragraphs) => paragraphs.length > 0)
-      .flatMap((paragraphs) => {
-        return ["", ...paragraphs];
-      }),
-    comments.length !== 0 && ["", ...comments],
-  ).join("\n");
+  const rewritten = join(
+    assemble(
+      head.slice(0, subject + 1),
+      flatMap(
+        filter([prose, references, trailers], (paragraphs) => {
+          return paragraphs.length > 0;
+        }),
+        (paragraphs) => {
+          return ["", ...paragraphs];
+        },
+      ),
+      comments.length !== 0 && ["", ...comments],
+    ),
+    "\n",
+  );
 
   return scissors === -1
     ? `${rewritten}\n`
-    : `${rewritten}\n${all.slice(scissors).join("\n")}`;
+    : `${rewritten}\n${join(all.slice(scissors), "\n")}`;
 }

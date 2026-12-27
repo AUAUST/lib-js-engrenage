@@ -1,7 +1,8 @@
 import { isDeepStrictEqual } from "node:util";
 
-import { isArray, isPlainObject, isString } from "@auaust/toolkit";
-import { every, map } from "@auaust/toolkit/array";
+import { isArray, isNotArray, isPlainObject, isString } from "@auaust/toolkit";
+import { every, findIndex, map } from "@auaust/toolkit/array";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   applyJsonEdits,
@@ -27,7 +28,7 @@ function isFormerIdentity(existing: unknown, identity: unknown): boolean {
   return (
     isString(existing) &&
     isString(identity) &&
-    existing.startsWith(formerRulePrefix) &&
+    startsWith(existing, formerRulePrefix) &&
     existing.slice(formerRulePrefix.length) ===
       identity.slice(identity.indexOf("/") + 1)
   );
@@ -44,7 +45,7 @@ export function mergeSetting(
 ): string {
   const existing = readJsonValue(content, path, location);
 
-  if (!isArray(value) || !isArray(existing)) {
+  if (isNotArray(value) || !isArray(existing)) {
     return applyJsonEdits(
       content,
       path,
@@ -70,7 +71,7 @@ export function mergeSetting(
       continue;
     }
 
-    const former = identities.findIndex((existingIdentity) => {
+    const former = findIndex(identities, (existingIdentity) => {
       return isFormerIdentity(existingIdentity, identity);
     });
 

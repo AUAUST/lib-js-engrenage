@@ -1,3 +1,5 @@
+import { join, map } from "@auaust/toolkit/array";
+
 import type { RoleReexport } from "#batiment/typescript/types";
 
 /**
@@ -9,5 +11,8 @@ export function printRoleReexport(
 ): string | undefined {
   return modes === undefined
     ? undefined
-    : `reexport ${modes.map((mode) => `\`${mode}\``).join("/")}`;
+    : `reexport ${join(
+        map(modes, (mode) => `\`${mode}\``),
+        "/",
+      )}`;
 }

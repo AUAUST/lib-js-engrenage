@@ -1,5 +1,9 @@
 import { array, object, string, type GenericSchema } from "valibot";
 
+import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { startsWith } from "@auaust/toolkit/string";
+
 import { readTextFile, resolveWithin } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
@@ -64,7 +68,7 @@ async function checkMerged(root: Directory): Promise<GateEntry[]> {
 
   const handovers = await listUncompletedHandovers(root, merged, "HEAD");
 
-  return handovers.map(({ abbreviated, subject }) => {
+  return map(handovers, ({ abbreviated, subject }) => {
     return {
       step,
       output: `The merge brings ${abbreviated} (${subject}) into the main branch, which no later commit completes: on the merged branch, commit the finished work under another type, then merge again.`,
@@ -84,12 +88,12 @@ export async function checkHandover(
 ): Promise<GateReport> {
   const { root } = config.context;
 
-  const handover = subject.startsWith(`${handoverType}: `);
+  const handover = startsWith(subject, `${handoverType}: `);
 
   const [
     deferred,
     main,
-  ] = await Promise.all([readDeferredFailures(config), isOnMainBranch(root)]);
+  ] = await awaitAll([readDeferredFailures(config), isOnMainBranch(root)]);
 
   if (!main) {
     return handover

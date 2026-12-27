@@ -1,5 +1,7 @@
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { filter, isNonEmptyArray, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
+import { escapeRegExp, trim, trimEnd } from "@auaust/toolkit/string";
 
 import { formatBlockMarker } from "#foundation/blocks";
 import { toBlockSyntax } from "#project/sync";
@@ -16,12 +18,12 @@ const blocks = toBlockSyntax(typescriptComments);
 
 const marker = formatBlockMarker(blocks, "define");
 
-const markerLine = new RegExp(`^${RegExp.escape(marker)}$`, "m");
+const markerLine = new RegExp(`^${escapeRegExp(marker)}$`, "m");
 
 function appendBlock(content: string): string {
   const block = `${marker}\n${formatBlockMarker(blocks, "end")}\n`;
 
-  return content.trim() === "" ? block : `${content.trimEnd()}\n\n${block}`;
+  return trim(content) === "" ? block : `${trimEnd(content)}\n\n${block}`;
 }
 
 async function syncScopeEnvFile(
@@ -36,7 +38,7 @@ async function syncScopeEnvFile(
 
   const { values } = await config.resolve("define");
 
-  const declared = keys(values).filter((name) => {
+  const declared = filter(keys(values), (name) => {
     return identifierPattern.test(name);
   });
 
@@ -58,8 +60,8 @@ export async function syncEnvFile(config: LoadedConfig) {
 
   const declarations = await listDefineDeclarations(config);
 
-  await Promise.all(
-    declarations.map((declaration) => {
+  await awaitAll(
+    map(declarations, (declaration) => {
       return syncScopeEnvFile(filesystem, declaration);
     }),
   );

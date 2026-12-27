@@ -13,6 +13,7 @@ import {
   type Statement,
 } from "typescript";
 
+import { filter, flatMap, map, some } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 
 import type { File } from "#types";
@@ -32,7 +33,8 @@ function isExported(statement: Statement) {
     (isVariableStatement(statement) ||
       isFunctionDeclaration(statement) ||
       isClassDeclaration(statement)) &&
-    statement.modifiers?.some(
+    some(
+      statement.modifiers,
       ({ kind }) => kind === SyntaxKind.ExportKeyword,
     ) === true
   );
@@ -48,7 +50,7 @@ function namesOf(statement: Statement): ExportedName[] {
 
     return exportClause === undefined || !isNamedExports(exportClause)
       ? []
-      : exportClause.elements.map((element) => {
+      : map([...exportClause.elements], (element) => {
           return {
             name: element.name.text,
             isType: isTypeOnly || element.isTypeOnly,
@@ -61,7 +63,7 @@ function namesOf(statement: Statement): ExportedName[] {
   }
 
   if (isVariableStatement(statement)) {
-    return statement.declarationList.declarations.flatMap(({ name }) => {
+    return flatMap(statement.declarationList.declarations, ({ name }) => {
       return isIdentifier(name) ? [toValue(name.text)] : [];
     });
   }
@@ -82,17 +84,21 @@ export const readEntryExports = memoize(
       return;
     }
 
-    const names = createSourceFile(
-      entry,
-      text,
-      ScriptTarget.Latest,
-    ).statements.flatMap(namesOf);
+    const names = flatMap(
+      createSourceFile(entry, text, ScriptTarget.Latest).statements,
+      namesOf,
+    );
 
     function pick(isType: boolean) {
       return new Set(
-        names
-          .filter((exported) => exported.isType === isType)
-          .map(({ name }) => name),
+        map(
+          filter(names, (exported) => {
+            return exported.isType === isType;
+          }),
+          ({ name }) => {
+            return name;
+          },
+        ),
       );
     }
 

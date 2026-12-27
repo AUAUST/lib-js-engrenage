@@ -1,4 +1,4 @@
-import { map } from "@auaust/toolkit/array";
+import { join, map } from "@auaust/toolkit/array";
 import type { Registry } from "@auaust/nexus/extensions";
 
 import type { ConfigResolver, Extension } from "#project/config/types";
@@ -34,6 +34,6 @@ export function checkPresetActivations(
   }
 
   if (findings.length > 0) {
-    throw new Error(`Invalid extensions:\n${findings.join("\n")}`);
+    throw new Error(`Invalid extensions:\n${join(findings, "\n")}`);
   }
 }

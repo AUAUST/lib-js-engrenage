@@ -1,6 +1,13 @@
 import type { Program, SourceFile, Symbol } from "typescript";
 
-import { assemble, findLast } from "@auaust/toolkit/array";
+import {
+  assemble,
+  filter,
+  findLast,
+  flatMap,
+  map,
+  some,
+} from "@auaust/toolkit/array";
 import { cache, memoize, once } from "@auaust/toolkit/function";
 
 import { indexRoleName } from "#batiment/roles/constants";
@@ -28,13 +35,13 @@ function createSurfaceIndex(
     return new Set(
       module === undefined
         ? []
-        : checker.getExportsOfModule(module).map(resolve),
+        : map(checker.getExportsOfModule(module), resolve),
     );
   });
 
   function collectExports(files: readonly SourceFile[]): ReadonlySet<Symbol> {
     return new Set(
-      files.flatMap((file) => {
+      flatMap(files, (file) => {
         return [...moduleExports(file)];
       }),
     );
@@ -48,7 +55,7 @@ function createSurfaceIndex(
 
   const packageExports = once(() => {
     return collectExports(
-      program.getSourceFiles().filter(({ fileName }) => {
+      filter(program.getSourceFiles(), ({ fileName }) => {
         return entities.entrySubpathOf(fileName) !== undefined;
       }),
     );
@@ -79,21 +86,21 @@ function createSurfaceIndex(
       return packageExports().has(target);
     },
     domain(target, files) {
-      return files.some(({ fileName }) => {
+      return some(files, ({ fileName }) => {
         const domain = domainOf(fileName);
 
         return domain !== undefined && domainExports(domain).has(target);
       });
     },
     module(target, files) {
-      return files.some((file) => moduleExports(file).has(target));
+      return some(files, (file) => moduleExports(file).has(target));
     },
   };
 
   function isExported(symbol: Symbol, reach: SurfaceReach): boolean {
     const target = resolve(symbol);
 
-    const files = (target.declarations ?? []).map((declaration) => {
+    const files = map(target.declarations ?? [], (declaration) => {
       return declaration.getSourceFile();
     });
 

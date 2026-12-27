@@ -1,3 +1,6 @@
+import { filter, flat, includes, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+
 import {
   collectStructureNodes,
   type NamespaceStructure,
@@ -18,23 +21,23 @@ export async function listCollectedModules(
     return [];
   }
 
-  const domains = collectStructureNodes(environment.root).filter((node) => {
+  const domains = filter(collectStructureNodes(environment.root), (node) => {
     return node.kind === "domain";
   });
 
-  const modules = await Promise.all(
-    domains.map((domain) => {
+  const modules = await awaitAll(
+    map(domains, (domain) => {
       return listDomainModules(
         filesystem,
         domain,
         environment,
         (role, contract) => {
-          return roles.includes(role) && isCollected(contract);
+          return includes(roles, role) && isCollected(contract);
         },
         isModule,
       );
     }),
   );
 
-  return modules.flat();
+  return flat(modules);
 }

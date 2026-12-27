@@ -1,3 +1,6 @@
+import { filter } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { readObject } from "#tools/git/operations/readObject.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory, Files } from "#types";
@@ -29,5 +32,5 @@ export async function listTreeChanges(
     after,
   ]);
 
-  return output.split("\0").filter((path) => path !== "");
+  return filter(split(output, "\0"), (path) => path !== "");
 }

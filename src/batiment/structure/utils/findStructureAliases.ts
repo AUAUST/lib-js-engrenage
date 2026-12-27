@@ -1,3 +1,5 @@
+import { endsWith } from "@auaust/toolkit/string";
+
 import { listNamespaceDirectories } from "#batiment/structure/utils/listNamespaceDirectories.ts";
 import type { Alias, NamespaceStructure } from "#batiment/structure/types";
 import type { Directory } from "#types";
@@ -15,7 +17,7 @@ function findPrefix(
   let found: string | undefined;
 
   for (const { key, path } of aliases) {
-    if (path !== directory || !key.endsWith(placeholder)) {
+    if (path !== directory || !endsWith(key, placeholder)) {
       continue;
     }
 

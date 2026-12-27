@@ -1,14 +1,16 @@
+import { filter, join, map, some } from "@auaust/toolkit/array";
+
 import type { ListedScript } from "#project/package/types";
 
 function findSetConflict(
   scripts: readonly ListedScript[],
 ): readonly ListedScript[] | undefined {
   for (const { script } of scripts) {
-    const givers = scripts.filter((listed) => listed.script === script);
+    const givers = filter(scripts, (listed) => listed.script === script);
 
     if (
       givers.length > 1 &&
-      givers.some(({ promise }) => promise === "pnpm <name>")
+      some(givers, ({ promise }) => promise === "pnpm <name>")
     ) {
       return givers;
     }
@@ -31,11 +33,12 @@ export function joinPackageScripts(
     const [{ script }] = conflict;
 
     throw new Error(
-      `scripts.${script} is given by ${conflict
-        .map(({ origin }) => {
+      `scripts.${script} is given by ${join(
+        map(conflict, ({ origin }) => {
           return origin;
-        })
-        .join(" and ")}, with no precedence between them; rename one of them`,
+        }),
+        " and ",
+      )}, with no precedence between them; rename one of them`,
     );
   }
 
@@ -46,8 +49,8 @@ export function joinPackageScripts(
   }
 
   return new Map(
-    [...commands].map(([script, parts]) => {
-      return [script, parts.join(" && ")];
+    map([...commands], ([script, parts]) => {
+      return [script, join(parts, " && ")] as const;
     }),
   );
 }

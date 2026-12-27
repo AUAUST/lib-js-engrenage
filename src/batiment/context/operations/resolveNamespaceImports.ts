@@ -1,7 +1,8 @@
 import { posix } from "node:path";
 
-import { isString } from "@auaust/toolkit";
-import { entries, freeze, record } from "@auaust/toolkit/object";
+import { freeze, isString } from "@auaust/toolkit";
+import { filter, find, includes, join, map } from "@auaust/toolkit/array";
+import { entries, record } from "@auaust/toolkit/object";
 
 import {
   findMetafileField,
@@ -58,22 +59,24 @@ function resolveGrant(
     return freeze({ relation: value });
   }
 
-  const listed = value.dirs.map((directory) => posix.join(scopeDir, directory));
+  const listed = map(value.dirs, (directory) => {
+    return posix.join(scopeDir, directory);
+  });
 
   for (const directory of listed) {
-    if (!dirs.includes(directory)) {
+    if (!includes(dirs, directory)) {
       reportImport(
         diagnostics,
         "unknown-import-directory",
         file,
-        `imports "${directory}" of "${name}", which spans only ${dirs.join(", ")}`,
+        `imports "${directory}" of "${name}", which spans only ${join(dirs, ", ")}`,
       );
     }
   }
 
   return freeze({
     relation: value.relation,
-    dirs: freeze(listed.filter((directory) => dirs.includes(directory))),
+    dirs: freeze(filter(listed, (directory) => includes(dirs, directory))),
   });
 }
 
@@ -113,7 +116,7 @@ export function resolveNamespaceImports({
   const kept: [string, NamespaceGrant][] = [];
 
   for (const [name, value] of entries(imports)) {
-    const target = scope.find((namespace) => namespace.name === name);
+    const target = find(scope, (namespace) => namespace.name === name);
 
     if (target === undefined) {
       reportImport(

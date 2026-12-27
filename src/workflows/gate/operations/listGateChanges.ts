@@ -1,5 +1,7 @@
-import { flatMap, toArray } from "@auaust/toolkit/array";
+import { filter, flatMap, includes, map, toArray } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { concat, unique } from "@auaust/toolkit/iterable";
+import { split } from "@auaust/toolkit/string";
 
 import {
   listChangedFiles,
@@ -19,8 +21,8 @@ async function listHandoverFiles(
 ): Promise<Files> {
   const handovers = await listUncompletedHandovers(root, head);
 
-  const files = await Promise.all(
-    handovers.map(({ hash }) => listCommitFiles(root, hash)),
+  const files = await awaitAll(
+    map(handovers, ({ hash }) => listCommitFiles(root, hash)),
   );
 
   return toArray(unique(flatMap(files, (paths) => paths)));
@@ -39,7 +41,7 @@ async function listTrackedFiles(
     ...files,
   ]);
 
-  return new Set(output.split("\0"));
+  return new Set(split(output, "\0"));
 }
 
 /**
@@ -55,7 +57,7 @@ export async function listGateChanges(
 ): Promise<GateChanges> {
   const head = await readHead(root);
 
-  const [files, removed] = await Promise.all([
+  const [files, removed] = await awaitAll([
     listChangedFiles(root, mode, head),
     listRemovedFiles(root, mode, head),
   ]);
@@ -82,13 +84,13 @@ export async function listGateChanges(
   }
 
   return {
-    files: toArray(unique(concat(files, handed.filter(isPresent)))),
+    files: toArray(unique(concat(files, filter(handed, isPresent)))),
     removed: toArray(
       unique(
         concat(
           removed,
-          handed.filter((file) => {
-            return !isPresent(file) && !files.includes(file);
+          filter(handed, (file) => {
+            return !isPresent(file) && !includes(files, file);
           }),
         ),
       ),

@@ -1,3 +1,6 @@
+import { findIndex, findLastIndex } from "@auaust/toolkit/array";
+import { split, startsWith, trimEnd } from "@auaust/toolkit/string";
+
 import { commitScissors } from "#tools/git/constants";
 import type { CommitMessage } from "#tools/git/types";
 
@@ -5,17 +8,17 @@ import type { CommitMessage } from "#tools/git/types";
 export function readCommitMessage(message: string): CommitMessage {
   const lines: string[] = [];
 
-  for (const line of message.split("\n")) {
+  for (const line of split(message, "\n")) {
     if (line === commitScissors) {
       break;
     }
 
-    if (!line.startsWith("#")) {
-      lines.push(line.trimEnd());
+    if (!startsWith(line, "#")) {
+      lines.push(trimEnd(line));
     }
   }
 
-  const start = lines.findIndex((line) => line !== "");
+  const start = findIndex(lines, (line) => line !== "");
 
   if (start === -1) {
     return { subject: "", body: [] };
@@ -23,9 +26,9 @@ export function readCommitMessage(message: string): CommitMessage {
 
   const rest = lines.slice(start + 1);
 
-  const first = rest.findIndex((line) => line !== "");
+  const first = findIndex(rest, (line) => line !== "");
 
-  const last = rest.findLastIndex((line) => line !== "");
+  const last = findLastIndex(rest, (line) => line !== "");
 
   return {
     subject: lines[start],

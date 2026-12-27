@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { toPromise } from "@auaust/toolkit/async";
+
 import { utils } from "#project/roles";
 import { createBarrelProject } from "#tests/helpers/createBarrelProject.ts";
 
@@ -9,7 +11,7 @@ const extension = {
     directives: {
       greet: {
         files() {
-          return Promise.resolve([
+          return toPromise([
             "src/a.ts",
             ".config/.cache/a.ts",
             ".gitignore",
@@ -18,17 +20,17 @@ const extension = {
           ]);
         },
         load() {
-          return Promise.resolve(({ args }: { args: readonly string[] }) => {
-            return Promise.resolve(`hello ${args[0]}`);
+          return toPromise(({ args }: { args: readonly string[] }) => {
+            return toPromise(`hello ${args[0]}`);
           });
         },
       },
       other: {
         files() {
-          return Promise.resolve(["src/b.ts"]);
+          return toPromise(["src/b.ts"]);
         },
         load() {
-          return Promise.resolve(() => Promise.resolve(undefined));
+          return toPromise(() => toPromise(undefined));
         },
       },
     },

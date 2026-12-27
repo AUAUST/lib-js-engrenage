@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 
@@ -17,7 +19,8 @@ async function createLinter(
   );
 
   return async (filePath: string) => {
-    return (await lint(filePath, "batiment/role-companions")).map(
+    return map(
+      await lint(filePath, "batiment/role-companions"),
       ({ line, message }) => `${line}:${message}`,
     );
   };

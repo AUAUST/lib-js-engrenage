@@ -1,3 +1,4 @@
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
 import type { EnvironmentClaim } from "#batiment/scopes/ports";
@@ -13,10 +14,10 @@ export function reconcileEnvironmentDirs(
   }
 
   const claimed = new Set(
-    entries(claims).flatMap(([owner, claim]) => {
+    flatMap(entries(claims), ([owner, claim]) => {
       return owner === name ? [] : [...claim.owns, ...claim.named];
     }),
   );
 
-  return dirs.filter((directory) => !claimed.has(directory));
+  return filter(dirs, (directory) => !claimed.has(directory));
 }

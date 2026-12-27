@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { join, map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -41,12 +43,10 @@ describe("reference directive", () => {
   test("warns about an unresolvable reference and leaves its block untouched", async () => {
     const reporter = createTestReporter();
 
-    const instructions = [
-      "<!-- @reference ./missing.md -->",
-      "kept text",
-      "<!-- @end -->",
-      "",
-    ].join("\n");
+    const instructions = join(
+      ["<!-- @reference ./missing.md -->", "kept text", "<!-- @end -->", ""],
+      "\n",
+    );
 
     const project = createProject(instructions);
 
@@ -118,7 +118,10 @@ describe("without metalbrain's package", () => {
       await loadConfig(project.root, { reporter: createTestReporter() }),
     );
 
-    return failures.map(({ error }) => String(error)).join("\n");
+    return join(
+      map(failures, ({ error }) => String(error)),
+      "\n",
+    );
   }
 
   test.each([

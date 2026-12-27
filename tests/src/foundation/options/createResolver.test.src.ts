@@ -8,6 +8,8 @@ import {
   declareRecord,
   type OptionSource,
 } from "@auaust/nexus/options";
+import { sleep, toNumber } from "@auaust/toolkit";
+import { awaitAll, toPromise } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
@@ -64,13 +66,13 @@ function createLayeredResolver(
   });
 
   function load(key: string) {
-    return Promise.resolve(key === "a" ? { input: "a", section } : undefined);
+    return toPromise(key === "a" ? { input: "a", section } : undefined);
   }
 
   return createResolver(input, undefined, {
     sections: { load },
     defaults() {
-      return Promise.resolve(layers);
+      return toPromise(layers);
     },
     owner: { name: "tool" },
     report: ignore,
@@ -126,7 +128,7 @@ describe("createResolver", () => {
       undefined,
       {
         sections: {
-          load: () => Promise.resolve({ input: "a", section }),
+          load: () => toPromise({ input: "a", section }),
         },
         owner: {
           name: "tool",
@@ -155,7 +157,7 @@ describe("createResolver", () => {
       async resolve() {
         calls += 1;
 
-        await Promise.resolve();
+        await sleep(0);
 
         return 1;
       },
@@ -163,13 +165,13 @@ describe("createResolver", () => {
 
     const left = declareSection({
       async resolve(_input, config: Resolver): Promise<number> {
-        return Number(await config.resolve("base")) + 1;
+        return toNumber(await config.resolve("base")) + 1;
       },
     });
 
     const right = declareSection({
       async resolve(_input, config: Resolver): Promise<number> {
-        return Number(await config.resolve("base")) + 2;
+        return toNumber(await config.resolve("base")) + 2;
       },
     });
 
@@ -179,9 +181,7 @@ describe("createResolver", () => {
       right,
     });
 
-    expect(await Promise.all([resolve("left"), resolve("right")])).toEqual([
-      2, 3,
-    ]);
+    expect(await awaitAll([resolve("left"), resolve("right")])).toEqual([2, 3]);
 
     expect(calls).toBe(1);
   });
@@ -315,7 +315,7 @@ describe("createResolver", () => {
     });
 
     function load(key: string) {
-      return Promise.resolve(
+      return toPromise(
         key === "named" ? { input: "name", section: named } : undefined,
       );
     }

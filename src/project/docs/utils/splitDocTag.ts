@@ -1,4 +1,11 @@
 import { defined } from "@auaust/toolkit/object";
+import {
+  includes,
+  split,
+  startsWith,
+  trim,
+  trimStart,
+} from "@auaust/toolkit/string";
 
 import type { TagDeclaration } from "#project/docs/types";
 
@@ -37,11 +44,11 @@ export function splitDocTag(
 ): SplitDocTag {
   const tag = `@${declaration.name}`;
 
-  let rest = text.trim();
+  let rest = trim(text);
   let type: string | undefined;
   let subject: string | undefined;
 
-  if (rest.startsWith("{")) {
+  if (startsWith(rest, "{")) {
     if (declaration.type === undefined) {
       return reject(`${tag} takes no type in braces.`);
     }
@@ -52,14 +59,14 @@ export function splitDocTag(
       return reject(`${tag} has an unclosed type brace.`);
     }
 
-    type = rest.slice(1, end).trim();
-    rest = rest.slice(end + 1).trimStart();
+    type = trim(rest.slice(1, end));
+    rest = trimStart(rest.slice(end + 1));
   } else if (declaration.type === "required") {
     return reject(`${tag} requires a type in braces.`);
   }
 
   if (declaration.subject !== undefined) {
-    const [word] = rest.split(/\s/, 1);
+    const [word] = split(rest, /\s/, 1);
 
     if (word === undefined || word === "" || word === "-") {
       return reject(`${tag} requires a ${declaration.subject} name.`);
@@ -67,17 +74,14 @@ export function splitDocTag(
 
     subject = word;
 
-    rest = rest
-      .slice(word.length)
-      .trimStart()
-      .replace(/^-(?:\s+|$)/, "");
+    rest = trimStart(rest.slice(word.length)).replace(/^-(?:\s+|$)/, "");
   }
 
   if (declaration.body === "none" && rest !== "") {
     return reject(`${tag} takes no text.`);
   }
 
-  if (declaration.body === "inline" && rest.includes("\n")) {
+  if (declaration.body === "inline" && includes(rest, "\n")) {
     return reject(`${tag} takes one line of text.`);
   }
 

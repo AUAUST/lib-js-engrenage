@@ -5,6 +5,7 @@ import { dirname, join, sep } from "node:path";
 import type { Rule } from "eslint";
 
 import { isObject } from "@auaust/toolkit";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { isTypeOnlyNode, visitImportSources } from "#batiment/typescript";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
@@ -41,7 +42,7 @@ export const extensionImports = defineRoleRule({
     }
 
     function isInside(file: File | undefined): boolean {
-      return file?.startsWith(`${directory}${sep}`) === true;
+      return startsWith(file, `${directory}${sep}`) === true;
     }
 
     const sources = visitImportSources((node, specifier) => {

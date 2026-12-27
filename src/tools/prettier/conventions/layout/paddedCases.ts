@@ -1,6 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
-import { filterMap } from "@auaust/toolkit/array";
+import { filterMap, map, some } from "@auaust/toolkit/array";
+import { split, trim } from "@auaust/toolkit/string";
 
 import { createPaddingEdit } from "#tools/prettier/utils/createPaddingEdit.ts";
 import { isMultiline } from "#tools/prettier/utils/isMultiline.ts";
@@ -31,10 +32,10 @@ function isPadded(
   previous: TSESTree.SwitchCase,
   next: TSESTree.SwitchCase,
 ): boolean {
-  const lines = text.slice(previous.range[1], next.range[0]).split("\n");
+  const lines = split(text.slice(previous.range[1], next.range[0]), "\n");
 
-  return lines.slice(1, -1).some((line) => {
-    return line.trim() === "";
+  return some(lines.slice(1, -1), (line) => {
+    return trim(line) === "";
   });
 }
 
@@ -55,8 +56,8 @@ function padCases(
   });
 
   const requiresPadding = (
-    node.cases.some(hasMultilineBody) ||
-    pairs.some(({ previous, next }) => {
+    some(node.cases, hasMultilineBody) ||
+    some(pairs, ({ previous, next }) => {
       return isPadded(text, previous, next);
     })
   );
@@ -65,7 +66,7 @@ function padCases(
     return [];
   }
 
-  return pairs.map(({ previous, next }) => {
+  return map(pairs, ({ previous, next }) => {
     return createPaddingEdit(program, text, previous, next);
   });
 }

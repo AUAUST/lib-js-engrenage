@@ -1,6 +1,7 @@
 import type { ESLint } from "eslint";
 
 import { isPlainObject } from "@auaust/toolkit";
+import { filter, map } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { appliedConfigsSetting } from "#tools/eslint/constants";
@@ -17,7 +18,7 @@ import type { File } from "#types";
  * stay as they are, since a key beside `ignores` would end a global ignore.
  */
 function markConfigs(configs: readonly Config[]): Config[] {
-  return configs.map((config, index) => {
+  return map(configs, (config, index) => {
     return config.rules === undefined
       ? config
       : {
@@ -42,7 +43,7 @@ async function listFileInfoRules(
 
   return isPlainObject(applied)
     ? deriveInfoRules(
-        configs.filter((_, index) => getOwn(applied, String(index)) === true),
+        filter(configs, (_, index) => getOwn(applied, String(index)) === true),
       )
     : [];
 }

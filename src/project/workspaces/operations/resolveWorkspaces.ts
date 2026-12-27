@@ -1,6 +1,7 @@
-import { iterable } from "@auaust/toolkit";
+import { freeze, iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
-import { defined, freeze, getOwn } from "@auaust/toolkit/object";
+import { awaitAll } from "@auaust/toolkit/async";
+import { defined, getOwn } from "@auaust/toolkit/object";
 import type { OutputOf } from "@auaust/nexus/options";
 
 import { filesIn, type Filesystem } from "#foundation/filesystem";
@@ -67,7 +68,7 @@ export async function resolveWorkspaces({
   }
 
   return freeze(
-    await Promise.all(
+    await awaitAll(
       iterable.map(matched, async ({ glob, option, dirs, missing }) => {
         const { purpose, generated } = option;
 
@@ -80,7 +81,7 @@ export async function resolveWorkspaces({
             missing,
             generated,
             globs: flatMap(dirs, (dir) => filesIn(dir, typescriptFiles)),
-            workspaces: await Promise.all(iterable.map(dirs, describe)),
+            workspaces: await awaitAll(iterable.map(dirs, describe)),
           }),
         );
       }),

@@ -1,3 +1,5 @@
+import { find } from "@auaust/toolkit/array";
+
 import { rootScope } from "#batiment/scopes/constants";
 import { resolveEnvironmentTsconfig } from "#project/environments";
 import { listInstanceTsconfigs } from "#tools/typescript/operations/listInstanceTsconfigs.ts";
@@ -53,7 +55,7 @@ async function listEnvironmentTargets(
     }
   }
 
-  const tests = instances.find(({ instance }) => {
+  const tests = find(instances, ({ instance }) => {
     return (
       instance.environment === toTsconfigEnvironment("tests.dist") &&
       instance.scope === rootScope

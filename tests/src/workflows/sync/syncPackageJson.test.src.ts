@@ -1,6 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
 
 import { lineEntry, renderDenseEntry } from "@auaust/extendo/reports";
+import { filter, join, map } from "@auaust/toolkit/array";
+import { includes } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { jsonIndentation } from "#project/format/constants";
@@ -45,7 +47,7 @@ async function sync(
 }
 
 function isPrivateWarning(text: string) {
-  return text.includes("`published` trait");
+  return includes(text, "`published` trait");
 }
 
 const library = `{
@@ -269,7 +271,7 @@ describe("syncPackageJson", () => {
       manifest,
     } = await sync(`{ runtime: { node: 24 } }`, {}, {}, reporter);
 
-    expect(reporter.warnings.filter(isPrivateWarning)).toEqual([]);
+    expect(filter(reporter.warnings, isPrivateWarning)).toEqual([]);
 
     expect(await manifest()).toEqual({
       type: "module",
@@ -294,7 +296,7 @@ describe("syncPackageJson", () => {
       reporter,
     );
 
-    expect(reporter.warnings.filter(isPrivateWarning)).toEqual([
+    expect(filter(reporter.warnings, isPrivateWarning)).toEqual([
       expect.stringMatching(/^package\.json: exports is set/),
     ]);
   });
@@ -340,11 +342,14 @@ describe("syncPackageJson", () => {
 
     expect(execution.src?.runtime).toBeUndefined();
 
-    const warnings = reporter.messages
-      .filter(({ level }) => level === "warn")
-      .map(({ text, data }) => {
-        return renderDenseEntry(lineEntry(text, data)).join("\n");
-      });
+    const warnings = map(
+      filter(reporter.messages, ({ level }) => {
+        return level === "warn";
+      }),
+      ({ text, data }) => {
+        return join(renderDenseEntry(lineEntry(text, data)), "\n");
+      },
+    );
 
     expect(warnings).toEqual([
       expect.stringMatching(
@@ -380,7 +385,7 @@ describe("syncPackageJson pnpm warnings", () => {
 
     const { resolved } = await sync(library, manifest, {}, reporter);
 
-    const messages = reporter.messages.map(({ text }) => text);
+    const messages = map(reporter.messages, ({ text }) => text);
 
     return {
       resolved,

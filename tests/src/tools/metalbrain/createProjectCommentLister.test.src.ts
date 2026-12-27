@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { toSorted } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
@@ -25,7 +27,7 @@ describe("createProjectCommentLister", () => {
     const comments = await lister();
 
     expect(
-      comments.toSorted((a, b) => a.file.localeCompare(b.file)),
+      toSorted(comments, (a, b) => a.file.localeCompare(b.file)),
     ).toMatchObject([
       {
         file: "config.yml",

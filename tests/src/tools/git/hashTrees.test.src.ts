@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 
 import { describe, expect, test } from "vitest";
 
+import { trim } from "@auaust/toolkit/string";
+
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hashTrees } from "#tools/git/operations/hashTrees.ts";
@@ -27,7 +29,7 @@ describe("hashTrees", () => {
 
     const exclude = {
       files: ["draft.md", "package.json"],
-      head: git("rev-parse", "HEAD").trim(),
+      head: trim(git("rev-parse", "HEAD")),
     };
 
     const hashes = await hashTrees(project.root, { mode: "worktree", exclude });
@@ -52,7 +54,7 @@ describe("hashTrees", () => {
 
     git("add", "staged.md");
 
-    const index = git("write-tree").trim();
+    const index = trim(git("write-tree"));
 
     project.write("unstaged.md", "unstaged\n");
 
@@ -60,7 +62,7 @@ describe("hashTrees", () => {
       mode: "staged",
       exclude: {
         files: ["unstaged.md"],
-        head: git("rev-parse", "HEAD").trim(),
+        head: trim(git("rev-parse", "HEAD")),
       },
     });
 
@@ -72,7 +74,7 @@ describe("hashTrees", () => {
 
     expect(staged.worktree).not.toBe(index);
 
-    expect(git("write-tree").trim()).toBe(index);
+    expect(trim(git("write-tree"))).toBe(index);
   });
 
   test("hashes the included ignored files in both modes", async () => {
@@ -124,7 +126,7 @@ describe("hashTrees", () => {
         mode: "worktree",
         exclude: {
           files: include,
-          head: git("rev-parse", "HEAD").trim(),
+          head: trim(git("rev-parse", "HEAD")),
         },
         include,
       }),

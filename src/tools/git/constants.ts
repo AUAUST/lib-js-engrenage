@@ -1,8 +1,7 @@
 import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction } from "@auaust/toolkit";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, isFunction } from "@auaust/toolkit";
 
 import type { LanguageExtension } from "#batiment/languages";
 import type { CommentSyntaxEntry } from "#project/languages";

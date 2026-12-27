@@ -1,3 +1,6 @@
+import { last } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { readShellText } from "#foundation/shell/utils/readShellText.ts";
 import type { ShellWord } from "#foundation/shell/types";
 
@@ -8,5 +11,5 @@ import type { ShellWord } from "#foundation/shell/types";
 export function readShellProgram(
   word: ShellWord | undefined,
 ): string | undefined {
-  return word === undefined ? undefined : readShellText(word).split("/").pop();
+  return word === undefined ? undefined : last(split(readShellText(word), "/"));
 }

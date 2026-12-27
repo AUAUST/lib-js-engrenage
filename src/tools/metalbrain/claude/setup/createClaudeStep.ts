@@ -1,3 +1,5 @@
+import { includes } from "@auaust/toolkit/array";
+
 import { claudeFile } from "#tools/metalbrain/claude/constants";
 import { agentsFile } from "#tools/metalbrain/constants";
 import type { Step } from "#project/steps";
@@ -8,7 +10,7 @@ export function createClaudeStep(): Step {
     message: `Create ${claudeFile} pointing Claude Code to ${agentsFile}?`,
     async isMissing({ filesystem, getAgents }) {
       return (
-        getAgents()?.includes("claude") === true &&
+        includes(getAgents(), "claude") === true &&
         !(await filesystem.exists(claudeFile)) &&
         (await filesystem.exists(agentsFile))
       );

@@ -1,4 +1,5 @@
-import { map } from "@auaust/toolkit/array";
+import { filter, find, join, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { typescriptOptionsSchema } from "#batiment/typescript";
 import { validate } from "#foundation/options";
@@ -24,7 +25,7 @@ async function readJsxFlavour(
     environment,
   );
 
-  const language = languages.find(({ name }) => name === typescript);
+  const language = find(languages, ({ name }) => name === typescript);
 
   const { tsx } = validate(
     typescriptOptionsSchema,
@@ -50,7 +51,7 @@ async function resolveJsxFlavour(
 
   const { scopeDir } = config.context;
 
-  const flavours = await Promise.all(
+  const flavours = await awaitAll(
     map(importable, async (entry) => {
       const name = entry.scope === scopeDir
         ? entry.environment
@@ -60,7 +61,8 @@ async function resolveJsxFlavour(
     }),
   );
 
-  const set = flavours.filter(
+  const set = filter(
+    flavours,
     (entry): entry is readonly [string, JsxFlavour] => entry[1] !== undefined,
   );
 
@@ -70,7 +72,7 @@ async function resolveJsxFlavour(
     const listed = map(set, ([name, flavour]) => `${name}: ${flavour}`);
 
     throw new Error(
-      `The ${environment} environment may import modules of environments setting different JSX flavours (${listed.join(", ")}), which one tsconfig cannot check together`,
+      `The ${environment} environment may import modules of environments setting different JSX flavours (${join(listed, ", ")}), which one tsconfig cannot check together`,
     );
   }
 

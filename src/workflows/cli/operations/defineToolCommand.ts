@@ -3,6 +3,7 @@ import {
   type ForwardingCommandDeclaration,
 } from "@auaust/extendo";
 import { helpNotes } from "@auaust/extendo/help";
+import { awaitAll } from "@auaust/toolkit/async";
 import { defined } from "@auaust/toolkit/object";
 
 import { loadLazy, type Loadable } from "#foundation/modules";
@@ -36,7 +37,7 @@ export function defineToolCommand({
     ...defined({ description }),
     annotations: consider === undefined ? [] : [helpNotes({ consider })],
     async action() {
-      const [loaded, { runTool }] = await Promise.all([
+      const [loaded, { runTool }] = await awaitAll([
         action === undefined ? undefined : loadLazy({ load: action }),
         import("#workflows/cli/operations/runTool.ts"),
       ]);

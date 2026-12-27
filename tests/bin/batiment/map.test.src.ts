@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+import { filter, findIndex, flatMap, map } from "@auaust/toolkit/array";
+import { includes, startsWith } from "@auaust/toolkit/string";
+
 import { createBatiment } from "#bin/batiment";
 import { createCommandHost } from "#project/structure";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -49,19 +52,24 @@ describe("batiment map", () => {
 
     const { messages } = await runDefinition(batiment, "map");
 
-    const shown = messages.filter(({ text }) => text.includes("src/feature/"));
+    const shown = filter(messages, ({ text }) => {
+      return includes(text, "src/feature/");
+    });
 
     expect(shown).toEqual(
-      [
-        "src/feature/executable.ts  mislocated (",
-        "src/feature/notes.md  unselected language (",
-        "src/feature/other.ts  unclassified (",
-      ].map((text) => {
-        return expect.objectContaining({
-          level: "log",
-          text: expect.stringContaining(text),
-        });
-      }),
+      map(
+        [
+          "src/feature/executable.ts  mislocated (",
+          "src/feature/notes.md  unselected language (",
+          "src/feature/other.ts  unclassified (",
+        ],
+        (text) => {
+          return expect.objectContaining({
+            level: "log",
+            text: expect.stringContaining(text),
+          });
+        },
+      ),
     );
   });
 
@@ -108,11 +116,11 @@ describe("batiment map", () => {
 
     const { entries } = await runDefinition(batiment, "map");
 
-    const data = entries.find((entry) => {
-      return entry.kind === "data";
+    const data = flatMap(entries, (entry) => {
+      return entry.kind === "data" ? [entry.value] : [];
     });
 
-    expect(data?.value).toMatchObject({
+    expect(data[0]).toMatchObject({
       facts: {
         structure: {
           src: { name: "src" },
@@ -120,7 +128,7 @@ describe("batiment map", () => {
         cycles: [],
       },
       diagnostics: expect.arrayContaining(
-        ["src/feature", "src/mystery"].map((path) => {
+        map(["src/feature", "src/mystery"], (path) => {
           return expect.objectContaining({
             severity: "warning",
             code: "missing-purpose",
@@ -205,8 +213,8 @@ describe("batiment map", () => {
 
     const { messages } = await runDefinition(batiment, "map", "--check");
 
-    const lines = messages.map(({ text }) => text);
-    const start = lines.findIndex((line) => line.startsWith("theme/src/"));
+    const lines = map(messages, ({ text }) => text);
+    const start = findIndex(lines, (line) => startsWith(line, "theme/src/"));
 
     expect(lines[0]).toBe("src/  [config]  (loose)");
 
@@ -233,7 +241,7 @@ describe("batiment map", () => {
 
     const { messages } = await runDefinition(batiment, "map", "--check");
 
-    expect(messages.filter(({ level }) => level === "error")).toMatchObject([
+    expect(filter(messages, ({ level }) => level === "error")).toMatchObject([
       {
         text: expect.stringContaining(
           "theme/app/feature and theme/lib/feature hold the same path",
@@ -257,7 +265,7 @@ describe("batiment map", () => {
 
     const { messages } = await runDefinition(batiment, "map", "--check");
 
-    expect(messages.filter(({ level }) => level === "error")).toMatchObject([
+    expect(filter(messages, ({ level }) => level === "error")).toMatchObject([
       { text: "scopes depending on each other: lib → theme → lib" },
     ]);
 

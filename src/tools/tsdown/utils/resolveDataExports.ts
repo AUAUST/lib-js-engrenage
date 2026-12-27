@@ -1,10 +1,14 @@
+import { map } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import { endsWith, startsWith } from "@auaust/toolkit/string";
 
 import type { ResolvedData } from "#project/environments";
 import type { PathAliases } from "#project/tsconfig";
 
 function toSubpathPattern(subpath: string): RegExp {
-  const escaped = subpath.replaceAll(/[$()+.?[\\\]^{|}]/g, String.raw`\$&`);
+  const escaped = subpath.replaceAll(/[$()+.?[\\\]^{|}]/g, (character) => {
+    return `\\${character}`;
+  });
 
   return new RegExp(`^${escaped.replace("*", ".+")}$`);
 }
@@ -14,7 +18,7 @@ function toSubpath({ name }: { name: string }): string {
     return ".";
   }
 
-  return `./${name.endsWith("/index") ? name.slice(0, -"/index".length) : name}`;
+  return `./${endsWith(name, "/index") ? name.slice(0, -"/index".length) : name}`;
 }
 
 export function resolveDataExports(
@@ -24,8 +28,8 @@ export function resolveDataExports(
   const dataExports: Record<string, string> = {};
 
   const sourceSubpaths = new Map(
-    sourceEntries.map((entry) => {
-      return [toSubpath(entry), entry.path];
+    map(sourceEntries, (entry) => {
+      return [toSubpath(entry), entry.path] as const;
     }),
   );
 
@@ -40,7 +44,7 @@ export function resolveDataExports(
       }
     }
 
-    dataExports[subpath] = target.startsWith("./") ? target : `./${target}`;
+    dataExports[subpath] = startsWith(target, "./") ? target : `./${target}`;
   }
 
   return dataExports;

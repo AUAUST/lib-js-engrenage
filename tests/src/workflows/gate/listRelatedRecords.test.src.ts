@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, test } from "vitest";
 import { stringify } from "yaml";
 
+import { entries } from "@auaust/toolkit/object";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
@@ -55,7 +57,7 @@ async function checkCommit(
     stdio: "pipe",
   });
 
-  for (const [file, content] of Object.entries(staged)) {
+  for (const [file, content] of entries(staged)) {
     project.write(file, content);
   }
 

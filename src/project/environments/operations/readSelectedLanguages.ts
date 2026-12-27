@@ -1,4 +1,5 @@
 import { flatMap, map, toDeduplicated } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import { readEnvironmentLanguages } from "#project/environments/operations/readEnvironmentLanguages.ts";
@@ -17,7 +18,7 @@ export async function readSelectedLanguages(
   const { environments } = await context.discover();
 
   const selections = flatMap(
-    await Promise.all(
+    await awaitAll(
       map(environments.registered, async ({ scope, registration }) => {
         return readEnvironmentLanguages(
           await config.context.scope(scope),

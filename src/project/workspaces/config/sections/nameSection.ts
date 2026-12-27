@@ -1,5 +1,8 @@
 import { basename } from "node:path";
 
+import { join } from "@auaust/toolkit/array";
+import { split } from "@auaust/toolkit/string";
+
 import { declareSection } from "#foundation/options";
 import { nameSchema } from "#project/workspaces/config/schemas/nameSchema.ts";
 import { directoryPlaceholder } from "#project/workspaces/constants";
@@ -21,6 +24,9 @@ export const nameSection = declareSection({
       return optional.name;
     }
 
-    return name.split(directoryPlaceholder).join(basename(config.context.root));
+    return join(
+      split(name, directoryPlaceholder),
+      basename(config.context.root),
+    );
   },
 });

@@ -1,4 +1,13 @@
-import { map } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  flat,
+  includes,
+  join,
+  map,
+  some,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { listNamespaceRoles, type NamespaceRoles } from "#batiment/roles";
 import {
@@ -29,12 +38,12 @@ async function createEnvironmentRoles(
     return;
   }
 
-  const selections = await Promise.all(
+  const selections = await awaitAll(
     map(environments, (name) => readEnvironmentLanguages(config, name)),
   );
 
-  const languages = selections.flat();
-  const indexing = languages.find(({ indexFile }) => indexFile !== undefined);
+  const languages = flat(selections);
+  const indexing = find(languages, ({ indexFile }) => indexFile !== undefined);
 
   const [
     defaults,
@@ -43,7 +52,7 @@ async function createEnvironmentRoles(
     { published },
     contract,
     source,
-  ] = await Promise.all([
+  ] = await awaitAll([
     listDefaultRoles(config, environment, languages),
     config.resolve("effects"),
     config.resolve("typescript.options"),
@@ -53,8 +62,8 @@ async function createEnvironmentRoles(
   ]);
 
   const omitRoles = scoped
-    ? option.omitRoles?.filter((name) => {
-        return defaults.some((role) => role.name === name);
+    ? filter(option.omitRoles, (name) => {
+        return some(defaults, (role) => role.name === name);
       })
     : option.omitRoles;
 
@@ -75,13 +84,13 @@ async function createEnvironmentRoles(
   return {
     roles,
     locate(role) {
-      return option.roles?.includes(role) === true
+      return includes(option.roles, role) === true
         ? source
         : `the default roles of ${environment}`;
     },
     contract,
     languageIndexFile: indexing?.indexFile,
-    fallback: roles.find((role) => role === modules)?.name,
+    fallback: find(roles, (role) => role === modules)?.name,
     effects,
     typeImports,
     published,
@@ -109,7 +118,7 @@ export async function readEnvironmentRoles(
   );
 
   const reads = readsFor(config.context);
-  const key = [environment, ...covered].join("\0");
+  const key = join([environment, ...covered], "\0");
 
   if (environments !== undefined) {
     // @debt a scoped read runs the namespace-wide read only for its omitRoles check, discarding its roles, instead of one validation both reads share

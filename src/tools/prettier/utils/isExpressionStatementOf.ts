@@ -1,5 +1,7 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
 
+import { some } from "@auaust/toolkit/array";
+
 import { unwrapLabels } from "#tools/prettier/utils/unwrapLabels.ts";
 
 function initializes(
@@ -8,7 +10,7 @@ function initializes(
 ): boolean {
   return (
     node?.type === AST_NODE_TYPES.VariableDeclaration &&
-    node.declarations.some((declarator) => {
+    some(node.declarations, (declarator) => {
       return declarator.init?.type === type;
     })
   );

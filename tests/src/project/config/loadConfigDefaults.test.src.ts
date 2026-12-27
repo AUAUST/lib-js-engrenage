@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -19,7 +21,7 @@ describe("loadConfig", () => {
 
     await loadConfig(first, { reporter });
 
-    expect(reporter.messages.map(({ text }) => text)).toEqual([
+    expect(map(reporter.messages, ({ text }) => text)).toEqual([
       `No engrenage config found in ${first}, using defaults`,
       `No engrenage config found in ${second}, using defaults`,
     ]);
@@ -74,7 +76,7 @@ describe("loadConfig", () => {
 
     await config.resolve("tooling.options");
 
-    expect(config.context.findings().map(({ message }) => message)).toEqual([
+    expect(map(config.context.findings(), ({ message }) => message)).toEqual([
       `${config.context.configFile}: tooling.dirs ${reason}`,
     ]);
 

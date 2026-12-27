@@ -4,6 +4,8 @@ import { pathToFileURL } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
+import { trim } from "@auaust/toolkit/string";
+
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -19,10 +21,12 @@ const manifest = JSON.stringify({
 });
 
 function readCommit(root: string, revision: string) {
-  return execFileSync("git", ["rev-parse", "--short=9", revision], {
-    cwd: root,
-    encoding: "utf-8",
-  }).trim();
+  return trim(
+    execFileSync("git", ["rev-parse", "--short=9", revision], {
+      cwd: root,
+      encoding: "utf-8",
+    }),
+  );
 }
 
 async function createFixture(linked: boolean) {

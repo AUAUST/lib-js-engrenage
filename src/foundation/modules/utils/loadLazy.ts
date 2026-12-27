@@ -1,12 +1,13 @@
 import { isObject } from "@auaust/toolkit";
-import { getOwn, keys } from "@auaust/toolkit/object";
+import { includes, join } from "@auaust/toolkit/array";
+import { getOwn, getTag, keys } from "@auaust/toolkit/object";
 
 import type { Lazy, Loadable } from "#foundation/modules/types";
 
 function isModuleNamespace<T>(
   loaded: Loadable<T>,
 ): loaded is { readonly [name: string]: T } {
-  if (Object.prototype.toString.call(loaded) === "[object Module]") {
+  if (getTag(loaded) === "[object Module]") {
     return true;
   }
 
@@ -29,7 +30,7 @@ export async function loadLazy<T>(lazy: Lazy<T>): Promise<T> {
 
   const names = keys(loaded);
 
-  if (names.includes("default")) {
+  if (includes(names, "default")) {
     return loaded.default;
   }
 
@@ -38,7 +39,7 @@ export async function loadLazy<T>(lazy: Lazy<T>): Promise<T> {
 
   if (name === undefined || others.length > 0) {
     throw new TypeError(
-      `A lazy loader must load a module with a default export or exactly one export; it exports ${names.length === 0 ? "nothing" : names.join(", ")}`,
+      `A lazy loader must load a module with a default export or exactly one export; it exports ${names.length === 0 ? "nothing" : join(names, ", ")}`,
     );
   }
 

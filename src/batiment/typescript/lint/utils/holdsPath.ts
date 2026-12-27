@@ -1,5 +1,7 @@
 import { posix } from "node:path";
 
+import { startsWith } from "@auaust/toolkit/string";
+
 import type { Directory, File } from "#types";
 
 /**
@@ -8,5 +10,5 @@ import type { Directory, File } from "#types";
 export function holdsPath(directory: Directory, path: File): boolean {
   const inner = posix.relative(directory, path);
 
-  return inner !== ".." && !inner.startsWith("../");
+  return inner !== ".." && !startsWith(inner, "../");
 }

@@ -16,6 +16,7 @@ import {
 } from "valibot";
 
 import { isFunction, isPlainObject, isString } from "@auaust/toolkit";
+import { includes } from "@auaust/toolkit/string";
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
 import { keyScopes } from "#project/config/constants";
@@ -32,7 +33,7 @@ type Owned = NonNullable<Extension["owns"]>;
 type Contributed = NonNullable<Extension["contributes"]>;
 
 function isPartKey(input: string): boolean {
-  return input.includes("#");
+  return includes(input, "#");
 }
 
 const objectSchema = looseObject({});

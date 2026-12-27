@@ -1,3 +1,4 @@
+import { find, flatMap } from "@auaust/toolkit/array";
 import type { AgentRuntime } from "@auaust/metalbrain/runtimes";
 
 import type { ProjectAgents } from "#tools/metalbrain";
@@ -10,7 +11,7 @@ export function listGateVariables(
     return [];
   }
 
-  return preferred.flatMap((agent) => {
-    return runtimes.find(({ name }) => name === agent)?.variables?.shell ?? [];
+  return flatMap(preferred, (agent) => {
+    return find(runtimes, ({ name }) => name === agent)?.variables?.shell ?? [];
   });
 }

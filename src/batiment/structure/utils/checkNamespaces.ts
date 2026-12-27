@@ -1,3 +1,4 @@
+import { includes, last } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -23,9 +24,9 @@ function isRootFile(
 
   return (
     namespace !== undefined &&
-    elements.includes(namespace) &&
+    includes(elements, namespace) &&
     directory !== undefined &&
-    lineage.at(-1) === directory &&
+    last(lineage) === directory &&
     directory.path === path &&
     (role === indexRoleName || role === entryRoleName)
   );
@@ -44,7 +45,7 @@ function checkDirectories(
 
   return reached === undefined ||
     directory === undefined ||
-    reached.includes(directory.path)
+    includes(reached, directory.path)
     ? undefined
     : freeze({
         cause: "namespaceDirectory",
@@ -88,7 +89,7 @@ export function checkNamespaces(
   if (
     category !== undefined &&
     importer.namespace !== undefined &&
-    namespaces[importer.namespace]?.includes(category) === true
+    includes(namespaces[importer.namespace], category) === true
   ) {
     return freeze({
       cause: "namespace",

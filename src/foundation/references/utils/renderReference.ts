@@ -1,3 +1,5 @@
+import { toLowerCase } from "@auaust/toolkit/string";
+
 /**
  * An issue's canonical reference: `#<n>` where `target` is its repository,
  * `<owner>/<repo>#<n>` elsewhere.
@@ -12,7 +14,7 @@ export function renderReference(
   },
   target?: string,
 ): string {
-  return repository.toLowerCase() === target?.toLowerCase()
+  return toLowerCase(repository) === toLowerCase(target)
     ? `#${number}`
     : `${repository}#${number}`;
 }

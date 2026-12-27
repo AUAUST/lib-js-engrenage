@@ -1,4 +1,5 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { flat, flatMap, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { freeze } from "@auaust/toolkit/object";
 
 import { filesIn } from "#foundation/filesystem";
@@ -23,15 +24,15 @@ function shippedGlobs(
 }
 
 async function listFixtures(scopes: readonly ConfigResolver[]): Promise<Globs> {
-  const fixtures = await Promise.all(
-    scopes.map(async (scope) => {
+  const fixtures = await awaitAll(
+    map(scopes, async (scope) => {
       const tests = await scope.resolve("tests");
 
       return filesIn(tests.dirs, tests.fixtures);
     }),
   );
 
-  return fixtures.flat();
+  return flat(fixtures);
 }
 
 export const filesSection = declareSection({
@@ -42,7 +43,7 @@ export const filesSection = declareSection({
       groups,
       resources,
       generators,
-    ] = await Promise.all([
+    ] = await awaitAll([
       readEnvironments(config),
       listScopeConfigs(config),
       config.resolve("workspaces"),

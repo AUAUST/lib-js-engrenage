@@ -1,8 +1,9 @@
 import { Document } from "yaml";
 
-import { isString } from "@auaust/toolkit";
-import { isNonEmptyArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray, isString } from "@auaust/toolkit";
+import { map } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
+import { includes, split } from "@auaust/toolkit/string";
 
 import { lefthook } from "#constants";
 import {
@@ -26,7 +27,7 @@ async function renderHooks(context: StepContext) {
   );
 
   return record(
-    entries(gateHooks).map(([hook, run]) => {
+    map(entries(gateHooks), ([hook, run]) => {
       return [hook, { commands: renderGateCommand(variables, run) }] as const;
     }),
   );
@@ -40,7 +41,7 @@ async function writePrepare({
 
   if (prepare === undefined) {
     await writePackageJson(prepareLocation, installCommand);
-  } else if (isString(prepare) && !prepare.includes(installCommand)) {
+  } else if (isString(prepare) && !includes(prepare, installCommand)) {
     await writePackageJson(prepareLocation, `${prepare} && ${installCommand}`);
   }
 }
@@ -67,7 +68,7 @@ export function createLefthookStep(): Step {
       );
 
       context.invoke(
-        createPnpmInvocation(["exec", ...installCommand.split(" ")]),
+        createPnpmInvocation(["exec", ...split(installCommand, " ")]),
       );
     },
   };

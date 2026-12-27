@@ -1,3 +1,4 @@
+import { some } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
 import {
@@ -10,12 +11,12 @@ import type { ScriptPromise } from "#project/package";
 function findBuiltin(name: string): string | undefined {
   for (const [builtin, aliases] of entries(pnpmBuiltins)) {
     if (builtin === name) {
-      return yieldingBuiltins.some((yielding) => yielding === builtin)
+      return some(yieldingBuiltins, (yielding) => yielding === builtin)
         ? undefined
         : `pnpm's builtin \`${builtin}\``;
     }
 
-    if (aliases.some((alias) => alias === name)) {
+    if (some(aliases, (alias) => alias === name)) {
       return `pnpm's builtin \`${builtin}\`, of which \`${name}\` is an alias`;
     }
   }
@@ -31,7 +32,7 @@ export function explainReservedScript(
   name: string,
   promise: ScriptPromise,
 ): string | undefined {
-  if (installLifecycleScripts.some((lifecycle) => lifecycle === name)) {
+  if (some(installLifecycleScripts, (lifecycle) => lifecycle === name)) {
     return `pnpm runs \`${name}\` as an install lifecycle script whenever the package is installed`;
   }
 

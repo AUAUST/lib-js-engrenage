@@ -7,8 +7,10 @@ import {
   type Printer,
 } from "prettier";
 
-import { isArray, isObject, isString } from "@auaust/toolkit";
+import { isArray, isNotArray, isObject, isString } from "@auaust/toolkit";
+import { join, last, put, some } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
+import { repeat } from "@auaust/toolkit/string";
 
 import { isAstNode } from "#tools/prettier/utils/isAstNode.ts";
 import { keepsOwnBreak } from "#tools/prettier/utils/keepsOwnBreak.ts";
@@ -69,7 +71,7 @@ function hasLeadingOwnLineComment(
 
   return (
     isArray(comments) &&
-    comments.some((comment) => {
+    some(comments, (comment) => {
       return (
         isAstNode(comment) &&
         comment.leading === true &&
@@ -136,7 +138,7 @@ function measurePrefix(path: AstPath<AstNode>): number {
     `${parent.kind} `,
   ];
 
-  return keywords.join("").length;
+  return join(keywords, "").length;
 }
 
 function breakRight(
@@ -152,7 +154,7 @@ function breakRight(
     // @debt the members are read from the group Prettier prints a union in, since breaking that group alone needs its contents
     const members = (
       isObject(right.members) &&
-      !isArray(right.members) &&
+      isNotArray(right.members) &&
       right.members.type === "group"
     )
       ? right.members.contents
@@ -170,7 +172,7 @@ function breakRight(
 
 function measureLine(offset: number, lines: readonly string[]): Doc {
   return [
-    " ".repeat(max(0, offset + measureWidth(lines[0]))),
+    repeat(" ", max(0, offset + measureWidth(lines[0]))),
     lines.length > 1 ? hardlineWithoutBreakParent : "",
   ];
 }
@@ -211,7 +213,7 @@ function printCandidates(
     : undefined;
 
   const offset = (
-    measureWidth(leftLines.at(-1)) +
+    measureWidth(last(leftLines)) +
     measureWidth(printLines(operator, options, Infinity)[0]) +
     " ".length -
     measurePrefix(path)
@@ -253,7 +255,7 @@ function childAt(parent: Doc | undefined, step: DocumentStep): Doc | undefined {
     return isArray(parent) ? parent[step] : undefined;
   }
 
-  return isObject(parent) && !isArray(parent) && "contents" in parent
+  return isObject(parent) && isNotArray(parent) && "contents" in parent
     ? parent.contents
     : undefined;
 }
@@ -267,7 +269,7 @@ function replaceLayout(
       const replaced = replaceLayout(part, rebuild);
 
       if (replaced !== undefined) {
-        return target.with(index, replaced);
+        return put(target, index, replaced);
       }
     }
 
@@ -350,7 +352,7 @@ export function printAssignment(
 
     const reached = steps.reduce<Doc | undefined>(childAt, contents);
 
-    if (!isArray(contents) || reached !== marker) {
+    if (isNotArray(contents) || reached !== marker) {
       return;
     }
 

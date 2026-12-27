@@ -1,4 +1,5 @@
 import { getRunContext } from "@auaust/extendo";
+import { join, map } from "@auaust/toolkit/array";
 
 import {
   describeLinkedBuild,
@@ -72,16 +73,17 @@ async function restoreAll(root: string) {
   const { restored, missing } = await restoreLinks(root);
 
   if (restored.length > 0) {
-    reporter.log(`Restored ${restored.join(", ")}.`);
+    reporter.log(`Restored ${join(restored, ", ")}.`);
   }
 
   if (missing.length > 0) {
     throw new Error(
-      missing
-        .map((short) => {
+      join(
+        map(missing, (short) => {
           return `The checkout linked to ${short} is missing: run \`${unlinkCommand} ${short}\``;
-        })
-        .join("\n"),
+        }),
+        "\n",
+      ),
     );
   }
 }

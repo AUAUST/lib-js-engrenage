@@ -1,6 +1,8 @@
 import { parse } from "valibot";
 
+import { flatMap } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   effectRanksSchema,
@@ -13,8 +15,8 @@ const builtinPrefix = "node:";
 
 function withBareTwins(ranks: EffectRanks): EffectRanks {
   return record([
-    ...entries(ranks).flatMap(([specifier, entry]) => {
-      return specifier.startsWith(builtinPrefix)
+    ...flatMap(entries(ranks), ([specifier, entry]) => {
+      return startsWith(specifier, builtinPrefix)
         ? [[specifier.slice(builtinPrefix.length), entry] as const]
         : [];
     }),

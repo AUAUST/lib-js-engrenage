@@ -1,6 +1,8 @@
 import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import { toUpperCase } from "@auaust/toolkit/string";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -74,7 +76,7 @@ describe("definePrettierConfig", () => {
       printers: {
         "text-ast": {
           print(path: { node: { value: string } }) {
-            return path.node.value.toUpperCase();
+            return toUpperCase(path.node.value);
           },
         },
       },

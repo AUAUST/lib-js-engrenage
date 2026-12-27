@@ -1,6 +1,7 @@
 import { join, relative } from "node:path";
 
-import { filterMap, map } from "@auaust/toolkit/array";
+import { filterMap, map, some } from "@auaust/toolkit/array";
+import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { escapeGlob, pathExists, toPosixPath } from "#foundation/filesystem";
 import { gitDirectory } from "#tools/git/constants";
@@ -38,21 +39,21 @@ export async function listIgnoredGlobs(
   const prefix = located === "" ? "" : `${located}/`;
 
   const ignored = filterMap(
-    output.split("\0"),
-    (entry) => entry.startsWith(ignoredStatus),
+    split(output, "\0"),
+    (entry) => startsWith(entry, ignoredStatus),
     (entry) => entry.slice(ignoredStatus.length),
   );
 
   if (
-    ignored.some((entry) => {
-      return entry.endsWith("/") && prefix.startsWith(entry);
+    some(ignored, (entry) => {
+      return endsWith(entry, "/") && startsWith(prefix, entry);
     })
   ) {
     return [];
   }
 
   return map(ignored, (entry) => {
-    if (!entry.startsWith(prefix)) {
+    if (!startsWith(entry, prefix)) {
       throw new Error(
         `Git lists \`${entry}\` as ignored outside \`${located}\`.`,
       );
@@ -60,6 +61,6 @@ export async function listIgnoredGlobs(
 
     const glob = escapeGlob(entry.slice(prefix.length));
 
-    return entry.endsWith("/") ? `${glob}**` : glob;
+    return endsWith(entry, "/") ? `${glob}**` : glob;
   });
 }

@@ -1,3 +1,4 @@
+import { flatMap, map } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn, keys, record } from "@auaust/toolkit/object";
 
 import {
@@ -54,11 +55,11 @@ export function describeUnstructuredNamespace({
 
   const names = new Set<string>([
     ...keys(configured),
-    ...metafiles.flatMap(({ contributed }) => keys(contributed)),
+    ...flatMap(metafiles, ({ contributed }) => keys(contributed)),
   ]);
 
   const contributed = record(
-    [...names].map((name) => {
+    map([...names], (name) => {
       return [
         name,
         state<unknown>(

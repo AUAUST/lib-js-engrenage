@@ -9,10 +9,25 @@ import {
 } from "node:fs/promises";
 import { dirname, matchesGlob } from "node:path";
 
-import { toArray } from "@auaust/toolkit";
-import { flat, sort } from "@auaust/toolkit/array";
-import { concat, map, unique } from "@auaust/toolkit/iterable";
-import { freeze } from "@auaust/toolkit/object";
+import { freeze, iterable, toArray } from "@auaust/toolkit";
+import {
+  every,
+  filter,
+  flat,
+  join,
+  some,
+  sort,
+  map as toolkitMap,
+  toReversed,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import {
+  concat,
+  map,
+  some as toolkitSome,
+  unique,
+} from "@auaust/toolkit/iterable";
+import { split, startsWith } from "@auaust/toolkit/string";
 
 import { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
 import { createEntryLocator } from "#foundation/filesystem/utils/createEntryLocator.ts";
@@ -50,10 +65,10 @@ async function restore({ path, original }: Backup) {
 type PathMatcher = (path: File) => boolean;
 
 function isExcluded(file: File, excluded: PathMatcher): boolean {
-  const segments = file.split("/");
+  const segments = split(file, "/");
 
-  return segments.some((_, index) => {
-    return excluded(segments.slice(0, index + 1).join("/"));
+  return some(segments, (_, index) => {
+    return excluded(join(segments.slice(0, index + 1), "/"));
   });
 }
 
@@ -96,7 +111,7 @@ async function readEntries(path: string) {
 }
 
 function isBelow(directory: File, file: File): boolean {
-  return directory === "" || file.startsWith(`${directory}/`);
+  return directory === "" || startsWith(file, `${directory}/`);
 }
 
 /**
@@ -132,7 +147,7 @@ export function createFilesystem(root: Directory): Filesystem {
   }
 
   function holdsStaged(directory: File): boolean {
-    return contents.entries().some(([file, content]) => {
+    return toolkitSome(contents.entries(), ([file, content]) => {
       return content !== undefined && isBelow(directory, file);
     });
   }
@@ -208,11 +223,11 @@ export function createFilesystem(root: Directory): Filesystem {
       locateEntry,
     );
 
-    const created = originals.keys().filter((file) => {
-      return globs.some((pattern) => matchesGlob(file, pattern));
+    const created = iterable.filter(originals.keys(), (file) => {
+      return some(globs, (pattern) => matchesGlob(file, pattern));
     });
 
-    return sort(toArray(unique(concat(found, created)))).filter((file) => {
+    return filter(sort(toArray(unique(concat(found, created)))), (file) => {
       return isPresent(file) && !isExcluded(file, excluded);
     });
   }
@@ -223,14 +238,15 @@ export function createFilesystem(root: Directory): Filesystem {
   ): Promise<boolean> {
     const entries = await readEntries(resolveWithin(root, directory));
 
-    const kept = entries
-      .map((entry) => {
+    const kept = filter(
+      toolkitMap(entries, (entry) => {
         return { entry, path: joinLocated(directory, entry.name) };
-      })
-      .filter(({ path }) => !skipped(path));
+      }),
+      ({ path }) => !skipped(path),
+    );
 
     if (
-      kept.some(({ entry, path }) => {
+      some(kept, ({ entry, path }) => {
         return !entry.isDirectory() && isPresent(path);
       })
     ) {
@@ -254,7 +270,7 @@ export function createFilesystem(root: Directory): Filesystem {
 
     const skipped = createGlobMatcher(options?.skip ?? []);
 
-    const staged = contents.entries().some(([file, content]) => {
+    const staged = toolkitSome(contents.entries(), ([file, content]) => {
       return (
         content !== undefined &&
         isListed(located, file, { skipped, recursive: true }) &&
@@ -271,8 +287,8 @@ export function createFilesystem(root: Directory): Filesystem {
   ): Promise<Files> {
     const entries = await readEntries(resolveWithin(root, directory));
 
-    const listed = await Promise.all(
-      entries.map(async (entry): Promise<Files> => {
+    const listed = await awaitAll(
+      toolkitMap(entries, async (entry): Promise<Files> => {
         const path = joinLocated(directory, entry.name);
 
         if (skipped(path)) {
@@ -299,18 +315,18 @@ export function createFilesystem(root: Directory): Filesystem {
       return false;
     }
 
-    const nested = file
-      .slice(directory === "" ? 0 : directory.length + 1)
-      .split("/")
-      .slice(0, -1);
+    const nested = split(
+      file.slice(directory === "" ? 0 : directory.length + 1),
+      "/",
+    ).slice(0, -1);
 
     if (!recursive) {
       return nested.length === 0;
     }
 
-    return nested.every((_, index) => {
+    return every(nested, (_, index) => {
       return !skipped(
-        joinLocated(directory, nested.slice(0, index + 1).join("/")),
+        joinLocated(directory, join(nested.slice(0, index + 1), "/")),
       );
     });
   }
@@ -328,26 +344,24 @@ export function createFilesystem(root: Directory): Filesystem {
 
     const found = await listOnDisk(located, listing);
 
-    const staged = contents.keys().filter((file) => {
+    const staged = iterable.filter(contents.keys(), (file) => {
       return isListed(located, file, listing) && !listing.skipped(file);
     });
 
-    return sort(toArray(unique(concat(found, staged)))).filter(isPresent);
+    return filter(sort(toArray(unique(concat(found, staged)))), isPresent);
   }
 
   function changes(): SyncResults {
-    return toArray(
-      map(originals, ([file, original]): SyncResult => {
-        return {
-          file,
-          status: contents.get(file) === undefined
-            ? "deleted"
-            : original === undefined
-              ? "created"
-              : "synced",
-        };
-      }),
-    );
+    return toolkitMap(originals, ([file, original]): SyncResult => {
+      return {
+        file,
+        status: contents.get(file) === undefined
+          ? "deleted"
+          : original === undefined
+            ? "created"
+            : "synced",
+      };
+    });
   }
 
   function discard(): SyncResults {
@@ -390,7 +404,7 @@ export function createFilesystem(root: Directory): Filesystem {
         results.push(result);
       }
     } catch (error) {
-      for (const backup of backups.toReversed()) {
+      for (const backup of toReversed(backups)) {
         await restore(backup);
       }
 

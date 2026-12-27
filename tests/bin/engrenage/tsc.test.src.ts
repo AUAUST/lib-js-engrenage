@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 
 import { captureAction } from "@auaust/extendo/testing";
+import { map } from "@auaust/toolkit/array";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
@@ -149,10 +150,13 @@ describe("engrenage typecheck", () => {
     await runDefinition(engrenage, "typecheck");
 
     function readBuildInfoTimes() {
-      return [
-        ".cache/tsconfig/src.tsbuildinfo",
-        ".cache/tsconfig/tests.tsbuildinfo",
-      ].map((path) => statSync(project.resolve(path)).mtimeMs);
+      return map(
+        [
+          ".cache/tsconfig/src.tsbuildinfo",
+          ".cache/tsconfig/tests.tsbuildinfo",
+        ],
+        (path) => statSync(project.resolve(path)).mtimeMs,
+      );
     }
 
     const buildInfoTimes = readBuildInfoTimes();

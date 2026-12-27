@@ -1,4 +1,5 @@
 import { map, partition } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { GateChanges } from "#project/gate";
@@ -23,7 +24,7 @@ export async function runPhase(
   groups: readonly PhaseGroup[],
   changes: GateChanges,
 ): Promise<PhaseOutcome> {
-  const ran = await Promise.all(
+  const ran = await awaitAll(
     map(groups, async ({ group, steps, concurrent }) => {
       const [exclusive, shared] = partition(steps, isExclusive);
 

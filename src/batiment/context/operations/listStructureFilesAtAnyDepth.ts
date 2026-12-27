@@ -1,6 +1,6 @@
 import { posix } from "node:path";
 
-import { sort } from "@auaust/toolkit/array";
+import { map, sort } from "@auaust/toolkit/array";
 
 import { toPosixPath, type ReadableFilesystem } from "#batiment/files";
 import type { Directory } from "#types";
@@ -13,6 +13,6 @@ export async function listStructureFilesAtAnyDepth(
   const files = await filesystem.list(directory);
 
   return sort(
-    files.map((file) => posix.relative(toPosixPath(directory), file)),
+    map(files, (file) => posix.relative(toPosixPath(directory), file)),
   );
 }

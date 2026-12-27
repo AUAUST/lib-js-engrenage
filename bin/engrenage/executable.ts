@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { launch } from "@auaust/extendo/launch";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import packageJson from "#package.json" with { type: "json" };
 
@@ -13,7 +14,7 @@ await launch(async () => {
       { linkCommand },
       { defaultExtensions },
       { version },
-    ] = await Promise.all([
+    ] = await awaitAll([
       import("#bin/engrenage"),
       import("#tools/pnpm/constants"),
       import("@auaust/extendo/extensions"),

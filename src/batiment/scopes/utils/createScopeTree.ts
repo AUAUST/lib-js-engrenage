@@ -1,4 +1,4 @@
-import { flatMap, map } from "@auaust/toolkit/array";
+import { filter, find, flatMap, map, sort } from "@auaust/toolkit/array";
 import { defined, freeze, values } from "@auaust/toolkit/object";
 
 import {
@@ -75,7 +75,8 @@ function createNamespaces(
   namespaces: readonly ScopeTreeRootNamespace[],
 ): readonly NamespaceInstance[] {
   return freeze(
-    namespaces.map(
+    map(
+      namespaces,
       ({ name, title, kind, imports, purpose, debt, contributed, dirs }) => {
         const id = getNamespaceId(scope, name);
 
@@ -149,11 +150,12 @@ export function createScopeTree({
   };
 
   for (const [dir, workspace] of byDir) {
-    const outer = dirs
-      .filter((other) => {
+    const outer = sort(
+      filter(dirs, (other) => {
         return other !== dir && isInsideScope(dir, other);
-      })
-      .sort((a, b) => a.length - b.length)[0];
+      }),
+      (a, b) => a.length - b.length,
+    )[0];
 
     if (outer !== undefined) {
       diagnostics.push(
@@ -168,7 +170,7 @@ export function createScopeTree({
     }
 
     for (const { name, dirs: namespaceDirs } of namespaces) {
-      const container = namespaceDirs.find((namespaceDir) => {
+      const container = find(namespaceDirs, (namespaceDir) => {
         return dir === namespaceDir || isInsideScope(dir, namespaceDir);
       });
 
@@ -222,7 +224,7 @@ export function createScopeTree({
   }
 
   const unstated = flatMap(values(scopes), (scope) => {
-    return (scope?.namespaces ?? []).filter(({ kind, purpose }) => {
+    return filter(scope?.namespaces ?? [], ({ kind, purpose }) => {
       return kind.structure === undefined && purpose === undefined;
     });
   });
