@@ -2910,3 +2910,8 @@ entries:
     tried: reproduced TS2883 on linked nexus
     stopped: the first declaration loaded becomes the first TypeScript root; forced the order with a temporary plugin
     created: 2026-12-27T05:29:05Z
+  - id: FR-455707
+    subject: Generated option types import packages after internal modules
+    tried: gate --all after option types moved to nexus
+    stopped: eslint failed on generated files the commit gate had reordered; fixed the generator
+    created: 2026-12-27T05:35:11Z

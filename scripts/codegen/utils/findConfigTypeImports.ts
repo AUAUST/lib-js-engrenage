@@ -28,7 +28,21 @@ export function findConfigTypeImports(
     specifiers.set(specifier, assemble(specifiers.get(specifier), [used]));
   }
 
-  return map(sort([...specifiers.keys()]), (specifier) => {
-    return `import type { ${sort(specifiers.get(specifier) ?? []).join(", ")} } from "${specifier}";`;
-  });
+  const lines = (internal: boolean) => {
+    const listed = [...specifiers.keys()].filter((specifier) => {
+      return specifier.startsWith("#") === internal;
+    });
+
+    return map(sort(listed), (specifier) => {
+      return `import type { ${sort(specifiers.get(specifier) ?? []).join(", ")} } from "${specifier}";`;
+    });
+  };
+
+  const packages = lines(false);
+
+  const internals = lines(true);
+
+  return packages.length > 0 && internals.length > 0
+    ? [...packages, "", ...internals]
+    : [...packages, ...internals];
 }
