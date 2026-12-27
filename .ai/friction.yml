@@ -2861,3 +2861,18 @@ entries:
     tried: editing extension.ts files between two commands
     stopped: hooks load the edited source, so their checks were off until it compiled
     created: 2026-12-27T02:23:49Z
+  - id: FR-d6e283
+    subject: tsc declaration check outside the build
+    tried: A scratch tsconfig emitting the declarations of src, to read the errors the build log cuts
+    stopped: It also reports @types/estree errors in findReportedNode the build was not seen to give; compared two runs instead
+    created: 2026-12-27T03:39:44Z
+  - id: FR-c7d95e
+    subject: pnpm install --offline fails the release-age policy
+    tried: Relocking an override offline
+    stopped: tsdown@0.23.7 missing from cached registry metadata; passed online with the policy kept
+    created: 2026-12-27T03:51:08Z
+  - id: FR-5a09d0
+    subject: "publint refuses link: dependencies in the build"
+    tried: pnpm build on linked nexus
+    stopped: "link: in package.json; moved it to a pnpm-workspace.yaml override, the manifest holding a range"
+    created: 2026-12-27T03:51:14Z

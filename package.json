@@ -433,7 +433,7 @@
   ],
   "dependencies": {
     "@auaust/extendo": "^0.2.1",
-    "@auaust/nexus": "link:../nexus",
+    "@auaust/nexus": "~0.0.1",
     "@eslint/js": "^10.0.1",
     "@standard-schema/spec": "^1.1.0",
     "@typescript-eslint/types": "^8.72.0",

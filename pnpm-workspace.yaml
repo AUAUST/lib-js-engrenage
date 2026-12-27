@@ -6,4 +6,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@auaust/*"
   - web-features@3.45.0
+overrides:
+  "@auaust/nexus": link:../nexus
 verifyDepsBeforeRun: error
