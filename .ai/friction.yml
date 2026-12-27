@@ -3007,3 +3007,8 @@ entries:
     tried: full gate after unlinking nexus
     stopped: 22 tests failed, Node importing their configs; nexus inlined in vitest.config.ts
     created: 2026-12-27T15:03:42Z
+  - id: FR-e432a1
+    subject: source tests relying on the built dist
+    tried: full gate in a fresh clone, as CI runs it
+    stopped: findings.test.src.ts imported engrenage from dist, absent before a build; the checkout holding dist hid it
+    created: 2026-12-27T15:25:22Z

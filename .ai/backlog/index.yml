@@ -422,6 +422,7 @@ tests:
     - BL-f23098
     - BL-e92583
     - BL-d4118e
+    - BL-374b02
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

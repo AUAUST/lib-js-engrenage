@@ -3,6 +3,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -10,7 +11,7 @@ import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 import engrenage from "#bin/engrenage";
 
-const config = `import { declareObject, declareSection } from "@auaust/engrenage/extensions";
+const config = `import { declareObject } from "@auaust/nexus/options";
 
 export default {
   tooling: { dirs: ["config", "config"] },
@@ -24,15 +25,14 @@ export default {
           currentOption: {
             input: "currentOption",
             load() {
-              return Promise.resolve(
-                declareSection({
-                  declaration: declareObject({}, {
-                    optional: true,
-                    formerNames: ["formerOption"],
-                  }),
-                  resolve: (input) => input,
+              return Promise.resolve({
+                declaration: declareObject({}, {
+                  optional: true,
+                  formerNames: ["formerOption"],
                 }),
-              );
+                live: false,
+                resolve: (input) => input,
+              });
             },
           },
         },
@@ -92,6 +92,7 @@ function createProject(source = config) {
     }),
   );
 
+  linkPackage("@auaust/nexus", project.resolve("node_modules/@auaust/nexus"));
   mockCwd(project.root);
 
   return project;

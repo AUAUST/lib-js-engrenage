@@ -171,3 +171,15 @@ entries:
     why: "Vite adds the development condition to workers; micromark's development build cost init's tests about 6 of 15 s, #1439"
     want: Decide whether engrenage's Vitest config drops that condition for Node projects, replacing this repository's own plugin
     created: 2026-12-27T00:31:37Z
+  - id: BL-374b02
+    title: A source test needing the built output passes locally and fails in CI
+    sites:
+      - tests/helpers/linkPackage.ts
+      - vitest.config.ts
+    why: CI runs the source tests before any build; a checkout holding `dist` hides a fixture importing the package from it.
+    want: The source tests fail wherever they reach `dist`, whether or not it is built.
+    facts:
+      - "`findings.test.src.ts` imported `@auaust/engrenage/extensions` in its fixture and failed only in a clone without `dist` (6c4d10721)."
+    related:
+      - BL-29b167
+    created: 2026-12-27T15:25:29Z
