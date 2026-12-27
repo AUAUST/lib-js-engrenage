@@ -58,7 +58,6 @@
     "#batiment/files/ports": "./src/batiment/files/ports/index.ts",
     "#batiment/languages": "./src/batiment/languages/index.ts",
     "#batiment/languages/apis": "./src/batiment/languages/apis/index.ts",
-    "#batiment/languages/constants": "./src/batiment/languages/constants.ts",
     "#batiment/languages/ports": "./src/batiment/languages/ports/index.ts",
     "#batiment/languages/types": "./src/batiment/languages/types/index.ts",
     "#batiment/members": "./src/batiment/members/index.ts",

@@ -1,9 +1,10 @@
+import type { RegisteredEntry } from "@auaust/nexus/extensions";
+
 import type {
   FieldEntry,
   LanguageEntry,
   LanguageExtension,
 } from "#batiment/languages/ports";
-import type { Contribution } from "#nexus/extensions";
 import type { File } from "#types";
 
 /**
@@ -17,7 +18,7 @@ export interface LanguageRegistry {
   /**
    * Every contributed member field with its extension, in registration order.
    */
-  readonly fields: readonly Contribution<LanguageExtension, FieldEntry>[];
+  readonly fields: readonly RegisteredEntry<LanguageExtension, FieldEntry>[];
   /**
    * The language named `name`, or `undefined` when none is registered.
    */

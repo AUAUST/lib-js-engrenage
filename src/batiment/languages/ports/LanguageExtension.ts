@@ -1,5 +1,6 @@
+import type { ExtensionShape } from "@auaust/nexus/extensions";
+
 import type { LanguageSlots } from "#batiment/languages/types";
-import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 
 /**
  * A batiment language extension: the slots it owns, and the languages and
@@ -7,9 +8,7 @@ import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
  * is, with no activation.
  */
 export interface LanguageExtension extends ExtensionShape<
-  {
-    readonly slots?: Readonly<Record<string, SlotDeclaration>>;
-  },
   LanguageSlots,
+  object,
   never
 > {}

@@ -1,7 +1,8 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { FieldCompleter } from "#batiment/languages/ports/FieldCompleter.ts";
 import type { FieldPrinter } from "#batiment/languages/ports/FieldPrinter.ts";
 import type { Declaration, WarningContext } from "#foundation/options";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * A field added to the contract of a kind of structure member, contributed to the
@@ -27,12 +28,12 @@ export interface FieldEntry extends EntryShape {
    * Loads the function completing or refusing the field's value on each role;
    * unset, the declaration's value stands. Only a role field takes it.
    */
-  complete?(): Promise<FieldCompleter>;
+  complete?: (() => Promise<FieldCompleter>) | undefined;
   /**
    * Loads the function stating the field's value in project maps; unset, they
    * leave the field out. Only a role field takes it.
    */
-  print?(): Promise<FieldPrinter>;
+  print?: (() => Promise<FieldPrinter>) | undefined;
 }
 
 declare global {

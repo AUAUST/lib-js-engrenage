@@ -1,9 +1,9 @@
+import { collectExtensions } from "@auaust/nexus/extensions";
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { freeze } from "@auaust/toolkit/object";
 
-import { languagesExtension } from "#batiment/languages/constants";
+import { languagesExtension } from "#batiment/languages/adapters/languagesExtension.ts";
 import { findFileExtension } from "#batiment/languages/utils/findFileExtension.ts";
-import { collectExtensions } from "#nexus/extensions";
 import type { LanguageRegistry } from "#batiment/languages/apis";
 import type {
   LanguageEntry,
@@ -25,7 +25,6 @@ export function collectLanguages(
   const registry = collectExtensions<LanguageExtension>(
     toDeduplicated([languagesExtension, ...extensions]),
     {
-      slotKind: "slots",
       isActive: () => true,
     },
   );

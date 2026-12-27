@@ -16,9 +16,9 @@ export const boundaries: readonly {
     imports: [
       "#foundation/json",
       "#foundation/options",
-      "#nexus/extensions",
       "#types",
       "@auaust/extendo/reports",
+      "@auaust/nexus/extensions",
       "@auaust/toolkit",
       "@standard-schema/spec",
       "minimatch",

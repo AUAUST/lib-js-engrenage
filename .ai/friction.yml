@@ -366,6 +366,11 @@ taps:
   - {id: FR-034aeb, at: 2026-12-26T23:03:42Z, note: "Full gate: 10 tests in 5 files at 5s under load 44; the files pass alone in 3s"}
   - {id: FR-589ee2, at: 2026-12-26T23:46:45Z, note: cd persists between shell calls}
   - {id: FR-35e21a, at: 2026-12-27T00:13:13Z, note: zsh expands an unquoted glob in a grep option}
+  - {id: FR-9494ec, at: 2026-12-27T01:59:32Z, note: git grep \b on macOS}
+  - {id: FR-117305, at: 2026-12-27T01:59:36Z, note: cd persisting between shell calls}
+  - {id: FR-21129d, at: 2026-12-27T01:59:54Z, note: draft emptied by its own script}
+  - {id: FR-fdcc37, at: 2026-12-27T02:01:17Z, note: zsh expands a word starting with =}
+  - {id: FR-a80aff, at: 2026-12-27T02:01:19Z, note: dispatch guard on a parent issue}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2842,3 +2847,8 @@ entries:
     tried: deleting a module of src/foundation/config, then pnpm install and engrenage sync
     stopped: neither loads and the metalbrain guard hook turns off, since both import the source barrels; edited the barrels by hand
     created: 2026-12-27T01:30:14Z
+  - id: FR-3d32cd
+    subject: readonly-constants refusing a typed schema
+    tried: typing a slot entry schema in constants.ts with its output
+    stopped: the rule takes only an untyped StandardSchemaV1; moved the schemas to config/schemas
+    created: 2026-12-27T02:06:55Z
