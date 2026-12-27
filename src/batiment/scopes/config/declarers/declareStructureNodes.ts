@@ -1,6 +1,14 @@
 import { array, boolean, picklist, string, union } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import {
+  declare,
+  declareObject,
+  declareRecord,
+  declareReference,
+  unset,
+  type Declaration,
+  type Resolution,
+} from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
 import { debtSchema } from "#batiment/members";
@@ -9,13 +17,6 @@ import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareN
 import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
 import { structureKeySchema } from "#batiment/scopes/config/schemas/structureKeySchema.ts";
-import {
-  declare,
-  declareObject,
-  declareRecord,
-  declareReference,
-  type Declaration,
-} from "#foundation/options";
 import type {
   DomainDeclaration,
   NamespaceDeclaration,
@@ -138,15 +139,14 @@ const namespaceNode = freeze({
   ...declaredNamespace,
   resolve(
     input: unknown,
-    context: NodeContext,
-    path: string,
+    resolution: Resolution<NodeContext>,
   ): NamespaceDeclaration {
     return freeze({
-      contributed: context.structureContract.namespace.resolveDeclared(
+      contributed: resolution.context.structureContract.namespace.resolveDeclared(
         input ?? {},
-        path,
+        resolution,
       ),
-      ...declaredNamespace.resolve(input, context, path),
+      ...declaredNamespace.resolve(input, resolution),
     });
   },
 });
@@ -169,15 +169,14 @@ const domainNode = freeze({
   ...declaredDomain,
   resolve(
     input: unknown,
-    context: NodeContext,
-    path: string,
+    resolution: Resolution<NodeContext>,
   ): DomainDeclaration {
     return freeze({
-      contributed: context.structureContract.domain.resolveDeclared(
+      contributed: resolution.context.structureContract.domain.resolveDeclared(
         input,
-        path,
+        resolution,
       ),
-      ...declaredDomain.resolve(input, context, path),
+      ...declaredDomain.resolve(input, resolution),
     });
   },
 });

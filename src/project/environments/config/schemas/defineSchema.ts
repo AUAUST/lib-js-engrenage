@@ -1,8 +1,9 @@
 import { boolean, custom, union } from "valibot";
 
+import { declare, declareObject, type Resolution } from "@auaust/nexus/options";
 import { isFunction } from "@auaust/toolkit";
 
-import { declare, declareObject, validate } from "#foundation/options";
+import { validate } from "#foundation/options";
 import { defaultDefineTypes } from "#project/config/constants";
 import { globalsSchema } from "#project/environments/config/schemas/globalsSchema.ts";
 import type { Filesystem } from "#foundation/filesystem";
@@ -33,12 +34,14 @@ export const defineSchema = declareObject(
         adjust(
           input,
           _fallback,
-          context: {
+          {
+            context,
+          }: Resolution<{
             root: Directory;
             configFile: File | undefined;
             packageJson: PackageJson;
             filesystem: Filesystem;
-          },
+          }>,
         ) {
           if (!isFunction(input)) {
             return input;

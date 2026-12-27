@@ -1,18 +1,20 @@
 import { number, string } from "valibot";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
+import {
+  declare,
+  declareList,
+  declareObject,
+  declareRecord,
+  type OptionSource,
+} from "@auaust/nexus/options";
 import { getOwn } from "@auaust/toolkit/object";
 
-import { declare } from "#foundation/options/config/declarers/declare.ts";
-import { declareList } from "#foundation/options/config/declarers/declareList.ts";
-import { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
-import { declareRecord } from "#foundation/options/config/declarers/declareRecord.ts";
 import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
 import { createResolver } from "#foundation/options/utils/createResolver.ts";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import type { Resolver } from "#foundation/options/apis";
 import type { Section } from "#foundation/options/ports";
-import type { InputLayer, SectionSource } from "#foundation/options/types";
+import type { SectionSource } from "#foundation/options/types";
 
 type Host<Sections extends object> = Resolver<undefined, Sections>;
 
@@ -35,13 +37,14 @@ function createSourceResolver<
 ) {
   return createResolver<undefined, Sections>({}, undefined, {
     sections: createSource(sections),
-    reporter: createTestReporter(),
+    owner: { name: "tool" },
+    report: ignore,
   });
 }
 
 function createLayeredResolver(
   input: Readonly<Record<string, unknown>>,
-  layers: readonly InputLayer[],
+  layers: readonly OptionSource[],
 ) {
   const section = declareSection({
     declaration: declareObject({
@@ -69,9 +72,12 @@ function createLayeredResolver(
     defaults() {
       return Promise.resolve(layers);
     },
-    reporter: createTestReporter(),
+    owner: { name: "tool" },
+    report: ignore,
   });
 }
+
+function ignore() {}
 
 describe("createResolver", () => {
   test("resolves an option or one of its entries through its reading", async () => {
@@ -122,7 +128,10 @@ describe("createResolver", () => {
         sections: {
           load: () => Promise.resolve({ input: "a", section }),
         },
-        reporter: createTestReporter(),
+        owner: {
+          name: "tool",
+        },
+        report: ignore,
       },
     );
 
@@ -313,7 +322,8 @@ describe("createResolver", () => {
 
     const unset = createResolver({}, undefined, {
       sections: { load },
-      reporter: createTestReporter(),
+      owner: { name: "tool" },
+      report: ignore,
     });
 
     const set = createResolver(
@@ -323,7 +333,8 @@ describe("createResolver", () => {
       undefined,
       {
         sections: { load },
-        reporter: createTestReporter(),
+        owner: { name: "tool" },
+        report: ignore,
       },
     );
 
@@ -342,22 +353,26 @@ describe("createResolver", () => {
       [
         {
           name: "p",
-          values: {
+          kind: "default",
+          value: {
             a: { c: 2 },
           },
         },
       ],
     );
 
-    expect(await config.origin("a", ["a", "b"])).toEqual({ layer: "input" });
+    expect(await config.origin("a", ["a", "b"])).toEqual({
+      kind: "statement",
+      source: "config",
+    });
 
     expect(await config.origin("a", ["a", "c"])).toEqual({
-      layer: "default",
-      name: "p",
+      kind: "default",
+      source: "p",
     });
 
     expect(await config.origin("a", ["a", "d"])).toEqual({
-      layer: "declaration",
+      kind: "declaration",
     });
   });
 
@@ -371,13 +386,15 @@ describe("createResolver", () => {
       [
         {
           name: "first",
-          values: {
+          kind: "default",
+          value: {
             a: { c: 1, list: ["first"] },
           },
         },
         {
           name: "second",
-          values: {
+          kind: "default",
+          value: {
             a: { c: 2, list: ["second"] },
           },
         },
@@ -390,10 +407,13 @@ describe("createResolver", () => {
     });
 
     expect(await config.origin("a", ["a", "c"])).toEqual({
-      layer: "default",
-      name: "first",
+      kind: "default",
+      source: "first",
     });
 
-    expect(await config.origin("a", ["a", "list"])).toEqual({ layer: "input" });
+    expect(await config.origin("a", ["a", "list"])).toEqual({
+      kind: "statement",
+      source: "config",
+    });
   });
 });

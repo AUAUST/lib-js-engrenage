@@ -1,12 +1,12 @@
 import { iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn } from "@auaust/toolkit/object";
+import type { OutputOf } from "@auaust/nexus/options";
 
 import { filesIn, type Filesystem } from "#foundation/filesystem";
 import { createPackageJson } from "#project/package";
 import { listNamedScopes } from "#project/workspaces/utils/listNamedScopes.ts";
 import type { ExpectedWorkspaces } from "#batiment/context";
-import type { OutputOf } from "#foundation/options";
 import type { workspacesSchema } from "#project/workspaces/config/schemas/workspacesSchema.ts";
 import type {
   ResolvedWorkspace,

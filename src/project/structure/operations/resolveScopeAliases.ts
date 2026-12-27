@@ -63,7 +63,10 @@ export async function resolveScopeAliases(
     options: {
       // @debt a workspace's own `aliases.define` is dropped with the root's it inherits
       global: {
-        ...aliasesSchema.resolve(switches, undefined, "aliases"),
+        ...aliasesSchema.resolve(switches, {
+          context: undefined,
+          path: ["aliases"],
+        }),
         define: freeze({}),
       },
       src: aliases,

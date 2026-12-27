@@ -1,7 +1,8 @@
 import { boolean, integer, minValue, number, picklist, pipe } from "valibot";
 
+import { declare, declareObject } from "@auaust/nexus/options";
+
 import { metalbrainOptionsHint } from "#constants";
-import { declare, declareObject } from "#foundation/options";
 import { repositoriesSchema } from "#tools/github/config/schemas/repositoriesSchema.ts";
 import { workflowSetNames } from "#tools/github/constants";
 import { resolveWorkflowSet } from "#tools/github/utils/resolveWorkflowSet.ts";

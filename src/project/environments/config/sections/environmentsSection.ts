@@ -1,9 +1,10 @@
 import { assemble } from "@auaust/toolkit/array";
 import { defined, freeze, getOwn, keys } from "@auaust/toolkit/object";
+import type { OutputOf } from "@auaust/nexus/options";
 
 import { reconcileEnvironmentDirs } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
-import { declareSection, type OutputOf } from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";

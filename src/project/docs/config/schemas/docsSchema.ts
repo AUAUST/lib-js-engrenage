@@ -10,9 +10,14 @@ import {
   union,
 } from "valibot";
 
-import { closedObjectSchema, unset } from "@auaust/nexus/options";
+import {
+  closedObjectSchema,
+  declare,
+  declareObject,
+  declareRecord,
+  unset,
+} from "@auaust/nexus/options";
 
-import { declare, declareObject, declareRecord } from "#foundation/options";
 import { tagDeclarationSchema } from "#project/docs/config/schemas/tagDeclarationSchema.ts";
 import {
   docBudgets,

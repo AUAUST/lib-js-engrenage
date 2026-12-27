@@ -1,12 +1,9 @@
+import { declareList, declareObject } from "@auaust/nexus/options";
+
 import { declareLanguages } from "#batiment/environments";
 import { omitRolesSchema, rolesSchema } from "#batiment/roles";
 import { declareStructureOptions } from "#batiment/scopes";
-import {
-  declareList,
-  declareObject,
-  directorySchema,
-  globSchema,
-} from "#foundation/options";
+import { directorySchema, globSchema } from "#foundation/options";
 import {
   defaultToolingDirectories,
   defaultToolingFiles,

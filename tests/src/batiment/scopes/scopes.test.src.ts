@@ -385,7 +385,7 @@ describe("scopes", () => {
         config: {
           key: "workspaces.options",
           path: ["workspaces", "globs", "extensions/*", "purpose"],
-          origin: { layer: "input" },
+          origin: { kind: "statement", source: expect.any(String) },
         },
       },
     ]);

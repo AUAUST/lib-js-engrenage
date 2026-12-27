@@ -3,13 +3,13 @@ import type { GenericSchema } from "valibot";
 
 import { isPlainObject } from "@auaust/toolkit";
 import { entries, getOwn, keys, mapValues } from "@auaust/toolkit/object";
+import type { Declaration } from "@auaust/nexus/options";
 
 import { defaultEffectLevels } from "#batiment/effects/constants";
 import { loadLazy } from "#foundation/modules";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import type { LayerMerge } from "#foundation/options";
 import type { RawConfig } from "#project/config/types";
 
 interface SchemaNode {
@@ -50,12 +50,12 @@ function findObject(
 }
 
 function listUnmerged(
-  merge: LayerMerge,
+  { merge }: Pick<Declaration<unknown, unknown, never>, "merge">,
   schema: SchemaNode | GenericSchema,
   path: string,
   visited: ReadonlySet<SchemaNode> = new Set(),
 ): string[] {
-  if (merge.kind === "reference") {
+  if (merge?.kind === "reference") {
     return listUnmerged(merge.target(), schema, path, visited);
   }
 
@@ -65,8 +65,8 @@ function listUnmerged(
     return [];
   }
 
-  if (merge.kind !== "object" && merge.kind !== "record") {
-    return merge.kind === "replace" ? [path] : [];
+  if (merge?.kind !== "object" && merge?.kind !== "record") {
+    return merge === undefined || merge.kind === "replace" ? [path] : [];
   }
 
   const next = new Set([...visited, node]);
@@ -143,11 +143,7 @@ describe("layered options", () => {
 
         return input === undefined || declaration === undefined
           ? []
-          : listUnmerged(
-              declaration.merge ?? { kind: "replace" },
-              declaration.schema,
-              input,
-            );
+          : listUnmerged(declaration, declaration.schema, input);
       }),
     );
 

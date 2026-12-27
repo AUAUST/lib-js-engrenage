@@ -1,6 +1,6 @@
 import { record, string, unknown } from "valibot";
 
-import { declare } from "#foundation/options";
+import { declare } from "@auaust/nexus/options";
 
 export const ruffSchema = declare(record(string(), unknown()), {
   merge: {

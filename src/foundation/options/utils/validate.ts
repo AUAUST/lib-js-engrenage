@@ -34,13 +34,8 @@ function expandUnionIssue(issue: BaseIssue<unknown>): BaseIssue<unknown>[] {
   return branchIssues.length === 0 ? [issue] : branchIssues;
 }
 
-function readKeys(issue: BaseIssue<unknown>): readonly string[] {
-  return (issue.path ?? []).map(({ key }) => String(key));
-}
-
 /**
- * Issues name `subject`, plus the source `locate` returns for each issue's path,
- * empty for the input itself.
+ * `input` as `schema` gives it, `subject` naming it in errors.
  *
  * @throws Listing every issue, when `schema` rejects `input`.
  */
@@ -48,7 +43,6 @@ export function validate<Schema extends GenericSchema>(
   schema: Schema,
   input: unknown,
   subject: string,
-  locate?: (path: readonly string[]) => string | undefined,
 ): InferOutput<Schema> {
   const result = safeParse(schema, input);
 
@@ -58,13 +52,7 @@ export function validate<Schema extends GenericSchema>(
     const [
       first = issue,
       ...others
-    ] = [issue, ...issues].flatMap(expandUnionIssue).map((described) => {
-      const source = locate?.(readKeys(described));
-
-      return source === undefined
-        ? described
-        : { ...described, message: `${described.message}, set by ${source}` };
-    });
+    ] = [issue, ...issues].flatMap(expandUnionIssue);
 
     throw new Error(`Invalid ${subject}:\n${summarize([first, ...others])}`);
   }

@@ -1,8 +1,8 @@
+import { declare, declareObject, describeDefault } from "@auaust/nexus/options";
 import { iterable } from "@auaust/toolkit";
 import { join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
-import { declare, declareObject, listDefaults } from "#foundation/options";
 import { apiGroupRoots, apiLibraryGroups } from "#project/baseline/constants";
 import { environmentExecutionFields } from "#project/environments/constants";
 
@@ -10,7 +10,7 @@ const fields = environmentExecutionFields.execution.wrapped.entries;
 
 function describeApiGroups(): string {
   const roots = iterable.map(entries(apiGroupRoots), ([group, globals]) => {
-    return `\`${group}\` (${listDefaults(globals)})`;
+    return `\`${group}\` (${describeDefault({ value: globals })})`;
   });
 
   const libraries = iterable.map(entries(apiLibraryGroups), ([group, file]) => {

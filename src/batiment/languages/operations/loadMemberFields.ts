@@ -8,11 +8,11 @@ import {
 
 import type { LanguageRegistry, MemberFields } from "#batiment/languages/apis";
 import type { FieldEntry, FieldOwner } from "#batiment/languages/ports";
-import type { WarningContext } from "#foundation/options";
+import type { FindingReporter, OptionPlacement } from "#foundation/options";
 
 /**
- * Loads the fields among `contributions` that `member` takes, which resolve
- * with `context`.
+ * Loads the fields among `contributions` that `member` takes, sending their
+ * findings to `report` unless their placement does.
  *
  * @throws {Error} When a field takes the name of an option in `declared`, those
  * batiment itself declares on the member.
@@ -21,12 +21,12 @@ export async function loadMemberFields({
   member,
   contributions,
   declared,
-  context,
+  report,
 }: {
   member: FieldEntry["member"];
   contributions: LanguageRegistry["fields"];
   declared: Readonly<Record<string, unknown>>;
-  context: WarningContext;
+  report: FindingReporter;
 }): Promise<MemberFields> {
   const contributed = contributions.filter(({ entry }) => {
     return entry.member === member;
@@ -63,7 +63,7 @@ export async function loadMemberFields({
 
   function resolveFields(
     source: object,
-    path: string,
+    placement: OptionPlacement,
     set: boolean,
   ): Readonly<Record<string, unknown>> {
     const names = keys(declarations).filter((name) => {
@@ -73,11 +73,12 @@ export async function loadMemberFields({
     return freeze(
       fromEntries(
         names.map((name) => {
-          const value = declarations[name]?.resolve(
-            getOwn(source, name),
-            context,
-            `${path}.${name}`,
-          );
+          const value = declarations[name]?.resolve(getOwn(source, name), {
+            report,
+            ...placement,
+            context: undefined,
+            path: [...placement.path, name],
+          });
 
           return [name, value] as const;
         }),
@@ -87,11 +88,11 @@ export async function loadMemberFields({
 
   return freeze({
     declarations,
-    resolveSet(source: object, path: string) {
-      return resolveFields(source, path, true);
+    resolveSet(source: object, placement: OptionPlacement) {
+      return resolveFields(source, placement, true);
     },
-    resolveUnset(source: object, path: string) {
-      return resolveFields(source, path, false);
+    resolveUnset(source: object, placement: OptionPlacement) {
+      return resolveFields(source, placement, false);
     },
     complete(values: object, owner: FieldOwner) {
       return freeze(

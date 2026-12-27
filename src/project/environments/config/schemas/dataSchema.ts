@@ -1,10 +1,7 @@
+import { declare, declareList, declareObject } from "@auaust/nexus/options";
+
 import { declareNamespaceKind } from "#batiment/scopes";
-import {
-  declare,
-  declareList,
-  declareObject,
-  directorySchema,
-} from "#foundation/options";
+import { directorySchema } from "#foundation/options";
 import { defaultDataDirectories } from "#project/environments/constants";
 import { exposedFilesSchema } from "#project/package";
 

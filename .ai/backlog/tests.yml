@@ -36,9 +36,8 @@ entries:
       - src/project/build/factories/createEmittedManifest.ts:25
       - tests/setup.ts:15
       - tests/bin/batiment/map.test.src.ts:36
-      - tests/src/project/config/resolveListOption.test.src.ts:1
-    why: "tsdown and Vite hooks untested, no real build with `clean: \"emitted\"`; every warning silenced; structure output untested; `foundation/options` tested from `project/config`'s mirror."
-    want: a build-level test; an owned logger so tests silence only expected warnings; structure test on its report; options test in its mirror.
+    why: 'tsdown and Vite hooks untested, no real build with `clean: "emitted"`; every warning silenced; structure output untested.'
+    want: a build-level test; an owned logger so tests silence only expected warnings; structure test on its report.
     created: 2026-11-22T00:00:00Z
   - id: BL-bb583a
     title: Test setup reaches the package through workarounds

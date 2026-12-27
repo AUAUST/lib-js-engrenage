@@ -1,7 +1,6 @@
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
 import { effectRanksSchema } from "#batiment/effects";
-import { declare } from "#foundation/options";
 
 export const moduleRanksSchema = declare(effectRanksSchema, {
   merge: { kind: "tree" },

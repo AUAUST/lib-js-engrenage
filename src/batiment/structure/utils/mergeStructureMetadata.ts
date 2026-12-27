@@ -1,6 +1,11 @@
 import { matchesGlob, posix } from "node:path";
 
 import {
+  renderOptionPath,
+  type OptionOrigin,
+  type OptionPath,
+} from "@auaust/nexus/options";
+import {
   entries,
   freeze,
   getOwn,
@@ -9,13 +14,8 @@ import {
   mapValues,
   record,
 } from "@auaust/toolkit/object";
-import type { OptionPath } from "@auaust/nexus/options";
 
-import {
-  getOptionKey,
-  renderOptionPath,
-  type ValueOrigin,
-} from "#foundation/options";
+import { getOptionKey } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";
 import type {
   DeclaredStructure,
@@ -45,7 +45,7 @@ export function mergeStructureMetadata({
   declared: DeclaredStructure;
   metadata: readonly StructureMetadata[];
   optionPaths: Readonly<Record<Directory, OptionPath>>;
-  origins: ReadonlyMap<string, ValueOrigin>;
+  origins: ReadonlyMap<string, OptionOrigin>;
 }): Pick<StructureOptions, "namespaces" | "domains"> & {
   readonly diagnostics: readonly StructureDiagnostic[];
 } {
@@ -131,7 +131,7 @@ export function mergeStructureMetadata({
       );
     }
 
-    if (origin.layer === "input") {
+    if (origin.kind === "statement") {
       addDiagnostic(finding, {
         key,
         path: option,

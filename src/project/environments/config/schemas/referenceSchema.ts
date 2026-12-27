@@ -1,9 +1,7 @@
+import { declareList, declareObject } from "@auaust/nexus/options";
+
 import { declareStructureOptions } from "#batiment/scopes";
-import {
-  declareList,
-  declareObject,
-  directorySchema,
-} from "#foundation/options";
+import { directorySchema } from "#foundation/options";
 import { defaultReferenceDirectories } from "#project/environments/constants";
 
 export const referenceSchema = declareObject(

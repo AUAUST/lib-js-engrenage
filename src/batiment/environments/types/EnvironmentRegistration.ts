@@ -1,6 +1,7 @@
+import type { OptionOrigin } from "@auaust/nexus/options";
+
 import type { LanguageChoice } from "#batiment/environments/types/LanguageChoice.ts";
 import type { OptionSource } from "#batiment/report";
-import type { ValueOrigin } from "#foundation/options";
 import type { Directories, Globs } from "#types";
 
 export interface EnvironmentRegistration {
@@ -26,7 +27,7 @@ export interface EnvironmentRegistration {
    * The source of each of `dirs`; a directory without one yields silently to an
    * `.environment.json`, as from a default layer.
    */
-  readonly dirOrigins?: Readonly<Record<string, ValueOrigin>>;
+  readonly dirOrigins?: Readonly<Record<string, OptionOrigin>>;
   /**
    * Globs, matched at the scope root, of the files the environment is placed on.
    */

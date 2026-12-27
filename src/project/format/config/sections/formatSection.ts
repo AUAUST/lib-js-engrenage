@@ -1,4 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options";
+import type { OutputOf } from "@auaust/nexus/options";
+
+import { declareSection } from "#foundation/options";
 import { formatSchema } from "#project/format/config/schemas/formatSchema.ts";
 
 export const formatSection = declareSection({

@@ -75,6 +75,6 @@ export function describeUnstructuredNamespace({
       purpose: state("purpose", ({ purpose }) => purpose, placement.purpose),
       debt: state("debt", ({ debt }) => debt, placement.debt),
     }),
-    contributed: contract.complete(contributed, dir),
+    contributed: contract.complete(contributed, { path: [dir] }),
   });
 }

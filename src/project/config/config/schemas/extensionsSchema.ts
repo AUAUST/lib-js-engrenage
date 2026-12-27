@@ -1,4 +1,5 @@
-import { declare } from "#foundation/options";
+import { declare } from "@auaust/nexus/options";
+
 import { extensionsOptionSchema } from "#project/config/config/schemas/extensionsOptionSchema.ts";
 
 export const extensionsSchema = declare(extensionsOptionSchema, {

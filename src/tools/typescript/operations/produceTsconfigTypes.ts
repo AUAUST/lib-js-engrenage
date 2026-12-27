@@ -1,15 +1,15 @@
+import { resolveListOption } from "@auaust/nexus/options";
 import { isArray, isString, iterable } from "@auaust/toolkit";
 import { filter, toArray } from "@auaust/toolkit/array";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { engrenage } from "#constants";
-import { resolveListOption } from "#foundation/options";
 import { includesEsLibrary, type Runtime } from "#project/baseline";
 import { apiLibraryGroups } from "#project/baseline/constants";
 import { readTsconfigValue, type TsconfigTarget } from "#project/tsconfig";
+import { createTsconfigListWarnings } from "#tools/typescript/operations/createTsconfigListWarnings.ts";
 import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
 import { resolveTsconfigLibrary } from "#tools/typescript/operations/resolveTsconfigLibrary.ts";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { JsonEdit } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedExecution } from "#project/environments";
@@ -175,8 +175,7 @@ export async function produceTsconfigTypes(
       apis: execution?.apis ?? [],
       bundled: execution?.bundled ?? false,
     }),
-    `${toTsconfigOptionPath(key)}.types`,
-    config.context.reporter,
+    await createTsconfigListWarnings(config, key, "types"),
   );
 
   return types === false

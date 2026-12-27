@@ -1,4 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options";
+import type { OutputOf } from "@auaust/nexus/options";
+
+import { declareSection } from "#foundation/options";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 
 export const extensionsSection = declareSection({

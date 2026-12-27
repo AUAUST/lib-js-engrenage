@@ -6,7 +6,7 @@ import {
   keys,
   record,
 } from "@auaust/toolkit/object";
-import type { OptionPath } from "@auaust/nexus/options";
+import type { OptionOrigin, OptionPath } from "@auaust/nexus/options";
 
 import {
   flattenStructure,
@@ -14,7 +14,7 @@ import {
   listKindConflictPaths,
 } from "#batiment/structure";
 import { createPackageAddressResolver } from "#batiment/typescript";
-import { getOptionKey, type ValueOrigin } from "#foundation/options";
+import { getOptionKey } from "#foundation/options";
 import {
   listEnvironmentEntries,
   readEnvironmentOptions,
@@ -117,7 +117,7 @@ async function readOrigins(
   config: ConfigResolver,
   key: string,
   paths: readonly OptionPath[],
-): Promise<ReadonlyMap<string, ValueOrigin>> {
+): Promise<ReadonlyMap<string, OptionOrigin>> {
   const origins = await Promise.all(
     paths.map(async (path) => {
       return [getOptionKey(path), await config.origin(key, path)] as const;
@@ -167,7 +167,7 @@ async function readNamespaceDeclarations(
   });
 
   const origins = layout?.nature === "derived"
-    ? new Map<string, ValueOrigin>()
+    ? new Map<string, OptionOrigin>()
     : await readOrigins(
         config,
         key,

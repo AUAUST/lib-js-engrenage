@@ -2,20 +2,23 @@ import { isSelf } from "@auaust/toolkit";
 import { isError } from "@auaust/toolkit/error";
 import { cacheAsync } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
-import type { OptionPath } from "@auaust/nexus/options";
-
-import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
-import { createReading } from "#foundation/options/utils/createReading.ts";
-import type { InputResolver, Resolver } from "#foundation/options/apis";
-import type { WarningReporter } from "#foundation/options/ports";
 import type {
-  InputLayer,
+  OptionOrigin,
+  OptionPath,
+  OptionSource,
+  Package,
+} from "@auaust/nexus/options";
+
+import { assertUnderInput } from "#foundation/options/utils/assertUnderInput.ts";
+import { createSourceReader } from "#foundation/options/utils/createSourceReader.ts";
+import type { InputResolver, Resolver } from "#foundation/options/apis";
+import type {
+  FindingReporter,
   KeyedSection,
   SectionSource,
-  ValueOrigin,
 } from "#foundation/options/types";
 
-interface Reading {
+interface Resolved {
   readonly value: unknown;
   readonly live: ReadonlyMap<string, unknown>;
 }
@@ -39,16 +42,20 @@ export function createResolver<
   input: Readonly<Record<string, unknown>>,
   context: Context,
   {
-    source,
+    owner,
+    source = "config",
     sections,
     defaults,
     unknownNote,
-    reporter,
+    report,
     parent,
   }: {
     /**
-     * Where the input comes from, such as a config file, named in
-     * validation messages.
+     * The tool whose options the input sets, as errors name it.
+     */
+    owner: Package;
+    /**
+     * Where the input comes from, such as a config file, as messages name it.
      */
     source?: string;
     /**
@@ -56,20 +63,21 @@ export function createResolver<
      */
     sections: SectionSource<Resolver<NoInfer<Context>, NoInfer<Sections>>>;
     /**
-     * The default layers of an input name, highest precedence first.
+     * What supplies defaults to an input name, highest precedence first, each
+     * value holding inputs by name.
      */
     defaults?(
       name: string,
       reader: Resolver<Context, Sections>,
-    ): Promise<readonly InputLayer[]>;
+    ): Promise<readonly OptionSource[]>;
     /**
      * A line closing the unknown-key error.
      */
     unknownNote?: string;
     /**
-     * Receives the warnings from applying default layers.
+     * Receives each finding on the options that fails no resolution.
      */
-    reporter: WarningReporter;
+    report: FindingReporter;
     /**
      * A resolver answering some keys in place of this one.
      */
@@ -89,10 +97,11 @@ export function createResolver<
 
   const waits = new Map<string, Set<string>>();
 
-  const inputs = createInputReader(input, {
+  const readInput = createSourceReader<Config>(input, {
+    owner,
     source,
     defaults,
-    reporter,
+    report,
   });
 
   async function loadSection(
@@ -137,7 +146,9 @@ export function createResolver<
       return;
     }
 
-    return inputs.read(name, section.declaration, reader);
+    const reading = await readInput(name, section.declaration, reader);
+
+    return reading.entry(name).input;
   }
 
   async function readKeyOrigin(
@@ -145,16 +156,22 @@ export function createResolver<
     path: OptionPath,
     reader: Config,
     item?: string,
-  ): Promise<ValueOrigin> {
+  ): Promise<OptionOrigin> {
     if (parent?.delegates(key) === true) {
       return parent.resolver.origin(key, path, item);
     }
 
     const { input: name, section } = await load(key);
 
-    return name === undefined || section.declaration === undefined
-      ? { layer: "declaration" }
-      : inputs.origin(name, path, section.declaration, reader, item);
+    if (name === undefined || section.declaration === undefined) {
+      return { kind: "declaration" };
+    }
+
+    assertUnderInput(path, name);
+
+    const reading = await readInput(name, section.declaration, reader);
+
+    return reading.origin(path, item);
   }
 
   function findPath(from: string, to: string): string[] | undefined {
@@ -227,7 +244,7 @@ export function createResolver<
   async function compute(
     key: string,
     trail: readonly string[],
-  ): Promise<Reading> {
+  ): Promise<Resolved> {
     const { input: name, section } = await load(key);
 
     async function readDependency(dependency: string): Promise<unknown> {
@@ -249,13 +266,11 @@ export function createResolver<
     try {
       const { declaration } = section;
 
-      const reading = name === undefined || declaration === undefined
+      const whole = name === undefined || declaration === undefined
         ? undefined
-        : createReading(
-            declaration,
-            await inputs.read(name, declaration, config),
-            [name],
-          );
+        : await readInput(name, declaration, config);
+
+      const reading = name === undefined ? undefined : whole?.entry(name);
 
       const value = await section.resolve(reading?.input, config, reading);
 
@@ -267,7 +282,7 @@ export function createResolver<
 
   const readings = cacheAsync(compute);
 
-  async function isStale({ live }: Reading): Promise<boolean> {
+  async function isStale({ live }: Resolved): Promise<boolean> {
     for (const [key, value] of live) {
       const fresh = await settle(key, []);
 
@@ -282,7 +297,7 @@ export function createResolver<
   async function settle(
     key: string,
     trail: readonly string[],
-  ): Promise<Reading> {
+  ): Promise<Resolved> {
     if (parent?.delegates(key) === true) {
       return { value: await parent.resolver.resolve(key), live: new Map() };
     }
@@ -309,7 +324,7 @@ export function createResolver<
   async function read(
     key: string,
     chain: Chain<Config> | undefined,
-  ): Promise<Reading> {
+  ): Promise<Resolved> {
     const active = chain === undefined || chain.settled ? undefined : chain;
 
     if (parent?.delegates(key) === true) {
@@ -367,10 +382,12 @@ export function createResolver<
         continue;
       }
 
-      known.add(name);
+      for (const stated of [name, ...(section.declaration.formerNames ?? [])]) {
+        known.add(stated);
+      }
 
       try {
-        await inputs.read(name, section.declaration, reader);
+        await readInput(name, section.declaration, reader);
       } catch (error) {
         if (!isError(error)) {
           throw error;
@@ -389,7 +406,7 @@ export function createResolver<
         lines.push(unknownNote);
       }
 
-      failures.push(`Invalid ${source ?? "config"}:\n${lines.join("\n")}`);
+      failures.push(`Invalid ${source}:\n${lines.join("\n")}`);
     }
 
     if (failures.length > 0) {

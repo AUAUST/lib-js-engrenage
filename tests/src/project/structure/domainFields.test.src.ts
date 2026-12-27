@@ -1,8 +1,9 @@
 import { picklist } from "valibot";
 import { describe, expect, test } from "vitest";
 
+import { declare } from "@auaust/nexus/options";
+
 import { collectStructureNodes } from "#batiment/structure";
-import { declare } from "#foundation/options";
 import { createProjectConfig, type Extension } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";

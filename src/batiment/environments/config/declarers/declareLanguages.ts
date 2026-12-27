@@ -1,7 +1,6 @@
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
 import { environmentPresetFields } from "#batiment/environments/constants";
-import { declare } from "#foundation/options";
 
 export function declareLanguages(explain = "its kind's `languages`") {
   return declare(environmentPresetFields.languages.wrapped, {

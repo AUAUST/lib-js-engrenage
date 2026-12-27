@@ -1,5 +1,6 @@
+import type { Declaration } from "@auaust/nexus/options";
+
 import type { Resolver } from "#foundation/options/apis";
-import type { Declaration } from "#foundation/options/ports/Declaration.ts";
 import type { SectionResolve } from "#foundation/options/types";
 
 /**

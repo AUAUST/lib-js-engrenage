@@ -43,7 +43,7 @@ export const environmentTsconfigsSection = declareSection({
           const option = reading
             .entry(name)
             .entry("tsconfig")
-            .resolve({ reporter: config.context.reporter });
+            .resolve(undefined);
 
           return [
             name,

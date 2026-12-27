@@ -21,6 +21,8 @@ export function describeNamespace(
       purpose: declaration?.purpose,
       debt: declaration?.debt,
     }),
-    contributed: contract.complete(declaration?.contributed ?? {}, path),
+    contributed: contract.complete(declaration?.contributed ?? {}, {
+      path: [path],
+    }),
   };
 }

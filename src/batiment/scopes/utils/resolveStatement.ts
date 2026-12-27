@@ -1,6 +1,6 @@
+import { renderOptionPath } from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
-import { renderOptionPath } from "#foundation/options";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 import type { Directory, File } from "#types";
 
@@ -27,7 +27,7 @@ export function resolveStatement<Value>({
     return declared?.value;
   }
 
-  if (declared?.config.origin?.layer === "input") {
+  if (declared?.config.origin?.kind === "statement") {
     diagnostics.push(
       freeze({
         severity: "error",

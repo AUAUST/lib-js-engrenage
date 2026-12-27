@@ -8,7 +8,7 @@ import type { ConfigResolver } from "#project/config";
 export const namespaceKindOverridesSection = declareSection({
   declaration: namespaceKindsSchema,
   resolve(_input, config: ConfigResolver, reading) {
-    const overrides = reading.resolve({ reporter: config.context.reporter });
+    const overrides = reading.resolve(undefined);
 
     const names = new Set(
       map(

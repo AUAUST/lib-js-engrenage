@@ -1,15 +1,17 @@
 export { createNamespaceKindPreset } from "#batiment/scopes";
 export {
-  declare,
-  declareList,
   declareLocation,
   declareManagedList,
-  declareObject,
-  declareRecord,
   declareSection,
 } from "#foundation/options";
 export { loadConfig, loadValidatedConfig } from "#project/config";
 export { createEnvironmentPreset } from "#project/environments";
+export {
+  declare,
+  declareList,
+  declareObject,
+  declareRecord,
+} from "@auaust/nexus/options";
 export type {
   StructureDiagnostic,
   StructureDiagnosticCode,

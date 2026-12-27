@@ -1,5 +1,7 @@
+import { declareObject } from "@auaust/nexus/options";
+
 import { prettierignoreFile } from "#constants";
-import { declareLocation, declareObject } from "#foundation/options";
+import { declareLocation } from "#foundation/options";
 
 export const prettierSchema = declareObject(
   {

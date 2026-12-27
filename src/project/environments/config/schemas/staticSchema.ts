@@ -1,9 +1,7 @@
+import { declareList, declareObject } from "@auaust/nexus/options";
+
 import { declareNamespaceKind } from "#batiment/scopes";
-import {
-  declareList,
-  declareObject,
-  directorySchema,
-} from "#foundation/options";
+import { directorySchema } from "#foundation/options";
 import { defaultStaticDirectories } from "#project/environments/constants";
 import type { ResolvedTraits } from "#project/presets";
 

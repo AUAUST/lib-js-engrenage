@@ -1,8 +1,7 @@
 import { picklist, string } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
-import { declare } from "#foundation/options";
 import type { LayoutContext } from "#batiment/scopes/types";
 
 const domainsLayout = "domains";

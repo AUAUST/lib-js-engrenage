@@ -1,4 +1,5 @@
-import type { InputOf } from "#foundation/options";
+import type { InputOf } from "@auaust/nexus/options";
+
 import type { structureRulesSchema } from "#tools/eslint/config/schemas/structureRulesSchema.ts";
 
 /**

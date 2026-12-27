@@ -1,6 +1,7 @@
+import { declareObject } from "@auaust/nexus/options";
+
 import { omitRolesSchema, rolesSchema } from "#batiment/roles";
 import { declareLayout } from "#batiment/scopes";
-import { declareObject } from "#foundation/options";
 import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultScriptsDirectories,

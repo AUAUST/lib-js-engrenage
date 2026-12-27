@@ -1,6 +1,6 @@
 import { pipe, record, regex, string } from "valibot";
 
-import { declare } from "#foundation/options";
+import { declare } from "@auaust/nexus/options";
 
 const segment = String.raw`(?:[^/.][^/]*|\.[^/.][^/]*|\.\.[^/]+)`;
 

@@ -1,8 +1,9 @@
 import { string } from "valibot";
 
+import { declare, declareObject } from "@auaust/nexus/options";
+
 import { debtSchema } from "#batiment/members";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
-import { declare, declareObject } from "#foundation/options";
 
 export const workspaceMetadataSchema = declareObject({
   $schema: schemaReferenceSchema,

@@ -1,15 +1,15 @@
 import { posix } from "node:path";
 
+import { resolveListOption } from "@auaust/nexus/options";
 import { iterable } from "@auaust/toolkit";
 import { isNonEmptyArray, toArray } from "@auaust/toolkit/array";
 
 import { filesIn, withExtensions } from "#foundation/filesystem";
-import { resolveListOption } from "#foundation/options";
 import { readEnvironmentLanguages } from "#project/environments";
 import { toTsconfigGlobs, type TsconfigTarget } from "#project/tsconfig";
+import { createTsconfigListWarnings } from "#tools/typescript/operations/createTsconfigListWarnings.ts";
 import { isBelow } from "#tools/typescript/utils/isBelow.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { EnvironmentInstance } from "#batiment/environments";
 import type { LanguageEntry } from "#batiment/languages";
 import type { JsonEdit } from "#foundation/json";
@@ -149,8 +149,7 @@ export async function produceTsconfigExclude(
   const exclude = resolveListOption(
     option,
     await createDefaultExclude(config, target),
-    `${toTsconfigOptionPath(key)}.exclude`,
-    config.context.reporter,
+    await createTsconfigListWarnings(config, key, "exclude"),
   );
 
   const isDefault = option == null || option === true;

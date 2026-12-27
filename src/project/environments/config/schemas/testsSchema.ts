@@ -1,13 +1,9 @@
 import { boolean } from "valibot";
 
+import { declare, declareList, declareObject } from "@auaust/nexus/options";
+
 import { omitRolesSchema, rolesSchema } from "#batiment/roles";
-import {
-  declare,
-  declareList,
-  declareObject,
-  directorySchema,
-  globSchema,
-} from "#foundation/options";
+import { directorySchema, globSchema } from "#foundation/options";
 import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import {
   defaultTestsCoverageDirectory,

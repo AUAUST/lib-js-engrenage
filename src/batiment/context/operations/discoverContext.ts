@@ -1,3 +1,4 @@
+import { renderOptionPath } from "@auaust/nexus/options";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { defined, freeze, record } from "@auaust/toolkit/object";
 
@@ -16,7 +17,6 @@ import {
   type NamespaceKind,
 } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
-import { renderOptionPath } from "#foundation/options";
 import type { ContextPort } from "#batiment/context/ports";
 import type {
   ContextDiscovery,

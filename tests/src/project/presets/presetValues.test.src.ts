@@ -88,15 +88,13 @@ describe("preset values", () => {
     });
 
     expect(await preset.origin("src.options", ["src", "generated"])).toEqual({
-      layer: "default",
-      name: 'preset "fixture"',
+      kind: "default",
+      source: 'preset "fixture"',
     });
 
     expect(
       await configured.origin("src.options", ["src", "generated"]),
-    ).toEqual({
-      layer: "input",
-    });
+    ).toEqual({ kind: "statement", source: configured.context.root });
   });
 
   test("register their environments beside the config's, which tunes them by field", async () => {

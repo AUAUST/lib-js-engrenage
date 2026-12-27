@@ -1,4 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options";
+import type { OutputOf } from "@auaust/nexus/options";
+
+import { declareSection } from "#foundation/options";
 import { dataSchema } from "#project/environments/config/schemas/dataSchema.ts";
 import type { ConfigResolver } from "#project/config";
 
@@ -9,6 +11,6 @@ export const dataOptionsSection = declareSection({
     config: ConfigResolver,
     reading,
   ): OutputOf<typeof dataSchema> {
-    return reading.resolve({ reporter: config.context.reporter });
+    return reading.resolve(undefined);
   },
 });

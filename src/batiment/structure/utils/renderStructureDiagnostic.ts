@@ -1,13 +1,14 @@
-import { renderOptionPath, type ValueOrigin } from "#foundation/options";
+import { renderOptionPath, type OptionOrigin } from "@auaust/nexus/options";
+
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 
-function renderOrigin(origin: ValueOrigin): string {
-  switch (origin.layer) {
-    case "input": {
+function renderOrigin(origin: OptionOrigin): string {
+  switch (origin.kind) {
+    case "statement": {
       return "input";
     }
     case "default": {
-      return origin.name;
+      return origin.source;
     }
     case "declaration": {
       return "declaration";

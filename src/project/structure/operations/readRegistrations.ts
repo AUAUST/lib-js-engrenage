@@ -21,7 +21,7 @@ async function readDirsSource(
 
   const origin = await config.origin("environments", path);
 
-  if (origin.layer !== "declaration" || !builtIn) {
+  if (origin.kind !== "declaration" || !builtIn) {
     return freeze({
       key: "environments",
       path,

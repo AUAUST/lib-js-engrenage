@@ -1,11 +1,8 @@
 import { string } from "valibot";
 
-import {
-  declare,
-  declareObject,
-  declareRecord,
-  globsSchema,
-} from "#foundation/options";
+import { declare, declareObject, declareRecord } from "@auaust/nexus/options";
+
+import { globsSchema } from "#foundation/options";
 
 export const generatorsSchema = declareRecord(
   string(),

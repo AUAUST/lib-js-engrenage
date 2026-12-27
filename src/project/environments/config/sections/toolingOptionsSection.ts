@@ -1,4 +1,6 @@
-import { declareSection, type OutputOf } from "#foundation/options";
+import type { OutputOf } from "@auaust/nexus/options";
+
+import { declareSection } from "#foundation/options";
 import { toolingSchema } from "#project/environments/config/schemas/toolingSchema.ts";
 import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import type { ConfigResolver } from "#project/config";

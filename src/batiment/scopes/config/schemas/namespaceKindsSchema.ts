@@ -1,9 +1,13 @@
 import { string } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import {
+  declare,
+  declareObject,
+  declareRecord,
+  unset,
+} from "@auaust/nexus/options";
 
 import { namespaceKindFields } from "#batiment/scopes/constants";
-import { declare, declareObject, declareRecord } from "#foundation/options";
 
 const keepContributed = unset("the contributed kind's");
 

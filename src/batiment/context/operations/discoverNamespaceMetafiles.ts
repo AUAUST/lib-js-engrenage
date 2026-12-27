@@ -14,7 +14,9 @@ async function readNamespace(
   file: File,
   contract: StructureContract["namespace"],
 ): Promise<DiscoveredNamespace | StructureDiagnostic> {
-  const read = await readMetafile(filesystem, file, contract.resolveMetadata);
+  const read = await readMetafile(filesystem, file, (content) => {
+    return contract.resolveMetadata(content, { path: [file] });
+  });
 
   if ("diagnostic" in read) {
     return read.diagnostic;

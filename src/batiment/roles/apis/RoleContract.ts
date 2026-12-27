@@ -1,5 +1,7 @@
 import type { GenericSchema } from "valibot";
 
+import type { OutputOf } from "@auaust/nexus/options";
+
 import type { FieldOwner } from "#batiment/languages";
 import type { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import type {
@@ -7,7 +9,7 @@ import type {
   ResolvedRoleFields,
   Role,
 } from "#batiment/roles/types";
-import type { OutputOf } from "#foundation/options";
+import type { OptionPlacement } from "#foundation/options";
 
 /**
  * The role contract of a project: batiment's own options and the fields its
@@ -19,14 +21,14 @@ export interface RoleContract {
    */
   readonly schema: GenericSchema<Role>;
   /**
-   * Validates `role`, which errors name `path`, and resolves its own options
+   * Validates `role`, which errors name `placement`, and resolves its own options
    * apart from the contributed fields, which `complete` finishes.
    *
    * @throws {Error} When `role` breaks the contract.
    */
   resolve(
     role: Role,
-    path: string,
+    placement: OptionPlacement,
   ): {
     readonly declared: OutputOf<typeof roleSchema>;
     readonly fields: Readonly<Record<string, unknown>>;

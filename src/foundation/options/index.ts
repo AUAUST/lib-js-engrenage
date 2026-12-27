@@ -1,11 +1,6 @@
 // @barrel config/declarers
-export { declare } from "#foundation/options/config/declarers/declare.ts";
-export { declareList } from "#foundation/options/config/declarers/declareList.ts";
 export { declareLocation } from "#foundation/options/config/declarers/declareLocation.ts";
 export { declareManagedList } from "#foundation/options/config/declarers/declareManagedList.ts";
-export { declareObject } from "#foundation/options/config/declarers/declareObject.ts";
-export { declareRecord } from "#foundation/options/config/declarers/declareRecord.ts";
-export { declareReference } from "#foundation/options/config/declarers/declareReference.ts";
 export { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
 // @end
 
@@ -18,25 +13,13 @@ export { managedListOptionSchema } from "#foundation/options/config/schemas/mana
 // @end
 
 // @barrel utils
-export { createInputReader } from "#foundation/options/utils/createInputReader.ts";
-export { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
-export { createReading } from "#foundation/options/utils/createReading.ts";
+export { assertUnderInput } from "#foundation/options/utils/assertUnderInput.ts";
 export { createResolver } from "#foundation/options/utils/createResolver.ts";
-export { describeDefault } from "#foundation/options/utils/describeDefault.ts";
-export { getMemberMerge } from "#foundation/options/utils/getMemberMerge.ts";
+export { createSourceReader } from "#foundation/options/utils/createSourceReader.ts";
 export { getOptionKey } from "#foundation/options/utils/getOptionKey.ts";
 export { isListAdjustment } from "#foundation/options/utils/isListAdjustment.ts";
-export { listDefaults } from "#foundation/options/utils/listDefaults.ts";
 export { listExcludedItems } from "#foundation/options/utils/listExcludedItems.ts";
-export { markLayered } from "#foundation/options/utils/markLayered.ts";
-export { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
-export { mergeListLayers } from "#foundation/options/utils/mergeListLayers.ts";
-export { renderOptionPath } from "#foundation/options/utils/renderOptionPath.ts";
-export { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
-export { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
-export { takeObjects } from "#foundation/options/utils/takeObjects.ts";
 export { toListItems } from "#foundation/options/utils/toListItems.ts";
-export { traceOrigin } from "#foundation/options/utils/traceOrigin.ts";
 export { validate } from "#foundation/options/utils/validate.ts";
 // @end
 

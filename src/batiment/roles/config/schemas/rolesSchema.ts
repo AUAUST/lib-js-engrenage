@@ -1,7 +1,8 @@
 import { array, pipe, readonly, type GenericSchema } from "valibot";
 
+import { declare } from "@auaust/nexus/options";
+
 import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
-import { declare } from "#foundation/options";
 import type { RoleContract } from "#batiment/roles/apis";
 import type { Role } from "#batiment/roles/types";
 

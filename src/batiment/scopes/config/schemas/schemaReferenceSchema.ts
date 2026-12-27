@@ -1,17 +1,21 @@
 import { optional, string } from "valibot";
 
+import {
+  renderOptionPath,
+  type Declaration,
+  type Resolution,
+} from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
-import { validate, type Declaration } from "#foundation/options";
+import { validate } from "#foundation/options";
 
 const schemaReference = optional(string());
 
 function resolveSchemaReference(
   input: unknown,
-  _context: unknown,
-  path: string,
+  { path }: Resolution<unknown>,
 ): string | undefined {
-  return validate(schemaReference, input, path);
+  return validate(schemaReference, input, renderOptionPath(path));
 }
 
 export const schemaReferenceSchema: Declaration<

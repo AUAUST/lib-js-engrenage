@@ -1,6 +1,6 @@
 import { boolean, string } from "valibot";
 
-import { declare, declareObject, declareRecord } from "#foundation/options";
+import { declare, declareObject, declareRecord } from "@auaust/nexus/options";
 
 export const aliasesSchema = declareObject(
   {

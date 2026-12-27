@@ -1,8 +1,8 @@
 import { freeze } from "@auaust/toolkit/object";
+import type { Declaration, ReadingOf } from "@auaust/nexus/options";
 
 import type { Resolver } from "#foundation/options/apis";
-import type { Declaration, Section } from "#foundation/options/ports";
-import type { ReadingOf } from "#foundation/options/types";
+import type { Section } from "#foundation/options/ports";
 
 /**
  * Declares a section computed from the input `declaration` validates.

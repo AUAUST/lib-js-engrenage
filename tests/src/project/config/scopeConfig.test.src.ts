@@ -111,7 +111,10 @@ describe("workspace child resolvers", () => {
 
     await expect(
       child.origin("traits.adjustments", ["traits", "enable"]),
-    ).resolves.toEqual({ layer: "input" });
+    ).resolves.toEqual({
+      kind: "statement",
+      source: "theme/.workspace.json",
+    });
   });
 
   test("names the layer an invalid input value comes from", async () => {
@@ -128,7 +131,7 @@ describe("workspace child resolvers", () => {
     });
 
     await expect(config.context.scope("theme")).rejects.toThrow(
-      'set by workspaces.globs "theme"',
+      'workspaces.globs "theme": traits.enable.0 is invalid',
     );
   });
 
@@ -184,7 +187,7 @@ describe("workspace child resolvers", () => {
         "typescript",
         "verbatimModuleSyntax",
       ]),
-    ).resolves.toEqual({ layer: "default", name: "root config" });
+    ).resolves.toEqual({ kind: "default", source: "root config" });
 
     await expect(child.resolve("traits")).resolves.toEqual({
       published: false,

@@ -4,6 +4,7 @@ import type { Finding, Registry } from "@auaust/nexus/extensions";
 import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
 import type { Filesystem } from "#foundation/filesystem";
+import type { FindingReporter } from "#foundation/options";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";
@@ -30,6 +31,10 @@ export interface ConfigContext {
    * later selection may add one.
    */
   findings(): readonly Finding[];
+  /**
+   * Receives each finding on an option that fails no resolution.
+   */
+  readonly report: FindingReporter;
   path(...paths: string[]): string;
   /**
    * A fresh load of the project's root config, reporting through `reporter`.

@@ -1,8 +1,7 @@
 import { string } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
-import { declare } from "#foundation/options";
 import { directoryPlaceholder } from "#project/workspaces/constants";
 
 export const nameSchema = declare(string(), {

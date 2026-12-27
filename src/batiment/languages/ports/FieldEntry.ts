@@ -1,8 +1,8 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
+import type { Declaration } from "@auaust/nexus/options";
 
 import type { FieldCompleter } from "#batiment/languages/ports/FieldCompleter.ts";
 import type { FieldPrinter } from "#batiment/languages/ports/FieldPrinter.ts";
-import type { Declaration, WarningContext } from "#foundation/options";
 
 /**
  * A field added to the contract of a kind of structure member, contributed to the
@@ -19,11 +19,10 @@ export interface FieldEntry extends EntryShape {
    */
   readonly member: "role" | "domain" | "namespace";
   /**
-   * Loads the field's declaration: its schema, description and default, resolved
-   * with the reporter its warnings go to. Config layers replace the field whole,
-   * whatever merge it declares.
+   * Loads the field's declaration: its schema, description and default. Config
+   * sources replace the field whole, whatever merge it declares.
    */
-  load(): Promise<Declaration<unknown, unknown, WarningContext>>;
+  load(): Promise<Declaration<unknown, unknown, unknown>>;
   /**
    * Loads the function completing or refusing the field's value on each role;
    * unset, the declaration's value stands. Only a role field takes it.

@@ -1,6 +1,7 @@
 import { entries, keys } from "@auaust/toolkit/object";
+import type { OutputOf } from "@auaust/nexus/options";
 
-import { declareSection, type OutputOf } from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import {
   checkScopeInputs,
   listInputScopes,
@@ -24,6 +25,6 @@ export const workspacesOptionsSection = declareSection({
       checkScopeInputs(scopes, entry, `workspaces.globs "${glob}"`, fields);
     }
 
-    return reading.resolve({ reporter: config.context.reporter });
+    return reading.resolve(undefined);
   },
 });

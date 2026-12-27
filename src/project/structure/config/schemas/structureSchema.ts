@@ -1,6 +1,7 @@
+import { declareObject } from "@auaust/nexus/options";
+
 import { effectsSchema } from "#batiment/effects";
 import { internalsSchema, moduleRanksSchema } from "#batiment/typescript";
-import { declareObject } from "#foundation/options";
 
 export const structureSchema = declareObject(
   {

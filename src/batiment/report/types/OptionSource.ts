@@ -1,6 +1,4 @@
-import type { OptionPath } from "@auaust/nexus/options";
-
-import type { ValueOrigin } from "#foundation/options";
+import type { OptionOrigin, OptionPath } from "@auaust/nexus/options";
 
 /**
  * The config option a structure value comes from: the environment's options `key`,
@@ -11,5 +9,5 @@ import type { ValueOrigin } from "#foundation/options";
 export interface OptionSource {
   readonly key: string;
   readonly path: OptionPath;
-  readonly origin?: ValueOrigin;
+  readonly origin?: OptionOrigin;
 }

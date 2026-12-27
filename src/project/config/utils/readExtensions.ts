@@ -30,8 +30,7 @@ export function readExtensions(
         raw.extensions,
         `extensions config in ${source}`,
       ),
-      undefined,
-      "extensions",
+      { context: undefined, path: ["extensions"] },
     ),
     {
       source,

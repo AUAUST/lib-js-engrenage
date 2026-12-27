@@ -377,6 +377,8 @@ taps:
   - {id: FR-8331d6, at: 2026-12-27T03:14:40Z, note: agent hooks load source mid-edit}
   - {id: FR-e77544, at: 2026-12-27T04:16:02Z, note: removed module still named by a barrel}
   - {id: FR-610558, at: 2026-12-27T04:23:26Z, note: unquoted glob in zsh}
+  - {id: FR-98ed18, at: 2026-12-27T04:36:43Z, note: unquoted glob in zsh command}
+  - {id: FR-7db798, at: 2026-12-27T04:50:46Z, note: Barrel naming deleted modules breaks engrenage}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2893,3 +2895,13 @@ entries:
     tried: stating a settled contract under Decisions of a nexus issue inside an engrenage plan
     stopped: issue check allows Context and Done when only; moved the decisions to the parent issue
     created: 2026-12-27T04:23:21Z
+  - id: FR-eccd1b
+    subject: engrenage typecheck hides errors when the engine fails to load
+    tried: Ran engrenage typecheck after changing a signature engrenage itself uses
+    stopped: It crashed at runtime on one bad call at a time; fixed each before any type error showed
+    created: 2026-12-27T04:50:41Z
+  - id: FR-c22b72
+    subject: build fails intermittently naming valibot through linked nexus
+    tried: pnpm build three times around small edits, @auaust/nexus linked to its checkout
+    stopped: One of three runs failed with 43 TS2883 errors naming nexus/node_modules valibot; rerun passed, cause unknown
+    created: 2026-12-27T05:01:10Z

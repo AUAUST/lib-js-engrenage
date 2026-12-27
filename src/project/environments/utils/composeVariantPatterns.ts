@@ -1,7 +1,7 @@
 import { freeze, record } from "@auaust/toolkit/object";
+import type { OutputOf } from "@auaust/nexus/options";
 
 import type { TestVariant } from "#batiment/scopes";
-import type { OutputOf } from "#foundation/options";
 import type { testsSchema } from "#project/environments/config/schemas/testsSchema.ts";
 import type { Glob, Globs } from "#types";
 

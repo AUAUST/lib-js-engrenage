@@ -1,7 +1,7 @@
+import { renderOptionPath } from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
 import { findMetafileField } from "#batiment/scopes/utils/findMetafileField.ts";
-import { renderOptionPath } from "#foundation/options";
 import type { OptionSource, StructureDiagnostic } from "#batiment/report";
 import type { NamespaceKind } from "#batiment/scopes/ports";
 import type { Directory, File } from "#types";
@@ -68,7 +68,7 @@ export function resolveNamespaceKind({
   }
 
   if (
-    declared.config.origin?.layer === "input" &&
+    declared.config.origin?.kind === "statement" &&
     declared.kind.name !== named.value
   ) {
     report(diagnostics, {

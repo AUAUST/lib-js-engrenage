@@ -1,10 +1,10 @@
 import { Minimatch } from "minimatch";
 
+import { renderOptionPath } from "@auaust/nexus/options";
 import { freeze, getOwn, record } from "@auaust/toolkit/object";
 
 import { findDirectories, type ReadableFilesystem } from "#batiment/files";
 import { createScopeFinder } from "#batiment/scopes";
-import { renderOptionPath } from "#foundation/options";
 import type {
   DiscoveredEnvironment,
   EnvironmentPlacements,
@@ -106,7 +106,7 @@ function placeMetafiles({
       placed?.pattern ?? dir,
     );
 
-    if (option !== undefined && origin?.layer === "input") {
+    if (option !== undefined && origin?.kind === "statement") {
       const config = freeze({ ...option, origin });
 
       diagnostics.push(

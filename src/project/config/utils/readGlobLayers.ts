@@ -1,8 +1,8 @@
 import { isPlainObject } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
+import type { OptionSource } from "@auaust/nexus/options";
 
-import type { InputLayer } from "#foundation/options";
 import type { InputScope, RawConfig } from "#project/config/types";
 import type { Glob } from "#types";
 
@@ -37,25 +37,36 @@ export function readGlobLayers({
 }: {
   raw: RawConfig;
   glob: Glob;
-  defaults: readonly InputLayer[];
+  defaults: readonly OptionSource[];
   scopes: ReadonlyMap<string, InputScope>;
 }): {
-  readonly configured: InputLayer;
-  readonly inherited: readonly InputLayer[];
+  readonly configured: OptionSource;
+  readonly inherited: readonly OptionSource[];
 } {
   const label = `workspaces.globs "${glob}"`;
 
   const configured = readGlobEntry(raw.workspaces, glob);
 
-  const inherited = map(defaults, (layer) => {
+  const inherited = map(defaults, (layer): OptionSource => {
     return {
       name: `${layer.name} for ${label}`,
-      values: pickInputs(scopes, readGlobEntry(layer.values.workspaces, glob)),
+      kind: "default",
+      value: pickInputs(
+        scopes,
+        readGlobEntry(
+          isPlainObject(layer.value) ? layer.value.workspaces : undefined,
+          glob,
+        ),
+      ),
     };
   });
 
   return {
-    configured: { name: label, values: pickInputs(scopes, configured) },
+    configured: {
+      name: label,
+      kind: "default",
+      value: pickInputs(scopes, configured),
+    },
     inherited,
   };
 }

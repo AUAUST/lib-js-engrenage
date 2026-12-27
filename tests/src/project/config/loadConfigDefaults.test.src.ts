@@ -66,7 +66,24 @@ describe("loadConfig", () => {
     await config.resolve("tooling.options");
 
     expect(reporter.warnings).toContain(
-      "tooling.dirs lists config more than once",
+      `${config.context.configFile}: tooling.dirs lists config more than once`,
+    );
+  });
+
+  test("reports a list excluding an item its defaults lack", async () => {
+    const reporter = createTestReporter();
+
+    const { root } = createTemporaryProject({
+      "package.json": "{}",
+      "engrenage.config.ts": 'export default { tooling: { dirs: { exclude: "absent" } } };',
+    });
+
+    const config = await loadConfig(root, { reporter });
+
+    await config.resolve("tooling.options");
+
+    expect(reporter.warnings).toContain(
+      `${config.context.configFile}: tooling.dirs excludes absent, absent from its defaults`,
     );
   });
 });

@@ -1,5 +1,6 @@
 import { Minimatch } from "minimatch";
 
+import { renderOptionPath } from "@auaust/nexus/options";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
 
@@ -14,7 +15,6 @@ import {
 } from "#batiment/environments";
 import { createScopeFinder, type DiscoveredWorkspace } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
-import { renderOptionPath } from "#foundation/options";
 import type {
   DiscoveredScope,
   EnvironmentDiscovery,

@@ -19,7 +19,9 @@ describe("validateConfig", () => {
       join(root, "engrenage.config.ts"),
     );
 
-    await expect(validateConfig(config)).rejects.toThrow("Invalid src config");
+    await expect(validateConfig(config)).rejects.toThrow(
+      "engrenage.config.ts: src.generatd is invalid",
+    );
 
     await expect(validateConfig(config)).rejects.toThrow(
       'Unknown key "generatd"',
@@ -49,7 +51,9 @@ describe("validateConfig", () => {
 
     const config = await loadConfig(project.root);
 
-    await expect(validateConfig(config)).rejects.toThrow("Invalid git config");
+    await expect(validateConfig(config)).rejects.toThrow(
+      "engrenage.config.ts: git.unknown is invalid",
+    );
 
     await expect(validateConfig(config)).rejects.toThrow(
       'Unknown key "unknown"',
@@ -79,10 +83,12 @@ describe("validateConfig", () => {
 
     const config = await loadConfig(project.root);
 
-    await expect(validateConfig(config)).rejects.toThrow("Invalid src config");
+    await expect(validateConfig(config)).rejects.toThrow(
+      "engrenage.config.ts: src.generatd is invalid",
+    );
 
     await expect(validateConfig(config)).rejects.toThrow(
-      "Invalid agents config",
+      "engrenage.config.ts: agents.unknown is invalid",
     );
 
     await expect(validateConfig(config)).rejects.toThrow(

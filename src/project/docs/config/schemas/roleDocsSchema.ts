@@ -1,6 +1,7 @@
 import { string } from "valibot";
 
-import { declare } from "#foundation/options";
+import { declare } from "@auaust/nexus/options";
+
 import { standardDocTier } from "#project/docs/constants";
 
 export const roleDocsSchema = declare(string(), {

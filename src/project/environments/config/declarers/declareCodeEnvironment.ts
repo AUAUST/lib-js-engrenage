@@ -1,6 +1,8 @@
+import { declareList } from "@auaust/nexus/options";
+
 import { declareLanguages } from "#batiment/environments";
 import { declareStructureOptions } from "#batiment/scopes";
-import { declareList, directorySchema, globSchema } from "#foundation/options";
+import { directorySchema, globSchema } from "#foundation/options";
 import type { Directories } from "#types";
 
 export function declareCodeEnvironment(

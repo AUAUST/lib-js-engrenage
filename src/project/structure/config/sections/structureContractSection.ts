@@ -7,8 +7,9 @@ import type { ConfigResolver } from "#project/config";
 
 export const structureContractSection = declareSection({
   resolve(_input, config: ConfigResolver): Promise<StructureContract> {
-    return loadStructureContract(config.context.languages.fields, {
-      reporter: config.context.reporter,
-    });
+    return loadStructureContract(
+      config.context.languages.fields,
+      config.context.report,
+    );
   },
 });

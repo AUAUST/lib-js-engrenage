@@ -1,12 +1,9 @@
 import { string } from "valibot";
 
+import { declare, declareList, declareObject } from "@auaust/nexus/options";
+
 import { debtSchema } from "#batiment/members";
-import {
-  declare,
-  declareList,
-  declareObject,
-  globSchema,
-} from "#foundation/options";
+import { globSchema } from "#foundation/options";
 import { directoryPlaceholder } from "#project/workspaces/constants";
 
 // @debt a glob entry's config keys are typed `unknown` and validated only when a workspace of its glob resolves them, not against their own declarations at the root

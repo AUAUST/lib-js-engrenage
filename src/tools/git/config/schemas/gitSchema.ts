@@ -1,11 +1,11 @@
 import { boolean } from "valibot";
 
+import { declare, declareObject } from "@auaust/nexus/options";
+
 import { gitignoreFile } from "#constants";
 import {
-  declare,
   declareLocation,
   declareManagedList,
-  declareObject,
   globSchema,
 } from "#foundation/options";
 

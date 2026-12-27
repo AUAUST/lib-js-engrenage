@@ -1,14 +1,14 @@
 import { boolean, record, string, unknown } from "valibot";
 
-import { unset, type Description } from "@auaust/nexus/options";
-
 import {
   declare,
   declareList,
-  declareManagedList,
   declareObject,
-  fileSchema,
-} from "#foundation/options";
+  unset,
+  type Description,
+} from "@auaust/nexus/options";
+
+import { declareManagedList, fileSchema } from "#foundation/options";
 
 export function declareEnvironmentTsconfig<Context = unknown>(options: {
   description: Description;

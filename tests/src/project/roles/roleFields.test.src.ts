@@ -1,9 +1,10 @@
 import { picklist, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
+import { declare, declareList } from "@auaust/nexus/options";
+
 import { noEffects } from "#batiment/effects/constants";
 import { resolveRoles } from "#batiment/roles";
-import { declare, declareList } from "#foundation/options";
 import { createProjectConfig, type Extension } from "#project/config";
 import { createRolePreset } from "#project/roles";
 import { describeProjectDirectories } from "#project/structure/operations/describeProjectDirectories.ts";
@@ -132,7 +133,7 @@ describe("contributed role fields", () => {
     );
 
     await expect(config.resolve("environmentRoles")).rejects.toThrow(
-      /src\.roles[\s\S]*robots[\s\S]*0\.roles\.0\.audience/v,
+      /src\.roles\.0\.roles\.0\.audience.*robots/v,
     );
   });
 

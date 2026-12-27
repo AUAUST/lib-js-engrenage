@@ -1,6 +1,5 @@
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
-import { declare } from "#foundation/options";
 import { presetNameSchema } from "#project/presets/config/schemas/presetNameSchema.ts";
 
 export const presetSchema = declare(presetNameSchema, {

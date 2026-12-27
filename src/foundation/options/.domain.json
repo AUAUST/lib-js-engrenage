@@ -1,4 +1,4 @@
 {
-  "purpose": "Declare and validate configuration options.",
+  "purpose": "Resolve config sections reading one input and each other, and declare managed lists and options naming paths or globs.",
   "internals": true
 }

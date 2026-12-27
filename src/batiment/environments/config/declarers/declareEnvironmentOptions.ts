@@ -1,10 +1,10 @@
 import { array, string } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import { declare, unset } from "@auaust/nexus/options";
 
 import { declareLanguages } from "#batiment/environments/config/declarers/declareLanguages.ts";
 import { debtSchema } from "#batiment/members";
-import { declare, directorySchema, globSchema } from "#foundation/options";
+import { directorySchema, globSchema } from "#foundation/options";
 
 export function declareEnvironmentOptions() {
   return {

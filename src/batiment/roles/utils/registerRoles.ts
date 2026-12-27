@@ -73,7 +73,10 @@ export function registerRoles({
       return role;
     }
 
-    const { declared, fields } = contract.resolve(role, `${path}[${position}]`);
+    const {
+      declared,
+      fields,
+    } = contract.resolve(role, { path: [`${path}[${position}]`] });
 
     const registered = owner === undefined ? name : `${owner}/${name}`;
 

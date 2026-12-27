@@ -1,5 +1,6 @@
 import type { GenericSchema } from "valibot";
 
+import { declareObject, renderOptionPath } from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -10,28 +11,28 @@ import {
 import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries.ts";
 import { roleSchema } from "#batiment/roles/config/schemas/roleSchema.ts";
 import {
-  declareObject,
   validate,
-  type WarningContext,
+  type FindingReporter,
+  type OptionPlacement,
 } from "#foundation/options";
 import type { RoleContract } from "#batiment/roles/apis";
 import type { ResolvedRoleFields, Role } from "#batiment/roles/types";
 
 /**
  * Loads the role contract: batiment's own options and the role fields among
- * `contributions`, which resolve with `context`.
+ * `contributions`, whose findings `report` receives.
  *
  * @throws {Error} When a field takes the name of an option batiment declares.
  */
 export async function loadRoleContract(
   contributions: LanguageRegistry["fields"],
-  context: WarningContext,
+  report: FindingReporter,
 ): Promise<RoleContract> {
   const fields = await loadMemberFields({
     member: "role",
     contributions,
     declared: roleSchema.entries,
-    context,
+    report,
   });
 
   // @debt contributed fields are typed by their owners' `Batiment.RoleFields` augmentations, which no check ties to the declarations they load
@@ -40,14 +41,14 @@ export async function loadRoleContract(
     ...fields.declarations,
   }).schema as GenericSchema<Role>;
 
-  function resolve(role: Role, path: string) {
-    const valid = validate(schema, role, path);
+  function resolve(role: Role, placement: OptionPlacement) {
+    const valid = validate(schema, role, renderOptionPath(placement.path));
 
     return {
-      declared: roleSchema.resolve(valid, undefined, path),
+      declared: roleSchema.resolve(valid, { ...placement, context: undefined }),
       fields: {
-        ...fields.resolveSet(valid, path),
-        ...fields.resolveUnset(valid, path),
+        ...fields.resolveSet(valid, placement),
+        ...fields.resolveUnset(valid, placement),
       },
     };
   }

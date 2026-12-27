@@ -1,6 +1,4 @@
-import type { OptionPath } from "@auaust/nexus/options";
-
-import type { ValueOrigin } from "#foundation/options/types";
+import type { OptionOrigin, OptionPath } from "@auaust/nexus/options";
 
 /**
  * Resolves config sections by key over one input object, each section reading
@@ -41,5 +39,5 @@ export interface Resolver<
    * @throws When `key` is unknown, its input is invalid, or `path` is not
    * under its input name.
    */
-  origin(key: string, path: OptionPath, item?: string): Promise<ValueOrigin>;
+  origin(key: string, path: OptionPath, item?: string): Promise<OptionOrigin>;
 }

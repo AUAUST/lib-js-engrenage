@@ -1,13 +1,9 @@
 import { boolean, record, string, unknown } from "valibot";
 
+import { declare, declareList, declareObject } from "@auaust/nexus/options";
+
 import { tsconfigFile } from "#constants";
-import {
-  declare,
-  declareList,
-  declareLocation,
-  declareManagedList,
-  declareObject,
-} from "#foundation/options";
+import { declareLocation, declareManagedList } from "#foundation/options";
 
 export const typescriptSchema = declareObject(
   {

@@ -81,7 +81,7 @@ function parseFileMetadata(
     return createNamespaceMetadata(
       directory,
       path,
-      structureContract.namespace.resolveMetadata(content, file),
+      structureContract.namespace.resolveMetadata(content, { path: [file] }),
       file,
     );
   }
@@ -89,7 +89,7 @@ function parseFileMetadata(
   const {
     declared,
     contributed,
-  } = structureContract.domain.resolveMetadata(content, file);
+  } = structureContract.domain.resolveMetadata(content, { path: [file] });
 
   const { purpose, debt, collects, publicRoles, public: isPublic } = declared;
 

@@ -243,7 +243,7 @@ describe("runtime tsconfig fields", () => {
       reporter.messages.filter(({ text }) => {
         return (
           text ===
-          "environments.src.tsconfig.lib excludes Absent, absent from its defaults"
+          `${config.context.root}: environments.src.tsconfig.lib excludes Absent, absent from its defaults`
         );
       }),
     ).toHaveLength(1);

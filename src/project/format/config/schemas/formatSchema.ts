@@ -1,8 +1,7 @@
 import { boolean, integer, minValue, number, picklist, pipe } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
+import { declare, declareObject, unset } from "@auaust/nexus/options";
 
-import { declare, declareObject } from "#foundation/options";
 import { formatterNameSchema } from "#project/format/config/schemas/formatterNameSchema.ts";
 import { complexityLimits, conventions } from "#project/format/constants";
 

@@ -1,14 +1,14 @@
 import type { GenericSchema } from "valibot";
 
 import {
+  declare,
   unset,
+  type Declaration,
   type Description,
   type ManagedListOption,
 } from "@auaust/nexus/options";
 
-import { declare } from "#foundation/options/config/declarers/declare.ts";
 import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
-import type { Declaration } from "#foundation/options/ports";
 
 /**
  * Declares a list option that its consumer resolves against its own defaults:

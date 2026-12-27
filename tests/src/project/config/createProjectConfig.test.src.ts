@@ -1,6 +1,7 @@
 import { boolean } from "valibot";
 import { describe, expect, test } from "vitest";
 
+import { declare } from "@auaust/nexus/options";
 import { map, toSorted } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 import type {
@@ -9,7 +10,7 @@ import type {
   Registry,
 } from "@auaust/nexus/extensions";
 
-import { declare, declareSection, type Resolver } from "#foundation/options";
+import { declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -29,8 +30,8 @@ const gatedSchema = declare(boolean(), {
 
 const gatedSection = declareSection({
   declaration: gatedSchema,
-  resolve(input): boolean {
-    return gatedSchema.resolve(input, undefined, "gated");
+  resolve(_input, _config, reading): boolean {
+    return reading.resolve(undefined);
   },
 });
 

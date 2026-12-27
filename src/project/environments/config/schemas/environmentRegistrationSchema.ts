@@ -1,7 +1,7 @@
+import { declare, declareObject, type Resolution } from "@auaust/nexus/options";
 import { freeze, keys, omit } from "@auaust/toolkit/object";
 
 import { declareEnvironmentOptions } from "#batiment/environments";
-import { declare, declareObject } from "#foundation/options";
 import { environmentTsconfigSchema } from "#project/environments/config/schemas/environmentTsconfigSchema.ts";
 import { executionSchema } from "#project/environments/config/schemas/executionSchema.ts";
 import { environmentExecutionFields } from "#project/environments/constants";
@@ -32,14 +32,16 @@ export const environmentRegistrationSchema = freeze({
   ...declaredRegistration,
   resolve(
     input: unknown,
-    context: Parameters<typeof declaredRegistration.resolve>[1] & NodeContext,
-    path: string,
+    resolution: Resolution<
+      Parameters<typeof declaredRegistration.resolve>[1]["context"] &
+        NodeContext
+    >,
   ) {
     return freeze({
-      ...declaredRegistration.resolve(input, context, path),
-      contributed: context.structureContract.namespace.resolveFields(
+      ...declaredRegistration.resolve(input, resolution),
+      contributed: resolution.context.structureContract.namespace.resolveFields(
         omit(input ?? {}, ...keys(declaredRegistration.entries)),
-        path,
+        resolution,
       ),
     });
   },

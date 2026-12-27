@@ -1,6 +1,5 @@
 import type { RoleContract } from "#batiment/roles";
 import type { NodeContext } from "#batiment/scopes";
-import type { WarningContext } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 
 /**
@@ -9,12 +8,9 @@ import type { ConfigResolver } from "#project/config";
  */
 export async function readStructureContext(
   config: ConfigResolver,
-): Promise<
-  NodeContext & WarningContext & { readonly roleContract: RoleContract }
-> {
+): Promise<NodeContext & { readonly roleContract: RoleContract }> {
   return {
     roleContract: await config.resolve("roles.contract"),
     structureContract: await config.resolve("structure.contract"),
-    reporter: config.context.reporter,
   };
 }

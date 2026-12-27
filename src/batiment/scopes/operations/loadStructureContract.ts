@@ -1,5 +1,10 @@
 import type { GenericSchema, InferOutput } from "valibot";
 
+import {
+  declareObject,
+  renderOptionPath,
+  type Declaration,
+} from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
 import {
@@ -9,10 +14,9 @@ import {
 } from "#batiment/languages";
 import { declareStructureNodes } from "#batiment/scopes/config/declarers/declareStructureNodes.ts";
 import {
-  declareObject,
   validate,
-  type DeclarationEntries,
-  type WarningContext,
+  type FindingReporter,
+  type OptionPlacement,
 } from "#foundation/options";
 import type { MemberContract } from "#batiment/scopes/apis";
 import type {
@@ -26,19 +30,19 @@ async function loadMemberContract<Metadata extends object, Fields>({
   contributions,
   options,
   metadata,
-  context,
+  report,
 }: {
   member: FieldEntry["member"];
   contributions: LanguageRegistry["fields"];
-  options: DeclarationEntries;
-  metadata: DeclarationEntries;
-  context: WarningContext;
+  options: Readonly<Record<string, Declaration<unknown, unknown, never>>>;
+  metadata: Readonly<Record<string, Declaration<unknown, unknown, never>>>;
+  report: FindingReporter;
 }): Promise<MemberContract<Metadata, Fields>> {
   const fields = await loadMemberFields({
     member,
     contributions,
     declared: { ...options, ...metadata },
-    context,
+    report,
   });
 
   const { schema } = declareObject({ ...options, ...fields.declarations });
@@ -47,11 +51,11 @@ async function loadMemberContract<Metadata extends object, Fields>({
   function resolveSet(
     validated: GenericSchema<object>,
     values: unknown,
-    path: string,
+    placement: OptionPlacement,
   ) {
     return fields.resolveSet(
-      validate(validated, values, path),
-      path,
+      validate(validated, values, renderOptionPath(placement.path)),
+      placement,
     ) as Partial<Fields>;
   }
 
@@ -63,23 +67,27 @@ async function loadMemberContract<Metadata extends object, Fields>({
 
   return freeze({
     metadataSchema,
-    resolveDeclared(declared: unknown, path: string) {
-      return resolveSet(schema, declared, path);
+    resolveDeclared(declared: unknown, placement: OptionPlacement) {
+      return resolveSet(schema, declared, placement);
     },
-    resolveFields(values: unknown, path: string) {
-      return resolveSet(fieldsSchema, values, path);
+    resolveFields(values: unknown, placement: OptionPlacement) {
+      return resolveSet(fieldsSchema, values, placement);
     },
-    resolveMetadata(content: unknown, path: string) {
-      const declared = validate(metadataSchema, content, path);
+    resolveMetadata(content: unknown, placement: OptionPlacement) {
+      const declared = validate(
+        metadataSchema,
+        content,
+        renderOptionPath(placement.path),
+      );
 
       return {
         declared,
-        contributed: fields.resolveSet(declared, path) as Partial<Fields>,
+        contributed: fields.resolveSet(declared, placement) as Partial<Fields>,
       };
     },
-    complete(contributed: Partial<Fields>, path: string) {
+    complete(contributed: Partial<Fields>, placement: OptionPlacement) {
       return freeze({
-        ...fields.resolveUnset(contributed, path),
+        ...fields.resolveUnset(contributed, placement),
         ...contributed,
       }) as Fields;
     },
@@ -88,13 +96,13 @@ async function loadMemberContract<Metadata extends object, Fields>({
 
 /**
  * Loads the contracts of namespaces and domains: batiment's own options and the
- * fields among `contributions` each takes, which resolve with `context`.
+ * fields among `contributions` each takes, whose findings `report` receives.
  *
  * @throws {Error} When a field takes the name of an option batiment declares.
  */
 export async function loadStructureContract(
   contributions: LanguageRegistry["fields"],
-  context: WarningContext,
+  report: FindingReporter,
 ): Promise<StructureContract> {
   const nodes = declareStructureNodes();
 
@@ -107,7 +115,7 @@ export async function loadStructureContract(
       contributions,
       options: nodes.namespace.entries,
       metadata: nodes.metadata.namespace.entries,
-      context,
+      report,
     }),
     loadMemberContract<
       InferOutput<typeof nodes.metadata.domain.schema>,
@@ -117,7 +125,7 @@ export async function loadStructureContract(
       contributions,
       options: nodes.domain.entries,
       metadata: nodes.metadata.domain.entries,
-      context,
+      report,
     }),
   ]);
 

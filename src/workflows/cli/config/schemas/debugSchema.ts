@@ -1,6 +1,6 @@
 import { boolean } from "valibot";
 
-import { declare } from "#foundation/options";
+import { declare } from "@auaust/nexus/options";
 
 export const debugSchema = declare(boolean(), {
   description: [

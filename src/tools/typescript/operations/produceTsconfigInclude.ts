@@ -1,3 +1,4 @@
+import { resolveListOption } from "@auaust/nexus/options";
 import { map, toDeduplicated } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
 
@@ -5,7 +6,6 @@ import { listStaticFileGlobs } from "#batiment/roles";
 import { getNamespaceId } from "#batiment/scopes";
 import { rootScope } from "#batiment/scopes/constants";
 import { filesIn } from "#foundation/filesystem";
-import { resolveListOption } from "#foundation/options";
 import {
   listLanguageFiles,
   readEnvironmentLanguages,
@@ -19,8 +19,8 @@ import {
   toTsconfigGlobs,
   type TsconfigTarget,
 } from "#project/tsconfig";
+import { createTsconfigListWarnings } from "#tools/typescript/operations/createTsconfigListWarnings.ts";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { EnvironmentInstance } from "#batiment/environments";
 import type { JsonEdit } from "#foundation/json";
 import type { ConfigResolver, LoadedConfig } from "#project/config";
@@ -232,8 +232,7 @@ export async function produceTsconfigInclude(
     key === "tests.dist"
       ? await createDistTestsInclude(config, file)
       : await createDefaultInclude(config, target),
-    `${toTsconfigOptionPath(key)}.include`,
-    config.context.reporter,
+    await createTsconfigListWarnings(config, key, "include"),
   );
 
   return include === false ? [] : [{ path: ["include"], value: [...include] }];

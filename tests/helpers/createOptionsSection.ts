@@ -1,9 +1,6 @@
-import {
-  declareList,
-  declareObject,
-  declareSection,
-  directorySchema,
-} from "#foundation/options";
+import { declareList, declareObject } from "@auaust/nexus/options";
+
+import { declareSection, directorySchema } from "#foundation/options";
 import { readInputDirs } from "#project/environments";
 
 const optionsSchema = declareObject(

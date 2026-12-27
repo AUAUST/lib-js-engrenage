@@ -1,6 +1,7 @@
 import { string } from "valibot";
 
-import { declareRecord } from "#foundation/options";
+import { declareRecord } from "@auaust/nexus/options";
+
 import { environmentRegistrationSchema } from "#project/environments/config/schemas/environmentRegistrationSchema.ts";
 
 export const environmentsSchema = declareRecord(

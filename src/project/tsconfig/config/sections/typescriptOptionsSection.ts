@@ -1,7 +1,9 @@
 import { basename } from "node:path";
 
+import type { OutputOf } from "@auaust/nexus/options";
+
 import { tsconfigFile } from "#constants";
-import { declareSection, type OutputOf } from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import { typescriptSchema } from "#project/tsconfig/config/schemas/typescriptSchema.ts";
 import type { ConfigResolver } from "#project/config";
 
@@ -14,7 +16,7 @@ export const typescriptOptionsSection = declareSection({
   ): OutputOf<typeof typescriptSchema> {
     const { reporter } = config.context;
 
-    const options = reading.resolve({ reporter });
+    const options = reading.resolve(undefined);
 
     const { file } = options.tsconfig.path;
 

@@ -193,7 +193,7 @@ export function createStructureDomainResolver({
       public: isPublic,
       contributed: structureContract.domain.complete(
         metadata.contributed ?? {},
-        path,
+        { path: [path] },
       ),
       ...defined({
         collects: metadata.collects,

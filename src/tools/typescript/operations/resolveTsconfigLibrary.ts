@@ -1,7 +1,8 @@
-import { resolveListOption } from "#foundation/options";
+import { resolveListOption } from "@auaust/nexus/options";
+
 import { memoizeByContext, type LoadedConfig } from "#project/config";
+import { createTsconfigListWarnings } from "#tools/typescript/operations/createTsconfigListWarnings.ts";
 import { resolveTsconfigExecution } from "#tools/typescript/operations/resolveTsconfigExecution.ts";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
 import type { TsconfigTarget } from "#project/tsconfig";
 
 const librariesOf = memoizeByContext(() => {
@@ -38,8 +39,7 @@ async function computeTsconfigLibrary(
 
       return browser ? [...library, "DOM", "DOM.Iterable"] : library;
     },
-    `${toTsconfigOptionPath(key)}.lib`,
-    config.context.reporter,
+    await createTsconfigListWarnings(config, key, "lib"),
   );
 }
 

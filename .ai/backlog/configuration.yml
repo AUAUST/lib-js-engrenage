@@ -166,7 +166,6 @@ entries:
     title: A workspace stating nothing would resolve an inherited object option with a default the root's own config discards
     sites:
       - src/project/config/factories/createProjectConfig.ts
-      - src/foundation/options/utils/markLayered.ts
       - AUAUST/lib-js-engrenage#1321
     why: The root's own config reaches the workspace as a default layer, so the option's default merges beneath it there only
     want: What the root config itself sets counts as input in a workspace; what only its presets set stays a layer

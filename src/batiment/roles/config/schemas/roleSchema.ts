@@ -1,7 +1,8 @@
 import type { GenericSchema } from "valibot";
 
+import { declareObject } from "@auaust/nexus/options";
+
 import { declareRoleContractEntries } from "#batiment/roles/config/declarers/declareRoleContractEntries.ts";
-import { declareObject } from "#foundation/options";
 import type { Role } from "#batiment/roles/types";
 
 /**

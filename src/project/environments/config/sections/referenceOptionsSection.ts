@@ -1,6 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
+import type { OutputOf } from "@auaust/nexus/options";
 
-import { declareSection, type OutputOf } from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import { referenceSchema } from "#project/environments/config/schemas/referenceSchema.ts";
 import type { ConfigResolver } from "#project/config";
 
@@ -13,7 +14,6 @@ export const referenceOptionsSection = declareSection({
   ): Promise<OutputOf<typeof referenceSchema>> {
     const option = reading.resolve({
       structureContract: await config.resolve("structure.contract"),
-      reporter: config.context.reporter,
     });
 
     if (!option.enabled) {

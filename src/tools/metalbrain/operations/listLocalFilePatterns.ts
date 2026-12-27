@@ -1,9 +1,9 @@
+import { resolveListOption } from "@auaust/nexus/options";
 import { deduplicate } from "@auaust/toolkit/array";
 
-import { resolveListOption } from "#foundation/options";
+import { createListWarnings, type LoadedConfig } from "#project/config";
 import { readIgnorePatterns } from "#tools/git";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
-import type { LoadedConfig } from "#project/config";
 import type { Directory, Globs } from "#types";
 
 async function loadOwnFiles(root: Directory): Promise<Globs> {
@@ -39,8 +39,7 @@ export async function listLocalFilePatterns(
     () => {
       return deduplicate([...ignored, ...ownFiles]);
     },
-    "git.local.files",
-    config.context.reporter,
+    await createListWarnings(config, "git", ["git", "local", "files"]),
   );
 
   return patterns === false ? [] : patterns;

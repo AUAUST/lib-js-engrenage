@@ -1,8 +1,9 @@
+import { resolveListOption } from "@auaust/nexus/options";
+
 import { engrenage } from "#constants";
-import { resolveListOption } from "#foundation/options";
 import { resolveEnvironmentTsconfig } from "#project/environments";
 import { toTsconfigSpecifier, type TsconfigTarget } from "#project/tsconfig";
-import { toTsconfigOptionPath } from "#tools/typescript/utils/toTsconfigOptionPath.ts";
+import { createTsconfigListWarnings } from "#tools/typescript/operations/createTsconfigListWarnings.ts";
 import type { JsonEdit } from "#foundation/json";
 import type { LoadedConfig } from "#project/config";
 
@@ -38,8 +39,7 @@ export async function produceTsconfigExtends(
   const bases = resolveListOption(
     target.extends,
     await createDefaultExtends(config, target),
-    `${toTsconfigOptionPath(target.key)}.extends`,
-    config.context.reporter,
+    await createTsconfigListWarnings(config, target.key, "extends"),
   );
 
   if (bases === false) {

@@ -103,7 +103,7 @@ describe("structure origins", () => {
         severity: "error",
         blocking: true,
         config: {
-          origin: { layer: "input" },
+          origin: { kind: "statement" },
         },
       },
     ]);
@@ -137,7 +137,7 @@ describe("structure origins", () => {
         severity: "error",
         blocking: true,
         config: {
-          origin: { layer: "input" },
+          origin: { kind: "statement" },
         },
       },
     ]);

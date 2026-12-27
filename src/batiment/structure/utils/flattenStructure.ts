@@ -1,16 +1,16 @@
+import {
+  renderOptionPath,
+  type OptionOrigin,
+  type OptionPath,
+} from "@auaust/nexus/options";
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
-import type { OptionPath } from "@auaust/nexus/options";
 
 import {
   registerRoles,
   type RoleContract,
   type RoleRegistry,
 } from "#batiment/roles";
-import {
-  getOptionKey,
-  renderOptionPath,
-  type ValueOrigin,
-} from "#foundation/options";
+import { getOptionKey } from "#foundation/options";
 import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
 import type { DeclaredStructure } from "#batiment/structure/types";
 import type { Directory } from "#types";
@@ -18,10 +18,10 @@ import type { Directory } from "#types";
 const namespaceRoot = ".";
 
 // @debt every default layer ranks alike, so two presets declaring a path as different kinds fail instead of the higher one winning
-const originRanks: Readonly<Record<ValueOrigin["layer"], number>> = {
+const originRanks: Readonly<Record<OptionOrigin["kind"], number>> = {
   declaration: 0,
   default: 1,
-  input: 2,
+  statement: 2,
 };
 
 export function flattenStructure({
@@ -37,7 +37,7 @@ export function flattenStructure({
   structure: NamespaceDeclaration;
   contract: RoleContract;
   published: boolean;
-  origins: ReadonlyMap<string, ValueOrigin>;
+  origins: ReadonlyMap<string, OptionOrigin>;
 }): DeclaredStructure & {
   readonly defined: RoleRegistry;
   readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
@@ -69,7 +69,7 @@ export function flattenStructure({
       );
     }
 
-    return originRanks[origin.layer];
+    return originRanks[origin.kind];
   }
 
   function dropLowerKind(

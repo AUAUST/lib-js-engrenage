@@ -32,7 +32,7 @@ export const agentsSection = declareSection({
     config: ConfigResolver,
     reading,
   ): Promise<ProjectAgents> {
-    const agents = reading.resolve({ reporter: config.context.reporter });
+    const agents = reading.resolve(undefined);
 
     return freeze({
       ...agents,

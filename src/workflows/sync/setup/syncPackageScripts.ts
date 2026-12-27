@@ -1,10 +1,12 @@
+import { resolveListOption } from "@auaust/nexus/options";
 import { isPlainObject } from "@auaust/toolkit";
 import { includes, toArray } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { packageJsonFile } from "#constants";
 import { readJsonValue, writeJsonValue } from "#foundation/json";
-import { listExcludedItems, resolveListOption } from "#foundation/options";
+import { listExcludedItems } from "#foundation/options";
+import { createListWarnings, type LoadedConfig } from "#project/config";
 import { jsonIndentation } from "#project/format/constants";
 import {
   joinPackageScripts,
@@ -15,7 +17,6 @@ import {
 } from "#project/package";
 import { syncFiles } from "#project/sync";
 import { explainReservedScript } from "#tools/pnpm";
-import type { LoadedConfig } from "#project/config";
 
 const scriptsLocation: [string] = ["scripts"];
 
@@ -98,8 +99,7 @@ export async function syncPackageScripts(config: LoadedConfig) {
     () => {
       return toArray(new Set(catalogue.scripts.map(({ script }) => script)));
     },
-    "packageScripts",
-    context.reporter,
+    await createListWarnings(config, "packageScripts", ["packageScripts"]),
   );
 
   if (names === false) {

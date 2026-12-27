@@ -1,8 +1,6 @@
 import { boolean } from "valibot";
 
-import { unset } from "@auaust/nexus/options";
-
-import { declare, declareObject } from "#foundation/options";
+import { declare, declareObject, unset } from "@auaust/nexus/options";
 
 export const vscodeSchema = declareObject(
   {

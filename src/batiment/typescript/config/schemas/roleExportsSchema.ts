@@ -1,5 +1,6 @@
+import { declare } from "@auaust/nexus/options";
+
 import { exportStylesSchema } from "#batiment/typescript/config/schemas/exportStylesSchema.ts";
-import { declare } from "#foundation/options";
 
 export const roleExportsSchema = declare(exportStylesSchema, {
   description: [

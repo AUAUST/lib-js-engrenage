@@ -9,6 +9,8 @@ export type * from "#project/config/types";
 // @barrel operations
 export { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
 export { createDefiner } from "#project/config/operations/createDefiner.ts";
+export { createFindingReporter } from "#project/config/operations/createFindingReporter.ts";
+export { createListWarnings } from "#project/config/operations/createListWarnings.ts";
 export { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 export { loadValidatedConfig } from "#project/config/operations/loadValidatedConfig.ts";
 export { selectEntry } from "#project/config/operations/selectEntry.ts";

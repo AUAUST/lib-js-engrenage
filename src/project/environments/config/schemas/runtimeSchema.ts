@@ -1,5 +1,6 @@
+import { declare, declareObject } from "@auaust/nexus/options";
+
 import { engrenage } from "#constants";
-import { declare, declareObject } from "#foundation/options";
 import { nodeMajorSchema } from "#project/baseline/constants";
 
 import manifest from "#package.json" with { type: "json" };

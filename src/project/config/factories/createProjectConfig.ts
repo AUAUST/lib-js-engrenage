@@ -9,6 +9,7 @@ import {
   map,
 } from "@auaust/toolkit/array";
 import { freeze, keys } from "@auaust/toolkit/object";
+import type { OptionSource } from "@auaust/nexus/options";
 
 import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
@@ -20,13 +21,10 @@ import {
   type Filesystem,
 } from "#foundation/filesystem";
 import { loadLazy } from "#foundation/modules";
-import {
-  createResolver,
-  type InputLayer,
-  type KeyedSection,
-} from "#foundation/options";
+import { createResolver, type KeyedSection } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { unpresettable } from "#project/config/constants";
+import { createFindingReporter } from "#project/config/operations/createFindingReporter.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
@@ -49,6 +47,8 @@ import type {
   RawConfig,
 } from "#project/config/types";
 import type { Directory, File, PackageName } from "#types";
+
+import manifest from "#package.json" with { type: "json" };
 
 export function createProjectConfig({
   root,
@@ -163,12 +163,12 @@ export function createProjectConfig({
 
   const names = map(registry.extensions, ({ name }) => name);
 
-  const presetLayers = new WeakMap<object, Promise<readonly InputLayer[]>>();
+  const presetLayers = new WeakMap<object, Promise<readonly OptionSource[]>>();
 
   async function loadPresetLayers({
     name,
     load: loadValues,
-  }: ConfigSlots["presets"]): Promise<readonly InputLayer[]> {
+  }: ConfigSlots["presets"]): Promise<readonly OptionSource[]> {
     const loaded = (await loadValues?.()) ?? {};
 
     const reserved = keys(loaded).filter((input) => {
@@ -181,13 +181,19 @@ export function createProjectConfig({
       );
     }
 
-    return [{ name: `preset "${name}"`, values: loaded }];
+    return [
+      {
+        name: `preset "${name}"`,
+        kind: "default",
+        value: loaded,
+      },
+    ];
   }
 
   async function presetDefaults(
     input: string,
     reader: ConfigResolver,
-  ): Promise<readonly InputLayer[]> {
+  ): Promise<readonly OptionSource[]> {
     if (includes(unpresettable, input)) {
       return [];
     }
@@ -229,6 +235,8 @@ export function createProjectConfig({
     return copiedConfig;
   }
 
+  const report = createFindingReporter(reporter);
+
   function createConfig({
     dir,
     view,
@@ -244,7 +252,7 @@ export function createProjectConfig({
     defaults(
       name: string,
       reader: ConfigResolver,
-    ): Promise<readonly InputLayer[]>;
+    ): Promise<readonly OptionSource[]>;
     parent?: ConfigResolver;
   }): LoadedConfig {
     const directory = resolveWithin(root, dir);
@@ -267,6 +275,7 @@ export function createProjectConfig({
         registry,
         languages,
         findings: () => listFindings(registry, languages, copies),
+        report,
         path(...paths: string[]) {
           return resolveWithin(directory, ...paths);
         },
@@ -276,6 +285,7 @@ export function createProjectConfig({
         scope,
       },
       {
+        owner: manifest,
         source: from,
         sections: {
           load,
@@ -283,7 +293,7 @@ export function createProjectConfig({
         },
         defaults,
         unknownNote: `Registered extensions: ${names.join(", ")}`,
-        reporter,
+        report,
         ...(parent === undefined
           ? {}
           : {
@@ -340,7 +350,7 @@ export function createProjectConfig({
       input: remainder,
       origin: file,
       parent: project,
-      async defaults(name, reader): Promise<readonly InputLayer[]> {
+      async defaults(name, reader): Promise<readonly OptionSource[]> {
         const scope = inputScopes.get(name);
 
         // @debt entries the root config itself sets reach a workspace as a layer, not as input, so an inherited object option declaring a default would resolve with it beneath them here and without it at the root
@@ -355,7 +365,8 @@ export function createProjectConfig({
           shared !== undefined && [
             {
               name: "root config",
-              values: { [name]: shared },
+              kind: "default" as const,
+              value: { [name]: shared },
             },
           ],
         );

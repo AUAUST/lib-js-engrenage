@@ -378,7 +378,7 @@ describe("structure", () => {
         blocking: true,
         files: ["src/errors/.domain.json"],
         config: {
-          origin: { layer: "input" },
+          origin: { kind: "statement" },
         },
       },
     ]);
