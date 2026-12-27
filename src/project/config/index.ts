@@ -39,6 +39,7 @@ export { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
 export { isValidDeclaration } from "#project/config/utils/isValidDeclaration.ts";
 export { isValidDefinition } from "#project/config/utils/isValidDefinition.ts";
 export { isValidDescription } from "#project/config/utils/isValidDescription.ts";
+export { listFindings } from "#project/config/utils/listFindings.ts";
 export { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 export { listLocationGlobs } from "#project/config/utils/listLocationGlobs.ts";
 export { locateFile } from "#project/config/utils/locateFile.ts";

@@ -1,5 +1,5 @@
 import type { Reporter } from "@auaust/extendo/reports";
-import type { Registry } from "@auaust/nexus/extensions";
+import type { Finding, Registry } from "@auaust/nexus/extensions";
 
 import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
@@ -25,6 +25,11 @@ export interface ConfigContext {
    * reference, active or not.
    */
   readonly languages: LanguageRegistry;
+  /**
+   * Every finding on the extensions and languages, those of `copy` included; a
+   * later selection may add one.
+   */
+  findings(): readonly Finding[];
   path(...paths: string[]): string;
   /**
    * A fresh load of the project's root config, reporting through `reporter`.

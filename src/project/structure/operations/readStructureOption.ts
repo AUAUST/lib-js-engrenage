@@ -42,9 +42,12 @@ async function resolveLayout(
     return;
   }
 
-  const {
-    entry,
-  } = await config.context.registry.select("layouts", selected, config);
+  const { entry } = await config.context.registry.select(
+    "layouts",
+    selected,
+    config,
+    `layout of environment "${environment}"`,
+  );
 
   const layout = await loadLazy(entry);
 

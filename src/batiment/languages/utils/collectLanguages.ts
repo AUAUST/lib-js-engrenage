@@ -61,6 +61,7 @@ export function collectLanguages(
   return freeze({
     languages,
     fields: registry.registered("fields"),
+    findings: registry.findings,
     get,
     languageOf,
   });

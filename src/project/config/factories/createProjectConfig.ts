@@ -34,6 +34,7 @@ import { checkPresetActivations } from "#project/config/utils/checkPresetActivat
 import { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
 import { explainInactive } from "#project/config/utils/explainInactive.ts";
 import { isExtensionActive } from "#project/config/utils/isExtensionActive.ts";
+import { listFindings } from "#project/config/utils/listFindings.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
@@ -210,16 +211,22 @@ export function createProjectConfig({
 
   const created = new Set<LoadedConfig>();
 
+  const copies: LoadedConfig[] = [];
+
   function copy({
     reporter: copied = reporter,
   }: { reporter?: Reporter } = {}): LoadedConfig {
-    return createProjectConfig({
+    const copiedConfig = createProjectConfig({
       root,
       raw,
       configFile,
       packages,
       reporter: copied,
     });
+
+    copies.push(copiedConfig);
+
+    return copiedConfig;
   }
 
   function createConfig({
@@ -259,6 +266,7 @@ export function createProjectConfig({
         configFile,
         registry,
         languages,
+        findings: () => listFindings(registry, languages, copies),
         path(...paths: string[]) {
           return resolveWithin(directory, ...paths);
         },

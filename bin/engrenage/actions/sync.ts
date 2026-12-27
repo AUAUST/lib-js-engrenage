@@ -12,18 +12,20 @@ import {
   runSync,
   settleChanges,
 } from "#project/sync";
-import { loadRunConfig } from "#tools/extendo";
+import { loadRunConfig, withFindings } from "#tools/extendo";
+import type { LoadedConfig } from "#project/config";
 
-export default async function (
+interface SyncOptions {
+  check: boolean;
+  values: Readonly<Record<string, unknown>>;
+}
+
+async function syncProject(
+  config: LoadedConfig,
   targets: readonly string[],
-  {
-    check,
-    values,
-  }: { check: boolean; values: Readonly<Record<string, unknown>> },
+  { check, values }: SyncOptions,
 ): Promise<void> {
   const { reporter } = getRunContext();
-
-  const config = await loadRunConfig();
 
   const context = await config.resolve("structure.context");
 
@@ -61,4 +63,13 @@ export default async function (
     check,
     failures,
   });
+}
+
+export default async function (
+  targets: readonly string[],
+  options: SyncOptions,
+): Promise<void> {
+  const config = await loadRunConfig();
+
+  await withFindings(config, () => syncProject(config, targets, options));
 }

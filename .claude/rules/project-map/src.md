@@ -66,7 +66,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ eslint*{defaults roles*}  Configure lint rules and project-aware checks.
 │  │  ├─ defaults  Engrenage's own lint rules, the project defaults it suggests: their plugin, its packs and their registration.
 │  │  └─ roles*  Role presets with their own lint rules, and those rules' loaders by role name, loadable without ESLint.
-│  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
+│  ├─ extendo  Engrenage's wrapper around `@auaust/extendo`: the config each run resolves once with its configured debug, the findings on its extensions a run prints, the scripts programs' layout, command source and package scripts, and the stale-barrel explanation its programs run with.
 │  ├─ git*  Configure Git conventions and repository files.
 │  ├─ github*  Own the `github` config section, read the repositories a project names and generate GitHub repository workflows.
 │  ├─ jscpd  Detect duplicate code.

@@ -61,3 +61,12 @@ entries:
     why: Nexus selects a preset by a former name, while activation compares the name the config writes with the one `when.preset` states.
     want: activation resolving both names through the registry
     created: 2026-12-27T03:14:33Z
+  - id: BL-d9d3d2
+    title: A listed package without a version is reported at 0.0.0
+    sites:
+      - src/foundation/data/operations/findInstalledPackage.ts
+    why: Nexus's messages print a version the manifest never states
+    want: messages say the package states no version, nexus accepting its absence
+    facts:
+      - "Nexus's `InstalledPackage.version` is required, so `findInstalledPackage` answers `0.0.0` for a manifest stating none; source: both types, read 2026-12-27."
+    created: 2026-12-27T03:22:33Z

@@ -1,6 +1,6 @@
 import { getRunContext } from "@auaust/extendo";
 
-import { loadRunConfig } from "#tools/extendo";
+import { loadRunConfig, withFindings } from "#tools/extendo";
 import {
   deferGateFailures,
   formatGateCoverage,
@@ -10,6 +10,7 @@ import {
   runGate,
   runMessageGate,
   type GateReport,
+  type GateRunReport,
   type MessageGateReport,
 } from "#workflows/gate";
 
@@ -87,11 +88,17 @@ export default async function ({
 
   const config = await loadRunConfig();
 
-  const run = await runGate(config, {
-    mode: all === true ? "all" : worktree === true ? "worktree" : "staged",
-    audience,
-    skip,
-  });
+  function check(): Promise<GateRunReport> {
+    return runGate(config, {
+      mode: all === true ? "all" : worktree === true ? "worktree" : "staged",
+      audience,
+      skip,
+    });
+  }
+
+  const run = defer === true
+    ? await check()
+    : await withFindings(config, check);
 
   const report = defer === true ? await deferGateFailures(config, run) : run;
 

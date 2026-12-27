@@ -1,4 +1,4 @@
-import type { RegisteredEntry } from "@auaust/nexus/extensions";
+import type { Finding, RegisteredEntry } from "@auaust/nexus/extensions";
 
 import type {
   FieldEntry,
@@ -19,6 +19,10 @@ export interface LanguageRegistry {
    * Every contributed member field with its extension, in registration order.
    */
   readonly fields: readonly RegisteredEntry<LanguageExtension, FieldEntry>[];
+  /**
+   * What the user may have to act on in the collected extensions.
+   */
+  readonly findings: readonly Finding[];
   /**
    * The language named `name`, or `undefined` when none is registered.
    */
