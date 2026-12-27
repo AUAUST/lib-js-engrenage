@@ -3,10 +3,10 @@ import { dirname } from "node:path";
 import { minimatch } from "minimatch";
 import { parse } from "yaml";
 
+import { createConfigLoader, type ConfigLoader } from "@auaust/nexus/config";
 import { isArray, isPlainObject, isString } from "@auaust/toolkit";
 
 import { files, project } from "#constants";
-import { createConfigLoader } from "#foundation/config";
 import {
   isWithin,
   pathExists,
@@ -14,7 +14,6 @@ import {
   relativeWithin,
   resolve,
 } from "#foundation/filesystem";
-import type { ConfigLoader } from "#foundation/config/apis";
 import type { RawConfig } from "#project/config/types";
 import type { Directory, File, Glob } from "#types";
 
@@ -126,7 +125,6 @@ function createRootCheck(
 export function createRawConfigLoader(): ConfigLoader<RawConfig> {
   return createConfigLoader({
     name: project,
-    forms: ["root", "directory"],
     createRootCheck,
     missing: () => {
       return {};

@@ -3,6 +3,7 @@ import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
 import { isPlainObject, isString } from "@auaust/toolkit";
 import { flatMap } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
+import type { FoundConfig } from "@auaust/nexus/config";
 
 import { findInstalledPackage } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
@@ -12,7 +13,6 @@ import { createRawConfigLoader } from "#project/config/factories/createRawConfig
 import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
-import type { FoundConfig } from "#foundation/config";
 import type { Extension, LoadedConfig, RawConfig } from "#project/config/types";
 import type { Directory, PackageName } from "#types";
 

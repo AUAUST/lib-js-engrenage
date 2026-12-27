@@ -94,18 +94,13 @@ export const boundaries: readonly {
   },
   {
     name: "nexus",
-    directories: [
-      "src/nexus",
-      "src/foundation/config",
-      "src/foundation/options",
-    ],
+    directories: ["src/nexus", "src/foundation/options"],
     imports: [
       "#foundation/modules",
       "#foundation/thrown",
       "#types",
       "@auaust/toolkit",
       "@standard-schema/spec",
-      "c12",
       "node:crypto",
       "node:fs/promises",
       "node:path",

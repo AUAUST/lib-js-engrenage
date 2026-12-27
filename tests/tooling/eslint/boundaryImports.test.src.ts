@@ -26,7 +26,6 @@ test.each([
   ["src/foundation/filesystem", "foundation/filesystem", "#foundation/json"],
   ["src/nexus/extensions", "nexus", "#foundation/filesystem"],
   ["src/foundation/options", "nexus", "node:fs"],
-  ["src/foundation/config", "nexus", "#foundation/json"],
 ])(
   "%s stays within the %s boundary's imports",
   async (directory, boundary, specifier) => {

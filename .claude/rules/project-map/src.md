@@ -25,7 +25,7 @@ src/  foundation < nexus < batiment < project < tools < workflows  The published
 │  ├─ accessors  Compute an object's fields once, each on its first read.
 │  ├─ blocks  Mark blocks in a text and fill their content.
 │  ├─ comments  Read the comments of a text from the delimiters its caller gives.
-│  ├─ config  Find, import and cache the config file of a tool named by its caller.
+│  ├─ config  Define a tool's config from a project's, loaded from the working directory or a stated root.
 │  ├─ data  Resolve files shipped with the package, and find the packages a project has installed.
 │  ├─ filesystem  Read, stage and write project files.
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.

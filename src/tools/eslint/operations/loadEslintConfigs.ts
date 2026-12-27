@@ -1,10 +1,10 @@
 import { array, custom } from "valibot";
 
+import { createConfigLoader } from "@auaust/nexus/config";
 import { isPlainObject } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { eslint } from "#constants";
-import { createConfigLoader } from "#foundation/config";
 import { validate } from "#foundation/options";
 import { loadConfig } from "#project/config";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
@@ -27,10 +27,6 @@ export async function loadEslintConfigs(root: Directory): Promise<Config[]> {
     name: eslint,
     forms: ["root"],
     extensions,
-    createRootCheck: () => {
-      return () => true;
-    },
-    missing: () => {},
   });
 
   const { file, input } = await loader.load(root);

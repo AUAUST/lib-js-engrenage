@@ -29,6 +29,18 @@ describe("loadConfig", () => {
     expect(await loadConfig(root, { reporter: first })).toBe(firstConfig);
   });
 
+  test("refuses two config files differing only by extension, naming both", async () => {
+    const project = createTemporaryProject({
+      "package.json": "{}",
+      ".config/engrenage.js": "export default {};\n",
+      ".config/engrenage.ts": "export default {};\n",
+    });
+
+    await expect(loadConfig(project.root)).rejects.toThrow(
+      `Several engrenage configs found: ${project.resolve(".config/engrenage.js")} and ${project.resolve(".config/engrenage.ts")}. Keep one of them.`,
+    );
+  });
+
   test("finds the config in .config/ and in parent directories, up to the nearest package file", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "outer", "type": "module" }',
