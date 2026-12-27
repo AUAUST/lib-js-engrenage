@@ -720,3 +720,8 @@ entries:
     happened: nexus's root engrenage.config.ts was handwritten after extendo's, though init's source and help had been read
     expected: a new project takes the tools' current defaults; a sibling shows content, not placement
     created: 2026-12-26T22:57:58Z
+  - id: IL-900d98
+    subject: issue read through gh
+    happened: walker tried gh issue view for issue bodies; the hook refused it
+    expected: issues read only through planning issue read, and walk content only through walk check
+    created: 2026-12-27T03:02:41Z

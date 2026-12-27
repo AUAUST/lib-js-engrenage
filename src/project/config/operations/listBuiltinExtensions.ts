@@ -7,6 +7,8 @@ import type { Extension } from "#project/config/types";
 
 import * as builtins from "#workflows/builtins/entry.ts";
 
+import manifest from "#package.json" with { type: "json" };
+
 /**
  * Engrenage's own extensions in their domains' order, each with engrenage's
  * package root.
@@ -19,7 +21,11 @@ export function listBuiltinExtensions(): readonly Extension[] {
       return left < right ? -1 : 1;
     }),
     ([, extension]): Extension => {
-      return { ...extension, root };
+      return {
+        ...extension,
+        root,
+        package: { name: engrenage, version: manifest.version },
+      };
     },
   );
 }

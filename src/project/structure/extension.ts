@@ -18,7 +18,7 @@ export default {
   name: "@auaust/batiment",
   owns: {
     slots: {
-      layouts: { entry: layoutEntry, cardinality: "one" },
+      layouts: { entry: layoutEntry, kind: "bucket" },
     },
     keys: {
       "structure": {

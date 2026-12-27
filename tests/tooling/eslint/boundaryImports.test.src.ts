@@ -24,7 +24,6 @@ test.each([
   ["bin/batiment/actions", "bin/batiment", "#project/structure"],
   ["src/foundation/blocks", "grammaire", "node:fs"],
   ["src/foundation/filesystem", "foundation/filesystem", "#foundation/json"],
-  ["src/nexus/extensions", "nexus", "#foundation/filesystem"],
   ["src/foundation/options", "nexus", "node:fs"],
 ])(
   "%s stays within the %s boundary's imports",

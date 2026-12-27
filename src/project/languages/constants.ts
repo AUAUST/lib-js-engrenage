@@ -61,6 +61,7 @@ export const toolchainEntry: StandardSchemaV1<
   unknown,
   ToolchainEntry
 > = object({
+  name: optional(string()),
   tool: string(),
   language: string(),
   command: string(),

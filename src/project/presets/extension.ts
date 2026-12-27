@@ -11,7 +11,7 @@ export default {
   name: "project/presets",
   owns: {
     slots: {
-      presets: { cardinality: "one", entry: presetEntry },
+      presets: { kind: "bucket", entry: presetEntry },
     },
     keys: {
       "preset": {

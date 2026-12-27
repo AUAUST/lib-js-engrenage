@@ -145,7 +145,6 @@ eslint:
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
-    - BL-abc925
     - BL-e60bb8
     - BL-9ac5d6
     - BL-910442
@@ -153,6 +152,7 @@ extensions:
     - BL-58a0bd
     - BL-0bf1db
     - BL-b3b2da
+    - BL-66db03
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:

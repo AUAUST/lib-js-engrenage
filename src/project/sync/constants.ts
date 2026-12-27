@@ -10,9 +10,9 @@ import {
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { isFunction } from "@auaust/toolkit";
+import type { HookEntry } from "@auaust/nexus/extensions";
 
 import { stateDirectory } from "#project/config/constants";
-import type { HookEntry } from "#nexus/extensions";
 import type { SyncDone, SyncTarget } from "#project/sync/ports";
 import type { Directory, File } from "#types";
 

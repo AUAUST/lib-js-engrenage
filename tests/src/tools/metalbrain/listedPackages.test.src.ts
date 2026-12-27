@@ -152,14 +152,14 @@ describe("listed packages", () => {
       {
         payload: `export default { instructions: [{ kind: "rule", name: "subject", category: "fixture", when: () => true }] };`,
       },
-      /"@fixtures\/subject"[\s\S]*"subject" whose "when" is not plain data/,
+      /"@fixtures\/subject"[\s\S]*holds "0\.when", which is not plain data/,
     ],
     [
       "an entry its slot refuses",
       {
         payload: `export default { instructions: [{ kind: "rules", name: "subject", category: "fixture" }] };`,
       },
-      /"subject" from @fixtures\/subject in slot "agents\.instructions"/,
+      /@fixtures\/subject \S+ contributes to `agents\.instructions` [\s\S]*entry 1 is refused, `kind`/,
     ],
     [
       "a payload without instructions",

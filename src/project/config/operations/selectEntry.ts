@@ -1,4 +1,5 @@
-import type { EntryOf, SlotOf } from "#nexus/extensions";
+import type { EntryOf, SlotOf } from "@auaust/nexus/extensions";
+
 import type { ConfigResolver, Extension } from "#project/config/types";
 
 export async function selectEntry<Slot extends SlotOf<Extension>>(
@@ -21,7 +22,9 @@ export async function selectEntry<Slot extends SlotOf<Extension>>(
   }
 
   if (name !== undefined) {
-    const { entry } = await registry.select(slot, name, config);
+    const {
+      entry,
+    } = await registry.select(slot, name, config, `config key "${key}"`);
 
     return entry;
   }

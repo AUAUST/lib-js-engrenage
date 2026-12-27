@@ -45,7 +45,7 @@ entries:
     subject: nexus GitHub and npm release setup
     what: "user: description; before a release: Actions may open pull requests, npm publish rights, ci:publish back on in engrenage.config.ts"
     why: agents cannot write there
-    owner: "#1436"
+    owner: AUAUST/lib-js-nexus#12
     created: 2026-12-26T22:32:50Z
   - id: PD-12bd48
     subject: CI time saved by the lint job
@@ -53,12 +53,6 @@ entries:
     why: only measurable once pushed and run in CI
     owner: "#1229"
     created: 2026-12-26T23:59:57Z
-  - id: PD-31c564
-    subject: "link metalbrain for #1442"
-    what: 'run pnpm engrenage link metalbrain ../metalbrain in engrenage once AUAUST/lib-js-metalbrain#21 is built on its nexus branch. Consented by the user: "Yes, link it", answering "may I run `pnpm engrenage link metalbrain` in the engrenage checkout?"'
-    why: "linking earlier would change what the #1439 agent measures"
-    owner: "#1442"
-    created: 2026-12-27T01:01:20Z
   - id: PD-1bfb6e
     subject: nexus work goes on its local main
     what: "dispatch AUAUST/lib-js-nexus#10 and nexus fixes on main. Stated by the user: \"nexus is free on main\", answering \"May agents keep working directly on nexus's local main?\""

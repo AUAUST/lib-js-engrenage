@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
-import type { EntryShape } from "#nexus/extensions";
 import type { ExecutionGlobals } from "#project/environments";
 import type { Directory, PackageName } from "#types";
 

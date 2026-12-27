@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { NamespaceKind } from "#batiment/scopes";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * A namespace kind, contributed to the `namespaceKinds` slot.

@@ -1,4 +1,5 @@
-import type { EntryShape } from "#nexus/extensions";
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Directories } from "#types";
 
 /**

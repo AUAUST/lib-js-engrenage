@@ -44,7 +44,6 @@ export type {
 export type { ReexportMode, ResolvedRoleExports } from "#batiment/typescript";
 export type { Filesystem } from "#foundation/filesystem";
 export type { Section } from "#foundation/options";
-export type { HookEntry } from "#nexus/extensions";
 export type { CommandContribution } from "#project/commands";
 export type {
   ConfigResolver,
@@ -90,6 +89,7 @@ export type {
   Settings,
   SettingsResolver,
 } from "#tools/vscode";
+export type { HookEntry } from "@auaust/nexus/extensions";
 
 // @barrel utils
 export { defineExtension } from "#workflows/extensions/utils/defineExtension.ts";

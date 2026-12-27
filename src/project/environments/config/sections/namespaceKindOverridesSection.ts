@@ -1,4 +1,4 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { map } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
 
 import { namespaceKindsSchema } from "#batiment/scopes";
@@ -15,9 +15,10 @@ export const namespaceKindOverridesSection = declareSection({
     );
 
     const names = new Set(
-      flatMap(config.context.registry.extensions, ({ contributes }) => {
-        return (contributes?.namespaceKinds ?? []).map(({ name }) => name);
-      }),
+      map(
+        config.context.registry.registered("namespaceKinds"),
+        ({ entry }) => entry.name,
+      ),
     );
 
     const unknown = keys(overrides).filter((name) => !names.has(name));

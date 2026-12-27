@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { TagSet } from "#project/docs/types";
 
 /**

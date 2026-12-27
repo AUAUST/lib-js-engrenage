@@ -1,7 +1,9 @@
-import { map } from "@auaust/toolkit/array";
+import {
+  readListedExtensions,
+  type ListedExtensions,
+} from "@auaust/nexus/extensions";
 
 import { validate } from "#foundation/options";
-import { readListedExtensions, type ListedExtensions } from "#nexus/extensions";
 import { extensionsSchema } from "#project/config/config/schemas/extensionsSchema.ts";
 import type { Extension, RawConfig } from "#project/config/types";
 
@@ -33,7 +35,7 @@ export function readExtensions(
     ),
     {
       source,
-      builtins: map(builtins, ({ name }) => name),
+      builtins,
     },
   );
 }

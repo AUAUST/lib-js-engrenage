@@ -20,6 +20,10 @@ interface PackageModule extends Lazy<unknown> {
  */
 export interface InstalledPackage {
   /**
+   * The version its manifest states, `0.0.0` when it states none.
+   */
+  readonly version: string;
+  /**
    * Root of the package, slash-terminated.
    */
   readonly root: URL;

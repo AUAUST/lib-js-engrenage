@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { ResolveCommand } from "#project/package/ports/ResolveCommand.ts";
 import type { ScriptSet } from "#project/package/ports/ScriptSet.ts";
 

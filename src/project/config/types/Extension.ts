@@ -1,5 +1,6 @@
+import type { ExtensionShape } from "@auaust/nexus/extensions";
+
 import type { LanguageExtension } from "#batiment/languages";
-import type { ExtensionShape, SlotDeclaration } from "#nexus/extensions";
 import type { DirectiveDeclaration } from "#project/config/types/DirectiveDeclaration.ts";
 import type { ExtensionActivation } from "#project/config/types/ExtensionActivation.ts";
 import type { FileResource } from "#project/config/types/FileResource.ts";
@@ -13,15 +14,14 @@ import type { KeyDeclaration } from "#project/config/types/KeyDeclaration.ts";
  * @stable
  */
 export interface Extension extends ExtensionShape<
+  Engrenage.Slots,
   {
     readonly keys?: Readonly<Record<string, KeyDeclaration>>;
-    readonly slots?: Readonly<Record<string, SlotDeclaration>>;
     readonly files?: Readonly<Record<string, FileResource>>;
     readonly parts?: Readonly<Record<`${string}#${string}`, true>>;
     readonly directives?: Readonly<Record<string, DirectiveDeclaration>>;
     readonly markers?: Readonly<Record<string, true>>;
   },
-  Engrenage.Slots,
   ExtensionActivation
 > {
   /**

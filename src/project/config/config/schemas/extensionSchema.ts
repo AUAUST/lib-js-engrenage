@@ -4,7 +4,6 @@ import {
   custom,
   exactOptional,
   instance,
-  intersect,
   literal,
   looseObject,
   objectWithRest,
@@ -17,10 +16,10 @@ import {
 } from "valibot";
 
 import { isFunction, isPlainObject, isString } from "@auaust/toolkit";
+import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
 import { keyScopes } from "#project/config/constants";
 import type { LanguageExtension } from "#batiment/languages";
-import type { SlotDeclaration } from "#nexus/extensions";
 import type {
   DirectiveDeclaration,
   Extension,
@@ -97,23 +96,10 @@ const ownsSchema: GenericSchema<unknown, Owned> = objectWithRest(
   record(string(), objectSchema),
 );
 
-// @debt contributed entries are typed as their slot's entries although only their `load` is checked here; the slot's entry validator checks the rest at collection
-const contributesSchema = intersect([
-  custom<Contributed>(isPlainObject),
-  record(
-    string(),
-    array(
-      looseObject({
-        load: exactOptional(
-          custom<() => Promise<unknown>>(
-            isFunction,
-            "Expected a load function",
-          ),
-        ),
-      }),
-    ),
-  ),
-]);
+const contributesSchema = custom<Contributed>(
+  isPlainObject,
+  "Expected contributions by slot",
+);
 
 const whenSchema = union([
   looseObject({ config: string() }),
@@ -125,6 +111,7 @@ export const extensionSchema: GenericSchema<unknown, Extension> = looseObject({
   name: string(),
   title: exactOptional(string()),
   requires: exactOptional(array(string())),
+  package: exactOptional(looseObject({ name: string(), version: string() })),
   when: exactOptional(whenSchema),
   root: exactOptional(instance(URL)),
   compatibility: exactOptional(looseObject({ engrenage: string() })),

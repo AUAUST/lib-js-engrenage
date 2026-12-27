@@ -6,7 +6,7 @@ paths:
 # Project map: src
 
 ```
-src/  foundation < nexus < batiment < project < tools < workflows  The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code.  (global roles: types constants.ts *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json extension.ts)
+src/  foundation < batiment < project < tools < workflows  The published library: ESM-only Node tooling modules the package entries expose to the projects installing it, never browser runtime code.  (global roles: types constants.ts *.d.ts *.config.ts .config/*.ts tsconfig.json tsconfig.*.json extension.ts)
 ├─ batiment/  #batiment/…  files < report < members < languages < effects < roles < scopes < environments < structure < context < typescript  The architectural model: a core knowing no language or tool, which walks the project, reads its metafiles and builds scopes, environments, namespaces, domains, roles and their boundaries from the facts it receives, and the language extensions giving it a language's facts.  [debt: An architectural model standing apart from the tools engrenage orchestrates, hosted here by an earlier decision outside engrenage's Compass.]
 │  ├─ context  The ports a host answers, with the root and scope facts of the context and with what commands read of the project, and the driver running discovery and each scope's walk over the context's answers.
 │  ├─ effects  The effect model: the level scale and its purposes, ranks of units and their members, and the charges a use costs against a ceiling.
@@ -38,8 +38,6 @@ src/  foundation < nexus < batiment < project < tools < workflows  The published
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
-├─ nexus/  #nexus/…  The extension registry each host instantiates with its own slots.
-│  └─ extensions  The extension registry each host instantiates with its own extension shape, slot map and activation: collect its extensions, check their ownership and order their contributions.
 ├─ project/  #project/…  config < commands < languages < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
 │  ├─ baseline*{editions}  Resolve browser support targets from Baseline editions.
 │  │  └─ editions  Browser targets for each Baseline edition.

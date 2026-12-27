@@ -1,7 +1,7 @@
 import type { CommandDeclaration } from "@auaust/extendo";
+import type { EntryShape } from "@auaust/nexus/extensions";
 
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * A command engrenage mounts under `name` and `aliases`, after its built-ins

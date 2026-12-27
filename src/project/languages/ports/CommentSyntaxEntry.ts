@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { CommentSyntax } from "#foundation/comments";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * How a registered language writes comments, contributed to the

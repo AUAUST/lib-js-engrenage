@@ -1,4 +1,12 @@
-import { custom, literal, object, picklist, string, union } from "valibot";
+import {
+  custom,
+  literal,
+  object,
+  optional,
+  picklist,
+  string,
+  union,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { isFunction } from "@auaust/toolkit";
@@ -148,11 +156,13 @@ export const scriptCommandEntry: StandardSchemaV1<
   ScriptCommand | ScriptSet
 > = union([
   object({
+    name: optional(string()),
     script: string(),
     stage: picklist(["main", "verify"]),
     load: custom<ScriptCommand["load"]>(isFunction, "Expected a load function"),
   }),
   object({
+    name: optional(string()),
     stage: literal("main"),
     runner: string(),
     promise: literal("pnpm <name>"),

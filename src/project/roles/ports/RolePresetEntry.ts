@@ -1,6 +1,7 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { RolePreset } from "#batiment/roles";
 import type { Loadable } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { Trait } from "#project/presets";
 
 /**

@@ -1,4 +1,5 @@
-import type { ExtensionChoice } from "#nexus/extensions";
+import type { ExtensionChoice } from "@auaust/nexus/extensions";
+
 import type { BuiltinExtensionName } from "#project/config/types/BuiltinExtensionName.ts";
 import type { ConfigSlots } from "#project/config/types/ConfigSlots.ts";
 import type { PackageName } from "#types";

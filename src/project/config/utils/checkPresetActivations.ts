@@ -1,21 +1,25 @@
-import { flatMap } from "@auaust/toolkit/array";
+import { map } from "@auaust/toolkit/array";
+import type { Registry } from "@auaust/nexus/extensions";
 
-import type { Extension } from "#project/config/types";
+import type { ConfigResolver, Extension } from "#project/config/types";
 
 /**
- * Checks that each preset one of `extensions` activates on is contributed by one
- * of them, whether or not the project takes it.
+ * Checks that each preset an extension of `registry` activates on is contributed
+ * by one of them, whether or not the project takes it.
  */
-export function checkPresetActivations(extensions: readonly Extension[]): void {
+export function checkPresetActivations(
+  registry: Registry<Extension, ConfigResolver>,
+): void {
   const presets = new Set(
-    flatMap(extensions, ({ contributes }) => {
-      return (contributes?.presets ?? []).map(({ name }) => name);
-    }),
+    map(
+      [...registry.registered("presets"), ...registry.leftOut("presets")],
+      ({ entry }) => entry.name,
+    ),
   );
 
   const findings: string[] = [];
 
-  for (const { name, when } of extensions) {
+  for (const { name, when } of registry.extensions) {
     if (when === undefined || !("preset" in when)) {
       continue;
     }

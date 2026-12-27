@@ -1,5 +1,6 @@
 import { findRunContext } from "@auaust/extendo";
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
+import { loadListedPackage } from "@auaust/nexus/extensions";
 import { isPlainObject, isString } from "@auaust/toolkit";
 import { flatMap } from "@auaust/toolkit/array";
 import { assign } from "@auaust/toolkit/object";
@@ -7,7 +8,6 @@ import type { FoundConfig } from "@auaust/nexus/config";
 
 import { findInstalledPackage } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
-import { loadListedPackage } from "#nexus/extensions";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
@@ -75,15 +75,18 @@ async function createConfig(
   const packages = new Map<PackageName, Extension>();
 
   for (const name of listed.filter((option) => isString(option))) {
-    packages.set(
-      name,
-      await loadListedPackage(name, {
-        find: (listed) => findInstalledPackage(listed, { root, source }),
-        source,
-        extensions: registered,
-        statement: choices.get(name)?.statement,
-      }),
-    );
+    const loaded = await loadListedPackage(name, {
+      async find(listed) {
+        const found = await findInstalledPackage(listed, { root, source });
+
+        return found && { ...found, root: found.root.href };
+      },
+      source,
+      extensions: registered,
+      statement: choices.get(name)?.statement,
+    });
+
+    packages.set(name, { ...loaded, root: new URL(loaded.root) });
   }
 
   return createProjectConfig({

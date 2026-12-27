@@ -73,6 +73,6 @@ describe("environments.execution", () => {
         name: "worker",
         execution: { globals: "deno" },
       }).resolve("environments.execution");
-    }).rejects.toThrow(/"environmentPresets".*at execution\.globals/s);
+    }).rejects.toThrow(/`environmentPresets`.*`execution\.globals`/s);
   });
 });

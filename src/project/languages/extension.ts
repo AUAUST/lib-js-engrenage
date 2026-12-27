@@ -19,7 +19,7 @@ export default {
   owns: {
     slots: {
       "languages.comments": {
-        cardinality: "one",
+        kind: "bucket",
         entry: commentSyntaxEntry,
       },
       "languages.toolchains": {

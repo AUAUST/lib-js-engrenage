@@ -1,4 +1,5 @@
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
+import { collectExtensions } from "@auaust/nexus/extensions";
 import { isString } from "@auaust/toolkit";
 import {
   assemble,
@@ -25,7 +26,6 @@ import {
   type KeyedSection,
 } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
-import { collectExtensions } from "#nexus/extensions";
 import { unpresettable } from "#project/config/constants";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
@@ -96,7 +96,6 @@ export function createProjectConfig({
 
   const registry = collectExtensions<Extension, ConfigResolver>(extensions, {
     choices,
-    slotKind: "slots",
     isActive: isExtensionActive,
     explainInactive,
     matches(read, produced): boolean {
@@ -115,7 +114,7 @@ export function createProjectConfig({
 
   checkDirectiveNames(registry);
 
-  checkPresetActivations(extensions);
+  checkPresetActivations(registry);
 
   async function refuse(
     key: string,

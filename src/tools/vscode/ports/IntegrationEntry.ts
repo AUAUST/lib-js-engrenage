@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { SettingsResolver } from "#tools/vscode/ports/SettingsResolver.ts";
 import type { Settings } from "#tools/vscode/types";
 import type { PackageNames } from "#types";

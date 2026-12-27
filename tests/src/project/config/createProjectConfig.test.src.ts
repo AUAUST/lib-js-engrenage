@@ -3,12 +3,16 @@ import { describe, expect, test } from "vitest";
 
 import { map, toSorted } from "@auaust/toolkit/array";
 import { keys } from "@auaust/toolkit/object";
+import type {
+  EntryShape,
+  ExtensionShape,
+  Registry,
+} from "@auaust/nexus/extensions";
 
 import { declare, declareSection, type Resolver } from "#foundation/options";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import type { EntryShape, ExtensionShape, Registry } from "#nexus/extensions";
 import type {
   ConfigContext,
   ConfigResolver,
@@ -257,7 +261,7 @@ describe("createProjectConfig", () => {
     );
   });
 
-  test("rejects a listed extension whose slot entries are not a list, naming the path", () => {
+  test("rejects a listed extension whose slot entries are not a list, naming the slot", () => {
     expect(() => {
       return createConfig({
         extensions: [
@@ -269,9 +273,36 @@ describe("createProjectConfig", () => {
           },
         ],
       });
-    }).toThrow(
-      /Invalid extensions config[\s\S]*at 0\.contributes\.sync\.targets/u,
-    );
+    }).toThrow(/x contributes to `sync\.targets`[\s\S]*is no list/u);
+  });
+
+  test("takes versioned contributions, an extension activating on a preset stated so", () => {
+    const { context } = createConfig({
+      extensions: [
+        {
+          name: "versioned",
+          contributes: {
+            presets: {
+              version: "1.0",
+              entries: [
+                {
+                  name: "versioned-preset",
+                  traits: [],
+                },
+              ],
+            },
+          },
+        },
+        {
+          name: "activated",
+          when: { preset: "versioned-preset" },
+        },
+      ],
+    });
+
+    expect(
+      context.registry.registered("presets").map(({ entry }) => entry.name),
+    ).toContain("versioned-preset");
   });
 
   test("rejects a listed extension owning a key without load, naming the path", () => {
@@ -315,7 +346,7 @@ describe("createProjectConfig", () => {
     const config = createGatedConfig({});
 
     const registry: Registry<
-      ExtensionShape<object, Readonly<Record<string, EntryShape>>>
+      ExtensionShape<Readonly<Record<string, EntryShape>>>
     > = config.context.registry;
 
     const open: Resolver<ConfigContext> = config;

@@ -1,11 +1,11 @@
 import { defineConfig } from "eslint/config";
 
+import { isModuleEntry } from "@auaust/nexus/extensions";
 import { isFunction } from "@auaust/toolkit";
 import { flatMap, includes, isNonEmptyArray, map } from "@auaust/toolkit/array";
 import { entries, getOwn, hasOwn, keys, record } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
-import { isModuleEntry } from "#nexus/extensions";
 import {
   defaultPacks,
   pluginName,

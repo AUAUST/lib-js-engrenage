@@ -21,8 +21,8 @@ import type {
   AgentRuleGenerator,
   InstructionEntry,
 } from "@auaust/metalbrain/instructions";
+import type { PackageSource } from "@auaust/nexus/extensions";
 
-import type { PackageSource } from "#nexus/extensions";
 import type { LoadedConfig } from "#project/config";
 import type { StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";

@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { Formatter } from "#project/format/ports/Formatter.ts";
 import type { PackageName } from "#types";
 

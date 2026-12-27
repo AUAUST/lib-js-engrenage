@@ -94,7 +94,7 @@ export const boundaries: readonly {
   },
   {
     name: "nexus",
-    directories: ["src/nexus", "src/foundation/options"],
+    directories: ["src/foundation/options"],
     imports: [
       "#foundation/modules",
       "#foundation/thrown",

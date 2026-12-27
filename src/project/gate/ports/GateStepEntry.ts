@@ -1,5 +1,6 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Lazy } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 import type { GateCheck } from "#project/gate/ports/GateCheck.ts";
 import type { GateRun } from "#project/gate/ports/GateRun.ts";
 import type { GateStage } from "#project/gate/ports/GateStage.ts";

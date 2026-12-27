@@ -1,10 +1,12 @@
-import { realpath } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
+import { isString } from "@auaust/toolkit";
 import { get } from "@auaust/toolkit/object";
 
 import { findInstalledManifest } from "#foundation/data/operations/findInstalledManifest.ts";
 import { createResolutionBase } from "#foundation/data/utils/createResolutionBase.ts";
+import { parseJson } from "#foundation/json";
 import { describeThrown } from "#foundation/thrown";
 import type { ExportLocator, InstalledPackage } from "#foundation/data/types";
 import type { Directory, PackageName } from "#types";
@@ -78,7 +80,13 @@ export async function findInstalledPackage(
     };
   }
 
+  const version = get(
+    parseJson(await readFile(manifest, "utf-8"), manifest),
+    "version",
+  );
+
   return {
+    version: isString(version) ? version : "0.0.0",
     root: new URL(".", pathToFileURL(await realpath(manifest))),
     locate,
   };

@@ -1,4 +1,5 @@
-import type { Registry } from "#nexus/extensions";
+import type { Registry } from "@auaust/nexus/extensions";
+
 import type { ConfigResolver, Extension } from "#project/config/types";
 
 export function checkFileParts(

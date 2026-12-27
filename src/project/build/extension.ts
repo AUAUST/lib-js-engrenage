@@ -10,7 +10,7 @@ export default {
   name: "project/build",
   owns: {
     slots: {
-      "build.tools": { cardinality: "one", entry: buildToolEntry },
+      "build.tools": { kind: "bucket", entry: buildToolEntry },
     },
     keys: {
       "build": {

@@ -1,9 +1,9 @@
 import type { Reporter } from "@auaust/extendo/reports";
+import type { Registry } from "@auaust/nexus/extensions";
 
 import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
 import type { Filesystem } from "#foundation/filesystem";
-import type { Registry } from "#nexus/extensions";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";
 import type { LoadedConfig } from "#project/config/types/LoadedConfig.ts";

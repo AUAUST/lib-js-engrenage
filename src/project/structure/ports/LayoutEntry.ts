@@ -1,6 +1,7 @@
+import type { EntryShape } from "@auaust/nexus/extensions";
+
 import type { Layout } from "#batiment/structure";
 import type { Loadable } from "#foundation/modules";
-import type { EntryShape } from "#nexus/extensions";
 
 /**
  * A layout, contributed to the `layouts` slot: the shape of an environment's

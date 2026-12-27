@@ -2,15 +2,6 @@ purpose: The extension registry and extension declarations.
 taps:
   - {id: BL-e81759, at: 2026-12-22T03:13:55Z}
 entries:
-  - id: BL-abc925
-    title: Extension registry erases declaration types
-    sites:
-      - src/nexus/extensions/utils/collectExtensions.ts:74
-      - src/nexus/extensions/utils/createRegistry.ts:26
-      - src/nexus/extensions/utils/createRegistry.ts:153
-    why: "`ExtensionShape` types `owns` and `contributes` as `object`, so reads cast them; the slot policy union is restated twice; per-kind and per-slot maps erase declaration and entry types. Related: #331."
-    want: typed declarations and entries through the registry; one slot policy union.
-    created: 2026-11-22T00:00:00Z
   - id: BL-e60bb8
     title: The tsc constant is re-exported only for its extension
     sites:
@@ -63,3 +54,10 @@ entries:
     why: nexus drops unnamed fields, and TypeScript accepts a schema leaving an optional one out
     want: a field added to an entry type alone fails a check
     created: 2026-12-27T02:40:14Z
+  - id: BL-66db03
+    title: An extension activating on a renamed preset stays inactive under the former name
+    sites:
+      - src/project/config/utils/isExtensionActive.ts
+    why: Nexus selects a preset by a former name, while activation compares the name the config writes with the one `when.preset` states.
+    want: activation resolving both names through the registry
+    created: 2026-12-27T03:14:33Z

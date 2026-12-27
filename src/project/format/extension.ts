@@ -10,7 +10,7 @@ export default {
   owns: {
     slots: {
       "format.formatters": {
-        cardinality: "one",
+        kind: "bucket",
         entry: formatterEntry,
       },
     },
