@@ -59,6 +59,7 @@ export function createProjectConfig({
   root,
   raw,
   configFile,
+  builtins = listBuiltinExtensions(),
   packages = new Map(),
   filesystem = createFilesystem(root),
   reporter = createConsoleReporter(),
@@ -67,6 +68,10 @@ export function createProjectConfig({
   raw: RawConfig;
   configFile: File | undefined;
   /**
+   * Engrenage's own extensions, by default without what other packages declare.
+   */
+  builtins?: readonly Extension[];
+  /**
    * The extension standing for each package `raw` lists by name.
    */
   packages?: ReadonlyMap<PackageName, Extension>;
@@ -74,8 +79,6 @@ export function createProjectConfig({
   reporter?: Reporter;
 }): LoadedConfig {
   const source = configFile ?? root;
-
-  const builtins = listBuiltinExtensions();
 
   const { extensions: listedOptions, choices } = readExtensions(raw, {
     source,
@@ -206,6 +209,7 @@ export function createProjectConfig({
       root,
       raw,
       configFile,
+      builtins,
       packages,
       reporter: copied,
     });

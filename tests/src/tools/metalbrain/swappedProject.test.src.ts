@@ -312,9 +312,21 @@ test("a half-done swap fails, naming what is left", async () => {
 });
 
 const cursorPackage = {
-  "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./commands/constants":"./constants.js"}}',
+  "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./commands/constants":"./constants.js","./instructions/constants":"./instructions.js"}}',
+  "node_modules/@auaust/metalbrain/instructions.js": "export const instructionSlot = {};",
   "node_modules/@auaust/metalbrain/constants.js": 'export const ownAgents = [{ name: "cursor", variables: { shell: "CURSOR_AGENT" } }];',
 };
+
+test("the config refuses an installed metalbrain declaring no instruction slot", async () => {
+  const { root } = createProject({
+    ...cursorPackage,
+    "node_modules/@auaust/metalbrain/instructions.js": "export {};",
+  });
+
+  await expect(loadConfig(root)).rejects.toThrow(
+    "exports no `instructionSlot`: upgrade it with @auaust/engrenage",
+  );
+});
 
 test("`agents.preferred` takes an agent the declared package alone states, and refuses one none does", async () => {
   async function loadPreferring(name: string) {

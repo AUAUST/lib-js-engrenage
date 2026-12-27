@@ -20,6 +20,12 @@ export default defineVitestConfig.at(import.meta.url)(
     ],
     test: {
       testTimeout: 10_000,
+      // @debt holds only while metalbrain is linked: Vite transforms a checkout outside `node_modules`, so the configs it imports run through Vite, not Node; remove once metalbrain is installed again, or treat linked packages as installed in every test config
+      server: {
+        deps: {
+          external: [/\/metalbrain\/dist\//u],
+        },
+      },
     },
   },
   async (config) => {

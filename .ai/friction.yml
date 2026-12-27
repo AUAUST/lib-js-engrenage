@@ -2932,3 +2932,13 @@ entries:
     tried: planning issue check and publish on one list held in a variable
     stopped: the hook refuses expansions; repeated the list in single quotes
     created: 2026-12-27T08:09:02Z
+  - id: FR-7809e0
+    subject: shell hook refusing expansions before metalbrain
+    tried: positional parameters as issue refs; an echoed line of equal signs
+    stopped: both refused; listed the refs, split the command
+    created: 2026-12-27T08:39:44Z
+  - id: FR-f738b0
+    subject: linked package transformed by Vitest
+    tried: ran the build output tests with metalbrain linked
+    stopped: Vite ran its config imports, so the source guard failed 23 tests; vitest.config.ts now lists it external
+    created: 2026-12-27T08:49:28Z

@@ -11,7 +11,7 @@ import { resolve } from "#foundation/filesystem";
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
-import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
+import { loadBuiltinExtensions } from "#project/config/operations/loadBuiltinExtensions.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import type { Extension, LoadedConfig, RawConfig } from "#project/config/types";
 import type { Directory, PackageName } from "#types";
@@ -57,7 +57,7 @@ async function createConfig(
 
   const source = file ?? root;
 
-  const builtins = listBuiltinExtensions();
+  const builtins = await loadBuiltinExtensions(root);
 
   const { extensions: listed, choices } = readExtensions(input, {
     source,
@@ -93,6 +93,7 @@ async function createConfig(
     root,
     raw: input,
     configFile: file,
+    builtins,
     packages,
     reporter,
   });

@@ -33,6 +33,7 @@ import type {
   endMarker,
   handoffsDirectory,
   instructionDirectories,
+  instructionSlot,
   reportsDirectory,
   rulesDirectory,
   wordCapsFileName,
@@ -105,6 +106,7 @@ interface Entries {
   readonly "instructions/constants": {
     readonly endMarker: typeof endMarker;
     readonly instructionDirectories: typeof instructionDirectories;
+    readonly instructionSlot: typeof instructionSlot;
     readonly handoffsDirectory: typeof handoffsDirectory;
     readonly reportsDirectory: typeof reportsDirectory;
     readonly rulesDirectory: typeof rulesDirectory;

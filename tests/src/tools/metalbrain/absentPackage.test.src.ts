@@ -14,7 +14,7 @@ registerHooks({
   },
 });`;
 
-test("the config, every built-in extension and the metalbrain entry load without metalbrain's package", async () => {
+test("the config, every built-in extension and the metalbrain entry load without metalbrain's package, instructions still contributed", async () => {
   await expect(
     recordLoadedModules(
       'await import("@auaust/metalbrain/lint");',
@@ -24,6 +24,20 @@ test("the config, every built-in extension and the metalbrain entry load without
 
   const { root } = createTemporaryProject({
     "package.json": JSON.stringify({ name: "project", type: "module" }),
+    ".config/engrenage.ts": `export default {
+  extensions: [
+    {
+      name: "own",
+      contributes: {
+        "agents.instructions": [
+          { kind: "rule", name: "guide", category: "fixture" },
+          { kind: "skill", name: "guide", category: "fixture" },
+        ],
+      },
+    },
+    { own: { "agents.instructions": { "skill/guide": false } } },
+  ],
+};`,
   });
 
   const loaded = await recordLoadedModules(
@@ -31,7 +45,18 @@ test("the config, every built-in extension and the metalbrain entry load without
 await import("#tools/metalbrain/entry.ts");
 const { loadConfig } = await import("#project/config");
 const config = await loadConfig(${JSON.stringify(root)}, { searchParents: false });
-await config.resolve("agents");`,
+await config.resolve("agents");
+const taken = config.context.registry
+  .registered("agents.instructions")
+  .map(({ extension, entry }) => extension.name + ":" + entry.kind + "/" + entry.name);
+for (const expected of ["@auaust/batiment:", "@auaust/metalbrain:rule/typescript", "own:rule/guide"]) {
+  if (!taken.some((name) => name.startsWith(expected))) {
+    throw new Error("Expected " + expected + " among " + taken.join(", "));
+  }
+}
+if (taken.includes("own:skill/guide")) {
+  throw new Error("Expected the skill to be left out");
+}`,
     refusePackage,
   );
 

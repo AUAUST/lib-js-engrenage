@@ -6,7 +6,6 @@ import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
 import { loadConfig } from "@auaust/metalbrain/config";
 
 import { loadConfig as loadProjectConfig } from "#project/config";
-import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -101,9 +100,7 @@ test("a metalbrain option left in the engrenage config fails, but never the shel
     '{ agents: { compass: "Old." }, github: { labels: {} } }',
   );
 
-  const config = await loadConfig(project.root, {
-    reporter: createTestReporter(),
-  });
+  const config = await loadConfig(project.root);
 
   const guards = await config?.loadHost();
 
@@ -119,9 +116,7 @@ test("a metalbrain option left in the engrenage config fails, but never the shel
 });
 
 test("a package listing itself is read from its source, any other as installed", async () => {
-  const config = await loadConfig(repositoryRoot, {
-    reporter: createTestReporter(),
-  });
+  const config = await loadConfig(repositoryRoot);
 
   const host = await config?.loadHost();
 

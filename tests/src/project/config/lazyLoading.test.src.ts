@@ -9,7 +9,7 @@ import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../../", import.meta.url));
 
-const allowed = /\/(?:extension|constants)\.ts$/u;
+const allowed = /\/(?:extension|constants)\.ts$|^src\/tools\/metalbrain\/package\//u;
 
 const definers = {
   eslint: "#tools/eslint/config/defineEslintConfig",
@@ -40,7 +40,7 @@ function within(files: readonly string[], directory: string, except?: string) {
 
 // @debt asserts which modules load, an implementation detail, instead of behaviour (BL-9f2b2c)
 describe("lazy loading", () => {
-  test("loads only the extensions and constants of the domains a config reads through its registry", async () => {
+  test("loads only the extensions and constants of the domains a config reads through its registry, and what finds the slot metalbrain declares", async () => {
     const files = await recordLoadedFiles(
       `const { loadConfig } = await import("#project/config");\nconst config = await loadConfig(${JSON.stringify(getFixture("projects/external"))}, { searchParents: false });\nconfig.context.registry.list("slots");`,
     );

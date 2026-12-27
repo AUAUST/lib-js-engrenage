@@ -1,27 +1,13 @@
-import {
-  array,
-  boolean,
-  custom,
-  function_,
-  intersect,
-  looseObject,
-  object,
-  optional,
-  picklist,
-  record,
-  string,
-  union,
-} from "valibot";
+import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isFunction, isPlainObject } from "@auaust/toolkit";
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 import type {
   AgentFiller,
   AgentRuleGenerator,
   InstructionEntry,
 } from "@auaust/metalbrain/instructions";
-import type { PackageSource } from "@auaust/nexus/extensions";
 
 import type { LoadedConfig } from "#project/config";
 import type { StopCheck } from "#tools/metalbrain/types";
@@ -58,41 +44,6 @@ export const defaultInstructionFiles = freeze([
   ".claude/agents/*.md",
   ".claude/shared/*.md",
 ] as const) satisfies Globs;
-
-/**
- * Where a listed package states its entries for the `agents.instructions` slot.
- */
-export const agentsPackageSource = freeze({
-  path: "agents",
-  key: "instructions",
-  flags: ["shipsOthers"],
-} as const) satisfies PackageSource;
-
-const readNeed = picklist(["always", "sessions", "condition"]);
-
-// @debt metalbrain owns this type: `custom` asserts it and unknown fields stay, until its own declaration is taken
-/**
- * Shape of each entry contributed to the `agents.instructions` slot.
- */
-export const instructionEntry: StandardSchemaV1<
-  unknown,
-  InstructionEntry
-> = intersect([
-  custom<InstructionEntry>(isPlainObject, "Expected an instruction entry"),
-  looseObject({
-    kind: picklist(["section", "rule", "skill", "agent"]),
-    name: string(),
-    category: string(),
-    default: optional(boolean()),
-    when: optional(function_()),
-    paths: optional(union([array(string()), function_()])),
-    invocation: optional(picklist(["explicit", "implicit"])),
-    description: optional(string()),
-    body: optional(string()),
-    readings: optional(record(string(), readNeed)),
-    readers: optional(record(string(), readNeed)),
-  }),
-]);
 
 /**
  * Shape of each entry contributed to the `agents.fillers` slot.

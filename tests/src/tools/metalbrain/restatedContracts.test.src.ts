@@ -5,28 +5,21 @@ import {
   claudeSettingsFile as packagedClaudeSettingsFile,
 } from "@auaust/metalbrain/claude/constants";
 import {
+  instructionSlot,
   agentsFile as packagedAgentsFile,
-  instructionEntry as packagedEntry,
-  agentsPackageSource as packagedSource,
 } from "@auaust/metalbrain/instructions/constants";
 
+import { loadConfig } from "#project/config";
 import {
   claudeFile,
   claudeSettingsFile,
 } from "#tools/metalbrain/claude/constants";
-import {
-  agentsFile,
-  agentsPackageSource,
-  instructionEntry,
-} from "#tools/metalbrain/constants";
+import { agentsFile } from "#tools/metalbrain/constants";
 
-test("packages state agent instructions to engrenage as they do to metalbrain", () => {
-  expect(agentsPackageSource).toEqual(packagedSource);
+test("engrenage offers the instruction slot metalbrain declares", async () => {
+  const { registry } = (await loadConfig(import.meta.dirname)).context;
 
-  const shape = JSON.stringify(instructionEntry);
-
-  expect(shape).toContain(JSON.stringify(packagedEntry));
-  expect(shape).toContain('"invocation"');
+  expect(registry.get("slots", "agents.instructions")).toBe(instructionSlot);
 });
 
 test("engrenage and metalbrain name the same agent files", () => {
