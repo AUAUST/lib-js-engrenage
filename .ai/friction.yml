@@ -373,6 +373,7 @@ taps:
   - {id: FR-a80aff, at: 2026-12-27T02:01:19Z, note: dispatch guard on a parent issue}
   - {id: FR-3d32cd, at: 2026-12-27T02:25:04Z, note: extension files refusing slot schemas outside constants}
   - {id: FR-610558, at: 2026-12-27T02:25:06Z, note: grep --include glob unquoted under zsh}
+  - {id: FR-06e68e, at: 2026-12-27T02:40:12Z, note: zsh-only syntax in a shell command}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

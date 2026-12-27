@@ -152,6 +152,7 @@ extensions:
     - BL-e81759
     - BL-58a0bd
     - BL-0bf1db
+    - BL-b3b2da
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:

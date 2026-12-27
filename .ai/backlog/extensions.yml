@@ -56,3 +56,10 @@ entries:
       - Each slot's entry type joins Engrenage.Slots by a declare global block in its port module (e.g. src/project/languages/ports/ToolchainEntry.ts)
       - The bin, tests, scripts and tooling programs failed TS2353 on a tools extension contributing cli.commands until project/commands/extension.ts imported the port, marked @debt (#1218, e44d103ae)
     created: 2026-12-09T10:09:47Z
+  - id: BL-b3b2da
+    title: Nothing checks that a slot schema names each optional field of its entry type
+    sites:
+      - src/project/config/types/ConfigSlots.ts
+    why: nexus drops unnamed fields, and TypeScript accepts a schema leaving an optional one out
+    want: a field added to an entry type alone fails a check
+    created: 2026-12-27T02:40:14Z

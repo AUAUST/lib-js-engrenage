@@ -59,3 +59,9 @@ entries:
     why: "linking earlier would change what the #1439 agent measures"
     owner: "#1442"
     created: 2026-12-27T01:01:20Z
+  - id: PD-1bfb6e
+    subject: nexus work goes on its local main
+    what: "dispatch AUAUST/lib-js-nexus#10 and nexus fixes on main. Stated by the user: \"nexus is free on main\", answering \"May agents keep working directly on nexus's local main?\""
+    why: nothing is released from it yet
+    owner: "#1435"
+    created: 2026-12-27T02:11:16Z
