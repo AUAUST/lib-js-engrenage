@@ -35,3 +35,17 @@ entries:
     related:
       - BL-caff36
     created: 2026-12-26T22:39:49Z
+  - id: BL-07ec6b
+    title: Release pull requests merge without passing CI
+    sites:
+      - data/github/workflows
+      - AUAUST/lib-js-engrenage#1319
+    why: "Moved from #1319, closed as a placeholder."
+    want: Release pull requests of engrenage and its libraries run and pass their checks before they can merge.
+    facts:
+      - "Metalbrain #33, nexus #26 and toolkit #381 merged after their last CI run failed (gh run list on changeset-release/main, 2026-12-28)."
+      - "Engrenage #1438 has its CI runs held as action_required (gh run list, 2026-12-28)."
+    leads:
+      - gh run view suggests a workflow file issue on those failed runs, seen 2026-12-28; cause unchecked.
+      - A GitHub App token given to changesets/action may start the checks unapproved, needing a secret per repository (#1319, 2026-12-22).
+    created: 2026-12-27T23:21:30Z

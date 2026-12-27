@@ -4,6 +4,7 @@ taps:
   - {id: BL-2b2967, at: 2026-11-25T11:55:05Z, note: "main cap raised to 4865 for the 65-word Compass (#917); cut back to 4800 in #921"}
   - {id: BL-914217, at: 2026-11-30T01:01:57Z, note: same hook-restating clause at data/metalbrain/skills/walking.md:88}
   - {id: BL-914217, at: 2026-11-30T14:29:08Z, note: "#1100 (hint check, 3df41821d) takes none of it: hints never enforce"}
+  - {id: BL-c328ba, at: 2026-12-27T23:39:07Z, note: "0.5 suffices, tried on 80db1a3: state readers of the structure rule in place of readings; changesets rule tests .changeset/config.json; tools/metalbrain/agents/constants.ts must state 2.0 too"}
 entries:
   - id: BL-2b2967
     title: Always-loaded context carries rules only some edits need
@@ -67,3 +68,12 @@ entries:
     leads:
       - A consumer turning tsx on in some environments lost the rule on 185 .tsx files upgrading to 0.33.1, 2026-12-26; it lists the globs by hand
     created: 2026-12-25T23:28:34Z
+  - id: BL-c328ba
+    title: Engrenage states its own instructions in the former slot form
+    sites:
+      - src/tools/metalbrain/constants.ts
+      - src/project/structure/constants.ts
+    why: Metalbrain 0.5 reads bare lists through an upgrade, with a notice.
+    want: They are definitions of slot version 2.0, their Markdown texts using named slots instead of markers.
+    done: No sync notice names engrenage, and what hides it is removed.
+    created: 2026-12-27T23:22:41Z

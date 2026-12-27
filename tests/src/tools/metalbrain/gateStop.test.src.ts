@@ -59,6 +59,31 @@ function runStop(payload: { cwd: string; agent_type?: string }): {
   };
 }
 
+function editFile(
+  { project, payload }: Awaited<ReturnType<typeof createRepository>>,
+  file: string,
+  content: string,
+  run: { agent_id?: string } = payload,
+) {
+  project.write(file, content);
+
+  const { status, output } = runExecutable(
+    project.root,
+    ["metalbrain", "hook", "claude", "PostToolUse"],
+    {
+      ...run,
+      session_id: payload.session_id,
+      cwd: project.root,
+      transcript_path: project.resolve("node_modules/transcript.jsonl"),
+      tool_name: "Write",
+      tool_use_id: "edit",
+      tool_input: { file_path: project.resolve(file) },
+    },
+  );
+
+  expect(status, output).toBe(0);
+}
+
 async function hasMarker(root: string): Promise<boolean> {
   const cache = await (await loadConfig(root)).resolve("cache");
 
@@ -72,9 +97,11 @@ describe(
   { timeout: measuredTimeout({ secondsAlone: 13.7 }) },
   () => {
     test("blocks the first stop on a failing tree, lets the second through and blocks again after a change", async () => {
-      const { project, payload } = await createRepository();
+      const repository = await createRepository();
 
-      project.write("fail", "first\n");
+      const { project, payload } = repository;
+
+      editFile(repository, "fail", "first\n");
 
       const { block } = runStop(payload);
 
@@ -88,20 +115,23 @@ describe(
 
       expect(runStop(payload).block).toBeUndefined();
 
-      project.write("fail", "second\n");
+      editFile(repository, "fail", "second\n");
 
       expect(runStop(payload).block).toBeDefined();
 
       rmSync(project.resolve("fail"));
+      editFile(repository, "passing", "content\n");
 
       expect(runStop(payload).block).toBeUndefined();
       expect(await hasMarker(project.root)).toBe(false);
     });
 
     test("gates the session's own stop only while it runs a gated agent", async () => {
-      const { project } = await createRepository();
+      const repository = await createRepository();
 
-      project.write("fail", "content\n");
+      const { project } = repository;
+
+      editFile(repository, "fail", "content\n", {});
 
       const session = { session_id: "session", cwd: project.root };
 
@@ -117,9 +147,11 @@ describe(
     });
 
     test("lets a passing tree stop at once", async () => {
-      const { project, payload } = await createRepository();
+      const repository = await createRepository();
 
-      project.write("passing", "content\n");
+      const { project, payload } = repository;
+
+      editFile(repository, "passing", "content\n");
 
       expect(runStop(payload)).toEqual({ output: "" });
       expect(await hasMarker(project.root)).toBe(false);

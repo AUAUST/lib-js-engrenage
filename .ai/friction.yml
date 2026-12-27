@@ -388,6 +388,11 @@ taps:
   - {id: FR-dffcf9, at: 2026-12-27T14:15:33Z, note: draft check on issues of another repository}
   - {id: FR-da01ad, at: 2026-12-27T15:39:50Z, note: shell habits refused by hooks}
   - {id: FR-98ed18, at: 2026-12-27T15:42:57Z, note: unquoted glob in a grep option}
+  - {id: FR-2af10d, at: 2026-12-27T19:46:29Z, note: gh issue view refused}
+  - {id: FR-8bd0ad, at: 2026-12-27T19:46:30Z, note: unquoted = word in zsh}
+  - {id: FR-eb4aa9, at: 2026-12-27T21:40:07Z, note: zsh-only expansion in a shell command}
+  - {id: FR-da01ad, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
+  - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3024,3 +3029,38 @@ entries:
     tried: ran the suite in a scratch clone of the checkout
     stopped: restatedContracts.test.src.ts fails there on unmodified source; confirmed it passes in the checkout
     created: 2026-12-27T19:05:07Z
+  - id: FR-fc5e66
+    subject: zsh traps in ad hoc shell loops
+    tried: separator of equal signs; ${p} expansion over an escaped hash
+    stopped: hook refusal, then bad substitution; quoted one, dropped the other check
+    created: 2026-12-27T21:36:06Z
+  - id: FR-1e716d
+    subject: pnpm exec eslint crashing in engrenage
+    tried: pnpm exec eslint --stdin on a gate file at 9e5ef10f4
+    stopped: loadStructureContract threw reading 'formerNames' in nexus declareObject; pnpm engrenage eslint passed; probed in the store
+    created: 2026-12-27T21:41:21Z
+  - id: FR-581383
+    subject: vitest cache across swapped dependencies
+    tried: running tests on another metalbrain version in a scratch clone
+    stopped: node_modules/.vitest-cache kept the former package; deleted it
+    created: 2026-12-27T23:21:48Z
+  - id: FR-fe2b31
+    subject: variable in metalbrain arguments refused by hook
+    tried: looping --help over several metalbrain commands
+    stopped: hook refuses expansions; listed the commands of each log instead
+    created: 2026-12-27T23:39:11Z
+  - id: FR-872038
+    subject: commit -n in a scratch clone refused
+    tried: a comparison commit in a scratch clone (analyser)
+    stopped: commit guard applies there too; copied the files instead
+    created: 2026-12-27T23:39:15Z
+  - id: FR-25c178
+    subject: types metalbrain 0.5.0 leaves unexported or partial
+    tried: typing the instruction slot and filtering ProjectSource findings
+    stopped: InstructionContribution is unexported and ProjectFinding omits source; inferred the first from the slot schema, narrowed the second with in
+    created: 2026-12-27T23:40:45Z
+  - id: FR-d96554
+    subject: NODE_PATH set by the metalbrain launcher
+    tried: stopping under the stop gate
+    stopped: the alias test of createEslintConfig resolves valibot through it and fails; reproduced alone with that NODE_PATH, BL-e92583
+    created: 2026-12-27T23:40:48Z

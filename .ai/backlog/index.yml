@@ -14,6 +14,7 @@ agent-instructions:
     - BL-29b167
     - BL-a8da00
     - BL-53c34f
+    - BL-c328ba
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -159,6 +160,7 @@ extensions:
     - BL-e799bf
     - BL-1349b4
     - BL-9a4ba5
+    - BL-98196d
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -192,6 +194,7 @@ gate:
     - BL-7d65f9
     - BL-e894f4
     - BL-e62fbf
+    - BL-187ca2
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -209,6 +212,7 @@ github:
     - BL-1b3d98
     - BL-caff36
     - BL-b761af
+    - BL-07ec6b
 grammaire:
   purpose: "The planned @auaust/grammaire library: parses and composes text formats by their own grammar (Markdown, JSON, TOML, shell words and commands, comments), text in and text out, never paths, files, syntax trees or generated source code."
   entries:
@@ -247,6 +251,10 @@ lefthook:
   entries:
     - BL-1548ee
     - BL-2c0fdf
+libraries:
+  purpose: "Upkeep of the AUAUST libraries consuming engrenage: the engrenage they hold, their privacy and license."
+  entries:
+    - BL-9a90e3
 machinery:
   purpose: "The planned @auaust/machinery library: swappable abstractions over system operations (filesystem, paths, parsers) shared by all AUAUST projects."
   entries:

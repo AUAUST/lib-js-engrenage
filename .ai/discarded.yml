@@ -1294,3 +1294,15 @@ entries:
     facts:
       - A workspace reads the root config values as a default source named "root config" (src/project/config/factories/createProjectConfig.ts).
     created: 2026-12-27T05:51:18Z
+  - id: DS-72e570
+    subject: Vitest in the stop gate
+    need: refusing an agent whose own changes fail a test
+    reason: its verdict depends on machine load and other agents half-made edits, and it is the costliest step; the commit gate runs it
+    facts:
+      - "Owned tests take 4 to 20 s, escalated related runs 75 to 88 s, source: AUAUST/lib-js-engrenage#973"
+    created: 2026-12-27T21:39:54Z
+  - id: DS-bb6ba0
+    subject: per-file gate locks
+    need: stop gates on separate files not waiting on each other
+    reason: a stop gate writing nothing needs no lock; ESLint --fix-dry-run gives the verdict left after fixes
+    created: 2026-12-27T21:39:57Z

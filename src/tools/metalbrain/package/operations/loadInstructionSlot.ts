@@ -1,4 +1,3 @@
-import type { InstructionEntry } from "@auaust/metalbrain/instructions";
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
 import { metalbrain, packageJsonFile } from "#constants";
@@ -6,6 +5,7 @@ import { findInstalledPackage } from "#foundation/data";
 import { resolve } from "#foundation/filesystem";
 import { loadMetalbrain } from "#tools/metalbrain/package/operations/loadMetalbrain.ts";
 import type { PackageSlots } from "#project/config";
+import type { InstructionSlotEntry } from "#tools/metalbrain/types";
 import type { Directory } from "#types";
 
 /**
@@ -32,7 +32,7 @@ export async function loadInstructionSlot(
   const { version } = installed;
 
   const { instructionSlot }: {
-    readonly instructionSlot?: SlotDeclaration<InstructionEntry>;
+    readonly instructionSlot?: SlotDeclaration<InstructionSlotEntry>;
   } = await loadMetalbrain(root, "instructions/constants");
 
   if (instructionSlot === undefined) {

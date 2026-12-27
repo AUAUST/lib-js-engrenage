@@ -37,7 +37,7 @@ entries:
   - id: BL-9b78aa
     title: "`gate --worktree` in a shared checkout touches other sessions' work"
     why: "it fixes files other sessions changed, and its lint output interleaves runs from other worktrees (friction ×8; #615 › F25). #666 limits the stop gate to a session's files."
-    want: "`gate --worktree` scoped like #666's stop gate; output kept per run."
+    want: Fixes of `gate --worktree` limited to files named on the command line, whole-project checks unchanged; output kept per run
     created: 2026-11-22T00:00:00Z
   - id: BL-4d0247
     title: No check warns when a commit changes shipped files without a changeset
@@ -155,3 +155,10 @@ entries:
     why: A consumer merger wrote @debt markers through a double-quoted perl string, leaving comments opening with two spaces (lead from another project, 2026-12-19)
     want: The commit gate flags a comment opening with two spaces, whatever tool wrote it
     created: 2026-12-19T17:51:16Z
+  - id: BL-187ca2
+    title: No read-only ruff check of the files a run changed
+    sites:
+      - AUAUST/lib-js-engrenage#666
+    why: Once stops check only a run’s files, Python faults first show at the commit gate
+    want: ruff reporting, without writing, only what no fix resolves in given files
+    created: 2026-12-27T21:42:06Z

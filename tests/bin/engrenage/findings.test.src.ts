@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { join, map } from "@auaust/toolkit/array";
-import { split } from "@auaust/toolkit/string";
+import { filter, join, map } from "@auaust/toolkit/array";
+import { includes, split } from "@auaust/toolkit/string";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
@@ -159,6 +159,38 @@ describe(
       linkPrettier(project.resolve("node_modules/prettier"));
 
       expect(await runCounting("prettier:check", "package.json")).toEqual(none);
+    });
+
+    test("print another package's instructions read through upgrades, never engrenage's own", async () => {
+      const project = createProject(
+        'export default { extensions: ["@fixtures/subject"] };',
+      );
+
+      project.write(
+        "node_modules/@fixtures/subject/package.json",
+        JSON.stringify({
+          name: "@fixtures/subject",
+          version: "1.0.0",
+          type: "module",
+          exports: { "./agents": "./agents.js" },
+        }),
+      );
+
+      project.write(
+        "node_modules/@fixtures/subject/agents.js",
+        'export default { instructions: [{ kind: "rule", name: "subject", category: "fixture" }] };',
+      );
+
+      const { messages } = await runDefinition(engrenage, "sync");
+
+      const notices = filter(
+        map(messages, ({ text }) => text),
+        (text) => includes(text, "read through upgrades"),
+      );
+
+      expect(notices).toEqual([
+        expect.stringMatching(/Update @fixtures\/subject\.$/v),
+      ]);
     });
 
     test("a refused contribution or option stops a command and a hook reading it, neither printing findings", async () => {

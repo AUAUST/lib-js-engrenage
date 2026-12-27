@@ -3,12 +3,15 @@ import { existsSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { loadInstructionInputs } from "@auaust/metalbrain/commands";
-import { addAgentRules } from "@auaust/metalbrain/instructions";
+import {
+  addAgentRules,
+  defineInstruction,
+} from "@auaust/metalbrain/instructions";
 import metalbrain from "@auaust/metalbrain/package.json" with { type: "json" };
 import { addAgentSkills } from "@auaust/metalbrain/runtimes";
 import { filter, map } from "@auaust/toolkit/array";
 
-import { loadConfig } from "#project/config";
+import { loadConfig, type Extension } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -150,10 +153,42 @@ describe("listed packages", () => {
     );
   });
 
+  test("takes the definitions a package states", async () => {
+    const contributed = {
+      version: "2.0",
+      entries: [
+        defineInstruction({
+          kind: "rule",
+          name: "subject",
+          category: "fixture",
+          title: "Subject",
+          description: "The subject.",
+          paths: ["subject/**"],
+          body: { text: "rules/subject" },
+        }),
+      ],
+    } satisfies NonNullable<Extension["contributes"]>["agents.instructions"];
+
+    const project = createProject({
+      payload: `export default { instructions: ${JSON.stringify(contributed)} };`,
+    });
+
+    const { registry } = (await loadConfig(project.root)).context;
+
+    expect(
+      map(
+        filter(registry.registered("agents.instructions"), ({ extension }) => {
+          return extension.name === name;
+        }),
+        ({ entry }) => entry,
+      ),
+    ).toEqual(contributed.entries);
+  });
+
   test("a contribution newer than the installed metalbrain names it as the owner to update", async () => {
     const project = createProject({
-      payload: `export default { instructions: { version: "1.1", entries: [
-        { kind: "rule", name: "subject", category: "fixture", later: true },
+      payload: `export default { instructions: { version: "2.1", entries: [
+        { kind: "rule", name: "subject", category: "fixture", title: "Subject", description: "The subject.", body: { text: "rules/subject" }, later: true },
       ] } };`,
     });
 

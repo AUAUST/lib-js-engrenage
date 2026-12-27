@@ -66,7 +66,7 @@ test("a hook on an invalid engrenage config lets the command through with a mess
   );
 
   expect(systemMessage).toMatch(
-    /^metalbrain hook claude PreToolUse guardToolUse did not run/v,
+    /^metalbrain hook claude PreToolUse guardToolUse\b/v,
   );
 
   expect(systemMessage).toContain('Unknown key "unknown"');

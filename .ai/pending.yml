@@ -1,3 +1,6 @@
+taps:
+  - {id: PD-422c0d, at: 2026-12-27T23:38:58Z, note: "cause proven: async PostToolUse hooks in claudeHooks; .ai/reports/analyser-metalbrain-freeze.md, point 1; handed over 2026-12-28 for 0.5.1"}
+  - {id: PD-5e30b4, at: 2026-12-27T23:39:03Z, note: "not intended; reproduction in .ai/reports/analyser-metalbrain-freeze.md, point 3; handed over 2026-12-28 for 0.5.1"}
 entries:
   - id: PD-8cd347
     subject: split interscript#749 before its dispatch
@@ -47,3 +50,15 @@ entries:
     why: waits on the engrenage release holding de652e9e2
     owner: extendo
     created: 2026-12-27T15:47:09Z
+  - id: PD-b2b09d
+    subject: metalbrain 3d88861 reaching interscript
+    what: release holding run-scoped stops, then the store upgraded to it
+    why: "unreleased; main waits for metalbrain #51, publishing runs from main only, store takes ^0.3.0"
+    owner: "#666"
+    created: 2026-12-27T21:36:06Z
+  - id: PD-c8c59d
+    subject: "run-scoped stop gate, #666"
+    what: "correct #666 from .ai/reports/analyser-666-stop-scope.md, then dispatch its worker; no tests at a stop, since they are the costliest step, fail under load, and the commit gate runs them"
+    why: lands only on a metalbrain release holding `files`
+    owner: "#666"
+    created: 2026-12-27T21:42:06Z

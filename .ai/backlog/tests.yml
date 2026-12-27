@@ -29,6 +29,7 @@ taps:
   - {id: BL-c2ca61, at: 2026-12-27T00:14:17Z, note: "21ccaa396: 10 s default, 33 files keep a limit of five times their measured cost; #1439 tries root fixes on gateStop, init and eslint, whose findings decide whether the pattern extends"}
   - {id: BL-c2ca61, at: 2026-12-27T01:10:59Z, note: "2026-12-27: vitest.config.ts provides the source exports, no child process left; it ran in init's first test, not its slowest, which stays at 2.0 s alone on lazy module loading"}
   - {id: BL-c2ca61, at: 2026-12-27T01:19:20Z, note: "#1439 closed: about 0.5 s of a gate stop run from source is Node resolving 3338 # imports; answering them from a prebuilt map cut 1.96 to 1.46 s; none in dist"}
+  - {id: BL-e92583, at: 2026-12-27T23:44:57Z, note: "every stop gate started by node_modules/.bin/metalbrain sets it: createEslintConfig failed at two stops, 2026-12-28, passing in gate --all"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
