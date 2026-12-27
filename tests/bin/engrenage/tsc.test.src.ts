@@ -6,7 +6,6 @@ import { describe, expect, test } from "vitest";
 import { captureAction } from "@auaust/extendo/testing";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -72,7 +71,7 @@ function createSolution(
   return project;
 }
 
-describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
+describe("engrenage typecheck", () => {
   test("checks every project referenced by a solution tsconfig", async () => {
     createSolution(
       'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
@@ -192,7 +191,7 @@ describe("engrenage typecheck", { timeout: binaryTimeout }, () => {
   });
 });
 
-describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
+describe("engrenage typecheck environments", () => {
   test("names an environment with check: false as not type-checked", async () => {
     createSolution(
       'import { value } from "../src/index.ts";\n\nexport const text: number = value;\n',
@@ -308,7 +307,7 @@ describe("engrenage typecheck environments", { timeout: binaryTimeout }, () => {
   });
 });
 
-describe("engrenage typecheck:dist", { timeout: binaryTimeout }, () => {
+describe("engrenage typecheck:dist", () => {
   test("checks the tests.dist variant", async () => {
     createSolution("export const text: string = 1;\n", {
       "engrenage.config.ts": 'export default { preset: "library" };\n',

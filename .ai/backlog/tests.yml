@@ -30,13 +30,11 @@ entries:
     title: Test infrastructure gaps
     sites:
       - src/project/build/factories/createEmittedManifest.ts:25
-      - tests/scripts/codegen/generateApiDeclarations.test.src.ts:24
       - tests/setup.ts:15
       - tests/bin/batiment/map.test.src.ts:36
       - tests/src/project/config/resolveListOption.test.src.ts:1
-      - tests/helpers/binaryTimeout.ts:1
-    why: 'tsdown and Vite hooks untested, no real build with `clean: "emitted"`; a bare timeout beside `binaryTimeout`; every warning silenced; structure output untested; `foundation/options` tested from `project/config`''s mirror; a comment below `binaryTimeout` explains instead of naming.'
-    want: a build-level test; one named timeout scale; an owned logger so tests silence only expected warnings; structure test on its report; options test in its mirror; a name carrying the explanation.
+    why: "tsdown and Vite hooks untested, no real build with `clean: \"emitted\"`; every warning silenced; structure output untested; `foundation/options` tested from `project/config`'s mirror."
+    want: a build-level test; an owned logger so tests silence only expected warnings; structure test on its report; options test in its mirror.
     created: 2026-11-22T00:00:00Z
   - id: BL-bb583a
     title: Test setup reaches the package through workarounds
@@ -106,10 +104,10 @@ entries:
   - id: BL-c2ca61
     title: Workflow tests pay cold module loading and whole-project sync or init in each file's first test
     sites:
-      - tests/constants.ts:18
-    why: First test takes 1-2s alone and 5-9s beside other suites while later tests take milliseconds; preloading the pnpm action cut its first test from 2s to 28ms; each workflowTimeout budget (BL-adfd1d) hides this cost
+      - tests/helpers/measuredTimeout.ts
+    why: First test takes 1-2s alone and 5-9s beside other suites while later tests take milliseconds; preloading the pnpm action cut its first test from 2s to 28ms; `measuredTimeout` limits state the cost of the files over 2 s alone
     want: Split module loading from whole-project work in that cost, then make the operations or their fixtures cheap enough for vitest's default timeout under load
-    done: No test file uses workflowTimeout
+    done: No test file uses measuredTimeout
     created: 2026-11-27T15:01:19Z
   - id: BL-9f2b2c
     title: Tests assert on implementation, wall-clock time or printed output, failing working features

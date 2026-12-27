@@ -7,18 +7,16 @@ import { describe, expect, test, vi } from "vitest";
 import { createProjectConfig, type LoadedConfig } from "#project/config";
 import { entrypoint, index } from "#project/roles";
 import { runSync, settleChanges, type SyncDone } from "#project/sync";
-import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { expectSettledSync } from "#tests/helpers/expectSettledSync.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
-// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
-vi.setConfig({ testTimeout: workflowTimeout });
+vi.setConfig({ testTimeout: measuredTimeout({ secondsAlone: 2.3 }) });
 
 function createTarget(
   name: string,
@@ -422,15 +420,12 @@ describe("runSync with generated sources", () => {
     await expectSettledSync(config);
   });
 
-  test(
-    "maps a generated source for agents in the sync generating it",
-    { timeout: binaryTimeout },
-    () => {
-      const project = hostMetalbrain(
-        createTemporaryProject({
-          "package.json": '{ "name": "@fixture/project", "type": "module" }',
-          "tsconfig.json": "{}",
-          "engrenage.config.ts": String.raw`import { entrypoint, index } from ${JSON.stringify(import.meta.resolve("#project/roles"))};
+  test("maps a generated source for agents in the sync generating it", () => {
+    const project = hostMetalbrain(
+      createTemporaryProject({
+        "package.json": '{ "name": "@fixture/project", "type": "module" }',
+        "tsconfig.json": "{}",
+        "engrenage.config.ts": String.raw`import { entrypoint, index } from ${JSON.stringify(import.meta.resolve("#project/roles"))};
 
 export default {
   preset: "library",
@@ -451,23 +446,22 @@ export default {
   }],
 };
 `,
-          "src/entry.ts": "export const root = 1;\n",
-          "src/modules/a/index.ts": "export const a = 1;\n",
-        }),
-      );
+        "src/entry.ts": "export const root = 1;\n",
+        "src/modules/a/index.ts": "export const a = 1;\n",
+      }),
+    );
 
-      const {
-        status,
-        output,
-      } = runExecutable(project.root, ["engrenage", "sync"]);
+    const {
+      status,
+      output,
+    } = runExecutable(project.root, ["engrenage", "sync"]);
 
-      expect(status, output).toBe(0);
+    expect(status, output).toBe(0);
 
-      expect(project.read(".claude/rules/project-map/src.md")).toContain(
-        "└─ modules/  #modules/…  a*",
-      );
-    },
-  );
+    expect(project.read(".claude/rules/project-map/src.md")).toContain(
+      "└─ modules/  #modules/…  a*",
+    );
+  });
 
   test("drops a domain whose last file a generator removes from the structure later targets read", async () => {
     const domains: string[][] = [];

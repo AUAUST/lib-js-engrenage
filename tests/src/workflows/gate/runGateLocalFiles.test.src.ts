@@ -3,11 +3,11 @@ import { writeFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
-describe("runGate", { timeout: binaryTimeout }, () => {
+describe("runGate", { timeout: measuredTimeout({ secondsAlone: 2.8 }) }, () => {
   test("rejects local additions and modifications, but accepts deletions", async () => {
     const { project, git, commit } = await createGateRepository(undefined, [
       "prettier",

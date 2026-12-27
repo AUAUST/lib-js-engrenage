@@ -9,9 +9,9 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 
 const { run } = useEngrenageProgram();
@@ -45,7 +45,7 @@ async function createProject(languages: string) {
   return { project, git };
 }
 
-describe("uv", { timeout: binaryTimeout }, () => {
+describe("uv", { timeout: measuredTimeout({ secondsAlone: 3.3 }) }, () => {
   test("ignores a python foreign namespace's bytecode caches and maps its uv command", async () => {
     const { project, git } = await createProject('["python"]');
 

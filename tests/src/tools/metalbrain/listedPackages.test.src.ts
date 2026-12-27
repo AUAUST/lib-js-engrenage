@@ -9,9 +9,9 @@ import { addAgentSkills } from "@auaust/metalbrain/runtimes";
 import { loadConfig } from "#project/config";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
@@ -98,7 +98,7 @@ describe("listed packages", () => {
 
   test(
     "installs what a listed package states and removes it once unlisted",
-    { timeout: binaryTimeout },
+    { timeout: measuredTimeout({ secondsAlone: 3.1 }) },
     async () => {
       const project = createProject();
 

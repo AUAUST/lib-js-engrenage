@@ -8,8 +8,8 @@ import { expect, test } from "vitest";
 
 import { keys } from "@auaust/toolkit/object";
 
-import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 
 import manifest from "#package.json" with { type: "json" };
 
@@ -94,7 +94,7 @@ export default defineEslintConfig({}, async (config) => {
 
 test(
   "the packed package runs a command and types the config a project's lint config resolves",
-  { timeout: workflowTimeout },
+  { timeout: measuredTimeout({ secondsAlone: 2.4 }) },
   async () => {
     const { root, installed } = await createConsumer();
 

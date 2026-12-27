@@ -5,8 +5,8 @@ import { afterEach, describe, expect, test } from "vitest";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { stubUv } from "#tests/doubles/stubUv.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createPythonProject } from "#tests/helpers/createPythonProject.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 import { checkWithPytest } from "#tools/pytest/operations/checkWithPytest.ts";
 
@@ -48,7 +48,7 @@ afterEach(() => {
   process.exitCode = undefined;
 });
 
-describe("pytest", { timeout: binaryTimeout }, () => {
+describe("pytest", { timeout: measuredTimeout({ secondsAlone: 3.1 }) }, () => {
   test("syncs pytest.toml, ignores pytest's caches and names its command", async () => {
     const { project, git } = await createProject(true);
 

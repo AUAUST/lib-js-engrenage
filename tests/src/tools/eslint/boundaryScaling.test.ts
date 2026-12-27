@@ -75,4 +75,4 @@ test("lint time of the import rules grows linearly with the domains", async () =
   const large = await timeLint(80);
 
   expect(large).toBeLessThan(small * 16);
-}, 120_000);
+});

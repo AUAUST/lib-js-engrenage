@@ -7,11 +7,11 @@ import { listReferences } from "@auaust/metalbrain/instructions";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { createInitContext } from "#tests/helpers/createInitContext.ts";
 import { installMetalbrain } from "#tests/helpers/installMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { recordMetalbrainCalls } from "#tests/helpers/recordMetalbrainCalls.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
@@ -71,7 +71,7 @@ function run(root: string, ...command: Parameters<typeof runExecutable>[1]) {
 
 test(
   "sync fills the agent files from the declared package and leaves them settled",
-  { timeout: binaryTimeout * 3 },
+  { timeout: measuredTimeout({ secondsAlone: 5.4 }) },
   () => {
     const project = createProject({
       [rule]: "<!-- @reference @auaust/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
@@ -115,7 +115,6 @@ test.each([
   },
 ])(
   "commit messages naming a private repository, package declared: $declared, in a $visibility one, are refused: $refused",
-  { timeout: binaryTimeout },
   async ({ visibility, declared, refused }) => {
     const project = createProject({
       ".config/engrenage.mjs": `export default { github: { repositories: {
@@ -156,7 +155,7 @@ test.each([
 
 test(
   "sync, the gate, the lint pack, Git hooks and init call the declared package",
-  { timeout: binaryTimeout },
+  { timeout: measuredTimeout({ secondsAlone: 2.3 }) },
   async () => {
     const project = createProject({
       "CLAUDE.md": "@AGENTS.md\n",
@@ -282,39 +281,35 @@ test(
   },
 );
 
-test(
-  "a half-done swap fails, naming what is left",
-  { timeout: binaryTimeout },
-  async () => {
-    const uninstalled = createProject();
+test("a half-done swap fails, naming what is left", async () => {
+  const uninstalled = createProject();
 
-    await expect(
-      loadProjectSource(await loadConfig(uninstalled.root)),
-    ).rejects.toThrow("is not installed: run `pnpm install`");
+  await expect(
+    loadProjectSource(await loadConfig(uninstalled.root)),
+  ).rejects.toThrow("is not installed: run `pnpm install`");
 
-    const stated = createProject({
-      ".config/engrenage.mjs": 'export default { agents: { preferred: ["claude"], compass: "Old." } };\n',
-    });
+  const stated = createProject({
+    ".config/engrenage.mjs": 'export default { agents: { preferred: ["claude"], compass: "Old." } };\n',
+  });
 
-    linkMetalbrain(stated);
+  linkMetalbrain(stated);
 
-    await expect(
-      loadConfig(stated.root).then((config) => config.resolve("agents")),
-    ).rejects.toThrow(/Unknown key "compass".*\.config\/metalbrain\.ts/u);
+  await expect(
+    loadConfig(stated.root).then((config) => config.resolve("agents")),
+  ).rejects.toThrow(/Unknown key "compass".*\.config\/metalbrain\.ts/u);
 
-    const unconfigured = createProject();
+  const unconfigured = createProject();
 
-    rmSync(unconfigured.resolve(".config/metalbrain.mjs"));
+  rmSync(unconfigured.resolve(".config/metalbrain.mjs"));
 
-    linkMetalbrain(unconfigured);
+  linkMetalbrain(unconfigured);
 
-    await expect(
-      loadProjectSource(await loadConfig(unconfigured.root)),
-    ).rejects.toThrow(
-      "holds no .config/metalbrain.ts: create it, default-exporting `defineMetalbrainConfig.at(import.meta.url)()`",
-    );
-  },
-);
+  await expect(
+    loadProjectSource(await loadConfig(unconfigured.root)),
+  ).rejects.toThrow(
+    "holds no .config/metalbrain.ts: create it, default-exporting `defineMetalbrainConfig.at(import.meta.url)()`",
+  );
+});
 
 const cursorPackage = {
   "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./commands/constants":"./constants.js"}}',
@@ -349,7 +344,7 @@ test("`agents.preferred` takes an agent the declared package alone states, and r
 
 test(
   "sync and the gate fail on a package declared but not installed",
-  { timeout: binaryTimeout * 2 },
+  { timeout: measuredTimeout({ secondsAlone: 3 }) },
   () => {
     const project = createProject();
 

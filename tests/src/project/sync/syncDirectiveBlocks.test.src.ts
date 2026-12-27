@@ -1,7 +1,6 @@
 import { describe, expect, test } from "vitest";
 
 import { utils } from "#project/roles";
-import { workflowTimeout } from "#tests/constants.ts";
 import { createBarrelProject } from "#tests/helpers/createBarrelProject.ts";
 
 const extension = {
@@ -45,7 +44,7 @@ function createKit(files: Record<string, string>) {
   });
 }
 
-describe("blocks sync target", { timeout: workflowTimeout }, () => {
+describe("blocks sync target", () => {
   test("fills a directive's block in the files it declares, skipping line markers", async () => {
     const { project, sync } = createKit({
       "src/a.ts": "// @debt note\n// @greet x\n// @end\n",

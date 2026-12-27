@@ -47,3 +47,9 @@ entries:
     why: agents cannot write there
     owner: "#1436"
     created: 2026-12-26T22:32:50Z
+  - id: PD-12bd48
+    subject: CI time saved by the lint job
+    what: compare Check, Lint and shard durations over publish runs after 46849adcd with the 29 s median ceiling
+    why: only measurable once pushed and run in CI
+    owner: "#1229"
+    created: 2026-12-26T23:59:57Z

@@ -9,7 +9,6 @@ import { validate } from "#foundation/options";
 import { loadConfig } from "#project/config";
 import { eslintPackageJson } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { syncVscodeFiles } from "#tools/vscode";
 
@@ -17,7 +16,7 @@ const eslintEntry = fileURLToPath(
   new URL("../../../../src/tools/eslint/index.ts", import.meta.url),
 );
 
-describe("syncVscodeFiles", { timeout: binaryTimeout }, () => {
+describe("syncVscodeFiles", () => {
   test("shows the rules the ESLint config declares as info at info severity", async () => {
     const project = createTemporaryProject({
       "engrenage.config.ts": "export default {};\n",

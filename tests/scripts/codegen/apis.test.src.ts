@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
@@ -22,7 +21,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("codegen apis", { timeout: binaryTimeout }, () => {
+describe("codegen apis", () => {
   test("generates the timers group from the declarations of the worker lib", async () => {
     const project = createProject();
 

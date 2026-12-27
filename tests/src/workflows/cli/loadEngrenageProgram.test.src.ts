@@ -6,9 +6,9 @@ import { number, object, optional, parse, string } from "valibot";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { loadEngrenageProgram } from "#workflows/cli";
 
 const execute = promisify(execFile);
@@ -276,25 +276,17 @@ describe("loadEngrenageProgram", () => {
     ).rejects.toBe(failure);
   });
 
-  test(
-    "runs the linked checkout's build instead of the installed build",
-    { timeout: binaryTimeout },
-    async () => {
-      expect((await runInstalled(true)).printed).toBe("checkout build");
-    },
-  );
+  test("runs the linked checkout's build instead of the installed build", async () => {
+    expect((await runInstalled(true)).printed).toBe("checkout build");
+  });
 
-  test(
-    "runs the installed build without a link",
-    { timeout: binaryTimeout },
-    async () => {
-      expect((await runInstalled(false)).printed).toBe("installed build");
-    },
-  );
+  test("runs the installed build without a link", async () => {
+    expect((await runInstalled(false)).printed).toBe("installed build");
+  });
 
   test(
     "runs only the link management of a stale linked checkout, in the installed build",
-    { timeout: binaryTimeout },
+    { timeout: measuredTimeout({ secondsAlone: 2.3 }) },
     async () => {
       expect(
         (await runInstalled(true, { command: "link", stale: true })).printed,
@@ -320,45 +312,35 @@ describe("loadEngrenageProgram", () => {
     },
   );
 
-  test(
-    "warns once of another linked checkout whose build is unrecorded and runs on, link management reporting it itself",
-    { timeout: binaryTimeout },
-    async () => {
-      const {
-        printed,
-        stderr,
-        code,
-      } = await runInstalled(false, { library: true });
+  test("warns once of another linked checkout whose build is unrecorded and runs on, link management reporting it itself", async () => {
+    const {
+      printed,
+      stderr,
+      code,
+    } = await runInstalled(false, { library: true });
 
-      expect({ printed, code }).toEqual({
-        printed: "installed build",
-        code: 0,
-      });
+    expect({ printed, code }).toEqual({
+      printed: "installed build",
+      code: 0,
+    });
 
-      expect(stderr.match(/linked to library has no record/gu)).toHaveLength(1);
+    expect(stderr.match(/linked to library has no record/gu)).toHaveLength(1);
 
-      expect(
-        (await runInstalled(false, { command: "link", library: true })).stderr,
-      ).toBe("");
-    },
-  );
+    expect(
+      (await runInstalled(false, { command: "link", library: true })).stderr,
+    ).toBe("");
+  });
 
-  test(
-    "reports a stale linked checkout without a stack trace for a command whose options read the run context",
-    { timeout: binaryTimeout },
-    async () => {
-      const {
-        printed,
-        stderr,
-      } = await runInstalled(true, { command: "configured", stale: true });
+  test("reports a stale linked checkout without a stack trace for a command whose options read the run context", async () => {
+    const {
+      printed,
+      stderr,
+    } = await runInstalled(true, { command: "configured", stale: true });
 
-      expect(printed).toBe("");
+    expect(printed).toBe("");
 
-      expect(stderr).toContain(
-        "is older than its sources committed up to HEAD",
-      );
+    expect(stderr).toContain("is older than its sources committed up to HEAD");
 
-      expect(stderr).not.toContain("    at ");
-    },
-  );
+    expect(stderr).not.toContain("    at ");
+  });
 });

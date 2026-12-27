@@ -4,6 +4,7 @@ import { createProjectConfig } from "#project/config/factories/createProjectConf
 import { generateApiDeclarations } from "#scripts/codegen/operations/generateApiDeclarations.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 function createTestConfig() {
@@ -17,12 +18,15 @@ function createTestConfig() {
 }
 
 describe("generateApiDeclarations", () => {
-  test("compiles every group with the real selections", async () => {
-    await expect(
-      generateApiDeclarations(createTestConfig()),
-    ).resolves.toBeUndefined();
-    // @debt The timeout is a bare literal beside `binaryTimeout`; slow compiler runs should share one named budget scale.
-  }, 120_000);
+  test(
+    "compiles every group with the real selections",
+    async () => {
+      await expect(
+        generateApiDeclarations(createTestConfig()),
+      ).resolves.toBeUndefined();
+    },
+    measuredTimeout({ secondsAlone: 2.1 }),
+  );
 
   test("fails naming the group and the first month of the selection", async () => {
     await expect(

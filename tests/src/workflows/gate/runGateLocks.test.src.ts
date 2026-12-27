@@ -10,9 +10,9 @@ import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { gateIdentity } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
@@ -47,7 +47,7 @@ async function waitForLock(
   return lock;
 }
 
-describe("runGate", { timeout: binaryTimeout }, () => {
+describe("runGate", { timeout: measuredTimeout({ secondsAlone: 6.8 }) }, () => {
   test("runs simultaneous gates one after the other", async () => {
     const { project } = await createGateRepository([
       `${slowCommand} && test -f .runs-failed || { touch .runs-failed; exit 1; }`,

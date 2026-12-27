@@ -4,7 +4,6 @@ import { describe, expect, test } from "vitest";
 import { stringify } from "yaml";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
@@ -72,7 +71,7 @@ async function checkCommit(
   });
 }
 
-describe("runMessageGate related records", { timeout: binaryTimeout }, () => {
+describe("runMessageGate related records", () => {
   test("lists the entry a staged debt statement rewords", async () => {
     const { failures, warnings } = await checkCommit("feat: thing\n", {
       "src/load.ts": "// @debt loader cache keeps stale config after edits\nexport {};\n",

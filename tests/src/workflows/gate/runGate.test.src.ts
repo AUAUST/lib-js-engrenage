@@ -6,12 +6,12 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { settleChanges } from "#project/sync/operations/settleChanges.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
-describe("runGate", { timeout: binaryTimeout }, () => {
+describe("runGate", { timeout: measuredTimeout({ secondsAlone: 3.9 }) }, () => {
   test("rewrites, re-stages and passes an unformatted staged file", async () => {
     const { project, git } = await createGateRepository();
 

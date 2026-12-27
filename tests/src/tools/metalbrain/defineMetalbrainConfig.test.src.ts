@@ -7,7 +7,6 @@ import { loadConfig } from "@auaust/metalbrain/config";
 
 import { loadConfig as loadProjectConfig } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
@@ -43,115 +42,99 @@ async function loadSource({ root }: ReturnType<typeof createProject>) {
   };
 }
 
-test(
-  "leaving out one built-in extension's instructions leaves out only them",
-  { timeout: binaryTimeout },
-  async () => {
-    const project = createProject(
-      '{ extensions: { "@auaust/metalbrain": { "agents.instructions": { "*": false } } } }',
+test("leaving out one built-in extension's instructions leaves out only them", async () => {
+  const project = createProject(
+    '{ extensions: { "@auaust/metalbrain": { "agents.instructions": { "*": false } } } }',
+  );
+
+  const { hosted } = await loadSource(project);
+
+  const { instructions } = await hosted.loadContributions();
+
+  const activeOf = (name: string) => {
+    return instructions.find(({ entry }) => entry.name === name)?.active;
+  };
+
+  expect(activeOf("changesets")).toBe(false);
+  expect(activeOf("environment")).toBe(false);
+  expect(activeOf("structure")).toBe(true);
+});
+
+test("from another directory, the changesets rule and the host's answers are as on engrenage's config", async () => {
+  const project = createProject(
+    "{ agents: { preferred: ['claude'] } }",
+    '{ compass: "Test." }',
+  );
+
+  const { config, hosted } = await loadSource(project);
+
+  const own = createHostFunctions(() => Promise.resolve(config));
+
+  const marker = "<!-- @changesets -->\n<!-- @end -->\n";
+
+  const renderer = await loadFragmentRenderer(hosted);
+
+  expect(await renderer.render(marker, "rules/changesets.md")).toContain(
+    "| Verb | Change |",
+  );
+
+  for (const name of [
+    "listLocalFiles",
+    "locateCache",
+    "listDirectives",
+    "listDeniedPermissions",
+  ] as const) {
+    expect(await hosted.host[name]?.("x" as never)).toEqual(
+      await own[name]("x" as never),
     );
+  }
 
-    const { hosted } = await loadSource(project);
+  const github = await hosted.loadGithub();
 
-    const { instructions } = await hosted.loadContributions();
+  expect(github.repository).toBe("acme/fixture");
+  expect(github.planning).toBe(true);
+  expect(await hosted.loadCodeFiles()).toEqual(await loadCodeFiles(config));
+});
 
-    const activeOf = (name: string) => {
-      return instructions.find(({ entry }) => entry.name === name)?.active;
-    };
+test("a metalbrain option left in the engrenage config fails, but never the shell guards", async () => {
+  const project = createProject(
+    '{ agents: { compass: "Old." }, github: { labels: {} } }',
+  );
 
-    expect(activeOf("changesets")).toBe(false);
-    expect(activeOf("environment")).toBe(false);
-    expect(activeOf("structure")).toBe(true);
-  },
-);
+  const config = await loadConfig(project.root, {
+    reporter: createTestReporter(),
+  });
 
-test(
-  "from another directory, the changesets rule and the host's answers are as on engrenage's config",
-  { timeout: binaryTimeout },
-  async () => {
-    const project = createProject(
-      "{ agents: { preferred: ['claude'] } }",
-      '{ compass: "Test." }',
-    );
+  const guards = await config?.loadHost();
 
-    const { config, hosted } = await loadSource(project);
+  expect(
+    await guards?.findGateBypass?.("git commit --no-verify"),
+  ).toBeDefined();
 
-    const own = createHostFunctions(() => Promise.resolve(config));
+  expect(await guards?.listBinaryTraps?.()).toHaveLength(1);
 
-    const marker = "<!-- @changesets -->\n<!-- @end -->\n";
+  await expect(config?.loadAgents()).rejects.toThrow(
+    /Unknown key "(?:compass|labels)".*\.config\/metalbrain\.ts/u,
+  );
+});
 
-    const renderer = await loadFragmentRenderer(hosted);
+test("a package listing itself is read from its source, any other as installed", async () => {
+  const config = await loadConfig(repositoryRoot, {
+    reporter: createTestReporter(),
+  });
 
-    expect(await renderer.render(marker, "rules/changesets.md")).toContain(
-      "| Verb | Change |",
-    );
+  const host = await config?.loadHost();
 
-    for (const name of [
-      "listLocalFiles",
-      "locateCache",
-      "listDirectives",
-      "listDeniedPermissions",
-    ] as const) {
-      expect(await hosted.host[name]?.("x" as never)).toEqual(
-        await own[name]("x" as never),
-      );
-    }
-
-    const github = await hosted.loadGithub();
-
-    expect(github.repository).toBe("acme/fixture");
-    expect(github.planning).toBe(true);
-    expect(await hosted.loadCodeFiles()).toEqual(await loadCodeFiles(config));
-  },
-);
-
-test(
-  "a metalbrain option left in the engrenage config fails, but never the shell guards",
-  { timeout: binaryTimeout },
-  async () => {
-    const project = createProject(
-      '{ agents: { compass: "Old." }, github: { labels: {} } }',
-    );
-
-    const config = await loadConfig(project.root, {
-      reporter: createTestReporter(),
-    });
-
-    const guards = await config?.loadHost();
-
-    expect(
-      await guards?.findGateBypass?.("git commit --no-verify"),
-    ).toBeDefined();
-
-    expect(await guards?.listBinaryTraps?.()).toHaveLength(1);
-
-    await expect(config?.loadAgents()).rejects.toThrow(
-      /Unknown key "(?:compass|labels)".*\.config\/metalbrain\.ts/u,
-    );
-  },
-);
-
-test(
-  "a package listing itself is read from its source, any other as installed",
-  { timeout: binaryTimeout },
-  async () => {
-    const config = await loadConfig(repositoryRoot, {
-      reporter: createTestReporter(),
-    });
-
-    const host = await config?.loadHost();
-
-    expect(await host?.locateExport?.("@auaust/engrenage", "agents")).toBe(
-      fileURLToPath(
-        new URL(
-          "../../../../src/tools/metalbrain/agents/entry.ts",
-          import.meta.url,
-        ),
+  expect(await host?.locateExport?.("@auaust/engrenage", "agents")).toBe(
+    fileURLToPath(
+      new URL(
+        "../../../../src/tools/metalbrain/agents/entry.ts",
+        import.meta.url,
       ),
-    );
+    ),
+  );
 
-    expect(
-      await host?.locateExport?.("@auaust/toolkit", "agents"),
-    ).toBeUndefined();
-  },
-);
+  expect(
+    await host?.locateExport?.("@auaust/toolkit", "agents"),
+  ).toBeUndefined();
+});

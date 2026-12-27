@@ -1,11 +1,10 @@
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 
-describe("createProjectCommentLister", { timeout: binaryTimeout }, () => {
+describe("createProjectCommentLister", () => {
   test("reads each language's comments from the files Git does not ignore, Liquid's without the shopify-theme preset", async () => {
     const { project } = await createGitRepository(
       {

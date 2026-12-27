@@ -5,8 +5,8 @@ import { literal, object, parse, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
@@ -67,56 +67,62 @@ async function hasMarker(root: string): Promise<boolean> {
   return existsSync(directory) && readdirSync(directory).length > 0;
 }
 
-describe("stop gate", { timeout: binaryTimeout * 2 }, () => {
-  test("blocks the first stop on a failing tree, lets the second through and blocks again after a change", async () => {
-    const { project, payload } = await createRepository();
+describe(
+  "stop gate",
+  { timeout: measuredTimeout({ secondsAlone: 13.7 }) },
+  () => {
+    test("blocks the first stop on a failing tree, lets the second through and blocks again after a change", async () => {
+      const { project, payload } = await createRepository();
 
-    project.write("fail", "first\n");
+      project.write("fail", "first\n");
 
-    const { block } = runStop(payload);
+      const { block } = runStop(payload);
 
-    expect(block).toContain("test ! -f fail");
+      expect(block).toContain("test ! -f fail");
 
-    expect(block).toContain(
-      "If you must stop now, list these failures in your report and stop again without changing any file:",
-    );
+      expect(block).toContain(
+        "If you must stop now, list these failures in your report and stop again without changing any file:",
+      );
 
-    expect(await hasMarker(project.root)).toBe(true);
+      expect(await hasMarker(project.root)).toBe(true);
 
-    expect(runStop(payload).block).toBeUndefined();
+      expect(runStop(payload).block).toBeUndefined();
 
-    project.write("fail", "second\n");
+      project.write("fail", "second\n");
 
-    expect(runStop(payload).block).toBeDefined();
+      expect(runStop(payload).block).toBeDefined();
 
-    rmSync(project.resolve("fail"));
+      rmSync(project.resolve("fail"));
 
-    expect(runStop(payload).block).toBeUndefined();
-    expect(await hasMarker(project.root)).toBe(false);
-  });
+      expect(runStop(payload).block).toBeUndefined();
+      expect(await hasMarker(project.root)).toBe(false);
+    });
 
-  test("gates the session's own stop only while it runs a gated agent", async () => {
-    const { project } = await createRepository();
+    test("gates the session's own stop only while it runs a gated agent", async () => {
+      const { project } = await createRepository();
 
-    project.write("fail", "content\n");
+      project.write("fail", "content\n");
 
-    const session = { session_id: "session", cwd: project.root };
+      const session = { session_id: "session", cwd: project.root };
 
-    expect(runStop(session).block).toBeUndefined();
+      expect(runStop(session).block).toBeUndefined();
 
-    expect(
-      runStop({ ...session, agent_type: "Explore" }).block,
-    ).toBeUndefined();
+      expect(
+        runStop({ ...session, agent_type: "Explore" }).block,
+      ).toBeUndefined();
 
-    expect(runStop({ ...session, agent_type: "debugger" }).block).toBeDefined();
-  });
+      expect(
+        runStop({ ...session, agent_type: "debugger" }).block,
+      ).toBeDefined();
+    });
 
-  test("lets a passing tree stop at once", async () => {
-    const { project, payload } = await createRepository();
+    test("lets a passing tree stop at once", async () => {
+      const { project, payload } = await createRepository();
 
-    project.write("passing", "content\n");
+      project.write("passing", "content\n");
 
-    expect(runStop(payload)).toEqual({ output: "" });
-    expect(await hasMarker(project.root)).toBe(false);
-  });
-});
+      expect(runStop(payload)).toEqual({ output: "" });
+      expect(await hasMarker(project.root)).toBe(false);
+    });
+  },
+);

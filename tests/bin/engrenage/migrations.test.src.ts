@@ -2,7 +2,6 @@ import { execFileSync } from "node:child_process";
 
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -120,7 +119,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("engrenage migrations", { timeout: workflowTimeout }, () => {
+describe("engrenage migrations", () => {
   test("prints each breaking change and note after --from, oldest first", async () => {
     createProject();
 
@@ -245,7 +244,7 @@ describe("engrenage migrations", { timeout: workflowTimeout }, () => {
   });
 });
 
-describe("engrenage sync migrations", { timeout: workflowTimeout }, () => {
+describe("engrenage sync migrations", () => {
   test("records the installed version on a first sync, printing no notes", async () => {
     const project = createProject();
 

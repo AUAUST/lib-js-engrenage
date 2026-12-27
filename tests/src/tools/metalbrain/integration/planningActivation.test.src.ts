@@ -3,7 +3,6 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
@@ -40,7 +39,7 @@ async function describePlanning(repository: string, options?: string) {
   };
 }
 
-describe("GitHub planning activation", { timeout: binaryTimeout }, () => {
+describe("GitHub planning activation", () => {
   test("stays off without a github.com repository", async () => {
     expect(await describePlanning("https://gitlab.com/o/app.git")).toEqual({
       snapshot: false,

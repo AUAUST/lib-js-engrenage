@@ -7,11 +7,11 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
 
 const run = promisify(execFile);
@@ -74,65 +74,69 @@ function isGitIgnored(project: ReturnType<typeof createTheme>, path: string) {
   }
 }
 
-describe("shopify-theme", { timeout: binaryTimeout }, () => {
-  test("formats Liquid through the plugin", async () => {
-    const project = createTheme();
+describe(
+  "shopify-theme",
+  { timeout: measuredTimeout({ secondsAlone: 3.4 }) },
+  () => {
+    test("formats Liquid through the plugin", async () => {
+      const project = createTheme();
 
-    await runEngrenage(project, ["prettier", "snippets/a.liquid"]);
+      await runEngrenage(project, ["prettier", "snippets/a.liquid"]);
 
-    expect(project.read("snippets/a.liquid")).toBe(
-      "{% if a %}\n  <p>{{ a | upcase }}</p>\n{% endif %}\n",
-    );
-  });
-
-  test("ignores Vite's output and keeps the other assets", async () => {
-    const project = createTheme();
-
-    const config = await loadConfig(project.root);
-
-    await runSync(config, { names: ["blocks"] });
-
-    await config.context.filesystem.flush();
-
-    execFileSync("git", ["init", "--quiet"], {
-      cwd: project.root,
-      stdio: "pipe",
+      expect(project.read("snippets/a.liquid")).toBe(
+        "{% if a %}\n  <p>{{ a | upcase }}</p>\n{% endif %}\n",
+      );
     });
 
-    expect(isGitIgnored(project, "assets/d-x.js")).toBe(true);
+    test("ignores Vite's output and keeps the other assets", async () => {
+      const project = createTheme();
 
-    expect(isGitIgnored(project, "assets/.vite/manifest.json")).toBe(true);
+      const config = await loadConfig(project.root);
 
-    expect(isGitIgnored(project, "assets/base.css")).toBe(false);
+      await runSync(config, { names: ["blocks"] });
 
-    await runEngrenage(project, ["prettier", "assets"]);
+      await config.context.filesystem.flush();
 
-    expect(project.read("assets/d-x.js")).toBe(unformattedScript);
+      execFileSync("git", ["init", "--quiet"], {
+        cwd: project.root,
+        stdio: "pipe",
+      });
 
-    expect(project.read("assets/base.css")).not.toBe(unformattedStyle);
+      expect(isGitIgnored(project, "assets/d-x.js")).toBe(true);
 
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(config),
+      expect(isGitIgnored(project, "assets/.vite/manifest.json")).toBe(true);
+
+      expect(isGitIgnored(project, "assets/base.css")).toBe(false);
+
+      await runEngrenage(project, ["prettier", "assets"]);
+
+      expect(project.read("assets/d-x.js")).toBe(unformattedScript);
+
+      expect(project.read("assets/base.css")).not.toBe(unformattedStyle);
+
+      const eslint = new ESLint({
+        cwd: project.root,
+        overrideConfigFile: true,
+        overrideConfig: await createEslintConfig(config),
+      });
+
+      expect(await eslint.isPathIgnored("assets/d-x.js")).toBe(true);
+      expect(await eslint.isPathIgnored("assets/theme.js")).toBe(false);
     });
 
-    expect(await eslint.isPathIgnored("assets/d-x.js")).toBe(true);
-    expect(await eslint.isPathIgnored("assets/theme.js")).toBe(false);
-  });
+    test("ignores no Vite output without a theme layout", async () => {
+      const project = createTheme({ layout: false });
 
-  test("ignores no Vite output without a theme layout", async () => {
-    const project = createTheme({ layout: false });
+      const config = await loadConfig(project.root);
 
-    const config = await loadConfig(project.root);
+      await runSync(config, { names: ["blocks"] });
 
-    await runSync(config, { names: ["blocks"] });
+      await config.context.filesystem.flush();
 
-    await config.context.filesystem.flush();
+      const ignores = project.read(".gitignore");
 
-    const ignores = project.read(".gitignore");
-
-    expect(ignores).not.toContain("/assets/d-*");
-    expect(ignores).not.toContain("/assets/.vite/**");
-  });
-});
+      expect(ignores).not.toContain("/assets/d-*");
+      expect(ignores).not.toContain("/assets/.vite/**");
+    });
+  },
+);

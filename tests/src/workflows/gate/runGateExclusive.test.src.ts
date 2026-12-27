@@ -3,8 +3,8 @@ import { describe, expect, test } from "vitest";
 import { filter, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 import type { GateMode } from "#workflows/gate/types";
 
@@ -65,65 +65,69 @@ function listStepMeasures(since: number): PerformanceEntry[] {
   });
 }
 
-describe("runGate exclusive steps", { timeout: binaryTimeout }, () => {
-  test.each<GateMode>(["all", "worktree"])(
-    "runs an exclusive step under %s once the shared steps have settled, beside no other step",
-    async (mode) => {
+describe(
+  "runGate exclusive steps",
+  { timeout: measuredTimeout({ secondsAlone: 2.6 }) },
+  () => {
+    test.each<GateMode>(["all", "worktree"])(
+      "runs an exclusive step under %s once the shared steps have settled, beside no other step",
+      async (mode) => {
+        const { project } = await createExclusiveRepository();
+
+        const since = performance.now();
+
+        await runGate(await loadConfig(project.root), { mode });
+
+        const measures = listStepMeasures(since);
+
+        const alone = measures.find(({ name }) => {
+          return name === "gate:checks alone:alone";
+        });
+
+        expect(alone).toBeDefined();
+
+        const start = alone?.startTime ?? 0;
+        const end = start + (alone?.duration ?? 0);
+
+        const others = filter(measures, (entry) => entry !== alone);
+
+        const shared = filter(others, ({ name }) => {
+          return phaseGroups.has(name.split(":")[1] ?? "");
+        });
+
+        expect(map(shared, ({ name }) => name)).toEqual(
+          expect.arrayContaining([
+            "gate:checks:beside",
+            "gate:commands:echo run >> .runs",
+          ]),
+        );
+
+        for (const entry of shared) {
+          expect(entry.startTime + entry.duration).toBeLessThanOrEqual(start);
+        }
+
+        for (const entry of others) {
+          expect(
+            entry.startTime + entry.duration <= start || entry.startTime >= end,
+          ).toBe(true);
+        }
+      },
+    );
+
+    test("reports an exclusive warnings step's failures as warnings", async () => {
       const { project } = await createExclusiveRepository();
 
-      const since = performance.now();
+      const {
+        failures,
+        warnings,
+      } = await runGate(await loadConfig(project.root), { mode: "worktree" });
 
-      await runGate(await loadConfig(project.root), { mode });
+      expect(failures).toEqual([]);
 
-      const measures = listStepMeasures(since);
-
-      const alone = measures.find(({ name }) => {
-        return name === "gate:checks alone:alone";
+      expect(warnings).toContainEqual({
+        step: "lone warning",
+        output: "duplicate",
       });
-
-      expect(alone).toBeDefined();
-
-      const start = alone?.startTime ?? 0;
-      const end = start + (alone?.duration ?? 0);
-
-      const others = filter(measures, (entry) => entry !== alone);
-
-      const shared = filter(others, ({ name }) => {
-        return phaseGroups.has(name.split(":")[1] ?? "");
-      });
-
-      expect(map(shared, ({ name }) => name)).toEqual(
-        expect.arrayContaining([
-          "gate:checks:beside",
-          "gate:commands:echo run >> .runs",
-        ]),
-      );
-
-      for (const entry of shared) {
-        expect(entry.startTime + entry.duration).toBeLessThanOrEqual(start);
-      }
-
-      for (const entry of others) {
-        expect(
-          entry.startTime + entry.duration <= start || entry.startTime >= end,
-        ).toBe(true);
-      }
-    },
-  );
-
-  test("reports an exclusive warnings step's failures as warnings", async () => {
-    const { project } = await createExclusiveRepository();
-
-    const {
-      failures,
-      warnings,
-    } = await runGate(await loadConfig(project.root), { mode: "worktree" });
-
-    expect(failures).toEqual([]);
-
-    expect(warnings).toContainEqual({
-      step: "lone warning",
-      output: "duplicate",
     });
-  });
-});
+  },
+);

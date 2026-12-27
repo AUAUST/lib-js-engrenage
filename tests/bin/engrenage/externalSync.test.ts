@@ -5,10 +5,10 @@ import { promisify } from "node:util";
 
 import { describe, expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 
 const run = promisify(execFile);
 
@@ -39,7 +39,6 @@ function createExternalProject() {
 describe("engrenage sync with an external target", () => {
   test.each([[["help", "sync"]], [["sync", "--help"]]])(
     "lists the target and its flag in %j",
-    { timeout: binaryTimeout },
     async (args) => {
       const { engrenage } = createExternalProject();
 
@@ -52,7 +51,7 @@ describe("engrenage sync with an external target", () => {
 
   test(
     "runs the target with its flag only when the flag is passed",
-    { timeout: binaryTimeout },
+    { timeout: measuredTimeout({ secondsAlone: 2.9 }) },
     async () => {
       const { engrenage, resolve, read } = createExternalProject();
 

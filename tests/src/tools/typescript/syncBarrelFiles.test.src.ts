@@ -6,7 +6,6 @@ import { assert, describe, expect, test } from "vitest";
 import { createRolePreset, type Role } from "#batiment/roles";
 import { enums, schemas, types, utils } from "#project/roles";
 import { runSync } from "#project/sync";
-import { workflowTimeout } from "#tests/constants.ts";
 import { createBarrelProject } from "#tests/helpers/createBarrelProject.ts";
 import { expectSettledSync } from "#tests/helpers/expectSettledSync.ts";
 import { createEslintConfig } from "#tools/eslint";
@@ -71,7 +70,7 @@ function createSplitKit(rootEntries: Record<string, string>) {
   });
 }
 
-describe("barrels sync target", { timeout: workflowTimeout }, () => {
+describe("barrels sync target", () => {
   test("writes an entry-only domain's entry and a root entry re-exporting it, which sync --check then accepts", async () => {
     const { project, config, sync } = createKit({
       files: {

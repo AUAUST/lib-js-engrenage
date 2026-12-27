@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { MissingEslintError } from "#tools/eslint/errors/MissingEslintError.ts";
 import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
 
@@ -55,29 +55,25 @@ describe("listAdvisoryMessages", () => {
         },
       ]);
     },
-    binaryTimeout,
+    measuredTimeout({ secondsAlone: 3.1 }),
   );
 
-  test(
-    "labels warn a rule a later config object resets from info, skipping errors",
-    async () => {
-      const messages = await listEditedMessages(
-        '{}, { rules: { "engrenage/no-unused-vars": "warn", "no-debugger": "error" } }',
-        "const leftover = 1;\n\ndebugger;\n\nexport const value = 2;\n",
-      );
+  test("labels warn a rule a later config object resets from info, skipping errors", async () => {
+    const messages = await listEditedMessages(
+      '{}, { rules: { "engrenage/no-unused-vars": "warn", "no-debugger": "error" } }',
+      "const leftover = 1;\n\ndebugger;\n\nexport const value = 2;\n",
+    );
 
-      expect(messages).toEqual([
-        {
-          line: 1,
-          column: 7,
-          ruleId: "engrenage/no-unused-vars",
-          message: "'leftover' is assigned a value but never used.",
-          severity: "warn",
-        },
-      ]);
-    },
-    binaryTimeout,
-  );
+    expect(messages).toEqual([
+      {
+        line: 1,
+        column: 7,
+        ruleId: "engrenage/no-unused-vars",
+        message: "'leftover' is assigned a value but never used.",
+        severity: "warn",
+      },
+    ]);
+  });
 
   test("rejects a project without the eslint dependency", async () => {
     const project = createTemporaryProject({

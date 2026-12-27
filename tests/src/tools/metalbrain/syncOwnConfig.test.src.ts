@@ -1,9 +1,9 @@
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
 const rule = ".claude/rules/debt.md";
@@ -11,13 +11,10 @@ const generated = ".claude/rules/hosted.md";
 const settings = ".claude/settings.json";
 const reference = "<!-- @reference @auaust/metalbrain/rules/debt.md -->";
 
-test(
-  "engrenage sync writes what metalbrain's own config states where the project has one",
-  { timeout: binaryTimeout },
-  () => {
-    const project = hostMetalbrain(
-      createHostedProject({
-        ".config/metalbrain.mjs": `export default {
+test("engrenage sync writes what metalbrain's own config states where the project has one", () => {
+  const project = hostMetalbrain(
+    createHostedProject({
+      ".config/metalbrain.mjs": `export default {
   preferred: ["claude"],
   compass: "Test.",
   host: {
@@ -31,32 +28,31 @@ test(
   },
 };
 `,
-        "package.json": '{"type":"module"}',
-        "engrenage.config.ts": "export default {};",
-        "AGENTS.md": "# Agents\n",
-        [rule]: `${reference}\n<!-- @end -->\n`,
-        "src/index.ts": "",
-      }),
-    );
+      "package.json": '{"type":"module"}',
+      "engrenage.config.ts": "export default {};",
+      "AGENTS.md": "# Agents\n",
+      [rule]: `${reference}\n<!-- @end -->\n`,
+      "src/index.ts": "",
+    }),
+  );
 
-    const { status, output } = runExecutable(project.root, [
-      "engrenage",
-      "sync",
-      "agents",
-      "claude",
-      "--claude-settings",
-    ]);
+  const { status, output } = runExecutable(project.root, [
+    "engrenage",
+    "sync",
+    "agents",
+    "claude",
+    "--claude-settings",
+  ]);
 
-    expect(status, output).toBe(0);
-    expect(project.read(generated)).toContain("example.");
-    expect(project.read(rule)).toContain(`${reference}\n\n# Debt markers`);
-    expect(project.read(settings)).toContain("Bash(denied *)");
-  },
-);
+  expect(status, output).toBe(0);
+  expect(project.read(generated)).toContain("example.");
+  expect(project.read(rule)).toContain(`${reference}\n\n# Debt markers`);
+  expect(project.read(settings)).toContain("Bash(denied *)");
+});
 
 test(
   "leaves the directives and line markers engrenage's extensions own to engrenage",
-  { timeout: binaryTimeout },
+  { timeout: measuredTimeout({ secondsAlone: 5.3 }) },
   () => {
     const block = "<!-- @acme -->\n\nkept\n\n<!-- @end -->\n\n<!-- @todo later -->\n";
 

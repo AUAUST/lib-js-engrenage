@@ -3,7 +3,6 @@ import { promisify } from "node:util";
 
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 
@@ -14,7 +13,6 @@ test.each([
   ["batiment", "map"],
 ] as const)(
   "%s --help lists its commands while a config section it never reads is invalid",
-  { timeout: binaryTimeout },
   async (program, listed) => {
     const project = createTemporaryProject({
       "package.json": JSON.stringify({

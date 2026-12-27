@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 const appendingGenerator = {
@@ -40,156 +40,162 @@ async function createGeneratorRepository(
   return repository;
 }
 
-describe("runGate generators", { timeout: binaryTimeout }, () => {
-  test("runs no generator when the staged files match no input and every output exists", async () => {
-    const { project, git } = await createGeneratorRepository();
+describe(
+  "runGate generators",
+  { timeout: measuredTimeout({ secondsAlone: 4.4 }) },
+  () => {
+    test("runs no generator when the staged files match no input and every output exists", async () => {
+      const { project, git } = await createGeneratorRepository();
 
-    project.write("src/index.ts", "export const value: number = 2;\n");
+      project.write("src/index.ts", "export const value: number = 2;\n");
 
-    git("add", "src/index.ts");
+      git("add", "src/index.ts");
 
-    const { failures } = await runGate(await loadConfig(project.root), {
-      mode: "staged",
+      const { failures } = await runGate(await loadConfig(project.root), {
+        mode: "staged",
+      });
+
+      expect(failures).toEqual([]);
+
+      expect(project.read(".runs-generated")).toBe("");
     });
 
-    expect(failures).toEqual([]);
+    test("runs the generator whose input a staged deletion matches", async () => {
+      const { project, git } = await createGeneratorRepository();
 
-    expect(project.read(".runs-generated")).toBe("");
-  });
+      git("rm", "--quiet", "schema/a.graphql");
 
-  test("runs the generator whose input a staged deletion matches", async () => {
-    const { project, git } = await createGeneratorRepository();
+      const { failures } = await runGate(await loadConfig(project.root), {
+        mode: "staged",
+      });
 
-    git("rm", "--quiet", "schema/a.graphql");
+      expect(failures).toEqual([]);
 
-    const { failures } = await runGate(await loadConfig(project.root), {
-      mode: "staged",
+      expect(project.read(".runs-generated")).toBe("generated\n");
     });
 
-    expect(failures).toEqual([]);
+    test("runs every generator under --all", async () => {
+      const { project } = await createGeneratorRepository();
 
-    expect(project.read(".runs-generated")).toBe("generated\n");
-  });
+      await runGate(await loadConfig(project.root), { mode: "all" });
 
-  test("runs every generator under --all", async () => {
-    const { project } = await createGeneratorRepository();
-
-    await runGate(await loadConfig(project.root), { mode: "all" });
-
-    expect(project.read(".runs-generated")).toBe("generated\n");
-  });
-
-  test("fails --all under the name of a generator changing a tracked output", async () => {
-    const { project, commit } = await createGeneratorRepository({
-      command: "cp schema/a.graphql generated/schema.txt",
-      inputs: "schema/**",
-      outputs: "generated/schema.txt",
+      expect(project.read(".runs-generated")).toBe("generated\n");
     });
 
-    project.write("generated/schema.txt", "type Query { b: Int }\n");
+    test("fails --all under the name of a generator changing a tracked output", async () => {
+      const { project, commit } = await createGeneratorRepository({
+        command: "cp schema/a.graphql generated/schema.txt",
+        inputs: "schema/**",
+        outputs: "generated/schema.txt",
+      });
 
-    commit("stale output");
+      project.write("generated/schema.txt", "type Query { b: Int }\n");
 
-    const { failures } = await runGate(await loadConfig(project.root), {
-      mode: "all",
+      commit("stale output");
+
+      const { failures } = await runGate(await loadConfig(project.root), {
+        mode: "all",
+      });
+
+      expect(failures).toContainEqual({
+        step: "schema",
+        output: "Outputs out of date with their inputs, regenerated; commit them:\ngenerated/schema.txt",
+      });
     });
 
-    expect(failures).toContainEqual({
-      step: "schema",
-      output: "Outputs out of date with their inputs, regenerated; commit them:\ngenerated/schema.txt",
-    });
-  });
+    test("restages the tracked output a staged run regenerates", async () => {
+      const { project, git, commit } = await createGeneratorRepository({
+        command: "cp schema/a.graphql generated/schema.txt",
+        inputs: "schema/**",
+        outputs: "generated/schema.txt",
+      });
 
-  test("restages the tracked output a staged run regenerates", async () => {
-    const { project, git, commit } = await createGeneratorRepository({
-      command: "cp schema/a.graphql generated/schema.txt",
-      inputs: "schema/**",
-      outputs: "generated/schema.txt",
-    });
+      project.write("generated/schema.txt", "type Query { a: Int }\n");
 
-    project.write("generated/schema.txt", "type Query { a: Int }\n");
+      commit("output");
 
-    commit("output");
+      project.write("schema/a.graphql", "type Query { b: Int }\n");
 
-    project.write("schema/a.graphql", "type Query { b: Int }\n");
+      git("add", "schema/a.graphql");
 
-    git("add", "schema/a.graphql");
+      const { failures } = await runGate(await loadConfig(project.root), {
+        mode: "staged",
+      });
 
-    const { failures } = await runGate(await loadConfig(project.root), {
-      mode: "staged",
-    });
+      expect(failures).toEqual([]);
 
-    expect(failures).toEqual([]);
+      expect(git("show", ":generated/schema.txt")).toBe(
+        "type Query { b: Int }\n",
+      );
 
-    expect(git("show", ":generated/schema.txt")).toBe(
-      "type Query { b: Int }\n",
-    );
-
-    expect(git("diff", "--name-only")).toBe("");
-  });
-
-  test("reruns the generator whose ignored output a later run changed, once the tree returns to a passed state", async () => {
-    const { project } = await createGeneratorRepository({
-      command: "cp schema/a.graphql .runs-schema",
-      inputs: "schema/**",
-      outputs: ".runs-schema",
+      expect(git("diff", "--name-only")).toBe("");
     });
 
-    const config = await loadConfig(project.root);
+    test("reruns the generator whose ignored output a later run changed, once the tree returns to a passed state", async () => {
+      const { project } = await createGeneratorRepository({
+        command: "cp schema/a.graphql .runs-schema",
+        inputs: "schema/**",
+        outputs: ".runs-schema",
+      });
 
-    const passed = "type Query {\n  b: Int\n}\n";
+      const config = await loadConfig(project.root);
 
-    project.write("schema/a.graphql", passed);
+      const passed = "type Query {\n  b: Int\n}\n";
 
-    await runGate(config, { mode: "worktree" });
+      project.write("schema/a.graphql", passed);
 
-    project.write("schema/a.graphql", "type Query {\n  c: Int\n}\n");
+      await runGate(config, { mode: "worktree" });
 
-    await runGate(config, { mode: "worktree" });
+      project.write("schema/a.graphql", "type Query {\n  c: Int\n}\n");
 
-    project.write("schema/a.graphql", passed);
+      await runGate(config, { mode: "worktree" });
 
-    const { failures } = await runGate(config, { mode: "worktree" });
+      project.write("schema/a.graphql", passed);
 
-    expect(failures).toEqual([]);
+      const { failures } = await runGate(config, { mode: "worktree" });
 
-    expect(project.read(".runs-schema")).toBe(passed);
-  });
+      expect(failures).toEqual([]);
 
-  test("fails the gate under the name of a failing generator", async () => {
-    const { project, git } = await createGeneratorRepository({
-      command: "echo broken; exit 1",
-      inputs: "schema/**",
-      outputs: ".runs-generated",
+      expect(project.read(".runs-schema")).toBe(passed);
     });
 
-    git("rm", "--quiet", "schema/a.graphql");
+    test("fails the gate under the name of a failing generator", async () => {
+      const { project, git } = await createGeneratorRepository({
+        command: "echo broken; exit 1",
+        inputs: "schema/**",
+        outputs: ".runs-generated",
+      });
 
-    const { failures } = await runGate(await loadConfig(project.root), {
-      mode: "staged",
+      git("rm", "--quiet", "schema/a.graphql");
+
+      const { failures } = await runGate(await loadConfig(project.root), {
+        mode: "staged",
+      });
+
+      expect(failures).toEqual([{ step: "schema", output: "broken\n" }]);
     });
 
-    expect(failures).toEqual([{ step: "schema", output: "broken\n" }]);
-  });
+    test("ends the run at a failing generator without running the other steps", async () => {
+      const { project } = await createGeneratorRepository({
+        command: "echo broken; exit 1",
+        inputs: "schema/**",
+        outputs: ".runs-generated",
+      });
 
-  test("ends the run at a failing generator without running the other steps", async () => {
-    const { project } = await createGeneratorRepository({
-      command: "echo broken; exit 1",
-      inputs: "schema/**",
-      outputs: ".runs-generated",
+      project.write("src/index.ts", 'export const value: number = "text";\n');
+      project.write("schema/a.graphql", "type Query { b: Int }\n");
+
+      const config = await loadConfig(project.root);
+
+      const worktree = await runGate(config, { mode: "worktree" });
+
+      const all = await runGate(config, { mode: "all" });
+
+      expect(worktree.failures).toEqual([
+        { step: "schema", output: "broken\n" },
+      ]);
+
+      expect(all.failures).toEqual([{ step: "schema", output: "broken\n" }]);
     });
-
-    project.write("src/index.ts", 'export const value: number = "text";\n');
-    project.write("schema/a.graphql", "type Query { b: Int }\n");
-
-    const config = await loadConfig(project.root);
-
-    const worktree = await runGate(config, { mode: "worktree" });
-
-    const all = await runGate(config, { mode: "all" });
-
-    expect(worktree.failures).toEqual([{ step: "schema", output: "broken\n" }]);
-
-    expect(all.failures).toEqual([{ step: "schema", output: "broken\n" }]);
-  });
-});
+  },
+);

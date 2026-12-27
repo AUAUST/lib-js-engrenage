@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
@@ -48,61 +47,48 @@ test.each([
     "cd x && pnpm exec engrenage eslint:fix --cache",
     "whole project",
   ],
-])(
-  "denies %s",
-  (_case, command, reason) => {
-    expect(guard(command)).toContain(reason);
-  },
-  binaryTimeout,
-);
+])("denies %s", (_case, command, reason) => {
+  expect(guard(command)).toContain(reason);
+});
 
 test.each(['git commit -m "message"', "pnpm engrenage eslint:fix src/a.ts"])(
   "lets `%s` through",
   (command) => {
     expect(guard(command)).toBe("");
   },
-  binaryTimeout,
 );
 
 const comment = "METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 -f body='one two three'";
 
-test(
-  "a hook on an invalid engrenage config lets the command through with a message",
-  () => {
-    const { systemMessage } = readHookOutput(
-      guard(comment, { config: "{ agents: { unknown: true } }" }),
-    );
+test("a hook on an invalid engrenage config lets the command through with a message", () => {
+  const { systemMessage } = readHookOutput(
+    guard(comment, { config: "{ agents: { unknown: true } }" }),
+  );
 
-    expect(systemMessage).toMatch(
-      /^metalbrain hook claude PreToolUse guardToolUse did not run/v,
-    );
+  expect(systemMessage).toMatch(
+    /^metalbrain hook claude PreToolUse guardToolUse did not run/v,
+  );
 
-    expect(systemMessage).toContain('Unknown key "unknown"');
-  },
-  binaryTimeout,
-);
+  expect(systemMessage).toContain('Unknown key "unknown"');
+});
 
-test(
-  "the lint check of an edit prints nothing for an ignored file",
-  () => {
-    const project = createHostedProject({
-      "package.json": manifest,
-      "engrenage.config.ts": "export default {};",
-      "node_modules/ignored.ts": "const leftover = 1;\n",
-    });
+test("the lint check of an edit prints nothing for an ignored file", () => {
+  const project = createHostedProject({
+    "package.json": manifest,
+    "engrenage.config.ts": "export default {};",
+    "node_modules/ignored.ts": "const leftover = 1;\n",
+  });
 
-    const { status, stdout, stderr } = runExecutable(
-      project.root,
-      ["metalbrain", "hook", "claude", "PostToolUse", "lintEdit"],
-      {
-        cwd: project.root,
-        tool_name: "Edit",
-        tool_input: { file_path: project.resolve("node_modules/ignored.ts") },
-      },
-    );
+  const { status, stdout, stderr } = runExecutable(
+    project.root,
+    ["metalbrain", "hook", "claude", "PostToolUse", "lintEdit"],
+    {
+      cwd: project.root,
+      tool_name: "Edit",
+      tool_input: { file_path: project.resolve("node_modules/ignored.ts") },
+    },
+  );
 
-    expect(status, stderr).toBe(0);
-    expect(stdout).toBe("");
-  },
-  binaryTimeout,
-);
+  expect(status, stderr).toBe(0);
+  expect(stdout).toBe("");
+});

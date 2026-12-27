@@ -5,7 +5,6 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, operations, ports } from "#project/roles";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderCodeRoles } from "#tests/helpers/renderCodeRoles.ts";
 import { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
@@ -80,154 +79,133 @@ function required(name: string): string {
 }
 
 describe("docs.documented", () => {
-  test(
-    "report undocumented user-facing declarations of info-tier files",
-    async () => {
-      const list = await createProject();
+  test("report undocumented user-facing declarations of info-tier files", async () => {
+    const list = await createProject();
 
-      expect(await list("src/project/feature/utils/exposed.ts")).toEqual([
-        { line: 1, message: required("exposed") },
-      ]);
+    expect(await list("src/project/feature/utils/exposed.ts")).toEqual([
+      { line: 1, message: required("exposed") },
+    ]);
 
-      expect(await list("src/project/feature/utils/hidden.ts")).toEqual([]);
+    expect(await list("src/project/feature/utils/hidden.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/utils/overloaded.ts")).toEqual([]);
+    expect(await list("src/project/feature/utils/overloaded.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/utils/grouped.ts")).toEqual([]);
+    expect(await list("src/project/feature/utils/grouped.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/utils/asserted.ts")).toEqual([]);
+    expect(await list("src/project/feature/utils/asserted.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/utils/flagged.ts")).toEqual([
-        { line: 5, message: required("flagged") },
-      ]);
+    expect(await list("src/project/feature/utils/flagged.ts")).toEqual([
+      { line: 5, message: required("flagged") },
+    ]);
 
-      expect(await list("src/project/feature/utils/bare.ts")).toEqual([
-        { line: 1, message: required("bare") },
-      ]);
+    expect(await list("src/project/feature/utils/bare.ts")).toEqual([
+      { line: 1, message: required("bare") },
+    ]);
 
-      expect(await list("src/project/feature/utils/local.ts")).toEqual([
-        { line: 12, message: required("local") },
-      ]);
+    expect(await list("src/project/feature/utils/local.ts")).toEqual([
+      { line: 12, message: required("local") },
+    ]);
 
-      expect(
-        (await list("src/project/feature/utils/bounds.ts")).map(
-          ({ message }) => {
-            return message;
-          },
-        ),
-      ).toEqual([required("bounds"), required("upper")]);
+    expect(
+      (await list("src/project/feature/utils/bounds.ts")).map(({ message }) => {
+        return message;
+      }),
+    ).toEqual([required("bounds"), required("upper")]);
 
-      expect(await list("src/project/feature/utils/fallback.ts")).toEqual([
-        { line: 3, message: required("default") },
-      ]);
+    expect(await list("src/project/feature/utils/fallback.ts")).toEqual([
+      { line: 3, message: required("default") },
+    ]);
 
-      expect(await list("src/project/feature/types/Strings.ts")).toEqual([]);
+    expect(await list("src/project/feature/types/Strings.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/types/Moment.ts")).toEqual([]);
+    expect(await list("src/project/feature/types/Moment.ts")).toEqual([]);
 
-      expect(await list("src/project/feature/ports/Store.ts")).toEqual([]);
-    },
-    binaryTimeout,
-  );
+    expect(await list("src/project/feature/ports/Store.ts")).toEqual([]);
+  });
 
-  test(
-    "report undocumented inline options members, nested ones included",
-    async () => {
-      const list = await createProject();
+  test("report undocumented inline options members, nested ones included", async () => {
+    const list = await createProject();
 
-      expect(await list("src/project/feature/utils/configure.ts")).toEqual([
-        {
-          line: 9,
-          message: "`depth` configures `configure`: document what it changes.",
-        },
-        {
-          line: 10,
-          message: "`nested` configures `configure`: document what it changes.",
-        },
-        {
-          line: 10,
-          message: "`flag` configures `configure.nested`: document what it changes.",
-        },
-      ]);
-    },
-    binaryTimeout,
-  );
+    expect(await list("src/project/feature/utils/configure.ts")).toEqual([
+      {
+        line: 9,
+        message: "`depth` configures `configure`: document what it changes.",
+      },
+      {
+        line: 10,
+        message: "`nested` configures `configure`: document what it changes.",
+      },
+      {
+        line: 10,
+        message: "`flag` configures `configure.nested`: document what it changes.",
+      },
+    ]);
+  });
 
-  test(
-    "read the surface reach from the published trait",
-    async () => {
-      const published = await createProject();
+  test("read the surface reach from the published trait", async () => {
+    const published = await createProject();
 
-      expect(
-        await published("src/project/feature/operations/internal.ts"),
-      ).toEqual([]);
+    expect(
+      await published("src/project/feature/operations/internal.ts"),
+    ).toEqual([]);
 
-      const unpublished = await createProject(
-        'preset: "library", traits: { disable: ["published"] }',
-      );
+    const unpublished = await createProject(
+      'preset: "library", traits: { disable: ["published"] }',
+    );
 
-      expect(
-        await unpublished("src/project/feature/operations/internal.ts"),
-      ).toEqual([{ line: 1, message: required("internal") }]);
-    },
-    binaryTimeout,
-  );
+    expect(
+      await unpublished("src/project/feature/operations/internal.ts"),
+    ).toEqual([{ line: 1, message: required("internal") }]);
+  });
 });
 
 describe("docs.docRequired", () => {
-  test(
-    "report undocumented module exports and interface members of warn-tier files, whatever the tier's name",
-    async () => {
-      const list = await createProject();
+  test("report undocumented module exports and interface members of warn-tier files, whatever the tier's name", async () => {
+    const list = await createProject();
 
-      expect(
-        await list(
-          "src/project/feature/ports/Store.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([
-        { line: 1, message: required("Store") },
-        { line: 6, message: required("set") },
-      ]);
+    expect(
+      await list(
+        "src/project/feature/ports/Store.ts",
+        "engrenage/doc-required",
+      ),
+    ).toEqual([
+      { line: 1, message: required("Store") },
+      { line: 6, message: required("set") },
+    ]);
 
-      expect(
-        await list(
-          "src/project/feature/contracts/Cache.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([
-        { line: 1, message: required("Cache") },
-        { line: 2, message: required("clear") },
-      ]);
+    expect(
+      await list(
+        "src/project/feature/contracts/Cache.ts",
+        "engrenage/doc-required",
+      ),
+    ).toEqual([
+      { line: 1, message: required("Cache") },
+      { line: 2, message: required("clear") },
+    ]);
 
-      expect(
-        await list(
-          "src/project/feature/ports/Shop.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([{ line: 8, message: required("name") }]);
+    expect(
+      await list("src/project/feature/ports/Shop.ts", "engrenage/doc-required"),
+    ).toEqual([{ line: 8, message: required("name") }]);
 
-      expect(
-        await list(
-          "src/project/feature/shapes/Point.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([]);
+    expect(
+      await list(
+        "src/project/feature/shapes/Point.ts",
+        "engrenage/doc-required",
+      ),
+    ).toEqual([]);
 
-      expect(
-        await list(
-          "src/project/feature/shapes/strict/Line.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([{ line: 1, message: required("Line") }]);
+    expect(
+      await list(
+        "src/project/feature/shapes/strict/Line.ts",
+        "engrenage/doc-required",
+      ),
+    ).toEqual([{ line: 1, message: required("Line") }]);
 
-      expect(
-        await list(
-          "src/project/feature/utils/exposed.ts",
-          "engrenage/doc-required",
-        ),
-      ).toEqual([]);
-    },
-    binaryTimeout,
-  );
+    expect(
+      await list(
+        "src/project/feature/utils/exposed.ts",
+        "engrenage/doc-required",
+      ),
+    ).toEqual([]);
+  });
 });

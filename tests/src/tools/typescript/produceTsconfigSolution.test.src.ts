@@ -5,7 +5,6 @@ import { describe, expect, test } from "vitest";
 
 import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { captureBinaryOutput } from "#tests/helpers/captureBinaryOutput.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
@@ -165,54 +164,50 @@ describe("tests.dist skipLibCheck", () => {
   });
 });
 
-describe(
-  "engrenage typecheck on a synced project",
-  { timeout: binaryTimeout },
-  () => {
-    const options = {
-      strict: true,
-      module: "ESNext",
-      moduleResolution: "Bundler",
-      allowImportingTsExtensions: true,
-      noEmit: true,
-    };
+describe("engrenage typecheck on a synced project", () => {
+  const options = {
+    strict: true,
+    module: "ESNext",
+    moduleResolution: "Bundler",
+    allowImportingTsExtensions: true,
+    noEmit: true,
+  };
 
-    const input = {
-      cache: {
-        dir: ".cache",
-      },
-      typescript: {
-        tsconfig: { extends: false, compilerOptions: options },
-      },
-    };
+  const input = {
+    cache: {
+      dir: ".cache",
+    },
+    typescript: {
+      tsconfig: { extends: false, compilerOptions: options },
+    },
+  };
 
-    async function typecheck(testSource: string) {
-      const { project } = await syncProject(input, testSource);
+  async function typecheck(testSource: string) {
+    const { project } = await syncProject(input, testSource);
 
-      symlinkSync(repositoryModules, project.resolve("node_modules"));
-      mockCwd(project.root);
+    symlinkSync(repositoryModules, project.resolve("node_modules"));
+    mockCwd(project.root);
 
-      await runDefinition(engrenage, "tsc");
-    }
+    await runDefinition(engrenage, "tsc");
+  }
 
-    test("passes when every referenced environment checks", async () => {
-      await typecheck(
-        'import { value } from "../src/index.ts";\n\nexport const number: number = value;\n',
+  test("passes when every referenced environment checks", async () => {
+    await typecheck(
+      'import { value } from "../src/index.ts";\n\nexport const number: number = value;\n',
+    );
+
+    expect(process.exitCode ?? 0).toBe(0);
+  });
+
+  test("fails on a type error in a test", async () => {
+    const output = await captureBinaryOutput(() => {
+      return typecheck(
+        'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
       );
-
-      expect(process.exitCode ?? 0).toBe(0);
     });
 
-    test("fails on a type error in a test", async () => {
-      const output = await captureBinaryOutput(() => {
-        return typecheck(
-          'import { value } from "../src/index.ts";\n\nexport const text: string = value;\n',
-        );
-      });
+    expect(process.exitCode).not.toBe(0);
 
-      expect(process.exitCode).not.toBe(0);
-
-      expect(output).toContain("tests/index.ts(3,14): error TS2322");
-    });
-  },
-);
+    expect(output).toContain("tests/index.ts(3,14): error TS2322");
+  });
+});

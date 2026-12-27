@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
@@ -44,118 +44,122 @@ async function createRepository() {
   };
 }
 
-describe("handover commits", { timeout: binaryTimeout }, () => {
-  test("lets only a handover hold failures off the main branch, then gates its files with the next commit", async () => {
-    const { project, git, commit, runHooks } = await createRepository();
+describe(
+  "handover commits",
+  { timeout: measuredTimeout({ secondsAlone: 7.2 }) },
+  () => {
+    test("lets only a handover hold failures off the main branch, then gates its files with the next commit", async () => {
+      const { project, git, commit, runHooks } = await createRepository();
 
-    git("switch", "--quiet", "-c", "work");
+      git("switch", "--quiet", "-c", "work");
 
-    project.write("src/index.ts", broken);
+      project.write("src/index.ts", broken);
 
-    git("add", "-A");
+      git("add", "-A");
 
-    const refused = await runHooks("imp: thing");
+      const refused = await runHooks("imp: thing");
 
-    expect(refused.staged.failures).toEqual([]);
+      expect(refused.staged.failures).toEqual([]);
 
-    expect(refused.checked.failures).toMatchObject(failing);
+      expect(refused.checked.failures).toMatchObject(failing);
 
-    const held = await runHooks("snap: thing");
+      const held = await runHooks("snap: thing");
 
-    expect(held.checked).toMatchObject({ failures: [], warnings: failing });
+      expect(held.checked).toMatchObject({ failures: [], warnings: failing });
 
-    commit("snap: thing");
+      commit("snap: thing");
 
-    project.write("notes.md", "Other.\n");
+      project.write("notes.md", "Other.\n");
 
-    git("add", "-A");
+      git("add", "-A");
 
-    const unfinished = await runHooks("imp: other");
+      const unfinished = await runHooks("imp: other");
 
-    expect(unfinished.checked.failures).toMatchObject(failing);
+      expect(unfinished.checked.failures).toMatchObject(failing);
 
-    project.write("src/index.ts", finished);
+      project.write("src/index.ts", finished);
 
-    git("add", "-A");
+      git("add", "-A");
 
-    const completing = await runHooks("imp: thing");
+      const completing = await runHooks("imp: thing");
 
-    expect(completing.staged.failures).toEqual([]);
+      expect(completing.staged.failures).toEqual([]);
 
-    expect(completing.checked.failures).toEqual([]);
-  });
+      expect(completing.checked.failures).toEqual([]);
+    });
 
-  test("gates the main branch as any commit, and refuses a handover there", async () => {
-    const { project, git, runHooks } = await createRepository();
+    test("gates the main branch as any commit, and refuses a handover there", async () => {
+      const { project, git, runHooks } = await createRepository();
 
-    project.write("src/index.ts", broken);
+      project.write("src/index.ts", broken);
 
-    git("add", "-A");
+      git("add", "-A");
 
-    const { staged } = await runHooks("snap: thing");
+      const { staged } = await runHooks("snap: thing");
 
-    expect(staged.failures).toMatchObject(failing);
+      expect(staged.failures).toMatchObject(failing);
 
-    expect(staged.warnings.at(-1)?.output).toContain("on another branch");
+      expect(staged.warnings.at(-1)?.output).toContain("on another branch");
 
-    project.write("src/index.ts", finished);
+      project.write("src/index.ts", finished);
 
-    git("add", "-A");
+      git("add", "-A");
 
-    const { checked } = await runHooks("snap: thing");
+      const { checked } = await runHooks("snap: thing");
 
-    expect(checked.failures).toMatchObject([
-      { output: expect.stringContaining("git switch -c") },
-    ]);
-  });
+      expect(checked.failures).toMatchObject([
+        { output: expect.stringContaining("git switch -c") },
+      ]);
+    });
 
-  test("refuses a local file in a handover too", async () => {
-    const { project, git, runHooks } = await createRepository();
+    test("refuses a local file in a handover too", async () => {
+      const { project, git, runHooks } = await createRepository();
 
-    git("switch", "--quiet", "-c", "work");
+      git("switch", "--quiet", "-c", "work");
 
-    project.write(".env.local", "SECRET=1\n");
+      project.write(".env.local", "SECRET=1\n");
 
-    git("add", "-f", ".env.local");
+      git("add", "-f", ".env.local");
 
-    const { staged } = await runHooks("snap: thing");
+      const { staged } = await runHooks("snap: thing");
 
-    expect(staged.failures).toMatchObject([{ step: "local files" }]);
-  });
+      expect(staged.failures).toMatchObject([{ step: "local files" }]);
+    });
 
-  test("refuses a merge into the main branch bringing an uncompleted handover", async () => {
-    const { project, git, commit, runHooks } = await createRepository();
+    test("refuses a merge into the main branch bringing an uncompleted handover", async () => {
+      const { project, git, commit, runHooks } = await createRepository();
 
-    git("switch", "--quiet", "-c", "work");
+      git("switch", "--quiet", "-c", "work");
 
-    project.write("src/index.ts", finished);
+      project.write("src/index.ts", finished);
 
-    commit("snap: thing");
+      commit("snap: thing");
 
-    git("switch", "--quiet", "main");
+      git("switch", "--quiet", "main");
 
-    git("merge", "--no-ff", "--no-commit", "work");
+      git("merge", "--no-ff", "--no-commit", "work");
 
-    const { checked } = await runHooks("Merge branch 'work'");
+      const { checked } = await runHooks("Merge branch 'work'");
 
-    expect(checked.failures).toMatchObject([
-      { output: expect.stringContaining("snap: thing") },
-    ]);
+      expect(checked.failures).toMatchObject([
+        { output: expect.stringContaining("snap: thing") },
+      ]);
 
-    git("merge", "--abort");
+      git("merge", "--abort");
 
-    git("switch", "--quiet", "work");
+      git("switch", "--quiet", "work");
 
-    project.write("notes.md", "Other.\n");
+      project.write("notes.md", "Other.\n");
 
-    commit("imp: other");
+      commit("imp: other");
 
-    git("switch", "--quiet", "main");
+      git("switch", "--quiet", "main");
 
-    git("merge", "--no-ff", "--no-commit", "work");
+      git("merge", "--no-ff", "--no-commit", "work");
 
-    const completed = await runHooks("Merge branch 'work'");
+      const completed = await runHooks("Merge branch 'work'");
 
-    expect(completed.checked.failures).toEqual([]);
-  });
-});
+      expect(completed.checked.failures).toEqual([]);
+    });
+  },
+);

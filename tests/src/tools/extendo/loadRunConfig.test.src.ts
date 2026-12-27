@@ -14,11 +14,11 @@ import {
 } from "@auaust/metalbrain/commands";
 
 import { loadConfig, type LoadedConfig } from "#project/config";
-import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { loadRunConfig, resolveRunDebug } from "#tools/extendo";
@@ -102,59 +102,65 @@ afterEach(() => {
   loaded.length = 0;
 });
 
-describe("sync --check", { timeout: workflowTimeout }, () => {
-  test("prints no agent finding and reports each at info", async () => {
-    const project = hostMetalbrain(
-      createTemporaryProject({
-        "package.json": "{}",
-        "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
-        "AGENTS.md": "",
-        "CLAUDE.md": "",
-        ".claude/settings.json": "{}",
-      }),
-    );
+describe(
+  "sync --check",
+  { timeout: measuredTimeout({ secondsAlone: 2.7 }) },
+  () => {
+    test("prints no agent finding and reports each at info", async () => {
+      const project = hostMetalbrain(
+        createTemporaryProject({
+          "package.json": "{}",
+          "engrenage.config.ts": 'export default { agents: { preferred: ["claude"] } };',
+          "AGENTS.md": "",
+          "CLAUDE.md": "",
+          ".claude/settings.json": "{}",
+        }),
+      );
 
-    mockCwd(project.root);
+      mockCwd(project.root);
 
-    const stderr = vi
-      .spyOn(process.stderr, "write")
-      .mockImplementation(() => true);
+      const stderr = vi
+        .spyOn(process.stderr, "write")
+        .mockImplementation(() => true);
 
-    vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+      vi.spyOn(process.stdout, "write").mockImplementation(() => true);
 
-    await withClaudeVersion(() => run(createSyncProgram(), "sync"));
+      await withClaudeVersion(() => run(createSyncProgram(), "sync"));
 
-    stderr.mockClear();
+      stderr.mockClear();
 
-    await withClaudeVersion(() => run(createSyncProgram(), "sync", "--check"));
+      await withClaudeVersion(() => {
+        return run(createSyncProgram(), "sync", "--check");
+      });
 
-    expect(stderr.mock.calls.map(String).join("")).not.toContain("claude · ");
+      expect(stderr.mock.calls.map(String).join("")).not.toContain("claude · ");
 
-    const reporter = createTestReporter();
+      const reporter = createTestReporter();
 
-    const config = await loadConfig(project.root, { reporter });
+      const config = await loadConfig(project.root, { reporter });
 
-    const source = await loadProjectSource(config);
+      const source = await loadProjectSource(config);
 
-    const findings = await withClaudeVersion(async () => {
-      await checkAgentFiles(source, { checks: [], reports: ["integration"] });
+      const findings = await withClaudeVersion(async () => {
+        await checkAgentFiles(source, { checks: [], reports: ["integration"] });
 
-      return checkProjectAgents(source);
+        return checkProjectAgents(source);
+      });
+
+      expect(findings).not.toEqual([]);
+
+      expect(reporter.messages).toEqual(
+        findings.map(({ agent, status, message }) => {
+          return {
+            level: "info",
+            text: `${agent} · ${status} · ${message}`,
+            data: undefined,
+          };
+        }),
+      );
     });
-
-    expect(findings).not.toEqual([]);
-
-    expect(reporter.messages).toEqual(
-      findings.map(({ agent, status, message }) => {
-        return {
-          level: "info",
-          text: `${agent} · ${status} · ${message}`,
-          data: undefined,
-        };
-      }),
-    );
-  });
-});
+  },
+);
 
 describe("resolveRunDebug", () => {
   test("prints the stack with debug in the config", async () => {

@@ -4,9 +4,9 @@ import { loadConfig } from "@auaust/engrenage/extensions";
 import { syncAgents } from "@auaust/engrenage/metalbrain";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
@@ -42,7 +42,7 @@ test("writes the directory description an extension contributes as given", async
 
 test(
   "the program fills an agent file with the package's own text and checks it",
-  { timeout: binaryTimeout },
+  { timeout: measuredTimeout({ secondsAlone: 5 }) },
   () => {
     const rule = ".claude/rules/debt.md";
 

@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 
 import engrenage from "#bin/engrenage";
@@ -78,26 +78,34 @@ async function listClones(...options: string[]): Promise<string> {
   return messages.map(({ text }) => text).join("\n");
 }
 
-describe("engrenage jscpd:new", { timeout: binaryTimeout }, () => {
-  test("lists a clone differing only in local names, not with --no-renamed", async () => {
-    await createRepository();
+describe(
+  "engrenage jscpd:new",
+  { timeout: measuredTimeout({ secondsAlone: 3 }) },
+  () => {
+    test("lists a clone differing only in local names, not with --no-renamed", async () => {
+      await createRepository();
 
-    expect(await listClones()).toMatch(/src\/ages\.ts:1-15 ~ \S+ \(renamed\)/);
+      expect(await listClones()).toMatch(
+        /src\/ages\.ts:1-15 ~ \S+ \(renamed\)/,
+      );
 
-    expect(await listClones("--no-renamed")).not.toMatch(/\(renamed\)/);
-  });
+      expect(await listClones("--no-renamed")).not.toMatch(/\(renamed\)/);
+    });
 
-  test("lists a function of near-miss structure as ast, not with --no-ast", async () => {
-    await createRepository();
+    test("lists a function of near-miss structure as ast, not with --no-ast", async () => {
+      await createRepository();
 
-    expect(await listClones()).toMatch(/src\/weights\.ts:1-15 \(ast\)/);
+      expect(await listClones()).toMatch(/src\/weights\.ts:1-15 \(ast\)/);
 
-    expect(await listClones("--no-ast")).not.toMatch(/weights\.ts/);
-  });
+      expect(await listClones("--no-ast")).not.toMatch(/weights\.ts/);
+    });
 
-  test("leaves out a renamed clone predating the ref", async () => {
-    await createRepository();
+    test("leaves out a renamed clone predating the ref", async () => {
+      await createRepository();
 
-    expect(await listClones()).not.toMatch(/prices\.ts:1-15 ~ src\/scores\.ts/);
-  });
-});
+      expect(await listClones()).not.toMatch(
+        /prices\.ts:1-15 ~ src\/scores\.ts/,
+      );
+    });
+  },
+);

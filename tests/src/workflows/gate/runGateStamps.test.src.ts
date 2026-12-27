@@ -4,8 +4,8 @@ import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { gateIdentity } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
@@ -65,7 +65,7 @@ export default {
   return { project, config };
 }
 
-describe("runGate", { timeout: binaryTimeout }, () => {
+describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
   test("keeps failing-stop escapes separate for runtime, session and agent", async () => {
     const { project } = await createGateRepository();
 

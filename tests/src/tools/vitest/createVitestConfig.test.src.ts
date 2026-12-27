@@ -14,7 +14,6 @@ import { flatMap, map } from "@auaust/toolkit/array";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { testsetup } from "#project/roles";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
 import { defineViteConfig } from "#tools/vite/config/defineViteConfig";
@@ -251,7 +250,7 @@ describe("createVitestConfig", () => {
   });
 });
 
-describe("createVitestConfig type checking", { timeout: binaryTimeout }, () => {
+describe("createVitestConfig type checking", () => {
   test("fails the Vitest type check on a wrong type assertion in a test file, running each test once", async () => {
     const project = createTemporaryProject({
       "package.json": '{ "name": "project", "type": "module" }',

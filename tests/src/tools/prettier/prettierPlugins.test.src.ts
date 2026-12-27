@@ -6,11 +6,11 @@ import { describe, expect, test } from "vitest";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { formatChanges } from "#project/sync";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { linkPrettier } from "#tests/helpers/linkPrettier.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 
 const run = promisify(execFile);
 
@@ -69,28 +69,36 @@ function createProject() {
   return project;
 }
 
-describe("prettier.plugins", { timeout: binaryTimeout }, () => {
-  test("formats a contributed plugin's files through engrenage prettier", async () => {
-    const project = createProject();
+describe(
+  "prettier.plugins",
+  { timeout: measuredTimeout({ secondsAlone: 3.3 }) },
+  () => {
+    test("formats a contributed plugin's files through engrenage prettier", async () => {
+      const project = createProject();
 
-    await run(process.execPath, [getExecutable(), "prettier", "note.fixture"], {
-      cwd: project.root,
+      await run(
+        process.execPath,
+        [getExecutable(), "prettier", "note.fixture"],
+        {
+          cwd: project.root,
+        },
+      );
+
+      expect(project.read("note.fixture")).toBe("SHOUT\n");
     });
 
-    expect(project.read("note.fixture")).toBe("SHOUT\n");
-  });
+    test("formats a contributed plugin's files through sync's formatChanges", async () => {
+      const project = createProject();
 
-  test("formats a contributed plugin's files through sync's formatChanges", async () => {
-    const project = createProject();
+      const config = await loadConfig(project.root);
 
-    const config = await loadConfig(project.root);
+      await config.context.filesystem.write("note.fixture", "whisper\n");
 
-    await config.context.filesystem.write("note.fixture", "whisper\n");
+      await formatChanges(config);
 
-    await formatChanges(config);
+      await config.context.filesystem.flush();
 
-    await config.context.filesystem.flush();
-
-    expect(project.read("note.fixture")).toBe("WHISPER\n");
-  });
-});
+      expect(project.read("note.fixture")).toBe("WHISPER\n");
+    });
+  },
+);

@@ -1,15 +1,12 @@
 import { array, looseObject, strictObject, string } from "valibot";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "@auaust/engrenage/extensions";
 import { validate } from "@auaust/engrenage/options/internals";
 import { syncVscodeFiles } from "@auaust/engrenage/vscode";
 
-import { eslintPackageJson, workflowTimeout } from "#tests/constants.ts";
+import { eslintPackageJson } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-
-// @debt fixed budget for cold module loading and whole-project work under machine load (BL-adfd1d)
-vi.setConfig({ testTimeout: workflowTimeout });
 
 function schemaUrl(name: string): string {
   return `./node_modules/@auaust/engrenage/data/schemas/${name}.schema.json`;

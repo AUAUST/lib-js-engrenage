@@ -2,15 +2,14 @@ import { expect, test, vi } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
-import { workflowTimeout } from "#tests/constants.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 
-// @debt fixed budget for cold module loading and whole-project work under machine load (BL-c2ca61)
-vi.setConfig({ testTimeout: workflowTimeout });
+vi.setConfig({ testTimeout: measuredTimeout({ secondsAlone: 2.7 }) });
 
 const compass = "Acme ships widgets.";
 

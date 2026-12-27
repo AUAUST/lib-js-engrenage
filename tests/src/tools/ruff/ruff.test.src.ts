@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { stubUv } from "#tests/doubles/stubUv.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createPythonProject } from "#tests/helpers/createPythonProject.ts";
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useEngrenageProgram } from "#tests/helpers/useEngrenageProgram.ts";
 import { fixWithRuff } from "#tools/ruff/operations/fixWithRuff.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
@@ -26,7 +26,7 @@ function createProject(python: boolean) {
   });
 }
 
-describe("ruff", { timeout: binaryTimeout }, () => {
+describe("ruff", { timeout: measuredTimeout({ secondsAlone: 3.2 }) }, () => {
   test("syncs ruff.toml with the contributed per-file ignores, ignores Ruff's caches and sets up its commands and editor", async () => {
     const { project, git } = await createProject(true);
 

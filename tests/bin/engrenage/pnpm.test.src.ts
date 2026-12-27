@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 import { readSharedPnpmRange } from "#project/package/utils/readSharedPnpmRange.ts";
-import { workflowTimeout } from "#tests/constants.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
@@ -34,7 +33,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("engrenage pnpm upgrade", { timeout: workflowTimeout }, () => {
+describe("engrenage pnpm upgrade", () => {
   test("replaces the legacy declaration and the only-allow script", async () => {
     const project = createProject({
       packageManager: `pnpm@${versions.previousMajor}`,

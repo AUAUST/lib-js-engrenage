@@ -5,7 +5,6 @@ import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { extendoModule } from "#tests/constants.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { syncAliases } from "#tools/typescript/setup/syncAliases.ts";
@@ -57,31 +56,23 @@ function runEngrenage(root: string, ...args: string[]) {
 }
 
 describe("programs importing a bundled src through its generated aliases", () => {
-  test(
-    "a program and the config importing a generated alias load, listed and run",
-    { timeout: binaryTimeout },
-    async () => {
-      const { root } = await createAliasedProject();
+  test("a program and the config importing a generated alias load, listed and run", async () => {
+    const { root } = await createAliasedProject();
 
-      const { stdout: help } = await runEngrenage(root, "--help", "--plumbing");
+    const { stdout: help } = await runEngrenage(root, "--help", "--plumbing");
 
-      expect(help).toContain("Greets through an alias.");
+    expect(help).toContain("Greets through an alias.");
 
-      const { stdout } = await runEngrenage(root, "greet");
+    const { stdout } = await runEngrenage(root, "greet");
 
-      expect(stdout).toContain("program aliased");
-    },
-  );
+    expect(stdout).toContain("program aliased");
+  });
 
-  test(
-    "an executable-only program importing a generated alias runs in its spawned process",
-    { timeout: binaryTimeout },
-    async () => {
-      const { root } = await createAliasedProject();
+  test("an executable-only program importing a generated alias runs in its spawned process", async () => {
+    const { root } = await createAliasedProject();
 
-      const { stdout } = await runEngrenage(root, "shout");
+    const { stdout } = await runEngrenage(root, "shout");
 
-      expect(stdout).toContain("executable aliased");
-    },
-  );
+    expect(stdout).toContain("executable aliased");
+  });
 });

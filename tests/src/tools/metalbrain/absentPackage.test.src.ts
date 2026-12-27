@@ -1,6 +1,5 @@
 import { expect, test } from "vitest";
 
-import { workflowTimeout } from "#tests/constants.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { recordLoadedModules } from "#tests/helpers/recordLoadedModules.ts";
 
@@ -15,32 +14,28 @@ registerHooks({
   },
 });`;
 
-test(
-  "the config, every built-in extension and the metalbrain entry load without metalbrain's package",
-  { timeout: workflowTimeout },
-  async () => {
-    await expect(
-      recordLoadedModules(
-        'await import("@auaust/metalbrain/lint");',
-        refusePackage,
-      ),
-    ).rejects.toThrow("Cannot find package @auaust/metalbrain/lint");
+test("the config, every built-in extension and the metalbrain entry load without metalbrain's package", async () => {
+  await expect(
+    recordLoadedModules(
+      'await import("@auaust/metalbrain/lint");',
+      refusePackage,
+    ),
+  ).rejects.toThrow("Cannot find package @auaust/metalbrain/lint");
 
-    const { root } = createTemporaryProject({
-      "package.json": JSON.stringify({ name: "project", type: "module" }),
-    });
+  const { root } = createTemporaryProject({
+    "package.json": JSON.stringify({ name: "project", type: "module" }),
+  });
 
-    const loaded = await recordLoadedModules(
-      `await import("#workflows/builtins/entry.ts");
+  const loaded = await recordLoadedModules(
+    `await import("#workflows/builtins/entry.ts");
 await import("#tools/metalbrain/entry.ts");
 const { loadConfig } = await import("#project/config");
 const config = await loadConfig(${JSON.stringify(root)}, { searchParents: false });
 await config.resolve("agents");`,
-      refusePackage,
-    );
+    refusePackage,
+  );
 
-    expect(loaded).toContainEqual(
-      expect.stringContaining("/src/tools/metalbrain/integration/extension.ts"),
-    );
-  },
-);
+  expect(loaded).toContainEqual(
+    expect.stringContaining("/src/tools/metalbrain/integration/extension.ts"),
+  );
+});

@@ -4,7 +4,6 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { entrypoint, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
-import { binaryTimeout } from "#tests/helpers/binaryTimeout.ts";
 import { createGitRepository } from "#tests/helpers/createGitRepository.ts";
 import { createSyncedRepository } from "#tests/helpers/createSyncedRepository.ts";
 import { listScannedFiles } from "#tools/jscpd/operations/listScannedFiles.ts";
@@ -49,7 +48,7 @@ function createRepository() {
   );
 }
 
-describe("reportClones", { timeout: binaryTimeout }, () => {
+describe("reportClones", () => {
   test("reports clones between a foreign namespace's Python files, leaving out uncommitted and ignored ones", async () => {
     const pythonSource = `def total(values):
     result = 0
