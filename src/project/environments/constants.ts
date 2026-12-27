@@ -81,17 +81,17 @@ export const executionGlobals = freeze([
 
 export const moduleFormats = freeze(["esm"] as const);
 
-// @debt valibot's schema types hold mutable arrays in their type-only `~types` and `~standard.types` members, so the read-only check is disabled instead of passing on the schema types
 /**
  * How an environment executes, as its preset and its registration both state it.
  */
-// eslint-disable-next-line batiment/readonly-constants -- the only mutable members are type-only, absent at runtime
 export const environmentExecutionFields = freeze({
   execution: optional(
     object({
       globals: exactOptional(picklist(executionGlobals)),
       apis: exactOptional(array(picklist(apiGroups))),
-      syntax: exactOptional(union([string(), nodeMajorSchema])),
+      syntax: exactOptional(
+        union(freeze([string(), nodeMajorSchema] as const)),
+      ),
       module: exactOptional(picklist(moduleFormats)),
     }) satisfies GenericSchema<unknown, Execution>,
   ),

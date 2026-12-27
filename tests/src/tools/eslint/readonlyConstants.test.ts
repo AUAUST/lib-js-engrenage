@@ -99,3 +99,62 @@ test("readonly-constants accepts frozen values and reports mutable ones", async 
     "batiment/readonly-constants",
   );
 });
+
+test("readonly-constants passes over the types a schema states, not its mutable members", async () => {
+  const project = createTemporaryProject({
+    "package.json": JSON.stringify({
+      name: "library",
+      type: "module",
+    }),
+    "engrenage.config.ts": `export default { preset: "library", src: { roles: ${renderCodeRoles(entry())} } };\n`,
+    "tsconfig.json": JSON.stringify({
+      compilerOptions: {
+        module: "nodenext",
+        moduleResolution: "nodenext",
+        strict: true,
+        noEmit: true,
+      },
+      include: ["src"],
+    }),
+    "src/constants.ts": "export const value = 1;\n",
+  });
+
+  const eslint = new ESLint({
+    cwd: project.root,
+    overrideConfigFile: true,
+    overrideConfig: await createEslintConfig(await loadConfig(project.root)),
+  });
+
+  async function lint(type: string) {
+    const [result] = await eslint.lintText(
+      `type Types = { input: string[]; output: string[] };
+interface Schema<Members> {
+  readonly "~types"?: Types | undefined;
+  readonly "~standard": {
+    readonly version: 1;
+    readonly vendor: string;
+    readonly validate: (value: unknown) => unknown;
+    readonly types?: Types | undefined;
+  };
+  readonly members: Members;
+}
+export const schema = null as unknown as ${type};
+`,
+      { filePath: project.resolve("src/constants.ts") },
+    );
+
+    return (result?.messages ?? []).map(({ ruleId }) => ruleId);
+  }
+
+  expect(await lint("Schema<readonly string[]>")).not.toContain(
+    "batiment/readonly-constants",
+  );
+
+  expect(await lint("Schema<string[]>")).toContain(
+    "batiment/readonly-constants",
+  );
+
+  expect(await lint("{ readonly types?: string[] }")).toContain(
+    "batiment/readonly-constants",
+  );
+});

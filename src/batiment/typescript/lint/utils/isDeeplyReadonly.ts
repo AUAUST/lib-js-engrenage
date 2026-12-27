@@ -1,11 +1,13 @@
 import { isPropertyReadonlyInType } from "ts-api-utils";
 import {
   SignatureKind,
+  SymbolFlags,
   TypeFlags,
   type TupleTypeReference,
   type Type,
   type TypeChecker,
   type TypeReference,
+  type Symbol as TypeScriptSymbol,
 } from "typescript";
 
 const mutableCollections = new Set([
@@ -16,6 +18,31 @@ const mutableCollections = new Set([
   "WeakSet",
 ]);
 
+const standardSchemaMembers = ["validate", "vendor", "version"];
+
+function isTypeOnlySchemaMember(
+  property: TypeScriptSymbol,
+  type: Type,
+): boolean {
+  if ((property.flags & SymbolFlags.Optional) === 0) {
+    return false;
+  }
+
+  const name = property.getName();
+
+  return (
+    name === "~types" ||
+    (name === "types" &&
+      standardSchemaMembers.every((member) => {
+        return type.getProperty(member) !== undefined;
+      }))
+  );
+}
+
+/**
+ * Whether no value of a type can be changed at runtime, passing over the members
+ * by which Standard Schema and Valibot state types only.
+ */
 export function isDeeplyReadonly(
   type: Type,
   checker: TypeChecker,
@@ -68,8 +95,9 @@ export function isDeeplyReadonly(
   return (
     checker.getPropertiesOfType(type).every((property) => {
       return (
-        isPropertyReadonlyInType(type, property.escapedName, checker) &&
-        isDeeplyReadonly(checker.getTypeOfSymbol(property), checker, seen)
+        isTypeOnlySchemaMember(property, type) ||
+        (isPropertyReadonlyInType(type, property.escapedName, checker) &&
+          isDeeplyReadonly(checker.getTypeOfSymbol(property), checker, seen))
       );
     }) &&
     checker.getIndexInfosOfType(type).every((info) => {

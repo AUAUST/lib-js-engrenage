@@ -59,7 +59,8 @@ entries:
       - src/tools/metalbrain/constants.ts:17
       - src/workflows/gate/constants.ts:8
       - src/batiment/environments/constants.ts:7
-    want: "a readonly-constants form keeping the schema's output type (planning: the rule is shared)."
+    why: "the refused members state a schema's types only, absent at runtime: `types` of Standard Schema's `~standard`, and valibot's `~types`"
+    want: "the rule passes over type-only schema members, still refusing real mutable values, its disables gone; decided for #1446"
     created: 2026-11-22T00:00:00Z
   - id: BL-2e0823
     title: The naming rule splits words by hand
