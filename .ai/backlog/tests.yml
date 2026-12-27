@@ -25,6 +25,8 @@ taps:
   - {id: BL-e92583, at: 2026-12-25T21:29:27Z, note: failed again in the full gate at f8d9ee9cb}
   - {id: BL-e92583, at: 2026-12-26T04:30:39Z, note: "createEslintConfig failed in the stop hook gate of the #1417 worker, passing alone and in its full gate without the variable"}
   - {id: BL-adfd1d, at: 2026-12-26T23:29:12Z, note: "2026-12-27 at 30e6c0984: full suite alone, default workers 109 s, slowest 5 s-budget test 3.1 s; 5 workers 132 s, 1.8 s. Beside six busy processes: default 172 s, eslint.test.src.ts times out; 5 workers 208 s, passes at 3.3 s"}
+  - {id: BL-adfd1d, at: 2026-12-27T00:14:17Z, note: "21ccaa396: 10 s default, 33 files keep a limit of five times their measured cost; #1439 tries root fixes on gateStop, init and eslint, whose findings decide whether the pattern extends"}
+  - {id: BL-c2ca61, at: 2026-12-27T00:14:17Z, note: "21ccaa396: 10 s default, 33 files keep a limit of five times their measured cost; #1439 tries root fixes on gateStop, init and eslint, whose findings decide whether the pattern extends"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
@@ -160,3 +162,11 @@ entries:
     facts:
       - "Both fail at 1b463e7f0 with NODE_PATH set to the metalbrain checkout, and pass with it unset; source: runs of 2026-12-25"
     created: 2026-12-25T19:39:35Z
+  - id: BL-d4118e
+    title: Vitest runs a Node project's tests on its dependencies' development builds, which its users never load
+    sites:
+      - src/tools/vitest/operations/createVitestConfig.ts
+      - vitest.config.ts
+    why: "Vite adds the development condition to workers; micromark's development build cost init's tests about 6 of 15 s, #1439"
+    want: Decide whether engrenage's Vitest config drops that condition for Node projects, replacing this repository's own plugin
+    created: 2026-12-27T00:31:37Z

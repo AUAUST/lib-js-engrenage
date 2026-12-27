@@ -24,7 +24,6 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { linkPackage } from "#tests/helpers/linkPackage.ts";
 import { linkSourcePackage } from "#tests/helpers/linkSourcePackage.ts";
-import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { readTestPnpmVersions } from "#tests/helpers/readTestPnpmVersions.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import type { Prompter } from "#project/steps";
@@ -33,8 +32,6 @@ import * as prompts from "#workflows/init/operations/createPrompter.ts";
 
 import engrenage from "#bin/engrenage";
 import manifest from "#package.json" with { type: "json" };
-
-vi.setConfig({ testTimeout: measuredTimeout({ secondsAlone: 4.7 }) });
 
 vi.mock(import("#tools/pnpm/operations/resolveLatestPnpm.ts"), () => {
   return {

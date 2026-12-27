@@ -5,6 +5,21 @@ export default defineVitestConfig.at(import.meta.url)(
     restoreMocks: true,
   },
   {
-    test: { testTimeout: 10_000 },
+    plugins: [
+      {
+        name: "published-dependency-builds",
+        enforce: "post",
+        configEnvironment(_name, { resolve }) {
+          if (resolve?.conditions !== undefined) {
+            resolve.conditions = resolve.conditions.filter(
+              (condition) => condition !== "development|production",
+            );
+          }
+        },
+      },
+    ],
+    test: {
+      testTimeout: 10_000,
+    },
   },
 );
