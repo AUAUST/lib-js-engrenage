@@ -2900,8 +2900,13 @@ entries:
     tried: Ran engrenage typecheck after changing a signature engrenage itself uses
     stopped: It crashed at runtime on one bad call at a time; fixed each before any type error showed
     created: 2026-12-27T04:50:41Z
-  - id: FR-c22b72
-    subject: build fails intermittently naming valibot through linked nexus
-    tried: pnpm build three times around small edits, @auaust/nexus linked to its checkout
-    stopped: One of three runs failed with 43 TS2883 errors naming nexus/node_modules valibot; rerun passed, cause unknown
-    created: 2026-12-27T05:01:10Z
+  - id: FR-e888b0
+    subject: TypeScript paths to a .mjs file gives untyped imports
+    tried: mapped valibot in tsconfig paths to import.meta.resolve, then to its directory
+    stopped: the directory is ignored under NodeNext, the .mjs types as any without an error; mapped the .d.mts file
+    created: 2026-12-27T05:29:03Z
+  - id: FR-346be5
+    subject: rolldown-plugin-dts program order varies between builds
+    tried: reproduced TS2883 on linked nexus
+    stopped: the first declaration loaded becomes the first TypeScript root; forced the order with a temporary plugin
+    created: 2026-12-27T05:29:05Z

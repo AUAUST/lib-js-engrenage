@@ -4,6 +4,7 @@ taps:
   - {id: BL-c44ee1, at: 2026-12-25T23:06:23Z, note: only failure of the worktree gate on the metalbrain swap; it also blocks the stop gate of agents}
   - {id: BL-78e269, at: 2026-12-27T01:23:55Z, note: "A plain pnpm link: dependency works around it but nothing tells the build is stale: nexus dist predated two source files on 2026-12-27"}
   - {id: BL-78e269, at: 2026-12-27T03:51:19Z, note: "A link: dependency fails publint in the build; an override in pnpm-workspace.yaml with a published range in package.json passes it"}
+  - {id: BL-78e269, at: 2026-12-27T05:29:07Z, note: "A linked package also brings its own copy of peers such as valibot, which declarations then cannot name; tsdown.config.ts maps valibot for nexus"}
 entries:
   - id: BL-fa8a97
     title: Build policies of installed packages are hand-listed in the pnpm domain

@@ -11,3 +11,5 @@
 - Change! the origin of a value to the shape of `@auaust/nexus/options`
   Migrate: In what `config.origin` returns, read `kind` for `layer`, `"statement"` for `"input"`, and `source` for a default's `name`.
 - Change the messages on invalid options to name the config file or preset setting each one, beside its whole path
+- Change! the context a field contributed to a language resolves with to hold no `reporter`
+  Migrate: Stop reading `reporter` in the field's declaration, and refuse an invalid value in its schema.
