@@ -2,7 +2,7 @@
 
 import type { RoleInput } from "#batiment/roles";
 import type { NamespaceInput } from "#batiment/scopes";
-import type { ListOption, ManagedListOption } from "#foundation/options";
+import type { ListOption, ManagedListOption } from "@auaust/nexus/options";
 
 /**
  * The tests environment, run by Vitest.

@@ -1,6 +1,8 @@
 import { string } from "valibot";
 
-import { declare, unset } from "#foundation/options";
+import { unset } from "@auaust/nexus/options";
+
+import { declare } from "#foundation/options";
 
 export function declareNamespaceKind(
   explain = "the namespace kind named like the environment; a `kind` in its `.namespace.json` overrides it",

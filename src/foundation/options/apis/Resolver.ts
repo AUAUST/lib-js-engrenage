@@ -1,4 +1,6 @@
-import type { OptionPath, ValueOrigin } from "#foundation/options/types";
+import type { OptionPath } from "@auaust/nexus/options";
+
+import type { ValueOrigin } from "#foundation/options/types";
 
 /**
  * Resolves config sections by key over one input object, each section reading

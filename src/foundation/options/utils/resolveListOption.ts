@@ -1,9 +1,9 @@
 import { difference, isNonEmptyArray } from "@auaust/toolkit/array";
+import type { ListOption, ManagedListOption } from "@auaust/nexus/options";
 
 import { isListAdjustment } from "#foundation/options/utils/isListAdjustment.ts";
 import { toListItems } from "#foundation/options/utils/toListItems.ts";
 import type { WarningReporter } from "#foundation/options/ports";
-import type { ListOption, ManagedListOption } from "#foundation/options/types";
 
 function findDuplicates<Item extends string>(items: readonly Item[]): Item[] {
   const seen = new Set<Item>();

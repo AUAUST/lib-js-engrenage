@@ -6,6 +6,7 @@ import {
   keys,
   record,
 } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import {
   flattenStructure,
@@ -13,11 +14,7 @@ import {
   listKindConflictPaths,
 } from "#batiment/structure";
 import { createPackageAddressResolver } from "#batiment/typescript";
-import {
-  getOptionKey,
-  type OptionPath,
-  type ValueOrigin,
-} from "#foundation/options";
+import { getOptionKey, type ValueOrigin } from "#foundation/options";
 import {
   listEnvironmentEntries,
   readEnvironmentOptions,

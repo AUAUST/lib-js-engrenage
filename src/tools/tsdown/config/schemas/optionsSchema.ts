@@ -9,7 +9,8 @@ import {
   string,
 } from "valibot";
 
-import { closedObjectSchema } from "#foundation/options";
+import { closedObjectSchema } from "@auaust/nexus/options";
+
 import { pluginNames } from "#tools/tsdown/constants";
 
 export const optionsSchema = closedObjectSchema({

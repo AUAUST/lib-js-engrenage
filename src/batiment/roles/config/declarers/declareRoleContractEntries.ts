@@ -12,17 +12,14 @@ import {
   type GenericSchema,
 } from "valibot";
 
+import { unset } from "@auaust/nexus/options";
+
 import { effectCeilingsSchema } from "#batiment/effects";
 import { debtSchema } from "#batiment/members";
 import { roleGlobsSchema } from "#batiment/roles/config/schemas/roleGlobsSchema.ts";
 import { roleNameSchema } from "#batiment/roles/config/schemas/roleNameSchema.ts";
 import { roleContractDefaults, roleSurfaces } from "#batiment/roles/constants";
-import {
-  declare,
-  describeDefault,
-  globsSchema,
-  unset,
-} from "#foundation/options";
+import { declare, describeDefault, globsSchema } from "#foundation/options";
 
 function describedDefault(value: unknown) {
   return unset(describeDefault({ value }));

@@ -1,3 +1,5 @@
+import type { OptionPath } from "@auaust/nexus/options";
+
 import type { StructureDiagnostic } from "#batiment/report";
 import type { NamespaceRoles, RoleRegistry } from "#batiment/roles";
 import type {
@@ -6,7 +8,7 @@ import type {
 } from "#batiment/structure/ports";
 import type { DeclaredStructure } from "#batiment/structure/types/DeclaredStructure.ts";
 import type { StructureMetadata } from "#batiment/structure/types/StructureMetadata.ts";
-import type { OptionPath, ValueOrigin } from "#foundation/options";
+import type { ValueOrigin } from "#foundation/options";
 import type { Directories, Directory } from "#types";
 
 // @debt `declared` and `read` are undefined together for a disabled or inactive environment, checked at runtime; a union discriminated by state would type it

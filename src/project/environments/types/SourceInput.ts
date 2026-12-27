@@ -2,8 +2,8 @@
 
 import type { RoleInput } from "#batiment/roles";
 import type { NamespaceInput } from "#batiment/scopes";
-import type { ListOption } from "#foundation/options";
 import type { AliasesInput } from "#project/environments/types/AliasesInput.ts";
+import type { ListOption } from "@auaust/nexus/options";
 
 /**
  * The source environment: published code built by tsdown.

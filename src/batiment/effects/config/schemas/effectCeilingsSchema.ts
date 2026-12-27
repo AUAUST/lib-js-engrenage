@@ -1,6 +1,6 @@
 import { optional, string, union } from "valibot";
 
-import { closedObjectSchema } from "#foundation/options";
+import { closedObjectSchema } from "@auaust/nexus/options";
 
 export const effectCeilingsSchema = union([
   string(),

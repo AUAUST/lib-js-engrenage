@@ -8,10 +8,9 @@ import {
 } from "valibot";
 
 import { assemble } from "@auaust/toolkit/array";
+import type { Default, Description } from "@auaust/nexus/options";
 
 import { describeDefault } from "#foundation/options/utils/describeDefault.ts";
-import type { Default } from "#foundation/options/ports";
-import type { Description } from "#foundation/options/types";
 
 /**
  * Wraps `core` into an option's schema, its description ending with the

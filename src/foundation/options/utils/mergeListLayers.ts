@@ -1,14 +1,11 @@
 import { isArray, isBoolean, isPlainObject, isString } from "@auaust/toolkit";
 import { difference, toDeduplicated } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
+import type { ListAdjustment, ManagedListOption } from "@auaust/nexus/options";
 
 import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
 import { toListItems } from "#foundation/options/utils/toListItems.ts";
 import type { WarningReporter } from "#foundation/options/ports";
-import type {
-  ListAdjustment,
-  ManagedListOption,
-} from "#foundation/options/types";
 
 const adjustmentKeys = new Set(["prepend", "append", "exclude"]);
 

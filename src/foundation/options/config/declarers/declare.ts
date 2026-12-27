@@ -1,17 +1,14 @@
 import type { GenericSchema, InferInput, InferOutput } from "valibot";
 
 import { freeze } from "@auaust/toolkit/object";
+import type { Default, Description } from "@auaust/nexus/options";
 
 import { replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
 import { validate } from "#foundation/options/utils/validate.ts";
-import type { Declaration, Default } from "#foundation/options/ports";
-import type {
-  DefaultValue,
-  Description,
-  LayerMerge,
-} from "#foundation/options/types";
+import type { Declaration } from "#foundation/options/ports";
+import type { DefaultValue, LayerMerge } from "#foundation/options/types";
 
 type Unless<Flag, Value> = [Flag] extends [never] ? never : Value;
 

@@ -1,5 +1,6 @@
+import type { ManagedListOption } from "@auaust/nexus/options";
+
 import type { Filesystem } from "#foundation/filesystem";
-import type { ManagedListOption } from "#foundation/options";
 import type { Directory, File, Files, Glob, Globs } from "#types";
 
 /**

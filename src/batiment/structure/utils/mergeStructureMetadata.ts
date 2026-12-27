@@ -9,11 +9,11 @@ import {
   mapValues,
   record,
 } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import {
   getOptionKey,
   renderOptionPath,
-  type OptionPath,
   type ValueOrigin,
 } from "#foundation/options";
 import type { StructureDiagnostic } from "#batiment/report";

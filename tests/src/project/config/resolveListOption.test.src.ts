@@ -1,8 +1,8 @@
+import { listOptionSchema } from "@auaust/nexus/options";
 // @debt tests `foundation/options` from the mirror directory of `project/config`; the mirror layout checks that a directory exists, not that its tests exercise that domain
 import { string } from "valibot";
 import { describe, expect, test, vi } from "vitest";
 
-import { listOptionSchema } from "#foundation/options/config/schemas/listOptionSchema.ts";
 import { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
 import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
 import { validate } from "#foundation/options/utils/validate.ts";

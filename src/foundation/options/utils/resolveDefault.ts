@@ -1,4 +1,4 @@
-import type { Default } from "#foundation/options/ports";
+import type { Default } from "@auaust/nexus/options";
 
 /**
  * The default's fixed value, otherwise the one it computes for `context`.

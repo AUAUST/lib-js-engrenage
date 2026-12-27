@@ -1,9 +1,5 @@
 import { isPlainObject } from "@auaust/toolkit";
-
-import type {
-  ListAdjustment,
-  ManagedListOption,
-} from "#foundation/options/types";
+import type { ListAdjustment, ManagedListOption } from "@auaust/nexus/options";
 
 /**
  * Whether a list option's value adjusts its defaults rather than replacing,

@@ -10,12 +10,10 @@ export { declareSection } from "#foundation/options/config/declarers/declareSect
 // @end
 
 // @barrel config/schemas
-export { closedObjectSchema } from "#foundation/options/config/schemas/closedObjectSchema.ts";
 export { directorySchema } from "#foundation/options/config/schemas/directorySchema.ts";
 export { fileSchema } from "#foundation/options/config/schemas/fileSchema.ts";
 export { globSchema } from "#foundation/options/config/schemas/globSchema.ts";
 export { globsSchema } from "#foundation/options/config/schemas/globsSchema.ts";
-export { listOptionSchema } from "#foundation/options/config/schemas/listOptionSchema.ts";
 export { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
 // @end
 
@@ -38,7 +36,6 @@ export { resolveListOption } from "#foundation/options/utils/resolveListOption.t
 export { takeObjects } from "#foundation/options/utils/takeObjects.ts";
 export { toListItems } from "#foundation/options/utils/toListItems.ts";
 export { traceOrigin } from "#foundation/options/utils/traceOrigin.ts";
-export { unset } from "#foundation/options/utils/unset.ts";
 export { validate } from "#foundation/options/utils/validate.ts";
 // @end
 

@@ -1,8 +1,8 @@
 import { custom, optional } from "valibot";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { isFunction, isPlainObject } from "@auaust/toolkit";
 
-import { closedObjectSchema } from "#foundation/options";
 import type { LoadedConfig } from "#project/config";
 import type { Config, ConfigEnv } from "#tools/vite/types";
 import type { Resolvable } from "#types";

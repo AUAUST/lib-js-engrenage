@@ -1,5 +1,6 @@
 import { cacheAsync, memoize } from "@auaust/toolkit/function";
 import { getOwn } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import { replaced } from "#foundation/options/constants";
 import { markLayered } from "#foundation/options/utils/markLayered.ts";
@@ -11,7 +12,6 @@ import type { InputReader } from "#foundation/options/apis";
 import type { Declaration, WarningReporter } from "#foundation/options/ports";
 import type {
   InputLayer,
-  OptionPath,
   SourcedValue,
   ValueOrigin,
 } from "#foundation/options/types";

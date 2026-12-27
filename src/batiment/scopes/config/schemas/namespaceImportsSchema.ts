@@ -1,7 +1,8 @@
 import { array, minLength, pipe, record, string, union } from "valibot";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
+
 import { namespaceKindFields } from "#batiment/scopes/constants";
-import { closedObjectSchema } from "#foundation/options";
 
 const relationSchema = namespaceKindFields.imports.wrapped.value;
 

@@ -2,7 +2,7 @@
 
 import type { RoleInput } from "#batiment/roles";
 import type { NamespaceInput } from "#batiment/scopes";
-import type { ListOption } from "#foundation/options";
+import type { ListOption } from "@auaust/nexus/options";
 
 /**
  * The environment of the command-line entries of the package.

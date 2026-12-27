@@ -2,10 +2,11 @@ import { basename, extname } from "node:path";
 
 import { array, boolean, exactOptional, pipe, readonly, string } from "valibot";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { camel } from "@auaust/toolkit";
 import { toSorted } from "@auaust/toolkit/array";
 
-import { closedObjectSchema, validate } from "#foundation/options";
+import { validate } from "#foundation/options";
 import { relativeToScope, type LoadedConfig } from "#project/config";
 import { exportGroups } from "#project/format";
 import { identifierPattern } from "#tools/typescript/constants";

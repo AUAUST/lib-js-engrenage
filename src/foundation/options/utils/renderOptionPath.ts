@@ -1,4 +1,4 @@
-import type { OptionPath } from "#foundation/options/types";
+import type { OptionPath } from "@auaust/nexus/options";
 
 /**
  * `path` as messages name it, its keys joined by dots.

@@ -1,12 +1,12 @@
 import { posix } from "node:path";
 
 import { entries, freeze, getOwn, record } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import type {
   DeclaredStructure,
   StructureMetadata,
 } from "#batiment/structure/types";
-import type { OptionPath } from "#foundation/options";
 import type { Directories, Directory } from "#types";
 
 const namespaceRoot = ".";

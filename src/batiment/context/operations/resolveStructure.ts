@@ -1,5 +1,6 @@
 import { object } from "@auaust/toolkit";
 import { freeze, record } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import { freezeNamespace } from "#batiment/context/operations/freezeNamespace.ts";
 import { resolveNamespaceStructure } from "#batiment/context/operations/resolveNamespaceStructure.ts";
@@ -22,7 +23,7 @@ import {
   type TestsContext,
 } from "#batiment/structure";
 import { projectRoot } from "#batiment/structure/constants";
-import { getOptionKey, type OptionPath } from "#foundation/options";
+import { getOptionKey } from "#foundation/options";
 import type { EnvironmentPlacements } from "#batiment/environments";
 import type { ReadableFilesystem } from "#batiment/files";
 import type { StructureDiagnostic } from "#batiment/report";

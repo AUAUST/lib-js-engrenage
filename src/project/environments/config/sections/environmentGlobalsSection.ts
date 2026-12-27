@@ -1,11 +1,12 @@
 import { array, parse, record, string } from "valibot";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { freeze, getOwn, mapValues, values } from "@auaust/toolkit/object";
 
 import { effectGlobalsSchema } from "#batiment/effects";
 import { engrenage } from "#constants";
 import { readDataFile } from "#foundation/data";
-import { closedObjectSchema, declareSection } from "#foundation/options";
+import { declareSection } from "#foundation/options";
 import type { ConfigResolver } from "#project/config";
 import type { EnvironmentGlobals } from "#project/environments/types";
 

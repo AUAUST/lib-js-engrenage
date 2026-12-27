@@ -10,9 +10,8 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { closedObjectSchema } from "@auaust/nexus/options";
 import { isObject } from "@auaust/toolkit";
-
-import { closedObjectSchema } from "#foundation/options";
 
 function isStandardSchema(value: unknown): value is StandardSchemaV1<string> {
   return isObject(value) && "~standard" in value;

@@ -1,12 +1,9 @@
 import { boolean, literal, picklist, union } from "valibot";
 
+import { unset } from "@auaust/nexus/options";
+
 import { isWithin, resolveWithin } from "#foundation/filesystem";
-import {
-  declare,
-  declareObject,
-  directorySchema,
-  unset,
-} from "#foundation/options";
+import { declare, declareObject, directorySchema } from "#foundation/options";
 import { buildToolNameSchema } from "#project/build/config/schemas/buildToolNameSchema.ts";
 import { defaultBuildClean, defaultSourcemap } from "#project/build/constants";
 import type { BuildTool } from "#project/build/ports";

@@ -1,4 +1,4 @@
-import type { OptionPath } from "#foundation/options/types";
+import type { OptionPath } from "@auaust/nexus/options";
 
 /**
  * A text identifying `path` alone, to key options by their path.

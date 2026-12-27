@@ -1,4 +1,4 @@
-import type { ManagedListOption } from "#foundation/options";
+import type { ManagedListOption } from "@auaust/nexus/options";
 
 /**
  * The tsconfig fields a project configures per file: a list option set to `false`

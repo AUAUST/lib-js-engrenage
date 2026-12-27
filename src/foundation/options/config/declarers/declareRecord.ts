@@ -2,12 +2,13 @@ import { record, type GenericSchema } from "valibot";
 
 import { isPlainObject } from "@auaust/toolkit";
 import { entries, freeze } from "@auaust/toolkit/object";
+import type { Default, Description } from "@auaust/nexus/options";
 
 import { replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
-import type { Declaration, Default } from "#foundation/options/ports";
-import type { Description, LayerMerge } from "#foundation/options/types";
+import type { Declaration } from "#foundation/options/ports";
+import type { LayerMerge } from "#foundation/options/types";
 
 /**
  * Declares a record option whose keys `key` validates and whose members `value`

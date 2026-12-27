@@ -1,5 +1,6 @@
 import { array, boolean, picklist, string, union } from "valibot";
 
+import { unset } from "@auaust/nexus/options";
 import { freeze } from "@auaust/toolkit/object";
 
 import { debtSchema } from "#batiment/members";
@@ -13,7 +14,6 @@ import {
   declareObject,
   declareRecord,
   declareReference,
-  unset,
   type Declaration,
 } from "#foundation/options";
 import type {

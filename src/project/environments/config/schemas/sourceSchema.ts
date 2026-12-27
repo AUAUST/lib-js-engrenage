@@ -1,5 +1,7 @@
+import { unset } from "@auaust/nexus/options";
+
 import { omitRolesSchema, rolesSchema } from "#batiment/roles";
-import { declare, declareObject, unset } from "#foundation/options";
+import { declare, declareObject } from "#foundation/options";
 import { declareCodeEnvironment } from "#project/environments/config/declarers/declareCodeEnvironment.ts";
 import { aliasesSchema } from "#project/environments/config/schemas/aliasesSchema.ts";
 import {

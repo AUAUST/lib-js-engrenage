@@ -2,6 +2,7 @@ import { isSelf } from "@auaust/toolkit";
 import { isError } from "@auaust/toolkit/error";
 import { cacheAsync } from "@auaust/toolkit/function";
 import { keys } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import { createInputReader } from "#foundation/options/utils/createInputReader.ts";
 import type { InputResolver, Resolver } from "#foundation/options/apis";
@@ -9,7 +10,6 @@ import type { WarningReporter } from "#foundation/options/ports";
 import type {
   InputLayer,
   KeyedSection,
-  OptionPath,
   SectionSource,
   ValueOrigin,
 } from "#foundation/options/types";

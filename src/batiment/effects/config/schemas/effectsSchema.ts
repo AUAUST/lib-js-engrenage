@@ -1,8 +1,10 @@
 import { string } from "valibot";
 
+import { unset } from "@auaust/nexus/options";
+
 import { effectGlobalsSchema } from "#batiment/effects/config/schemas/effectGlobalsSchema.ts";
 import { effectLevelsSchema } from "#batiment/effects/config/schemas/effectLevelsSchema.ts";
-import { declare, declareObject, unset } from "#foundation/options";
+import { declare, declareObject } from "#foundation/options";
 
 export const effectsSchema = declareObject(
   {

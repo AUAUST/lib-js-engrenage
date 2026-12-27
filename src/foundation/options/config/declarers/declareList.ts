@@ -1,14 +1,16 @@
 import type { GenericSchema } from "valibot";
 
+import {
+  listOptionSchema,
+  type Default,
+  type Description,
+  type ListOption,
+} from "@auaust/nexus/options";
+
 import { declare } from "#foundation/options/config/declarers/declare.ts";
-import { listOptionSchema } from "#foundation/options/config/schemas/listOptionSchema.ts";
 import { resolveListOption } from "#foundation/options/utils/resolveListOption.ts";
-import type { Declaration, Default } from "#foundation/options/ports";
-import type {
-  Description,
-  ListOption,
-  WarningContext,
-} from "#foundation/options/types";
+import type { Declaration } from "#foundation/options/ports";
+import type { WarningContext } from "#foundation/options/types";
 
 /**
  * Declares a list option: a missing input resolves to the `optional` default, an

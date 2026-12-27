@@ -1,6 +1,8 @@
 import { picklist } from "valibot";
 
-import { declare, unset } from "#foundation/options";
+import { unset } from "@auaust/nexus/options";
+
+import { declare } from "#foundation/options";
 import { visibilities } from "#project/package/constants";
 
 export const visibilitySchema = declare(picklist(visibilities), {

@@ -1,16 +1,19 @@
 import { looseObject } from "valibot";
 
+import {
+  closedObjectSchema,
+  type Default,
+  type Description,
+} from "@auaust/nexus/options";
 import { isPlainObject, object } from "@auaust/toolkit";
 
-import { closedObjectSchema } from "#foundation/options/config/schemas/closedObjectSchema.ts";
 import { layered, replaced } from "#foundation/options/constants";
 import { createOptionSchema } from "#foundation/options/utils/createOptionSchema.ts";
 import { mergeLayers } from "#foundation/options/utils/mergeLayers.ts";
 import { resolveDefault } from "#foundation/options/utils/resolveDefault.ts";
-import type { Declaration, Default } from "#foundation/options/ports";
+import type { Declaration } from "#foundation/options/ports";
 import type {
   DeclarationEntries,
-  Description,
   LayerMerge,
   ObjectContext,
   ObjectDeclaration,

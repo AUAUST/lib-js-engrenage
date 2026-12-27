@@ -1,4 +1,5 @@
-import type { ManagedListOption } from "#foundation/options";
+import type { ManagedListOption } from "@auaust/nexus/options";
+
 import type { File } from "#types";
 
 export interface ResolvedBaseTsconfig {

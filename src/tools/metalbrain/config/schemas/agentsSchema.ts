@@ -1,14 +1,10 @@
 import { array, boolean, string } from "valibot";
 
+import { unset } from "@auaust/nexus/options";
 import { toArray } from "@auaust/toolkit/array";
 
 import { metalbrainOptionsHint } from "#constants";
-import {
-  declare,
-  declareObject,
-  globsSchema,
-  unset,
-} from "#foundation/options";
+import { declare, declareObject, globsSchema } from "#foundation/options";
 import { preferredSchema } from "#tools/metalbrain/config/schemas/preferredSchema.ts";
 import { defaultInstructionFiles } from "#tools/metalbrain/constants";
 

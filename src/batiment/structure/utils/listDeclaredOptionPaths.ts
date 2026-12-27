@@ -1,7 +1,7 @@
 import { entries, getOwn } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import type { DeclaredStructure } from "#batiment/structure/types";
-import type { OptionPath } from "#foundation/options";
 import type { Directory } from "#types";
 
 export function listDeclaredOptionPaths({

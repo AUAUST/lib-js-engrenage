@@ -1,6 +1,7 @@
 import { iterable } from "@auaust/toolkit";
 import { flatMap, map } from "@auaust/toolkit/array";
 import { entries, keys } from "@auaust/toolkit/object";
+import type { ManagedListOption } from "@auaust/nexus/options";
 
 import { applyJsonEdits, type JsonEdit } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
@@ -21,7 +22,6 @@ import {
 } from "#project/tsconfig";
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 import { tsconfigProducers } from "#tools/typescript/operations/tsconfigProducers.ts";
-import type { ManagedListOption } from "#foundation/options";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 

@@ -1,7 +1,7 @@
 import { entries, hasOwn, keys } from "@auaust/toolkit/object";
+import type { OptionPath } from "@auaust/nexus/options";
 
 import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
-import type { OptionPath } from "#foundation/options";
 
 export function listKindConflictPaths({
   root,
