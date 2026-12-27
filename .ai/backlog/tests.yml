@@ -27,6 +27,8 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-26T23:29:12Z, note: "2026-12-27 at 30e6c0984: full suite alone, default workers 109 s, slowest 5 s-budget test 3.1 s; 5 workers 132 s, 1.8 s. Beside six busy processes: default 172 s, eslint.test.src.ts times out; 5 workers 208 s, passes at 3.3 s"}
   - {id: BL-adfd1d, at: 2026-12-27T00:14:17Z, note: "21ccaa396: 10 s default, 33 files keep a limit of five times their measured cost; #1439 tries root fixes on gateStop, init and eslint, whose findings decide whether the pattern extends"}
   - {id: BL-c2ca61, at: 2026-12-27T00:14:17Z, note: "21ccaa396: 10 s default, 33 files keep a limit of five times their measured cost; #1439 tries root fixes on gateStop, init and eslint, whose findings decide whether the pattern extends"}
+  - {id: BL-c2ca61, at: 2026-12-27T01:10:59Z, note: "2026-12-27: vitest.config.ts provides the source exports, no child process left; it ran in init's first test, not its slowest, which stays at 2.0 s alone on lazy module loading"}
+  - {id: BL-c2ca61, at: 2026-12-27T01:19:20Z, note: "#1439 closed: about 0.5 s of a gate stop run from source is Node resolving 3338 # imports; answering them from a prebuilt map cut 1.96 to 1.46 s; none in dist"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

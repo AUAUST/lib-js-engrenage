@@ -4,18 +4,19 @@ import type { ChangeMode } from "#tools/git/types";
 import type { Directory, Files } from "#types";
 
 /**
- * The files `mode`'s changes delete or rename away, under their `HEAD` paths
- * relative to `root`.
+ * The files `mode`'s changes delete or rename away over the `head` commit,
+ * `undefined` before the first one, under their paths there relative to `root`.
  *
  * @throws {Error} When git fails.
  */
 export async function listRemovedFiles(
   root: Directory,
   mode: ChangeMode,
+  head: string | undefined,
 ): Promise<Files> {
   const output = await runGit(root, [
     "diff",
-    ...(mode === "staged" ? ["--cached"] : [await resolveDiffBase(root)]),
+    ...(mode === "staged" ? ["--cached"] : [await resolveDiffBase(root, head)]),
     "--name-only",
     "--relative",
     "--no-renames",

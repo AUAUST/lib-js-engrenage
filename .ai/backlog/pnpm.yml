@@ -63,3 +63,11 @@ entries:
     facts:
       - "pnpmBuiltins.test.src.ts fails the same at 1b463e7f0; source: run of 2026-12-25"
     created: 2026-12-25T19:39:33Z
+  - id: BL-78e269
+    title: link refuses a registered repository whose package was never published
+    sites:
+      - src/tools/pnpm/operations/linkCheckout.ts
+      - AUAUST/lib-js-engrenage#1435
+    why: It takes only an installed dependency, so a new library cannot be tried in its consumers before its first release
+    want: A supported way to run a consumer on it
+    created: 2026-12-27T00:50:18Z

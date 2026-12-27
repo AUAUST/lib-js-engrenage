@@ -76,3 +76,13 @@ entries:
       - An unpublished scope's synced exports hold only its src entries, replacing the field (resolveScopeExports.ts, syncPackageJson.ts)
       - Lint counts every dependency field, devDependencies included, as declared (dependencyFields in project/package/constants.ts, read by resolveWorkspaces.ts)
     created: 2026-12-23T11:38:05Z
+  - id: BL-8a3c42
+    title: The package scripts check lists Git-ignored files three times at once
+    sites:
+      - src/workflows/sync/setup/syncPackageScripts.ts
+      - src/tools/extendo/operations/resolveScriptsLayout.ts
+    why: One stop starts three identical `git status` processes within 5 ms
+    want: One check lists the program scripts once
+    facts:
+      - resolveProgramScripts reaches discoverEnvironment three times per sync check, each reading git.ignored anew (trace of a failing stop at 082dd77d5)
+    created: 2026-12-27T01:10:40Z

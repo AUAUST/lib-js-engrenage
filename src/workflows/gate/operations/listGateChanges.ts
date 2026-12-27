@@ -6,14 +6,18 @@ import {
   listCommitFiles,
   listRemovedFiles,
   listUncompletedHandovers,
+  readHead,
   runGit,
   type ChangeMode,
 } from "#tools/git";
 import type { GateChanges } from "#project/gate";
 import type { Directory, Files } from "#types";
 
-async function listHandoverFiles(root: Directory): Promise<Files> {
-  const handovers = await listUncompletedHandovers(root);
+async function listHandoverFiles(
+  root: Directory,
+  head: string,
+): Promise<Files> {
+  const handovers = await listUncompletedHandovers(root, head);
 
   const files = await Promise.all(
     handovers.map(({ hash }) => listCommitFiles(root, hash)),
@@ -49,16 +53,21 @@ export async function listGateChanges(
   root: Directory,
   mode: ChangeMode,
 ): Promise<GateChanges> {
+  const head = await readHead(root);
+
   const [files, removed] = await Promise.all([
-    listChangedFiles(root, mode),
-    listRemovedFiles(root, mode),
+    listChangedFiles(root, mode, head),
+    listRemovedFiles(root, mode, head),
   ]);
 
-  if (mode === "worktree" && files.length + removed.length === 0) {
+  if (
+    head === undefined ||
+    (mode === "worktree" && files.length + removed.length === 0)
+  ) {
     return { files, removed };
   }
 
-  const handed = await listHandoverFiles(root);
+  const handed = await listHandoverFiles(root, head);
 
   if (handed.length === 0) {
     return { files, removed };

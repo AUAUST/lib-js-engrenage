@@ -1,21 +1,25 @@
-import { readHead } from "#tools/git/operations/readHead.ts";
+import { cacheAsync } from "@auaust/toolkit/function";
+
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { Directory } from "#types";
 
-/**
- * The tree-ish the worktree's changes are read against: `HEAD`, or the empty
- * tree before the repository's first commit.
- *
- * @throws {Error} When git fails.
- */
-export async function resolveDiffBase(root: Directory): Promise<string> {
-  if ((await readHead(root)) !== undefined) {
-    return "HEAD";
-  }
-
+const hashEmptyTree = cacheAsync(async (root: Directory): Promise<string> => {
   const tree = await runGit(root, ["hash-object", "-t", "tree", "--stdin"], {
     input: "",
   });
 
   return tree.trim();
+});
+
+/**
+ * The tree-ish the worktree's changes are read against: the `head` commit, or
+ * the empty tree before the repository's first commit.
+ *
+ * @throws {Error} When git fails.
+ */
+export async function resolveDiffBase(
+  root: Directory,
+  head: string | undefined,
+): Promise<string> {
+  return head ?? hashEmptyTree(root);
 }

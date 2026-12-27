@@ -25,7 +25,10 @@ describe("hashTrees", () => {
     project.write("draft.md", "draft\n");
     project.write("package.json", '{"type":"commonjs"}');
 
-    const exclude = ["draft.md", "package.json"];
+    const exclude = {
+      files: ["draft.md", "package.json"],
+      head: git("rev-parse", "HEAD").trim(),
+    };
 
     const hashes = await hashTrees(project.root, { mode: "worktree", exclude });
 
@@ -55,7 +58,10 @@ describe("hashTrees", () => {
 
     const hashes = await hashTrees(project.root, {
       mode: "staged",
-      exclude: ["unstaged.md"],
+      exclude: {
+        files: ["unstaged.md"],
+        head: git("rev-parse", "HEAD").trim(),
+      },
     });
 
     expect(hashes).toEqual({ selected: index, worktree: index });
@@ -97,7 +103,7 @@ describe("hashTrees", () => {
   });
 
   test("keeps an included file in the worktree hash even when excluded", async () => {
-    const { project } = await createGitRepository(
+    const { project, git } = await createGitRepository(
       {
         "package.json": '{"type":"module"}',
         ".gitignore": "node_modules\ngenerated.ts\n",
@@ -116,7 +122,10 @@ describe("hashTrees", () => {
     expect(
       await hashTrees(project.root, {
         mode: "worktree",
-        exclude: include,
+        exclude: {
+          files: include,
+          head: git("rev-parse", "HEAD").trim(),
+        },
         include,
       }),
     ).toEqual({ selected: worktree, worktree });
@@ -138,7 +147,7 @@ describe("hashTrees", () => {
 
     const { worktree } = await hashTrees(project.root, {
       mode: "worktree",
-      exclude: ["draft.md"],
+      exclude: { files: ["draft.md"], head: undefined },
     });
 
     expect(worktree).toBe(tree);

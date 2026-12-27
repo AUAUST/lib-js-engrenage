@@ -17,9 +17,16 @@ function splitPaths(output: string): Files {
   return output.split("\0").filter((path) => path !== "");
 }
 
+/**
+ * The files `mode`'s changes add or modify over the `head` commit, `undefined`
+ * before the first one, relative to `root`.
+ *
+ * @throws {Error} When git fails.
+ */
 export async function listChangedFiles(
   root: Directory,
   mode: ChangeMode,
+  head: string | undefined,
 ): Promise<Files> {
   if (mode === "staged") {
     return splitPaths(
@@ -27,7 +34,7 @@ export async function listChangedFiles(
     );
   }
 
-  const base = await resolveDiffBase(root);
+  const base = await resolveDiffBase(root, head);
 
   const [tracked, untracked] = await Promise.all([
     runGit(root, ["diff", base, ...diffArguments]),

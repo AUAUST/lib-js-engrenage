@@ -12,8 +12,8 @@ async function readCheckedOut(root: Directory) {
     : readHead(root);
 }
 
-function listUncommitted(root: Directory) {
-  return listChangedFiles(root, "worktree");
+async function listUncommitted(root: Directory) {
+  return listChangedFiles(root, "worktree", await readHead(root));
 }
 
 async function listCommittedChanges(root: Directory, from: string, to: string) {

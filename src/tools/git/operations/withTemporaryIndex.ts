@@ -2,8 +2,8 @@ import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { isMissingError, resolve } from "#foundation/filesystem";
-import { runGit } from "#tools/git/operations/runGit.ts";
+import { isMissingError } from "#foundation/filesystem";
+import { locateIndex } from "#tools/git/operations/locateIndex.ts";
 import type { Directory } from "#types";
 
 /**
@@ -22,10 +22,8 @@ export async function withTemporaryIndex<Result>(
   try {
     const index = join(directory, "index");
 
-    const indexPath = await runGit(root, ["rev-parse", "--git-path", "index"]);
-
     try {
-      await cp(resolve(root, indexPath.trim()), index, {
+      await cp(await locateIndex(root), index, {
         preserveTimestamps: true,
       });
     } catch (error) {

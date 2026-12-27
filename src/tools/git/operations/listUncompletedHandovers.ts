@@ -1,12 +1,11 @@
 import { handoverType } from "#tools/git/constants";
 import { findMainBranch } from "#tools/git/operations/findMainBranch.ts";
-import { readCommit } from "#tools/git/operations/readCommit.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import type { HandoverCommit } from "#tools/git/types";
 import type { Directory } from "#types";
 
 /**
- * The handover commits `revision` holds, and `base` does not, that no later
+ * The handover commits `commit` holds, and `base` does not, that no later
  * commit completes, newest first, those on the published main branch aside.
  * Any later commit completes them but a handover and a merge, whose content
  * no commit gate checks.
@@ -15,17 +14,10 @@ import type { Directory } from "#types";
  */
 export async function listUncompletedHandovers(
   root: Directory,
-  revision = "HEAD",
+  commit: string,
   base?: string,
 ): Promise<readonly HandoverCommit[]> {
-  const [
-    commit,
-    main,
-  ] = await Promise.all([readCommit(root, revision), findMainBranch(root)]);
-
-  if (commit === undefined) {
-    return [];
-  }
+  const main = await findMainBranch(root);
 
   const output = await runGit(root, [
     "log",

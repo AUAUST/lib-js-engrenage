@@ -3,16 +3,34 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 
 import { readTextFile, resolveWithin } from "#foundation/filesystem";
+import { listIgnoredOutputs } from "#project/generators";
 import { hashTrees } from "#tools/git";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 import { formatGateEntry } from "#workflows/gate/utils/formatGateEntry.ts";
 import type { LoadedConfig } from "#project/config";
+import type { Directory } from "#types";
+
+// @debt a run ending before its checks has its tree hashed after the gate released its lock, so another gate's fixes can land in between
+async function hashCurrentTree(
+  config: LoadedConfig,
+  root: Directory,
+): Promise<string> {
+  const { selected } = await hashTrees(root, {
+    mode: "worktree",
+    include: await listIgnoredOutputs(config),
+  });
+
+  return selected;
+}
 
 export async function checkAgentStop(
   config: LoadedConfig,
   identity: { runtime: string; session: string; agent: string },
 ): Promise<string | undefined> {
-  const { failures } = await runGate(config, { mode: "worktree" });
+  const {
+    failures,
+    tree: checked,
+  } = await runGate(config, { mode: "worktree" });
 
   const { root } = config.context;
 
@@ -30,8 +48,7 @@ export async function checkAgentStop(
     return void (await rm(marker, { force: true }));
   }
 
-  // @debt the failing-tree marker hashes the worktree after the gate released its lock, so another gate's fixes can land in between
-  const { worktree: tree } = await hashTrees(root, { mode: "worktree" });
+  const tree = checked ?? (await hashCurrentTree(config, root));
 
   const stopped = await readTextFile(marker);
 

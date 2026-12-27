@@ -10,6 +10,7 @@ import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.
 import {
   listChangedFiles,
   listPartiallyStagedFiles,
+  readHead,
   runGit,
   type ChangeMode,
 } from "#tools/git";
@@ -64,7 +65,11 @@ async function warnUnstagedChanges(
     return [];
   }
 
-  const unstaged = await listChangedFiles(root, "worktree");
+  const unstaged = await listChangedFiles(
+    root,
+    "worktree",
+    await readHead(root),
+  );
 
   if (unstaged.length === 0) {
     return [];
@@ -296,10 +301,13 @@ async function verify(
     ...warningOutcome.warnings,
   ];
 
-  const changed = await timeTree("verification", async () => {
+  const { current, changed } = await timeTree("verification", async () => {
     const current = await readTreeIdentity(config, mode);
 
-    return checkVerifiedTree(root, mode, verified, current);
+    return {
+      current,
+      changed: await checkVerifiedTree(root, mode, verified, current),
+    };
   });
 
   if (changed !== undefined) {
@@ -341,6 +349,7 @@ async function verify(
     failures,
     warnings: reported,
     checked: { scope, reused: false },
+    tree: current.checked,
   };
 }
 

@@ -53,3 +53,9 @@ entries:
     why: only measurable once pushed and run in CI
     owner: "#1229"
     created: 2026-12-26T23:59:57Z
+  - id: PD-31c564
+    subject: "link metalbrain for #1442"
+    what: 'run pnpm engrenage link metalbrain ../metalbrain in engrenage once AUAUST/lib-js-metalbrain#21 is built on its nexus branch. Consented by the user: "Yes, link it", answering "may I run `pnpm engrenage link metalbrain` in the engrenage checkout?"'
+    why: "linking earlier would change what the #1439 agent measures"
+    owner: "#1442"
+    created: 2026-12-27T01:01:20Z

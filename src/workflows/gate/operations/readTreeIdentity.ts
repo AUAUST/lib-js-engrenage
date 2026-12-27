@@ -22,25 +22,24 @@ export async function readTreeIdentity(
 
   const git = await config.resolve("git");
 
+  const head = await readHead(root);
+
   const [patterns, changed, include] = await Promise.all([
     listLocalFilePatterns(config),
-    listChangedFiles(root, "worktree"),
+    listChangedFiles(root, "worktree", head),
     listIgnoredOutputs(config),
   ]);
 
   const local = await listLocalFiles(git, root, patterns, changed);
 
-  const [head = "-", { selected, worktree }] = await Promise.all([
-    readHead(root),
-    hashTrees(root, {
-      mode,
-      exclude: local,
-      include,
-    }),
-  ]);
+  const { selected, worktree } = await hashTrees(root, {
+    mode,
+    exclude: { files: local, head },
+    include,
+  });
 
   return {
-    head,
+    head: head ?? "-",
     committable: worktree,
     checked: selected,
   };

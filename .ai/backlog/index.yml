@@ -253,13 +253,6 @@ machinery:
     - BL-3f0de6
     - BL-bbdc40
     - BL-315ef9
-nexus:
-  purpose: "The @auaust/nexus library, making a tool configurable and extensible across versions: its declared options, config loading, extension registry and the versions of what crosses packages, until its repository records them itself."
-  entries:
-    - BL-23985a
-    - BL-98b3c9
-    - BL-cee1cd
-    - BL-7ad663
 package-json:
   purpose: Published package contents and the `package.json` fields derived by the sync `package` target.
   entries:
@@ -279,6 +272,7 @@ pnpm:
     - BL-4063ba
     - BL-af1c7f
     - BL-c44ee1
+    - BL-78e269
 prettier:
   purpose: "The Prettier tool domain: layout plugin, layout conventions and formatting runs."
   entries:
@@ -404,6 +398,7 @@ sync:
     - BL-61882c
     - BL-1ef275
     - BL-e533a4
+    - BL-8a3c42
 tests:
   purpose: Test infrastructure and coverage gaps.
   entries:
@@ -422,6 +417,7 @@ tests:
     - BL-369d3b
     - BL-f23098
     - BL-e92583
+    - BL-d4118e
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

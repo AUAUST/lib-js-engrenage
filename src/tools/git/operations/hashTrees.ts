@@ -1,6 +1,5 @@
 import { intersection } from "@auaust/toolkit/array";
 
-import { readHead } from "#tools/git/operations/readHead.ts";
 import { runGit } from "#tools/git/operations/runGit.ts";
 import { withTemporaryIndex } from "#tools/git/operations/withTemporaryIndex.ts";
 import { writeIndexTree } from "#tools/git/operations/writeIndexTree.ts";
@@ -17,10 +16,6 @@ async function hashStaged(
   return writeIndexTree(root, env);
 }
 
-async function isBorn(root: Directory): Promise<boolean> {
-  return (await readHead(root)) !== undefined;
-}
-
 async function stage(
   root: Directory,
   paths: Files,
@@ -34,21 +29,20 @@ async function stage(
 async function unstage(
   root: Directory,
   paths: Files,
-  born: boolean,
+  head: string | undefined,
   env: Record<string, string>,
 ): Promise<void> {
-  const args = born
-    ? ["reset", "-q", "HEAD", "--", ...paths]
-    : ["rm", "--cached", "-q", "--ignore-unmatch", "--", ...paths];
+  const args = head === undefined
+    ? ["rm", "--cached", "-q", "--ignore-unmatch", "--", ...paths]
+    : ["reset", "-q", head, "--", ...paths];
 
   await runGit(root, args, { env });
 }
 
 /**
- * From one temporary index, the tree hash of the `mode` selection, the index in
- * `staged` mode or the worktree in `worktree` mode, and that of the worktree
- * without its `exclude` files, both plus the `include` files Git ignores,
- * as they are on disk.
+ * From one temporary index, the tree hash of the `mode` selection, and that of
+ * the worktree with its `exclude.files` as the `exclude.head` commit holds them,
+ * both plus the `include` files Git ignores, as they are on disk.
  *
  * @throws {Error} When git fails.
  */
@@ -56,20 +50,23 @@ export async function hashTrees(
   root: Directory,
   {
     mode,
-    exclude = [],
+    exclude: { files: exclude, head } = { files: [], head: undefined },
     include = [],
-  }: { mode: ChangeMode; exclude?: Files; include?: Files },
+  }: {
+    mode: ChangeMode;
+    exclude?: { files: Files; head: string | undefined };
+    include?: Files;
+  },
 ): Promise<TreeHashes> {
   return withTemporaryIndex(root, async (env) => {
     const stagedWithInclude = mode === "staged" && include.length > 0
       ? await hashStaged(root, include, env)
       : undefined;
 
-    const [staged, born] = await Promise.all([
+    const [staged] = await Promise.all([
       mode === "staged" && include.length === 0
         ? writeIndexTree(root)
         : stagedWithInclude,
-      exclude.length === 0 ? false : isBorn(root),
       runGit(root, ["add", "-A"], { env }),
     ]);
 
@@ -83,7 +80,7 @@ export async function hashTrees(
       return { selected, worktree };
     }
 
-    await unstage(root, exclude, born, env);
+    await unstage(root, exclude, head, env);
 
     await stage(root, intersection(include, exclude), env);
 

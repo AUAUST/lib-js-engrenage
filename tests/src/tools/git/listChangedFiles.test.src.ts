@@ -18,14 +18,16 @@ test("lists every present file before the first commit", async () => {
 
   rmSync(project.resolve("deleted.txt"));
 
-  expect(await listChangedFiles(project.root, "worktree")).toEqual([
+  expect(await listChangedFiles(project.root, "worktree", undefined)).toEqual([
     "staged.txt",
     "untracked.txt",
   ]);
 
-  expect(await listRemovedFiles(project.root, "worktree")).toEqual([]);
+  expect(await listRemovedFiles(project.root, "worktree", undefined)).toEqual(
+    [],
+  );
 
-  expect(await listChangedFiles(project.root, "staged")).toEqual([
+  expect(await listChangedFiles(project.root, "staged", undefined)).toEqual([
     "deleted.txt",
     "staged.txt",
   ]);

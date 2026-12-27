@@ -6,6 +6,7 @@ import { validate } from "#foundation/options";
 import {
   isOnMainBranch,
   listUncompletedHandovers,
+  readCommit,
   writeIndexTree,
   type CommitMessage,
 } from "#tools/git";
@@ -55,11 +56,13 @@ async function readDeferredFailures(
 // @debt an octopus merge is checked on its first merged branch only, the one `MERGE_HEAD` resolves to
 // @debt a fast-forward and a cherry-pick run no commit hook, so either still brings an uncompleted handover into the main branch
 async function checkMerged(root: Directory): Promise<GateEntry[]> {
-  const handovers = await listUncompletedHandovers(
-    root,
-    mergedRevision,
-    "HEAD",
-  );
+  const merged = await readCommit(root, mergedRevision);
+
+  if (merged === undefined) {
+    return [];
+  }
+
+  const handovers = await listUncompletedHandovers(root, merged, "HEAD");
 
   return handovers.map(({ abbreviated, subject }) => {
     return {
