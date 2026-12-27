@@ -1,6 +1,6 @@
 import {
   check,
-  looseObject,
+  object,
   optional,
   picklist,
   pipe,
@@ -16,15 +16,18 @@ import { genericCommentSyntaxes } from "#foundation/comments/constants";
 import type { LanguageExtension } from "#batiment/languages";
 import type {
   CommentSyntaxEntry,
+  ToolchainEntry,
   ToolchainNeed,
 } from "#project/languages/ports";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `languages.comments` slot.
  */
-export const commentSyntaxEntry: StandardSchemaV1 = pipe(
-  looseObject({
+export const commentSyntaxEntry: StandardSchemaV1<
+  unknown,
+  CommentSyntaxEntry
+> = pipe(
+  object({
     name: string(),
     lineComment: optional(string()),
     blockComment: optional(tuple([string(), string()])),
@@ -51,11 +54,13 @@ export const toolchainNeeds = freeze({
   test: "testing",
 } as const) satisfies Readonly<Record<ToolchainNeed, string>>;
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `languages.toolchains` slot.
  */
-export const toolchainEntry: StandardSchemaV1 = looseObject({
+export const toolchainEntry: StandardSchemaV1<
+  unknown,
+  ToolchainEntry
+> = object({
   tool: string(),
   language: string(),
   command: string(),

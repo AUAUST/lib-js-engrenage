@@ -1,7 +1,7 @@
 import {
   array,
-  function_,
-  looseObject,
+  custom,
+  object,
   optional,
   record,
   strictObject,
@@ -9,12 +9,15 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction, isString } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { eslint } from "#constants";
+import type { PackEntry } from "#tools/eslint/ports";
 import type {
   CoreRules,
   Rules,
+  ScopeReference,
   TypescriptEslintRules,
   UnicornRules,
 } from "#tools/eslint/types";
@@ -368,18 +371,22 @@ export const packRulesFile = ".config/eslint.d.ts" satisfies File;
 /**
  * Validates an entry an extension contributes to the `eslint.packs` slot.
  */
-export const packEntry: StandardSchemaV1 = looseObject({
+export const packEntry: StandardSchemaV1<unknown, PackEntry> = object({
   specifier: optional(string()),
   ruleFiles: optional(
     record(
       string(),
       strictObject({
-        files: optional(array(string())),
-        ignores: optional(array(string())),
+        files: optional(
+          array(custom<ScopeReference>(isString, "Expected a file scope")),
+        ),
+        ignores: optional(
+          array(custom<ScopeReference>(isString, "Expected a file scope")),
+        ),
       }),
     ),
   ),
-  load: function_(),
+  load: custom<PackEntry["load"]>(isFunction, "Expected a load function"),
 });
 
 /**

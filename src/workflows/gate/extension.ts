@@ -1,6 +1,9 @@
-import { gateCache, gateStepEntry } from "#workflows/gate/constants";
+import {
+  gateCache,
+  gateStages,
+  gateStepEntry,
+} from "#workflows/gate/constants";
 import type { Extension, FileLocation } from "#project/config";
-import type { GateStage } from "#project/gate";
 
 /**
  * Owns the gate's uncommitted cache directory and the `gate.steps` slot, and
@@ -22,13 +25,7 @@ export default {
     },
     slots: {
       "gate.steps": {
-        stages: [
-          "generate",
-          "fixes",
-          "checks",
-          "commands",
-          "warnings",
-        ] satisfies readonly GateStage[],
+        stages: gateStages,
         entry: gateStepEntry,
       },
     },

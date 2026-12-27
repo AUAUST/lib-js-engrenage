@@ -14,5 +14,5 @@ export interface EnvironmentPreset {
    * The languages the preset's environments select unless their registration
    * names others.
    */
-  readonly languages?: readonly LanguageChoice[];
+  readonly languages?: readonly LanguageChoice[] | undefined;
 }

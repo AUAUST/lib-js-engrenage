@@ -45,23 +45,6 @@ entries:
     why: "`analyzeImports` is keyed by the entity index alone; it forces the importer's extension on targets (`.json`, `.tsx` wrong); a boundary in another environment renders as `../src/…`; the fix hardcodes a two-space indent; the inverted-comparison fix leaves doubled parentheses; loaded configs are checked only as plain objects."
     want: inputs tied to one loaded config; target extensions from the target; indent from the source.
     created: 2026-11-22T00:00:00Z
-  - id: BL-6ce2fc
-    title: "`readonly-constants` forces schemas to `StandardSchemaV1`, erasing output types"
-    sites:
-      - src/project/build/constants.ts:10
-      - src/project/environments/constants.ts:75
-      - src/project/environments/constants.ts:88
-      - src/project/format/constants.ts:30
-      - src/project/presets/constants.ts:15
-      - src/project/roles/constants.ts:14
-      - src/project/sync/constants.ts:11
-      - src/project/sync/constants.ts:21
-      - src/tools/metalbrain/constants.ts:17
-      - src/workflows/gate/constants.ts:8
-      - src/batiment/environments/constants.ts:7
-    why: "the refused members state a schema's types only, absent at runtime: `types` of Standard Schema's `~standard`, and valibot's `~types`"
-    want: "the rule passes over type-only schema members, still refusing real mutable values, its disables gone; decided for #1446"
-    created: 2026-11-22T00:00:00Z
   - id: BL-2e0823
     title: The naming rule splits words by hand
     sites:

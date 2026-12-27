@@ -1,16 +1,18 @@
-import { function_, looseObject, string } from "valibot";
+import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
+import type { TagSetEntry } from "#project/docs/ports";
+
 /**
  * Shape of a `docs.tags` contribution: a named loader of the tag
  * declarations it adds.
  */
-export const tagSetEntry: StandardSchemaV1 = looseObject({
+export const tagSetEntry: StandardSchemaV1<unknown, TagSetEntry> = object({
   name: string(),
-  load: function_(),
+  load: custom<TagSetEntry["load"]>(isFunction, "Expected a load function"),
 });
 
 /**

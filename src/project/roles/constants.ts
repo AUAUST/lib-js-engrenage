@@ -1,22 +1,20 @@
-import {
-  array,
-  function_,
-  looseObject,
-  optional,
-  picklist,
-  string,
-} from "valibot";
+import { array, custom, object, optional, picklist, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { traits } from "#project/presets/constants";
+import { isFunction } from "@auaust/toolkit";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
+import { traits } from "#project/presets/constants";
+import type { RolePresetEntry } from "#project/roles/ports";
+
 /**
  * Shape a `roles` contribution is validated against.
  */
-export const rolePresetEntry: StandardSchemaV1 = looseObject({
+export const rolePresetEntry: StandardSchemaV1<
+  unknown,
+  RolePresetEntry
+> = object({
   name: string(),
-  load: function_(),
+  load: custom<RolePresetEntry["load"]>(isFunction, "Expected a load function"),
   environments: array(string()),
   traits: optional(array(picklist(traits))),
   languages: optional(array(string())),

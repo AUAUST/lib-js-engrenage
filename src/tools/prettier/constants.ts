@@ -1,10 +1,12 @@
-import { array, function_, looseObject, optional, string } from "valibot";
+import { array, custom, object, optional, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction, isPlainObject } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { engrenage, prettier } from "#constants";
 import { lockfileIgnores } from "#tools/git/constants";
+import type { PrettierPlugin } from "#tools/prettier/ports";
 import type { Options } from "#tools/prettier/types";
 import type { IntegrationEntry } from "#tools/vscode/ports";
 import type { GlobGroup, Globs } from "#types";
@@ -60,16 +62,20 @@ export const prettierDefaultIgnores = freeze([
   "node_modules",
 ] as const) satisfies Globs;
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `prettier.plugins` slot: a named plugin
  * loader, with the files it formats and its options.
  */
-export const prettierPluginEntry: StandardSchemaV1 = looseObject({
+export const prettierPluginEntry: StandardSchemaV1<
+  unknown,
+  PrettierPlugin
+> = object({
   name: string(),
   files: optional(array(string())),
-  options: optional(looseObject({})),
-  load: function_(),
+  options: optional(
+    custom<Options>(isPlainObject, "Expected Prettier options"),
+  ),
+  load: custom<PrettierPlugin["load"]>(isFunction, "Expected a load function"),
 });
 
 export { prettier } from "#constants";

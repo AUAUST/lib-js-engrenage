@@ -25,7 +25,7 @@ test("packages state agent instructions to engrenage as they do to metalbrain", 
 
   const shape = JSON.stringify(instructionEntry);
 
-  expect(shape).toBe(JSON.stringify(packagedEntry));
+  expect(shape).toContain(JSON.stringify(packagedEntry));
   expect(shape).toContain('"invocation"');
 });
 

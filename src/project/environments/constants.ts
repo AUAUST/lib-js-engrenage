@@ -2,7 +2,6 @@ import {
   array,
   boolean,
   exactOptional,
-  looseObject,
   object,
   optional,
   picklist,
@@ -19,7 +18,11 @@ import { namespaceKindFields } from "#batiment/scopes/constants";
 import { apiGroups, nodeMajorSchema } from "#project/baseline/constants";
 import type { LanguageExtension } from "#batiment/languages";
 import type { NamespaceKind, TestVariant } from "#batiment/scopes";
-import type { EnvironmentPresetEntry } from "#project/environments/ports";
+import type {
+  EnvironmentEntry,
+  EnvironmentPresetEntry,
+  NamespaceKindEntry,
+} from "#project/environments/ports";
 import type { Execution } from "#project/environments/types";
 import type { CommentSyntaxEntry } from "#project/languages";
 import type { Directories, Directory, Glob, Globs } from "#types";
@@ -259,21 +262,25 @@ export const javascriptComments = freeze({
   padding: "\n",
 } as const) satisfies CommentSyntaxEntry;
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const environmentPresetEntry: StandardSchemaV1 = looseObject({
+export const environmentPresetEntry: StandardSchemaV1<
+  unknown,
+  EnvironmentPresetEntry
+> = object({
   ...environmentPresetFields,
   ...environmentExecutionFields,
   tsconfig: optional(boolean()),
   namespace: optional(string()),
 });
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const namespaceKindEntry: StandardSchemaV1 = looseObject(
-  namespaceKindFields,
-);
+export const namespaceKindEntry: StandardSchemaV1<
+  unknown,
+  NamespaceKindEntry
+> = object(namespaceKindFields);
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const environmentEntry: StandardSchemaV1 = looseObject({
+export const environmentEntry: StandardSchemaV1<
+  unknown,
+  EnvironmentEntry
+> = object({
   name: string(),
   title: string(),
   preset: optional(string()),

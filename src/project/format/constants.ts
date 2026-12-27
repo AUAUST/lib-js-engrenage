@@ -1,8 +1,10 @@
-import { function_, looseObject, string } from "valibot";
+import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
+import type { FormatterEntry } from "#project/format/ports";
 import type { Conventions } from "#project/format/types";
 
 /**
@@ -63,13 +65,15 @@ export const jsonIndentation = freeze({
   tabSize: conventions.indentWidth,
 } as const);
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of a `format.formatters` contribution: a named loader of the formatter
  * a package provides.
  */
-export const formatterEntry: StandardSchemaV1 = looseObject({
+export const formatterEntry: StandardSchemaV1<
+  unknown,
+  FormatterEntry
+> = object({
   name: string(),
   package: string(),
-  load: function_(),
+  load: custom<FormatterEntry["load"]>(isFunction, "Expected a load function"),
 });

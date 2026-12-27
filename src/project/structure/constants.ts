@@ -1,14 +1,16 @@
-import { function_, looseObject, string } from "valibot";
+import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
+
+import type { LayoutEntry } from "#project/structure/ports";
 
 export const projectMapRule = "project-map";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const layoutEntry: StandardSchemaV1 = looseObject({
+export const layoutEntry: StandardSchemaV1<unknown, LayoutEntry> = object({
   name: string(),
-  load: function_(),
+  load: custom<LayoutEntry["load"]>(isFunction, "Expected a load function"),
 });
 
 /**

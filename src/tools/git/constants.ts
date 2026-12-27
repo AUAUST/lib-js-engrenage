@@ -1,10 +1,12 @@
-import { function_, looseObject, string } from "valibot";
+import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import type { LanguageExtension } from "#batiment/languages";
 import type { CommentSyntaxEntry } from "#project/languages";
+import type { IgnoreFileEntry } from "#tools/git/ports";
 import type { File, GlobGroup } from "#types";
 
 /**
@@ -200,12 +202,14 @@ export const commitTypes = freeze([
  */
 export const handoverType = "snap" satisfies (typeof commitTypes)[number];
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `ignore.files` slot: a named loader
  * of ignore presets.
  */
-export const ignoreFileEntry: StandardSchemaV1 = looseObject({
+export const ignoreFileEntry: StandardSchemaV1<
+  unknown,
+  IgnoreFileEntry
+> = object({
   name: string(),
-  load: function_(),
+  load: custom<IgnoreFileEntry["load"]>(isFunction, "Expected a load function"),
 });

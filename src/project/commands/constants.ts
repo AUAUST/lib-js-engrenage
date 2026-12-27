@@ -1,9 +1,18 @@
-import { array, function_, looseObject, optional, string } from "valibot";
+import { array, custom, object, optional, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const commandContribution: StandardSchemaV1 = looseObject({
+import { isFunction } from "@auaust/toolkit";
+
+import type { CommandContribution } from "#project/commands/ports";
+
+export const commandContribution: StandardSchemaV1<
+  unknown,
+  CommandContribution
+> = object({
   name: string(),
   aliases: optional(array(string())),
-  load: function_(),
+  load: custom<CommandContribution["load"]>(
+    isFunction,
+    "Expected a load function",
+  ),
 });

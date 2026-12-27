@@ -5,10 +5,12 @@ import type {
 } from "@auaust/metalbrain/instructions";
 
 import {
-  agentLoaderEntry,
+  agentFillerEntry,
+  agentRuleEntry,
   agentsPackageSource,
   engrenageInstructions,
   instructionEntry,
+  stopCheckEntry,
 } from "#tools/metalbrain/constants";
 import type { Extension, FileLocation, LoadedConfig } from "#project/config";
 import type { StopCheck } from "#tools/metalbrain/types";
@@ -29,13 +31,13 @@ export default {
         entry: instructionEntry,
       },
       "agents.fillers": {
-        entry: agentLoaderEntry,
+        entry: agentFillerEntry,
       },
       "agents.rules": {
-        entry: agentLoaderEntry,
+        entry: agentRuleEntry,
       },
       "agents.stopChecks": {
-        entry: agentLoaderEntry,
+        entry: stopCheckEntry,
       },
     },
     keys: {

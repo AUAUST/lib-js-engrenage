@@ -1,14 +1,10 @@
-import {
-  function_,
-  literal,
-  looseObject,
-  picklist,
-  string,
-  union,
-} from "valibot";
+import { custom, literal, object, picklist, string, union } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze, values } from "@auaust/toolkit/object";
+
+import type { ScriptCommand, ScriptSet } from "#project/package/ports";
 
 /**
  * Manifest fields describing the package, in their canonical order.
@@ -143,21 +139,23 @@ export const packageTypes = freeze(["module", "commonjs"] as const);
 
 export { packageJsonFile } from "#constants";
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Validates the entries of the `package.scripts` slot: script commands
  * and script sets.
  */
-export const scriptCommandEntry: StandardSchemaV1 = union([
-  looseObject({
+export const scriptCommandEntry: StandardSchemaV1<
+  unknown,
+  ScriptCommand | ScriptSet
+> = union([
+  object({
     script: string(),
     stage: picklist(["main", "verify"]),
-    load: function_(),
+    load: custom<ScriptCommand["load"]>(isFunction, "Expected a load function"),
   }),
-  looseObject({
+  object({
     stage: literal("main"),
     runner: string(),
     promise: literal("pnpm <name>"),
-    load: function_(),
+    load: custom<ScriptSet["load"]>(isFunction, "Expected a load function"),
   }),
 ]);

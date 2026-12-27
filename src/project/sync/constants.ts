@@ -1,7 +1,7 @@
 import {
   array,
-  function_,
-  looseObject,
+  custom,
+  object,
   optional,
   picklist,
   record,
@@ -9,7 +9,11 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
+
 import { stateDirectory } from "#project/config/constants";
+import type { HookEntry } from "#nexus/extensions";
+import type { SyncDone, SyncTarget } from "#project/sync/ports";
 import type { Directory, File } from "#types";
 
 export const syncRecordFile = `${stateDirectory}/sync.json` satisfies File;
@@ -21,18 +25,22 @@ export const formerStateDirectory = ".engrenage" satisfies Directory;
 
 export const syncStages = ["generate", "write", "fill", "check"] as const;
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const syncTargetEntry: StandardSchemaV1 = looseObject({
+export const syncTargetEntry: StandardSchemaV1<unknown, SyncTarget> = object({
   name: string(),
   stage: picklist(syncStages),
   flags: optional(record(string(), string())),
   reads: optional(array(string())),
   produces: optional(array(string())),
-  load: function_(),
+  load: custom<SyncTarget["load"]>(isFunction, "Expected a load function"),
 });
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const syncDoneEntry: StandardSchemaV1 = looseObject({
+export const syncDoneEntry: StandardSchemaV1<
+  unknown,
+  HookEntry<SyncDone>
+> = object({
   name: optional(string()),
-  load: function_(),
+  load: custom<HookEntry<SyncDone>["load"]>(
+    isFunction,
+    "Expected a load function",
+  ),
 });

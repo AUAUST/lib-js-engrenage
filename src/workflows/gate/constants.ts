@@ -1,15 +1,10 @@
-import {
-  function_,
-  literal,
-  looseObject,
-  optional,
-  picklist,
-  string,
-} from "valibot";
+import { custom, literal, object, optional, picklist, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
+import type { GateStage, GateStepEntry } from "#project/gate";
 import type { File, PackageName } from "#types";
 
 export const gateCache = "gate" satisfies PackageName;
@@ -25,14 +20,31 @@ export const gateBookkeepingGroups = freeze({
   tree: "tree",
 } as const);
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
-export const gateStepEntry: StandardSchemaV1 = looseObject({
+/**
+ * The stages of the gate, in the order they run.
+ */
+export const gateStages = freeze([
+  "generate",
+  "fixes",
+  "checks",
+  "commands",
+  "warnings",
+] as const) satisfies readonly GateStage[];
+
+export const gateStepEntry: StandardSchemaV1<unknown, GateStepEntry> = object({
   name: string(),
-  stage: string(),
+  stage: picklist(gateStages),
   audience: picklist(["everyone", "agents"]),
-  load: function_(),
+  load: custom<GateStepEntry["load"]>(isFunction, "Expected a load function"),
   exclusive: optional(literal(true)),
-  check: optional(looseObject({ load: function_() })),
+  check: optional(
+    object({
+      load: custom<NonNullable<GateStepEntry["check"]>["load"]>(
+        isFunction,
+        "Expected a load function",
+      ),
+    }),
+  ),
 });
 
 // @debt a commit subject makes a text query of two or three leaves, whose similarities run higher than a whole entry's, so commit hints keep their own threshold instead of a similarity normalized by query length

@@ -1,11 +1,13 @@
-import { array, function_, looseObject, string } from "valibot";
+import { array, custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
 
 import { pythonLanguage } from "#project/languages/constants";
 import type { TomlTable } from "#foundation/toml";
 import type { ToolchainEntry } from "#project/languages";
+import type { PerFileIgnoreEntry } from "#tools/ruff/ports";
 import type { IntegrationEntry } from "#tools/vscode/ports";
 import type { File } from "#types";
 
@@ -67,15 +69,20 @@ export const ruffIntegration = freeze({
   extensions: freeze(["charliermarsh.ruff"] as const),
 } as const) satisfies IntegrationEntry;
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
  * Shape of each entry contributed to the `ruff.ignores` slot: a named loader of
  * the files its rules are ignored on.
  */
-export const perFileIgnoreEntry: StandardSchemaV1 = looseObject({
+export const perFileIgnoreEntry: StandardSchemaV1<
+  unknown,
+  PerFileIgnoreEntry
+> = object({
   name: string(),
   rules: array(string()),
-  load: function_(),
+  load: custom<PerFileIgnoreEntry["load"]>(
+    isFunction,
+    "Expected a load function",
+  ),
 });
 
 export { pythonLanguage } from "#project/languages/constants";

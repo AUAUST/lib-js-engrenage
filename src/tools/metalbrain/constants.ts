@@ -1,8 +1,11 @@
 import {
   array,
   boolean,
+  custom,
   function_,
+  intersect,
   looseObject,
+  object,
   optional,
   picklist,
   record,
@@ -11,10 +14,17 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
+import { isFunction, isPlainObject } from "@auaust/toolkit";
 import { freeze } from "@auaust/toolkit/object";
-import type { InstructionEntry } from "@auaust/metalbrain/instructions";
+import type {
+  AgentFiller,
+  AgentRuleGenerator,
+  InstructionEntry,
+} from "@auaust/metalbrain/instructions";
 
 import type { PackageSource } from "#nexus/extensions";
+import type { LoadedConfig } from "#project/config";
+import type { StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";
 
 /**
@@ -60,32 +70,64 @@ export const agentsPackageSource = freeze({
 
 const readNeed = picklist(["always", "sessions", "condition"]);
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
+// @debt metalbrain owns this type: `custom` asserts it and unknown fields stay, until its own declaration is taken
 /**
  * Shape of each entry contributed to the `agents.instructions` slot.
  */
-export const instructionEntry: StandardSchemaV1 = looseObject({
-  kind: picklist(["section", "rule", "skill", "agent"]),
+export const instructionEntry: StandardSchemaV1<
+  unknown,
+  InstructionEntry
+> = intersect([
+  custom<InstructionEntry>(isPlainObject, "Expected an instruction entry"),
+  looseObject({
+    kind: picklist(["section", "rule", "skill", "agent"]),
+    name: string(),
+    category: string(),
+    default: optional(boolean()),
+    when: optional(function_()),
+    paths: optional(union([array(string()), function_()])),
+    invocation: optional(picklist(["explicit", "implicit"])),
+    description: optional(string()),
+    body: optional(string()),
+    readings: optional(record(string(), readNeed)),
+    readers: optional(record(string(), readNeed)),
+  }),
+]);
+
+/**
+ * Shape of each entry contributed to the `agents.fillers` slot.
+ */
+export const agentFillerEntry: StandardSchemaV1<
+  unknown,
+  AgentFiller<LoadedConfig>
+> = object({
   name: string(),
-  category: string(),
-  default: optional(boolean()),
-  when: optional(function_()),
-  paths: optional(union([array(string()), function_()])),
-  invocation: optional(picklist(["explicit", "implicit"])),
-  description: optional(string()),
-  body: optional(string()),
-  readings: optional(record(string(), readNeed)),
-  readers: optional(record(string(), readNeed)),
+  load: custom<AgentFiller<LoadedConfig>["load"]>(
+    isFunction,
+    "Expected a load function",
+  ),
 });
 
-// @debt typed as StandardSchemaV1 to pass batiment/readonly-constants, erasing the validator's output type
 /**
- * Shape of each entry contributed to the `agents.fillers`, `agents.rules` and
- * `agents.stopChecks` slots: a named loader.
+ * Shape of each entry contributed to the `agents.rules` slot.
  */
-export const agentLoaderEntry: StandardSchemaV1 = looseObject({
+export const agentRuleEntry: StandardSchemaV1<
+  unknown,
+  AgentRuleGenerator<LoadedConfig>
+> = object({
   name: string(),
-  load: function_(),
+  load: custom<AgentRuleGenerator<LoadedConfig>["load"]>(
+    isFunction,
+    "Expected a load function",
+  ),
+});
+
+/**
+ * Shape of each entry contributed to the `agents.stopChecks` slot.
+ */
+export const stopCheckEntry: StandardSchemaV1<unknown, StopCheck> = object({
+  name: string(),
+  load: custom<StopCheck["load"]>(isFunction, "Expected a load function"),
 });
 
 const codeReaders = freeze({
