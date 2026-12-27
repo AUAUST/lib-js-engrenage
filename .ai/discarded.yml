@@ -1292,3 +1292,10 @@ entries:
     facts:
       - CommonJS imports stay stale under a resolve hook adding a query, run on Node 24.22.2, 2026-12-26
     created: 2026-12-26T22:41:23Z
+  - id: DS-fa771c
+    subject: inherited layer named after the config file
+    need: findings on a list a workspace inherits naming the file stating it
+    reason: "changes the origins #1441 keeps, and blames the root for an exclusion only the workspace defaults lack"
+    facts:
+      - A workspace reads the root config values as a default source named "root config" (src/project/config/factories/createProjectConfig.ts).
+    created: 2026-12-27T05:51:18Z

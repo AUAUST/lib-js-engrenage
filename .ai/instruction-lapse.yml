@@ -725,3 +725,8 @@ entries:
     happened: walker tried gh issue view for issue bodies; the hook refused it
     expected: issues read only through planning issue read, and walk content only through walk check
     created: 2026-12-27T03:02:41Z
+  - id: IL-02f1c8
+    subject: hooks path overridden on a git commit
+    happened: tried git -c core.hooksPath=/dev/null in a scratch repository; the hook refused it
+    expected: commit without touching hooks, scratch repositories included
+    created: 2026-12-27T08:09:11Z

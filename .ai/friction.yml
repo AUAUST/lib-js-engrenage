@@ -379,6 +379,8 @@ taps:
   - {id: FR-610558, at: 2026-12-27T04:23:26Z, note: unquoted glob in zsh}
   - {id: FR-98ed18, at: 2026-12-27T04:36:43Z, note: unquoted glob in zsh command}
   - {id: FR-7db798, at: 2026-12-27T04:50:46Z, note: Barrel naming deleted modules breaks engrenage}
+  - {id: FR-eb4aa9, at: 2026-12-27T05:52:37Z, note: zsh-only syntax in a command}
+  - {id: FR-2a44f6, at: 2026-12-27T08:09:09Z, note: zsh expanding a separator of equals signs}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2915,3 +2917,18 @@ entries:
     tried: gate --all after option types moved to nexus
     stopped: eslint failed on generated files the commit gate had reordered; fixed the generator
     created: 2026-12-27T05:35:11Z
+  - id: FR-a180ad
+    subject: linkPackage on packages hiding package.json
+    tried: link valibot into a test project with tests/helpers/linkPackage.ts
+    stopped: valibot exports no ./package.json; declared the option without a schema
+    created: 2026-12-27T05:51:08Z
+  - id: FR-536a1d
+    subject: stale script of another agent in the shared scratchpad
+    tried: ran edit2.py after the call writing it was refused by a hook
+    stopped: an older edit2.py ran on the drafts; compared them, no harm, then used a unique name
+    created: 2026-12-27T08:09:00Z
+  - id: FR-50c73e
+    subject: metalbrain refusing references passed by a shell variable
+    tried: planning issue check and publish on one list held in a variable
+    stopped: the hook refuses expansions; repeated the list in single quotes
+    created: 2026-12-27T08:09:02Z
