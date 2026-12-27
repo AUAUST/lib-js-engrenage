@@ -84,11 +84,11 @@ const once = findings.map(() => 1);
 
 const none = findings.map(() => 0);
 
-function createProject() {
+function createProject(source = config) {
   const project = hostMetalbrain(
     createHostedProject({
       "package.json": JSON.stringify({ type: "module" }),
-      "engrenage.config.ts": config,
+      "engrenage.config.ts": source,
     }),
   );
 
@@ -107,6 +107,20 @@ async function runCounting(...args: string[]) {
   return countFindings(messages.map(({ text }) => text).join("\n"));
 }
 
+function runHook(root: string) {
+  return runExecutable(
+    root,
+    ["metalbrain", "hook", "claude", "PreToolUse", "guardToolUse"],
+    {
+      cwd: root,
+      tool_name: "Bash",
+      tool_input: {
+        command: "METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 -f body='one two three'",
+      },
+    },
+  );
+}
+
 afterEach(() => {
   vi.restoreAllMocks();
 });
@@ -122,17 +136,7 @@ describe(
         once,
       );
 
-      const { status, output } = runExecutable(
-        project.root,
-        ["metalbrain", "hook", "claude", "PreToolUse", "guardToolUse"],
-        {
-          cwd: project.root,
-          tool_name: "Bash",
-          tool_input: {
-            command: "METALBRAIN_ISSUE_BYPASS='planning issue comment' gh api -X PATCH repos/o/r/issues/comments/9 -f body='one two three'",
-          },
-        },
-      );
+      const { status, output } = runHook(project.root);
 
       expect(status, output).toBe(0);
       expect(countFindings(output)).toEqual(none);
@@ -146,6 +150,28 @@ describe(
       linkPrettier(project.resolve("node_modules/prettier"));
 
       expect(await runCounting("prettier:check", "package.json")).toEqual(none);
+    });
+
+    test("a refused contribution or option stops a command and a hook reading it, neither printing findings", async () => {
+      const refusals = [
+        [
+          'extensions: [{ name: "broken", contributes: { "docs.tags": {} } }]',
+          "broken contributes to `docs.tags`",
+        ],
+        ["github: { repositories: 1 }", "github.repositories is invalid"],
+      ] as const;
+
+      for (const [option, refusal] of refusals) {
+        const project = createProject(`export default { ${option} };`);
+
+        linkPrettier(project.resolve("node_modules/prettier"));
+
+        await expect(
+          runDefinition(engrenage, "prettier:check", "package.json"),
+        ).rejects.toThrow(refusal);
+
+        expect(runHook(project.root).output).toContain(refusal);
+      }
     });
   },
 );
