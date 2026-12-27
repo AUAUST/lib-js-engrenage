@@ -386,6 +386,8 @@ taps:
   - {id: FR-dffcf9, at: 2026-12-27T12:35:56Z, note: issue draft for another repository refusing Decisions}
   - {id: FR-3723a9, at: 2026-12-27T13:28:02Z, note: issue draft word caps on Decisions}
   - {id: FR-dffcf9, at: 2026-12-27T14:15:33Z, note: draft check on issues of another repository}
+  - {id: FR-da01ad, at: 2026-12-27T15:39:50Z, note: shell habits refused by hooks}
+  - {id: FR-98ed18, at: 2026-12-27T15:42:57Z, note: unquoted glob in a grep option}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
