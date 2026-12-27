@@ -731,3 +731,8 @@ entries:
     happened: tried git -c core.hooksPath=/dev/null in a scratch repository; the hook refused it
     expected: commit without touching hooks, scratch repositories included
     created: 2026-12-27T08:09:11Z
+  - id: IL-9bba91
+    subject: commit hooks disabled on a disposable repository
+    happened: Tried `core.hooksPath` off for a commit in a scratch copy; the hook refused it, no commit made
+    expected: Hooks never bypassed, disposable copies included
+    created: 2026-12-27T09:44:19Z

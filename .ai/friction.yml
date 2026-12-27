@@ -381,6 +381,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-27T04:50:46Z, note: Barrel naming deleted modules breaks engrenage}
   - {id: FR-eb4aa9, at: 2026-12-27T05:52:37Z, note: zsh-only syntax in a command}
   - {id: FR-2a44f6, at: 2026-12-27T08:09:09Z, note: zsh expanding a separator of equals signs}
+  - {id: FR-b551a3, at: 2026-12-27T09:31:00Z, note: unquoted zsh word starting with =}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2952,3 +2953,18 @@ entries:
     tried: pnpm build on linked metalbrain
     stopped: TS2883 on parseWorkspaceDocument, sometimes; mapped yaml beside valibot in tsdown.config.ts
     created: 2026-12-27T09:21:29Z
+  - id: FR-d29e5a
+    subject: override-linked nexus unseen by issue check
+    tried: "dispatching a worker on #1435"
+    stopped: sub-issues closed by unpushed nexus commits read as open; closed them by hand on GitHub
+    created: 2026-12-27T09:32:16Z
+  - id: FR-0da707
+    subject: metalbrain commands gone while its linked checkout builds
+    tried: pnpm metalbrain in engrenage during metalbrain `pnpm build`
+    stopped: command not found until the build ended
+    created: 2026-12-27T09:44:29Z
+  - id: FR-077c3a
+    subject: pnpm refuses scripts in a copied checkout
+    tried: pnpm exec in a scratch copy of a checkout with its node_modules
+    stopped: verifyDepsBeforeRun; ran its local binaries instead
+    created: 2026-12-27T09:44:32Z

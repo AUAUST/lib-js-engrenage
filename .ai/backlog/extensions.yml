@@ -1,6 +1,7 @@
 purpose: The extension registry and extension declarations.
 taps:
   - {id: BL-e81759, at: 2026-12-22T03:13:55Z}
+  - {id: BL-e799bf, at: 2026-12-27T09:30:32Z, note: "Weighed for #1429: kept out, being absence rather than versions; engrenage already dropped such instructions silently before #1442"}
 entries:
   - id: BL-e60bb8
     title: The tsc constant is re-exported only for its extension
@@ -79,3 +80,8 @@ entries:
     facts:
       - "engrenage cannot tell such a package: only metalbrain's declaration holds the path packages state instructions at; source: loadInstructionSlot.ts"
     created: 2026-12-27T09:21:32Z
+  - id: BL-1349b4
+    title: A finding on a listed package shows twice in one sync
+    why: "engrenage and metalbrain each read `agents.instructions` and print what their registry finds (replay of #1435)"
+    want: Each finding printed once a run
+    created: 2026-12-27T09:44:09Z
