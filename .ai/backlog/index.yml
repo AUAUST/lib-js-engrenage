@@ -22,7 +22,6 @@ agents:
     - BL-a2857c
     - BL-e2ac03
     - BL-a62742
-    - BL-85138b
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -154,6 +153,7 @@ extensions:
     - BL-b3b2da
     - BL-66db03
     - BL-d9d3d2
+    - BL-e799bf
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:

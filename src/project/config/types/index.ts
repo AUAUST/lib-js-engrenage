@@ -29,6 +29,8 @@ export type * from "#project/config/types/KeyDeclaration.ts";
 export type * from "#project/config/types/KeyScope.ts";
 export type * from "#project/config/types/LoadedConfig.ts";
 export type * from "#project/config/types/LocatedResource.ts";
+export type * from "#project/config/types/MissingSlotPackage.ts";
+export type * from "#project/config/types/PackageSlots.ts";
 export type * from "#project/config/types/RawConfig.ts";
 export type * from "#project/config/types/ResolvedDeclaration.ts";
 export type * from "#project/config/types/ResolvedDefinition.ts";

@@ -45,12 +45,3 @@ entries:
       - Metalbrain 0.3.0 renaming merging to reviewing changed both constants (db5573ade)
       - Ten reader names are stated across the two files (db5573ade)
     created: 2026-12-26T21:22:45Z
-  - id: BL-85138b
-    title: Engrenage restates the shape of instruction entries metalbrain defines
-    sites:
-      - src/tools/metalbrain/constants.ts
-    why: A key metalbrain adds or changes needs the same change in engrenage
-    want: Metalbrain alone validates its entries; engrenage passes them on
-    facts:
-      - instructionEntry lists kinds, names and readings as its own loose schema (src/tools/metalbrain/constants.ts, 2026-12-26)
-    created: 2026-12-26T21:39:43Z

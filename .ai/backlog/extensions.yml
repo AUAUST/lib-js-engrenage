@@ -70,3 +70,12 @@ entries:
     facts:
       - "Nexus's `InstalledPackage.version` is required, so `findInstalledPackage` answers `0.0.0` for a manifest stating none; source: both types, read 2026-12-27."
     created: 2026-12-27T03:22:33Z
+  - id: BL-e799bf
+    title: Without metalbrain, a listed package stating agent instructions beside another path loads, its instructions unread without a word
+    sites:
+      - src/project/config/operations/loadPackageExtension.ts
+    why: "#1452 names the missing metalbrain only when the package states nothing else engrenage reads"
+    want: the user learns nothing reads those instructions
+    facts:
+      - "engrenage cannot tell such a package: only metalbrain's declaration holds the path packages state instructions at; source: loadInstructionSlot.ts"
+    created: 2026-12-27T09:21:32Z

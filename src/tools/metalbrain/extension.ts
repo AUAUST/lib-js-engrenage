@@ -91,9 +91,7 @@ export default {
   async loadPackageSlots(root) {
     const { loadInstructionSlot } = await import("#tools/metalbrain/package");
 
-    const slot = await loadInstructionSlot(root);
-
-    return slot === undefined ? {} : { "agents.instructions": slot };
+    return loadInstructionSlot(root);
   },
 } satisfies BuiltinExtension;
 

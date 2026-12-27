@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { loadInstructionInputs } from "@auaust/metalbrain/commands";
 import { addAgentRules } from "@auaust/metalbrain/instructions";
+import metalbrain from "@auaust/metalbrain/package.json" with { type: "json" };
 import { addAgentSkills } from "@auaust/metalbrain/runtimes";
 
 import { loadConfig } from "#project/config";
@@ -146,6 +147,54 @@ describe("listed packages", () => {
     );
   });
 
+  test("a contribution newer than the installed metalbrain names it as the owner to update", async () => {
+    const project = createProject({
+      payload: `export default { instructions: { version: "1.1", entries: [
+        { kind: "rule", name: "subject", category: "fixture", later: true },
+      ] } };`,
+    });
+
+    const config = await loadConfig(project.root);
+
+    expect(config.context.findings()).toContainEqual(
+      expect.objectContaining({
+        place: "agents.instructions",
+        contributor: { name, version: "0.0.0" },
+        owner: { name: metalbrain.name, version: metalbrain.version },
+        update: metalbrain.name,
+      }),
+    );
+  });
+
+  test("without metalbrain, refuses a package stating nothing else engrenage reads, naming metalbrain", async () => {
+    const files = {
+      "package.json": '{"type":"module"}',
+      ".config/engrenage.ts": `export default { extensions: ["${name}"] };`,
+      [`${directory}/agents.js`]: "export default {};",
+    };
+
+    function createUnhosted(exports: Record<string, string>) {
+      return createTemporaryProject({
+        ...files,
+        [`${directory}/package.json`]: JSON.stringify({
+          name,
+          type: "module",
+          exports,
+        }),
+      });
+    }
+
+    const refused = createUnhosted({ "./agents": "./agents.js" });
+
+    await expect(loadConfig(refused.root)).rejects.toThrow(
+      '@auaust/metalbrain is not installed, and agent instructions need it: install it, or remove "@fixtures/subject" from `extensions`',
+    );
+
+    const read = createUnhosted({ "./eslint": "./agents.js" });
+
+    await expect(loadConfig(read.root)).resolves.toBeDefined();
+  });
+
   test.each([
     [
       "an entry holding a function",
@@ -173,7 +222,7 @@ describe("listed packages", () => {
       {
         exports: {},
       },
-      /"@fixtures\/subject"[\s\S]*exports none of the paths extensions read.*\.\/agents/,
+      /^(?![\s\S]*metalbrain)[\s\S]*"@fixtures\/subject"[\s\S]*exports none of the paths extensions read.*\.\/agents/,
     ],
     [
       "a payload file the package lacks",

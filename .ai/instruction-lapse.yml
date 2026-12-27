@@ -114,6 +114,7 @@ taps:
   - {id: IL-feda62, at: 2026-12-27T01:10:56Z, note: issue read with gh instead of metalbrain}
   - {id: IL-feda62, at: 2026-12-27T01:59:34Z, note: issue read with gh}
   - {id: IL-feda62, at: 2026-12-27T02:06:57Z, note: gh issue view in a dispatched worker}
+  - {id: IL-0cf59e, at: 2026-12-27T09:24:18Z, note: formatting by hand}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

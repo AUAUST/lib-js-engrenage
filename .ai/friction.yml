@@ -2942,3 +2942,13 @@ entries:
     tried: ran the build output tests with metalbrain linked
     stopped: Vite ran its config imports, so the source guard failed 23 tests; vitest.config.ts now lists it external
     created: 2026-12-27T08:49:28Z
+  - id: FR-25a9b2
+    subject: zsh = word as separator
+    tried: echo of a row of equals signs between two files
+    stopped: hook refused it as a command path; read the files apart
+    created: 2026-12-27T09:01:48Z
+  - id: FR-b1b746
+    subject: linked checkout brings a second yaml, unnameable in declarations
+    tried: pnpm build on linked metalbrain
+    stopped: TS2883 on parseWorkspaceDocument, sometimes; mapped yaml beside valibot in tsdown.config.ts
+    created: 2026-12-27T09:21:29Z

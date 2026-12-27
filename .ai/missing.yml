@@ -219,8 +219,3 @@ entries:
     need: compare the eslint gate step with the lint job's findings
     instead: one --skip per other step on gate --all
     created: 2026-12-26T23:55:50Z
-  - id: MI-8d87bb
-    subject: slot declaration naming the package owning its contract
-    need: findings on `agents.instructions` blame metalbrain, not engrenage
-    instead: nexus names the package of the extension opening the slot, src/project/config/operations/loadBuiltinExtensions.ts
-    created: 2026-12-27T08:49:30Z
