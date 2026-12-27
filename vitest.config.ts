@@ -22,4 +22,11 @@ export default defineVitestConfig.at(import.meta.url)(
       testTimeout: 10_000,
     },
   },
+  async (config) => {
+    return {
+      test: {
+        provide: { sourceExports: await config.resolve("src.exports") },
+      },
+    };
+  },
 );
