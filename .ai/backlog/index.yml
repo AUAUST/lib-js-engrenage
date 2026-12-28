@@ -189,7 +189,6 @@ gate:
     - BL-b586d9
     - BL-51a581
     - BL-8130cc
-    - BL-3da306
     - BL-319e59
     - BL-16ab61
     - BL-7d65f9
@@ -197,6 +196,7 @@ gate:
     - BL-e62fbf
     - BL-187ca2
     - BL-a30e33
+    - BL-c20b66
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:
@@ -215,6 +215,7 @@ github:
     - BL-caff36
     - BL-b761af
     - BL-07ec6b
+    - BL-3778d2
 grammaire:
   purpose: "The planned @auaust/grammaire library: parses and composes text formats by their own grammar (Markdown, JSON, TOML, shell words and commands, comments), text in and text out, never paths, files, syntax trees or generated source code."
   entries:
@@ -242,7 +243,6 @@ issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:
     - BL-b02d39
-    - BL-1342e2
     - BL-92b142
 jscpd:
   purpose: "The jscpd tool domain: clone detection runs, their thresholds and clone kinds, and the reports engrenage reads."
@@ -434,6 +434,7 @@ tests:
     - BL-e92583
     - BL-d4118e
     - BL-374b02
+    - BL-fc5305
 toolkit:
   purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
   entries:

@@ -106,11 +106,6 @@ entries:
     facts:
       - The codegen generator's inputs include src/**; generate took 7.1-7.6 s in each gate run, 2026-12-09
     created: 2026-12-09T12:09:42Z
-  - id: BL-3da306
-    title: "Plan #1229 lacks an item per agent-records cost group"
-    why: "the plan's Leads 1-2 group costs: gate scheduling and Vitest load, codegen inputs, sync, config load and CLI startup, discovery, ESLint/TypeScript/Prettier"
-    want: an item per group worth its cost, building on the pulled-in issues; BL-494850 and BL-8130cc are the newest gate entries
-    created: 2026-12-10T15:10:19Z
   - id: BL-319e59
     title: Commit gate output buries failures under agent-config sync lines
     want: failures first, sync detail on demand
@@ -171,3 +166,12 @@ entries:
     why: Its gate step only fixes in place, so an agent's Python faults first refuse the commit
     want: A stop check of ruff reporting only faults no fix resolves in the agent's files, writing none
     created: 2026-12-28T02:47:58Z
+  - id: BL-c20b66
+    title: A change to almost any src module makes half or all of the test suite related
+    why: "took over from #286, whose Findings and Approaches weigh seven designs, measured before the extension registry landed"
+    want: related tests narrowed to a change's real reach
+    leads:
+      - "125, 59 or 58 of 125 test files were related to one changed file through the config hub and domain barrels; read in #286, 2026-11-07"
+    related:
+      - BL-06830b
+    created: 2026-12-28T19:53:09Z

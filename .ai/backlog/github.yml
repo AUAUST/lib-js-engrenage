@@ -49,3 +49,9 @@ entries:
       - gh run view suggests a workflow file issue on those failed runs, seen 2026-12-28; cause unchecked.
       - A GitHub App token given to changesets/action may start the checks unapproved, needing a secret per repository (#1319, 2026-12-22).
     created: 2026-12-27T23:21:30Z
+  - id: BL-3778d2
+    title: Generated CI checks only the root package's entries on the minimum Node
+    want: each published workspace package's entries imported on its own minimum
+    leads:
+      - "sync writes engines.node for the root alone; from #585's landing, 2026-12-28"
+    created: 2026-12-28T19:56:30Z

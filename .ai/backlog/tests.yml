@@ -185,3 +185,13 @@ entries:
     related:
       - BL-29b167
     created: 2026-12-27T15:25:29Z
+  - id: BL-fc5305
+    title: Most public behavior is tested through internals, so packaging regressions can ship unnoticed
+    why: "took over from #230, whose Decisions settle the mirror check and the migration; its Scope and paths predate HEAD"
+    want: public behavior tested through the published package, every public entry run in dist mode, and a test in the wrong mirror directory failing lint
+    facts:
+      - "The suite holds 255 .test.src.ts files, 52 plain .test.ts and 7 dist ones; source: git ls-files tests, 2026-12-28"
+    related:
+      - BL-74cba0
+      - BL-374b02
+    created: 2026-12-28T19:53:07Z

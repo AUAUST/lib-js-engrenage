@@ -7,15 +7,10 @@ entries:
     why: An unreadable manifest reads as a missing one
     want: A missing file told from a failed read
     created: 2026-11-22T00:00:00Z
-  - id: BL-1342e2
-    title: "#616 and #57 not pulled into plan #1229"
-    why: "their drafts fail the issue contract: #616 holds a Steps section, #57 no Complexity"
-    done: "both refreshed and listed as sub-issues of #1229"
-    created: 2026-12-10T15:10:21Z
   - id: BL-92b142
     title: Open issues name absent paths, closed blockers or carry a stale Outdated blocker
     want: Each listed issue refreshed against HEAD, or closed when obsolete
     leads:
-      - "Outdated text, survey 2026-12-28 at 513fe4c5e: #616 #286 #230 #382 #387 #1161 #612 #57"
-      - "Partly landed, survey 2026-12-28 at 513fe4c5e, text to reduce to what is left: #338 #375 #385 #716 #950"
+      - "Outdated text, survey 2026-12-28 at 513fe4c5e: #616 #382 #387 #1161 #612"
+      - "Partly landed, survey 2026-12-28 at 513fe4c5e, text to reduce to what is left: #338 #375 #385 #716"
     created: 2026-12-10T22:16:34Z
