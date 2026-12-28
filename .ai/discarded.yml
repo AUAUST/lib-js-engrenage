@@ -1313,3 +1313,24 @@ entries:
     facts:
       - vite-plugin-mkcert runs mkcert -install and copies the existing authority directory into its own (plugin/src/mkcert/index.ts, read 2026-12-28)
     created: 2026-12-28T21:29:37Z
+  - id: DS-f0ec24
+    subject: one-file TypeScript program for the edit lint
+    need: faster typed lint of one edited file (#1463)
+    reason: engrenage/documented and doc-required read the entries and indexes exposing a symbol, which the file does not import
+    facts:
+      - "2026-12-29 trial on extendo at f9a32ee55: 26 of 63 files without JSDoc lost messages, a program of the whole tsconfig none"
+    created: 2026-12-28T23:41:08Z
+  - id: DS-02c80a
+    subject: Node compile cache for the edit lint
+    need: faster loading of ESLint and its plugins (#1463)
+    reason: no gain measured through NODE_COMPILE_CACHE; extendo's launch already enables one
+    facts:
+      - "2026-12-29 trial, 5 rounds: 2828 ms without the variable, 2913 ms with it, Node 24.24.0"
+    created: 2026-12-28T23:41:10Z
+  - id: DS-00b263
+    subject: whole-tsconfig program instead of the project service in the edit lint
+    need: faster typed lint of one edited file (#1463)
+    reason: "a second typed path to keep equal to the gate's, useless to a kept-alive process, for about 170 ms; reopen if #554 is rejected"
+    facts:
+      - "2026-12-29 trial on extendo: 1965 to 1802 ms wall, 3410 to 3120 ms CPU, same messages on 63 files"
+    created: 2026-12-28T23:41:12Z
