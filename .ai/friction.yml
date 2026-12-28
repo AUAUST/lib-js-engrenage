@@ -405,6 +405,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-28T19:38:32Z, note: new constants and ports alias in package.json needed by hand before sync}
   - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
   - {id: FR-9bc30a, at: 2026-12-28T20:58:09Z, note: commit gate timing out under load}
+  - {id: FR-7c4198, at: 2026-12-28T22:50:45Z, note: metalbrain Bash hook on shell variables}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3241,3 +3242,23 @@ entries:
     tried: fs.watch on single files to catch an edit from the call on
     stopped: events of the first moments are lost, as with chokidar; compared modification times on a timer instead
     created: 2026-12-28T20:42:30Z
+  - id: FR-6ed7d3
+    subject: /shape inside a longer message
+    tried: Launching the shape skill the user named
+    stopped: Skill tool refuses it; worked without the skill
+    created: 2026-12-28T21:29:48Z
+  - id: FR-06c02d
+    subject: web-fetch agent brief hook
+    tried: Dispatching web-fetch to read a page
+    stopped: Hook requires a Thoroughness line; added it and resent
+    created: 2026-12-28T21:29:51Z
+  - id: FR-06fc36
+    subject: pnpm verify-deps after a release merge
+    tried: ran metalbrain commands after fast-forwarding main
+    stopped: pnpm refused every command until an install; ran pnpm install --frozen-lockfile
+    created: 2026-12-28T22:50:34Z
+  - id: FR-7537d4
+    subject: BSD sed repetition limit
+    tried: cut lines with a regex repetition of 260
+    stopped: macOS sed refuses repetitions above 255; used cut
+    created: 2026-12-28T22:50:36Z

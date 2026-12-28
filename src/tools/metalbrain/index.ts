@@ -28,6 +28,7 @@ export { openHostedProject } from "#tools/metalbrain/adapters/openHostedProject.
 export { checkStop } from "#tools/metalbrain/operations/checkStop.ts";
 export { fillReferenceBlock } from "#tools/metalbrain/operations/fillReferenceBlock.ts";
 export { findDisclosure } from "#tools/metalbrain/operations/findDisclosure.ts";
+export { findHookBypass } from "#tools/metalbrain/operations/findHookBypass.ts";
 export { lintEditedFile } from "#tools/metalbrain/operations/lintEditedFile.ts";
 export { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 export { listAgentReferenceFiles } from "#tools/metalbrain/operations/listAgentReferenceFiles.ts";

@@ -8,7 +8,9 @@ import type { HookGuards } from "#tools/metalbrain/types";
 export function createHookGuards(): Required<HookGuards> {
   return {
     async findGateBypass(command) {
-      const { findHookBypass } = await import("#tools/git");
+      const {
+        findHookBypass,
+      } = await import("#tools/metalbrain/operations/findHookBypass.ts");
 
       return findHookBypass(command);
     },

@@ -1306,3 +1306,10 @@ entries:
     need: stop gates on separate files not waiting on each other
     reason: a stop gate writing nothing needs no lock; ESLint --fix-dry-run gives the verdict left after fixes
     created: 2026-12-27T21:39:57Z
+  - id: DS-e8751c
+    subject: vite-plugin-mkcert
+    need: Locally trusted HTTPS certificate for a Vite development server
+    reason: Downloads a missing mkcert binary, installs an authority and copies its private key, where one mkcert command suffices
+    facts:
+      - vite-plugin-mkcert runs mkcert -install and copies the existing authority directory into its own (plugin/src/mkcert/index.ts, read 2026-12-28)
+    created: 2026-12-28T21:29:37Z

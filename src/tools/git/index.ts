@@ -21,7 +21,6 @@ export { gitSection } from "#tools/git/config/sections/gitSection.ts";
 export { createGitignorePresets } from "#tools/git/operations/createGitignorePresets.ts";
 export { fillAttributesBlock } from "#tools/git/operations/fillAttributesBlock.ts";
 export { fillIgnoreBlock } from "#tools/git/operations/fillIgnoreBlock.ts";
-export { findHookBypass } from "#tools/git/operations/findHookBypass.ts";
 export { findMainBranch } from "#tools/git/operations/findMainBranch.ts";
 export { findRepositoryRoot } from "#tools/git/operations/findRepositoryRoot.ts";
 export { hashTrees } from "#tools/git/operations/hashTrees.ts";
