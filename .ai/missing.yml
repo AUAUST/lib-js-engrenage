@@ -226,3 +226,8 @@ entries:
     need: proving `init` then `sync` with an unpublished pack
     instead: linked dependencies and stubbed `pnpm` by hand in a temporary directory
     created: 2026-12-28T03:51:28Z
+  - id: MI-75b016
+    subject: Vite's import.meta.glob file matching
+    need: the files an eager glob loads, to charge them in lint
+    instead: reimplemented with globSync in src/tools/vite/operations/createGlobLoader.ts; Vite exports no parser
+    created: 2026-12-28T18:18:37Z

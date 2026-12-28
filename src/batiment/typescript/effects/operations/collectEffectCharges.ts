@@ -14,6 +14,7 @@ import { appendEntry } from "#batiment/typescript/effects/utils/appendEntry.ts";
 import { createEffectRanker } from "#batiment/typescript/effects/utils/createEffectRanker.ts";
 import { createGlobalCharger } from "#batiment/typescript/effects/utils/createGlobalCharger.ts";
 import { createImportCharger } from "#batiment/typescript/effects/utils/createImportCharger.ts";
+import { createLoadCharger } from "#batiment/typescript/effects/utils/createLoadCharger.ts";
 import { createStateCharger } from "#batiment/typescript/effects/utils/createStateCharger.ts";
 import { isCallableType } from "#batiment/typescript/effects/utils/isCallableType.ts";
 import { isCollectionMutator } from "#batiment/typescript/effects/utils/isCollectionMutator.ts";
@@ -78,13 +79,14 @@ export function collectEffectCharges({
 
   const { program, esTreeNodeToTSNodeMap } = services;
   const checker: TypeChecker = program.getTypeChecker();
-  const { globals, aliases, erased } = host.effectsOf(environment);
+  const { globals, aliases, erased, loaders } = host.effectsOf(environment);
 
   const {
     rankErased,
     rankUnrankable,
     rankUnrankedGlobal,
     rankModule,
+    rankLoaded,
     rankAccess,
     rankDeclared,
   } = createEffectRanker({
@@ -213,6 +215,12 @@ export function collectEffectCharges({
     aliases,
     isCallableAt,
     rankUnranked: rankUnrankedGlobal,
+    invoke: createLoadCharger({
+      importer: context.filename,
+      loaders,
+      rankLoaded,
+      append,
+    }),
     append,
   });
 

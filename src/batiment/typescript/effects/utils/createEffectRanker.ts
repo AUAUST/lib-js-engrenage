@@ -8,8 +8,8 @@ import type {
   TypeChecker,
 } from "typescript";
 
-import { every } from "@auaust/toolkit/array";
-import { includes } from "@auaust/toolkit/string";
+import { every, find } from "@auaust/toolkit/array";
+import { endsWith, includes, startsWith } from "@auaust/toolkit/string";
 
 import {
   rankMember,
@@ -24,7 +24,28 @@ import { readDeclaredLevel } from "#batiment/typescript/effects/utils/readDeclar
 import type { EntityIndex } from "#batiment/structure";
 import type { EffectHost } from "#batiment/typescript/effects/ports";
 import type { RankedUnit } from "#batiment/typescript/effects/types";
-import type { Directory } from "#types";
+import type { Directory, File } from "#types";
+
+const scriptExtension = /\.[cm]?jsx?$/;
+
+/**
+ * Whether the ambient module `name`, quoted and holding at most one `*`,
+ * declares `specifier`.
+ */
+function isDeclaredBy(name: string, specifier: string): boolean {
+  const pattern = name.slice(1, -1);
+  const star = pattern.indexOf("*");
+
+  if (star === -1) {
+    return pattern === specifier;
+  }
+
+  return (
+    specifier.length >= pattern.length - 1 &&
+    startsWith(specifier, pattern.slice(0, star)) &&
+    endsWith(specifier, pattern.slice(star + 1))
+  );
+}
 
 /**
  * Ranks a file's imported modules and bindings, and globals no source ranks, by
@@ -48,7 +69,7 @@ export function createEffectRanker({
   host: EffectHost;
   root: Directory;
 }) {
-  const { SymbolFlags } = host.compiler;
+  const { SymbolFlags, resolveModuleName, sys } = host.compiler;
 
   // @debt erased ranks match the specifier's last segment, not the whole specifier as other unit globs do, since `matchesGlob`'s `**` skips `.` and `..` segments; a bundler erasing by directory cannot be stated
   const erasing: ResolvedEffects = {
@@ -146,15 +167,15 @@ export function createEffectRanker({
     return declaredLevels.get(declaration);
   }
 
-  function rankInternal(file: SourceFile): RankedUnit | undefined {
-    const declaring = entities.entityOf(file.fileName);
+  function rankInternal(file: File): RankedUnit | undefined {
+    const declaring = entities.entityOf(file);
 
     if (declaring === undefined) {
       return;
     }
 
     const relativePath = toPosixPath(
-      relative(join(root, declaring.path), file.fileName),
+      relative(join(root, declaring.path), file),
     );
 
     return {
@@ -207,7 +228,7 @@ export function createEffectRanker({
     }
 
     if (!isExternal(file)) {
-      return rankInternal(file);
+      return rankInternal(file.fileName);
     }
 
     const { level, evaluation } = rankUnit(effects, specifier);
@@ -215,6 +236,46 @@ export function createEffectRanker({
     return evaluation === undefined
       ? undefined
       : rankedModule(specifier, { evaluation, invocation: level });
+  }
+
+  /**
+   * The rank of the module a static import of `specifier` from `importer` would
+   * load, where the program holds no such import to resolve.
+   */
+  function rankLoaded(
+    specifier: string,
+    importer: File,
+  ): RankedUnit | undefined {
+    const erasedRank = rankErased(specifier);
+
+    if (erasedRank !== undefined) {
+      return erasedRank;
+    }
+
+    const options = program.getCompilerOptions();
+
+    const loaded = resolveModuleName(specifier, importer, options, sys)
+      .resolvedModule?.resolvedFileName;
+
+    if (loaded === undefined) {
+      return rankModule(
+        find(checker.getAmbientModules(), ({ name }) => {
+          return isDeclaredBy(name, specifier);
+        }),
+        specifier,
+      );
+    }
+
+    const file = program.getSourceFile(loaded);
+
+    if (file !== undefined) {
+      return rankModule(checker.getSymbolAtLocation(file), specifier);
+    }
+
+    return scriptExtension.test(loaded) &&
+      (options.allowJs ?? options.checkJs) !== true
+      ? rankUnrankable()
+      : rankInternal(loaded);
   }
 
   /**
@@ -236,7 +297,7 @@ export function createEffectRanker({
     const file = declaration.getSourceFile();
 
     if (!isExternal(file)) {
-      const ranked = rankInternal(file);
+      const ranked = rankInternal(file.fileName);
       const declared = rankDeclared(declaration);
 
       return ranked === undefined || declared === undefined
@@ -294,6 +355,7 @@ export function createEffectRanker({
     rankUnrankable,
     rankUnrankedGlobal,
     rankModule,
+    rankLoaded,
     rankAccess,
     rankDeclared,
   };

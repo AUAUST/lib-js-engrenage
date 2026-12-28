@@ -3175,3 +3175,13 @@ entries:
     tried: gh api on npm/cli#10301, then metalbrain planning issue read
     stopped: hook refuses gh, metalbrain knows registered repositories only; read npm's source instead
     created: 2026-12-28T17:52:44Z
+  - id: FR-9529e0
+    subject: zsh expands words starting with =
+    tried: echo ===== as a separator between issue reads
+    stopped: the shell hook refused it; reworded with dashes
+    created: 2026-12-28T18:18:30Z
+  - id: FR-786177
+    subject: minimatch escape in Node globs
+    tried: escape() from minimatch on a directory passed to node:fs globSync and matchesGlob
+    stopped: Node reads backslashes as separators, so nothing matched; passed windowsPathsNoEscape
+    created: 2026-12-28T18:18:35Z

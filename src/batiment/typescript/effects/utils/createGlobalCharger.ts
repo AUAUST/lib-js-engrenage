@@ -31,6 +31,7 @@ export function createGlobalCharger({
   aliases,
   isCallableAt,
   rankUnranked,
+  invoke,
   append,
 }: {
   sourceCode: SourceCode;
@@ -48,6 +49,10 @@ export function createGlobalCharger({
    * Level charged for the global `name` when no source ranks it.
    */
   rankUnranked(name: string): string | undefined;
+  /**
+   * Receives each invocation of a global, by its member path.
+   */
+  invoke(site: SyntaxNode, path: string): void;
   append(runner: SyntaxNode | undefined, pending: PendingCharge): void;
 }) {
   const hosts = new Set([globalObject, ...aliases]);
@@ -73,6 +78,10 @@ export function createGlobalCharger({
 
     while (path.length > 1 && hosts.has(path[0] ?? "")) {
       path = path.slice(1);
+    }
+
+    if (access.invoked) {
+      invoke(access.site, join(path, "."));
     }
 
     const ranked = rankGlobal(effects, sources, path);

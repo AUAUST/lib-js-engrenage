@@ -32,10 +32,12 @@ export interface BatimentRules {
    * costs `observing`, unless the reader runs only inside that function's
    * invocations, as a local function it only calls directly, which owns that
    * state as its declarer does. An external module nothing ranks costs the
-   * configured `packages` fallback, a module nothing resolves and a global the
-   * project declares or nothing declares the `project` fallback, and a module the
-   * environment's bundler erases costs nothing. What lint cannot prove passes,
-   * left to `batiment/import-effect-hints`.
+   * configured `packages` fallback, a module nothing resolves and a global
+   * the project declares or nothing declares the `project` fallback, and a
+   * module the environment's bundler erases costs nothing. A call the bundler
+   * replaces with static imports, wherever it stands, costs at evaluation what
+   * importing each module it loads would. What lint cannot prove passes, left to
+   * `batiment/import-effect-hints`.
    */
   "batiment/import-effects"?: Linter.RuleEntry<[]>;
   /**

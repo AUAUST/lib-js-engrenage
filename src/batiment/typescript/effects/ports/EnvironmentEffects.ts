@@ -1,4 +1,5 @@
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
+import type { ModuleLoader } from "#batiment/typescript/effects/ports/ModuleLoader.ts";
 
 /**
  * What an environment provides to its files and removes from them.
@@ -18,4 +19,9 @@ export interface EnvironmentEffects {
    * last segment, over every other rank.
    */
   readonly erased: EffectRanks;
+  /**
+   * Loaders of the global calls its build replaces with static imports, keyed by
+   * the global's member path.
+   */
+  readonly loaders: Readonly<Record<string, ModuleLoader>>;
 }

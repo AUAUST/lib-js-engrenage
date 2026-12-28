@@ -10,7 +10,7 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { isPlainObject } from "@auaust/toolkit";
+import { isFunction, isPlainObject } from "@auaust/toolkit";
 
 import { stateDirectory } from "#project/config/constants";
 import { executionGlobals } from "#project/environments/constants";
@@ -45,5 +45,11 @@ export const buildToolEntry: StandardSchemaV1<unknown, BuildTool> = object({
   ),
   imports: optional(
     custom<EffectRanks>(isPlainObject, "Expected ranks by import"),
+  ),
+  loaders: optional(
+    custom<NonNullable<BuildTool["loaders"]>>(
+      isFunction,
+      "Expected a function resolving module loaders",
+    ),
   ),
 });

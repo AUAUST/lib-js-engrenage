@@ -1,4 +1,10 @@
-import { getJSDocTags, getTextOfJSDocComment, SymbolFlags } from "typescript";
+import {
+  getJSDocTags,
+  getTextOfJSDocComment,
+  resolveModuleName,
+  SymbolFlags,
+  sys,
+} from "typescript";
 
 import { assemble } from "@auaust/toolkit/array";
 import { getOwn } from "@auaust/toolkit/object";
@@ -8,7 +14,7 @@ import {
   readEffectLevel,
   type TagDeclaration,
 } from "#project/docs";
-import type { EffectHost } from "#batiment/typescript";
+import type { EffectHost, EnvironmentEffects } from "#batiment/typescript";
 import type { BuildTool } from "#project/build/ports";
 import type {
   EnvironmentGlobals,
@@ -17,7 +23,8 @@ import type {
 
 /**
  * Gives the effect analysis the project's doc tags, and each environment the
- * globals of its host and what the bundler building it replaces and erases.
+ * globals of its host and what the bundler building it replaces, erases and
+ * loads through `loaders`.
  *
  * @confined
  */
@@ -26,17 +33,21 @@ export function createEffectHost({
   globals,
   execution,
   tool,
+  loaders,
 }: {
   tags: readonly TagDeclaration[];
   globals: Readonly<Record<string, EnvironmentGlobals>>;
   execution: Readonly<Record<string, ResolvedExecution>>;
   tool: BuildTool | false;
+  loaders: EnvironmentEffects["loaders"];
 }): EffectHost {
   return {
     compiler: {
       SymbolFlags,
       getJSDocTags,
       getTextOfJSDocComment,
+      resolveModuleName,
+      sys,
     },
     levelOfTag({ name, text }) {
       const read = readDocTag(tags, {
@@ -53,6 +64,7 @@ export function createEffectHost({
           globals: [],
           aliases: [],
           erased: {},
+          loaders: {},
         };
       }
 
@@ -71,6 +83,7 @@ export function createEffectHost({
         globals: assemble(replaced !== undefined && [replaced], host?.ranks),
         aliases: host?.aliases ?? [],
         erased: bundler?.imports ?? {},
+        loaders: bundler === undefined ? {} : loaders,
       };
     },
   };

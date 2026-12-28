@@ -12,30 +12,21 @@ import {
   resolveWithin,
 } from "#foundation/filesystem";
 import { emittedManifestFile } from "#project/build/constants";
-import { relativeToScope, type LoadedConfig } from "#project/config";
 import {
   createDefine,
   listEntriesRuntimes,
   resolveDirectoryEnvironment,
-  type ResolvedSource,
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
 import { createEnvironmentRuntimesPlugin } from "#tools/vite/plugins/createEnvironmentRuntimesPlugin.ts";
 import { createStructureFilesPlugin } from "#tools/vite/plugins/createStructureFilesPlugin.ts";
+import { resolveScopeDirectory } from "#tools/vite/utils/resolveScopeDirectory.ts";
+import { resolveViteRoot } from "#tools/vite/utils/resolveViteRoot.ts";
 import type { Runtime } from "#project/baseline";
+import type { LoadedConfig } from "#project/config";
 import type { Config } from "#tools/vite/types";
 import type { Directories, Directory } from "#types";
-
-function resolveScopeDirectory(
-  config: LoadedConfig,
-  directory: Directory,
-): Directory {
-  return resolveWithin(
-    config.context.root,
-    relativeToScope(config.context, directory),
-  );
-}
 
 function resolveOnlyDirectory(
   config: LoadedConfig,
@@ -52,7 +43,7 @@ function resolveOnlyDirectory(
     throw new Error(failure);
   }
 
-  return resolveScopeDirectory(config, directory);
+  return resolveScopeDirectory(config.context, directory);
 }
 
 /**
@@ -86,25 +77,6 @@ async function resolveSharedEntriesRuntime(
   })
     ? first?.runtime
     : undefined;
-}
-
-function resolveViteRoot(
-  config: LoadedConfig,
-  source: ResolvedSource,
-  isTesting: boolean,
-): Directory {
-  const [directory, ...others] = source.dirs;
-
-  if (
-    isTesting ||
-    !source.active ||
-    directory === undefined ||
-    isNonEmptyArray(others)
-  ) {
-    return config.context.root;
-  }
-
-  return resolveScopeDirectory(config, directory);
 }
 
 /**
@@ -142,7 +114,7 @@ export async function createViteConfig(
   const execution = await config.resolve("environments.execution");
 
   return {
-    root: resolveViteRoot(config, source, isTesting),
+    root: isTesting ? root : resolveViteRoot(config.context, source),
     envDir: root,
     publicDir: await resolvePublicDir(config),
     ...defined({ tsconfig }),

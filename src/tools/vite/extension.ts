@@ -75,6 +75,13 @@ export default {
             evaluation: "pure",
           },
         },
+        async loaders(config) {
+          const {
+            createGlobLoader,
+          } = await import("#tools/vite/operations/createGlobLoader.ts");
+
+          return { "import.meta.glob": await createGlobLoader(config) };
+        },
       },
     ],
   },

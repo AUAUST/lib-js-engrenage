@@ -9,6 +9,7 @@ export { visitImportSources } from "#batiment/typescript/utils/visitImportSource
 export type {
   EffectHost,
   EnvironmentEffects,
+  ModuleLoader,
 } from "#batiment/typescript/effects";
 export type {
   BatimentRules,

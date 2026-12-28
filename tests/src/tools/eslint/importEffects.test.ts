@@ -104,6 +104,7 @@ async function createLinter({
         'declare module "node:console" { export function log(): void; }',
         'declare module "node:process" { export const env: Record<string, string | undefined>; export const stderr: { cork(): void; columns: number }; }',
         "declare var packaged: { write(): void };",
+        'declare module "*.svg" { const url: string; export default url; }',
       ],
       "\n",
     ),
@@ -134,11 +135,15 @@ async function createLinter({
     "src/project/feature/logging/trace.ts": "export function trace() {}\n",
     "src/project/feature/observing/read.ts": "export function read() {}\n",
     "src/project/feature/handlers/run.ts": "export function run() {}\n",
+    "src/project/feature/handlers/[id]/run.ts": "export function run() {}\n",
     "src/project/feature/services/store.ts": "export const store = {};\n",
     "src/project/feature/computing/now.ts": "export function now() {}\n",
     "src/project/feature/printing/print.ts": "export function print() {}\n",
     "src/project/feature/inert/none.ts": "export {};\n",
     "src/project/feature/constants.ts": "export const value = 1;\n",
+    "src/project/feature/assets/icon.svg": "<svg/>\n",
+    "src/project/feature/assets/styles.css": "",
+    "src/project/feature/assets/data.unknown": "",
     "src/project/feature/config/featureSchema.ts": "export const value = 1;\n",
     "src/project/feature/config/defineFeatureConfig.ts": "export const value = 1;\n",
   });
@@ -649,6 +654,71 @@ describe("import effects", () => {
     ).toEqual([]);
 
     expect(await lint(utility, 'import "./styles.js";\n')).toHaveLength(1);
+  });
+
+  test("charge the modules a Vite project's eager glob loads as static imports of them", async () => {
+    const lint = await createLinter({
+      effects: 'fallback: { project: "effectful" }',
+      devDependencies: { vite: "*" },
+    });
+
+    async function loading(args: string) {
+      return lint(
+        utility,
+        `export const modules = import.meta.glob(${args});\n`,
+      );
+    }
+
+    const polyfill = expect.stringMatching(
+      /loads bootstrap \(polyfill\.ts\) \(effectful evaluation\).*evaluation/,
+    );
+
+    const boot = expect.stringMatching(/loads bootstrap \(boot\.ts\)/);
+    const relative = "../../../foundation/base/bootstrap";
+
+    expect(await loading(`"${relative}/*.ts", { eager: true }`)).toEqual([
+      boot,
+      polyfill,
+    ]);
+
+    for (const args of [
+      `["${relative}/*.ts", "!**/boot.ts"], { eager: true }`,
+      '"./polyfill.ts", { eager: true, base: "/foundation/base/bootstrap" }',
+      '"/foundation/base/bootstrap/p*.ts", { eager: true }',
+      '"#foundation/base/bootstrap/p*.ts", { eager: true }',
+    ]) {
+      expect(await loading(args), args).toEqual([polyfill]);
+    }
+
+    expect(
+      await lint(
+        handler,
+        `export function run() {\n  return import.meta.glob("${relative}/p*.ts", { eager: true });\n}\n`,
+      ),
+    ).toEqual([polyfill]);
+
+    expect(
+      await lint(
+        "src/project/feature/handlers/[id]/run.ts",
+        `export const modules = import.meta.glob("../${relative}/p*.ts", { eager: true });\n`,
+      ),
+    ).toEqual([polyfill]);
+
+    for (const args of [
+      `"${relative}/*.ts"`,
+      `"${relative}/*.ts", { eager: false }`,
+      `"${relative}/*.ts", { eager: true, query: "?raw", import: "default" }`,
+      '"./*.ts", { eager: true }',
+      '"/foundation/base/utils/*.ts", { eager: true }',
+      '"/project/feature/assets/*.css", { eager: true }',
+      '"/project/feature/assets/*.svg", { eager: true }',
+    ]) {
+      expect(await loading(args), args).toEqual([]);
+    }
+
+    expect(
+      await loading('"/project/feature/assets/*.unknown", { eager: true }'),
+    ).toEqual([expect.stringContaining("a module lint cannot rank")]);
   });
 
   test("offer to drop a reported side-effect import whose target evaluates pure", async () => {

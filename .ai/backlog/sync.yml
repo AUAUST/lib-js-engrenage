@@ -86,3 +86,13 @@ entries:
     facts:
       - resolveProgramScripts reaches discoverEnvironment three times per sync check, each reading git.ignored anew (trace of a failing stop at 082dd77d5)
     created: 2026-12-27T01:10:40Z
+  - id: BL-93a67f
+    title: Libraries repeat the same README sections and cannot merge per-domain READMEs
+    why: "Wanted, but as a project of its own: a README domain generating the header and standard sections"
+    done: Planned as its own project, or dropped
+    leads:
+      - "Issue #22, closed 2026-12-28, first asked for it"
+    wait:
+      on: design
+      why: a project of its own, not designed yet
+    created: 2026-12-28T18:16:07Z

@@ -2,4 +2,5 @@
 
 export type * from "#batiment/typescript/effects/ports/EffectHost.ts";
 export type * from "#batiment/typescript/effects/ports/EnvironmentEffects.ts";
+export type * from "#batiment/typescript/effects/ports/ModuleLoader.ts";
 export type * from "#batiment/typescript/effects/ports/SyntaxCompiler.ts";

@@ -6,5 +6,9 @@ import type typescript from "typescript";
  */
 export type SyntaxCompiler = Pick<
   typeof typescript,
-  "SymbolFlags" | "getJSDocTags" | "getTextOfJSDocComment"
+  | "SymbolFlags"
+  | "getJSDocTags"
+  | "getTextOfJSDocComment"
+  | "resolveModuleName"
+  | "sys"
 >;

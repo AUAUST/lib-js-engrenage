@@ -1,6 +1,8 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
 
 import type { EffectGlobals, EffectRanks } from "#batiment/effects";
+import type { EnvironmentEffects } from "#batiment/typescript";
+import type { ConfigResolver } from "#project/config";
 import type { ExecutionGlobals } from "#project/environments";
 import type { Directory, PackageName } from "#types";
 
@@ -46,6 +48,13 @@ export interface BuildTool extends EntryShape {
    * it bundles.
    */
   readonly imports?: EffectRanks | undefined;
+  /**
+   * Resolves the global calls its bundler pass replaces with static imports in
+   * the environments it bundles, each listing the modules it loads.
+   */
+  readonly loaders?:
+    | ((config: ConfigResolver) => Promise<EnvironmentEffects["loaders"]>)
+    | undefined;
 }
 
 declare global {

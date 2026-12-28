@@ -50,6 +50,8 @@ export async function createStructureLint(
     readEnvironments(config),
   ]);
 
+  const loaders = tool === false ? undefined : await tool.loaders?.(config);
+
   const testEnvironment = find(environments, ({ entry }) => {
     return entry.name === "tests";
   });
@@ -72,6 +74,7 @@ export async function createStructureLint(
       globals,
       execution,
       tool,
+      loaders: loaders ?? {},
     }),
     hasCompanion(companion) {
       return globSync(companion, { cwd: root }).length > 0;

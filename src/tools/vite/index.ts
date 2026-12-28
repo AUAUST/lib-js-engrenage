@@ -7,6 +7,7 @@ export { defineViteConfig } from "#tools/vite/config/defineViteConfig";
 // @end
 
 // @barrel operations
+export { createGlobLoader } from "#tools/vite/operations/createGlobLoader.ts";
 export { createViteConfig } from "#tools/vite/operations/createViteConfig.ts";
 export { createViteConfigFn } from "#tools/vite/operations/createViteConfigFn.ts";
 export { loadViteConfigWithoutTest } from "#tools/vite/operations/loadViteConfigWithoutTest.ts";
