@@ -33,7 +33,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
 │  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
 │  ├─ options  Resolve config sections reading one input and each other, and declare managed lists and options naming paths or globs.
-│  ├─ processes  Prepare external processes: their binary, their arguments and the lock keeping two from running at once.
+│  ├─ processes  Prepare external processes: their binary, their arguments, how many run at once and the lock keeping two apart.
 │  ├─ references  Parse and render references to GitHub repositories and issues, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.

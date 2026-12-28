@@ -400,6 +400,7 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-28T16:49:36Z, note: "shippedDataImports then init timed out at 10000ms in two commit gates, 2026-12-28; the first passed alone in 4s"}
   - {id: FR-98ed18, at: 2026-12-28T18:04:52Z, note: zsh glob in unquoted grep options}
   - {id: FR-fd816b, at: 2026-12-28T18:29:39Z, note: barrel naming a renamed module}
+  - {id: FR-7db798, at: 2026-12-28T18:50:13Z, note: new barrel export needed before sync can run}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3186,3 +3187,8 @@ entries:
     tried: escape() from minimatch on a directory passed to node:fs globSync and matchesGlob
     stopped: Node reads backslashes as separators, so nothing matched; passed windowsPathsNoEscape
     created: 2026-12-28T18:18:35Z
+  - id: FR-56d018
+    subject: surface index missing when a domain gains a config input type
+    tried: codegen config then sync for tools/shopify
+    stopped: ConfigInput imported a surface index sync does not create; wrote it by hand
+    created: 2026-12-28T18:47:12Z

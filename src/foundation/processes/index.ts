@@ -3,7 +3,9 @@ export type * from "#foundation/processes/types";
 // @end
 
 // @barrel operations
+export { countProcessSlots } from "#foundation/processes/operations/countProcessSlots.ts";
 export { resolveBinary } from "#foundation/processes/operations/resolveBinary.ts";
+export { runInSlots } from "#foundation/processes/operations/runInSlots.ts";
 export { withProcessLock } from "#foundation/processes/operations/withProcessLock.ts";
 // @end
 

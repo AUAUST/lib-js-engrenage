@@ -83,3 +83,14 @@ entries:
     leads:
       - The warning on a mismatch belongs to extendo, whose backlog holds it (analysis, 2026-12-26)
     created: 2026-12-26T21:39:41Z
+  - id: BL-00014b
+    title: "`engrenage eslint` lints its parts one after another"
+    sites:
+      - src/workflows/cli/operations/runTool.ts
+      - bin/engrenage/actions/eslint.ts
+      - src/foundation/processes/operations/runInSlots.ts
+    why: CI lints through it in a job of its own while `github.lintJob` is on, so that job misses the gain the gate has
+    want: its parts run side by side within the machine, each output whole and in planned order
+    facts:
+      - Side by side, the gate lints engrenage in 29 s instead of 60 s (10 cores, 2026-12-28)
+    created: 2026-12-28T18:54:50Z

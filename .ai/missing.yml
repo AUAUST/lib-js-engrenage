@@ -231,3 +231,8 @@ entries:
     need: the files an eager glob loads, to charge them in lint
     instead: reimplemented with globSync in src/tools/vite/operations/createGlobLoader.ts; Vite exports no parser
     created: 2026-12-28T18:18:37Z
+  - id: MI-377a34
+    subject: bounded concurrency for async work
+    need: run at most n lint processes at once, results in order
+    instead: runInSlots in src/foundation/processes, for lack of one in toolkit/async
+    created: 2026-12-28T18:47:08Z

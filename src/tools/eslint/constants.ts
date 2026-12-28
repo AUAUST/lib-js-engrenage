@@ -122,6 +122,23 @@ export const eslintRunWideOptions = freeze([
 ] as const);
 
 /**
+ * Options making ESLint write the files it lints or one its runs share.
+ */
+export const eslintWritingOptions = freeze([
+  "--cache",
+  "--fix",
+  "--prune-suppressions",
+  "--suppress-all",
+  "--suppress-rule",
+] as const);
+
+/**
+ * The bytes one ESLint run may take: Node's default heap limit on a machine with
+ * 16 GB of memory or more.
+ */
+export const eslintPartMemory = 4 * 1024 ** 3;
+
+/**
  * Paths ESLint ignores without being told to, as globs.
  */
 export const eslintDefaultIgnores = freeze([
