@@ -64,6 +64,7 @@ export type {
   GateStage,
   GateStepEntry,
 } from "#project/gate";
+export type { DependencyFileEntry } from "#project/generators";
 export type {
   CommentSyntaxEntry,
   ToolchainEntry,

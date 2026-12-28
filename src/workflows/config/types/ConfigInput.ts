@@ -140,6 +140,12 @@ export interface BuiltinConfigInput {
        */
       inputs: Glob | Globs
       /**
+       * Whether the generator reads installed dependencies: any change of the project's lockfile then runs it in the gate, whichever dependency it concerns and whatever the scope.
+       * A checkout linked by `engrenage link` changes no file the gate compares, so its changes run no generator.
+       * @default false
+       */
+      readsDependencies?: (boolean | undefined)
+      /**
        * Globs, inside the scope, of the files the generator writes, handled as `src.generated` is.
        * An output glob matching no file runs the generator in the gate.
        */

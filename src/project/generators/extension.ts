@@ -1,12 +1,16 @@
+import { dependencyFileEntry } from "#project/generators/constants";
 import type { Extension } from "#project/config";
 
 /**
- * Owns the `generators` config key; runs the generators first in every gate
- * run but the Git hook's.
+ * Owns the `generators` config key and the `generators.dependencies` slot; runs
+ * the generators first in every gate run but the Git hook's.
  */
 export default {
   name: "project/generators",
   owns: {
+    slots: {
+      "generators.dependencies": { entry: dependencyFileEntry },
+    },
     keys: {
       generators: {
         input: "generators",

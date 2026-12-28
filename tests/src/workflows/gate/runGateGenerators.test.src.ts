@@ -1,5 +1,7 @@
 import { describe, expect, test } from "vitest";
 
+import { map } from "@auaust/toolkit/array";
+
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
@@ -58,6 +60,69 @@ describe(
       expect(failures).toEqual([]);
 
       expect(project.read(".runs-generated")).toBe("");
+    });
+
+    test("reruns, once the lockfile changes, only the generators reading dependencies, a workspace's included", async () => {
+      const { project, commit } = await createGateRepository();
+
+      function configureGenerator(name: string, readsDependencies: boolean) {
+        return {
+          [name]: {
+            command: `echo ${name} >> .runs-${name}`,
+            inputs: "schema/**",
+            outputs: `.runs-${name}`,
+            readsDependencies,
+          },
+        };
+      }
+
+      const generators = {
+        ...configureGenerator("reading", true),
+        ...configureGenerator("plain", false),
+      };
+
+      project.write(
+        "engrenage.config.ts",
+        `export default {
+  environments: { src: { execution: { syntax: "2026-10" } } },
+  src: { structure: { purpose: "The code." } },
+  tooling: { structure: { purpose: "The config." } },
+  agents: { gate: { commands: [] } },
+  generators: ${JSON.stringify(generators)},
+  workspaces: { globs: { app: { name: "@scope/app", generators: ${JSON.stringify(generators)} } } },
+};
+`,
+      );
+
+      const outputs = [
+        ".runs-reading",
+        ".runs-plain",
+        "app/.runs-reading",
+        "app/.runs-plain",
+      ];
+
+      project.write("app/.workspace.json", "{}\n");
+
+      for (const output of outputs) {
+        project.write(output, "");
+      }
+
+      commit("generators");
+
+      project.write("pnpm-lock.yaml", "lockfileVersion: '9.0'\n");
+
+      loadConfig.refresh(project.root);
+
+      const config = await loadConfig(project.root);
+
+      await runGate(config, { mode: "worktree" });
+
+      expect(map(outputs, (output) => project.read(output))).toEqual([
+        "reading\n",
+        "",
+        "reading\n",
+        "",
+      ]);
     });
 
     test("runs the generator whose input a staged deletion matches", async () => {

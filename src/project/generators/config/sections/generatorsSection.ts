@@ -20,13 +20,14 @@ export const generatorsSection = declareSection({
     const generators = reading.resolve({});
 
     return freeze(
-      map(entries(generators), ([name, { command, inputs, outputs }]) => {
+      map(entries(generators), ([name, generator]) => {
         return freeze({
           name,
-          command,
+          command: generator.command,
           dir: scopeDir,
-          inputs: filesIn(scopeDir, toArray(inputs)),
-          outputs: filesIn(scopeDir, toArray(outputs)),
+          inputs: filesIn(scopeDir, toArray(generator.inputs)),
+          readsDependencies: generator.readsDependencies,
+          outputs: filesIn(scopeDir, toArray(generator.outputs)),
         });
       }),
     );

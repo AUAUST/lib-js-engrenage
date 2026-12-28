@@ -1,4 +1,4 @@
-import { string } from "valibot";
+import { boolean, string } from "valibot";
 
 import { declare, declareObject, declareRecord } from "@auaust/nexus/options";
 
@@ -13,6 +13,15 @@ export const generatorsSchema = declareRecord(
       }),
       inputs: declare(globsSchema, {
         description: "Globs, inside the scope, of the files the generator reads: a change, deletion or rename of a file they match runs it in the gate.",
+      }),
+      readsDependencies: declare(boolean(), {
+        description: [
+          "Whether the generator reads installed dependencies: any change of the project's lockfile then runs it in the gate, whichever dependency it concerns and whatever the scope.",
+          "A checkout linked by `engrenage link` changes no file the gate compares, so its changes run no generator.",
+        ],
+        optional: {
+          value: false,
+        },
       }),
       outputs: declare(globsSchema, {
         description: [

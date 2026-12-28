@@ -13,6 +13,11 @@ export interface ResolvedGenerator {
    */
   readonly inputs: Globs;
   /**
+   * Whether it also reads dependencies, which the files of the
+   * `generators.dependencies` slot record.
+   */
+  readonly readsDependencies: boolean;
+  /**
    * Root-relative globs of the files the generator writes.
    */
   readonly outputs: Globs;

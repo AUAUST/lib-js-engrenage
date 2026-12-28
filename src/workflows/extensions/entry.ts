@@ -20,6 +20,7 @@ export type {
   CommandContribution,
   CommentSyntaxEntry,
   ConfigResolver,
+  DependencyFileEntry,
   EnvironmentPreset,
   Extension,
   ExtensionSections,

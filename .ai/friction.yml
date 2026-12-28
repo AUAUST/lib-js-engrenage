@@ -402,6 +402,7 @@ taps:
   - {id: FR-fd816b, at: 2026-12-28T18:29:39Z, note: barrel naming a renamed module}
   - {id: FR-7db798, at: 2026-12-28T18:50:13Z, note: new barrel export needed before sync can run}
   - {id: FR-4c68c6, at: 2026-12-28T19:25:36Z, note: gh issue view refused by hook}
+  - {id: FR-7db798, at: 2026-12-28T19:38:32Z, note: new constants and ports alias in package.json needed by hand before sync}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

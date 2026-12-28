@@ -1,4 +1,9 @@
+// @barrel ports
+export type * from "#project/generators/ports";
+// @end
+
 // @barrel operations
+export { listDependencyFiles } from "#project/generators/operations/listDependencyFiles.ts";
 export { listGenerators } from "#project/generators/operations/listGenerators.ts";
 export { listIgnoredOutputs } from "#project/generators/operations/listIgnoredOutputs.ts";
 export { regenerateAll } from "#project/generators/operations/regenerateAll.ts";

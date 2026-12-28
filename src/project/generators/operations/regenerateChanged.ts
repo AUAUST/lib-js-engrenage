@@ -3,6 +3,7 @@ import { filter, includes, some } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { createGlobMatcher } from "#foundation/filesystem";
+import { listDependencyFiles } from "#project/generators/operations/listDependencyFiles.ts";
 import { listGenerators } from "#project/generators/operations/listGenerators.ts";
 import { runGenerators } from "#project/generators/operations/runGenerators.ts";
 import type { LoadedConfig } from "#project/config";
@@ -12,10 +13,14 @@ import type { Files } from "#types";
 
 async function isStale(
   config: LoadedConfig,
-  { inputs, outputs }: ResolvedGenerator,
+  { inputs, outputs, readsDependencies }: ResolvedGenerator,
   touched: Files,
+  dependenciesChanged: boolean,
 ): Promise<boolean> {
-  if (some(touched, createGlobMatcher(inputs))) {
+  if (
+    (readsDependencies && dependenciesChanged) ||
+    some(touched, createGlobMatcher(inputs))
+  ) {
     return true;
   }
 
@@ -33,10 +38,11 @@ async function isStale(
 }
 
 // @debt a generator reruns only when the change set touches its inputs, so an output an earlier run left from other inputs stays stale while the tree holds no change to them; freshness keyed on its inputs' contents would not depend on the change set
-// @debt inputs reach only the scope's own files, so a generator reading a dependency cannot declare the lockfile or a linked checkout that changes it
+// @debt a checkout `engrenage link` links changes a dependency without changing a file of the change set, so it reruns no generator reading it
 /**
  * Runs, in declaration order, each generator whose inputs match a changed or
- * removed file, or one of whose outputs matches no file.
+ * removed file, which reads dependencies when a file recording them changed, or
+ * one of whose outputs matches no file.
  */
 export async function regenerateChanged(
   config: LoadedConfig,
@@ -46,9 +52,15 @@ export async function regenerateChanged(
 
   const touched = [...files, ...removed];
 
+  const dependencyFiles = await listDependencyFiles(config);
+
+  const dependenciesChanged = some(dependencyFiles, (file) => {
+    return includes(touched, file);
+  });
+
   const stale = await awaitAll(
     iterable.map(generators, (generator) => {
-      return isStale(config, generator, touched);
+      return isStale(config, generator, touched, dependenciesChanged);
     }),
   );
 

@@ -7,10 +7,10 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of
- * linked checkouts, syncs the workspace settings and the `prepare` script
- * restoring the links, checks the linked symlinks, and adds the workspaces'
- * builds to `ci:build`.
+ * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of linked
+ * checkouts, contributes the lockfile to `generators.dependencies`, syncs the
+ * workspace settings and the `prepare` script restoring the links, checks the
+ * linked symlinks, and adds the workspaces' builds to `ci:build`.
  */
 export default {
   name: "tools/pnpm",
@@ -41,6 +41,11 @@ export default {
     },
   },
   contributes: {
+    "generators.dependencies": [
+      {
+        name: lockfileResource,
+      },
+    ],
     "package.scripts": [
       {
         script: "ci:build",
