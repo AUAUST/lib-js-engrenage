@@ -18,6 +18,8 @@ import {
 } from "#project/structure/constants";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 
+const slot = "agents.instructions";
+
 /**
  * The names of the extensions `option`, of the `extensions` key, states inline.
  */
@@ -32,10 +34,24 @@ function listInlineNames(option: unknown): readonly string[] {
 }
 
 /**
- * Metalbrain's `extensions` for the project of `config`: engrenage, the packages
- * its own `extensions` lists for their instructions, and by name each entry it
- * leaves out of theirs or of those of engrenage's own extensions, the inactive
- * ones' included, with the project map where its extension is.
+ * The names of the extensions of which `registry` left out instructions too new
+ * for the installed metalbrain.
+ */
+function listUnreadNames(
+  registry: LoadedConfig["context"]["registry"],
+): readonly string[] {
+  return flatMap(registry.findings, (finding) => {
+    return finding.severity === "refusal" && finding.place === slot
+      ? [finding.source]
+      : [];
+  });
+}
+
+/**
+ * Metalbrain's `extensions` for the project of `config`: engrenage and the
+ * packages its own `extensions` lists for instructions, unread ones included so
+ * that what they installed stays, each with the entries left out of it, inactive
+ * extensions' included, and the project map where its extension is.
  *
  * @throws {Error} The config states inline an extension contributing instructions.
  */
@@ -54,18 +70,21 @@ export async function listInstructionPackages(
     return builtins.has(name) ? engrenage : name;
   }
 
-  const registered = registry.registered("agents.instructions");
-  const leftOut = registry.leftOut("agents.instructions");
+  const registered = registry.registered(slot);
+  const leftOut = registry.leftOut(slot);
 
   const inlineNames = listInlineNames(await config.input("extensions"));
 
-  const inline = find([...registered, ...leftOut], ({ extension }) => {
-    return includes(inlineNames, extension.name);
-  });
+  const contributors = [
+    ...map([...registered, ...leftOut], ({ extension }) => extension.name),
+    ...listUnreadNames(registry),
+  ];
+
+  const inline = find(contributors, (name) => includes(inlineNames, name));
 
   if (inline !== undefined) {
     throw new Error(
-      `${config.context.configFile ?? config.context.root} states the extension "${inline.extension.name}" inline with agent instructions, which metalbrain takes from packages alone: move them to a package exporting \`./agents\`, and list it`,
+      `${config.context.configFile ?? config.context.root} states the extension "${inline}" inline with agent instructions, which metalbrain takes from packages alone: move them to a package exporting \`./agents\`, and list it`,
     );
   }
 
@@ -73,12 +92,7 @@ export async function listInstructionPackages(
     return !activeNames.has(name);
   });
 
-  const packages = deduplicate([
-    engrenage,
-    ...map([...registered, ...leftOut], ({ extension }) => {
-      return packageOf(extension.name);
-    }),
-  ]);
+  const packages = deduplicate([engrenage, ...map(contributors, packageOf)]);
 
   const choices = map(packages, (name) => {
     const refused = filter([...leftOut, ...inactive], ({ extension }) => {
@@ -88,7 +102,7 @@ export async function listInstructionPackages(
     return [
       name,
       {
-        "agents.instructions": fromEntries(
+        [slot]: fromEntries(
           map(refused, ({ entry }) => {
             return [`${entry.kind}/${entry.name}`, false];
           }),

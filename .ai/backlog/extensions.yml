@@ -2,7 +2,6 @@ purpose: The extension registry and extension declarations.
 taps:
   - {id: BL-e81759, at: 2026-12-22T03:13:55Z}
   - {id: BL-e799bf, at: 2026-12-27T09:30:32Z, note: "Weighed for #1429: kept out, being absence rather than versions; engrenage already dropped such instructions silently before #1442"}
-  - {id: BL-98196d, at: 2026-12-28T15:16:38Z, note: "Beside metalbrain 0.6.0, `metalbrain sync` and `metalbrain backlog list` stop too, loading the engrenage config (probe of #1455, 2026-12-28)"}
 entries:
   - id: BL-e60bb8
     title: The tsc constant is re-exported only for its extension
@@ -99,18 +98,6 @@ entries:
     related:
       - BL-66db03
     created: 2026-12-27T10:10:55Z
-  - id: BL-98196d
-    title: A contribution newer than its installed reader stops every engrenage command
-    sites:
-      - src/tools/metalbrain/package/operations/loadInstructionSlot.ts
-    why: Metalbrain leaves such a package or instruction out with a warning; engrenage refuses the whole config.
-    want: Nexus lets collection leave a refused entry out, and engrenage reports it.
-    facts:
-      - Slot versions 3.0 and 2.1 beside metalbrain 0.5.0 make loading the config throw (run in a scratch clone of 9e5ef10f4, 2026-12-28).
-    leads:
-      - A package with every instruction refused leaves registry.registered, so listInstructionPackages drops it and metalbrain may uninstall its files (read at 3d2b2558b, 2026-12-28)
-      - Nexus 0.0.2's collectExtensions throws on any refusal, with no option to keep it as a finding (read at 9abd9e7, 2026-12-28)
-    created: 2026-12-27T23:22:38Z
   - id: BL-5f70cd
     title: engrenage link refuses to run while a listed package is invalid
     why: Linking that package is the repair.

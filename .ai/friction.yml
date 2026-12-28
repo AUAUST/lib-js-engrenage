@@ -3159,3 +3159,8 @@ entries:
     tried: Work from the main session in a worktree whose config needs metalbrain 0.6.0
     stopped: Hooks run the main checkout's 0.5.1 on the worktree's config and turn their checks off; ran the checks by hand
     created: 2026-12-28T16:24:17Z
+  - id: FR-403243
+    subject: Linked nexus fails the emitted-declarations test
+    tried: Build engrenage with nexus linked to its checkout by engrenage link
+    stopped: emittedDeclarations.test.dist names @auaust/nexus; passes with nexus packed and overridden
+    created: 2026-12-28T17:17:01Z

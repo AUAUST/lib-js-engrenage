@@ -102,6 +102,9 @@ export function createProjectConfig({
     choices,
     isActive: isExtensionActive,
     explainInactive,
+    leavesOutRefused({ update, owner }): boolean {
+      return update === owner.name;
+    },
     matches(read, produced): boolean {
       return produced === read || startsWith(produced, `${read}#`);
     },

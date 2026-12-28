@@ -435,7 +435,7 @@
   ],
   "dependencies": {
     "@auaust/extendo": "^0.3.0",
-    "@auaust/nexus": "~0.0.2",
+    "@auaust/nexus": "~0.0.3",
     "@eslint/js": "^10.0.1",
     "@standard-schema/spec": "^1.1.0",
     "@typescript-eslint/types": "^8.72.0",

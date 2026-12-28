@@ -19,3 +19,4 @@
   Migrate: Move the patterns of `localFiles` to `git.local.files` in the engrenage config, and drop `foreignDirectives`.
 - Add the export `@auaust/engrenage/agents/rules`, listing the project map as a rule metalbrain generates
 - Change `engrenage init` to offer the agent setup parts metalbrain names, each asked for once
+- Fix every command stopping on a listed package whose agent instructions are too new for the installed `@auaust/metalbrain`: they are left out with a warning naming the package to update, and what they installed stays

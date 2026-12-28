@@ -196,6 +196,66 @@ describe("listed packages", () => {
     },
   );
 
+  test.each([
+    ["every instruction", `{ version: "9.0", entries: ${instructions} }`],
+    [
+      "one instruction",
+      `{ version: "2.1", entries: [
+        { kind: "later", name: "subject", category: "fixture" },
+        { kind: "skill", name: "guide", category: "fixture", title: "Subject", description: "The subject.", body: { text: "skills/guide" } },
+        { kind: "agent", name: "guide-agent", category: "fixture", title: "Guide", description: "Guides.", body: { text: "skills/guide" } },
+      ] }`,
+    ],
+  ])(
+    "commands go on without %s too new to read, keeping what is installed",
+    { timeout: measuredTimeout({ secondsAlone: 5 }) },
+    (_, later) => {
+      const project = createProject();
+
+      function run(...args: Parameters<typeof runExecutable>[1]) {
+        const { status, output } = runExecutable(project.root, args);
+
+        expect(status, output).toBe(0);
+
+        return output;
+      }
+
+      run("metalbrain", "agents", "rules", "add", "subject");
+      run("metalbrain", "agents", "skills", "add", "guide");
+      run("engrenage", "sync", "agents");
+
+      const files = [
+        ".claude/rules/subject.md",
+        ".claude/skills/guide/SKILL.md",
+        ".claude/agents/guide-agent.md",
+      ];
+
+      const installed = map(files, project.read);
+
+      expect(installed[0]).toContain("Know the subject.");
+
+      project.write(
+        `${directory}/agents.js`,
+        `export default { instructions: ${later} };`,
+      );
+
+      project.write(
+        `${directory}/metalbrain/skills/guide.md`,
+        "Know the subject.\n",
+      );
+
+      const output = run("engrenage", "sync", "agents");
+
+      expect(output).toContain(name);
+      expect(output).toContain(`Update ${metalbrain.name}`);
+
+      run("metalbrain", "sync");
+      run("metalbrain", "backlog", "list");
+
+      expect(map(files, project.read)).toEqual(installed);
+    },
+  );
+
   test("sync refuses instructions an inline extension states", async () => {
     const project = createProject({
       extensions: `{ name: "subject", root: new URL("../${directory}/", import.meta.url), contributes: { "agents.instructions": ${instructions} } }`,
