@@ -3262,3 +3262,13 @@ entries:
     tried: cut lines with a regex repetition of 260
     stopped: macOS sed refuses repetitions above 255; used cut
     created: 2026-12-28T22:50:36Z
+  - id: FR-4d9c12
+    subject: private sub-domain index found only by lint
+    tried: moving the git check to a sub-domain of git, imported by metalbrain
+    stopped: import-layers refused it; eslint:fix output piped through tail let the commit run 3.5 min to fail; moved to the metalbrain domain
+    created: 2026-12-28T23:07:32Z
+  - id: FR-d9a1aa
+    subject: timing one lint plugin load
+    tried: stubbing eslint-plugin-sonarjs beside a packed engrenage
+    stopped: the hook process still resolved the checkout copy, cause untraced; timed imports in isolation instead
+    created: 2026-12-28T23:07:35Z
