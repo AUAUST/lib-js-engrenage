@@ -20,6 +20,18 @@ async function loadOwnFeatures({
 }
 
 /**
+ * Where a project sets each option of metalbrain that engrenage states itself.
+ */
+const optionPlaces = new Map([
+  ["attribution", "`agents.attribution` in the engrenage config"],
+  ["extensions", "`extensions` in the engrenage config"],
+  ["github.repositories", "`github.repositories` in the engrenage config"],
+  ["github.repository", "`repository` in `package.json`"],
+  ["instructionFiles", "`agents.instructionFiles` in the engrenage config"],
+  ["preferred", "`agents.preferred` in the engrenage config"],
+]);
+
+/**
  * Metalbrain's `host` functions on the config `load` answers, each loading
  * it and its own code only when called; the hooks' guards are apart, in
  * `createHookGuards`.
@@ -135,6 +147,9 @@ export function createHostFunctions(
     },
     listDeniedPermissions() {
       return claudePermissions.deny;
+    },
+    describeOption(name) {
+      return optionPlaces.get(name);
     },
   };
 }

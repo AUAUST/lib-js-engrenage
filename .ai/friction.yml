@@ -3090,3 +3090,18 @@ entries:
     tried: npm pack, then curl of the tarball URL
     stopped: hook refuses npm and the tarball answered 404; pnpm install served it
     created: 2026-12-28T00:41:13Z
+  - id: FR-b10ca8
+    subject: init.test.src.ts timeout under load
+    tried: gate --all while builds and installs ran beside it
+    stopped: a 10 s test timeout; passed alone and in a quiet gate
+    created: 2026-12-28T01:25:53Z
+  - id: FR-859bee
+    subject: agent-file hooks silent in an untrusted folder
+    tried: claude -p gatherer in a scratch copy, for the thoroughness notice
+    stopped: the hook never ran, likely for missing folder trust; replayed its transcript by hand
+    created: 2026-12-28T01:25:56Z
+  - id: FR-988500
+    subject: changeset version needs a built dist
+    tried: changeset version in a fresh clone
+    stopped: missing dist/changesets/changelog.mjs; built first, then reinstalled
+    created: 2026-12-28T01:25:58Z

@@ -761,3 +761,8 @@ entries:
     happened: a handoff listed 2 remaining lint errors as verified, from the last of three lint groups in a log holding 19
     expected: count failures over the whole log, or mark the count a lead
     created: 2026-12-27T19:34:55Z
+  - id: IL-b52292
+    subject: gate result claimed from a wrapper's exit code
+    happened: told the user the full gate passed from the background command's exit code, that of a trailing command
+    expected: read the gate's own exit code first
+    created: 2026-12-28T01:26:00Z

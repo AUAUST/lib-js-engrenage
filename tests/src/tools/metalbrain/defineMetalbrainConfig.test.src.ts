@@ -135,3 +135,19 @@ test("a package listing itself is read from its source, any other as installed",
     await host?.locateExport?.("@auaust/toolkit", "agents"),
   ).toBeUndefined();
 });
+
+test("messages name where the project sets an option, whichever config holds it", async () => {
+  const { hosted } = await loadSource(createProject("{}"));
+
+  expect(hosted.describeOption("preferred")).toBe(
+    "`agents.preferred` in the engrenage config",
+  );
+
+  expect(hosted.describeOption("github.repository")).toBe(
+    "`repository` in `package.json`",
+  );
+
+  expect(hosted.describeOption("compass")).toMatch(
+    /^`compass` in `.*metalbrain\.[a-z]+`$/v,
+  );
+});
