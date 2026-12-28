@@ -7,7 +7,7 @@ import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the gate's uncommitted cache directory and the `gate.steps` slot, and
- * keeps agents from stopping on a tree failing the worktree gate.
+ * keeps agents from stopping over faults in the files they changed.
  */
 export default {
   name: "workflows/gate",

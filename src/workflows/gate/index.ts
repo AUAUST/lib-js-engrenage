@@ -2,6 +2,7 @@
 export { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 export { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 export { checkProject } from "#workflows/gate/operations/checkProject.ts";
+export { checkRunFiles } from "#workflows/gate/operations/checkRunFiles.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
 export { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";

@@ -37,6 +37,13 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    * stages before its own; a step without one is left out of that run.
    */
   readonly check?: Lazy<GateCheck> | undefined;
+  /**
+   * The step's check when an agent stops, run on the files that agent changed:
+   * it writes no project file and fails only over faults in those files. A
+   * rejection never refuses the stop, since nothing ties it to them. A step
+   * without one does not run there.
+   */
+  readonly stop?: Lazy<GateRun> | undefined;
 }
 
 declare global {

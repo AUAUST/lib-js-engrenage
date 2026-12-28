@@ -10,11 +10,9 @@ import { map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { gateIdentity } from "#tests/constants.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
 import { getExecutable } from "#tests/helpers/getExecutable.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
-import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 const slowCommand = "echo start >> .runs && sleep 1 && echo end >> .runs";
@@ -80,7 +78,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 6.8 }) }, () => {
     expect(project.read(".runs")).toBe("start\nend\nstart\nend\n");
   });
 
-  test("reuses a passing stop for the commit that waited on it", async () => {
+  test("reuses a passing worktree gate for the commit that waited on it", async () => {
     const { project, git } = await createGateRepository([slowCommand]);
 
     project.write("src/index.ts", "export const value: number = 2;\n");
@@ -92,15 +90,15 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 6.8 }) }, () => {
     const write = vi.spyOn(process.stderr, "write").mockReturnValue(true);
 
     try {
-      const stop = checkAgentStop(config, gateIdentity);
+      const worktree = runGate(config, { mode: "worktree" });
 
-      await waitForLock(project.root, stop);
+      await waitForLock(project.root, worktree);
 
       git("add", "src/index.ts");
 
       const commit = runGate(config, { mode: "staged" });
 
-      expect(await stop).toBeUndefined();
+      expect(await worktree).toMatchObject({ failures: [] });
       expect(await commit).toMatchObject({ failures: [], warnings: [] });
     } finally {
       write.mockRestore();

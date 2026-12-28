@@ -766,3 +766,8 @@ entries:
     happened: told the user the full gate passed from the background command's exit code, that of a trailing command
     expected: read the gate's own exit code first
     created: 2026-12-28T01:26:00Z
+  - id: IL-e3cf08
+    subject: npm run directly instead of pnpm
+    happened: npm view used for upstream versions
+    expected: pnpm view
+    created: 2026-12-28T02:23:22Z

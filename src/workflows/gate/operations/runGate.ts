@@ -301,13 +301,10 @@ async function verify(
     ...warningOutcome.warnings,
   ];
 
-  const { current, changed } = await timeTree("verification", async () => {
+  const changed = await timeTree("verification", async () => {
     const current = await readTreeIdentity(config, mode);
 
-    return {
-      current,
-      changed: await checkVerifiedTree(root, mode, verified, current),
-    };
+    return checkVerifiedTree(root, mode, verified, current);
   });
 
   if (changed !== undefined) {
@@ -349,7 +346,6 @@ async function verify(
     failures,
     warnings: reported,
     checked: { scope, reused: false },
-    tree: current.checked,
   };
 }
 

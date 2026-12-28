@@ -9,10 +9,5 @@ export interface GateRunReport extends GateReport {
    */
   readonly binding?: boolean;
   readonly checked: GateCoverage;
-  /**
-   * The tree the run last read; absent when it ended before its checks or
-   * checked the whole project.
-   */
-  readonly tree?: string;
   readonly timings: GateTimings;
 }

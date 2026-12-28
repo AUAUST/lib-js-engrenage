@@ -6,6 +6,14 @@ import {
 } from "#tools/changesets/constants";
 import type { Extension, FileLocation } from "#project/config";
 
+async function loadChangesetsCheck() {
+  const {
+    checkChangesets,
+  } = await import("#tools/changesets/operations/checkChangesets.ts");
+
+  return checkChangesets;
+}
+
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the
  * `.changeset` directory, syncs `.changeset/config.json`, fills the `@changesets`
@@ -65,22 +73,9 @@ export default {
         name: "changesets",
         stage: "checks",
         audience: "everyone",
-        async load() {
-          const {
-            checkChangesets,
-          } = await import("#tools/changesets/operations/checkChangesets.ts");
-
-          return checkChangesets;
-        },
-        check: {
-          async load() {
-            const {
-              checkChangesets,
-            } = await import("#tools/changesets/operations/checkChangesets.ts");
-
-            return checkChangesets;
-          },
-        },
+        load: loadChangesetsCheck,
+        check: { load: loadChangesetsCheck },
+        stop: { load: loadChangesetsCheck },
       },
     ],
     "sync.targets": [

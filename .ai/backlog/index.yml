@@ -8,7 +8,6 @@ agent-instructions:
   entries:
     - BL-2b2967
     - BL-e17dbc
-    - BL-54d505
     - BL-914217
     - BL-0a7c43
     - BL-29b167
@@ -197,6 +196,7 @@ gate:
     - BL-e894f4
     - BL-e62fbf
     - BL-187ca2
+    - BL-a30e33
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:

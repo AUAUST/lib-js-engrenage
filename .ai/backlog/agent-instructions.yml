@@ -17,13 +17,6 @@ entries:
     why: "friction ×3: ESM resolves bare specifiers from the script's directory, so `prettier` or `eslint` imported from a scratchpad `.mjs` fails; agents use absolute `node_modules` paths or `node --input-type=module -e` from the root."
     want: the Environment table naming the working form.
     created: 2026-11-22T00:00:00Z
-  - id: BL-54d505
-    title: "The commit-type table diverges from #218's decisions"
-    sites:
-      - src/tools/git/constants.ts:98
-    why: '#218 › Decisions merge `files` into `cq`, split `ci` from `meta` and gate `css` and `content` by project traits; the table does none of it and adds `snap`, `config` and `debug`, which no decision names. #213 cannot write "today''s table, amended by #218" until one wins.'
-    want: "the user settles the authoritative vocabulary on #218."
-    created: 2026-11-22T00:00:00Z
   - id: BL-914217
     title: Hard rules stay prose where a check could enforce them
     why: "#809 D.9; S.38 keeps prose beside a check only for rules agents' default behaviour often breaks. The message gate, `git push` deny, local-files, suppressions and shell-trap checks took the rest of their prose (S.39)."

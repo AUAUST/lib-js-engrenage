@@ -56,9 +56,3 @@ entries:
     why: "unreleased; main waits for metalbrain #51, publishing runs from main only, store takes ^0.3.0"
     owner: "#666"
     created: 2026-12-27T21:36:06Z
-  - id: PD-c8c59d
-    subject: "run-scoped stop gate, #666"
-    what: "correct #666 from .ai/reports/analyser-666-stop-scope.md, then dispatch its worker; no tests at a stop, since they are the costliest step, fail under load, and the commit gate runs them"
-    why: lands only on a metalbrain release holding `files`
-    owner: "#666"
-    created: 2026-12-27T21:42:06Z

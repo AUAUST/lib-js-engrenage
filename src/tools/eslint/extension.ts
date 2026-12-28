@@ -16,6 +16,14 @@ async function loadStructureRules() {
   return structureRulesSchema;
 }
 
+async function loadSuppressionsCheck() {
+  const {
+    checkSuppressions,
+  } = await import("#tools/eslint/operations/checkSuppressions.ts");
+
+  return checkSuppressions;
+}
+
 // @debt the extension owns no config key, so its options come only from definer arguments
 /**
  * Active when `eslint` is installed; owns the `eslint.packs` slot, the
@@ -181,18 +189,22 @@ export default {
             return checkWithEslint;
           },
         },
+        stop: {
+          async load() {
+            const {
+              checkFilesWithEslint,
+            } = await import("#tools/eslint/operations/checkFilesWithEslint.ts");
+
+            return checkFilesWithEslint;
+          },
+        },
       },
       {
         name: "eslint suppressions",
         stage: "checks",
         audience: "agents",
-        async load() {
-          const {
-            checkSuppressions,
-          } = await import("#tools/eslint/operations/checkSuppressions.ts");
-
-          return checkSuppressions;
-        },
+        load: loadSuppressionsCheck,
+        stop: { load: loadSuppressionsCheck },
       },
     ],
   },

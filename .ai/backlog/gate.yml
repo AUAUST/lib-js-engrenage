@@ -162,3 +162,11 @@ entries:
     why: Once stops check only a run’s files, Python faults first show at the commit gate
     want: ruff reporting, without writing, only what no fix resolves in given files
     created: 2026-12-27T21:42:06Z
+  - id: BL-a30e33
+    title: Ruff does not run when an agent stops
+    sites:
+      - src/tools/ruff/extension.ts
+      - src/project/gate/ports/GateStepEntry.ts
+    why: Its gate step only fixes in place, so an agent's Python faults first refuse the commit
+    want: A stop check of ruff reporting only faults no fix resolves in the agent's files, writing none
+    created: 2026-12-28T02:47:58Z

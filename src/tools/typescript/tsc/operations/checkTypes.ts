@@ -9,7 +9,11 @@ import { describeUncheckedTests } from "#tools/typescript/utils/describeUnchecke
 import type { LoadedConfig } from "#project/config";
 
 export async function checkTypes(config: LoadedConfig): Promise<GateResult> {
-  const { runs, skipped, skippedTests } = await resolveTscArguments(config, []);
+  const {
+    runs,
+    skipped,
+    skippedTests,
+  } = await resolveTscArguments(config, ["--pretty", "false"]);
 
   const results = await awaitAll(
     map(runs, (args) => {

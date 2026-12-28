@@ -3,10 +3,8 @@ import { describe, expect, test } from "vitest";
 import { map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { gateIdentity } from "#tests/constants.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
-import { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 async function createPassedRepository() {
@@ -66,39 +64,6 @@ export default {
 }
 
 describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
-  test("keeps failing-stop escapes separate for runtime, session and agent", async () => {
-    const { project } = await createGateRepository();
-
-    project.write("src/index.ts", 'export const value: number = "text";\n');
-
-    const config = await loadConfig(project.root);
-
-    expect(await checkAgentStop(config, gateIdentity)).toContain("typecheck");
-
-    expect(await checkAgentStop(config, gateIdentity)).toBeUndefined();
-
-    expect(
-      await checkAgentStop(config, {
-        ...gateIdentity,
-        runtime: "another",
-      }),
-    ).toContain("typecheck");
-
-    expect(
-      await checkAgentStop(config, {
-        ...gateIdentity,
-        session: "another",
-      }),
-    ).toContain("typecheck");
-
-    expect(
-      await checkAgentStop(config, {
-        ...gateIdentity,
-        agent: "another",
-      }),
-    ).toContain("typecheck");
-  });
-
   test("returns from the stamp on a tree that already passed", async () => {
     const { project, git } = await createGateRepository();
 
@@ -130,14 +95,16 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
     expect(project.read(".runs")).toBe("run\n");
   });
 
-  test("checks again a commit whose content the stop did not pass", async () => {
+  test("checks again a commit whose content the worktree gate did not pass", async () => {
     const { project, git } = await createGateRepository();
 
     project.write("src/index.ts", "export const value: number = 2;\n");
 
     const config = await loadConfig(project.root);
 
-    expect(await checkAgentStop(config, gateIdentity)).toBeUndefined();
+    expect(await runGate(config, { mode: "worktree" })).toMatchObject({
+      failures: [],
+    });
 
     project.write("src/index.ts", "export const value: number = 3;\n");
 
@@ -173,12 +140,14 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
     });
   });
 
-  test("fails a stop on an agent file a step refuses after the worktree passed", async () => {
+  test("fails on an agent file a step refuses after the worktree passed", async () => {
     const { project, config } = await createPassedRepository();
 
     project.write(".ai/reports/refused.md", "# Task\n");
 
-    expect(await checkAgentStop(config, gateIdentity)).toContain("refused");
+    expect(await runGate(config, { mode: "worktree" })).toMatchObject({
+      failures: [{ step: "recorder", output: "refused" }],
+    });
   });
 
   test("checks every changed file once another file changed since the worktree passed", async () => {
@@ -187,7 +156,9 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
     project.write(".ai/reports/task.md", "# Task\n");
     project.write("src/index.ts", "export const value: number = 3;\n");
 
-    expect(await checkAgentStop(config, gateIdentity)).toBeUndefined();
+    expect(await runGate(config, { mode: "worktree" })).toMatchObject({
+      failures: [],
+    });
 
     expect(project.read(".runs-files")).toBe(
       ".ai/reports/task.md engrenage.config.ts src/index.ts\n",

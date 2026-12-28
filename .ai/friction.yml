@@ -394,6 +394,7 @@ taps:
   - {id: FR-da01ad, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
   - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
   - {id: FR-4c68c6, at: 2026-12-28T00:21:39Z, note: "gh issue list in a compound command, same refusal"}
+  - {id: FR-3637ac, at: 2026-12-28T02:02:50Z, note: pnpm refusing scripts on outdated install}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3105,3 +3106,28 @@ entries:
     tried: changeset version in a fresh clone
     stopped: missing dist/changesets/changelog.mjs; built first, then reinstalled
     created: 2026-12-28T01:25:58Z
+  - id: FR-c10bd0
+    subject: reading many issues at once
+    tried: planning issue read per issue, then gh issue view for a closed one
+    stopped: no bulk read; gh refused; dumped 79 issues through a loop of single reads
+    created: 2026-12-28T02:17:42Z
+  - id: FR-ea4c40
+    subject: grep replaced by ugrep in the shell
+    tried: grep -E with an empty alternative; find-style ls globs and --include under zsh
+    stopped: ugrep refuses empty subexpressions, zsh fails on unmatched globs; rewrote the checks
+    created: 2026-12-28T02:19:08Z
+  - id: FR-5dac1a
+    subject: gh and npm commands refused by hooks
+    tried: gh issue list, gh api on an npm/cli issue, npm view, literal = separators, a variable as comment text
+    stopped: each hook refusal cancelled the whole command; rerun through metalbrain, pnpm view and literal text
+    created: 2026-12-28T02:23:20Z
+  - id: FR-e7a0b7
+    subject: issue comment naming a private repository refused
+    tried: closing comments citing the consumer issue that confirmed the fix
+    stopped: the write guard; restated without the reference
+    created: 2026-12-28T02:23:53Z
+  - id: FR-8fe1ff
+    subject: zsh-only syntax in a shell command
+    tried: split a file list with the (f) expansion flag
+    stopped: the hook refused it; rewrote as a POSIX script
+    created: 2026-12-28T02:48:03Z

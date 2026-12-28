@@ -9,6 +9,7 @@ export { defineEslintConfig } from "#tools/eslint/config/defineEslintConfig";
 
 // @barrel operations
 export { adviseOnStaleSuppressions } from "#tools/eslint/operations/adviseOnStaleSuppressions.ts";
+export { checkFilesWithEslint } from "#tools/eslint/operations/checkFilesWithEslint.ts";
 export { checkSuppressions } from "#tools/eslint/operations/checkSuppressions.ts";
 export { checkWithEslint } from "#tools/eslint/operations/checkWithEslint.ts";
 export { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";

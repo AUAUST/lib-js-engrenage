@@ -59,6 +59,15 @@ export default {
             return checkTypes;
           },
         },
+        stop: {
+          async load() {
+            const {
+              checkFileTypes,
+            } = await import("#tools/typescript/tsc/operations/checkFileTypes.ts");
+
+            return checkFileTypes;
+          },
+        },
       },
     ],
   },
