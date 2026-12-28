@@ -403,6 +403,7 @@ taps:
   - {id: FR-7db798, at: 2026-12-28T18:50:13Z, note: new barrel export needed before sync can run}
   - {id: FR-4c68c6, at: 2026-12-28T19:25:36Z, note: gh issue view refused by hook}
   - {id: FR-7db798, at: 2026-12-28T19:38:32Z, note: new constants and ports alias in package.json needed by hand before sync}
+  - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3204,3 +3205,8 @@ entries:
     tried: sync a sample app whose theme matched a workspace glob
     stopped: no message says the marker file is missing; found by reading a test fixture
     created: 2026-12-28T19:27:33Z
+  - id: FR-d2ec98
+    subject: runGate.ts at the max-lines limit
+    tried: adding a gate phase input
+    stopped: commit gate refused 351 lines; inlined a constant
+    created: 2026-12-28T19:46:55Z
