@@ -7,10 +7,7 @@ import { createRepositoryStep, createWorkflowsStep } from "#tools/github";
 import { createJscpdStep } from "#tools/jscpd";
 import { createLefthookStep } from "#tools/lefthook";
 import {
-  createAgentRulesStep,
-  createAgentsStep,
-  createBacklogStep,
-  createClaudeSettingsStep,
+  createAgentSetupStep,
   createClaudeStep,
   createPreferredAgentsStep,
 } from "#tools/metalbrain";
@@ -63,11 +60,8 @@ export function listInitSteps(): Step[] {
     createGitignoreStep(),
     createGitattributesStep(),
     createEslintConfigStep(),
-    createAgentsStep(),
-    createAgentRulesStep(),
-    createBacklogStep(),
+    createAgentSetupStep(),
     createClaudeStep(),
-    createClaudeSettingsStep(),
     createJscpdStep(),
     createLefthookStep(),
     createChangesetConfigStep(),

@@ -3131,3 +3131,18 @@ entries:
     tried: split a file list with the (f) expansion flag
     stopped: the hook refused it; rewrote as a POSIX script
     created: 2026-12-28T02:48:03Z
+  - id: FR-886019
+    subject: NODE_PATH inherited by agent shells
+    tried: run the suite through pnpm
+    stopped: the parent NODE_PATH let `valibot` resolve in a fixture, failing `createEslintConfig.test.src.ts`; ran with `env -u NODE_PATH`
+    created: 2026-12-28T03:51:22Z
+  - id: FR-4d435c
+    subject: stop gate test stale at base
+    tried: run `gateStop.test.src.ts` after the migration
+    stopped: it expected configured commands and wording 236082e10 dropped; rewrote its fixture on a `stop` step
+    created: 2026-12-28T03:51:24Z
+  - id: FR-bd30d9
+    subject: untyped contribution slots of `hosting/v1`
+    tried: read the `agents.instructions` slot typed
+    stopped: typed without entries nor key; asserted in `loadInstructionSlot.ts`
+    created: 2026-12-28T03:51:26Z

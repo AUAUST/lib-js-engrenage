@@ -1,5 +1,5 @@
 import { resolveListOption } from "@auaust/nexus/options";
-import { deduplicate } from "@auaust/toolkit/array";
+import { deduplicate, filter, flatMap } from "@auaust/toolkit/array";
 
 import { createListWarnings, type LoadedConfig } from "#project/config";
 import { readIgnorePatterns } from "#tools/git";
@@ -11,20 +11,22 @@ async function loadOwnFiles(root: Directory): Promise<Globs> {
     return [];
   }
 
-  const { ownLocalFiles } = await loadMetalbrain(root, "commands/constants");
+  const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
 
-  return ownLocalFiles;
+  return flatMap(
+    filter(listFiles(), ({ local }) => local),
+    ({ globs }) => globs,
+  );
 }
 
 /**
  * The files `git.local.files` keeps local to a checkout, by default the ignored
- * ones and `own`, those of metalbrain's package when the project declares it.
+ * ones and those of metalbrain's package when the project declares it.
  */
 export async function listLocalFilePatterns(
   config: LoadedConfig,
-  own?: Globs,
 ): Promise<Globs> {
-  const ownFiles = own ?? (await loadOwnFiles(config.context.root));
+  const ownFiles = await loadOwnFiles(config.context.root);
 
   const git = await config.resolve("git");
 

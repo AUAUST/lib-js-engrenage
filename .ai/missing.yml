@@ -221,3 +221,8 @@ entries:
     need: compare the eslint gate step with the lint job's findings
     instead: one --skip per other step on gate --all
     created: 2026-12-26T23:55:50Z
+  - id: MI-4ad02f
+    subject: end to end check of init on a new project
+    need: proving `init` then `sync` with an unpublished pack
+    instead: linked dependencies and stubbed `pnpm` by hand in a temporary directory
+    created: 2026-12-28T03:51:28Z

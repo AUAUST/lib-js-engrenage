@@ -1,10 +1,10 @@
-import type { HookGuards } from "@auaust/metalbrain/claude";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 import type { EntryShape } from "@auaust/nexus/extensions";
 
 import type { Lazy } from "#foundation/modules";
 import type { LoadedConfig } from "#project/config";
 
-type Guard = NonNullable<HookGuards["checkStop"]>;
+type Guard = NonNullable<HostFunctions["checkStop"]>;
 
 /**
  * Answers why an agent run may not stop yet, or `undefined` when it may.

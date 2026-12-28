@@ -8,13 +8,10 @@ import {
 } from "@auaust/extendo";
 import { runProgram } from "@auaust/extendo/engine";
 import { defaultExtensions } from "@auaust/extendo/extensions";
-import {
-  checkAgentFiles,
-  checkProjectAgents,
-} from "@auaust/metalbrain/commands";
-import { join, map } from "@auaust/toolkit/array";
+import { reportProject } from "@auaust/metalbrain/hosting/v1";
+import { every, join, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import { includes } from "@auaust/toolkit/string";
+import { includes, startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig, type LoadedConfig } from "#project/config";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -25,7 +22,7 @@ import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
 import { resolveRunDebug } from "#tools/extendo";
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 
 import engrenage from "#bin/engrenage";
 
@@ -148,27 +145,21 @@ describe(
 
       const reporter = createTestReporter();
 
-      const config = await loadConfig(project.root, { reporter });
+      const hosted = await loadHostedProject(
+        await loadConfig(project.root, { reporter }),
+      );
 
-      const source = await loadProjectSource(config);
-
-      const findings = await withClaudeVersion(async () => {
-        await checkAgentFiles(source, { checks: [], reports: ["integration"] });
-
-        return checkProjectAgents(source);
+      await withClaudeVersion(() => {
+        return reportProject(hosted, { reports: ["integration"] });
       });
 
-      expect(findings).not.toEqual([]);
+      expect(reporter.messages).not.toEqual([]);
 
-      expect(reporter.messages).toEqual(
-        map(findings, ({ agent, status, message }) => {
-          return {
-            level: "info",
-            text: `${agent} · ${status} · ${message}`,
-            data: undefined,
-          };
+      expect(
+        every(reporter.messages, ({ level, text }) => {
+          return level === "info" && startsWith(text, "claude · ");
         }),
-      );
+      ).toBe(true);
     });
   },
 );

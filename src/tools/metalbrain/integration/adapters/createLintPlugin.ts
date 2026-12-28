@@ -5,7 +5,9 @@ import type { PackPluginFactory } from "#tools/eslint";
  * Metalbrain's ESLint plugin as `eslint.packs` takes it.
  */
 export const createLintPlugin: PackPluginFactory = async ({ context }) => {
-  const { metalbrainPlugin } = await loadMetalbrain(context.root, "lint");
+  const {
+    loadLintPlugin,
+  } = await loadMetalbrain(context.root, ["loadLintPlugin"]);
 
-  return metalbrainPlugin;
+  return loadLintPlugin();
 };

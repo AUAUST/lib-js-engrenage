@@ -1,8 +1,3 @@
----
-title: Environment
-description: Run the project's tools.
----
-
 ## Environment
 
 - Run tools through pnpm, never `npx` or `npm`: scripts as `pnpm <script>`, binaries as `pnpm exec <bin>`, engrenage, metalbrain and batiment as `pnpm <name> <command>`, taking a command's arguments from `--help` after its command path, never from memory.

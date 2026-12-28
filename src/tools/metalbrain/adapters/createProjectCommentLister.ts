@@ -2,7 +2,7 @@ import { matchesGlob } from "node:path";
 
 import { flat, flatMap, map, some } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import type { CommentLister, SourceComment } from "@auaust/metalbrain/debt";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 
 import { findFileExtension } from "#batiment/languages";
 import { readComments, type CommentSyntax } from "#foundation/comments";
@@ -11,6 +11,10 @@ import { readSelectedLanguages } from "#project/environments";
 import { listScopeConfigs } from "#project/workspaces";
 import { listUnignoredFiles } from "#tools/git";
 import type { File, Globs } from "#types";
+
+type CommentLister = NonNullable<HostFunctions["listComments"]>;
+
+type SourceComment = Awaited<ReturnType<CommentLister>>[number];
 
 async function collectSyntaxes(
   config: LoadedConfig,

@@ -1,6 +1,5 @@
 import {
   layoutEntry,
-  projectMapRule,
   structureInstructions,
 } from "#project/structure/constants";
 import type { Extension } from "#project/config";
@@ -9,10 +8,10 @@ import type { Extension } from "#project/config";
  * Owns the `layouts` slot and the `structure`, `structure.options`,
  * `structure.context`, `structure.contract`, `aliases`, `aliases.scopes`,
  * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
- * `importGrants`, `importResolver` and `src.exports` config keys. Contributes the
- * structure section and rule, the project map's descriptions, the agents-only
- * `batiment map --check` gate step, structure lint, the configured effect doc
- * tags, and the `commands`, `programs` and `mirror` layouts.
+ * `importGrants`, `importResolver` and `src.exports` config keys. Contributes
+ * the structure section and rule, the agents-only `batiment map --check` gate
+ * step, structure lint, the configured effect doc tags, and the `commands`,
+ * `programs` and `mirror` layouts.
  */
 export default {
   name: "@auaust/batiment",
@@ -237,18 +236,6 @@ export default {
       },
     ],
     "agents.instructions": structureInstructions,
-    "agents.rules": [
-      {
-        name: projectMapRule,
-        async load() {
-          const {
-            describeProjectDirectories,
-          } = await import("#project/structure/operations/describeProjectDirectories.ts");
-
-          return describeProjectDirectories;
-        },
-      },
-    ],
     "gate.steps": [
       {
         name: "batiment map --check",

@@ -1,11 +1,9 @@
 import { map } from "@auaust/toolkit/array";
-import type { AgentRuntime } from "@auaust/metalbrain/runtimes";
+import type { HostedAgent } from "@auaust/metalbrain/hosting/v1";
 
 import { recognisedAgents } from "#tools/metalbrain/constants";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { ConfigResolver } from "#project/config";
-
-type RecognisedAgent = Pick<AgentRuntime, "name" | "variables">;
 
 /**
  * The agents engrenage recognises, one of the metalbrain package the project
@@ -16,16 +14,16 @@ type RecognisedAgent = Pick<AgentRuntime, "name" | "variables">;
  */
 export async function loadAgentRuntimes(
   config: ConfigResolver,
-): Promise<readonly RecognisedAgent[]> {
+): Promise<readonly HostedAgent[]> {
   const { root } = config.context;
 
-  const packaged = (await declaresMetalbrain(root))
-    ? await loadMetalbrain(root, "commands/constants")
+  const metalbrain = (await declaresMetalbrain(root))
+    ? await loadMetalbrain(root, ["listAgents"])
     : undefined;
 
-  const agents: readonly RecognisedAgent[] = [
+  const agents: readonly HostedAgent[] = [
     ...recognisedAgents,
-    ...(packaged?.ownAgents ?? []),
+    ...(metalbrain?.listAgents() ?? []),
   ];
 
   const byName = new Map(map(agents, (agent) => [agent.name, agent] as const));

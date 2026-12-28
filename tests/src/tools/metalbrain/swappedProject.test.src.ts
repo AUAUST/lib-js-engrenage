@@ -3,9 +3,8 @@ import { join } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { listReferences } from "@auaust/metalbrain/instructions";
-import { join as toolkitJoin } from "@auaust/toolkit/array";
-import { trim } from "@auaust/toolkit/string";
+import { filter, map } from "@auaust/toolkit/array";
+import { startsWith, trim } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
@@ -19,18 +18,15 @@ import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 import { syncLefthookConfig } from "#tools/lefthook";
 import {
-  createAgentRulesStep,
-  createAgentsStep,
-  createBacklogStep,
-  createClaudeSettingsStep,
+  createAgentSetupStep,
   fillReferenceBlock,
   listAgentReferenceFiles,
   listLocalFilePatterns,
   loadAgentRuntimes,
-  loadProjectSource,
 } from "#tools/metalbrain";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import {
-  createAgentFileCheck,
+  checkAgentFiles,
   createLintPlugin,
   reportSyncedAgentFiles,
   syncAgents,
@@ -172,7 +168,7 @@ test(
 
     await syncAgents(config);
 
-    await createAgentFileCheck("records")(config, {});
+    await checkAgentFiles(config);
 
     await reportSyncedAgentFiles({ config, targets: ["agents"] });
 
@@ -222,63 +218,39 @@ test(
 
     const context = await createInitContext(project.root);
 
-    for (const step of [
-      createAgentsStep(),
-      createAgentRulesStep(),
-      createClaudeSettingsStep(),
-      createBacklogStep(),
-    ]) {
-      await step.isMissing(context);
+    const setup = createAgentSetupStep();
 
-      await step.plan(context);
-    }
+    await setup.isMissing(context);
 
-    const { filesystem } = context;
+    await setup.plan(context);
 
-    const references: string[] = [];
-
-    for (const file of await filesystem.glob([
-      "AGENTS.md",
-      ".claude/**/*.md",
-    ])) {
-      references.push(...listReferences((await filesystem.read(file)) ?? ""));
-    }
-
-    expect(references).toEqual(
-      expect.arrayContaining([
-        "@auaust/metalbrain/sections/backlog.md",
-        "@auaust/metalbrain/rules/backlog.md",
-        "@auaust/metalbrain/skills/curation.md",
-        "@auaust/metalbrain/shared/request-analysis.md",
-        "@auaust/engrenage/metalbrain/sections/environment.md",
-      ]),
-    );
-
-    expect(toolkitJoin(references, "\n")).not.toContain(
-      "@auaust/metalbrain/metalbrain/",
-    );
+    expect(
+      filter([...calls], (call) => {
+        return !startsWith(call, "hosting/v1");
+      }),
+    ).toEqual([]);
 
     expect([...calls]).toEqual(
-      expect.arrayContaining([
-        "commands:loadHostedSource",
-        "commands:writeAgentFiles",
-        "commands:checkAgentFiles",
-        "commands:isProjectFile",
-        "commands:loadInstructionInputs",
-        "commands/constants",
-        "instructions:bindAgentFillers",
-        "instructions:listReferenceFiles",
-        "instructions:installAgentsFile",
-        "instructions:addAgentRules",
-        "runtimes:createReferenceFiller",
-        "runtimes:addAgentSkills",
-        "records:findSimilarRecords",
-        "records:writeRecordIndex",
-        "kinds",
-        "kinds/constants",
-        "lint",
-        "planning",
-      ]),
+      expect.arrayContaining(
+        map(
+          [
+            "checkProject",
+            "fillReference",
+            "findRelatedRecords",
+            "getContributionSlots",
+            "installSetup",
+            "listAgents",
+            "listFiles",
+            "listMissingSetup",
+            "listReferenceFiles",
+            "loadLintPlugin",
+            "openProject",
+            "reportProject",
+            "syncProject",
+          ],
+          (name) => `hosting/v1:${name}`,
+        ),
+      ),
     );
   },
 );
@@ -287,7 +259,7 @@ test("a half-done swap fails, naming what is left", async () => {
   const uninstalled = createProject();
 
   await expect(
-    loadProjectSource(await loadConfig(uninstalled.root)),
+    loadHostedProject(await loadConfig(uninstalled.root)),
   ).rejects.toThrow("is not installed: run `pnpm install`");
 
   const stated = createProject({
@@ -307,27 +279,25 @@ test("a half-done swap fails, naming what is left", async () => {
   linkMetalbrain(unconfigured);
 
   await expect(
-    loadProjectSource(await loadConfig(unconfigured.root)),
+    loadHostedProject(await loadConfig(unconfigured.root)),
   ).rejects.toThrow(
     "holds no .config/metalbrain.ts: create it, default-exporting `defineMetalbrainConfig.at(import.meta.url)()`",
   );
 });
 
 const cursorPackage = {
-  "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./commands/constants":"./constants.js","./instructions/constants":"./instructions.js"}}',
-  "node_modules/@auaust/metalbrain/instructions.js": "export const instructionSlot = {};",
-  "node_modules/@auaust/metalbrain/constants.js": 'export const ownAgents = [{ name: "cursor", variables: { shell: "CURSOR_AGENT" } }];',
+  "node_modules/@auaust/metalbrain/package.json": '{"name":"@auaust/metalbrain","type":"module","exports":{"./hosting/v1":"./host.js"}}',
+  "node_modules/@auaust/metalbrain/host.js": `export const listAgents = () => [{ name: "cursor", shellVariable: "CURSOR_AGENT" }];
+export const getContributionSlots = async () => ({ "agents.instructions": { version: "2.0" } });`,
 };
 
 test("the config refuses an installed metalbrain declaring no instruction slot", async () => {
   const { root } = createProject({
     ...cursorPackage,
-    "node_modules/@auaust/metalbrain/instructions.js": "export {};",
+    "node_modules/@auaust/metalbrain/host.js": "export const getContributionSlots = async () => ({});",
   });
 
-  await expect(loadConfig(root)).rejects.toThrow(
-    "exports no `instructionSlot`: upgrade it with @auaust/engrenage",
-  );
+  await expect(loadConfig(root)).rejects.toThrow("agents.instructions");
 });
 
 test("`agents.preferred` takes an agent the declared package alone states, and refuses one none does", async () => {

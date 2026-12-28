@@ -71,8 +71,9 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ github*  Own the `github` config section, read the repositories a project names and generate GitHub repository workflows.
 │  ├─ jscpd  Detect duplicate code.
 │  ├─ lefthook  Configure local Git hooks.
-│  ├─ metalbrain*{agents* claude* definer integration package}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.
-│  │  ├─ agents*  The export listing engrenage's own instructions as any contributing package's.
+│  ├─ metalbrain*{agents*{rules*} claude* definer integration package}  What adapts metalbrain to an engrenage project: the agents config section and slots, sync targets, the reference directive, init steps, and the adapters answering metalbrain's ports from the config, Git, pnpm, ESLint and the formatter.
+│  │  ├─ agents*{rules*}  The export listing engrenage's own instructions as any contributing package's.
+│  │  │  └─ rules*  The export listing the rules engrenage generates for a project's agents, as any contributing package's.
 │  │  ├─ claude*  Engrenage's registration of metalbrain's Claude Code harness: its init steps, settings sync target and permission list.
 │  │  ├─ definer  The definer of a project's metalbrain config, loadable without the rest of the domain, as the hooks load it on every shell command.
 │  │  ├─ integration  What runs only in a project on metalbrain's package: the sync and checks of its agent files, the files it writes and its lint pack.

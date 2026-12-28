@@ -2,7 +2,6 @@ import { writeFile } from "node:fs/promises";
 
 import { join, map, some } from "@auaust/toolkit/array";
 import { toPromise } from "@auaust/toolkit/async";
-import type { ResolvedAgents } from "@auaust/metalbrain/runtimes";
 
 import { readTextFile } from "#foundation/filesystem";
 import { describeThrown } from "#foundation/thrown";
@@ -119,7 +118,7 @@ interface MessageGateOptions {
    * `agents.attribution`: `false` refuses attribution lines, any other
    * value accepts them.
    */
-  readonly attribution?: ResolvedAgents["attribution"];
+  readonly attribution?: boolean | undefined;
   /**
    * The project's loaded config; without it, the disclosure, handover and related
    * record checks are skipped, and no short name resolves.

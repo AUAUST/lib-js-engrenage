@@ -12,6 +12,10 @@ import type { ExtensionsOption } from "@auaust/metalbrain/config";
 
 import { engrenage } from "#constants";
 import { listBuiltinExtensions, type LoadedConfig } from "#project/config";
+import {
+  projectMapRule,
+  structureExtension,
+} from "#project/structure/constants";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 
 /**
@@ -28,10 +32,10 @@ function listInlineNames(option: unknown): readonly string[] {
 }
 
 /**
- * Metalbrain's `extensions` for the project of `config`: engrenage, the
- * packages its own `extensions` lists for their instructions, and by name each
- * entry it leaves out of theirs or of those of engrenage's own extensions, the
- * inactive ones' included.
+ * Metalbrain's `extensions` for the project of `config`: engrenage, the packages
+ * its own `extensions` lists for their instructions, and by name each entry it
+ * leaves out of theirs or of those of engrenage's own extensions, the inactive
+ * ones' included, with the project map where its extension is.
  *
  * @throws {Error} The config states inline an extension contributing instructions.
  */
@@ -89,6 +93,10 @@ export async function listInstructionPackages(
             return [`${entry.kind}/${entry.name}`, false];
           }),
         ),
+        ...(name === engrenage &&
+          !activeNames.has(structureExtension) && {
+            "agents.rules": { [projectMapRule]: false },
+          }),
       },
     ] as const;
   });

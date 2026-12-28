@@ -1,34 +1,38 @@
-import { glob, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { cp } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 
-import { findTableCellViolations } from "@auaust/metalbrain/instructions";
-import type { Filesystem } from "@auaust/metalbrain/files";
+import { checkProject } from "@auaust/metalbrain/hosting/v1";
+import { repeat } from "@auaust/toolkit/string";
+
+import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { openOwnProject } from "#tests/helpers/openOwnProject.ts";
 
 const shippedData = fileURLToPath(
-  new URL("../../../../data/", import.meta.url),
+  new URL("../../../../data/metalbrain", import.meta.url),
 );
 
 test("no cell of a shipped fragment exceeds the table cell limit", async () => {
-  const read = vi.fn<Filesystem["read"]>((file) => {
-    return readFile(join(shippedData, file), "utf-8");
+  const { root, resolve } = createHostedProject({
+    "package.json": '{"type":"module"}',
+    "engrenage.config.ts": "export default {};",
   });
 
-  const filesystem = {
-    read,
-    glob: (patterns) => {
-      return Array.fromAsync(glob(patterns, { cwd: shippedData }));
-    },
-  } satisfies Partial<Filesystem>;
+  await cp(shippedData, resolve(".claude/rules"), { recursive: true });
+
+  const { project, filesystem } = await openOwnProject(root, ["claude"]);
 
   await expect(
-    findTableCellViolations({
-      filesystem: filesystem as unknown as Filesystem,
-      instructionFiles: ["metalbrain/**/*.md"],
-    }),
+    checkProject(project, { checks: ["table-cells"] }),
   ).resolves.toEqual([]);
 
-  expect(read).toHaveBeenCalled();
+  await filesystem.write(
+    ".claude/rules/long.md",
+    `| A |\n| - |\n| ${repeat("word ", 26)}|\n`,
+  );
+
+  await expect(
+    checkProject(project, { checks: ["table-cells"] }),
+  ).resolves.toHaveLength(1);
 });

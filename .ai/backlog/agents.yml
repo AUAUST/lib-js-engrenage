@@ -9,7 +9,7 @@ entries:
   - id: BL-35c39a
     title: The Claude settings prompt lists raw hook matchers
     sites:
-      - src/tools/metalbrain/claude/setup/createClaudeSettingsStep.ts:11
+      - src/tools/metalbrain/setup/createAgentSetupStep.ts:11
     want: the prompt names what each hook checks.
     created: 2026-11-22T00:00:00Z
   - id: BL-5882b5

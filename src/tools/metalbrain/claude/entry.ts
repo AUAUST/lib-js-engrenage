@@ -1,4 +1,1 @@
-export {
-  createClaudeSettingsStep,
-  syncClaudeSettings,
-} from "#tools/metalbrain/claude";
+export { syncClaudeSettings } from "#tools/metalbrain/claude";

@@ -1,9 +1,11 @@
 import { isFunction, once } from "@auaust/toolkit";
+import { deduplicate } from "@auaust/toolkit/array";
 import type { MetalbrainInput } from "@auaust/metalbrain/config";
 
 import { createRootedDefiner } from "#foundation/config";
 import { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
+import { claudePermissions as ownPermissions } from "#tools/metalbrain/claude/constants";
 import type { LoadedConfig } from "#project/config";
 import type {
   MetalbrainDefinition,
@@ -27,7 +29,7 @@ export const defineMetalbrainConfig = createRootedDefiner(
 
 function defineMetalbrainConfigAt(
   loadProject: () => Promise<LoadedConfig>,
-  { github, ...options }: MetalbrainDefinition = {},
+  { github, claudePermissions, ...options }: MetalbrainDefinition = {},
 ): MetalbrainInput {
   // @debt `engrenage sync --check` runs on a copy of this config, whose staged files these answers miss
   const load = once(loadProject);
@@ -70,6 +72,30 @@ function defineMetalbrainConfigAt(
       } = await import("#tools/metalbrain/operations/listInstructionPackages.ts");
 
       return listInstructionPackages(await load());
+    },
+    async localFiles() {
+      const {
+        listLocalFilePatterns,
+      } = await import("#tools/metalbrain/operations/listLocalFilePatterns.ts");
+
+      return listLocalFilePatterns(await load());
+    },
+    async foreignDirectives() {
+      const {
+        listForeignDirectives,
+      } = await import("#tools/metalbrain/operations/listForeignDirectives.ts");
+
+      return listForeignDirectives(await load());
+    },
+    async claudePermissions() {
+      const stated = isFunction(claudePermissions)
+        ? await claudePermissions()
+        : claudePermissions;
+
+      return {
+        ...stated,
+        deny: deduplicate([...ownPermissions.deny, ...(stated?.deny ?? [])]),
+      };
     },
     host: {
       ...createHostFunctions(load),

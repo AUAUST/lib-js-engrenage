@@ -1,12 +1,16 @@
 import { filter, join, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { entries, fromEntries } from "@auaust/toolkit/object";
-import type { LinkedCheckout } from "@auaust/metalbrain/planning";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 
 import { pathExists } from "#foundation/filesystem";
 import { unlinkCommand } from "#tools/pnpm/constants";
 import { readLinks } from "#tools/pnpm/operations/readLinks.ts";
 import type { Directory } from "#types";
+
+type LinkedCheckouts = Awaited<
+  ReturnType<NonNullable<HostFunctions["listLinkedCheckouts"]>>
+>;
 
 /**
  * The checkouts `root` links, by registered short name, for the issue checks
@@ -16,7 +20,7 @@ import type { Directory } from "#types";
  */
 export async function readLinkedCheckouts(
   root: Directory,
-): Promise<Record<string, LinkedCheckout>> {
+): Promise<LinkedCheckouts> {
   const linked = entries(await readLinks(root));
 
   const presence = await awaitAll(

@@ -1,0 +1,4 @@
+{
+  "specifier": "agents/rules",
+  "purpose": "The export listing the rules engrenage generates for a project's agents, as any contributing package's."
+}

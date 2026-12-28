@@ -9,11 +9,11 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
-function createProject(instructions: string, fragment = "", extensions = "[]") {
+function createProject(instructions: string, fragment = "") {
   return hostMetalbrain(
     createTemporaryProject({
       "package.json": '{"type":"module"}',
-      "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] }, extensions: ${extensions} };`,
+      "engrenage.config.ts": `export default { agents: { preferred: ["claude"], instructionFiles: ["AGENTS.md"] } };`,
       "fragment.md": fragment,
       "AGENTS.md": instructions,
     }),
@@ -57,22 +57,6 @@ describe("reference directive", () => {
     expect(reporter.warnings).toContain(
       `Cannot resolve reference "./missing.md" in ${project.resolve("AGENTS.md")}: its block is left untouched`,
     );
-  });
-
-  test("renders a filler directive inside the referenced fragment", async () => {
-    const project = createProject(
-      "<!-- @reference ./fragment.md -->\n<!-- @end -->\n",
-      "# Shared\n\n<!-- @greeting reader -->\n<!-- @end -->\n\nAfter.\n",
-      '[{ name: "fixture", contributes: { "agents.fillers": [{ name: "greeting", load: async () => (config, name) => `Hello ${name}.` }] } }]',
-    );
-
-    const content = await fillBlocks(
-      await loadConfig(project.root),
-      "AGENTS.md",
-    );
-
-    expect(content).toContain("# Shared\n\nHello reader.\n\nAfter.\n");
-    expect(content).not.toContain("@greeting");
   });
 
   test("fails on an unknown directive, naming it", async () => {

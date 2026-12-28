@@ -1,10 +1,17 @@
-import { freeze } from "@auaust/toolkit/object";
+import { filter, join, map } from "@auaust/toolkit/array";
+import { entries, freeze } from "@auaust/toolkit/object";
+import type { InstructionDefinition } from "@auaust/metalbrain/instructions";
 
 import {
   changesetsChangelogGithub,
   changesetsCli,
   engrenage,
+  instructionVersion,
 } from "#constants";
+import {
+  changeVerbs,
+  migrationCaps,
+} from "#tools/changesets/changelog/constants";
 import type { Directory, File, Glob } from "#types";
 
 /**
@@ -67,9 +74,67 @@ export const bumpLevels = freeze({
   patch: freeze([`Below \`${stableVersion}\`, every other change`]),
 });
 
+const stages = {
+  initial: `Below \`${stableVersion}\``,
+  stable: `From \`${stableVersion}\``,
+} satisfies Record<keyof typeof breakingBumps, string>;
+
+const verbRows = map(entries(changeVerbs), ([verb, meaning]) => {
+  return `| \`${verb}\` | ${meaning} |`;
+});
+
+const bumpRows = map(entries(bumpLevels), ([level, uses]) => {
+  const breaking = map(
+    filter(entries(breakingBumps), ([, bump]) => bump === level),
+    ([stage]) => `${stages[stage]}, each breaking change`,
+  );
+
+  return `| \`${level}\` | ${join([...breaking, ...uses], ". ")} |`;
+});
+
 /**
- * Filler of each `@changesets` marker: the changelog verbs and bump levels.
+ * The changelog verbs and bump levels as Markdown tables, then how `<Verb>!`
+ * lines tie to the breaking bump and the caps of a `Migrate:` note.
  */
-export const changesetsFiller = "changesets";
+export const changesetConventions = `| Verb | Change |
+| --- | --- |
+${join(verbRows, "\n")}
+
+| Bump | Applies to |
+| --- | --- |
+${join(bumpRows, "\n")}
+
+A changeset bumping a package to the bump its breaking changes take holds a \`<Verb>!\` line, and one holding a \`<Verb>!\` line bumps a package to at least that bump.
+
+A \`Migrate:\` note holds at most ${migrationCaps.words} words, code spans and paths included, and ${migrationCaps.steps} numbered steps.`;
+
+/**
+ * The instruction entries on changesets, contributed while a project uses them.
+ */
+export const changesetInstructions = freeze({
+  version: instructionVersion,
+  entries: [
+    {
+      kind: "rule",
+      name: "changesets",
+      category: "tools-dependencies",
+      title: "Changesets",
+      description: "Write release changesets.",
+      paths: [`${changesetDirectory}/**`],
+      body: {
+        text: "rules/changesets",
+        slots: {
+          conventions: {
+            kind: "value",
+            value: changesetConventions,
+          },
+        },
+      },
+    },
+  ],
+} as const satisfies {
+  readonly version: string;
+  readonly entries: readonly InstructionDefinition[];
+});
 
 export { changesetsCli } from "#constants";

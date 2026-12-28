@@ -20,7 +20,7 @@ async function createRepository() {
         type: "module",
         devDependencies: { "@auaust/metalbrain": "*", "prettier": "*" },
       }),
-      "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, agents: { gate: { commands: ["test ! -f fail"] } } };\n',
+      "engrenage.config.ts": 'export default { environments: { src: { execution: { syntax: "2026-10" } } }, extensions: [{ name: "fixture", contributes: { "gate.steps": [{ name: "refusal", stage: "checks", audience: "agents", load: async () => async () => ({ ok: true, output: "" }), stop: { load: async () => async (_, { files }) => ({ ok: !files.includes("fail"), output: "fail is refused" }) } }] } }] };\n',
       ".config/metalbrain.mjs": renderHostedConfig(),
       ".gitignore": "node_modules\n",
     },
@@ -105,10 +105,10 @@ describe(
 
       const { block } = runStop(payload);
 
-      expect(block).toContain("test ! -f fail");
+      expect(block).toContain("fail is refused");
 
       expect(block).toContain(
-        "If you must stop now, list these failures in your report and stop again without changing any file:",
+        "If you must stop now, list these failures in your report and stop again without changing your files:",
       );
 
       expect(await hasMarker(project.root)).toBe(true);

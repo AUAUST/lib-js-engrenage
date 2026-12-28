@@ -1,19 +1,9 @@
-import type {
-  AgentFiller,
-  AgentRuleGenerator,
-} from "@auaust/metalbrain/instructions";
-
 import {
-  agentFillerEntry,
-  agentRuleEntry,
   engrenageInstructions,
   stopCheckEntry,
+  unreadInstructionSlot,
 } from "#tools/metalbrain/constants";
-import type {
-  BuiltinExtension,
-  FileLocation,
-  LoadedConfig,
-} from "#project/config";
+import type { BuiltinExtension, FileLocation } from "#project/config";
 import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
@@ -27,15 +17,7 @@ export default {
   name: "@auaust/metalbrain",
   owns: {
     slots: {
-      "agents.instructions": {
-        nameScope: "kind",
-      },
-      "agents.fillers": {
-        entry: agentFillerEntry,
-      },
-      "agents.rules": {
-        entry: agentRuleEntry,
-      },
+      "agents.instructions": unreadInstructionSlot,
       "agents.stopChecks": {
         entry: stopCheckEntry,
       },
@@ -98,8 +80,6 @@ declare global {
   namespace Engrenage {
     interface Slots {
       "agents.instructions": InstructionSlotEntry;
-      "agents.fillers": AgentFiller<LoadedConfig>;
-      "agents.rules": AgentRuleGenerator<LoadedConfig>;
       "agents.stopChecks": StopCheck;
     }
   }

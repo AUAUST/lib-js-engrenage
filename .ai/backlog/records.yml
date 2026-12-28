@@ -1,8 +1,0 @@
-purpose: "Metalbrain agent records: the record kinds, their IDs and their commands."
-entries:
-  - id: BL-cfc8c2
-    title: Commit hints restate the @debt marker form metalbrain owns
-    sites:
-      - src/workflows/gate/operations/listRelatedRecords.ts
-    want: commit hints read the marker form from metalbrain, as lint does
-    created: 2026-11-30T14:32:18Z

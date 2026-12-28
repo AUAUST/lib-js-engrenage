@@ -1,4 +1,4 @@
-import type { InstructionFormatter } from "@auaust/metalbrain/instructions";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 
 import { formatContent, loadFormatter } from "#project/format";
 import type { LoadedConfig } from "#project/config";
@@ -10,7 +10,7 @@ import type { File } from "#types";
  */
 export async function loadInstructionFormatter(
   config: LoadedConfig,
-): Promise<InstructionFormatter> {
+): Promise<NonNullable<HostFunctions["format"]>> {
   const formatter = await loadFormatter(config);
 
   async function format(content: string, path: File): Promise<string> {

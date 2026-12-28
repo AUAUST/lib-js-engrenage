@@ -4,11 +4,14 @@ const source = new URL("../../src/tools/metalbrain/", import.meta.url);
 
 const definer = new URL("definer/index.ts", source).href;
 
-const agentsEntry = fileURLToPath(new URL("agents/entry.ts", source));
+const contributions = {
+  "agents": fileURLToPath(new URL("agents/entry.ts", source)),
+  "agents/rules": fileURLToPath(new URL("agents/rules/entry.ts", source)),
+};
 
 /**
  * A `.config/metalbrain.mjs` stating `options`, as source, through engrenage's
- * definer, engrenage's own instructions read from its source, not its build.
+ * definer, what engrenage contributes read from its source, not its build.
  */
 export function renderHostedConfig(options = "{}"): string {
   return `import { defineMetalbrainConfig } from ${JSON.stringify(definer)};
@@ -21,7 +24,7 @@ export default {
     ...config.host,
     locateExport: (name, path) => {
       return name === "@auaust/engrenage"
-        ? ${JSON.stringify(agentsEntry)}
+        ? (${JSON.stringify(contributions)})[path]
         : config.host.locateExport(name, path);
     },
   },

@@ -1,8 +1,8 @@
 import {
   changelogGlob,
   changesetDirectory,
+  changesetInstructions,
   changesetsCli,
-  changesetsFiller,
 } from "#tools/changesets/constants";
 import type { Extension, FileLocation } from "#project/config";
 
@@ -16,9 +16,9 @@ async function loadChangesetsCheck() {
 
 /**
  * Active when `@changesets/cli` is installed; owns the changelogs and the
- * `.changeset` directory, syncs `.changeset/config.json`, fills the `@changesets`
- * block with the changelog verbs and bump levels, and checks changesets against
- * the changeset format in the gate.
+ * `.changeset` directory, syncs `.changeset/config.json`, contributes the
+ * rule on writing changesets, and checks changesets against the changeset
+ * format in the gate.
  */
 export default {
   name: "tools/changesets",
@@ -56,18 +56,7 @@ export default {
         },
       },
     ],
-    "agents.fillers": [
-      {
-        name: changesetsFiller,
-        async load() {
-          const {
-            renderChangesetConventions,
-          } = await import("#tools/changesets/utils/renderChangesetConventions.ts");
-
-          return renderChangesetConventions;
-        },
-      },
-    ],
+    "agents.instructions": changesetInstructions,
     "gate.steps": [
       {
         name: "changesets",

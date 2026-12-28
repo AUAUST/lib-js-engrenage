@@ -1,8 +1,3 @@
----
-title: TypeScript
-description: Write and validate TypeScript code.
----
-
 # TypeScript
 
 - Infer types from schemas, factories and API definitions, never duplicating them, except an `apis/` interface: write it first and type its factory against it. Preserve strict compiler settings and real optional contracts.

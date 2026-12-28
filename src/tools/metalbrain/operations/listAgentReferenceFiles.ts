@@ -1,11 +1,10 @@
-import { some } from "@auaust/toolkit/array";
-import { awaitAll } from "@auaust/toolkit/async";
+import { deduplicate, some } from "@auaust/toolkit/array";
 
 import { metalbrain, packageJsonFile } from "#constants";
 import { listBlockMarkers } from "#foundation/blocks";
 import { markdownComment } from "#foundation/markdown/constants";
 import { toBlockSyntax } from "#project/sync";
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
@@ -44,8 +43,9 @@ async function refuseMarkers(config: LoadedConfig): Promise<void> {
 }
 
 /**
- * The files the `reference` directive fills: none unless `preferred`
- * names an agent.
+ * The files the `reference` directive fills: those metalbrain finds holding its
+ * blocks, and the project's instruction files, where a misspelled marker fails;
+ * none unless `preferred` names an agent.
  *
  * @throws {Error} One needs metalbrain's package, which the project does not
  * declare or has not installed.
@@ -61,21 +61,20 @@ export async function listAgentReferenceFiles(
     return [];
   }
 
-  const [{ listReferenceFiles }, { hasPreferredAgents }] = await awaitAll([
-    loadMetalbrain(root, "instructions"),
-    loadMetalbrain(root, "runtimes"),
-  ]);
+  const {
+    listReferenceFiles,
+  } = await loadMetalbrain(root, ["listReferenceFiles"]);
 
-  const { filesystem, loadAgents } = await loadProjectSource(config);
+  const holding = await listReferenceFiles(await loadHostedProject(config));
 
-  const agents = await loadAgents();
+  const { preferred = [], instructionFiles } = await config.resolve("agents");
 
-  if (!hasPreferredAgents(agents)) {
-    return [];
+  if (preferred.length === 0) {
+    return holding;
   }
 
-  return listReferenceFiles({
-    filesystem,
-    instructionFiles: agents.instructionFiles,
-  });
+  return deduplicate([
+    ...holding,
+    ...(await config.context.filesystem.glob(instructionFiles)),
+  ]);
 }

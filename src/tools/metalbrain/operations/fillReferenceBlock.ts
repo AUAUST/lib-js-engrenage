@@ -1,23 +1,6 @@
-import { awaitAll } from "@auaust/toolkit/async";
-import { cache } from "@auaust/toolkit/function";
-
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
-import type { DirectiveFill, LoadedConfig } from "#project/config";
-
-async function buildFiller(config: LoadedConfig) {
-  const { root } = config.context;
-
-  const [{ loadInstructionInputs }, { createReferenceFiller }] = await awaitAll(
-    [loadMetalbrain(root, "commands"), loadMetalbrain(root, "runtimes")],
-  );
-
-  return createReferenceFiller(
-    await loadInstructionInputs(await loadProjectSource(config)),
-  );
-}
-
-const loadFiller = cache(buildFiller);
+import type { DirectiveFill } from "#project/config";
 
 /**
  * Fills a `<!-- @reference <reference> -->` block with the rendered body of the
@@ -31,15 +14,18 @@ export const fillReferenceBlock: DirectiveFill = async ({
   file,
   config,
 }) => {
-  const fill = await loadFiller(config);
+  const { root, reporter } = config.context;
 
-  const filled = await fill(args, file);
+  const { fillReference } = await loadMetalbrain(root, ["fillReference"]);
+
+  const filled = await fillReference(await loadHostedProject(config), {
+    args,
+    file,
+  });
 
   if ("body" in filled) {
     return filled.body;
   }
 
-  config.context.reporter.warn(
-    `${filled.unresolved}: its block is left untouched`,
-  );
+  reporter.warn(`${filled.unresolved}: its block is left untouched`);
 };

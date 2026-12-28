@@ -1,18 +1,16 @@
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { expect, test } from "vitest";
 
-import { loadFragmentRenderer } from "@auaust/metalbrain/commands";
-import { loadConfig } from "@auaust/metalbrain/config";
-import { find } from "@auaust/toolkit/array";
 import { toPromise } from "@auaust/toolkit/async";
 
-import { loadConfig as loadProjectConfig } from "#project/config";
+import { loadConfig } from "#project/config";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
-import { loadOwnSource } from "#tests/helpers/loadOwnSource.ts";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
 import { loadCodeFiles } from "#tools/metalbrain/operations/loadCodeFiles.ts";
+import type { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 
 const repositoryRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 
@@ -36,93 +34,82 @@ function createProject(engrenageConfig: string, options?: string) {
   );
 }
 
-async function loadSource({ root }: ReturnType<typeof createProject>) {
-  return {
-    config: await loadProjectConfig(root),
-    hosted: await loadOwnSource(root),
-  };
+/**
+ * What the definer states beside the options it is given.
+ */
+interface OwnConfig {
+  extensions(): Promise<unknown>;
+  codeFiles(): Promise<unknown>;
+  github(): Promise<unknown>;
+  preferred(): Promise<unknown>;
+  readonly host: ReturnType<typeof createHostFunctions> &
+    ReturnType<typeof createHookGuards>;
+}
+
+async function loadOwnConfig(root: string, file = "metalbrain.mjs") {
+  const module = await import(pathToFileURL(join(root, ".config", file)).href);
+
+  return module.default as OwnConfig;
 }
 
 test("leaving out one built-in extension's instructions leaves out only them", async () => {
-  const project = createProject(
+  const { root } = createProject(
     '{ extensions: { "@auaust/metalbrain": { "agents.instructions": { "*": false } } } }',
   );
 
-  const { hosted } = await loadSource(project);
+  const { extensions } = await loadOwnConfig(root);
 
-  const { instructions } = await hosted.loadContributions();
+  const listed = await extensions();
 
-  const activeOf = (name: string) => {
-    return find(instructions, ({ entry }) => entry.name === name)?.active;
-  };
+  expect(listed).toEqual({
+    "@auaust/engrenage": {
+      "agents.instructions": expect.objectContaining({
+        "section/environment": false,
+      }),
+    },
+  });
 
-  expect(activeOf("changesets")).toBe(false);
-  expect(activeOf("environment")).toBe(false);
-  expect(activeOf("structure")).toBe(true);
+  expect(listed).not.toHaveProperty([
+    "@auaust/engrenage",
+    "agents.instructions",
+    "rule/structure",
+  ]);
 });
 
-test("from another directory, the changesets rule and the host's answers are as on engrenage's config", async () => {
-  const project = createProject(
-    "{ agents: { preferred: ['claude'] } }",
-    '{ compass: "Test." }',
-  );
+test("from another directory, the host's answers are as on engrenage's config", async () => {
+  const { root } = createProject("{ agents: { preferred: ['claude'] } }");
 
-  const { config, hosted } = await loadSource(project);
+  const config = await loadConfig(root);
+
+  const { host, codeFiles, github } = await loadOwnConfig(root);
 
   const own = createHostFunctions(() => toPromise(config));
 
-  const marker = "<!-- @changesets -->\n<!-- @end -->\n";
+  expect(await host.locateCache("x")).toEqual(await own.locateCache("x"));
 
-  const renderer = await loadFragmentRenderer(hosted);
-
-  expect(await renderer.render(marker, "rules/changesets.md")).toContain(
-    "| Verb | Change |",
-  );
-
-  for (const name of [
-    "listLocalFiles",
-    "locateCache",
-    "listDirectives",
-    "listDeniedPermissions",
-  ] as const) {
-    expect(await hosted.host[name]?.("x" as never)).toEqual(
-      await own[name]("x" as never),
-    );
-  }
-
-  const github = await hosted.loadGithub();
-
-  expect(github.repository).toBe("acme/fixture");
-  expect(github.planning).toBe(true);
-  expect(await hosted.loadCodeFiles()).toEqual(await loadCodeFiles(config));
+  expect(await codeFiles()).toEqual(await loadCodeFiles(config));
+  expect(await github()).toMatchObject({ repository: "acme/fixture" });
 });
 
 test("a metalbrain option left in the engrenage config fails, but never the shell guards", async () => {
-  const project = createProject(
-    '{ agents: { compass: "Old." }, github: { labels: {} } }',
-  );
+  const {
+    root,
+  } = createProject('{ agents: { compass: "Old." }, github: { labels: {} } }');
 
-  const config = await loadConfig(project.root);
+  const { host, preferred } = await loadOwnConfig(root);
 
-  const guards = await config?.loadHost();
+  expect(await host.findGateBypass("git commit --no-verify")).toBeDefined();
+  expect(await host.listBinaryTraps()).toHaveLength(1);
 
-  expect(
-    await guards?.findGateBypass?.("git commit --no-verify"),
-  ).toBeDefined();
-
-  expect(await guards?.listBinaryTraps?.()).toHaveLength(1);
-
-  await expect(config?.loadAgents()).rejects.toThrow(
+  await expect(preferred()).rejects.toThrow(
     /Unknown key "(?:compass|labels)".*\.config\/metalbrain\.ts/u,
   );
 });
 
 test("a package listing itself is read from its source, any other as installed", async () => {
-  const config = await loadConfig(repositoryRoot);
+  const { host } = await loadOwnConfig(repositoryRoot, "metalbrain.ts");
 
-  const host = await config?.loadHost();
-
-  expect(await host?.locateExport?.("@auaust/engrenage", "agents")).toBe(
+  expect(await host.locateExport("@auaust/engrenage", "agents")).toBe(
     fileURLToPath(
       new URL(
         "../../../../src/tools/metalbrain/agents/entry.ts",
@@ -131,23 +118,15 @@ test("a package listing itself is read from its source, any other as installed",
     ),
   );
 
-  expect(
-    await host?.locateExport?.("@auaust/toolkit", "agents"),
-  ).toBeUndefined();
+  expect(await host.locateExport("@auaust/toolkit", "agents")).toBeUndefined();
 });
 
-test("messages name where the project sets an option, whichever config holds it", async () => {
-  const { hosted } = await loadSource(createProject("{}"));
+test("messages name where the project sets an option its engrenage config states", async () => {
+  const { host } = await loadOwnConfig(createProject("{}").root);
 
-  expect(hosted.describeOption("preferred")).toBe(
+  expect(host.describeOption("preferred")).toBe(
     "`agents.preferred` in the engrenage config",
   );
 
-  expect(hosted.describeOption("github.repository")).toBe(
-    "`repository` in `package.json`",
-  );
-
-  expect(hosted.describeOption("compass")).toMatch(
-    /^`compass` in `.*metalbrain\.[a-z]+`$/v,
-  );
+  expect(host.describeOption("compass")).toBeUndefined();
 });

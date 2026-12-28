@@ -1,35 +1,73 @@
 import { expect, test } from "vitest";
 
 import {
-  claudeFile as packagedClaudeFile,
-  claudeSettingsFile as packagedClaudeSettingsFile,
-} from "@auaust/metalbrain/claude/constants";
-import {
-  instructionSlot,
-  agentsFile as packagedAgentsFile,
-} from "@auaust/metalbrain/instructions/constants";
-import metalbrain from "@auaust/metalbrain/package.json" with { type: "json" };
+  getContributionSlots,
+  installSetup,
+  listAgents,
+  listMissingSetup,
+} from "@auaust/metalbrain/hosting/v1";
+import { includes, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config";
+import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
+import { openOwnProject } from "#tests/helpers/openOwnProject.ts";
 import {
-  claudeFile,
   claudeSettingsFile,
+  settingsPart,
 } from "#tools/metalbrain/claude/constants";
-import { agentsFile } from "#tools/metalbrain/constants";
+import {
+  agentsFile,
+  recognisedAgents,
+  unreadInstructionSlot,
+} from "#tools/metalbrain/constants";
 
 test("engrenage offers the instruction slot metalbrain declares, as owned by it", async () => {
   const { registry } = (await loadConfig(import.meta.dirname)).context;
 
-  expect(registry.get("slots", "agents.instructions")).toEqual({
-    ...instructionSlot,
-    package: { name: metalbrain.name, version: metalbrain.version },
+  const slots = await getContributionSlots();
+
+  const slot = slots["agents.instructions"];
+
+  expect(registry.get("slots", "agents.instructions")).toEqual(slot);
+
+  expect(slot).toMatchObject({
+    package: { name: "@auaust/metalbrain" },
   });
 });
 
-test("engrenage and metalbrain name the same agent files", () => {
-  expect([agentsFile, claudeFile, claudeSettingsFile]).toEqual([
-    packagedAgentsFile,
-    packagedClaudeFile,
-    packagedClaudeSettingsFile,
-  ]);
+test("engrenage states its instructions in the version metalbrain reads", async () => {
+  const slots = await getContributionSlots();
+
+  expect(slots["agents.instructions"]).toMatchObject({
+    version: unreadInstructionSlot.version,
+    nameScope: unreadInstructionSlot.nameScope,
+  });
+});
+
+test("metalbrain has a runtime for each agent engrenage recognises itself", () => {
+  expect(listAgents()).toEqual(expect.arrayContaining([...recognisedAgents]));
+});
+
+test("engrenage and metalbrain name the same agent files and settings part", async () => {
+  const { root } = hostMetalbrain(createHostedProject({}));
+
+  const { project, filesystem } = await openOwnProject(root, ["claude"]);
+
+  await installSetup(project, { part: "agents-file" });
+
+  expect(await filesystem.exists(agentsFile)).toBe(true);
+
+  const missing = await listMissingSetup(project);
+
+  expect(
+    includes(
+      map(missing, ({ part }) => part),
+      settingsPart,
+    ),
+  ).toBe(true);
+
+  await installSetup(project, { part: settingsPart });
+
+  expect(await filesystem.exists(claudeSettingsFile)).toBe(true);
 });

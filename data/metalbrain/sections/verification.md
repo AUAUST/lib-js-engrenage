@@ -1,8 +1,3 @@
----
-title: Verification
-description: Verify and report changes.
----
-
 ## Verification
 
 - **During implementation.** Targeted checks: `pnpm engrenage vitest` on the test files, `pnpm engrenage typecheck`, and `pnpm engrenage eslint:fix` on the files you changed by hand.

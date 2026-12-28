@@ -7,15 +7,16 @@ import { expect, test } from "vitest";
 import { flat, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
-import { engrenageInstructions } from "#tools/metalbrain/constants";
+import { agentContributions } from "#tools/metalbrain/agents/constants";
 
 const directory = fileURLToPath(
   new URL("../../../../data/metalbrain", import.meta.url),
 );
 
-const contributed = map(engrenageInstructions, ({ kind, name }) => {
-  return `${kind}s/${name}.md`;
-});
+const contributed = map(
+  agentContributions.instructions.entries,
+  ({ body }) => `${body.text}.md`,
+);
 
 test("engrenage's own texts write its commands in their runnable pnpm form", async () => {
   const naming = await awaitAll(

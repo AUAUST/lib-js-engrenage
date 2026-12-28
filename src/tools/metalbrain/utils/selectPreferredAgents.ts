@@ -1,21 +1,14 @@
-import {
-  difference,
-  filter,
-  includes,
-  isNonEmptyArray,
-  join,
-} from "@auaust/toolkit/array";
-import type { Agent } from "@auaust/metalbrain/workspace";
+import { difference, isNonEmptyArray, join } from "@auaust/toolkit/array";
 
 /**
- * The agents `preferred` lists, each one of `names`, those an agent may have.
+ * The agents `preferred` lists, once each is one of `names`, those it may hold.
  *
  * @throws {Error} One is none of them.
  */
 export function selectPreferredAgents(
   preferred: readonly string[],
   names: readonly string[],
-): readonly Agent[] {
+): readonly string[] {
   const unknown = difference(preferred, names);
 
   if (isNonEmptyArray(unknown)) {
@@ -24,5 +17,5 @@ export function selectPreferredAgents(
     );
   }
 
-  return filter(preferred, (name): name is Agent => includes(names, name));
+  return preferred;
 }

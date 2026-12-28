@@ -31,5 +31,10 @@ export const claudeFile = "CLAUDE.md" satisfies File;
  */
 export const claudeSettingsFile = ".claude/settings.json" satisfies File;
 
+/**
+ * The part of metalbrain's setup creating those settings.
+ */
+export const settingsPart = "claude-settings";
+
 // @debt re-exported only so the extension may import it under roles/extension/extension-imports
 export { metalbrain } from "#constants";

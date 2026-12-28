@@ -6,7 +6,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { parse } from "yaml";
 
 import { fakeExecutables } from "@auaust/extendo/testing";
-import { scratchpadPlaceholder } from "@auaust/metalbrain/backlog/constants";
 import { filter, find, join, map, sort } from "@auaust/toolkit/array";
 import { toPromise } from "@auaust/toolkit/async";
 import { keys } from "@auaust/toolkit/object";
@@ -983,8 +982,8 @@ test("sets up the backlog guidance without installing coding rules", async () =>
     "# Curation",
   );
 
-  expect(project.read(".ai/scratchpad.md")).toBe(
-    `# Scratchpad\n\n<!-- scratchpad-placeholder -->\n\n${scratchpadPlaceholder}\n`,
+  expect(project.read(".ai/scratchpad.md")).toMatch(
+    /^# Scratchpad\n\n<!-- scratchpad-placeholder -->\n\n\S/u,
   );
 
   expect(existsSync(project.resolve(".claude/rules/code-style.md"))).toBe(

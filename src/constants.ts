@@ -69,6 +69,12 @@ export const lefthook = "lefthook";
 export const metalbrain = `${organization}/metalbrain` as const;
 
 /**
+ * Version of metalbrain's instruction contract engrenage's own instructions
+ * are written in.
+ */
+export const instructionVersion = "2.0";
+
+/**
  * npm package listing Node.js releases and their support dates.
  */
 export const nodeReleases = "node-releases";

@@ -1,4 +1,4 @@
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
@@ -20,9 +20,10 @@ export async function findDisclosure(
     return;
   }
 
-  const { createDisclosurePolicy } = await loadMetalbrain(root, "commands");
+  const metalbrain = await loadMetalbrain(root, ["findDisclosure"]);
 
-  const policy = createDisclosurePolicy(await loadProjectSource(config));
-
-  return policy.findRefusal(subject, { text });
+  return metalbrain.findDisclosure(await loadHostedProject(config), {
+    subject,
+    text,
+  });
 }

@@ -1,7 +1,6 @@
 import type { JSONPath } from "jsonc-parser";
 
 import { freeze, getOwn } from "@auaust/toolkit/object";
-import type { Agent } from "@auaust/metalbrain/workspace";
 
 import { engrenage, packageJsonFile } from "#constants";
 import { readJsonValue, type JsonValue } from "#foundation/json";
@@ -146,7 +145,7 @@ export async function createStepContext({
 
   const agentNames = await loadAgentNames(config);
 
-  let agents: readonly Agent[] | undefined = resolvedAgents.preferred;
+  let agents: readonly string[] | undefined = resolvedAgents.preferred;
 
   const overrides = new Map<ConfigKey, () => unknown>();
 

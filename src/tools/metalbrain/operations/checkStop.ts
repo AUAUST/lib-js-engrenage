@@ -1,4 +1,4 @@
-import type { HookGuards } from "@auaust/metalbrain/claude";
+import type { HostFunctions } from "@auaust/metalbrain/config";
 
 import { loadLazy } from "#foundation/modules";
 import { loadValidatedConfig } from "#project/config";
@@ -7,7 +7,7 @@ import { loadValidatedConfig } from "#project/config";
  * Why an agent run may not stop yet: the first reason an `agents.stopChecks`
  * entry of the project holding `directory` gives.
  */
-export const checkStop: NonNullable<HookGuards["checkStop"]> = async (
+export const checkStop: NonNullable<HostFunctions["checkStop"]> = async (
   directory,
   run,
 ) => {

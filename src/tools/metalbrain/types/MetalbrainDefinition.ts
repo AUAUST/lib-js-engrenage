@@ -17,9 +17,11 @@ export type MetalbrainDefinition = Omit<
   MetalbrainInput,
   | "attribution"
   | "extensions"
+  | "foreignDirectives"
   | "github"
   | "host"
   | "instructionFiles"
+  | "localFiles"
   | "preferred"
 > & {
   /**

@@ -1,5 +1,4 @@
-import { filter, findLast } from "@auaust/toolkit/array";
-import { awaitAll } from "@auaust/toolkit/async";
+import { filter, findLast, flatMap } from "@auaust/toolkit/array";
 
 import { listLocalFiles, listTreeChanges } from "#tools/git";
 import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
@@ -17,22 +16,14 @@ async function listAgentFiles(root: Directory): Promise<Globs> {
     return [];
   }
 
-  const [
-    { recordFiles },
-    { handoffsDirectory, reportsDirectory },
-    { issueDraftsDirectory },
-  ] = await awaitAll([
-    loadMetalbrain(root, "kinds/constants"),
-    loadMetalbrain(root, "instructions/constants"),
-    loadMetalbrain(root, "planning"),
-  ]);
+  const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
 
-  return [
-    ...recordFiles,
-    handoffsDirectory,
-    issueDraftsDirectory,
-    reportsDirectory,
-  ];
+  return flatMap(
+    filter(listFiles(), ({ name, local }) => {
+      return local || name === "records";
+    }),
+    ({ globs }) => globs,
+  );
 }
 
 /**

@@ -1,23 +1,18 @@
-import type { AgentFilePart } from "@auaust/metalbrain/commands";
-
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 /**
- * Has metalbrain write the `parts` of the agent files of `config`'s project over
- * the files it staged, `settings` creating `.claude/settings.json`.
+ * Has metalbrain write the `parts` of the agent files of `config`'s project
+ * over the files it staged.
  */
 export async function writeSyncedFiles(
   config: LoadedConfig,
-  options: {
-    readonly parts: readonly AgentFilePart[];
-    readonly settings?: boolean;
-  },
+  parts: readonly string[],
 ): Promise<void> {
   const {
-    writeAgentFiles,
-  } = await loadMetalbrain(config.context.root, "commands");
+    syncProject,
+  } = await loadMetalbrain(config.context.root, ["syncProject"]);
 
-  await writeAgentFiles(await loadProjectSource(config), options);
+  await syncProject(await loadHostedProject(config), { parts });
 }

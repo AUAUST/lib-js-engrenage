@@ -53,6 +53,3 @@ export const gateStepEntry: StandardSchemaV1<unknown, GateStepEntry> = object({
     }),
   ),
 });
-
-// @debt a commit subject makes a text query of two or three leaves, whose similarities run higher than a whole entry's, so commit hints keep their own threshold instead of a similarity normalized by query length
-export const commitSimilarityThreshold = 0.4;

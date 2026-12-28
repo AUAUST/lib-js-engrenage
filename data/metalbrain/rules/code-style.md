@@ -1,8 +1,3 @@
----
-title: Code style
-description: Follow TypeScript code conventions.
----
-
 # Code style
 
 ## Enforced by tooling

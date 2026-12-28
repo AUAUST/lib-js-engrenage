@@ -1,55 +1,29 @@
-import { flatMap, map } from "@auaust/toolkit/array";
-import { awaitAll } from "@auaust/toolkit/async";
-
-import { readManifestRepository } from "#tools/github";
+import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ConfigResolver, FileLocation } from "#project/config";
 
 /**
- * Where the rules metalbrain writes from generators sit: those `agents.rules`
- * holds and, where `package.json` names a GitHub repository, metalbrain's planning
- * sheet; nowhere without either or a preferred agent.
+ * Where the rules metalbrain writes from generators sit, engrenage's project map
+ * included; nowhere without one or a preferred agent.
  *
- * @throws {Error} The declared package is not installed.
+ * @throws {Error} The declared package is not installed, or its config is missing.
  */
 export async function locateGeneratedRules(
   config: ConfigResolver,
 ): Promise<FileLocation | undefined> {
-  const { registry, root } = config.context;
-
   const { preferred = [] } = await config.resolve("agents");
 
   if (preferred.length === 0) {
     return;
   }
 
-  const [
-    rules,
-    repository,
-    { planningSheetRule },
-    { rulesDirectory },
-  ] = await awaitAll([
-    registry.contributions("agents.rules", config),
-    readManifestRepository(root),
-    loadMetalbrain(root, "planning/constants"),
-    loadMetalbrain(root, "instructions/constants"),
-  ]);
+  const { root } = config.context;
 
-  const names = [
-    ...map(rules, ({ entry }) => entry.name),
-    ...(repository === undefined ? [] : [planningSheetRule]),
-  ];
+  const {
+    listGeneratedRules,
+  } = await loadMetalbrain(root, ["listGeneratedRules"]);
 
-  if (names.length === 0) {
-    return;
-  }
+  const globs = await listGeneratedRules(await loadHostedProject(config));
 
-  return {
-    globs: flatMap(names, (name) => {
-      return [
-        `${rulesDirectory}/${name}.md`,
-        `${rulesDirectory}/${name}/**/*.md`,
-      ];
-    }),
-  };
+  return globs.length === 0 ? undefined : { globs };
 }

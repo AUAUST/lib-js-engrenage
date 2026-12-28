@@ -2,13 +2,8 @@ import { existsSync } from "node:fs";
 
 import { describe, expect, test } from "vitest";
 
-import { loadInstructionInputs } from "@auaust/metalbrain/commands";
-import {
-  addAgentRules,
-  defineInstruction,
-} from "@auaust/metalbrain/instructions";
+import { defineInstruction } from "@auaust/metalbrain/instructions";
 import metalbrain from "@auaust/metalbrain/package.json" with { type: "json" };
-import { addAgentSkills } from "@auaust/metalbrain/runtimes";
 import { filter, map } from "@auaust/toolkit/array";
 
 import { loadConfig, type Extension } from "#project/config";
@@ -18,7 +13,6 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
-import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 const name = "@fixtures/subject";
 
@@ -109,19 +103,17 @@ describe("listed packages", () => {
     async () => {
       const project = createProject();
 
-      const loaded = await loadConfig(project.root, {
-        reporter: createTestReporter(),
-      });
+      for (const added of [
+        ["rules", "add", "subject"],
+        ["skills", "add", "guide"],
+      ]) {
+        const {
+          status,
+          output,
+        } = runExecutable(project.root, ["metalbrain", "agents", ...added]);
 
-      const inputs = await loadInstructionInputs(
-        await loadProjectSource(loaded),
-      );
-
-      await addAgentRules(inputs, ["subject"]);
-
-      await addAgentSkills(inputs, ["guide"]);
-
-      await settleChanges(loaded, { check: false, failures: [] });
+        expect(status, output).toBe(0);
+      }
 
       await sync(project.root);
 
@@ -282,20 +274,6 @@ describe("listed packages", () => {
         extensions: '{ "tools/eslnt": false }',
       },
       /extensions\[0\]\["tools\/eslnt"\] in .* names neither a registered extension nor an installed package; registered extensions: .*tools\/eslint/,
-    ],
-    [
-      "a choice naming the compass directive",
-      {
-        extensions: '{ "@auaust/metalbrain": { "agents.fillers": { compass: false } } }',
-      },
-      /extensions\[0\]\["@auaust\/metalbrain"\] names the slot "agents\.fillers" for "compass"/,
-    ],
-    [
-      "a choice naming the planning sheet directive",
-      {
-        extensions: '{ "*": { "agents.fillers": { "planning-sheet": false } } }',
-      },
-      /names "planning-sheet": no entry has that name/,
     ],
     [
       "a package listed beside an extension of its name",

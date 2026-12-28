@@ -10,7 +10,7 @@ import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 import { runGit } from "#tests/helpers/runGit.ts";
 
-test("writes the directory description an extension contributes as given", async () => {
+test("writes the directory description a listed package generates as given", async () => {
   const text = "# Design\n\nUse the tokens.";
 
   const description = {
@@ -24,8 +24,21 @@ test("writes the directory description an extension contributes as given", async
       "package.json": '{"type":"module"}',
       "engrenage.config.ts": `export default {
       agents: { preferred: ["claude"] },
-      extensions: [{ name: "fixture", contributes: { "agents.rules": [{ name: "design", load: async () => async () => [${JSON.stringify(description)}] }] } }],
+      extensions: ["@fixtures/design"],
     };`,
+      "node_modules/@fixtures/design/package.json": JSON.stringify({
+        name: "@fixtures/design",
+        version: "1.0.0",
+        type: "module",
+        exports: {
+          "./agents": "./agents.js",
+          "./agents/rules": "./rules.js",
+          "./metalbrain/rules/*.md": "./*.md",
+        },
+      }),
+      "node_modules/@fixtures/design/agents.js": 'export default { instructions: { version: "2.0", entries: [{ kind: "rule", name: "tokens", category: "design", title: "Tokens", description: "Use tokens.", body: { text: "rules/tokens" } }] } };',
+      "node_modules/@fixtures/design/tokens.md": "# Tokens\n",
+      "node_modules/@fixtures/design/rules.js": `export default { version: "1.0", entries: [{ name: "design", load: async () => [${JSON.stringify(description)}] }] };`,
     }),
   );
 

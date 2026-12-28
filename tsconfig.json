@@ -54,6 +54,9 @@
       "@auaust/engrenage/agents/constants": [
         "./src/tools/metalbrain/agents/constants.ts"
       ],
+      "@auaust/engrenage/agents/rules": [
+        "./src/tools/metalbrain/agents/rules/entry.ts"
+      ],
       "@auaust/engrenage/metalbrain/claude": [
         "./src/tools/metalbrain/claude/entry.ts"
       ],

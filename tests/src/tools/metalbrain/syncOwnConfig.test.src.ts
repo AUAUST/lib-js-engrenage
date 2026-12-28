@@ -17,15 +17,21 @@ test("engrenage sync writes what metalbrain's own config states where the projec
       ".config/metalbrain.mjs": `export default {
   preferred: ["claude"],
   compass: "Test.",
-  host: {
-    listDeniedPermissions: () => ["Bash(denied *)"],
-    listRuleGenerators: () => [
-      {
-        name: "hosted",
-        generate: async () => [{ name: "hosted", text: "An example." }],
-      },
-    ],
-  },
+  extensions: ["@fixtures/hosted"],
+  claudePermissions: { deny: ["Bash(denied *)"] },
+};
+`,
+      "node_modules/@fixtures/hosted/package.json": JSON.stringify({
+        name: "@fixtures/hosted",
+        version: "1.0.0",
+        type: "module",
+        exports: { "./agents/rules": "./rules.js" },
+      }),
+      "node_modules/@fixtures/hosted/rules.js": `export default {
+  version: "1.0",
+  entries: [
+    { name: "hosted", load: async () => [{ name: "hosted", text: "An example." }] },
+  ],
 };
 `,
       "package.json": '{"type":"module"}',

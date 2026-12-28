@@ -45,8 +45,8 @@ test.each([
     "main: 2 words, 1 over its word cap of 1",
   ],
 ])(
-  "the %s target fails on what metalbrain's check finds",
-  async (name, file, content, message) => {
+  "the agent files' check fails on what metalbrain's check of %s finds",
+  async (check, file, content, message) => {
     const project = hostMetalbrain(
       createTemporaryProject({
         "package.json": '{"name":"project","type":"module"}',
@@ -83,8 +83,9 @@ test.each([
       reporter: createTestReporter(),
     });
 
-    const [failure] = await runSync(config, { names: [name] });
+    const [failure] = await runSync(config, { names: ["agent-files"] });
 
+    expect(String(failure?.error)).toContain(`${check}: `);
     expect(String(failure?.error)).toContain(message);
   },
 );

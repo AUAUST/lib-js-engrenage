@@ -1,15 +1,15 @@
 import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { freeze, isFunction } from "@auaust/toolkit";
+import { freeze, isFunction, isPlainObject } from "@auaust/toolkit";
 import type {
-  AgentFiller,
-  AgentRuleGenerator,
+  InstructionDefinition,
   InstructionEntry,
 } from "@auaust/metalbrain/instructions";
+import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
-import type { LoadedConfig } from "#project/config";
-import type { StopCheck } from "#tools/metalbrain/types";
+import { instructionVersion } from "#constants";
+import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";
 
 /**
@@ -29,7 +29,7 @@ export const agentsFile = "AGENTS.md" satisfies File;
 export const recognisedAgents = freeze([
   {
     name: "claude",
-    variables: { shell: "CLAUDECODE" },
+    shellVariable: "CLAUDECODE",
   },
 ] as const);
 
@@ -45,32 +45,21 @@ export const defaultInstructionFiles = freeze([
 ] as const) satisfies Globs;
 
 /**
- * Shape of each entry contributed to the `agents.fillers` slot.
+ * The `agents.instructions` slot of a project without metalbrain's package, which
+ * holds instructions of either form and reads none.
  */
-export const agentFillerEntry: StandardSchemaV1<
-  unknown,
-  AgentFiller<LoadedConfig>
-> = object({
-  name: string(),
-  load: custom<AgentFiller<LoadedConfig>["load"]>(
-    isFunction,
-    "Expected a load function",
-  ),
-});
-
-/**
- * Shape of each entry contributed to the `agents.rules` slot.
- */
-export const agentRuleEntry: StandardSchemaV1<
-  unknown,
-  AgentRuleGenerator<LoadedConfig>
-> = object({
-  name: string(),
-  load: custom<AgentRuleGenerator<LoadedConfig>["load"]>(
-    isFunction,
-    "Expected a load function",
-  ),
-});
+export const unreadInstructionSlot = freeze({
+  nameScope: "kind",
+  version: instructionVersion,
+  former: [
+    {
+      entry: custom<InstructionEntry>(isPlainObject, "Expected an entry"),
+      upgrade: (value: InstructionEntry) => {
+        return { value };
+      },
+    },
+  ],
+} as const) satisfies SlotDeclaration<InstructionSlotEntry>;
 
 /**
  * Shape of each entry contributed to the `agents.stopChecks` slot.
@@ -89,51 +78,69 @@ const codeReaders = freeze({
 /**
  * The instruction entries on engrenage's tools and AUAUST's code conventions.
  */
-export const engrenageInstructions = freeze([
-  {
-    kind: "section",
-    name: "environment",
-    category: "workflow",
-    default: true,
-  },
-  {
-    kind: "section",
-    name: "auaust-libraries",
-    category: "tools-dependencies",
-    default: true,
-  },
-  {
-    kind: "section",
-    name: "verification",
-    category: "workflow",
-    default: true,
-  },
-  {
-    kind: "rule",
-    name: "changesets",
-    category: "tools-dependencies",
-    paths: [".changeset/**"],
-  },
-  {
-    kind: "rule",
-    name: "typescript",
-    category: "coding-style",
-    default: true,
-    paths: ["**/*.ts", "**/*.tsx"],
-    readers: codeReaders,
-  },
-  {
-    kind: "rule",
-    name: "code-style",
-    category: "coding-style",
-    paths: ["**/*.ts"],
-    readers: codeReaders,
-  },
-  {
-    kind: "rule",
-    name: "prefer-toolkit",
-    category: "tools-dependencies",
-    paths: ["**/*.ts"],
-    readers: codeReaders,
-  },
-] as const satisfies readonly InstructionEntry[]);
+export const engrenageInstructions = freeze({
+  version: instructionVersion,
+  entries: [
+    {
+      kind: "section",
+      name: "environment",
+      title: "Environment",
+      description: "Run the project's tools.",
+      body: { text: "sections/environment" },
+      category: "workflow",
+      default: true,
+    },
+    {
+      kind: "section",
+      name: "auaust-libraries",
+      title: "AUAUST libraries",
+      description: "Reuse shared AUAUST tooling.",
+      body: { text: "sections/auaust-libraries" },
+      category: "tools-dependencies",
+      default: true,
+    },
+    {
+      kind: "section",
+      name: "verification",
+      title: "Verification",
+      description: "Verify and report changes.",
+      body: { text: "sections/verification" },
+      category: "workflow",
+      default: true,
+    },
+    {
+      kind: "rule",
+      name: "typescript",
+      title: "TypeScript",
+      description: "Write and validate TypeScript code.",
+      body: { text: "rules/typescript" },
+      category: "coding-style",
+      default: true,
+      paths: ["**/*.ts", "**/*.tsx"],
+      readers: codeReaders,
+    },
+    {
+      kind: "rule",
+      name: "code-style",
+      title: "Code style",
+      description: "Follow TypeScript code conventions.",
+      body: { text: "rules/code-style" },
+      category: "coding-style",
+      paths: ["**/*.ts"],
+      readers: codeReaders,
+    },
+    {
+      kind: "rule",
+      name: "prefer-toolkit",
+      title: "Toolkit",
+      description: "Reuse toolkit helpers.",
+      body: { text: "rules/prefer-toolkit" },
+      category: "tools-dependencies",
+      paths: ["**/*.ts"],
+      readers: codeReaders,
+    },
+  ],
+} as const satisfies {
+  readonly version: string;
+  readonly entries: readonly InstructionDefinition[];
+});

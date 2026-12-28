@@ -27,7 +27,9 @@ async function describePlanning(repository: string, options?: string) {
     reporter: createTestReporter(),
   });
 
-  expect(await runSync(config, { names: ["agents", "readings"] })).toEqual([]);
+  expect(await runSync(config, { names: ["agents", "agent-files"] })).toEqual(
+    [],
+  );
 
   const resources = await config.resolve("resources");
 

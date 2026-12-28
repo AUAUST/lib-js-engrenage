@@ -1,8 +1,3 @@
----
-title: Project structure
-description: Place code in the domains, layers and roles of the project structure.
----
-
 # Project structure
 
 ```

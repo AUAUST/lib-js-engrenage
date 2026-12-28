@@ -313,10 +313,6 @@ readme:
     - BL-21091f
     - BL-b7926a
     - BL-25c0b4
-records:
-  purpose: "Metalbrain agent records: the record kinds, their IDs and their commands."
-  entries:
-    - BL-cfc8c2
 ruff:
   purpose: Ruff, Python's linter and formatter, as engrenage's tools/ruff runs it.
   entries:

@@ -1,13 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import {
-  claudeRuntime,
-  claudeShellVariable,
-} from "@auaust/metalbrain/claude/constants";
-
 import { gateHooks } from "#tools/lefthook/constants";
 import { listGateVariables } from "#tools/lefthook/utils/listGateVariables.ts";
 import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
+
+const claude = { name: "claude", shellVariable: "CLAUDECODE" };
 
 const gate = { commands: [], hook: undefined };
 
@@ -15,7 +12,7 @@ describe("renderGateCommand", () => {
   test("gives agent and human commands complementary conditions", () => {
     expect(
       renderGateCommand(
-        listGateVariables({ preferred: ["claude"], gate }, [claudeRuntime]),
+        listGateVariables({ preferred: ["claude"], gate }, [claude]),
         gateHooks["pre-commit"],
       ),
     ).toEqual({
@@ -32,8 +29,8 @@ describe("renderGateCommand", () => {
 
   test("joins preferred agent variables in both conditions", () => {
     expect(
-      listGateVariables({ preferred: ["claude"], gate }, [claudeRuntime]),
-    ).toEqual([claudeShellVariable]);
+      listGateVariables({ preferred: ["claude"], gate }, [claude]),
+    ).toEqual(["CLAUDECODE"]);
 
     const commands = renderGateCommand(["A", "B"], gateHooks["pre-commit"]);
     const condition = [{ run: 'test -n "$A" || test -n "$B"' }];

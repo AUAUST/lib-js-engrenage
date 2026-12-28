@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
+import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { readHookOutput } from "#tests/helpers/readHookOutput.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
@@ -73,11 +74,13 @@ test("a hook on an invalid engrenage config lets the command through with a mess
 });
 
 test("the lint check of an edit prints nothing for an ignored file", () => {
-  const project = createHostedProject({
-    "package.json": manifest,
-    "engrenage.config.ts": "export default {};",
-    "node_modules/ignored.ts": "const leftover = 1;\n",
-  });
+  const project = hostMetalbrain(
+    createHostedProject({
+      "package.json": manifest,
+      "engrenage.config.ts": "export default {};",
+      "node_modules/ignored.ts": "const leftover = 1;\n",
+    }),
+  );
 
   const { status, stdout, stderr } = runExecutable(
     project.root,

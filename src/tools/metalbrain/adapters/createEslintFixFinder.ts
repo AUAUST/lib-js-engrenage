@@ -1,14 +1,16 @@
 import { every } from "@auaust/toolkit/array";
 import { startsWith } from "@auaust/toolkit/string";
-import type { BinaryTrapFinder } from "@auaust/metalbrain/runtimes";
 
 import { readShellLiteral } from "#foundation/shell";
+import type { BinaryTrap } from "#tools/metalbrain/types";
 
 /**
  * Creates the finder of engrenage's fixing `command` run without files, which
  * lints the whole project.
  */
-export function createEslintFixFinder(command: string): BinaryTrapFinder {
+export function createEslintFixFinder(
+  command: string,
+): Awaited<ReturnType<BinaryTrap["load"]>> {
   return (name, [subcommand, ...files]) => {
     if (
       name === "engrenage" &&
