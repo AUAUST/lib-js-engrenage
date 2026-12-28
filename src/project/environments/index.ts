@@ -6,6 +6,7 @@ export { declareCodeEnvironment } from "#project/environments/config/declarers/d
 export { composeTestsPatterns } from "#project/environments/utils/composeTestsPatterns.ts";
 export { composeVariantPatterns } from "#project/environments/utils/composeVariantPatterns.ts";
 export { createEnvironmentPreset } from "#project/environments/utils/createEnvironmentPreset.ts";
+export { describeScopedOption } from "#project/environments/utils/describeScopedOption.ts";
 export { getOptionsKey } from "#project/environments/utils/getOptionsKey.ts";
 export { listLanguageFiles } from "#project/environments/utils/listLanguageFiles.ts";
 export { readInputDirs } from "#project/environments/utils/readInputDirs.ts";

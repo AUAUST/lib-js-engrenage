@@ -126,13 +126,6 @@ entries:
     why: "Built-in placements re-place relative to each workspace (#886); since #959 root registrations no longer reach workspaces, so only built-in names remain, which presets unplace themselves (#887)"
     want: A scope's own registration replacing a default one on the same directory or file, or a decided reason to keep the conflict
     created: 2026-11-24T00:00:00Z
-  - id: BL-c84fe4
-    title: "A workspace's option diagnostics name the root option path: an unset syntax in a workspace glob's tests reports environments.tests.execution.syntax"
-    sites:
-      - src/project/environments/config/sections/executionSection.ts:93
-    why: Interscript's theme glob warned as if the root tests environment lacked syntax, though the root sets none and needs none
-    want: Diagnostics from a workspace scope name the option where that scope states it, such as workspaces.globs.theme.environments.tests or its .workspace.json
-    created: 2026-11-24T00:00:00Z
   - id: BL-d8c551
     title: An empty record written over an inherited or preset one clears nothing
     why: "input layering merges records per key, so a written {} keeps every inherited key; no consumer needs it once #959 drops same-key inheritance"

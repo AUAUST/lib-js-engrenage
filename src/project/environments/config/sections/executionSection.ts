@@ -2,7 +2,6 @@ import { composer, freeze, isNumber, isString, once } from "@auaust/toolkit";
 import { includes, map, some } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { record } from "@auaust/toolkit/object";
-import type { Reporter } from "@auaust/extendo/reports";
 
 import { resolveRegisteredEnvironments } from "#batiment/environments";
 import { declareSection } from "#foundation/options";
@@ -12,24 +11,31 @@ import {
   type Runtime,
 } from "#project/baseline";
 import { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
-import type { ConfigResolver } from "#project/config";
+import { describeScopedOption } from "#project/environments/utils/describeScopedOption.ts";
+import type { ConfigContext, ConfigResolver } from "#project/config";
 import type { Execution, ResolvedExecution } from "#project/environments/types";
+import type { Directory } from "#types";
 
 function assertExecution(
   name: string,
   { globals, apis, syntax }: Execution,
+  scopeDir: Directory,
 ): void {
   const path = `environments.${name}.execution`;
 
+  const apisOption = describeScopedOption(`${path}.apis`, scopeDir);
+
+  const syntaxOption = describeScopedOption(`${path}.syntax`, scopeDir);
+
   if (globals === "node" && isString(syntax)) {
     throw new Error(
-      `${path}.syntax is the baseline snapshot ${syntax}, but its globals are Node's: set it to a Node major`,
+      `${syntaxOption} is the baseline snapshot ${syntax}, but its globals are Node's: set it to a Node major`,
     );
   }
 
   if (globals !== "node" && isNumber(syntax)) {
     throw new Error(
-      `${path}.syntax is the Node major ${syntax}, but its globals are not Node's: set globals to "node" or syntax to a baseline snapshot`,
+      `${syntaxOption} is the Node major ${syntax}, but its globals are not Node's: set globals to "node" or syntax to a baseline snapshot`,
     );
   }
 
@@ -39,13 +45,13 @@ function assertExecution(
 
   if (globals !== "isomorphic") {
     throw new Error(
-      `${path}.apis only applies to isomorphic globals: the ${globals ?? "unset"} globals already provide or lack these APIs; unset ${path}.apis`,
+      `${apisOption} only applies to isomorphic globals: the ${globals ?? "unset"} globals already provide or lack these APIs; unset ${path}.apis`,
     );
   }
 
   if (syntax === undefined) {
     throw new Error(
-      `${path}.apis only applies to a baseline runtime: set ${path}.syntax to a baseline snapshot`,
+      `${apisOption} only applies to a baseline runtime: set ${path}.syntax to a baseline snapshot`,
     );
   }
 }
@@ -54,18 +60,23 @@ function resolveRuntime(
   name: string,
   { globals, syntax }: Execution,
   node: number,
-  reporter: Reporter,
+  { scopeDir, reporter }: Pick<ConfigContext, "scopeDir" | "reporter">,
 ): Runtime | undefined {
   if (globals === undefined) {
     return;
   }
 
-  const subject = `environments.${name}.execution.syntax`;
+  const subject = describeScopedOption(
+    `environments.${name}.execution.syntax`,
+    scopeDir,
+  );
 
   if (globals === "node") {
     return resolveNodeRuntime(
       isNumber(syntax) ? syntax : node,
-      isNumber(syntax) ? subject : "runtime.node",
+      isNumber(syntax)
+        ? subject
+        : describeScopedOption("runtime.node", scopeDir),
     );
   }
 
@@ -126,7 +137,7 @@ export const executionSection = declareSection({
     return freeze(
       record(
         map(executed, ({ name, execution, bundled }) => {
-          assertExecution(name, execution);
+          assertExecution(name, execution, config.context.scopeDir);
 
           return [
             name,
@@ -144,7 +155,7 @@ export const executionSection = declareSection({
                       name,
                       execution,
                       node,
-                      config.context.reporter,
+                      config.context,
                     );
                   }),
                 }),

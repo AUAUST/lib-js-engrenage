@@ -6,6 +6,7 @@ import { declareSection } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 import { createEnvironmentTsconfig } from "#project/environments/operations/createEnvironmentTsconfig.ts";
 import { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
+import { describeScopedOption } from "#project/environments/utils/describeScopedOption.ts";
 import { toDefaultTsconfigFile } from "#project/environments/utils/toDefaultTsconfigFile.ts";
 import type { ConfigResolver } from "#project/config";
 import type { ResolvedEnvironmentTsconfig } from "#project/tsconfig";
@@ -32,7 +33,7 @@ export const environmentTsconfigsSection = declareSection({
         getOwn(registered, name)?.tsconfig !== undefined
       ) {
         throw new Error(
-          `environments.${name}.tsconfig is set, but the preset ${preset} of the environment ${name} has no tsconfig: unset it`,
+          `${describeScopedOption(`environments.${name}.tsconfig`, config.context.scopeDir)} is set, but the preset ${preset} of the environment ${name} has no tsconfig: unset it`,
         );
       }
     }

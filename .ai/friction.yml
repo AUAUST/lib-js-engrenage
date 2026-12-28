@@ -398,6 +398,7 @@ taps:
   - {id: FR-886019, at: 2026-12-28T15:16:34Z, note: NODE_PATH inherited from a metalbrain session}
   - {id: FR-b10ca8, at: 2026-12-28T15:16:36Z, note: init test timing out under the whole suite}
   - {id: FR-9bc30a, at: 2026-12-28T16:49:36Z, note: "shippedDataImports then init timed out at 10000ms in two commit gates, 2026-12-28; the first passed alone in 4s"}
+  - {id: FR-98ed18, at: 2026-12-28T18:04:52Z, note: zsh glob in unquoted grep options}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3164,3 +3165,13 @@ entries:
     tried: Build engrenage with nexus linked to its checkout by engrenage link
     stopped: emittedDeclarations.test.dist names @auaust/nexus; passes with nexus packed and overridden
     created: 2026-12-28T17:17:01Z
+  - id: FR-337b79
+    subject: vitest run on a copy of the checkout
+    tried: pnpm exec vitest in a git archive copy linking node_modules
+    stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; passed --config.verify-deps-before-run=false
+    created: 2026-12-28T17:52:42Z
+  - id: FR-5b0327
+    subject: upstream GitHub issue state unreadable
+    tried: gh api on npm/cli#10301, then metalbrain planning issue read
+    stopped: hook refuses gh, metalbrain knows registered repositories only; read npm's source instead
+    created: 2026-12-28T17:52:44Z

@@ -10,12 +10,14 @@ import { environmentsSchema } from "#project/environments/config/schemas/environ
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
+import { describeScopedOption } from "#project/environments/utils/describeScopedOption.ts";
 import type { EnvironmentRegistration } from "#batiment/environments";
 import type { ConfigResolver } from "#project/config";
 import type {
   ConfiguredRegistration,
   Execution,
 } from "#project/environments/types";
+import type { Directory } from "#types";
 
 async function listDefaultRegistrations(
   config: ConfigResolver,
@@ -53,12 +55,13 @@ function registerEnvironment(
   name: string,
   input: OutputOf<typeof environmentsSchema>[string] | undefined,
   fallback: EnvironmentRegistration | undefined,
+  scopeDir: Directory,
 ): ConfiguredRegistration {
   const preset = input?.preset ?? fallback?.preset;
 
   if (preset === undefined) {
     throw new Error(
-      `The environment ${name} names no preset: set environments.${name}.preset`,
+      `The environment ${name} names no preset: set ${describeScopedOption(`environments.${name}.preset`, scopeDir)}`,
     );
   }
 
@@ -110,6 +113,7 @@ export const environmentsSection = declareSection({
           name,
           getOwn(registered, name),
           find(defaults, (registration) => registration.name === name),
+          config.context.scopeDir,
         );
       }),
     );

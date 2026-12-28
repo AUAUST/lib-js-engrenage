@@ -121,6 +121,10 @@ taps:
   - {id: IL-374800, at: 2026-12-27T19:05:25Z, note: commit gate skipped in a scratch clone}
   - {id: IL-b7ed25, at: 2026-12-27T23:21:58Z, note: issue read with gh instead of the planning command}
   - {id: IL-8c3e47, at: 2026-12-28T03:52:07Z, note: command outputs past the limit}
+  - {id: IL-5962eb, at: 2026-12-28T17:35:00Z, note: "issue #1455 read with gh again, from a worktree whose hooks were off"}
+  - {id: IL-8c3e47, at: 2026-12-28T17:43:35Z, note: "issue and plan reads past the limit, three calls"}
+  - {id: IL-b7ed25, at: 2026-12-28T17:43:37Z, note: "open issues listed with gh, refused by the hook"}
+  - {id: IL-f6c729, at: 2026-12-28T17:54:03Z, note: npm run instead of pnpm}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -777,3 +781,8 @@ entries:
     happened: Read three issues with gh issue view, a fourth call being refused by the hook
     expected: Issues read through pnpm metalbrain planning issue read
     created: 2026-12-28T16:24:30Z
+  - id: IL-458c05
+    subject: scratch project copies left behind
+    happened: a session left seven project copies with node_modules in its scratch directory over an hour after the last was made
+    expected: each copy removed by its creator once done with it
+    created: 2026-12-28T17:17:23Z
