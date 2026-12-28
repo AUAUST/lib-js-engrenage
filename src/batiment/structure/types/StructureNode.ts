@@ -35,6 +35,10 @@ export interface StructureNode {
   readonly collects?: readonly string[];
   readonly publicRoles?: readonly string[];
   /**
+   * The opt-in roles the member enables for its root files and its subtree.
+   */
+  readonly enabledRoles?: readonly string[];
+  /**
    * The fields extensions contribute to the member, by name; only domains,
    * namespaces and their directories take some.
    */

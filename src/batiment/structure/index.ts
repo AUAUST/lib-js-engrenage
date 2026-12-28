@@ -59,7 +59,6 @@ export { listBlockingDiagnostics } from "#batiment/structure/utils/listBlockingD
 export { listDeclaredOptionPaths } from "#batiment/structure/utils/listDeclaredOptionPaths.ts";
 export { listDirectoriesRootDiagnostics } from "#batiment/structure/utils/listDirectoriesRootDiagnostics.ts";
 export { listDirectoryLineages } from "#batiment/structure/utils/listDirectoryLineages.ts";
-export { listEnabledRolePaths } from "#batiment/structure/utils/listEnabledRolePaths.ts";
 export { listImportableDirectories } from "#batiment/structure/utils/listImportableDirectories.ts";
 export { listKindConflictPaths } from "#batiment/structure/utils/listKindConflictPaths.ts";
 export { listLayoutDiagnostics } from "#batiment/structure/utils/listLayoutDiagnostics.ts";

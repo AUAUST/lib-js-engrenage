@@ -26,17 +26,14 @@ import type { LanguageRegistry } from "#batiment/languages";
 import type { DeclaredNamespace, StrayFile } from "#batiment/structure/types";
 import type { Directory, File } from "#types";
 
-function listNamedRoles(
-  scope: Directory,
-  { name, roles, declared }: DeclaredNamespace,
-) {
+function listNamedRoles(scope: Directory, { name, roles }: DeclaredNamespace) {
   if (roles === undefined) {
     return [];
   }
 
   const registry: RoleRegistry = {
-    contracts: { ...declared?.defined.contracts },
-    aliases: { ...declared?.defined.aliases },
+    contracts: {},
+    aliases: {},
   };
 
   registerRoles({

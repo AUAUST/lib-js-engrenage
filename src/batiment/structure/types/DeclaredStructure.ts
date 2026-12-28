@@ -15,7 +15,7 @@ export interface DeclaredStructure {
         readonly children: "domains" | undefined;
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
-        readonly roles: { readonly enable: readonly string[] };
+        readonly roles: { readonly enable: readonly string[] } | undefined;
         readonly contributed: Partial<ResolvedNamespaceFields>;
       }
     >
@@ -26,6 +26,7 @@ export interface DeclaredStructure {
       {
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
+        readonly roles: { readonly enable: readonly string[] } | undefined;
         readonly collects: readonly string[] | undefined;
         readonly publicRoles: readonly string[] | undefined;
         readonly public: boolean | undefined;

@@ -11,6 +11,7 @@ import {
 import { defined, entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
 import { assignRoleFiles } from "#batiment/context/operations/assignRoleFiles.ts";
+import { describeEnabledRoles } from "#batiment/context/utils/describeEnabledRoles.ts";
 import {
   constrainsFileRole,
   getStructureCardinality,
@@ -86,6 +87,7 @@ export function createStructureDomainResolver({
             ...defined({
               purpose: declared.purpose,
               debt: declared.debt,
+              roles: declared.roles,
               collects: declared.collects,
               publicRoles: declared.publicRoles,
               public: declared.public,
@@ -210,6 +212,7 @@ export function createStructureDomainResolver({
         purpose: metadata.purpose,
         debt: metadata.debt,
       }),
+      ...describeEnabledRoles(metadata.roles),
     };
   }
 

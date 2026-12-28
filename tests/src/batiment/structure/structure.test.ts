@@ -970,13 +970,21 @@ describe("inline roles", () => {
     );
   });
 
-  test("of a namespace are active only in its subtree", async () => {
+  test("a namespace enables are active only in its subtree", async () => {
+    const roles = renderCodeRoles(
+      createRolePreset({
+        name: "widgets",
+        exports: "named-match",
+        optIn: true,
+      })(),
+    );
+
     const nodes = await describeProject(`{
       src: {
-        roles: ${renderCodeRoles()},
+        roles: ${roles},
         structure: {
           namespaces: {
-            ui: { roles: { enable: [{ name: "widgets", exports: "named-match" }] } },
+            ui: { roles: { enable: ["widgets"] } },
           },
         },
       },
@@ -984,7 +992,7 @@ describe("inline roles", () => {
 
     expect(nodes.get("src/ui/button/widgets")).toMatchObject({
       kind: "role",
-      role: "src:ui/widgets",
+      role: "widgets",
     });
 
     expect(nodes.get("src/elsewhere/widgets")).toMatchObject({

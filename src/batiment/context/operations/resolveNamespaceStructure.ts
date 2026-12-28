@@ -21,7 +21,6 @@ import {
   getIndexFile,
   type NamespaceRoles,
   type ResolvedRoles,
-  type RoleRegistry,
 } from "#batiment/roles";
 import { getNamespaceId, type StructureContract } from "#batiment/scopes";
 import {
@@ -59,7 +58,6 @@ export async function resolveNamespaceStructure({
   directories,
   roles,
   directoryRoles,
-  defined,
   tests,
   layout,
   structureContract,
@@ -79,7 +77,6 @@ export async function resolveNamespaceStructure({
   structureContract: StructureContract;
   roles?: NamespaceRoles | undefined;
   directoryRoles: ReadonlyMap<Directory, NamespaceRoles>;
-  defined?: RoleRegistry;
   tests?: TestsContext;
   layout?: Layout | undefined;
   classifyStray: ReturnType<typeof createStrayClassifier>;
@@ -110,7 +107,6 @@ export async function resolveNamespaceStructure({
     name,
     filesystem,
     roles,
-    defined,
   });
 
   const { rolesFor } = roleResolver;
@@ -146,7 +142,6 @@ export async function resolveNamespaceStructure({
       name,
       filesystem,
       roles: own,
-      defined,
     });
   }
 
@@ -155,7 +150,7 @@ export async function resolveNamespaceStructure({
       directories,
       async ({ directory, options: directoryOptions, qualified }) => {
         const declaration = directoryOptions.namespaces[namespaceRoot];
-        const scopes = declaration?.roles.enable ?? [];
+        const scopes = declaration?.roles?.enable ?? [];
         const directoryRoleResolver = roleResolverOf(directory);
         const directoryRolesFor = directoryRoleResolver.rolesFor;
 

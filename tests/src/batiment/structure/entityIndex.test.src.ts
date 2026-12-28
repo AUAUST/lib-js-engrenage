@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, test, vi } from "vitest";
 
-import { flat } from "@auaust/toolkit/array";
+import { find, flat } from "@auaust/toolkit/array";
 
 import { createRolePreset } from "#batiment/roles";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -255,6 +255,59 @@ describe("createEntityIndex", () => {
       fileRole: undefined,
     });
   });
+
+  test.each([
+    {
+      place: "its config entry",
+      structure: '{ domains: { ui: { roles: { enable: ["element"] } } } }',
+      files: {},
+    },
+    {
+      place: "its metafile",
+      structure: "{}",
+      files: {
+        "src/ui/.domain.json": '{ "roles": { "enable": ["element"] } }',
+      },
+    },
+  ])(
+    "gives the root and subtree of a domain the opt-in role $place enables, as the structure does",
+    async ({ structure, files }) => {
+      const project = createTemporaryProject({
+        "package.json": '{ "name": "project", "type": "module" }',
+        "tsconfig.json": "{}",
+        "engrenage.config.ts": `export default { src: { roles: ${renderRoles("index.ts", staticDefiners)}, structure: ${structure} } };\n`,
+        "src/ui/index.ts": "",
+        "src/ui/root-el.ts": "",
+        "src/ui/button/index.ts": "",
+        "src/ui/button/nested-el.ts": "",
+        "src/other/index.ts": "",
+        "src/other/outer-el.ts": "",
+        ...files,
+      });
+
+      const config = await loadConfig(project.root);
+
+      const index = await config.resolve("entities");
+
+      const { src } = await config.resolve("structure");
+
+      const ui = find(src?.root.children, ({ name }) => name === "ui");
+      const button = find(ui?.children, ({ name }) => name === "button");
+      const other = find(src?.root.children, ({ name }) => name === "other");
+
+      expect(index.entityOf("src/ui/root-el.ts")?.role).toBe("element");
+      expect(ui?.roleFiles).toHaveProperty("element");
+
+      expect(index.entityOf("src/ui/button/nested-el.ts")?.role).toBe(
+        "element",
+      );
+
+      expect(button?.roleFiles).toHaveProperty("element");
+
+      expect(index.entityOf("src/other/outer-el.ts")?.role).toBeUndefined();
+      expect(other?.roleFiles).not.toHaveProperty("element");
+    },
+  );
 
   test("has no entity for a file in a directory the walk never saw, outside a role", async () => {
     const index = await createIndex();

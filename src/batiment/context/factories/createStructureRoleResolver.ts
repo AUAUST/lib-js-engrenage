@@ -21,7 +21,6 @@ import {
   type NamespaceRoles,
   type ResolvedRoles,
   type RoleLocation,
-  type RoleRegistry,
 } from "#batiment/roles";
 import { noRoles } from "#batiment/roles/constants";
 import {
@@ -43,12 +42,10 @@ export function createStructureRoleResolver({
   name,
   filesystem,
   roles,
-  defined,
 }: {
   name: string;
   filesystem: ReadableFilesystem;
   roles: NamespaceRoles | undefined;
-  defined: RoleRegistry | undefined;
 }): StructureRoleResolver {
   const rolesFor = memoize(
     (scopes: readonly string[]): ResolvedRoles => {
@@ -57,7 +54,6 @@ export function createStructureRoleResolver({
         : resolveRoles({
             ...roles,
             namespace: name,
-            ...object.defined({ defined }),
             scopes,
           });
     },

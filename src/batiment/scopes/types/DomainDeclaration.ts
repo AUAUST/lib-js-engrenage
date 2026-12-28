@@ -5,6 +5,7 @@ import type { ResolvedDomainFields } from "#batiment/scopes/types/ResolvedDomain
 export interface DomainDeclaration {
   readonly purpose: string | undefined;
   readonly debt: string | undefined;
+  readonly roles: { readonly enable: readonly string[] };
   readonly collects: readonly string[] | undefined;
   readonly publicRoles: readonly string[] | undefined;
   readonly public: boolean | undefined;

@@ -34,7 +34,7 @@ export interface NamespaceStructure extends NamespaceFileNames {
   readonly roles: Readonly<Record<string, StructureRole>>;
   /**
    * The roles classifying each walked directory's files, opt-in ones its enclosing
-   * namespaces and structured roles enable included.
+   * namespaces, domains and structured roles enable included.
    */
   readonly rolesIn: Readonly<Record<Directory, ResolvedRoles>>;
   /**

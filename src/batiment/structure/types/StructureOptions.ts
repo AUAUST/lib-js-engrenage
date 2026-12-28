@@ -15,7 +15,7 @@ export interface StructureOptions {
         readonly children: "domains" | undefined;
         readonly purpose: string | undefined;
         readonly debt: string | undefined;
-        readonly roles: { readonly enable: readonly string[] };
+        readonly roles: { readonly enable: readonly string[] } | undefined;
         readonly contributed: Partial<ResolvedNamespaceFields>;
         readonly source: StructureSource;
       }

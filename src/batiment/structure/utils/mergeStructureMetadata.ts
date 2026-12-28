@@ -226,10 +226,7 @@ export function mergeStructureMetadata({
         children: pick("children", existing?.children, fields.children),
         purpose: pick("purpose", existing?.purpose, fields.purpose),
         debt: pick("debt", existing?.debt, fields.debt),
-        roles: (
-          pick("roles", existing?.roles, fields.roles) ??
-          freeze({ enable: freeze([]) })
-        ),
+        roles: pick("roles", existing?.roles, fields.roles),
         contributed: pickContributed(existing?.contributed),
         source: existing?.source ?? "metadata",
       });
@@ -242,6 +239,7 @@ export function mergeStructureMetadata({
     domains.set(path, {
       purpose: pick("purpose", existing?.purpose, fields.purpose),
       debt: pick("debt", existing?.debt, fields.debt),
+      roles: pick("roles", existing?.roles, fields.roles),
       collects: pick("collects", existing?.collects, fields.collects),
       publicRoles: pick(
         "publicRoles",

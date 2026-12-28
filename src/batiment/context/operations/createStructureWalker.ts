@@ -29,6 +29,21 @@ import type { Directories, Directory, File } from "#types";
 
 const namespaceRoot = ".";
 
+/**
+ * The roles in effect inside a member of `parent` enabling `roles`.
+ */
+function enableRoles(
+  parent: StructureParent,
+  roles: { readonly enable: readonly string[] } | undefined,
+): Pick<StructureParent, "scopes" | "owned"> {
+  const enabled = roles?.enable ?? [];
+
+  return {
+    scopes: [...parent.scopes, ...enabled],
+    owned: [...enabled, ...parent.owned],
+  };
+}
+
 export function createStructureWalker({
   filesystem,
   options,
@@ -161,10 +176,13 @@ export function createStructureWalker({
     }
 
     async function domain(source: StructureNode["source"]) {
+      const { scopes, owned } = enableRoles(parent, metadata.roles);
+
       return node(
         "domain",
         source,
-        await metadataForDomain(path, parent.scopes, metadata),
+        await metadataForDomain(path, scopes, metadata),
+        { scopes, owned },
       );
     }
 
@@ -189,7 +207,7 @@ export function createStructureWalker({
     }
 
     if (namespace !== undefined) {
-      const scopes = [...parent.scopes, ...namespace.roles.enable];
+      const { scopes, owned } = enableRoles(parent, namespace.roles);
 
       return node(
         "namespace",
@@ -200,7 +218,7 @@ export function createStructureWalker({
         },
         {
           scopes,
-          owned: [...namespace.roles.enable, ...parent.owned],
+          owned,
         },
       );
     }

@@ -18,7 +18,7 @@ function isPlain(node: StructureNode): boolean {
   );
 }
 
-function renderName(node: StructureNode): string {
+function renderName(node: StructureNode, name?: string): string {
   const collects = node.collects === undefined || node.collects.length === 0
     ? ""
     : `[collects: ${join(node.collects, " ")}]`;
@@ -27,13 +27,17 @@ function renderName(node: StructureNode): string {
     ? ""
     : `[public: ${join(node.publicRoles, " ")}]`;
 
+  const enabledRoles = node.enabledRoles === undefined
+    ? ""
+    : `[enables: ${join(node.enabledRoles, " ")}]`;
+
   const directory = (
     node.kind === "namespace" ||
     node.kind === "directory" ||
     node.kind === "mirror"
   );
 
-  return `${node.name}${directory ? "/" : ""}${node.public === true ? "*" : ""}${collects}${publicRoles}`;
+  return `${name ?? `${node.name}${directory ? "/" : ""}`}${node.public === true ? "*" : ""}${collects}${publicRoles}${enabledRoles}`;
 }
 
 function inline(node: StructureNode): string {
@@ -95,7 +99,7 @@ export function renderStructureLabel({
   return join(
     filter(
       [
-        name ?? (inlined ? inline(node) : renderName(node)),
+        inlined ? inline(node) : renderName(node, name),
         detailed || node.kind !== "domain" ? aliases.get(node.path) : undefined,
         join(node.layers, " < "),
         node.relation === "isolated" ? "[isolated]" : undefined,

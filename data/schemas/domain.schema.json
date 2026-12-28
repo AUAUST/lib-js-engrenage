@@ -13,6 +13,23 @@
       "type": "string",
       "description": "Why the member does not fit what the project is for, such as the earlier decision it stands on.\n@default none"
     },
+    "roles": {
+      "type": "object",
+      "properties": {
+        "enable": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Opt-in roles of the environment to turn on for the member's root files and its whole subtree, by name."
+        }
+      },
+      "required": [
+        "enable"
+      ],
+      "additionalProperties": false,
+      "description": "Opt-in roles the member enables. A directory of a namespace spanning several takes them only from its metafile.\n@default none"
+    },
     "collects": {
       "type": "array",
       "items": {

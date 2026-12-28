@@ -171,34 +171,6 @@ describe("contributed role fields", () => {
     ]);
   });
 
-  test("find a duplicated list item on a role a nested namespace enables, naming its whole path", async () => {
-    const {
-      config,
-    } = createConfig([createExtension("fixture", [owners])], [], {
-      structure: {
-        namespaces: {
-          admin: {
-            namespaces: {
-              billing: {
-                roles: {
-                  enable: [{ name: "forms", owners: ["ada", "ada"] }],
-                },
-              },
-            },
-          },
-        },
-      },
-    });
-
-    const context = await config.resolve("structure.context");
-
-    await context.walkAll();
-
-    expect(map(config.context.findings(), ({ message }) => message)).toEqual([
-      `${config.context.root}: src.structure.namespaces.admin.namespaces.billing.roles.enable.forms.owners lists ada more than once`,
-    ]);
-  });
-
   test("complete their value from the role's batiment options, or refuse it naming the role", async () => {
     const completed = {
       ...audience,

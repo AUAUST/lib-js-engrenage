@@ -467,7 +467,7 @@ describe("project map", () => {
           dirs: ["src", "admin", "storefront"],
           roles: ${JSON.stringify([entry(), components()])},
           omitRoles: ["enums"],
-          structure: { purpose: "The app.", layers: ["src", "*"], domains: { ui: { public: true } } },
+          structure: { purpose: "The app.", layers: ["src", "*"], domains: { ui: { public: true }, cart: { roles: { enable: ["components"] } } } },
         },
       };`,
       "src/.namespace.json": '{ "purpose": "The core." }',
@@ -513,8 +513,15 @@ describe("project map", () => {
     expect(row("src/  ")).toContain("The core.");
     expect(row("src/  ")).toContain("constants.ts");
     expect(row("src/  ")).not.toContain("components");
-    expect(row("admin/  ")).toContain("(global roles: components constants.ts");
+    expect(row("admin/[")).toContain("(global roles: components constants.ts");
     expect(row("storefront/  ")).not.toContain("global roles");
+
+    expect(
+      filter(lines, (line) => includes(line, "[enables: components]")),
+    ).toEqual([
+      row("admin/[enables: components]"),
+      row("cart[enables: components]"),
+    ]);
   });
 
   test("renders each namespace's and domain's debt beside its purpose", async () => {

@@ -74,7 +74,7 @@ async function resolveNamespace({
   }
 
   const id = getNamespaceId(scope, name);
-  const { defined, optionPaths, ...declared } = namespace.declared;
+  const { optionPaths, ...declared } = namespace.declared;
   const { read } = namespace;
   const { optOut, strictness } = option;
 
@@ -226,7 +226,6 @@ async function resolveNamespace({
     ),
     roles,
     directoryRoles,
-    defined,
     structureContract,
     layout,
     classifyStray,

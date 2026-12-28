@@ -25,7 +25,6 @@ import {
   type ContributedEnvironmentEntry,
   type EnvironmentPresetEntry,
 } from "#project/environments";
-import { createEnabledRoleLocator } from "#project/structure/operations/createEnabledRoleLocator.ts";
 import { readDirectoryRoles } from "#project/structure/operations/readDirectoryRoles.ts";
 import { readEnvironmentRoles } from "#project/structure/operations/readEnvironmentRoles.ts";
 import { readRegistrations } from "#project/structure/operations/readRegistrations.ts";
@@ -134,7 +133,6 @@ async function readOrigins(
 async function readNamespaceDeclarations(
   config: ConfigResolver,
   name: string,
-  published: boolean,
 ): Promise<NamespaceDeclarations> {
   const key = `${name}.options`;
 
@@ -165,13 +163,7 @@ async function readNamespaceDeclarations(
     namespaceName: name,
     root,
     structure: option.structure,
-    contract: await config.resolve("roles.contract"),
-    published,
     origins: kindOrigins,
-    locate: await createEnabledRoleLocator(config, key, {
-      root,
-      structure: option.structure,
-    }),
   });
 
   const origins = layout?.nature === "derived"
@@ -383,7 +375,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       namespaces: freeze(
         await awaitAll(
           map(structured, ({ entry }) => {
-            return readNamespaceDeclarations(scoped, entry.name, published);
+            return readNamespaceDeclarations(scoped, entry.name);
           }),
         ),
       ),

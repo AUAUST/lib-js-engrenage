@@ -1,4 +1,3 @@
-import type { Role } from "#batiment/roles";
 import type { DomainDeclaration } from "#batiment/scopes/types/DomainDeclaration.ts";
 import type { ResolvedNamespaceFields } from "#batiment/scopes/types/ResolvedNamespaceFields.ts";
 
@@ -9,7 +8,7 @@ export interface NamespaceDeclaration {
   readonly children: "domains" | undefined;
   readonly purpose: string | undefined;
   readonly debt: string | undefined;
-  readonly roles: { readonly enable: readonly (string | Role)[] };
+  readonly roles: { readonly enable: readonly string[] };
   /**
    * The fields extensions contribute that the namespace sets.
    */

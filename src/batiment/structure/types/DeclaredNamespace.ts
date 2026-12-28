@@ -1,7 +1,7 @@
 import type { OptionOrigin, OptionPath } from "@auaust/nexus/options";
 
 import type { StructureDiagnostic } from "#batiment/report";
-import type { NamespaceRoles, RoleRegistry } from "#batiment/roles";
+import type { NamespaceRoles } from "#batiment/roles";
 import type {
   Layout,
   NamespaceStructureOption,
@@ -22,7 +22,6 @@ export interface DeclaredNamespace {
   readonly directoryRoles: ReadonlyMap<Directory, NamespaceRoles>;
   readonly declared:
     | (DeclaredStructure & {
-        readonly defined: RoleRegistry;
         readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
       })
     | undefined;

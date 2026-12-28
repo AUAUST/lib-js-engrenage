@@ -6,11 +6,6 @@ import {
 import { filter, map } from "@auaust/toolkit/array";
 import { entries, freeze, hasOwn, keys } from "@auaust/toolkit/object";
 
-import {
-  registerRoles,
-  type RoleContract,
-  type RoleRegistry,
-} from "#batiment/roles";
 import { getOptionKey } from "#foundation/options";
 import type { DomainDeclaration, NamespaceDeclaration } from "#batiment/scopes";
 import type { DeclaredStructure } from "#batiment/structure/types";
@@ -25,34 +20,23 @@ const originRanks: Readonly<Record<OptionOrigin["kind"], number>> = {
   statement: 2,
 };
 
+function getEnabledRoles({ roles }: NamespaceDeclaration | DomainDeclaration) {
+  return roles.enable.length === 0 ? undefined : roles;
+}
+
 export function flattenStructure({
   namespaceName,
   root,
   structure,
-  contract,
-  published,
   origins,
-  locate,
 }: {
   namespaceName: string;
   root: OptionPath;
   structure: NamespaceDeclaration;
-  contract: RoleContract;
-  published: boolean;
   origins: ReadonlyMap<string, OptionOrigin>;
-  /**
-   * Names the source of the roles listed at a path.
-   */
-  locate?(path: OptionPath): string;
 }): DeclaredStructure & {
-  readonly defined: RoleRegistry;
   readonly optionPaths: Readonly<Record<Directory, OptionPath>>;
 } {
-  const defined: RoleRegistry = {
-    contracts: {},
-    aliases: {},
-  };
-
   const namespaces: Record<
     Directory,
     DeclaredStructure["namespaces"][string]
@@ -136,6 +120,7 @@ export function flattenStructure({
       domains[child] = freeze({
         purpose: domain.purpose,
         debt: domain.debt,
+        roles: getEnabledRoles(domain),
         collects: domain.collects,
         publicRoles: domain.publicRoles,
         public: domain.public,
@@ -151,19 +136,6 @@ export function flattenStructure({
     namespace: NamespaceDeclaration,
     option: OptionPath,
   ) {
-    const enablePath = [...option, "roles", "enable"];
-
-    const enable = registerRoles({
-      owner: `${namespaceName}:${path}`,
-      path: renderOptionPath(enablePath),
-      option: enablePath,
-      roles: namespace.roles.enable,
-      locate: locate && (() => locate(enablePath)),
-      registry: defined,
-      contract,
-      published,
-    });
-
     optionPaths[path] = option;
 
     namespaces[path] = freeze({
@@ -172,7 +144,7 @@ export function flattenStructure({
       children: namespace.children,
       purpose: namespace.purpose,
       debt: namespace.debt,
-      roles: freeze({ enable: freeze(enable) }),
+      roles: getEnabledRoles(namespace),
       contributed: namespace.contributed,
     });
 
@@ -184,7 +156,6 @@ export function flattenStructure({
   return freeze({
     namespaces: freeze(namespaces),
     domains: freeze(domains),
-    defined,
     optionPaths: freeze(optionPaths),
   });
 }

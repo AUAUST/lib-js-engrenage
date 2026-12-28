@@ -7,6 +7,7 @@ export type * from "#batiment/scopes/types/DomainFieldInputs.ts";
 export type * from "#batiment/scopes/types/DomainInput.ts";
 export type * from "#batiment/scopes/types/InwardPolicy.ts";
 export type * from "#batiment/scopes/types/LayoutContext.ts";
+export type * from "#batiment/scopes/types/MemberRolesInput.ts";
 export type * from "#batiment/scopes/types/NamespaceDeclaration.ts";
 export type * from "#batiment/scopes/types/NamespaceFieldInputs.ts";
 export type * from "#batiment/scopes/types/NamespaceGrant.ts";

@@ -92,7 +92,14 @@ function parseFileMetadata(
     contributed,
   } = structureContract.domain.resolveMetadata(content, file);
 
-  const { purpose, debt, collects, publicRoles, public: isPublic } = declared;
+  const {
+    purpose,
+    debt,
+    roles,
+    collects,
+    publicRoles,
+    public: isPublic,
+  } = declared;
 
   return {
     directory,
@@ -105,7 +112,7 @@ function parseFileMetadata(
       relation: undefined,
       children: undefined,
       qualified: undefined,
-      roles: undefined,
+      roles: locate(roles, file),
       collects: locate(collects, file),
       publicRoles: locate(publicRoles, file),
       public: locate(isPublic, file),

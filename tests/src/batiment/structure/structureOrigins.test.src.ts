@@ -9,7 +9,6 @@ import {
 } from "#batiment/structure";
 import { createPresetConfig } from "#tests/helpers/createPresetConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
-import { resolveBuiltinRoleContract } from "#tests/helpers/resolveBuiltinRoleContract.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 
 const files = {
@@ -212,7 +211,7 @@ describe("structure origins", () => {
     expect(nodes.get("src/group")).toEqual(without.nodes.get("src/group"));
   });
 
-  test("every declared node and field has an option path to read its origin from", async () => {
+  test("every declared node and field has an option path to read its origin from", () => {
     const declared = flattenStructure({
       namespaceName: "src",
       root: ["src", "structure"],
@@ -231,6 +230,7 @@ describe("structure origins", () => {
           feature: {
             purpose: "Feature.",
             debt: undefined,
+            roles: { enable: [] },
             collects: undefined,
             publicRoles: undefined,
             public: undefined,
@@ -240,8 +240,6 @@ describe("structure origins", () => {
           },
         },
       },
-      contract: await resolveBuiltinRoleContract(),
-      published: false,
       origins: new Map(),
     });
 

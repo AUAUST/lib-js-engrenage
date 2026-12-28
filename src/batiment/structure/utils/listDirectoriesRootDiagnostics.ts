@@ -56,6 +56,8 @@ export function listDirectoriesRootDiagnostics({
     return layer !== fallbackLayer && !includes(names, layer);
   });
 
+  const enabled = declaration?.roles?.enable ?? [];
+
   const nested = flatMap(directories, (outer) => {
     const foreign = listForeignPlacements(placements, outer);
 
@@ -80,11 +82,11 @@ export function listDirectoriesRootDiagnostics({
           config: configOf("children"),
         }),
       ],
-      !(declaration === undefined || declaration.roles.enable.length === 0) && [
+      enabled.length !== 0 && [
         freeze({
           ...located,
           code: "directories-root-roles" as const,
-          message: `${namespace} spans the directories ${join(names, ", ")}, so its root enables no roles, ignoring ${join(declaration.roles.enable, ", ")}; enable them in each directory's ${namespaceMetadataFile}`,
+          message: `${namespace} spans the directories ${join(names, ", ")}, so its root enables no roles, ignoring ${join(enabled, ", ")}; enable them in each directory's ${namespaceMetadataFile}`,
           config: configOf("roles"),
         }),
       ],

@@ -1,5 +1,6 @@
 import { defined } from "@auaust/toolkit/object";
 
+import { describeEnabledRoles } from "#batiment/context/utils/describeEnabledRoles.ts";
 import type { StructureContract } from "#batiment/scopes";
 import type { StructureNode, StructureOptions } from "#batiment/structure";
 import type { Directory } from "#types";
@@ -21,6 +22,7 @@ export function describeNamespace(
       purpose: declaration?.purpose,
       debt: declaration?.debt,
     }),
+    ...describeEnabledRoles(declaration?.roles),
     contributed: contract.complete(declaration?.contributed ?? {}, {
       path: [path],
     }),

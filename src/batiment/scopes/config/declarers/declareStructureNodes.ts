@@ -1,4 +1,4 @@
-import { array, boolean, picklist, string, union } from "valibot";
+import { array, boolean, picklist, string } from "valibot";
 
 import {
   declare,
@@ -12,8 +12,8 @@ import {
 import { freeze } from "@auaust/toolkit/object";
 
 import { debtSchema } from "#batiment/members";
-import { roleSchema } from "#batiment/roles";
 import { declareNamespaceKind } from "#batiment/scopes/config/declarers/declareNamespaceKind.ts";
+import { memberRolesSchema } from "#batiment/scopes/config/schemas/memberRolesSchema.ts";
 import { namespaceImportsSchema } from "#batiment/scopes/config/schemas/namespaceImportsSchema.ts";
 import { schemaReferenceSchema } from "#batiment/scopes/config/schemas/schemaReferenceSchema.ts";
 import { structureKeySchema } from "#batiment/scopes/config/schemas/structureKeySchema.ts";
@@ -73,6 +73,7 @@ const namespaceFields = freeze({
     optional: { value: undefined },
   }),
   debt: debtSchema,
+  roles: memberRolesSchema,
 });
 
 const domainFields = freeze({
@@ -81,6 +82,7 @@ const domainFields = freeze({
     optional: { value: undefined },
   }),
   debt: debtSchema,
+  roles: memberRolesSchema,
   collects: declare(array(string()), {
     description: "Roles whose collected modules, from every domain of the environment, the domain's generated entry re-exports besides its own modules. Each must be a public collected role of the environment.",
     optional: { value: undefined },
@@ -99,21 +101,6 @@ const domainFields = freeze({
 const declaredNamespace = declareObject(
   {
     ...namespaceFields,
-    roles: declareObject(
-      {
-        enable: declare(array(union([string(), roleSchema.schema])), {
-          description: "Scoped roles to turn on for the whole subtree of the namespace, each the name of a role of the environment or a role of its own.",
-        }),
-      },
-      {
-        optional: {
-          explain: "none",
-          compute() {
-            return { enable: [] };
-          },
-        },
-      },
-    ),
     ...declareChildren(),
   },
   {
@@ -211,17 +198,6 @@ const nodes = freeze({
         ),
       }),
       ...namespaceFields,
-      roles: declareObject(
-        {
-          enable: declare(array(string()), {
-            description: "Roles of the environment to turn on for the whole subtree of the namespace, by name.",
-          }),
-        },
-        {
-          description: "Scoped roles the namespace enables. In a directory of a namespace spanning several, the only place that directory's roles are enabled.",
-          optional: true,
-        },
-      ),
     }),
     domain: declareObject({ $schema: schemaReferenceSchema, ...domainFields }),
   }),

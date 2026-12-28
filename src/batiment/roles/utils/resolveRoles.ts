@@ -10,7 +10,7 @@ import type {
   RoleRegistry,
 } from "#batiment/roles/types";
 
-// @debt `scopes` names the opt-in roles a namespace or structured role enables, as `StructureParent.scopes` and the structure resolvers do, colliding with the `batiment/scopes` scope tree the `optIn` rename cleared the flag from; `enabled` would match `roles.enable`
+// @debt `scopes` names the opt-in roles a namespace, domain or structured role enables, as `StructureParent.scopes` and the structure resolvers do, colliding with the `batiment/scopes` scope tree the `optIn` rename cleared the flag from; `enabled` would match `roles.enable`
 export function resolveRoles({
   namespace,
   roles,
@@ -21,16 +21,14 @@ export function resolveRoles({
   effects,
   typeImports,
   published,
-  defined,
   scopes = [],
 }: NamespaceRoles & {
   namespace: string;
-  defined?: RoleRegistry;
   scopes?: readonly string[];
 }): ResolvedRoles {
   const registry: RoleRegistry = {
-    contracts: { ...defined?.contracts },
-    aliases: { ...defined?.aliases },
+    contracts: {},
+    aliases: {},
   };
 
   registerRoles({
