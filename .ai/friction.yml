@@ -404,6 +404,7 @@ taps:
   - {id: FR-4c68c6, at: 2026-12-28T19:25:36Z, note: gh issue view refused by hook}
   - {id: FR-7db798, at: 2026-12-28T19:38:32Z, note: new constants and ports alias in package.json needed by hand before sync}
   - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
+  - {id: FR-9bc30a, at: 2026-12-28T20:58:09Z, note: commit gate timing out under load}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

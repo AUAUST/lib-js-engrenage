@@ -136,7 +136,7 @@ describe("listed packages", () => {
   );
 
   test(
-    "keeps what a listed package installed once its contribution is too new to read, its blocks as written",
+    "keeps the rules a listed package's generator wrote once it is too new to read, still updating its instructions",
     { timeout: measuredTimeout({ secondsAlone: 3 }) },
     () => {
       function renderRules(version: string) {
@@ -174,13 +174,9 @@ describe("listed packages", () => {
 
       syncAll();
 
-      const installed = project.read(rule);
+      expect(project.read(rule)).toContain("Know the subject.");
 
-      expect(installed).toContain("Know the subject.");
-
-      const agentsFile = `${reference}\nKept text.\n<!-- @end -->\n`;
-
-      project.write("AGENTS.md", agentsFile);
+      project.write("AGENTS.md", `${reference}\nFormer text.\n<!-- @end -->\n`);
 
       project.write(`${directory}/rules.js`, renderRules("9.0"));
 
@@ -188,11 +184,11 @@ describe("listed packages", () => {
 
       expect(syncAll()).toContain(metalbrain.name);
 
-      expect(project.read(rule)).toBe(installed);
-
       expect(project.read(generated)).toContain("One.");
 
-      expect(project.read("AGENTS.md")).toBe(agentsFile);
+      for (const file of [rule, "AGENTS.md"]) {
+        expect(project.read(file)).toContain("Later, know the subject.");
+      }
     },
   );
 
