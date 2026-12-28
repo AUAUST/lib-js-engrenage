@@ -2,22 +2,8 @@ import { basename } from "node:path";
 
 import { filter, map } from "@auaust/toolkit/array";
 
-import { environmentMetadataFile } from "#batiment/environments/constants";
-import {
-  domainMetadataFile,
-  namespaceMetadataFile,
-  workspaceMetadataFile,
-} from "#batiment/scopes/constants";
-import { directoryPlaceholder } from "#batiment/structure/constants";
+import { structureFiles } from "#batiment/structure/constants";
 import type { File } from "#types";
-
-const unowned: ReadonlySet<string> = new Set([
-  domainMetadataFile,
-  environmentMetadataFile,
-  namespaceMetadataFile,
-  workspaceMetadataFile,
-  directoryPlaceholder,
-]);
 
 /**
  * The files matching no role, apart from metafiles and placeholders keeping their
@@ -28,7 +14,7 @@ export function listStrayFiles(
 ): File[] {
   return map(
     filter(assigned, ([file, role]) => {
-      return role === undefined && !unowned.has(basename(file));
+      return role === undefined && !structureFiles.has(basename(file));
     }),
     ([file]) => file,
   );

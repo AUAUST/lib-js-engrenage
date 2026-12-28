@@ -45,8 +45,12 @@ describe("defineVitestConfig", () => {
 
     expect(vitestConfig.test?.exclude).toContain("test");
 
-    expect(vitestConfig.plugins).toEqual([
+    expect(vitestConfig.plugins).toContainEqual(
       expect.objectContaining({ name: "engrenage:environment-runtimes" }),
-    ]);
+    );
+
+    expect(vitestConfig.plugins).not.toContainEqual(
+      expect.objectContaining({ name: "engrenage:out-dir-guard" }),
+    );
   });
 });

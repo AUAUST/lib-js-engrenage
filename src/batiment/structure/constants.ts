@@ -1,5 +1,11 @@
 import { freeze } from "@auaust/toolkit/object";
 
+import { environmentMetadataFile } from "#batiment/environments/constants";
+import {
+  domainMetadataFile,
+  namespaceMetadataFile,
+  workspaceMetadataFile,
+} from "#batiment/scopes/constants";
 import type { ImportCategory, ImportRelation } from "#batiment/structure/types";
 import type { Directory, File } from "#types";
 
@@ -14,6 +20,18 @@ export const projectRoot = "." satisfies Directory;
  * Empty file that only makes Git keep the directory holding it.
  */
 export const directoryPlaceholder = ".gitkeep" satisfies File;
+
+/**
+ * Names of the files that only describe or keep the directory holding them,
+ * whatever it contains.
+ */
+export const structureFiles: ReadonlySet<File> = new Set([
+  domainMetadataFile,
+  environmentMetadataFile,
+  namespaceMetadataFile,
+  workspaceMetadataFile,
+  directoryPlaceholder,
+]);
 
 export const importRelations = freeze({
   "own-roles": "its own roles and files, excluding its index and entry",

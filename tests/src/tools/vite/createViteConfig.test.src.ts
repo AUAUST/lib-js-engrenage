@@ -1,8 +1,10 @@
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-import { mergeConfig, resolveConfig } from "vite";
+import { createBuilder, mergeConfig, resolveConfig } from "vite";
 import { describe, expect, test } from "vitest";
 
+import { filter } from "@auaust/toolkit/array";
 import type { Reporter } from "@auaust/extendo/reports";
 
 import { resolveBuildTarget, type Runtime } from "#project/baseline";
@@ -421,6 +423,67 @@ describe("createViteConfig", () => {
     );
 
     expect(vite.environments.__vitest__?.consumer).toBe("server");
+  });
+
+  test("copies the static directory without its structure files into every environment's output", async () => {
+    const loaded = await loadProject(
+      {
+        environments: {
+          src: {
+            execution: { syntax: "2026-10" },
+          },
+        },
+      },
+      {
+        "package.json": viteManifest,
+        "src/index.html": '<script type="module" src="./index.ts"></script>',
+        "src/index.ts": "console.log(1);\n",
+        "src/worker.ts": "console.log(2);\n",
+        "public/.gitkeep": "",
+        "public/.namespace.json": "{}",
+        "public/.well-known/.gitkeep": "",
+        "public/.well-known/a.txt": "a",
+        "public/b.txt": "b",
+      },
+    );
+
+    const { root } = loaded.context;
+
+    const builder = await createBuilder(
+      mergeConfig(await createViteConfig(loaded, { isTesting: false }), {
+        configFile: false,
+        logLevel: "silent",
+        environments: {
+          worker: {
+            consumer: "server",
+            build: {
+              copyPublicDir: true,
+              outDir: join(root, "dist-worker"),
+              target: "es2024",
+              rolldownOptions: { input: join(root, "src/worker.ts") },
+            },
+          },
+        },
+        builder: {},
+      }),
+    );
+
+    await builder.buildApp();
+
+    for (const directory of ["dist", "dist-worker"]) {
+      const files = readdirSync(join(root, directory), {
+        recursive: true,
+        encoding: "utf-8",
+      });
+
+      expect(files).toEqual(
+        expect.arrayContaining([join(".well-known", "a.txt"), "b.txt"]),
+      );
+
+      expect(
+        filter(files, (file) => /\.(?:gitkeep|namespace\.json)$/.test(file)),
+      ).toEqual([]);
+    }
   });
 
   test("leaves every environment's target to a top-level one the config states", async () => {

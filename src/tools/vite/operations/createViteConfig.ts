@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 import { every, isNonEmptyArray } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
 
+import { structureFiles } from "#batiment/structure/constants";
 import { project as pluginPrefix } from "#constants";
 import {
   isWithin,
@@ -21,6 +22,7 @@ import {
 import { listImportedScopes } from "#project/structure";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
 import { createEnvironmentRuntimesPlugin } from "#tools/vite/plugins/createEnvironmentRuntimesPlugin.ts";
+import { createStructureFilesPlugin } from "#tools/vite/plugins/createStructureFilesPlugin.ts";
 import type { Runtime } from "#project/baseline";
 import type { Config } from "#tools/vite/types";
 import type { Directories, Directory } from "#types";
@@ -157,6 +159,9 @@ export async function createViteConfig(
         async resolveUnplacedRuntime() {
           return resolveSharedEntriesRuntime(config);
         },
+      }),
+      createStructureFilesPlugin(`${pluginPrefix}:structure-files`, {
+        files: structureFiles,
       }),
       ...(clean === "emitted" && outDir !== undefined
         ? [
