@@ -291,15 +291,6 @@ const cursorPackage = {
 export const getContributionSlots = async () => ({ "agents.instructions": { version: "2.0" } });`,
 };
 
-test("the config refuses an installed metalbrain declaring no instruction slot", async () => {
-  const { root } = createProject({
-    ...cursorPackage,
-    "node_modules/@auaust/metalbrain/host.js": "export const getContributionSlots = async () => ({});",
-  });
-
-  await expect(loadConfig(root)).rejects.toThrow("agents.instructions");
-});
-
 test("`agents.preferred` takes an agent the declared package alone states, and refuses one none does", async () => {
   async function loadPreferring(name: string) {
     const project = createProject({

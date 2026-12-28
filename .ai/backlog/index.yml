@@ -13,7 +13,6 @@ agent-instructions:
     - BL-29b167
     - BL-a8da00
     - BL-53c34f
-    - BL-c328ba
 agents:
   purpose: "Agent runtime integrations: hooks, runtime names and skill rendering."
   entries:
@@ -22,6 +21,7 @@ agents:
     - BL-a2857c
     - BL-e2ac03
     - BL-a62742
+    - BL-9eb91f
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -162,6 +162,7 @@ extensions:
     - BL-9a4ba5
     - BL-98196d
     - BL-5f70cd
+    - BL-84dd57
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:

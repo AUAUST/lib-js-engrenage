@@ -1,10 +1,7 @@
-import type { SlotDeclaration } from "@auaust/nexus/extensions";
-
 import { metalbrain } from "#constants";
 import { RefusedMetalbrainError } from "#tools/metalbrain/package/errors/RefusedMetalbrainError.ts";
 import { openMetalbrain } from "#tools/metalbrain/package/operations/openMetalbrain.ts";
 import type { PackageSlots } from "#project/config";
-import type { InstructionSlotEntry } from "#tools/metalbrain/types";
 import type { Directory } from "#types";
 
 const slotName = "agents.instructions";
@@ -35,16 +32,7 @@ export async function loadInstructionSlot(
 
   const { [slotName]: slot } = await functions.getContributionSlots();
 
-  if (slot === undefined) {
-    throw new Error(
-      `${metalbrain}, installed in ${root}, declares no slot \`${slotName}\`: update it`,
-    );
-  }
-
   return {
-    slots: {
-      // @debt metalbrain's hosting entry types each slot without its entries, so what this one holds is asserted
-      [slotName]: slot as SlotDeclaration<InstructionSlotEntry>,
-    },
+    slots: { [slotName]: slot },
   };
 }

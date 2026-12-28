@@ -45,3 +45,11 @@ entries:
       - Metalbrain 0.3.0 renaming merging to reviewing changed both constants (db5573ade)
       - Ten reader names are stated across the two files (db5573ade)
     created: 2026-12-26T21:22:45Z
+  - id: BL-9eb91f
+    title: sync --claude-settings creates nothing without AGENTS.md and says nothing
+    sites:
+      - src/tools/metalbrain/claude/setup/syncClaudeSettings.ts
+    want: The command names the missing AGENTS.md
+    facts:
+      - Metalbrain lists `claude-settings` as missing only beside AGENTS.md, in `createClaudeSettingsPart.ts` at its 21b4fe6
+    created: 2026-12-28T04:26:21Z
