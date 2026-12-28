@@ -22,7 +22,10 @@ test("names the steps that ran, leaving out the gate's bookkeeping", () => {
             {
               name: "checks",
               duration: 3,
-              steps: [{ name: "typecheck", duration: 3 }],
+              steps: [
+                { name: "typecheck", duration: 3 },
+                { name: "prettier", duration: 1 },
+              ],
             },
             {
               name: "tree",

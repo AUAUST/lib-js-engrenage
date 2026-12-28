@@ -13,8 +13,8 @@ function formatScope(scope: GateCoverage["scope"]): string {
 }
 
 /**
- * States what a passing run checked: the steps its `timings` name, in the order
- * their groups started, over its scope.
+ * States what a passing run checked: each step its `timings` name once, in the
+ * order their groups started, over its scope.
  */
 export function formatGateCoverage(
   { scope, reused }: GateCoverage,
@@ -31,16 +31,18 @@ export function formatGateCoverage(
     ];
   }
 
-  const steps = flatMap(listStageGroups(groups), (group) => {
-    return map(group.steps, ({ name }) => name);
-  });
+  const steps = new Set(
+    flatMap(listStageGroups(groups), (group) => {
+      return map(group.steps, ({ name }) => name);
+    }),
+  );
 
-  if (steps.length === 0) {
+  if (steps.size === 0) {
     return `Gate checked nothing: no step applies to ${formatScope(scope)}`;
   }
 
   return [
     styled("success", "Gate passed:"),
-    ` ${join(steps, ", ")} on ${formatScope(scope)}`,
+    ` ${join([...steps], ", ")} on ${formatScope(scope)}`,
   ];
 }
