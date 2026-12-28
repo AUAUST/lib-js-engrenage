@@ -12,6 +12,7 @@ import {
 import { isString } from "@auaust/toolkit";
 import {
   filter,
+  find,
   findIndex,
   flatMap,
   from,
@@ -22,7 +23,7 @@ import {
 import { eslint, vitest } from "#constants";
 import { resolveDataFile } from "#foundation/data";
 import { testScript, workflowTemplates } from "#tools/github/constants";
-import type { WorkflowSetName } from "#tools/github/types";
+import type { EntriesCheck, WorkflowSetName } from "#tools/github/types";
 import type { Directory, File } from "#types";
 
 const checkJob = "check";
@@ -30,6 +31,12 @@ const checkJob = "check";
 const testJob = "test";
 
 const eslintJob = "lint";
+
+const buildJob = "build";
+
+const minimumNodeStep = "Set up the minimum Node.js";
+
+const entriesStep = "Import the published entries";
 
 const checkCommand = "pnpm run ci:check";
 
@@ -177,6 +184,44 @@ function splitCheckJob(
   );
 }
 
+function getStep(steps: readonly YAMLMap[], name: string): YAMLMap {
+  const found = find(steps, (step) => step.get("name") === name);
+
+  if (found === undefined) {
+    throw new Error(`The workflow template lacks the step "${name}"`);
+  }
+
+  return found;
+}
+
+function setEntriesCheck(
+  jobs: YAMLMap,
+  entriesCheck: EntriesCheck | undefined,
+): void {
+  const job = readMap(jobs.get(buildJob), `job ${buildJob}`);
+
+  const steps = listJobSteps(job, buildJob);
+
+  const setup = getStep(steps, minimumNodeStep);
+
+  const check = getStep(steps, entriesStep);
+
+  if (entriesCheck === undefined) {
+    const list = job.get("steps");
+
+    if (isSeq(list)) {
+      list.items = filter(steps, (step) => {
+        return step !== setup && step !== check;
+      });
+    }
+
+    return;
+  }
+
+  setup.setIn(["with", "node-version"], entriesCheck.node);
+  check.setIn(["env", "ENTRIES"], join(entriesCheck.entries, "\n"));
+}
+
 // @debt the pnpm lockfile name repeats `tools/pnpm`'s `pnpm-lock.yaml` resource instead of reading its location
 function relocate(
   document: Document,
@@ -221,7 +266,14 @@ function relocate(
 export async function renderWorkflow(
   name: WorkflowSetName,
   file: File,
-  { directory, ...split }: JobSplit & { directory: Directory },
+  {
+    directory,
+    entriesCheck,
+    ...split
+  }: JobSplit & {
+    directory: Directory;
+    entriesCheck?: EntriesCheck | undefined;
+  },
 ): Promise<string> {
   const template = resolveDataFile(`${workflowTemplates}/${name}/${file}`);
 
@@ -236,6 +288,7 @@ export async function renderWorkflow(
   const jobs = readMap(document.get("jobs"), "jobs");
 
   splitCheckJob(document, jobs, split);
+  setEntriesCheck(jobs, entriesCheck);
 
   if (directory !== ".") {
     relocate(document, listSteps(jobs), directory);

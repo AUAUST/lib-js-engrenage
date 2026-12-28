@@ -15,6 +15,7 @@ export { readManifestRepository } from "#tools/github/operations/readManifestRep
 export { readRepository } from "#tools/github/operations/readRepository.ts";
 export { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
 export { renderWorkflowSet } from "#tools/github/operations/renderWorkflowSet.ts";
+export { resolveEntriesCheck } from "#tools/github/operations/resolveEntriesCheck.ts";
 export { resolveRegisteredRepositories } from "#tools/github/operations/resolveRegisteredRepositories.ts";
 // @end
 

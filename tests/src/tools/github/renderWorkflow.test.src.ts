@@ -1,11 +1,22 @@
+import { spawnSync } from "node:child_process";
+
 import { describe, expect, test } from "vitest";
 import { parse } from "yaml";
 
-import { filter, find, flatMap, last, map } from "@auaust/toolkit/array";
+import {
+  filter,
+  find,
+  flatMap,
+  indexOf,
+  last,
+  map,
+} from "@auaust/toolkit/array";
 import { values } from "@auaust/toolkit/object";
 import { includes } from "@auaust/toolkit/string";
 
+import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
+import type { EntriesCheck } from "#tools/github/types";
 
 interface WorkflowStep {
   name?: string;
@@ -32,12 +43,18 @@ interface Workflow {
 
 async function render(
   file: string,
-  options: { directory?: string; testShards?: number; lintJob?: boolean } = {},
+  options: {
+    directory?: string;
+    testShards?: number;
+    lintJob?: boolean;
+    entriesCheck?: EntriesCheck;
+  } = {},
 ): Promise<Workflow> {
   const content = await renderWorkflow("library", file, {
     directory: options.directory ?? ".",
     testShards: options.testShards ?? 1,
     lintJob: options.lintJob ?? false,
+    entriesCheck: options.entriesCheck,
   });
 
   return parse(content) as Workflow;
@@ -136,6 +153,57 @@ describe("renderWorkflow", () => {
       expect(jobs.release?.needs).toEqual(needs);
     },
   );
+
+  test.each(["ci.yml", "publish.yml"])(
+    "imports each published entry after the build of %s, on the minimum Node, failing on those it names",
+    async (file) => {
+      const { jobs } = await render(file, {
+        entriesCheck: { node: "22.0.0", entries: ["lib", "lib/broken"] },
+      });
+
+      const steps = jobs.build?.steps ?? [];
+
+      const names = map(steps, (step) => step.name);
+
+      const setup = indexOf(names, "Set up the minimum Node.js");
+
+      expect(names[setup - 1]).toBe("Build");
+      expect(steps[setup]?.with?.["node-version"]).toBe("22.0.0");
+
+      const check = steps[setup + 1];
+
+      const project = createTemporaryProject({
+        "package.json": JSON.stringify({
+          name: "lib",
+          type: "module",
+          exports: { ".": "./index.js", "./broken": "./broken.js" },
+        }),
+        "index.js": "export {};\n",
+        "broken.js": 'import "./missing.js";\n',
+      });
+
+      const {
+        status,
+        stdout,
+      } = spawnSync("bash", ["-e", "-c", check?.run ?? ""], {
+        cwd: project.root,
+        encoding: "utf-8",
+        env: { ...process.env, ...check?.env },
+      });
+
+      expect(status).toBe(1);
+
+      expect(stdout).toBe(
+        `::error::Cannot import lib/broken on Node ${process.version}\n`,
+      );
+    },
+  );
+
+  test("leaves the entries unchecked without a lower minimum Node", async () => {
+    const { jobs } = await render("ci.yml");
+
+    expect(last(jobs.build?.steps)?.name).toBe("Build");
+  });
 
   test("relocates a nested project's commands and files", async () => {
     const workflow = await render("publish.yml", {

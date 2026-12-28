@@ -122,6 +122,25 @@ jobs:
       - name: Build
         run: pnpm run ci:build
 
+      - name: Set up the minimum Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ""
+          package-manager-cache: false
+
+      - name: Import the published entries
+        run: |
+          status=0
+          for entry in $ENTRIES; do
+            if ! node --input-type=module --eval 'await import(process.argv[1]); process.exit()' "$entry"; then
+              echo "::error::Cannot import $entry on Node $(node --version)"
+              status=1
+            fi
+          done
+          exit $status
+        env:
+          ENTRIES: ""
+
       - name: Upload the build output
         uses: actions/upload-artifact@v7
         with:

@@ -6,6 +6,7 @@ import { awaitAll } from "@auaust/toolkit/async";
 import { toPosixPath } from "#foundation/filesystem";
 import { workflowsDirectory, workflowSets } from "#tools/github/constants";
 import { renderWorkflow } from "#tools/github/operations/renderWorkflow.ts";
+import { resolveEntriesCheck } from "#tools/github/operations/resolveEntriesCheck.ts";
 import type { LoadedConfig } from "#project/config";
 import type { WorkflowSetName } from "#tools/github/types";
 import type { File } from "#types";
@@ -24,6 +25,8 @@ export async function renderWorkflowSet(
     { testShards, lintJob },
   ] = await awaitAll([config.resolve("git"), config.resolve("github")]);
 
+  const entriesCheck = await resolveEntriesCheck(config);
+
   const directory = toPosixPath(relative(root, config.context.root)) || ".";
 
   return awaitAll(
@@ -34,6 +37,7 @@ export async function renderWorkflowSet(
           directory,
           testShards,
           lintJob,
+          entriesCheck,
         }),
       };
     }),

@@ -3210,3 +3210,13 @@ entries:
     tried: adding a gate phase input
     stopped: commit gate refused 351 lines; inlined a constant
     created: 2026-12-28T19:46:55Z
+  - id: FR-83a9e0
+    subject: loading a sibling project config from source
+    tried: "rendering the toolkit workflows with the engrenage source, to check #585 on a real library"
+    stopped: its older @auaust/metalbrain refuses to load; used a temporary project instead
+    created: 2026-12-28T19:54:42Z
+  - id: FR-a9b630
+    subject: planning issue check passes drafts publish refuses
+    tried: publish a plan dropping two sub-issues after check said ready
+    stopped: publish asked for the child's claim, then a resplit reason; kept one child, added the reason
+    created: 2026-12-28T19:54:49Z
