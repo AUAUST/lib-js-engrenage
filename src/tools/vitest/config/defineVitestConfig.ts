@@ -8,8 +8,11 @@ import type { Resolvable } from "#types";
  * Returns a Vite config function adding engrenage's Vitest config to the Vite
  * config, then merging `configs` over it in order. `.at(root)` roots both at the
  * project holding `root`, a directory or a file URL such as `import.meta.url`.
+ * A watcher restarts when a file the config read changes.
  */
-export const defineVitestConfig = createDefiner(defineVitestConfigAt);
+export const defineVitestConfig = createDefiner(defineVitestConfigAt, {
+  current: true,
+});
 
 function defineVitestConfigAt(
   load: () => Promise<LoadedConfig>,

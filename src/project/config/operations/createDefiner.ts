@@ -7,10 +7,13 @@ import { loadConfig } from "#project/config/services/loadConfig.ts";
 import type { LoadedConfig } from "#project/config/types";
 import type { Directory } from "#types";
 
-async function loadScopeConfig(cwd: Directory): Promise<LoadedConfig> {
+async function loadScopeConfig(
+  cwd: Directory,
+  load: (cwd?: Directory) => Promise<LoadedConfig>,
+): Promise<LoadedConfig> {
   const directory = resolve(cwd);
 
-  const config = await loadConfig(directory);
+  const config = await load(directory);
 
   const context = await config.resolve("structure.context");
 
@@ -35,19 +38,27 @@ export function createDefiner<Args extends readonly unknown[], Result>(
   define: (load: () => Promise<LoadedConfig>, ...args: Args) => Result,
   {
     scoped = false,
+    current = false,
   }: {
     /**
      * Resolves the scope holding the directory, a workspace's own config, instead
      * of its project root's.
      */
     scoped?: boolean;
+    /**
+     * Reloads the config when a file it read has changed, for a tool config a
+     * long-lived process builds again.
+     */
+    current?: boolean;
   } = {},
 ): Definer<Args, Result> {
   /** @effectful */
   function loadAt(directory?: Directory): Promise<LoadedConfig> {
+    const load = current ? loadConfig.current : loadConfig;
+
     return scoped
-      ? loadScopeConfig(directory ?? process.cwd())
-      : loadConfig(directory);
+      ? loadScopeConfig(directory ?? process.cwd(), load)
+      : load(directory);
   }
 
   // @debt an unbound definer, and Prettier's `package.json` reference, load the config of `process.cwd()`, not of the project owning the tool config file

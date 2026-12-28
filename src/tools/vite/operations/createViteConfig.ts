@@ -18,6 +18,7 @@ import {
   resolveDirectoryEnvironment,
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
+import { createConfigRestartPlugin } from "#tools/vite/plugins/createConfigRestartPlugin.ts";
 import { createEmittedManifestPlugin } from "#tools/vite/plugins/createEmittedManifestPlugin.ts";
 import { createEnvironmentRuntimesPlugin } from "#tools/vite/plugins/createEnvironmentRuntimesPlugin.ts";
 import { createStructureFilesPlugin } from "#tools/vite/plugins/createStructureFilesPlugin.ts";
@@ -123,6 +124,10 @@ export async function createViteConfig(
       imported: await listImportedScopes(config),
     }),
     plugins: [
+      createConfigRestartPlugin(`${pluginPrefix}:config-restart`, {
+        readFiles: config.context.readFiles,
+        isTesting,
+      }),
       createEnvironmentRuntimesPlugin(`${pluginPrefix}:environment-runtimes`, {
         execution,
         async resolveDirectoryEnvironment(directory) {

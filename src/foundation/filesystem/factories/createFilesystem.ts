@@ -27,11 +27,13 @@ import {
   some as toolkitSome,
   unique,
 } from "@auaust/toolkit/iterable";
-import { split, startsWith } from "@auaust/toolkit/string";
+import { split } from "@auaust/toolkit/string";
 
 import { readTextFile } from "#foundation/filesystem/operations/readTextFile.ts";
 import { createEntryLocator } from "#foundation/filesystem/utils/createEntryLocator.ts";
 import { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatcher.ts";
+import { isBelow } from "#foundation/filesystem/utils/isBelow.ts";
+import { isExcluded } from "#foundation/filesystem/utils/isExcluded.ts";
 import { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
 import { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";
 import { relativeWithin } from "#foundation/filesystem/utils/relativeWithin.ts";
@@ -63,14 +65,6 @@ async function restore({ path, original }: Backup) {
 }
 
 type PathMatcher = (path: File) => boolean;
-
-function isExcluded(file: File, excluded: PathMatcher): boolean {
-  const segments = split(file, "/");
-
-  return some(segments, (_, index) => {
-    return excluded(join(segments.slice(0, index + 1), "/"));
-  });
-}
 
 async function removeEmptyParents(root: Directory, file: File) {
   for (
@@ -110,15 +104,21 @@ async function readEntries(path: string) {
   }
 }
 
-function isBelow(directory: File, file: File): boolean {
-  return directory === "" || startsWith(file, `${directory}/`);
-}
-
 /**
  * Starts with nothing staged; each file is read from disk once, then served from
  * memory, so edits made outside it go unseen.
  */
-export function createFilesystem(root: Directory): Filesystem {
+export function createFilesystem(
+  root: Directory,
+  {
+    readFile = readTextFile,
+  }: {
+    /**
+     * Reads the file at an absolute path from disk, `undefined` when missing.
+     */
+    readFile?: typeof readTextFile;
+  } = {},
+): Filesystem {
   const contents = new Map<File, string | undefined>();
   const originals = new Map<File, string | undefined>();
 
@@ -128,7 +128,7 @@ export function createFilesystem(root: Directory): Filesystem {
 
   async function readLocated(file: File): Promise<string | undefined> {
     if (!contents.has(file)) {
-      const content = await readTextFile(resolveWithin(root, file));
+      const content = await readFile(resolveWithin(root, file));
 
       if (!contents.has(file)) {
         contents.set(file, content);

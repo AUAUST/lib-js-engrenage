@@ -4,6 +4,8 @@ export { createGlobMatcher } from "#foundation/filesystem/utils/createGlobMatche
 export { escapeGlob } from "#foundation/filesystem/utils/escapeGlob.ts";
 export { filesIn } from "#foundation/filesystem/utils/filesIn.ts";
 export { formatSyncResult } from "#foundation/filesystem/utils/formatSyncResult.ts";
+export { isBelow } from "#foundation/filesystem/utils/isBelow.ts";
+export { isExcluded } from "#foundation/filesystem/utils/isExcluded.ts";
 export { isMissingError } from "#foundation/filesystem/utils/isMissingError.ts";
 export { isWithin } from "#foundation/filesystem/utils/isWithin.ts";
 export { joinLocated } from "#foundation/filesystem/utils/joinLocated.ts";

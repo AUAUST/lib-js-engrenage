@@ -5,6 +5,7 @@ import type { MatchedWorkspace } from "#batiment/context";
 import type { LanguageRegistry } from "#batiment/languages";
 import type { Filesystem } from "#foundation/filesystem";
 import type { FindingReporter } from "#foundation/options";
+import type { ReadFiles } from "#project/config/apis";
 import type { ConfigFinding } from "#project/config/types/ConfigFinding.ts";
 import type { ConfigResolver } from "#project/config/types/ConfigResolver.ts";
 import type { Extension } from "#project/config/types/Extension.ts";
@@ -20,6 +21,11 @@ export interface ConfigContext {
    */
   readonly scopeDir: Directory;
   readonly filesystem: Filesystem;
+  /**
+   * The files read from disk for the config, across its workspaces, never the
+   * modules its config file imports.
+   */
+  readonly readFiles: ReadFiles;
   readonly configFile: File | undefined;
   readonly registry: Registry<Extension, ConfigResolver>;
   /**

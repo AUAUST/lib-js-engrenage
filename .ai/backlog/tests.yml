@@ -195,3 +195,14 @@ entries:
       - BL-74cba0
       - BL-374b02
     created: 2026-12-28T19:53:07Z
+  - id: BL-17d19b
+    title: Nothing checks an engrenage release beside the oldest metalbrain it accepts
+    sites:
+      - package.json
+      - src/tools/metalbrain/package/operations/openMetalbrain.ts
+    why: A function hosting/v1 gained later, taken without raising the minimum, stops a project holding that minimum
+    want: The build runs the packed engrenage beside the minimum its peer range names, and raising that minimum is a stated breaking change
+    facts:
+      - "metalbrain promises hosting/v1 only grows, so a newer metalbrain never stops an installed engrenage; source: metalbrain 0.6.1 README, Promised"
+      - "AUAUST/lib-js-metalbrain#34 checks the other direction, each metalbrain beside the engrenage releases projects hold; source: that issue"
+    created: 2026-12-28T20:14:46Z

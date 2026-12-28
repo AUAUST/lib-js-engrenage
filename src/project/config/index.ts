@@ -1,5 +1,5 @@
 // @barrel apis
-
+export type * from "#project/config/apis";
 // @end
 
 // @barrel types
@@ -23,6 +23,7 @@ export { validateConfig } from "#project/config/operations/validateConfig.ts";
 // @barrel factories
 export { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 export { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
+export { createReadFiles } from "#project/config/factories/createReadFiles.ts";
 // @end
 
 // @barrel services

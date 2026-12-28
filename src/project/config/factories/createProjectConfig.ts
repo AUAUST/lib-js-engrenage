@@ -23,6 +23,7 @@ import {
 } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { unpresettable } from "#project/config/constants";
+import { createReadFiles } from "#project/config/factories/createReadFiles.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { loadPresetLayers } from "#project/config/operations/loadPresetLayers.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
@@ -36,6 +37,7 @@ import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
 import type { MatchedWorkspace } from "#batiment/context";
+import type { ReadFiles } from "#project/config/apis";
 import type {
   ConfigContext,
   ConfigResolver,
@@ -56,7 +58,8 @@ export function createProjectConfig({
   configFile,
   builtins = listBuiltinExtensions(),
   packages = new Map(),
-  filesystem = createFilesystem(root),
+  readFiles = createReadFiles(),
+  filesystem = createFilesystem(root, { readFile: readFiles.read }),
   reporter = createConsoleReporter(),
 }: {
   root: Directory;
@@ -70,6 +73,7 @@ export function createProjectConfig({
    * The extension standing for each package `raw` lists by name.
    */
   packages?: ReadonlyMap<PackageName, Extension>;
+  readFiles?: ReadFiles;
   filesystem?: Filesystem;
   reporter?: Reporter;
 }): LoadedConfig {
@@ -252,19 +256,13 @@ export function createProjectConfig({
   }): LoadedConfig {
     const directory = resolveWithin(root, dir);
 
-    const {
-      resolve,
-      input: readInput,
-      origin,
-      context,
-      validate: validateKeys,
-      forget,
-    } = createResolver<ConfigContext, ConfigSections>(
+    const resolver = createResolver<ConfigContext, ConfigSections>(
       input,
       {
         root: directory,
         scopeDir: dir,
         filesystem: view,
+        readFiles,
         reporter,
         configFile,
         registry,
@@ -304,14 +302,7 @@ export function createProjectConfig({
       },
     );
 
-    return freeze({
-      resolve,
-      input: readInput,
-      origin,
-      context,
-      validate: validateKeys,
-      forget,
-    });
+    return freeze(resolver);
   }
 
   const project = createConfig({

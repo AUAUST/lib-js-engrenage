@@ -177,3 +177,13 @@ entries:
       - "Same crash at e57bd5fff, 936ea14dd, 335348622 and 71e5e643c on 2026-12-23, so older than #1307; its start is unknown."
       - "With --flag unstable_native_nodejs_ts_config, eslint src/constants.ts passed at 71e5e643c on 2026-12-23: the default TypeScript config loader is suspected, not the code."
     created: 2026-12-23T04:14:06Z
+  - id: BL-432fda
+    title: A dev server or test watcher misses an engrenage config file created after it started
+    sites:
+      - src/project/config/services/loadConfig.ts
+      - src/tools/vite/plugins/createConfigRestartPlugin.ts
+    why: Only files the config looked up are watched, and a project without a config file records none for it
+    want: Creating the config file restarts the process as editing it does
+    facts:
+      - "The definers of ESLint, Vite and Vitest refresh only on a change to a file the loaded config read; source: loadConfig.current"
+    created: 2026-12-28T20:21:50Z

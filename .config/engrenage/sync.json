@@ -116,6 +116,7 @@
     "#project/commands/extension",
     "#project/commands/ports",
     "#project/config",
+    "#project/config/apis",
     "#project/config/constants",
     "#project/config/extension",
     "#project/config/types",

@@ -158,6 +158,7 @@
     "#project/commands/extension": "./src/project/commands/extension.ts",
     "#project/commands/ports": "./src/project/commands/ports/index.ts",
     "#project/config": "./src/project/config/index.ts",
+    "#project/config/apis": "./src/project/config/apis/index.ts",
     "#project/config/constants": "./src/project/config/constants.ts",
     "#project/config/extension": "./src/project/config/extension.ts",
     "#project/config/types": "./src/project/config/types/index.ts",

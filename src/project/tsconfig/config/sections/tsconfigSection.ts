@@ -6,7 +6,7 @@ import { createTsconfig } from "#project/tsconfig/factories/createTsconfig.ts";
 import type { Tsconfig } from "#project/tsconfig/types";
 import type { File } from "#types";
 
-const parserFor = memoizeByContext(({ root, filesystem }) => {
+const parserFor = memoizeByContext(({ root, filesystem, readFiles }) => {
   return memoize(
     // @debt the memo key holds the content of the base tsconfig only, so staged changes to a local tsconfig it extends are not seen within a pass
     (
@@ -17,6 +17,7 @@ const parserFor = memoizeByContext(({ root, filesystem }) => {
         root,
         path,
         filesystem,
+        readOutside: readFiles.read,
         content,
       });
     },

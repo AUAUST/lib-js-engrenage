@@ -3220,3 +3220,23 @@ entries:
     tried: publish a plan dropping two sub-issues after check said ready
     stopped: publish asked for the child's claim, then a resplit reason; kept one child, added the reason
     created: 2026-12-28T19:54:49Z
+  - id: FR-6d5343
+    subject: shape of a package's versioned agents contribution
+    tried: sample package too new for metalbrain, version stated beside instructions
+    stopped: it goes inside instructions as { version, entries }; two wrong samples, found from the tests
+    created: 2026-12-28T20:07:15Z
+  - id: FR-5a5436
+    subject: jiti evaluating engrenage sources
+    tried: loading a TypeScript ESLint config that imports the linked sources without the native flag
+    stopped: an undefined import while jiti evaluated the sources; injected the definer through a global in the test
+    created: 2026-12-28T20:14:38Z
+  - id: FR-5c1c63
+    subject: Vitest project servers and file watching
+    tried: restarting from the Vite server of a listed Vitest project
+    stopped: Vitest watches only through its root server; attached there in configureVitest
+    created: 2026-12-28T20:14:40Z
+  - id: FR-d43906
+    subject: fs.watch on a file on macOS
+    tried: fs.watch on single files to catch an edit from the call on
+    stopped: events of the first moments are lost, as with chokidar; compared modification times on a timer instead
+    created: 2026-12-28T20:42:30Z

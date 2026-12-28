@@ -91,11 +91,13 @@ async function loadTsconfigFiles(
     root,
     path,
     filesystem,
+    readOutside,
     content,
   }: {
     root: Directory;
     path: File;
     filesystem: Filesystem;
+    readOutside(file: File): Promise<string | undefined>;
     content: string | undefined;
   },
 ): Promise<ReadonlyMap<File, string | undefined>> {
@@ -141,7 +143,7 @@ async function loadTsconfigFiles(
           file,
           isWithin(root, file)
             ? await filesystem.read(file)
-            : await readTextFile(file),
+            : await readOutside(file),
         );
       }),
     );
@@ -152,6 +154,7 @@ async function readTsconfig(input: {
   root: Directory;
   path: File;
   filesystem: Filesystem;
+  readOutside(file: File): Promise<string | undefined>;
   content: string | undefined;
 }): Promise<() => ParsedCommandLine> {
   const compiler = await import("typescript");
@@ -167,11 +170,16 @@ export async function createTsconfig({
   root,
   path,
   filesystem,
+  readOutside = readTextFile,
   content,
 }: {
   root: Directory;
   path: File | undefined;
   filesystem: Filesystem;
+  /**
+   * Reads a file `extends` names outside `root`, `undefined` when missing.
+   */
+  readOutside?(file: File): Promise<string | undefined>;
   content?: string | undefined;
 }): Promise<Tsconfig> {
   const parsed = path === undefined
@@ -180,6 +188,7 @@ export async function createTsconfig({
         root,
         path,
         filesystem,
+        readOutside,
         content,
       });
 
