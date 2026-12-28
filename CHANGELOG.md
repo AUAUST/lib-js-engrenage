@@ -1,5 +1,50 @@
 # @auaust/engrenage
 
+## 0.37.0
+
+### Minor Changes
+
+- Change! engrenage to need, in a project declaring `@auaust/metalbrain`, its release 0.6.1 or any later one exporting `@auaust/metalbrain/hosting/v1`: beside one without that entry, commands stop on a message naming the package to update (5deaee622)
+  - Migrate: Install `@auaust/metalbrain` 0.6.1 or later with this release of `@auaust/engrenage`, in one command, then run `pnpm engrenage sync`.
+- Remove! the `agents.rules` slot (5deaee622)
+  - Migrate:
+    1. Move each rule generator to a package, exporting from `./agents/rules` a default `{ version: "1.0", entries: [{ name, load }] }`.
+    2. Export at least one instruction from its `./agents`.
+    3. List it in `extensions`.
+- Remove! the `agents.fillers` slot (5deaee622)
+  - Migrate: State the filled text as a slot of the instruction definition whose Markdown holds it, as `defineInstruction` of `@auaust/metalbrain/instructions` types it.
+- Change! the sync targets `citations`, `fragment-files`, `readings`, `records`, `table-cells` and `word-caps` to one target, `agent-files` (5deaee622)
+  - Migrate: Name `agent-files` where a script passes one of them to `engrenage sync`.
+- Remove! `createClaudeSettingsStep` from `@auaust/engrenage/metalbrain/claude` (5deaee622)
+  - Migrate: Run `pnpm engrenage init`, which asks for the settings as part of the agent setup.
+- Change! `defineMetalbrainConfig` to state `localFiles` and `foreignDirectives` itself, refusing them as options (5deaee622)
+  - Migrate: Move the patterns of `localFiles` to `git.local.files` in the engrenage config, and drop `foreignDirectives`.
+- Add the export `@auaust/engrenage/agents/rules`, listing the project map as a rule metalbrain generates (5deaee622)
+- Change `engrenage init` to offer the agent setup parts metalbrain names, each asked for once (5deaee622)
+- Fix every command stopping on a listed package whose agent instructions are too new for the installed `@auaust/metalbrain`: they are left out with a warning naming the package to update, and what they installed stays (5deaee622)
+
+### Patch Changes
+
+- Fix `engrenage gate --worktree` passing over type-aware ESLint errors a change causes in files importing the changed ones: it lints the whole project, still fixing only the changed files (90b6953c8)
+- Add `checkedAtDelivery` to the entries of the `gate.steps` slot: `gate --worktree` also runs the step's whole-project `check` (90b6953c8)
+- Change `engrenage gate --all` to leave ESLint warnings out of its report (90b6953c8)
+- Fix `batiment/import-effects` charging nothing for the modules an eager `import.meta.glob` loads in a Vite project (3b284fc9b)
+- Add `readsDependencies` to the generators of the `generators` config key: the gate then runs the generator, a workspace's included, when the lockfile changes (56826dc0b)
+- Add the `generators.dependencies` slot, for extensions to name the files recording the project's dependencies (56826dc0b)
+- Change `engrenage gate --all` to lint a project's environments side by side, as many at once as half the machine's cores and memory hold (1134f2710)
+- Add a check to the library workflows' build job, importing each published entry on the minimum Node of `engines.node` when it is below the development Node (be188fb55)
+- Fix ESLint, Vite and Vitest processes keeping the engrenage config, `package.json` and tsconfigs they first read: the next lint reads an edited one, and a dev server or watcher restarts on it (b3cb55ed6)
+- Add `loadConfig.current`, loading the config again when a file it read has changed (b3cb55ed6)
+- Add a synced `build` script running `shopify app build` in projects holding a `shopify.app*.toml` (0ccaf3c20)
+- Add the `shopify.appConfig` option naming the app config `build` uses, required when the project holds several (0ccaf3c20)
+- Fix Vite builds copying the static directory's structure files, such as `.namespace.json` and `.gitkeep`, into their outputs (1f4040655)
+- Change the check of an agent's stop to refuse only over lint errors no fix resolves, type errors, changesets and lint suppressions in the files that agent changed: it waits on no other gate, writes no project file, and runs no test, generator or configured command, which the commit gate still runs (236082e10)
+- Add `stop` to the entries of the `gate.steps` slot, a step's check of the files an agent changed when it stops (236082e10)
+- Fix a refused agent being refused again on unchanged files because another agent wrote elsewhere (236082e10)
+- Fix sync writing `engrenage vite build` as the `build` script of a project that installs Vite without a Vite config file at its root (beccff5b2)
+- Fix `ci:build` leaving out workspaces: in a project with workspaces, sync writes it to run the root's `build` script, then that of each workspace having one, and `ci` runs it (b8cc9b728)
+- Fix errors and warnings on a workspace's `environments` options, and on the `runtime.node` they fall back to, reading as the root's: they now name the workspace (95392d85d)
+
 ## 0.36.0
 
 ### Minor Changes
