@@ -125,6 +125,8 @@ taps:
   - {id: IL-8c3e47, at: 2026-12-28T17:43:35Z, note: "issue and plan reads past the limit, three calls"}
   - {id: IL-b7ed25, at: 2026-12-28T17:43:37Z, note: "open issues listed with gh, refused by the hook"}
   - {id: IL-f6c729, at: 2026-12-28T17:54:03Z, note: npm run instead of pnpm}
+  - {id: IL-b7ed25, at: 2026-12-28T23:17:37Z, note: reading issues with raw gh}
+  - {id: IL-cd368b, at: 2026-12-28T23:17:39Z, note: unbounded command output}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

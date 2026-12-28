@@ -226,6 +226,19 @@ describe("a plugin an extension object builds from the config", () => {
     expect(await loadInfoRules(project.root)).toContain("subject/no-foo");
   });
 
+  test("refuses entries beside another pack's rule for a rule it lacks", async () => {
+    const project = createProject(
+      contribute(`
+        load: () => () => (${plugin()}),
+        rulesBeside: { "other/rule": { "subject/no-missing": "off" } },
+      `),
+    );
+
+    await expect(createConfigs(project.root)).rejects.toThrow(
+      'its entry sets "subject/no-missing" beside "other/rule", which is no rule of it',
+    );
+  });
+
   test("runs each rule on the files its entry states", async () => {
     const project = createProject(
       contribute(`

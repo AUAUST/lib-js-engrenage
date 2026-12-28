@@ -1,6 +1,7 @@
 import type { LintPack } from "#tools/eslint/types/LintPack.ts";
 import type { Plugin } from "#tools/eslint/types/Plugin.ts";
 import type { RuleFiles } from "#tools/eslint/types/RuleFiles.ts";
+import type { Rules } from "#tools/eslint/types/Rules.ts";
 
 /**
  * A plugin contributed to `eslint.packs`, read by the pack convention.
@@ -20,4 +21,8 @@ export interface LintLibrary {
    * The files its entry states, by prefixed rule name.
    */
   readonly ruleFiles: Readonly<Record<string, RuleFiles>>;
+  /**
+   * The entries its rules take beside another pack's rule, by that rule's name.
+   */
+  readonly rulesBeside: Readonly<Record<string, Rules>>;
 }

@@ -1,7 +1,7 @@
 import { defineConfig } from "eslint/config";
 
 import { isModuleEntry } from "@auaust/nexus/extensions";
-import { isFunction, isNonEmptyArray } from "@auaust/toolkit";
+import { isArray, isFunction, isNonEmptyArray } from "@auaust/toolkit";
 import { filter, flatMap, includes, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, hasOwn, keys, record } from "@auaust/toolkit/object";
@@ -37,7 +37,7 @@ async function loadLibrary(
   entry: PackEntry,
   config: LoadedConfig,
 ): Promise<LintLibrary> {
-  const { ruleFiles } = entry;
+  const { ruleFiles, rulesBeside } = entry;
 
   const loaded = await loadLazy(entry);
 
@@ -52,7 +52,55 @@ async function loadLibrary(
   return readLintLibrary(extension, built ? await loaded(config) : loaded, {
     built,
     ruleFiles,
+    rulesBeside,
   });
+}
+
+function isTurnedOn(entry: Rules[string]): boolean {
+  const severity = isArray(entry) ? entry[0] : entry;
+
+  return severity !== undefined && severity !== "off" && severity !== 0;
+}
+
+function listActiveRules(
+  { packs }: LintLibrary,
+  taken: readonly string[] | undefined,
+  typeAware: boolean,
+): string[] {
+  return flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
+    if (!includes(taken ?? [], name)) {
+      return [];
+    }
+
+    const run = entries<Rules>({ ...rules, ...(typeAware && typeChecked) });
+
+    return map(
+      filter(run, ([, entry]) => isTurnedOn(entry)),
+      ([rule]) => rule,
+    );
+  });
+}
+
+/**
+ * Replaces the entries of `rules` by those `rulesBeside` states beside a
+ * rule of `active`.
+ */
+function settleBeside(
+  rules: Rules,
+  rulesBeside: LintLibrary["rulesBeside"],
+  active: ReadonlySet<string>,
+): Rules {
+  const stated: Rules = record(
+    flatMap(entries(rulesBeside), ([rule, beside]) => {
+      return active.has(rule) ? entries<Rules>(beside) : [];
+    }),
+  );
+
+  return record(
+    map(entries<Rules>(rules), ([rule, entry]) => {
+      return [rule, getOwn(stated, rule) ?? entry] as const;
+    }),
+  );
 }
 
 function createPackConfigs({
@@ -189,7 +237,15 @@ export async function createPackRules({
     }),
   );
 
-  const configs = flatMap(libraries, ({ prefix, packs, ruleFiles }, index) => {
+  const active = new Set(
+    flatMap(libraries, (library, index) => {
+      return listActiveRules(library, taken[index], typeAware);
+    }),
+  );
+
+  const configs = flatMap(libraries, (library, index) => {
+    const { prefix, packs, ruleFiles, rulesBeside } = library;
+
     return flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
       if (!includes(taken[index], name)) {
         return [];
@@ -200,7 +256,7 @@ export async function createPackRules({
       return [
         ...createPackConfigs({
           name: pack,
-          rules,
+          rules: settleBeside(rules, rulesBeside, active),
           files: ["files.code"],
           ruleFiles,
           scopes,
@@ -208,7 +264,7 @@ export async function createPackRules({
         ...(typeAware
           ? createPackConfigs({
               name: `${pack}/type-aware`,
-              rules: typeChecked,
+              rules: settleBeside(typeChecked, rulesBeside, active),
               files: typeAwareFiles,
               ruleFiles,
               scopes,

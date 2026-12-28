@@ -48,6 +48,24 @@ export default {
             files: ["files.code"],
           },
         },
+        rulesBeside: {
+          "toolkit/prefer-type-guard": {
+            "engrenage/no-runtime-typeof": [
+              "error",
+              {
+                ignore: [
+                  "bigint",
+                  "boolean",
+                  "function",
+                  "number",
+                  "string",
+                  "symbol",
+                ],
+              },
+            ],
+            "engrenage/no-typeof-undefined": "off",
+          },
+        },
         async load() {
           const {
             createDefaultsPlugin,

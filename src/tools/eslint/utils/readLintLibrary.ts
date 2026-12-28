@@ -83,8 +83,8 @@ function checkRules(
  * Reads the plugin `extension` contributes by the pack convention, `built` from
  * a scope's config or loaded as is.
  *
- * @throws {Error} The plugin breaks the convention, or `ruleFiles` names
- * a rule it lacks.
+ * @throws {Error} The plugin breaks the convention, or `ruleFiles` or
+ * `rulesBeside` names a rule it lacks.
  */
 export function readLintLibrary(
   extension: string,
@@ -92,9 +92,11 @@ export function readLintLibrary(
   {
     built,
     ruleFiles = {},
+    rulesBeside = {},
   }: {
     built: boolean;
     ruleFiles?: Readonly<Record<string, RuleFiles>> | undefined;
+    rulesBeside?: Readonly<Record<string, Rules>> | undefined;
   },
 ): LintLibrary {
   const findings: string[] = [];
@@ -176,6 +178,16 @@ export function readLintLibrary(
     }
   }
 
+  for (const [beside, rules] of entries(rulesBeside)) {
+    for (const id of keys(rules)) {
+      if (findRule(plugin, prefix, id) === undefined) {
+        findings.push(
+          `its entry sets "${id}" beside "${beside}", which is no rule of it`,
+        );
+      }
+    }
+  }
+
   if (isNonEmptyArray(findings)) {
     throw new Error(
       `Invalid lint plugin of "${extension}":\n${join(findings, "\n")}`,
@@ -188,5 +200,6 @@ export function readLintLibrary(
     plugin,
     packs,
     ruleFiles,
+    rulesBeside,
   };
 }

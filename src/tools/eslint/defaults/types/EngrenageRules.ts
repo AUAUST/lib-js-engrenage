@@ -273,7 +273,7 @@ export interface EngrenageRules {
    * Use `is<Type>` helpers instead of runtime `typeof` comparisons (except
    * `typeof x === "undefined"`).
    */
-  "engrenage/no-runtime-typeof"?: Linter.RuleEntry<[]>;
+  "engrenage/no-runtime-typeof"?: Linter.RuleEntry<EngrenageNoRuntimeTypeof>;
   /**
    * Disallow passing single-element arrays to `Promise` methods.
    *
@@ -1365,6 +1365,23 @@ type EngrenageNoPromiseExecutorReturn =
   | [
       {
         allowVoid?: boolean;
+      },
+    ];
+
+// ----- engrenage/no-runtime-typeof -----
+type EngrenageNoRuntimeTypeof =
+  | []
+  | [
+      {
+        ignore?: (
+          | "bigint"
+          | "boolean"
+          | "function"
+          | "number"
+          | "object"
+          | "string"
+          | "symbol"
+        )[];
       },
     ];
 

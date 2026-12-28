@@ -9,7 +9,7 @@ import {
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { freeze, isFunction, isString } from "@auaust/toolkit";
+import { freeze, isFunction, isPlainObject, isString } from "@auaust/toolkit";
 import { flatMap } from "@auaust/toolkit/array";
 
 import { eslint } from "#constants";
@@ -406,6 +406,12 @@ export const packEntry: StandardSchemaV1<unknown, PackEntry> = object({
           array(custom<ScopeReference>(isString, "Expected a file scope")),
         ),
       }),
+    ),
+  ),
+  rulesBeside: optional(
+    record(
+      string(),
+      custom<Rules>(isPlainObject, "Expected an object of rule entries"),
     ),
   ),
   load: custom<PackEntry["load"]>(isFunction, "Expected a load function"),

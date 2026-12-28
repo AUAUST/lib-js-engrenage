@@ -105,3 +105,69 @@ describe("engrenage's packs", () => {
     expect(active).not.toContain("engrenage/prefer-valued-return");
   });
 });
+
+describe("runtime `typeof` tests beside toolkit's packs", () => {
+  const tests = `export function check(x: unknown, kind: string) {
+  return [
+    typeof x === "string",
+    "function" !== typeof x,
+    typeof x === "undefined",
+    typeof x === "object",
+    typeof x === kind,
+  ];
+}
+`;
+
+  async function listTypeofReports(toolkit: string) {
+    const { root } = createTemporaryProject({
+      "package.json": '{"name":"sample","type":"module"}',
+      ".config/engrenage.ts": `export default { extensions: { "@auaust/toolkit": ${toolkit} } };`,
+      "node_modules/@auaust/toolkit/package.json": JSON.stringify({
+        name: "@auaust/toolkit",
+        type: "module",
+        exports: { "./eslint": "./eslint.js" },
+      }),
+      "node_modules/@auaust/toolkit/eslint.js": `export { default } from ${JSON.stringify(import.meta.resolve("@auaust/toolkit/eslint"))};`,
+      [file]: tests,
+    });
+
+    const eslint = new ESLint({
+      cwd: root,
+      overrideConfigFile: true,
+      overrideConfig: await createEslintConfig(await loadConfig(root), {
+        typeAware: false,
+      }),
+    });
+
+    const [result] = await eslint.lintFiles([file]);
+
+    return map(
+      filter(result?.messages ?? [], ({ ruleId }) => {
+        return /typeof|type-guard/.test(ruleId ?? "");
+      }),
+      ({ line, ruleId }) => `${line} ${ruleId}`,
+    );
+  }
+
+  test("get toolkit's report alone where a guard covers them", async () => {
+    expect(await listTypeofReports("true")).toEqual([
+      "3 toolkit/prefer-type-guard",
+      "4 toolkit/prefer-type-guard",
+      "5 toolkit/prefer-type-guard",
+      "6 engrenage/no-runtime-typeof",
+      "7 engrenage/no-runtime-typeof",
+    ]);
+  });
+
+  test("get engrenage's where the project leaves toolkit's pack out", async () => {
+    expect(
+      await listTypeofReports('{ "eslint.packs": { preferences: false } }'),
+    ).toEqual([
+      "3 engrenage/no-runtime-typeof",
+      "4 engrenage/no-runtime-typeof",
+      "5 engrenage/no-typeof-undefined",
+      "6 engrenage/no-runtime-typeof",
+      "7 engrenage/no-runtime-typeof",
+    ]);
+  });
+});

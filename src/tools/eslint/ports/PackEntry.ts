@@ -1,7 +1,12 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
 
 import type { Lazy } from "#foundation/modules";
-import type { PackPluginFactory, Plugin, RuleFiles } from "#tools/eslint/types";
+import type {
+  PackPluginFactory,
+  Plugin,
+  RuleFiles,
+  Rules,
+} from "#tools/eslint/types";
 
 /**
  * An ESLint plugin, or a function building it from a scope's config, whose
@@ -23,6 +28,12 @@ export interface PackEntry
    * name; naming a rule the plugin lacks fails.
    */
   readonly ruleFiles?: Readonly<Record<string, RuleFiles>> | undefined;
+  /**
+   * The entries its rules take instead of their packs' in a scope where a taken
+   * pack turns on the rule each key names, such as `off` beside a rule reporting
+   * the same code; naming a rule the plugin lacks fails.
+   */
+  readonly rulesBeside?: Readonly<Record<string, Rules>> | undefined;
 }
 
 declare global {

@@ -3272,3 +3272,8 @@ entries:
     tried: stubbing eslint-plugin-sonarjs beside a packed engrenage
     stopped: the hook process still resolved the checkout copy, cause untraced; timed imports in isolation instead
     created: 2026-12-28T23:07:35Z
+  - id: FR-995cf7
+    subject: zsh glob refusing unquoted patterns
+    tried: unquoted `--include=*.ts` and `data/*.json` in searches
+    stopped: zsh fails the command on no match; searched the paths otherwise
+    created: 2026-12-28T23:17:25Z
