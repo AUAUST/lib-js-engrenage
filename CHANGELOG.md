@@ -1,5 +1,75 @@
 # @auaust/engrenage
 
+## 0.36.0
+
+### Minor Changes
+
+- Change! commands an extension contributes to `cli.commands` to take the types of `@auaust/extendo` 0.3: one declared with 0.2 still runs but no longer type-checks (67f4c4a71)
+  - Migrate: Where `package.json` declares `@auaust/extendo`, set it to `^0.3.0`, install, then apply what `pnpm engrenage migrations @auaust/extendo` prints.
+- Change the help of a command group to detail only its direct subcommands, and to count the unavailable commands with the call listing them (67f4c4a71)
+- Change! the slots an extension owns to state their policy in `kind` alone, `cardinality` being no longer read (474abd7b3)
+  - Migrate: In each slot declaration stating `cardinality: "one"`, state `kind: "bucket"` instead; an extension only contributing to slots needs no change.
+- Change! a slot declaration stating `kind: "data"` to be refused (474abd7b3)
+  - Migrate: State `kind: "list"`, or `kind: "bucket"` where it also stated `cardinality: "one"`.
+- Change! an entry of a hook slot, such as `sync.done`, to be refused when its `load` gives a module without a default export, instead of taking the module's only export (474abd7b3)
+  - Migrate: Export the subscriber as `default`, or select it in `load`: `const { name } = await import("…"); return name;`.
+- Change! an entry's fields that its slot does not know to be left out of the entry the slot's readers receive, instead of kept (474abd7b3)
+- Add contributions stating the version of the slot they are written for, as `{ version, entries }`, and `formerNames` on extensions, slots and entries, by which configs and packages may still name them (474abd7b3)
+- Change! `agents.instructions` to be read as the installed `@auaust/metalbrain` declares it, unknown fields being left out and named, and an installed metalbrain declaring no such slot being refused (1a6d3401b)
+  - Migrate: Set `@auaust/metalbrain` to `^0.5.1` and install it together with this release of `@auaust/engrenage`, in one command, then apply what `pnpm engrenage migrations @auaust/metalbrain` prints.
+- Change! a project listing a package that states only agent instructions to require `@auaust/metalbrain`, which says where packages state them, the refusal naming it (1a6d3401b)
+  - Migrate: In a project listing such a package without `@auaust/metalbrain` installed, install it or remove the package from `extensions`.
+- Change errors on contributions to `agents.instructions` to name the installed `@auaust/metalbrain` as the owner of the contract, and as the package to update when it is behind (1a6d3401b)
+- Remove! `agentsPackageSource` and `instructionEntry` from `@auaust/engrenage/metalbrain/constants` (1a6d3401b)
+  - Migrate: Import them from `@auaust/metalbrain/instructions/constants`.
+- Change! config loading to refuse two files of one tool differing only by extension, such as `eslint.config.js` beside `eslint.config.ts`, instead of silently reading the first (20e3f77b2)
+  - Migrate: Delete the file the error names that the project does not use.
+- Remove! from `@auaust/engrenage/options/internals` `declare`, `declareList`, `declareObject`, `declareRecord`, `declareReference`, `closedObjectSchema`, `listOptionSchema`, `describeDefault`, `renderOptionPath`, `resolveListOption`, `unset`, and the types `Declaration`, `Default`, `Description`, `InputOf`, `ListAdjustment`, `ListOption`, `ManagedListOption`, `ObjectDeclaration`, `ObjectInput`, `OptionPath` and `OutputOf`, now in `@auaust/nexus/options` (6c4d10721)
+  - Migrate:
+    1. Add `@auaust/nexus` to your dependencies and import them from `@auaust/nexus/options`; `@auaust/engrenage/extensions` also exports the declarers but `declareReference`.
+    2. Rewrite `resolveListOption(option, defaults, "a.b", reporter)` as `resolveListOption(option, defaults, { path: ["a", "b"], report })`.
+- Remove! `createInputReader`, `InputLayer` and `ValueOrigin` from `@auaust/engrenage/options/internals` (6c4d10721)
+  - Migrate: Use `readOptions`, `OptionSource` and `OptionOrigin` of `@auaust/nexus/options`, whose shapes differ.
+- Remove! every other merging and reading helper and type from `@auaust/engrenage/options/internals`, such as `mergeLayers`, `resolveDefault`, `createOptionSchema` and `WarningReporter`, none having a replacement (6c4d10721)
+- Change! `createResolver` of `@auaust/engrenage/options/internals` to require `owner`, the package whose options it reads, and to take `report` instead of `reporter` (6c4d10721)
+  - Migrate: Pass `owner: { name, version }`, as `report` a function receiving each finding, and from `defaults` sources `{ name, kind: "default", value }` instead of `{ name, values }`.
+- Change! `validate` of `@auaust/engrenage/options/internals` to take no `locate` (6c4d10721)
+  - Migrate: Drop its fourth argument, and name the source in `subject`.
+- Remove! `agentLoaderEntry` from `@auaust/engrenage/metalbrain/constants` (6c4d10721)
+  - Migrate: Use `agentFillerEntry`, `agentRuleEntry` or `stopCheckEntry`, the schema of each slot it covered.
+- Change! options taking an object, such as `format`, `src`, `git` or `agents`, to refuse an array, a class instance or any other object that is not plain (6c4d10721)
+  - Migrate: Write a plain object, or remove the option where it held an empty array.
+- Add a third argument to a section's `resolve`, the reading of its option: `reading.resolve(context)` gives the option's value and `reading.entry(key)` the reading of one entry, without restating the option's path (469f9fcdf)
+- Change! an option's own `resolve` and `adjust` to take the shapes of `@auaust/nexus/options`, whose declarers the extension entry now exports (469f9fcdf)
+  - Migrate:
+    1. Rewrite `declaration.resolve(input, context, "a.b")` as `declaration.resolve(input, { context, path: ["a", "b"] })`.
+    2. Rewrite `adjust(input, fallback, context, path)` as `adjust(input, fallback, { context, path })`, `path` listing keys.
+    3. Drop a context's `reporter` held for `declareList`.
+- Change! the `merge` of `declare` to take the kinds `replace`, `list` and `tree` alone (469f9fcdf)
+  - Migrate: Instead of `object`, `record` or `reference`, declare the option with `declareObject` or `declareRecord`, which merge their members.
+- Change! the origin of a value to the shape of `@auaust/nexus/options` (469f9fcdf)
+  - Migrate: In what `config.origin` returns, read `kind` for `layer`, `"statement"` for `"input"`, and `source` for a default's `name`.
+- Change the messages on invalid options to name the config file or preset setting each one, beside its whole path (469f9fcdf)
+- Change! the context a field contributed to a language resolves with to hold no `reporter` (469f9fcdf)
+  - Migrate: Stop reading `reporter` in the field's declaration, and refuse an invalid value in its schema.
+
+### Patch Changes
+
+- Change `engrenage init` to tell a project holding `engrenage.config.*` at its root that new projects hold it in `.config/`, the root form staying accepted (30e6c0984)
+- Add `ExtensionChoice`, `ListAdjustment`, `ListOption` and `ManagedListOption` to the types of `@auaust/engrenage/config`, by which declarations emitted from its options name them (6c4d10721)
+- Fix `engrenage eslint`, `eslint:fix` and `eslint:suppress` hanging or failing on absolute paths and globs inside the project (de652e9e2)
+- Fix the edit hook labelling `info` rules `warn` when the ESLint config resets them for other files (de652e9e2)
+- Add to what `sync` and `gate` print the notices and warnings on extensions: former names still written, upgraded contributions, fields ignored; the commit hooks print none (1dbdd76b4)
+- Change the gate to start fewer git processes, `HEAD` and the index's location no longer being read again while neither can change (e6765c58c)
+- Fix the stop hook letting through unreported failures when files changed between the gate's checks and its end (e6765c58c)
+- Add `github.lintJob`, off by default, to run ESLint in a job of its own in the library workflows, through a synced `ci:lint` script, the check job leaving it out (46849adcd)
+- Change the warnings on options, such as a list stating an item twice, to print once in `sync` and `gate` alone, with notices on former names and forms still written, instead of in every command and hook (8ee2f0e72)
+- Change the messages on a contributed field to name the file and role setting it (8ee2f0e72)
+- Change messages of `@auaust/metalbrain` on an option engrenage states, such as "Skills need `preferred`", to name where the project sets it: the engrenage config or `package.json` (29c9a6487)
+- Fix `batiment/readonly-constants` refusing a schema for members that only state its types, such as a typed `StandardSchemaV1` or a Valibot schema (5f2c5e5d7)
+- Change the optional fields of the entries an extension contributes to accept an explicit `undefined`, as unset (b64567a97)
+- Fix unknown options reported one per object and run: each is now listed, with the known option it likely misspells (af302e5c6)
+
 ## 0.35.0
 
 ### Minor Changes
