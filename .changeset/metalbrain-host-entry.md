@@ -2,8 +2,8 @@
 "@auaust/engrenage": minor
 ---
 
-- Change! engrenage to need, in a project declaring `@auaust/metalbrain`, its release 0.6.0, the first exporting `@auaust/metalbrain/hosting/v1`: beside one without it, commands stop on a message naming the package to update
-  Migrate: Install `@auaust/metalbrain` 0.6.0 with this release of `@auaust/engrenage`, in one command, then run `pnpm engrenage sync`.
+- Change! engrenage to need, in a project declaring `@auaust/metalbrain`, its release 0.6.0 or any later one exporting `@auaust/metalbrain/hosting/v1`: beside one without it, commands stop on a message naming the package to update
+  Migrate: Install `@auaust/metalbrain` 0.6.0 or later with this release of `@auaust/engrenage`, in one command, then run `pnpm engrenage sync`.
 - Remove! the `agents.rules` slot
   Migrate:
   1. Move each rule generator to a package, exporting from `./agents/rules` a default `{ version: "1.0", entries: [{ name, load }] }`.

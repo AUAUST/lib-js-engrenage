@@ -397,6 +397,7 @@ taps:
   - {id: FR-3637ac, at: 2026-12-28T02:02:50Z, note: pnpm refusing scripts on outdated install}
   - {id: FR-886019, at: 2026-12-28T15:16:34Z, note: NODE_PATH inherited from a metalbrain session}
   - {id: FR-b10ca8, at: 2026-12-28T15:16:36Z, note: init test timing out under the whole suite}
+  - {id: FR-9bc30a, at: 2026-12-28T16:49:36Z, note: "shippedDataImports then init timed out at 10000ms in two commit gates, 2026-12-28; the first passed alone in 4s"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
