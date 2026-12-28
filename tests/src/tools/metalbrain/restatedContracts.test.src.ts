@@ -45,8 +45,10 @@ test("engrenage states its instructions in the version metalbrain reads", async 
   });
 });
 
-test("metalbrain has a runtime for each agent engrenage recognises itself", () => {
-  expect(listAgents()).toEqual(expect.arrayContaining([...recognisedAgents]));
+test("metalbrain has a runtime for each agent engrenage recognises itself", async () => {
+  expect(await listAgents()).toEqual(
+    expect.arrayContaining([...recognisedAgents]),
+  );
 });
 
 test("engrenage and metalbrain name the same agent files and settings part", async () => {

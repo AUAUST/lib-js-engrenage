@@ -14,7 +14,7 @@ async function loadOwnFiles(root: Directory): Promise<Globs> {
   const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
 
   return flatMap(
-    filter(listFiles(), ({ local }) => local),
+    filter(await listFiles(), ({ local }) => local),
     ({ globs }) => globs,
   );
 }

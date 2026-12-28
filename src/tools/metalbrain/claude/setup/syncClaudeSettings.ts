@@ -43,5 +43,5 @@ export async function syncClaudeSettings(
     await installSettings(loaded);
   }
 
-  await writeSyncedFiles(loaded, ["settings"]);
+  await writeSyncedFiles(loaded, { parts: ["settings"] });
 }

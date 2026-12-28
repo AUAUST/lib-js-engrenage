@@ -20,9 +20,9 @@ function createProject(exports: Readonly<Record<string, string>>) {
       exports: { [surface]: "./own.js" },
       devDependencies: { "@auaust/metalbrain": "^1.0.0" },
     }),
-    "own.js": 'export const listAgents = () => ["own source"];',
+    "own.js": 'export const listAgents = async () => ["own source"];',
     "node_modules/@auaust/metalbrain/package.json": renderManifest({ exports }),
-    "node_modules/@auaust/metalbrain/release.js": 'export const listAgents = () => ["release"];',
+    "node_modules/@auaust/metalbrain/release.js": 'export const listAgents = async () => ["release"];',
   });
 }
 
@@ -31,7 +31,7 @@ test("the package's own repository loads the release it declares, not its source
 
   const { listAgents } = await loadMetalbrain(root, ["listAgents"]);
 
-  expect(listAgents()).toEqual(["release"]);
+  await expect(listAgents()).resolves.toEqual(["release"]);
 });
 
 test.each([

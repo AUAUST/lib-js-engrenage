@@ -16,7 +16,7 @@ export async function locateMetalbrainFile(
 ): Promise<FileLocation> {
   const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
 
-  const listed = find(listFiles(), (file) => file.name === name);
+  const listed = find(await listFiles(), (file) => file.name === name);
 
   if (listed === undefined) {
     throw new Error(

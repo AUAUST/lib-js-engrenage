@@ -19,7 +19,7 @@ async function listAgentFiles(root: Directory): Promise<Globs> {
   const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
 
   return flatMap(
-    filter(listFiles(), ({ name, local }) => {
+    filter(await listFiles(), ({ name, local }) => {
       return local || name === "records";
     }),
     ({ globs }) => globs,

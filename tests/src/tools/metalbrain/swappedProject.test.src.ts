@@ -1,5 +1,5 @@
-import { appendFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { appendFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 import { expect, test } from "vitest";
 
@@ -7,6 +7,7 @@ import { filter, map } from "@auaust/toolkit/array";
 import { startsWith, trim } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { runSync } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createHostedProject } from "#tests/helpers/createHostedProject.ts";
 import { createInitContext } from "#tests/helpers/createInitContext.ts";
@@ -94,6 +95,52 @@ test(
     run(project.root, "engrenage", "sync", "--check");
   },
 );
+
+test("sync writes a part of the agent files only a later metalbrain has", async () => {
+  const project = createProject();
+
+  const entry = join(installMetalbrain(project.root), "dist/hosting/v1.mjs");
+
+  renameSync(entry, join(dirname(entry), "release.mjs"));
+
+  writeFileSync(
+    entry,
+    `import { openProject as open, syncProject as sync } from "./release.mjs";
+
+export * from "./release.mjs";
+
+const parts = ["generated-rules", "instructions", "references", "settings", "later"];
+
+let filesystem;
+
+export function openProject(root, host) {
+  filesystem = host.filesystem;
+
+  return open(root, host);
+}
+
+export async function syncProject(project, { parts: named = parts, except = [] } = {}) {
+  const written = named.filter((part) => !except.includes(part));
+
+  await sync(project, { parts: written.filter((part) => part !== "later") });
+
+  if (written.includes("later")) {
+    await filesystem.write(".claude/later.md", written.join());
+  }
+}
+`,
+  );
+
+  const config = await loadConfig(project.root, {
+    reporter: createTestReporter(),
+  });
+
+  expect(await runSync(config, { names: ["agents"] })).toEqual([]);
+
+  await expect(
+    config.context.filesystem.read(".claude/later.md"),
+  ).resolves.toBe("generated-rules,instructions,later");
+});
 
 test.each([
   {

@@ -135,6 +135,67 @@ describe("listed packages", () => {
     },
   );
 
+  test(
+    "keeps what a listed package installed once its contribution is too new to read, its blocks as written",
+    { timeout: measuredTimeout({ secondsAlone: 3 }) },
+    () => {
+      function renderRules(version: string) {
+        return `export default { version: "${version}", entries: [{ name: "subjects", load: async () => [{ name: "subjects/one", text: "One." }] }] };`;
+      }
+
+      const project = createProject({
+        exports: { "./agents": "./agents.js", "./agents/rules": "./rules.js" },
+      });
+
+      project.write(`${directory}/rules.js`, renderRules("1.0"));
+
+      const laterText = body.replace("Know", "Later, know");
+
+      const generated = ".claude/rules/subjects/one.md";
+
+      const rule = ".claude/rules/subject.md";
+
+      const reference = `<!-- @reference ${name}/metalbrain/rules/subject.md -->`;
+
+      project.write(rule, `${reference}\n<!-- @end -->\n`);
+
+      function syncAll() {
+        const { status, output } = runExecutable(project.root, [
+          "engrenage",
+          "sync",
+          "agents",
+          "blocks",
+        ]);
+
+        expect(status, output).toBe(0);
+
+        return output;
+      }
+
+      syncAll();
+
+      const installed = project.read(rule);
+
+      expect(installed).toContain("Know the subject.");
+
+      const agentsFile = `${reference}\nKept text.\n<!-- @end -->\n`;
+
+      project.write("AGENTS.md", agentsFile);
+
+      project.write(`${directory}/rules.js`, renderRules("9.0"));
+
+      project.write(`${directory}/metalbrain/rules/subject.md`, laterText);
+
+      expect(syncAll()).toContain(metalbrain.name);
+
+      expect(project.read(rule)).toBe(installed);
+
+      expect(project.read(generated)).toContain("One.");
+
+      expect(project.read("AGENTS.md")).toBe(agentsFile);
+    },
+  );
+
   test("sync refuses instructions an inline extension states", async () => {
     const project = createProject({
       extensions: `{ name: "subject", root: new URL("../${directory}/", import.meta.url), contributes: { "agents.instructions": ${instructions} } }`,

@@ -395,6 +395,8 @@ taps:
   - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
   - {id: FR-4c68c6, at: 2026-12-28T00:21:39Z, note: "gh issue list in a compound command, same refusal"}
   - {id: FR-3637ac, at: 2026-12-28T02:02:50Z, note: pnpm refusing scripts on outdated install}
+  - {id: FR-886019, at: 2026-12-28T15:16:34Z, note: NODE_PATH inherited from a metalbrain session}
+  - {id: FR-b10ca8, at: 2026-12-28T15:16:36Z, note: init test timing out under the whole suite}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3146,3 +3148,8 @@ entries:
     tried: read the `agents.instructions` slot typed
     stopped: typed without entries nor key; asserted in `loadInstructionSlot.ts`
     created: 2026-12-28T03:51:26Z
+  - id: FR-ee2caf
+    subject: metalbrain pack holding macOS metadata files
+    tried: installed a tarball repacked with macOS tar
+    stopped: metalbrain read its 2119 ._ files as texts, 52 tests failed; installed a copy without them
+    created: 2026-12-28T15:16:21Z

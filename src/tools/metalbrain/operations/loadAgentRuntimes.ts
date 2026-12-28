@@ -23,7 +23,7 @@ export async function loadAgentRuntimes(
 
   const agents: readonly HostedAgent[] = [
     ...recognisedAgents,
-    ...(metalbrain?.listAgents() ?? []),
+    ...((await metalbrain?.listAgents()) ?? []),
   ];
 
   const byName = new Map(map(agents, (agent) => [agent.name, agent] as const));
