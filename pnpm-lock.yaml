@@ -170,8 +170,8 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
       '@auaust/nexus':
-        specifier: ~0.0.1
-        version: 0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
+        specifier: ~0.0.2
+        version: 0.0.2(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -264,8 +264,8 @@ importers:
         specifier: link:.
         version: 'link:'
       '@auaust/metalbrain':
-        specifier: ^0.5.1
-        version: 0.5.1(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^0.6.0
+        version: 0.6.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
       '@auaust/toolkit':
         specifier: ^0.11.2
         version: 0.11.2(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -434,8 +434,8 @@ packages:
       eslint:
         optional: true
 
-  '@auaust/metalbrain@0.5.1':
-    resolution: {integrity: sha512-rWJAG5xk4lJu1a9a4gm7Lh+tTuM0SomAIuQVn2Ye5cHF1rqLQx9s+x4XeVc4N7IFamn36QnDi7wSfyyeQlhLng==}
+  '@auaust/metalbrain@0.6.0':
+    resolution: {integrity: sha512-hQzHY4gNHT+kwcJb6JLdpMOZzk4NVIv8KFYH30pZImlARhI1rYOpFKgWNpoxLYpjOY3Gs9IAUtvPKSrJA243eA==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -444,8 +444,8 @@ packages:
       eslint:
         optional: true
 
-  '@auaust/nexus@0.0.1':
-    resolution: {integrity: sha512-uBr5Jp05fR2KrC8NTNcOx68bdz/ypuODJP1y1jfjXFujIdareJaUjtbeVMGM9RxOE8NXSozIjqTy2lleIZxWfQ==}
+  '@auaust/nexus@0.0.2':
+    resolution: {integrity: sha512-YmFRvpI+ojz+oPV4RFADnTBL3sNSu3zK6DI1CONM0OQMhSks8zx5uL/P0tYbNwBignJT0CUzrHNrSwE7q5MK1Q==}
     engines: {node: '>=22'}
     peerDependencies:
       valibot: ^1.6.0
@@ -3242,10 +3242,10 @@ snapshots:
     optionalDependencies:
       eslint: 10.13.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@auaust/metalbrain@0.5.1(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
+  '@auaust/metalbrain@0.6.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@auaust/extendo': 0.3.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
-      '@auaust/nexus': 0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
+      '@auaust/nexus': 0.0.2(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))
       exsolve: 1.1.3
       ignore: 7.0.13
       mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
@@ -3266,7 +3266,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@auaust/nexus@0.0.1(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))':
+  '@auaust/nexus@0.0.2(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))':
     dependencies:
       '@standard-schema/spec': 1.1.0
       c12: 4.0.0-rc.3(jiti@2.7.0)(magicast@0.5.5)
