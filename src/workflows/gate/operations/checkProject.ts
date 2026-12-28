@@ -1,7 +1,7 @@
 import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
 
-import { loadLazy } from "#foundation/modules";
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
+import { listProjectChecks } from "#workflows/gate/operations/listProjectChecks.ts";
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { LoadedConfig } from "#project/config";
@@ -39,32 +39,13 @@ export async function checkProject(
   groups: GateGroupTiming[],
   skip: readonly string[] = [],
 ): Promise<Omit<GateRunReport, "timings">> {
-  const contributions = await config.context.registry.contributions(
-    "gate.steps",
-    config,
-  );
+  const generators = await listProjectChecks(config, ({ stage }) => {
+    return stage === "generate";
+  });
 
-  const generators: GateStep[] = [];
-  const steps: GateStep[] = [];
-
-  for (const { entry } of contributions) {
-    const { check } = entry;
-
-    if (check === undefined) {
-      continue;
-    }
-
-    (entry.stage === "generate" ? generators : steps).push({
-      audience: entry.audience,
-      name: entry.name,
-      exclusive: entry.exclusive === true,
-      async run() {
-        const run = await loadLazy(check);
-
-        return run(config);
-      },
-    });
-  }
+  const steps = await listProjectChecks(config, ({ stage }) => {
+    return stage !== "generate";
+  });
 
   const configured = await listCommandSteps(config);
 

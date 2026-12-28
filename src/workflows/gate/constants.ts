@@ -44,6 +44,7 @@ export const gateStepEntry: StandardSchemaV1<unknown, GateStepEntry> = object({
       ),
     }),
   ),
+  checkedAtDelivery: optional(literal(true)),
   stop: optional(
     object({
       load: custom<NonNullable<GateStepEntry["stop"]>["load"]>(

@@ -18,6 +18,7 @@ import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 import { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";
+import { listDeliveryChecks } from "#workflows/gate/operations/listDeliveryChecks.ts";
 import { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 import { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
@@ -28,6 +29,7 @@ import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
+import { omitRepeatedFailures } from "#workflows/gate/utils/omitRepeatedFailures.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
 import type { Directory } from "#types";
@@ -83,7 +85,6 @@ async function warnUnstagedChanges(
   ];
 }
 
-// @debt ESLint runs only on changed files, so a type change that breaks a dependent's type-aware rule passes until `gate --all`
 async function verify(
   config: LoadedConfig,
   mode: ChangeMode,
@@ -248,12 +249,6 @@ async function verify(
     return result;
   }
 
-  const failures = [
-    ...local.failures,
-    ...generateOutcome.failures,
-    ...fixOutcome.failures,
-  ];
-
   if (mode === "staged") {
     await timeTree("staging", () => runGit(root, ["add", "--", ...files]));
   }
@@ -262,6 +257,10 @@ async function verify(
     return readTreeIdentity(config, mode);
   });
 
+  const delivery = pending === undefined
+    ? await listDeliveryChecks(config, mode, audience)
+    : [];
+
   const {
     reports: [checkOutcome, commandOutcome, warningOutcome],
     timings,
@@ -269,7 +268,7 @@ async function verify(
     [
       {
         group: "checks",
-        steps: checks,
+        steps: [...checks, ...delivery],
         concurrent: true,
       },
       {
@@ -288,9 +287,13 @@ async function verify(
 
   groups.push(...timings);
 
-  failures.push(...checkOutcome.failures, ...commandOutcome.failures);
-
-  const duplicates = warningOutcome.failures;
+  const failures = [
+    ...local.failures,
+    ...generateOutcome.failures,
+    ...omitRepeatedFailures(fixOutcome.failures, checkOutcome.failures),
+    ...checkOutcome.failures,
+    ...commandOutcome.failures,
+  ];
 
   const stepWarnings = [
     ...local.warnings,
@@ -312,7 +315,7 @@ async function verify(
   }
 
   const reported = mergeWarnings(pending?.warnings ?? [], [
-    ...duplicates,
+    ...warningOutcome.failures,
     ...stepWarnings,
   ]);
 

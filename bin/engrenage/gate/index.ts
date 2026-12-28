@@ -20,7 +20,7 @@ export default command({
     option({
       name: "worktree",
       type: "boolean",
-      description: "fix and check the changes against HEAD and the untracked files",
+      description: "fix and check the changes against HEAD and the untracked files, and lint the whole project",
       conflicts: ["staged"],
     }),
     option({

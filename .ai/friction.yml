@@ -401,6 +401,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-28T18:04:52Z, note: zsh glob in unquoted grep options}
   - {id: FR-fd816b, at: 2026-12-28T18:29:39Z, note: barrel naming a renamed module}
   - {id: FR-7db798, at: 2026-12-28T18:50:13Z, note: new barrel export needed before sync can run}
+  - {id: FR-4c68c6, at: 2026-12-28T19:25:36Z, note: gh issue view refused by hook}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3192,3 +3193,13 @@ entries:
     tried: codegen config then sync for tools/shopify
     stopped: ConfigInput imported a surface index sync does not create; wrote it by hand
     created: 2026-12-28T18:47:12Z
+  - id: FR-179191
+    subject: vitest dist grep matches name every chunk
+    tried: grep on a glob held in a variable under zsh
+    stopped: zsh passes it unsplit, file name too long; find | xargs
+    created: 2026-12-28T19:25:27Z
+  - id: FR-06e89c
+    subject: workspace without .workspace.json skipped silently
+    tried: sync a sample app whose theme matched a workspace glob
+    stopped: no message says the marker file is missing; found by reading a test fixture
+    created: 2026-12-28T19:27:33Z

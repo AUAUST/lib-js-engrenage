@@ -189,6 +189,7 @@ export default {
             return checkWithEslint;
           },
         },
+        checkedAtDelivery: true,
         stop: {
           async load() {
             const {

@@ -38,6 +38,13 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    */
   readonly check?: Lazy<GateCheck> | undefined;
   /**
+   * The worktree gate, which agents run once before delivery, also runs
+   * `check`, beside the `checks` stage: for a step whose faults a change may
+   * cause in files it leaves alone. A failure of `check` there replaces the
+   * one of the step's run.
+   */
+  readonly checkedAtDelivery?: true | undefined;
+  /**
    * The step's check when an agent stops, run on the files that agent changed:
    * it writes no project file and fails only over faults in those files. A
    * rejection never refuses the stop, since nothing ties it to them. A step
