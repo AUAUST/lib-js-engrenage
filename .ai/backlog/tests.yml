@@ -31,6 +31,7 @@ taps:
   - {id: BL-c2ca61, at: 2026-12-27T01:19:20Z, note: "#1439 closed: about 0.5 s of a gate stop run from source is Node resolving 3338 # imports; answering them from a prebuilt map cut 1.96 to 1.46 s; none in dist"}
   - {id: BL-e92583, at: 2026-12-27T23:44:57Z, note: "every stop gate started by node_modules/.bin/metalbrain sets it: createEslintConfig failed at two stops, 2026-12-28, passing in gate --all"}
   - {id: BL-e92583, at: 2026-12-28T02:48:01Z, note: "with #666's change, stops run no test, so only gates started in such a session still meet it"}
+  - {id: BL-c2ca61, at: 2026-12-28T23:22:29Z, note: "2026-12-29: shippedDataImports timed out at 10 s in one worktree gate at load 32, 3 s of test alone; now on measuredTimeout"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
