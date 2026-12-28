@@ -3277,3 +3277,8 @@ entries:
     tried: unquoted `--include=*.ts` and `data/*.json` in searches
     stopped: zsh fails the command on no match; searched the paths otherwise
     created: 2026-12-28T23:17:25Z
+  - id: FR-02f9ac
+    subject: "nexus declareObject optional: true"
+    tried: an optional config object with a required member
+    stopped: absent, it resolves to {} and the member is reported required; used a computed default
+    created: 2026-12-28T23:33:15Z

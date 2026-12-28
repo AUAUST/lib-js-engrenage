@@ -15,6 +15,7 @@ taps:
   - {id: BL-c24c01, at: 2026-12-23T01:03:33Z, note: "import() of a template literal without substitution, and import() type annotations, pass visitImportSources unseen"}
   - {id: BL-130ddf, at: 2026-12-23T02:17:15Z, note: "since #1315 a pure util calling createExecutable of @auaust/extendo/executables passes lint, where importing spawnProcess from an operations module was ranked"}
   - {id: BL-ea3b49, at: 2026-12-23T17:13:26Z, note: '#1340 closes with role field `discovered` still in batiment: no lint convention reads it, so its description "may export defaults" is untrue; only `files.discovered` scope references use it (0c1510b0f)'}
+  - {id: BL-8fcd05, at: 2026-12-28T23:33:17Z, note: Domains and namespaces now share one names-only roles.enable (#1156); config still cannot set the roles of one directory of a namespace spanning several}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).
