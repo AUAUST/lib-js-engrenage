@@ -11,11 +11,10 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Active when `@shopify/cli` is installed; owns the app's TOML and extension
- * locale files when an app config exists, and contributes the `shopify-app`
- * preset configuring extension workspaces and registering in each the
- * `shopify-extensions` environment on its sources, in place of the built-in
- * `src` environment.
+ * Active when `@shopify/cli` is installed; owns the `shopify` config key and,
+ * where an app config exists, the app's TOML and extension locale files and its
+ * `build` script; contributes the `shopify-app` preset, whose extension workspaces
+ * take the `shopify-extensions` environment in place of the built-in `src` one.
  */
 export default {
   name: "tools/shopify",
@@ -23,14 +22,28 @@ export default {
     installed: shopifyCli,
   },
   owns: {
+    keys: {
+      shopify: {
+        input: "shopify",
+        async load() {
+          const {
+            shopifySection,
+          } = await import("#tools/shopify/config/sections/shopifySection.ts");
+
+          return shopifySection;
+        },
+      },
+    },
     files: {
       "shopify.app": {
         title: "Shopify",
         formatted: false,
         async locate(config): Promise<FileLocation | undefined> {
-          const appConfigs = await config.context.filesystem.glob(
-            appConfigGlob,
-          );
+          const {
+            listAppConfigs,
+          } = await import("#tools/shopify/operations/listAppConfigs.ts");
+
+          const appConfigs = await listAppConfigs(config);
 
           if (appConfigs.length === 0) {
             return;
@@ -49,7 +62,20 @@ export default {
     },
   },
   contributes: {
-    presets: [
+    "package.scripts": [
+      {
+        script: "build",
+        stage: "main",
+        async load() {
+          const {
+            resolveAppBuildCommand,
+          } = await import("#tools/shopify/operations/resolveAppBuildCommand.ts");
+
+          return resolveAppBuildCommand;
+        },
+      },
+    ],
+    "presets": [
       {
         name: "shopify-app",
         traits: [],

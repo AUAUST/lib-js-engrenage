@@ -16,6 +16,7 @@ import type { GitInput } from "#tools/git";
 import type { GithubInput } from "#tools/github";
 import type { AgentsInput } from "#tools/metalbrain";
 import type { PrettierInput } from "#tools/prettier";
+import type { ShopifyInput } from "#tools/shopify";
 import type { VscodeInput } from "#tools/vscode";
 import type { Glob } from "#types/Glob.ts";
 import type { Globs } from "#types/Globs.ts";
@@ -211,6 +212,7 @@ export interface BuiltinConfigInput {
   ruff?: ({
     [k: string]: unknown
   } | undefined)
+  shopify?: (ShopifyInput | undefined)
   /**
    * ty settings sync writes into `ty.toml` in each directory of a `foreign` environment selecting `python`, as `ty.toml` takes them.
    * Tables merge key by key over engrenage's defaults, which set every rule to `error`; any other value replaces the default's.

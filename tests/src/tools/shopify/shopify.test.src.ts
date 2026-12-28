@@ -19,6 +19,7 @@ import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { runDefinition } from "#tests/helpers/runDefinition.ts";
 import { createEslintConfig } from "#tools/eslint/operations/createEslintConfig.ts";
+import { syncPackageScripts } from "#workflows/sync/setup/syncPackageScripts.ts";
 
 import engrenage from "#bin/engrenage";
 
@@ -34,7 +35,10 @@ const placeholder = "{dir}";
 interface AppOptions {
   readonly config?: string;
   readonly cli?: boolean;
-  readonly app?: boolean;
+  /**
+   * The app config files the project holds.
+   */
+  readonly appConfigs?: readonly string[];
   /**
    * Whether the extension `a` depends on Vite, which builds it.
    */
@@ -48,7 +52,7 @@ interface AppOptions {
 function createApp({
   config = 'export default { preset: "shopify-app" };\n',
   cli = true,
-  app = true,
+  appConfigs = ["shopify.app.toml"],
   vite = false,
   written = {},
 }: AppOptions = {}) {
@@ -63,7 +67,7 @@ function createApp({
       },
     }),
     "tsconfig.json": "{}",
-    ...(app ? { "shopify.app.toml": "" } : {}),
+    ...fromEntries(map(appConfigs, (file) => [file, ""])),
     ".prettierignore": "# @ignore project\n# @end\n",
     "extensions/a/.workspace.json": "{}",
     "extensions/a/package.json": JSON.stringify(
@@ -97,6 +101,18 @@ async function syncPrettierignore(project: ReturnType<typeof createApp>) {
   await config.context.filesystem.flush();
 
   return project.read(".prettierignore");
+}
+
+async function syncBuildScript(options: AppOptions) {
+  const project = createApp(options);
+
+  const config = await loadConfig(project.root);
+
+  await syncPackageScripts(config);
+
+  await config.context.filesystem.flush();
+
+  return JSON.parse(project.read("package.json")).scripts?.build;
 }
 
 afterEach(() => {
@@ -355,7 +371,7 @@ describe("shopify-app", () => {
   });
 
   test("ignores no host file without an app configuration", async () => {
-    const ignores = await syncPrettierignore(createApp({ app: false }));
+    const ignores = await syncPrettierignore(createApp({ appConfigs: [] }));
 
     for (const ignore of hostIgnores) {
       expect(ignores).not.toContain(ignore);
@@ -370,5 +386,41 @@ describe("shopify-app", () => {
     await expect(config.resolve("preset")).rejects.toThrow(
       /tools\/shopify.*inactive.*install @shopify\/cli/,
     );
+  });
+});
+
+describe("the build script", () => {
+  test("builds the app with its only app config", async () => {
+    expect(
+      await syncBuildScript({ appConfigs: ["shopify.app.staging.toml"] }),
+    ).toBe("shopify app build --config shopify.app.staging.toml");
+  });
+
+  const appConfigs = ["shopify.app.toml", "shopify.app.staging.toml"];
+
+  test.each(["staging", "shopify.app.staging.toml"])(
+    "builds the app with the app config named %s among several",
+    async (appConfig) => {
+      const config = `export default { shopify: { appConfig: "${appConfig}" } };\n`;
+
+      expect(await syncBuildScript({ config, appConfigs })).toBe(
+        "shopify app build --config shopify.app.staging.toml",
+      );
+    },
+  );
+
+  test.each(["{}", '{ shopify: { appConfig: "production" } }'])(
+    "fails naming the option and the app configs found, configured as %s",
+    async (config) => {
+      await expect(
+        syncBuildScript({ config: `export default ${config};\n`, appConfigs }),
+      ).rejects.toThrow(
+        /`shopify\.appConfig`.*shopify\.app\.staging\.toml, shopify\.app\.toml/u,
+      );
+    },
+  );
+
+  test("is absent without an app config", async () => {
+    expect(await syncBuildScript({ appConfigs: [] })).toBeUndefined();
   });
 });
