@@ -2,6 +2,7 @@ import { isFunction, once } from "@auaust/toolkit";
 import { deduplicate } from "@auaust/toolkit/array";
 import type { MetalbrainInput } from "@auaust/metalbrain/config";
 
+import { engrenage } from "#constants";
 import { createRootedDefiner } from "#foundation/config";
 import { createHookGuards } from "#tools/metalbrain/adapters/createHookGuards.ts";
 import { createHostFunctions } from "#tools/metalbrain/adapters/createHostFunctions.ts";
@@ -98,6 +99,7 @@ function defineMetalbrainConfigAt(
       };
     },
     host: {
+      package: engrenage,
       ...createHostFunctions(load),
       ...createHookGuards(),
     },

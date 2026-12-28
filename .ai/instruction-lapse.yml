@@ -772,3 +772,8 @@ entries:
     happened: npm view used for upstream versions
     expected: pnpm view
     created: 2026-12-28T02:23:22Z
+  - id: IL-5962eb
+    subject: Issues read with gh instead of the planning command
+    happened: Read three issues with gh issue view, a fourth call being refused by the hook
+    expected: Issues read through pnpm metalbrain planning issue read
+    created: 2026-12-28T16:24:30Z

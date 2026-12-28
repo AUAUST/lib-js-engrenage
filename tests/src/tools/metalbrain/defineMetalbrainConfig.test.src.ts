@@ -43,7 +43,7 @@ interface OwnConfig {
   github(): Promise<unknown>;
   preferred(): Promise<unknown>;
   readonly host: ReturnType<typeof createHostFunctions> &
-    ReturnType<typeof createHookGuards>;
+    ReturnType<typeof createHookGuards> & { readonly package: string };
 }
 
 async function loadOwnConfig(root: string, file = "metalbrain.mjs") {
@@ -129,4 +129,10 @@ test("messages name where the project sets an option its engrenage config states
   );
 
   expect(host.describeOption("compass")).toBeUndefined();
+});
+
+test("metalbrain is told engrenage is the package to update", async () => {
+  const { host } = await loadOwnConfig(createProject("{}").root);
+
+  expect(host.package).toBe("@auaust/engrenage");
 });

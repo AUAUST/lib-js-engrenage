@@ -3153,3 +3153,8 @@ entries:
     tried: installed a tarball repacked with macOS tar
     stopped: metalbrain read its 2119 ._ files as texts, 52 tests failed; installed a copy without them
     created: 2026-12-28T15:16:21Z
+  - id: FR-b097de
+    subject: Session hooks beside a worktree on another metalbrain
+    tried: Work from the main session in a worktree whose config needs metalbrain 0.6.0
+    stopped: Hooks run the main checkout's 0.5.1 on the worktree's config and turn their checks off; ran the checks by hand
+    created: 2026-12-28T16:24:17Z
