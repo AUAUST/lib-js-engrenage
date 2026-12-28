@@ -113,10 +113,10 @@ export default {
         stage: "verify",
         async load() {
           const {
-            createBuildingCommand,
-          } = await import("#project/package/operations/createBuildingCommand.ts");
+            createScriptCall,
+          } = await import("#project/package/operations/createScriptCall.ts");
 
-          return createBuildingCommand("pnpm run ci:build");
+          return createScriptCall("ci:build");
         },
       },
       {
@@ -124,10 +124,10 @@ export default {
         stage: "main",
         async load() {
           const {
-            createBuildingCommand,
-          } = await import("#project/package/operations/createBuildingCommand.ts");
+            resolveRootBuildCall,
+          } = await import("#project/package/operations/resolveRootBuildCall.ts");
 
-          return createBuildingCommand("pnpm run build");
+          return resolveRootBuildCall;
         },
       },
       {

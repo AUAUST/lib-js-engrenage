@@ -3,10 +3,11 @@ export { createPackageStep } from "#project/package/setup/createPackageStep.ts";
 // @end
 
 // @barrel operations
-export { createBuildingCommand } from "#project/package/operations/createBuildingCommand.ts";
 export { createDependencyCommand } from "#project/package/operations/createDependencyCommand.ts";
+export { createScriptCall } from "#project/package/operations/createScriptCall.ts";
 export { listPackageScripts } from "#project/package/operations/listPackageScripts.ts";
 export { resolvePackageScripts } from "#project/package/operations/resolvePackageScripts.ts";
+export { resolveRootBuildCall } from "#project/package/operations/resolveRootBuildCall.ts";
 export { resolveVisibility } from "#project/package/operations/resolveVisibility.ts";
 export { writePackageJsonValue } from "#project/package/operations/writePackageJsonValue.ts";
 // @end

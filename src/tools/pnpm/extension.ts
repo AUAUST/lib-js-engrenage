@@ -7,9 +7,10 @@ import {
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of linked
- * checkouts, syncs the workspace settings and the `prepare` script restoring the
- * links, and checks the linked symlinks.
+ * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of
+ * linked checkouts, syncs the workspace settings and the `prepare` script
+ * restoring the links, checks the linked symlinks, and adds the workspaces'
+ * builds to `ci:build`.
  */
 export default {
   name: "tools/pnpm",
@@ -40,6 +41,19 @@ export default {
     },
   },
   contributes: {
+    "package.scripts": [
+      {
+        script: "ci:build",
+        stage: "main",
+        async load() {
+          const {
+            resolveWorkspacesBuildCall,
+          } = await import("#tools/pnpm/operations/resolveWorkspacesBuildCall.ts");
+
+          return resolveWorkspacesBuildCall;
+        },
+      },
+    ],
     "sync.targets": [
       {
         name: "pnpm",

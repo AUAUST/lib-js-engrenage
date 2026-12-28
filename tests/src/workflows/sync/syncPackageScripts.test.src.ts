@@ -114,6 +114,75 @@ describe("syncPackageScripts", () => {
     expect(scripts?.["test"]).toBe("engrenage vitest && fixture check");
   });
 
+  describe("`ci:build` with workspaces", () => {
+    const own = { build: "project build" };
+
+    async function syncWorkspaces(
+      manifest: object,
+      theme: Record<string, string>,
+    ) {
+      return sync(
+        '{ workspaces: { globs: { "packages/*": { name: "{dir}" } } } }',
+        manifest,
+        createTestReporter(),
+        {
+          "packages/theme/.workspace.json": "{}",
+          "packages/theme/package.json": JSON.stringify({
+            name: "theme",
+            scripts: theme,
+          }),
+          "packages/plain/.workspace.json": "{}",
+          "packages/plain/package.json": '{ "name": "plain" }',
+        },
+      );
+    }
+
+    test.each([
+      [
+        "contributed",
+        {
+          devDependencies: { tsdown: "*" },
+        },
+      ],
+      [
+        "own",
+        {
+          scripts: own,
+        },
+      ],
+    ])(
+      "runs the root's %s build, then the workspaces'",
+      async (_, manifest) => {
+        expect(await syncWorkspaces(manifest, own)).toMatchObject({
+          "ci:build": "pnpm run build && pnpm --recursive run build",
+          "ci": "pnpm run ci:check && pnpm run ci:build",
+        });
+      },
+    );
+
+    test("runs the workspaces' builds alone without a root one", async () => {
+      expect(await syncWorkspaces({}, own)).toMatchObject({
+        "ci:build": "pnpm --recursive run build",
+        "ci": "pnpm run ci:check && pnpm run ci:build",
+      });
+    });
+
+    test("runs the root's build alone where no workspace has one", async () => {
+      expect(await syncWorkspaces({ scripts: own }, {})).toHaveProperty(
+        ["ci:build"],
+        "pnpm run build",
+      );
+    });
+  });
+
+  test("gives a project without workspaces no `ci:build` for its own build", async () => {
+    const scripts = await sync("{}", {
+      scripts: { build: "project build" },
+    });
+
+    expect(scripts).not.toHaveProperty(["ci:build"]);
+  });
+
   test("writes `ci:lint` only with a lint job", async () => {
     expect(await sync("{}")).not.toHaveProperty(["ci:lint"]);
 

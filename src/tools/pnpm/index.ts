@@ -27,6 +27,7 @@ export { readPackageManifest } from "#tools/pnpm/operations/readPackageManifest.
 export { readPackageSymlink } from "#tools/pnpm/operations/readPackageSymlink.ts";
 export { readSymlinkTarget } from "#tools/pnpm/operations/readSymlinkTarget.ts";
 export { resolveLatestPnpm } from "#tools/pnpm/operations/resolveLatestPnpm.ts";
+export { resolveWorkspacesBuildCall } from "#tools/pnpm/operations/resolveWorkspacesBuildCall.ts";
 export { restoreLinks } from "#tools/pnpm/operations/restoreLinks.ts";
 export { unlinkCheckout } from "#tools/pnpm/operations/unlinkCheckout.ts";
 export { upgradePnpmManifest } from "#tools/pnpm/operations/upgradePnpmManifest.ts";

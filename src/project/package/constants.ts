@@ -15,6 +15,11 @@ import { values } from "@auaust/toolkit/object";
 import type { ScriptCommand, ScriptSet } from "#project/package/ports";
 
 /**
+ * Name of the script building a scope, which `ci:build` runs.
+ */
+export const buildScript = "build";
+
+/**
  * Manifest fields describing the package, in their canonical order.
  */
 export const metadataFields = freeze([
