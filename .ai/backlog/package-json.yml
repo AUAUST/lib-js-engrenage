@@ -52,3 +52,13 @@ entries:
     leads:
       - Extendo's `/core` omitted `FailureDescriber` and `OptionKey`, both in its exported types (audit at 2f8cd1a, 2026-12-22)
     created: 2026-12-22T03:13:52Z
+  - id: BL-6dec35
+    title: Sync fails on an unset shopify.appConfig in a project whose packageScripts excludes build
+    sites:
+      - src/project/package/operations/listPackageScripts.ts
+      - src/tools/shopify/operations/resolveAppBuildCommand.ts
+    why: An excluded script's command is still resolved, so upgrading a project with several app configs fails a sync that writes no build script
+    want: An excluded script's command never fails sync
+    leads:
+      - "Read in listPackageScripts at 1134f2710 on 2026-12-28, not reproduced: exclusion applies later, in syncPackageScripts"
+    created: 2026-12-28T19:06:14Z
