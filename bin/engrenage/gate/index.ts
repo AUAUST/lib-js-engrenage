@@ -3,10 +3,11 @@ import { helpNotes } from "@auaust/extendo/help";
 
 export default command({
   name: "gate",
-  description: "Fix and check the changed files: ESLint, Prettier, types, structure, sync, related tests and the configured commands; with --all, check the whole project without fixing anything.",
+  description: "Fix and check the changed files, or with --all check the whole project without fixing anything.",
   annotations: [
     helpNotes({
       consider: "The commit hook runs it on the staged files, so --worktree finds beforehand what a commit of the changes would fail.",
+      after: "It runs ESLint, Prettier, types, structure, sync, related tests and the configured commands. The commit hooks run it with --defer.",
     }),
   ],
   options: [
@@ -25,7 +26,7 @@ export default command({
     option({
       name: "defer",
       type: "boolean",
-      description: "with --staged, off the main branch, leave failures for --message to refuse, unless the commit is a `snap` one, as the commit hooks do",
+      description: "with --staged, off the main branch, leave failures for --message to refuse, unless the commit is a `snap` one",
       conflicts: ["worktree", "all", "message"],
     }),
     option({

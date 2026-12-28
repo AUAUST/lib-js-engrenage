@@ -66,3 +66,9 @@ entries:
     related:
       - BL-2f42e9
     created: 2026-12-26T22:58:00Z
+  - id: BL-a5cd24
+    title: engrenage migrations fails when engrenage alone was upgraded
+    why: The notes telling which packages go together are what it would print.
+    facts:
+      - Engrenage ^0.36.0 beside metalbrain 0.3.0, 2026-12-28; the error does name the repair.
+    created: 2026-12-28T00:31:22Z

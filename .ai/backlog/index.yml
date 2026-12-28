@@ -38,6 +38,7 @@ changesets:
     - BL-d0b273
     - BL-2f42e9
     - BL-268eaa
+    - BL-a5cd24
 cli:
   purpose: Command definitions, registration and program runs.
   entries:
@@ -161,6 +162,7 @@ extensions:
     - BL-1349b4
     - BL-9a4ba5
     - BL-98196d
+    - BL-5f70cd
 filesystem:
   purpose: The filesystem abstraction, globbing and glob anchoring.
   entries:
@@ -235,6 +237,7 @@ init:
     - BL-b68b84
     - BL-9ee576
     - BL-b7bf54
+    - BL-4d7770
 issues:
   purpose: GitHub issue drafts, checks and planning commands.
   entries:
@@ -495,6 +498,7 @@ typescript:
     - BL-25ae59
     - BL-98277f
     - BL-be47ef
+    - BL-f4b706
 utils:
   purpose: Shared helpers and their placement.
   entries:

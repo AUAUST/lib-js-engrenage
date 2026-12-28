@@ -2,7 +2,6 @@ import { afterEach, beforeEach, vi } from "vitest";
 
 import { command, program } from "@auaust/extendo";
 import { join, map } from "@auaust/toolkit/array";
-import { toPromise } from "@auaust/toolkit/async";
 
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
@@ -10,10 +9,9 @@ import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts
 
 const failing = command({
   name: "failing",
+  description: "Fail with a cause.",
   action() {
-    return toPromise(() => {
-      throw new Error("outer", { cause: new Error("inner") });
-    });
+    throw new Error("outer", { cause: new Error("inner") });
   },
 });
 
@@ -39,7 +37,11 @@ export function useFailingProgram() {
 
   function createProgram() {
     return program({
-      root: command({ name: "program", subcommands: [failing] }),
+      root: command({
+        name: "program",
+        description: "Hold the failing command.",
+        subcommands: [failing],
+      }),
     });
   }
 

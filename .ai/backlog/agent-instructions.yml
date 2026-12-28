@@ -5,6 +5,7 @@ taps:
   - {id: BL-914217, at: 2026-11-30T01:01:57Z, note: same hook-restating clause at data/metalbrain/skills/walking.md:88}
   - {id: BL-914217, at: 2026-11-30T14:29:08Z, note: "#1100 (hint check, 3df41821d) takes none of it: hints never enforce"}
   - {id: BL-c328ba, at: 2026-12-27T23:39:07Z, note: "0.5 suffices, tried on 80db1a3: state readers of the structure rule in place of readings; changesets rule tests .changeset/config.json; tools/metalbrain/agents/constants.ts must state 2.0 too"}
+  - {id: BL-c328ba, at: 2026-12-27T23:54:52Z, note: "both debt markers hiding engrenage notices go with it: withFindings.ts and reportSyncedAgentFiles.ts, 8bb575e24"}
 entries:
   - id: BL-2b2967
     title: Always-loaded context carries rules only some edits need

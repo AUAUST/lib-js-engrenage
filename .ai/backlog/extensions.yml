@@ -107,3 +107,9 @@ entries:
     facts:
       - Slot versions 3.0 and 2.1 beside metalbrain 0.5.0 make loading the config throw (run in a scratch clone of 9e5ef10f4, 2026-12-28).
     created: 2026-12-27T23:22:38Z
+  - id: BL-5f70cd
+    title: engrenage link refuses to run while a listed package is invalid
+    why: Linking that package is the repair.
+    facts:
+      - Interscript listing the published protomatic 0.0.0, which lacks the exports it lists, 2026-12-28; exists on 0.35.0.
+    created: 2026-12-28T00:31:20Z

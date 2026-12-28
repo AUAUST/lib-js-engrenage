@@ -122,3 +122,9 @@ entries:
     leads:
       - Seen on the first commit of nexus with 0.35.0, 2026-12-26
     created: 2026-12-26T22:30:15Z
+  - id: BL-4d7770
+    title: init stops when metalbrain is installed without its config file
+    why: It should create .config/metalbrain.ts instead.
+    facts:
+      - Proven on packed 8bb575e24 with metalbrain 0.5.0, 2026-12-28; whether 0.35.0 does it too is unchecked.
+    created: 2026-12-28T00:31:14Z

@@ -13,7 +13,7 @@ import {
   checkProjectAgents,
 } from "@auaust/metalbrain/commands";
 import { join, map } from "@auaust/toolkit/array";
-import { awaitAll, toPromise } from "@auaust/toolkit/async";
+import { awaitAll } from "@auaust/toolkit/async";
 import { includes } from "@auaust/toolkit/string";
 
 import { loadConfig, type LoadedConfig } from "#project/config";
@@ -24,30 +24,32 @@ import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { useFailingProgram } from "#tests/helpers/useFailingProgram.ts";
 import { withClaudeVersion } from "#tests/helpers/withClaudeVersion.ts";
-import { loadRunConfig, resolveRunDebug } from "#tools/extendo";
+import { resolveRunDebug } from "#tools/extendo";
 import { loadProjectSource } from "#tools/metalbrain/adapters/loadProjectSource.ts";
 
 import engrenage from "#bin/engrenage";
 
 const succeeding = command({
   name: "succeeding",
-  action: () => toPromise(() => {}),
+  description: "Do nothing.",
+  action() {},
 });
 
 const loaded: LoadedConfig[] = [];
 
 const loading = command({
   name: "loading",
-  action: () => {
-    return toPromise(async () => {
-      const { reporter } = getRunContext();
+  description: "Load the config of the run.",
+  async action() {
+    const { reporter } = getRunContext();
 
-      reporter.info("before the config");
+    reporter.info("before the config");
 
-      loaded.push(await loadRunConfig());
+    const { loadRunConfig } = await import("#tools/extendo");
 
-      reporter.info("after the config");
-    });
+    loaded.push(await loadRunConfig());
+
+    reporter.info("after the config");
   },
 });
 
@@ -55,7 +57,11 @@ const { getReporter, createProgram, printed } = useFailingProgram();
 
 function createLoadingProgram() {
   return program({
-    root: command({ name: "program", subcommands: [loading] }),
+    root: command({
+      name: "program",
+      description: "Hold the loading command.",
+      subcommands: [loading],
+    }),
   });
 }
 
@@ -201,7 +207,11 @@ describe("resolveRunDebug", () => {
 
     await runFresh(
       program({
-        root: command({ name: "program", subcommands: [succeeding] }),
+        root: command({
+          name: "program",
+          description: "Hold the succeeding command.",
+          subcommands: [succeeding],
+        }),
       }),
       "succeeding",
     );

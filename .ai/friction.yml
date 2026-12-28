@@ -393,6 +393,7 @@ taps:
   - {id: FR-eb4aa9, at: 2026-12-27T21:40:07Z, note: zsh-only expansion in a shell command}
   - {id: FR-da01ad, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
   - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
+  - {id: FR-4c68c6, at: 2026-12-28T00:21:39Z, note: "gh issue list in a compound command, same refusal"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3064,3 +3065,28 @@ entries:
     tried: stopping under the stop gate
     stopped: the alias test of createEslintConfig resolves valibot through it and fails; reproduced alone with that NODE_PATH, BL-e92583
     created: 2026-12-27T23:40:48Z
+  - id: FR-a2656b
+    subject: testing an unpublished package in other projects
+    tried: a local registry for the scope, by flag then by a temporary .npmrc
+    stopped: pnpm add refuses the flag, and verifyDepsBeforeRun fails once the registry setting changes; kept it in .npmrc
+    created: 2026-12-28T00:30:48Z
+  - id: FR-abf451
+    subject: engrenage link with an invalid listed package
+    tried: pnpm engrenage link protomatic in an interscript clone
+    stopped: the config refuses the package the link would repair; symlinked it by hand
+    created: 2026-12-28T00:30:50Z
+  - id: FR-05b171
+    subject: zsh function named like a shell alias
+    tried: defining function p in a Bash call
+    stopped: parse error on an alias; ran the script through sh
+    created: 2026-12-28T00:40:59Z
+  - id: FR-9e71b7
+    subject: waiting on a process with pgrep -f
+    tried: polling until a test run ended
+    stopped: the pattern matched the polling shell itself; stopped it by pid
+    created: 2026-12-28T00:41:07Z
+  - id: FR-f6d6e2
+    subject: reading a published package version
+    tried: npm pack, then curl of the tarball URL
+    stopped: hook refuses npm and the tarball answered 404; pnpm install served it
+    created: 2026-12-28T00:41:13Z

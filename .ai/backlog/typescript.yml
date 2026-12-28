@@ -180,3 +180,10 @@ entries:
     why: library.dist.json sets skipLibCheck false, under which engrenage's types raise 25 errors where the optional peer is absent; not tested on such a library
     want: such a library type-checks without metalbrain
     created: 2026-12-26T06:40:56Z
+  - id: BL-f4b706
+    title: A project on TypeScript 7 fails in init, sync and gate
+    why: A plain install of typescript now takes 7, outside the peer range; the error names a missing export, never the range.
+    want: Engrenage refuses it naming the supported major, and init installs that major.
+    facts:
+      - "`Named export 'isTypeAliasDeclaration' not found`, run on packed 8bb575e24, 2026-12-28."
+    created: 2026-12-28T00:31:17Z

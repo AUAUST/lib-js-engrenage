@@ -81,7 +81,7 @@ const builtins: readonly CommandDeclaration[] = [
   pnpm,
   command({
     name: "run",
-    description: "Run a project script: a program a directory of the scripts environment holds, whatever engrenage's own commands are named.",
+    description: "Run a project script, a program of the scripts environment, even one named like a command of engrenage.",
     annotations: [
       helpNotes({
         consider: "When a task needs a project script: help leaves them out of its listing, and `run --help --plumbing` lists them.",
@@ -91,10 +91,10 @@ const builtins: readonly CommandDeclaration[] = [
   }),
   command({
     name: linkCommand,
-    description: "Link a registered repository's installed package to its local checkout without changing tracked files, or list the links with their state.",
+    description: "Link a registered repository's installed package to its local checkout, or list the links with their state.",
     annotations: [
       helpNotes({
-        consider: "To run the project against a registered repository's unreleased local changes; an install undoes the links, which --restore repoints.",
+        consider: "To run the project against a registered repository's unreleased local changes, no tracked file changing; an install undoes the links, which --restore repoints.",
       }),
     ],
     arguments: [
