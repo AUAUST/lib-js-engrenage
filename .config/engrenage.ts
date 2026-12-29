@@ -1,5 +1,5 @@
 import { role } from "#batiment/roles";
-import { utils } from "#project/roles";
+import { factories, utils } from "#project/roles";
 import { extension } from "#tools/eslint/roles";
 import { defineConfig } from "#workflows/config";
 
@@ -82,6 +82,13 @@ const conventions = role({
 
 const strictUtils = utils({
   exports: { values: "named-match", types: "none" },
+});
+
+const longFactories = factories({
+  rules: {
+    // @debt provisional: whether a factory needs a length of its own is decided once batiment's factories meet the limits (#1469)
+    "engrenage/max-lines-per-function": ["error", { max: 300 }],
+  },
 });
 
 export default defineConfig({
@@ -182,7 +189,7 @@ export default defineConfig({
   },
   tests: {
     mirror: true,
-    roles: [config, plugins, conventions],
+    roles: [longFactories, config, plugins, conventions],
     structure: {
       purpose: "Vitest suites run in Node against the source and the built package, mirroring the namespaces they test.",
     },
@@ -199,6 +206,7 @@ export default defineConfig({
   },
   src: {
     roles: [
+      longFactories,
       extension(),
       strictUtils,
       config,
@@ -210,10 +218,10 @@ export default defineConfig({
     ],
   },
   scripts: {
-    roles: [strictUtils],
+    roles: [longFactories, strictUtils],
   },
   tooling: {
-    roles: [strictUtils, rules],
+    roles: [longFactories, strictUtils, rules],
   },
   data: {
     exports: {

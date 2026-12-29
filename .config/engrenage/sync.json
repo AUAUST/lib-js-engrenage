@@ -90,6 +90,7 @@
     "#foundation/references/constants",
     "#foundation/references/types",
     "#foundation/shell",
+    "#foundation/shell/apis",
     "#foundation/shell/types",
     "#foundation/thrown",
     "#foundation/toml",

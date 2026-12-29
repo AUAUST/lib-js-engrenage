@@ -4,6 +4,12 @@ import type { CodeComment, CommentSyntax } from "#foundation/comments/types";
 
 const whitespace = /\s/u;
 
+function indexOrEnd(content: string, search: string, from: number): number {
+  const index = content.indexOf(search, from);
+
+  return index === -1 ? content.length : index;
+}
+
 // @debt reads a delimiter inside a string literal as a comment when whitespace precedes it, since no language declares its string syntax
 /**
  * The comments `content` holds in the comment syntax `syntax`, in order: each
@@ -50,13 +56,7 @@ export function readComments(
       startsWith(content, blockComment[0], index)
     ) {
       const [open, close] = blockComment;
-      const end = content.indexOf(close, index + open.length);
-
-      if (end === -1) {
-        push(open, content.length);
-
-        break;
-      }
+      const end = indexOrEnd(content, close, index + open.length);
 
       push(open, end);
 
@@ -66,12 +66,11 @@ export function readComments(
       lineComment != null &&
       startsWith(content, lineComment, index)
     ) {
-      const end = content.indexOf("\n", index);
-      const stop = end === -1 ? content.length : end;
+      const end = indexOrEnd(content, "\n", index);
 
-      push(lineComment, stop);
+      push(lineComment, end);
 
-      index = stop;
+      index = end;
     } else {
       if (content[index] === "\n") {
         line += 1;

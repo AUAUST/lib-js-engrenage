@@ -35,16 +35,6 @@
       "count": 1
     }
   },
-  "src/batiment/context/factories/createStructureDomainResolver.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/batiment/context/factories/createStructureRoleResolver.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
   "src/batiment/context/operations/createStructureWalker.ts": {
     "engrenage/cognitive-complexity": {
       "count": 1
@@ -173,57 +163,6 @@
   },
   "src/batiment/typescript/lint/rules/typeOnlyRoles.ts": {
     "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/foundation/blocks/utils/syncBlocks.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/foundation/comments/utils/readComments.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/foundation/filesystem/factories/createFilesystem.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/foundation/json/utils/writeJsonValue.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/foundation/options/utils/createResolver.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    },
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/foundation/processes/operations/withProcessLock.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/foundation/shell/operations/parseShell.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    },
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/foundation/shell/utils/readLiteral.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/project/config/factories/createProjectConfig.ts": {
-    "engrenage/max-lines-per-function": {
       "count": 1
     }
   },

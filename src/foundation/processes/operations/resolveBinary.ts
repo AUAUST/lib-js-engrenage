@@ -4,19 +4,15 @@ import { dirname } from "node:path";
 
 import { parse, record, string, union } from "valibot";
 
-import { isError, isString } from "@auaust/toolkit";
-import { get } from "@auaust/toolkit/object";
+import { isString } from "@auaust/toolkit";
 
 import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
 import { readJsonValue } from "#foundation/json";
+import { hasErrorCode } from "#foundation/thrown";
 import type { Directory, File, KnownPackageName } from "#types";
 
 const binSchema = union([string(), record(string(), string())]);
-
-function isModuleNotFound(error: unknown): boolean {
-  return isError(error) && get(error, "code") === "MODULE_NOT_FOUND";
-}
 
 // @debt `createRequire().resolve` walks node_modules synchronously; Node has no promise-based module resolution
 function resolveManifest(root: Directory, packageName: KnownPackageName): File {
@@ -25,7 +21,7 @@ function resolveManifest(root: Directory, packageName: KnownPackageName): File {
   try {
     return require.resolve(`${packageName}/${packageJsonFile}`);
   } catch (error) {
-    if (!isModuleNotFound(error)) {
+    if (!hasErrorCode(error, "MODULE_NOT_FOUND")) {
       throw error;
     }
 

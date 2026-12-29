@@ -21,6 +21,32 @@ function readBinding(
   }
 }
 
+function readPart(
+  part: WordPart,
+  quoted: boolean,
+  bindings: ReadonlyMap<string, string>,
+): string | undefined {
+  if (part.type === "Lit") {
+    return unescapeShell(part.value, quoted ? "quoted" : "unquoted");
+  }
+
+  if (part.type === "ParamExp") {
+    return readBinding(part, quoted, bindings);
+  }
+
+  if (quoted) {
+    return;
+  }
+
+  if (part.type === "SglQuoted") {
+    return part.dollar ? unescapeAnsiC(part.value) : part.value;
+  }
+
+  if (part.type === "DblQuoted" && !part.dollar) {
+    return readLiteral(part.parts, true, bindings);
+  }
+}
+
 export function readLiteral(
   parts: readonly WordPart[],
   quoted: boolean,
@@ -29,29 +55,13 @@ export function readLiteral(
   let text = "";
 
   for (const part of parts) {
-    if (part.type === "Lit") {
-      text += unescapeShell(part.value, quoted ? "quoted" : "unquoted");
-    } else if (part.type === "SglQuoted" && !quoted) {
-      text += part.dollar ? unescapeAnsiC(part.value) : part.value;
-    } else if (part.type === "DblQuoted" && !part.dollar && !quoted) {
-      const inner = readLiteral(part.parts, true, bindings);
+    const value = readPart(part, quoted, bindings);
 
-      if (inner === undefined) {
-        return;
-      }
-
-      text += inner;
-    } else if (part.type === "ParamExp") {
-      const value = readBinding(part, quoted, bindings);
-
-      if (value === undefined) {
-        return;
-      }
-
-      text += value;
-    } else {
+    if (value === undefined) {
       return;
     }
+
+    text += value;
   }
 
   return text;

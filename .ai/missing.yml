@@ -252,3 +252,8 @@ entries:
     need: tell whether a directory holds a path, the root and the directory itself included
     instead: own copies in tools/typescript, project/structure and batiment/structure beside foundation/filesystem isBelow and isWithin
     created: 2026-12-29T16:07:41Z
+  - id: MI-64ddd4
+    subject: test an error by its Node code
+    need: catch blocks telling one Node error code from others, in five domains
+    instead: src/foundation/thrown/utils/hasErrorCode.ts
+    created: 2026-12-29T16:46:23Z

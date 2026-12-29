@@ -12,9 +12,12 @@ export { globsSchema } from "#foundation/options/config/schemas/globsSchema.ts";
 export { managedListOptionSchema } from "#foundation/options/config/schemas/managedListOptionSchema.ts";
 // @end
 
+// @barrel factories
+export { createResolver } from "#foundation/options/factories/createResolver.ts";
+// @end
+
 // @barrel utils
 export { assertUnderInput } from "#foundation/options/utils/assertUnderInput.ts";
-export { createResolver } from "#foundation/options/utils/createResolver.ts";
 export { createSourceReader } from "#foundation/options/utils/createSourceReader.ts";
 export { getOptionKey } from "#foundation/options/utils/getOptionKey.ts";
 export { isListAdjustment } from "#foundation/options/utils/isListAdjustment.ts";

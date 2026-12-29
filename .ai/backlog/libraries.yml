@@ -1,4 +1,6 @@
 purpose: "Upkeep of the AUAUST libraries consuming engrenage: the engrenage they hold, their privacy and license."
+taps:
+  - {id: BL-9a90e3, at: 2026-12-29T16:35:42Z, note: "Released past 0.36.0: the registry serves @auaust/engrenage 0.38.0 (pnpm view, 2026-12-29)."}
 entries:
   - id: BL-9a90e3
     title: Existing libraries lag behind the current engrenage
@@ -9,8 +11,4 @@ entries:
     facts:
       - Toolkit, extendo, nexus and protomatic ask for engrenage ^0.35.0, metalbrain ^0.34.0, jaune ^0.28.3, codegen 0.4.2 (their package.json, 2026-12-28).
       - The codegen repository is private, its package.json licensed GPL-3.0-only (gh repo list and that file, 2026-12-28).
-    wait:
-      on: user
-      questions:
-        - Is engrenage 0.36.0 released, so that each library upgrades once?
     created: 2026-12-27T23:21:44Z

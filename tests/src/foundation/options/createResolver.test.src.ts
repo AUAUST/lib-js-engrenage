@@ -13,7 +13,7 @@ import { awaitAll, toPromise } from "@auaust/toolkit/async";
 import { getOwn } from "@auaust/toolkit/object";
 
 import { declareSection } from "#foundation/options/config/declarers/declareSection.ts";
-import { createResolver } from "#foundation/options/utils/createResolver.ts";
+import { createResolver } from "#foundation/options/factories/createResolver.ts";
 import type { Resolver } from "#foundation/options/apis";
 import type { Section } from "#foundation/options/ports";
 import type { SectionSource } from "#foundation/options/types";

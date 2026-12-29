@@ -4,62 +4,17 @@ import { link, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { setTimeout } from "node:timers/promises";
 
-import { number, object, safeParse, string } from "valibot";
-
-import { isError } from "@auaust/toolkit/error";
-import { get } from "@auaust/toolkit/object";
-
 import { isMissingError, readTextFile } from "#foundation/filesystem";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
+import { isProcessAlive } from "#foundation/processes/operations/isProcessAlive.ts";
+import { parseLockHolder } from "#foundation/processes/utils/parseLockHolder.ts";
+import { hasErrorCode } from "#foundation/thrown";
 import type { LockHolder } from "#foundation/processes/types";
 import type { File } from "#types";
 
 const pollInterval = 500;
 
 const releaseSignals = ["SIGINT", "SIGTERM", "SIGHUP"] as const;
-
-const holderSchema = object({
-  pid: number(),
-  token: string(),
-  label: string(),
-  started: string(),
-});
-
-function hasCode(error: unknown, code: string): boolean {
-  return isError(error) && get(error, "code") === code;
-}
-
-function parseHolder(content: string): LockHolder | undefined {
-  let value: unknown;
-
-  try {
-    value = JSON.parse(content);
-  } catch {
-    return;
-  }
-
-  const result = safeParse(holderSchema, value);
-
-  return result.success ? result.output : undefined;
-}
-
-function isAlive(pid: number): boolean {
-  try {
-    process.kill(pid, 0);
-
-    return true;
-  } catch (error) {
-    if (hasCode(error, "ESRCH")) {
-      return false;
-    }
-
-    if (hasCode(error, "EPERM")) {
-      return true;
-    }
-
-    throw error;
-  }
-}
 
 function temporaryOf(file: File, token: string): File {
   return `${file}.${token}`;
@@ -75,7 +30,7 @@ async function tryCreate(file: File, holder: LockHolder): Promise<boolean> {
 
     return true;
   } catch (error) {
-    if (hasCode(error, "EEXIST")) {
+    if (hasErrorCode(error, "EEXIST")) {
       return false;
     }
 
@@ -110,7 +65,7 @@ async function breakStale(
 
     await link(moved, file);
   } catch (error) {
-    if (!hasCode(error, "EEXIST")) {
+    if (!hasErrorCode(error, "EEXIST")) {
       throw error;
     }
   } finally {
@@ -141,9 +96,9 @@ async function acquire(
       continue;
     }
 
-    const current = parseHolder(content);
+    const current = parseLockHolder(content);
 
-    if (current === undefined || !isAlive(current.pid)) {
+    if (current === undefined || !isProcessAlive(current.pid)) {
       await breakStale(file, content, holder.token);
 
       continue;
@@ -178,7 +133,7 @@ function release(file: File, token: string): void {
     throw error;
   }
 
-  if (parseHolder(content)?.token === token) {
+  if (parseLockHolder(content)?.token === token) {
     rmSync(file, { force: true });
   }
 }

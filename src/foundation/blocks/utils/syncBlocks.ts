@@ -4,7 +4,77 @@ import { trim } from "@auaust/toolkit/string";
 
 import { listBlockMarkers } from "#foundation/blocks/utils/listBlockMarkers.ts";
 import { describeThrown } from "#foundation/thrown";
-import type { BlockFillers, BlockSyntax } from "#foundation/blocks/types";
+import type {
+  BlockFillers,
+  BlockMarker,
+  BlockSyntax,
+} from "#foundation/blocks/types";
+
+type MarkerMode = "keep" | "drop";
+
+function readLine(content: string, index: number): string {
+  const end = content.indexOf("\n", index);
+
+  return content.slice(index, end === -1 ? undefined : end);
+}
+
+function findFiller(
+  { directive, line }: BlockMarker,
+  text: string,
+  fillers: BlockFillers,
+  known: ReadonlySet<string>,
+): BlockFillers[string] | undefined {
+  const fill = fillers[directive];
+
+  if (fill === undefined && !known.has(directive)) {
+    throw new Error(
+      `line ${line}: Unknown directive in "${text}"; expected one of @${join([...keys(fillers), "end"], ", @")}`,
+    );
+  }
+
+  return fill;
+}
+
+async function readFilled(
+  fill: BlockFillers[string],
+  { args, line }: BlockMarker,
+  text: string,
+  syntax: BlockSyntax,
+): Promise<string | undefined> {
+  let returned: string | undefined;
+
+  try {
+    returned = await fill(...args);
+  } catch (error) {
+    throw new Error(`line ${line}: ${describeThrown(error)}`, { cause: error });
+  }
+
+  const filled = trim(returned);
+
+  if (filled !== undefined && listBlockMarkers(filled, syntax).length > 0) {
+    throw new Error(
+      `line ${line}: Content of "${text}" contains a block marker`,
+    );
+  }
+
+  return filled;
+}
+
+function renderBlock(
+  text: string,
+  original: string,
+  filled: string | undefined,
+  mode: MarkerMode,
+  { padding }: BlockSyntax,
+): string {
+  if (mode === "drop") {
+    return filled ?? trim(original);
+  }
+
+  return filled === undefined
+    ? `${text}${original}`
+    : `${text}${padding}${filled}${padding}`;
+}
 
 /**
  * Replaces each block's content with what its directive's filler returns, keeping
@@ -25,7 +95,7 @@ export async function syncBlocks(
      * Whether markers stay around each block, or are removed, leaving
      * only its content.
      */
-    markers?: "keep" | "drop";
+    markers?: MarkerMode;
     /**
      * Directives another pass fills, whose blocks are left as they are, and line
      * markers, which open none.
@@ -37,92 +107,48 @@ export async function syncBlocks(
 
   let result = "";
   let cursor = 0;
-  let open: "filled" | "kept" | undefined;
+  let open = false;
 
-  for (const [index, match] of markers.entries()) {
-    const { directive, args } = match;
+  for (const [index, marker] of markers.entries()) {
+    const line = readLine(content, marker.index);
 
-    const lineEnd = content.indexOf("\n", match.index);
-
-    const line = content.slice(
-      match.index,
-      lineEnd === -1 ? undefined : lineEnd,
-    );
-
-    const at = `line ${match.line}: `;
-
-    if (directive === "end") {
-      if (open === undefined) {
-        throw new Error(`${at}"${line}" closes no block`);
+    if (marker.directive === "end") {
+      if (!open) {
+        throw new Error(`line ${marker.line}: "${line}" closes no block`);
       }
 
-      if (mode === "drop" && open === "filled") {
-        cursor = match.index + line.length;
-      }
-
-      open = undefined;
+      open = false;
 
       continue;
     }
 
     const next = markers[index + 1];
-
-    const fill = fillers[directive];
-
-    if (fill === undefined && known.has(directive)) {
-      // @debt a stray `@end` right after a line marker passes as closing it, as `known` does not say which names open a block
-      if (next?.directive === "end") {
-        open ??= "kept";
-      }
-
-      continue;
-    }
+    const fill = findFiller(marker, line, fillers, known);
 
     if (fill === undefined) {
-      throw new Error(
-        `${at}Unknown directive in "${line}"; expected one of @${join([...keys(fillers), "end"], ", @")}`,
-      );
+      // @debt a stray `@end` right after a line marker passes as closing it, as `known` does not say which names open a block
+      open ||= next?.directive === "end";
+
+      continue;
     }
 
     if (next === undefined || (mode === "drop" && next.directive !== "end")) {
-      throw new Error(`${at}Missing "@end" marker after "${line}"`);
+      throw new Error(
+        `line ${marker.line}: Missing "@end" marker after "${line}"`,
+      );
     }
 
-    let returned: string | undefined;
+    const filled = await readFilled(fill, marker, line, syntax);
 
-    try {
-      returned = await fill(...args);
-    } catch (error) {
-      const message = describeThrown(error);
+    const original = content.slice(marker.index + line.length, next.index);
 
-      throw new Error(`${at}${message}`, { cause: error });
-    }
+    result += `${content.slice(cursor, marker.index)}${renderBlock(line, original, filled, mode, syntax)}`;
 
-    const blockStart = match.index + line.length;
+    cursor = mode === "drop"
+      ? next.index + readLine(content, next.index).length
+      : next.index;
 
-    const filled = trim(returned);
-
-    open = "filled";
-
-    if (filled === undefined) {
-      if (mode === "drop") {
-        result += `${content.slice(cursor, match.index)}${trim(content.slice(blockStart, next.index))}`;
-
-        cursor = next.index;
-      }
-
-      continue;
-    }
-
-    if (listBlockMarkers(filled, syntax).length > 0) {
-      throw new Error(`${at}Content of "${line}" contains a block marker`);
-    }
-
-    result += mode === "drop"
-      ? `${content.slice(cursor, match.index)}${filled}`
-      : `${content.slice(cursor, blockStart)}${syntax.padding}${filled}${syntax.padding}`;
-
-    cursor = next.index;
+    open = true;
   }
 
   return result + content.slice(cursor);

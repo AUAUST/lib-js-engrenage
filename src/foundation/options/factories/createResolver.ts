@@ -4,6 +4,7 @@ import { cacheAsync } from "@auaust/toolkit/function";
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { keys } from "@auaust/toolkit/object";
 import type {
+  Declaration,
   OptionOrigin,
   OptionPath,
   OptionSource,
@@ -369,6 +370,21 @@ export function createResolver<
     return reading;
   }
 
+  async function findInputFailure(
+    name: string,
+    declaration: Declaration<unknown, unknown, never>,
+  ): Promise<string | undefined> {
+    try {
+      await readInput(name, declaration, reader);
+    } catch (error) {
+      if (!isError(error)) {
+        throw error;
+      }
+
+      return error.message;
+    }
+  }
+
   async function validateKeys(names: readonly string[]): Promise<void> {
     const failures: string[] = [];
     const known = new Set<string>();
@@ -388,14 +404,10 @@ export function createResolver<
         known.add(stated);
       }
 
-      try {
-        await readInput(name, section.declaration, reader);
-      } catch (error) {
-        if (!isError(error)) {
-          throw error;
-        }
+      const failure = await findInputFailure(name, section.declaration);
 
-        failures.push(error.message);
+      if (failure !== undefined) {
+        failures.push(failure);
       }
     }
 

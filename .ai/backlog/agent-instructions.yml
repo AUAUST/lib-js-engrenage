@@ -28,7 +28,7 @@ entries:
       - .claude/rules/modules.md:18
       - src/tools/eslint/defaults/operations/createDefaultsPlugin.ts
       - src/tools/eslint/defaults/utils/replaceRule.ts
-      - src/foundation/options/utils/createResolver.ts:93
+      - src/foundation/options/factories/createResolver.ts:93
     why: "The #1043 walk-end merger read Pick from a port as breaking the rule; the consultant settled it as composing from the concept type, forbidding only picks from another function's parameters"
     want: The user decides both readings, and whether createResolver may take createInputReader's source, defaults and reporter without restating their docs
     created: 2026-11-29T00:22:57Z

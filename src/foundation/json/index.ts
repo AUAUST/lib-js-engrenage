@@ -4,6 +4,7 @@ export { flattenJsonObject } from "#foundation/json/utils/flattenJsonObject.ts";
 export { parseJson } from "#foundation/json/utils/parseJson.ts";
 export { parseJsonObject } from "#foundation/json/utils/parseJsonObject.ts";
 export { readJsonValue } from "#foundation/json/utils/readJsonValue.ts";
+export { removeArrayItem } from "#foundation/json/utils/removeArrayItem.ts";
 export { writeJsonValue } from "#foundation/json/utils/writeJsonValue.ts";
 // @end
 

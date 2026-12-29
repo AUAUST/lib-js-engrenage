@@ -132,6 +132,7 @@
     "#foundation/references/constants": "./src/foundation/references/constants.ts",
     "#foundation/references/types": "./src/foundation/references/types/index.ts",
     "#foundation/shell": "./src/foundation/shell/index.ts",
+    "#foundation/shell/apis": "./src/foundation/shell/apis/index.ts",
     "#foundation/shell/types": "./src/foundation/shell/types/index.ts",
     "#foundation/thrown": "./src/foundation/thrown/index.ts",
     "#foundation/toml": "./src/foundation/toml/index.ts",

@@ -1,8 +1,7 @@
 import { readlink } from "node:fs/promises";
 
-import { get } from "@auaust/toolkit/object";
-
 import { isMissingError } from "#foundation/filesystem";
+import { hasErrorCode } from "#foundation/thrown";
 
 /**
  * The raw target of the symlink at `path`, `undefined` when the path
@@ -14,7 +13,7 @@ export async function readSymlinkTarget(
   try {
     return await readlink(path);
   } catch (error) {
-    if (isMissingError(error) || get(error, "code") === "EINVAL") {
+    if (isMissingError(error) || hasErrorCode(error, "EINVAL")) {
       return;
     }
 
