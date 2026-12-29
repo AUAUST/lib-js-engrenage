@@ -3374,3 +3374,8 @@ entries:
     tried: pnpm commands with global pnpm 12.31.0, project pinning 12.16.1, global storeDir set
     stopped: store operation lock not writable (EPERM); ran them outside the sandbox
     created: 2026-12-29T18:08:56Z
+  - id: FR-8f4ebb
+    subject: "full gate in the Claude Code sandbox: test commits signed with a hidden GPG key"
+    tried: gate --all, then GIT_CONFIG_* variables, which the test setup deletes
+    stopped: over 130 tests failed to commit; ran it with a git shim turning signing off
+    created: 2026-12-29T20:14:06Z

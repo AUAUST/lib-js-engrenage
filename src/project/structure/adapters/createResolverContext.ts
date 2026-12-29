@@ -11,6 +11,7 @@ import {
   type ContributedEnvironmentEntry,
 } from "#project/environments";
 import { readNamespaceDeclarations } from "#project/structure/operations/readNamespaceDeclarations.ts";
+import { readOptionSource } from "#project/structure/operations/readOptionSource.ts";
 import { readRegisteredPlacements } from "#project/structure/operations/readRegisteredPlacements.ts";
 import { readRegistrations } from "#project/structure/operations/readRegistrations.ts";
 import { readStatement } from "#project/structure/operations/readStatement.ts";
@@ -39,13 +40,9 @@ async function readPlacement(
     title,
     kind: freeze({
       value: option.kind ?? name,
-      config: freeze({
-        key,
-        path,
-        ...(option.kind === undefined
-          ? {}
-          : { origin: await config.origin(key, path) }),
-      }),
+      config: option.kind === undefined
+        ? freeze({ key, path })
+        : await readOptionSource(config, key, path),
     }),
     dirs: option.dirs,
     files: option.files ?? [],

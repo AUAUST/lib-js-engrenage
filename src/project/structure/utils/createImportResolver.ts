@@ -76,10 +76,7 @@ function isExported(
 
   const [key] = toSorted(
     filter(keys(exports), (candidate) => {
-      return (
-        includes(candidate, "*") &&
-        matchSubpathPattern(candidate, subpath) !== undefined
-      );
+      return matchSubpathPattern(candidate, subpath) !== undefined;
     }),
     compareSubpathPatterns,
   );

@@ -1,3 +1,3 @@
 {
-  "purpose": "Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map."
+  "purpose": "Load lazily imported modules, resolve the export they provide, and match specifiers against a manifest's `imports` and `exports` keys, resolving them through its `imports`."
 }

@@ -31,7 +31,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ jsdoc  Parse, print and measure JSDoc blocks.
 │  ├─ json  Read and edit JSON while preserving its formatting and comments, through jsonc-parser's edit API.
 │  ├─ markdown  Parse Markdown structure: frontmatter, sections and prose; render Markdown tables.
-│  ├─ modules  Load lazily imported modules, resolve the export they provide, and resolve specifiers through a manifest's `imports` map.
+│  ├─ modules  Load lazily imported modules, resolve the export they provide, and match specifiers against a manifest's `imports` and `exports` keys, resolving them through its `imports`.
 │  ├─ options  Resolve config sections reading one input and each other, and declare managed lists and options naming paths or globs.
 │  ├─ processes  Prepare external processes: their binary, their arguments, how many run at once and the lock keeping two apart.
 │  ├─ references  Parse and render references to GitHub repositories and issues, in every form they are written in.

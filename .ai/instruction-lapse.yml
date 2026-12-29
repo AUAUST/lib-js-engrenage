@@ -808,3 +808,8 @@ entries:
     happened: a plan session published eight per-area issues for recorded lint suppressions; the user wanted one explanation, a backlog run clearing them
     expected: one text explaining the recorded violations, the file itself serving as the list
     created: 2026-12-29T16:22:21Z
+  - id: IL-d445c4
+    subject: brief citing a report file that does not exist
+    happened: reviewer briefed with reviewer-foundation.md, named by the run record, absent from the listing just printed
+    expected: cited paths checked against the listing before dispatch
+    created: 2026-12-29T20:17:56Z
