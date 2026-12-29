@@ -1,7 +1,7 @@
 import { getOwn } from "@auaust/toolkit/object";
 
 import { resolve } from "#foundation/filesystem";
-import type { LoadedConfig } from "#project/config";
+import type { ConfigResolver } from "#project/config";
 import type { File, PackageName } from "#types";
 
 /**
@@ -9,7 +9,7 @@ import type { File, PackageName } from "#types";
  * package `name`, whose build may be missing or outdated.
  */
 export async function locateOwnExport(
-  config: LoadedConfig,
+  config: ConfigResolver,
   name: PackageName,
   path: string,
 ): Promise<File | undefined> {

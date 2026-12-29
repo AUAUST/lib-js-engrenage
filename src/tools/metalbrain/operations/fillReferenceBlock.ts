@@ -1,5 +1,5 @@
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { DirectiveFill } from "#project/config";
 
 /**
@@ -14,9 +14,11 @@ export const fillReferenceBlock: DirectiveFill = async ({
   file,
   config,
 }) => {
-  const { root, reporter } = config.context;
+  const { reporter } = config.context;
 
-  const { fillReference } = await loadMetalbrain(root, ["fillReference"]);
+  const {
+    fillReference,
+  } = await loadProjectFunctions(config, ["fillReference"]);
 
   const filled = await fillReference(await loadHostedProject(config), {
     args,

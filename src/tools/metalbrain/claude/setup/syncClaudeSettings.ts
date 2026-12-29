@@ -3,14 +3,14 @@ import { some } from "@auaust/toolkit/array";
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { settingsPart } from "#tools/metalbrain/claude/constants";
 import { writeSyncedFiles } from "#tools/metalbrain/operations/writeSyncedFiles.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 async function installSettings(config: LoadedConfig): Promise<void> {
-  const { installSetup, listMissingSetup } = await loadMetalbrain(
-    config.context.root,
-    ["installSetup", "listMissingSetup"],
-  );
+  const {
+    installSetup,
+    listMissingSetup,
+  } = await loadProjectFunctions(config, ["installSetup", "listMissingSetup"]);
 
   const project = await loadHostedProject(config);
 

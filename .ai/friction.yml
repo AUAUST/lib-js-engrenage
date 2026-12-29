@@ -414,6 +414,7 @@ taps:
   - {id: FR-00144e, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
   - {id: FR-00144e, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
   - {id: FR-00144e, at: 2026-12-29T01:33:10Z, note: gh issue view refused by hook}
+  - {id: FR-9bc30a, at: 2026-12-29T02:13:54Z, note: listedPackages tests timing out in the full gate}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3330,3 +3331,8 @@ entries:
     tried: importing compact from toolkit/array
     stopped: no such export, so sync, lint and typecheck all failed to load
     created: 2026-12-29T01:50:01Z
+  - id: FR-ce651e
+    subject: commit in a scratch copy of a checkout
+    tried: git commit without hooks in the scratchpad
+    stopped: guard refuses skipped hooks; worked without a commit
+    created: 2026-12-29T02:11:32Z

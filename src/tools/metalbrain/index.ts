@@ -3,7 +3,11 @@ export { defineMetalbrainConfig } from "#tools/metalbrain/definer";
 
 export { syncAgents } from "#tools/metalbrain/integration";
 
-export { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
+export {
+  declaresMetalbrain,
+  loadMetalbrain,
+  loadProjectFunctions,
+} from "#tools/metalbrain/package";
 
 // @barrel setup
 export { createAgentSetupStep } from "#tools/metalbrain/setup/createAgentSetupStep.ts";
@@ -21,7 +25,9 @@ export { createHostFunctions } from "#tools/metalbrain/adapters/createHostFuncti
 export { createProjectCommentLister } from "#tools/metalbrain/adapters/createProjectCommentLister.ts";
 export { eslintFixTrap } from "#tools/metalbrain/adapters/eslintFixTrap.ts";
 export { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
+export { loadInstalledProject } from "#tools/metalbrain/adapters/loadInstalledProject.ts";
 export { openHostedProject } from "#tools/metalbrain/adapters/openHostedProject.ts";
+export { shareHostedProject } from "#tools/metalbrain/adapters/shareHostedProject.ts";
 // @end
 
 // @barrel operations

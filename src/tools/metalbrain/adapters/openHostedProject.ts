@@ -5,8 +5,8 @@ import type {
 } from "@auaust/metalbrain/hosting/v1";
 
 import { metalbrain } from "#constants";
-import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ConfigContext } from "#project/config";
+import type { MetalbrainHosting } from "#tools/metalbrain/package";
 
 /**
  * The reporter of `context` without the findings engrenage reports itself.
@@ -34,19 +34,22 @@ function createReporter(context: ConfigContext): HostReporter {
 }
 
 /**
- * What metalbrain's package reads of the project of `context`, over the files
- * it staged, from metalbrain's own config, for the agents `preferred` where
- * that config names none.
+ * The project of `context`, over the files it staged, as `openProject` reads it
+ * for the agents `preferred`; only functions of the same metalbrain copy take it.
  *
- * @throws {Error} That package is not installed, or that config is missing.
+ * @throws {Error} Metalbrain's config is missing.
  */
 export async function openHostedProject(
   context: ConfigContext,
-  { preferred }: { readonly preferred?: readonly string[] | undefined } = {},
+  {
+    openProject,
+    preferred,
+  }: {
+    readonly openProject: MetalbrainHosting["openProject"];
+    readonly preferred?: readonly string[] | undefined;
+  },
 ): Promise<HostedProject> {
   const { root, filesystem } = context;
-
-  const { openProject } = await loadMetalbrain(root, ["openProject"]);
 
   const project = await openProject(root, {
     reporter: createReporter(context),

@@ -1,11 +1,19 @@
 import { filter, find, map } from "@auaust/toolkit/array";
 
 import { openHostedProject } from "#tools/metalbrain/adapters/openHostedProject.ts";
-import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
+import {
+  declaresMetalbrain,
+  loadProjectFunctions,
+} from "#tools/metalbrain/package";
 import type { Step, StepContext } from "#project/steps";
 
-function openProject({ context, getAgents }: StepContext) {
-  return openHostedProject(context, { preferred: getAgents() });
+async function openStepProject(step: StepContext) {
+  const { openProject } = await loadProjectFunctions(step, ["openProject"]);
+
+  return openHostedProject(step.context, {
+    openProject,
+    preferred: step.getAgents(),
+  });
 }
 
 /**
@@ -27,19 +35,19 @@ export function createAgentSetupStep(): Step {
 
       const {
         listMissingSetup,
-      } = await loadMetalbrain(root, ["listMissingSetup"]);
+      } = await loadProjectFunctions(context, ["listMissingSetup"]);
 
-      const missing = await listMissingSetup(await openProject(context));
+      const missing = await listMissingSetup(await openStepProject(context));
 
       return missing.length > 0;
     },
     async plan(context) {
-      const { installSetup, listMissingSetup } = await loadMetalbrain(
-        context.context.root,
+      const { installSetup, listMissingSetup } = await loadProjectFunctions(
+        context,
         ["installSetup", "listMissingSetup"],
       );
 
-      const project = await openProject(context);
+      const project = await openStepProject(context);
 
       const asked = new Set<string>();
 

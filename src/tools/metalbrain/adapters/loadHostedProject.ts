@@ -1,17 +1,18 @@
-import { cacheAsync } from "@auaust/toolkit/function";
+import type { HostedProject } from "@auaust/metalbrain/hosting/v1";
 
-import { openHostedProject } from "#tools/metalbrain/adapters/openHostedProject.ts";
+import { shareHostedProject } from "#tools/metalbrain/adapters/shareHostedProject.ts";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { ConfigResolver } from "#project/config";
 
-function loadProject({ context }: ConfigResolver) {
-  return openHostedProject(context);
-}
-
 /**
- * The project `openHostedProject` opens, one per loaded config.
+ * The project the functions of `loadProjectFunctions` take, one per loaded config.
  *
  * @throws {Error} Metalbrain's package is not installed, or its config is missing.
  */
-export const loadHostedProject = cacheAsync(loadProject, {
-  resolveKey: ({ context }) => context,
-});
+export async function loadHostedProject(
+  config: ConfigResolver,
+): Promise<HostedProject> {
+  const { openProject } = await loadProjectFunctions(config, ["openProject"]);
+
+  return shareHostedProject(config.context)(openProject);
+}

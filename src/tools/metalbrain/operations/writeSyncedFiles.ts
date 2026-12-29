@@ -1,5 +1,5 @@
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 interface SyncedParts {
@@ -21,9 +21,7 @@ export async function writeSyncedFiles(
   config: LoadedConfig,
   selection: SyncedParts,
 ): Promise<void> {
-  const {
-    syncProject,
-  } = await loadMetalbrain(config.context.root, ["syncProject"]);
+  const { syncProject } = await loadProjectFunctions(config, ["syncProject"]);
 
   await syncProject(await loadHostedProject(config), selection);
 }

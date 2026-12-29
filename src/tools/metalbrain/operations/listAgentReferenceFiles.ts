@@ -5,7 +5,10 @@ import { listBlockMarkers } from "#foundation/blocks";
 import { markdownComment } from "#foundation/markdown/constants";
 import { toBlockSyntax } from "#project/sync";
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
-import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
+import {
+  declaresMetalbrain,
+  loadProjectFunctions,
+} from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
@@ -63,7 +66,7 @@ export async function listAgentReferenceFiles(
 
   const {
     listReferenceFiles,
-  } = await loadMetalbrain(root, ["listReferenceFiles"]);
+  } = await loadProjectFunctions(config, ["listReferenceFiles"]);
 
   const holding = await listReferenceFiles(await loadHostedProject(config));
 

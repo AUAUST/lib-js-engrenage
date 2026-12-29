@@ -1,4 +1,4 @@
-import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
+import { loadInstalledProject } from "#tools/metalbrain/adapters/loadInstalledProject.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { ConfigResolver, FileLocation } from "#project/config";
 
@@ -23,7 +23,7 @@ export async function locateGeneratedRules(
     listGeneratedRules,
   } = await loadMetalbrain(root, ["listGeneratedRules"]);
 
-  const globs = await listGeneratedRules(await loadHostedProject(config));
+  const globs = await listGeneratedRules(await loadInstalledProject(config));
 
   return globs.length === 0 ? undefined : { globs };
 }

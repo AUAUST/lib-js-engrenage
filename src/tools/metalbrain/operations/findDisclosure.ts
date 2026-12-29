@@ -1,5 +1,8 @@
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
-import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain/package";
+import {
+  declaresMetalbrain,
+  loadProjectFunctions,
+} from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -14,13 +17,11 @@ export async function findDisclosure(
   subject: string,
   text: string,
 ): Promise<string | undefined> {
-  const { root } = config.context;
-
-  if (!(await declaresMetalbrain(root))) {
+  if (!(await declaresMetalbrain(config.context.root))) {
     return;
   }
 
-  const metalbrain = await loadMetalbrain(root, ["findDisclosure"]);
+  const metalbrain = await loadProjectFunctions(config, ["findDisclosure"]);
 
   return metalbrain.findDisclosure(await loadHostedProject(config), {
     subject,

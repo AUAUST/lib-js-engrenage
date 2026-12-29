@@ -3,7 +3,7 @@ import { includes } from "@auaust/toolkit/array";
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
 import { claudeTarget } from "#tools/metalbrain/claude/constants";
 import { agentsTarget } from "#tools/metalbrain/integration/constants";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { SyncDone } from "#project/sync";
 
 /**
@@ -17,7 +17,7 @@ export async function reportSyncedAgentFiles({
 }: SyncDone): Promise<void> {
   const {
     reportProject,
-  } = await loadMetalbrain(config.context.root, ["reportProject"]);
+  } = await loadProjectFunctions(config, ["reportProject"]);
 
   if (includes(targets, agentsTarget)) {
     await reportProject(await loadHostedProject(config));

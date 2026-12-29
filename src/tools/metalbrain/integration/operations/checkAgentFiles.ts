@@ -2,7 +2,7 @@ import { join, map } from "@auaust/toolkit/array";
 
 import { describeThrown } from "#foundation/thrown";
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
-import { loadMetalbrain } from "#tools/metalbrain/package";
+import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
 /**
@@ -11,9 +11,7 @@ import type { LoadedConfig } from "#project/config";
  * @throws {Error} One fails, the message holding what each found.
  */
 export async function checkAgentFiles(config: LoadedConfig): Promise<void> {
-  const {
-    checkProject,
-  } = await loadMetalbrain(config.context.root, ["checkProject"]);
+  const { checkProject } = await loadProjectFunctions(config, ["checkProject"]);
 
   const failures = await checkProject(await loadHostedProject(config));
 

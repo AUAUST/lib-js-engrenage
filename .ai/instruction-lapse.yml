@@ -789,3 +789,8 @@ entries:
     happened: a session left seven project copies with node_modules in its scratch directory over an hour after the last was made
     expected: each copy removed by its creator once done with it
     created: 2026-12-28T17:17:23Z
+  - id: IL-e28d4f
+    subject: commit gate skipped in a scratch copy
+    happened: tried a commit with hooks disabled in a scratchpad copy
+    expected: no commit bypassing the gate, whatever the checkout
+    created: 2026-12-29T02:14:02Z

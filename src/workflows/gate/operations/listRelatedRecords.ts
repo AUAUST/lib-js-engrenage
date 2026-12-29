@@ -2,7 +2,7 @@ import { readStagedChanges, type CommitMessage } from "#tools/git";
 import {
   declaresMetalbrain,
   loadHostedProject,
-  loadMetalbrain,
+  loadProjectFunctions,
 } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 
@@ -27,7 +27,7 @@ export async function listRelatedRecords(
 
   const {
     findRelatedRecords,
-  } = await loadMetalbrain(root, ["findRelatedRecords"]);
+  } = await loadProjectFunctions(config, ["findRelatedRecords"]);
 
   const { files, added } = await readStagedChanges(root);
 
