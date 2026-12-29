@@ -60,3 +60,13 @@ entries:
     leads:
       - Seen in nexus src/versions/forms/utils/recognise.ts with 0.35.0, 2026-12-26
     created: 2026-12-26T22:30:17Z
+  - id: BL-e2a8b6
+    title: Engrenage code breaks its own complexity, function length and private member limits where eslint-suppressions.json records it
+    sites:
+      - eslint-suppressions.json
+      - AUAUST/lib-js-engrenage#1477
+    why: "Old code recorded when the limits were enforced; #1477 explains the rules, the counting, what a good split is and the shared helpers seen. Read it first and brief each debugger with it."
+    done: eslint-suppressions.json holds no entry of the three rules.
+    related:
+      - BL-2b3df8
+    created: 2026-12-29T16:18:34Z

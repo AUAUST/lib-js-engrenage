@@ -797,3 +797,8 @@ entries:
     happened: shape session briefed a segment to a worker after its sub-issues, as drafting states; the dispatch hook refused it
     expected: the dispatching session verifies a segment's Done when and closes it itself
     created: 2026-12-29T12:45:33Z
+  - id: IL-027c7e
+    subject: word cap unchecked before handing over an instruction change
+    happened: writer grew a rule file past its cap, justifying it only in its report; the commit gate refused it
+    expected: sync --check run, and the file cut to its cap, before the report
+    created: 2026-12-29T16:21:19Z
