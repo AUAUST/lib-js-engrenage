@@ -247,3 +247,8 @@ entries:
     need: which names a change removes from published entries
     instead: a scratch script over the .d.mts files of two dist copies
     created: 2026-12-29T01:33:14Z
+  - id: MI-1672b1
+    subject: root-relative path containment
+    need: tell whether a directory holds a path, the root and the directory itself included
+    instead: own copies in tools/typescript, project/structure and batiment/structure beside foundation/filesystem isBelow and isWithin
+    created: 2026-12-29T16:07:41Z

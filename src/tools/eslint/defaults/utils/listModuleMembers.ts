@@ -8,6 +8,18 @@ import type { MemberKind, ModuleMember } from "#tools/eslint/defaults/types";
 
 type Declared = Omit<ModuleMember, "exported">;
 
+const kindsByNode: ReadonlyMap<string, MemberKind> = new Map([
+  [AST_NODE_TYPES.FunctionDeclaration, "functions"],
+  [AST_NODE_TYPES.TSDeclareFunction, "functions"],
+  [AST_NODE_TYPES.FunctionExpression, "functions"],
+  [AST_NODE_TYPES.ArrowFunctionExpression, "functions"],
+  [AST_NODE_TYPES.ClassDeclaration, "classes"],
+  [AST_NODE_TYPES.ClassExpression, "classes"],
+  [AST_NODE_TYPES.TSEnumDeclaration, "values"],
+  [AST_NODE_TYPES.TSTypeAliasDeclaration, "types"],
+  [AST_NODE_TYPES.TSInterfaceDeclaration, "types"],
+]);
+
 function unwrapAssertion(node: TSESTree.Node): TSESTree.Node {
   return node.type === AST_NODE_TYPES.TSAsExpression ||
     node.type === AST_NODE_TYPES.TSSatisfiesExpression
@@ -15,33 +27,19 @@ function unwrapAssertion(node: TSESTree.Node): TSESTree.Node {
     : node;
 }
 
-function kindOfExpression(node: TSESTree.Node): MemberKind | undefined {
-  switch (unwrapAssertion(node).type) {
-    case AST_NODE_TYPES.ArrowFunctionExpression:
-    case AST_NODE_TYPES.FunctionExpression: {
-      return "functions";
-    }
-
-    case AST_NODE_TYPES.ClassExpression: {
-      return "classes";
-    }
-
-    default:
-  }
-}
-
 function declareNamed(
-  kind: MemberKind,
   node: TSESTree.Node,
-  id: TSESTree.Identifier | null,
-): Declared[] {
-  return [
-    {
+  id: TSESTree.Node | null,
+): Declared | undefined {
+  const kind = kindsByNode.get(unwrapAssertion(node).type);
+
+  if (kind !== undefined) {
+    return {
       kind,
-      name: id?.name ?? "default",
+      name: id?.type === AST_NODE_TYPES.Identifier ? id.name : "default",
       node: id ?? node,
-    },
-  ];
+    };
+  }
 }
 
 function listVariables(
@@ -49,16 +47,16 @@ function listVariables(
   { kind, declarations }: TSESTree.VariableDeclaration,
 ): Declared[] {
   return flatMap(declarations, (declarator) => {
-    if (
-      kind === "const" &&
-      declarator.id.type === AST_NODE_TYPES.Identifier &&
-      declarator.init !== null
-    ) {
-      const expressionKind = kindOfExpression(declarator.init);
+    const { id, init } = declarator;
 
-      if (expressionKind !== undefined) {
-        return declareNamed(expressionKind, declarator, declarator.id);
-      }
+    const declared = (
+      kind === "const" && id.type === AST_NODE_TYPES.Identifier && init !== null
+    )
+      ? declareNamed(init, id)
+      : undefined;
+
+    if (declared !== undefined) {
+      return [declared];
     }
 
     // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces
@@ -75,37 +73,13 @@ function listVariables(
 }
 
 function listDeclared(sourceCode: SourceCode, node: TSESTree.Node): Declared[] {
-  switch (node.type) {
-    case AST_NODE_TYPES.FunctionDeclaration:
-    case AST_NODE_TYPES.TSDeclareFunction: {
-      return declareNamed("functions", node, node.id);
-    }
-
-    case AST_NODE_TYPES.ClassDeclaration: {
-      return declareNamed("classes", node, node.id);
-    }
-
-    case AST_NODE_TYPES.TSEnumDeclaration: {
-      return declareNamed("values", node, node.id);
-    }
-
-    case AST_NODE_TYPES.TSTypeAliasDeclaration:
-    case AST_NODE_TYPES.TSInterfaceDeclaration: {
-      return declareNamed("types", node, node.id);
-    }
-
-    case AST_NODE_TYPES.VariableDeclaration: {
-      return listVariables(sourceCode, node);
-    }
-
-    default: {
-      const expressionKind = kindOfExpression(node);
-
-      return expressionKind === undefined
-        ? []
-        : declareNamed(expressionKind, node, null);
-    }
+  if (node.type === AST_NODE_TYPES.VariableDeclaration) {
+    return listVariables(sourceCode, node);
   }
+
+  const declared = declareNamed(node, "id" in node ? node.id : null);
+
+  return declared === undefined ? [] : [declared];
 }
 
 function listExportedNames(statement: TSESTree.ProgramStatement): string[] {

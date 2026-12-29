@@ -423,6 +423,9 @@ taps:
   - {id: FR-559487, at: 2026-12-29T13:45:37Z, note: "metalbrain 0.6.4 commit at load 36 to 48: listedPackages took 30 s for its 25 s limit, 9 s alone at load 25"}
   - {id: FR-62f388, at: 2026-12-29T15:43:02Z}
   - {id: FR-98ed18, at: 2026-12-29T15:58:45Z, note: zsh refuses an unquoted --include glob}
+  - {id: FR-559487, at: 2026-12-29T16:10:23Z, note: "gate --all in the #1474 review at load 50: two listedPackages tests timed out at 25 s; the file passed alone"}
+  - {id: FR-00144e, at: 2026-12-29T16:10:28Z, note: reading issues 1469 to 1476 for review}
+  - {id: FR-98ed18, at: 2026-12-29T16:10:30Z, note: zsh refuses an unmatched glob operand}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3354,3 +3357,8 @@ entries:
     tried: engrenage sync and run codegen config after adding a domain with a config key
     stopped: neither loads until builtins entry and package imports exist; added both by hand
     created: 2026-12-29T12:57:15Z
+  - id: FR-a84973
+    subject: ESLint run outside engrenage command
+    tried: pnpm exec eslint --format json on listed files, to read suppressed messages
+    stopped: the config failed to resolve while discovering the context; measured lengths with a TypeScript script instead
+    created: 2026-12-29T16:07:44Z

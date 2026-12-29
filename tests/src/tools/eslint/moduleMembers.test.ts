@@ -144,6 +144,34 @@ describe("forbidden-members", () => {
     ).toEqual([]);
   });
 
+  test("sorts every variable that is no constant function or class, and enums, into values", async () => {
+    const lint = await createLinter({
+      rules: { [forbiddenRule]: ["error", { kinds: ["values"] }] },
+    });
+
+    const messages = await lint(
+      file,
+      forbiddenRule,
+      "const { one, two: [three] } = read();\nlet four = () => 4;\nenum Five {}\nconst six = (() => 6) satisfies unknown;\nfunction read() {}\nclass Seven {}\nexport {};\n",
+    );
+
+    expect(
+      map(messages, (message) => {
+        return /the value `(\w+)`/.exec(message)?.[1];
+      }),
+    ).toEqual(["one", "three", "four", "Five"]);
+  });
+
+  test("names an anonymous default export `default`", async () => {
+    const lint = await createLinter();
+
+    expect(
+      await lint(constantsFile, forbiddenRule, "export default () => 1;\n"),
+    ).toEqual([
+      "This module declares the function `default`, not allowed in the `constants` role. Move it out of this file.",
+    ]);
+  });
+
   test("forbids in each role the kinds the project names, none by default", async () => {
     const source = "export const read = () => 1;\nexport type One = 1;\n";
 

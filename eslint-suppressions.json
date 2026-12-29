@@ -302,11 +302,6 @@
       "count": 2
     }
   },
-  "src/tools/eslint/defaults/utils/listModuleMembers.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
   "src/tools/eslint/defaults/utils/readDocumentedSignature.ts": {
     "engrenage/max-private-members": {
       "count": 1
