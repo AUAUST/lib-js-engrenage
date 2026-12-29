@@ -1,5 +1,33 @@
 # @auaust/engrenage
 
+## 0.38.0
+
+### Minor Changes
+
+- Add `roles.enable` to domains, in the config and in `.domain.json`: the opt-in roles it names apply to the domain's root files and its whole subtree (04b34f449)
+- Add `[enables: …]` to the project map and `batiment map`, marking each member enabling opt-in roles (04b34f449)
+- Remove! role declarations from a namespace's `roles.enable`, which takes role names only (04b34f449)
+  - Migrate: Move each role declared in a namespace's `roles.enable` to its environment's `roles` with `optIn: true`, and list its name in `enable`.
+- Change `roles/extension/extension-imports` to let an `extension.ts` import statically the public constants of any domain and of the namespace root (5fde05389)
+- Change! `changesetsCli`, `eslint`, `metalbrain`, `packageJsonFile`, `pnpmWorkspaceFile`, `prettier`, `tsdown`, `typescript`, `vite` and `vitest` to be exported from `@auaust/engrenage/constants` only, no longer from the `constants` entry of their tool or of `package` (5fde05389)
+  - Migrate: Import these names from `@auaust/engrenage/constants`.
+- Remove! `buildSourcesFile` from `@auaust/engrenage/tsdown/constants` (5fde05389)
+- Change the lint of an edited file to run only the rules that can report on it, about 17% faster with the same reports. (edae7221c)
+- Change! an ESLint config registering `perfectionist`, `sonarjs`, `unicorn` or `unused-imports` itself to fail, even with the version engrenage holds. (edae7221c)
+  - Migrate: Remove these plugins from the `plugins` of your ESLint config; engrenage registers them, so their rules stay available.
+- Add the endings of the files the project's ESLint config lints to its agent hooks, so editing any other file loads neither the project's config nor engrenage; run `pnpm engrenage sync` after changing the files it lints (2e8c88a5b)
+- Change! the lowest release of `@auaust/metalbrain` engrenage takes to 0.6.2 (2e8c88a5b)
+  - Migrate: Install `@auaust/metalbrain` 0.6.2 or later with this release of `@auaust/engrenage`, in one command, then run `pnpm engrenage sync`.
+
+### Patch Changes
+
+- Fix `defineTsdownConfig` refusing a package over the runtime of an environment that holds no package entry (d15d4171a)
+- Fix agents waiting on the whole Git integration before each shell command naming git: checking the command loads only what reads it (d56ec9e4b)
+- Fix `engrenage sync` and the gate in metalbrain's own repository rendering its agent files from the installed release's instructions instead of its source's (f88774b53)
+- Fix `typeof` tests reported twice in projects listing `@auaust/toolkit`: toolkit's `prefer-type-guard` alone reports those a guard covers (2d852a0b1)
+- Add the `ignore` option of `engrenage/no-runtime-typeof`, the types whose comparisons go unreported (2d852a0b1)
+- Add `rulesBeside` to `eslint.packs` entries, the rule entries a plugin takes beside another pack's rule (2d852a0b1)
+
 ## 0.37.0
 
 ### Minor Changes
