@@ -802,3 +802,8 @@ entries:
     happened: writer grew a rule file past its cap, justifying it only in its report; the commit gate refused it
     expected: sync --check run, and the file cut to its cap, before the report
     created: 2026-12-29T16:21:19Z
+  - id: IL-85e400
+    subject: issues filed for violations a file already lists
+    happened: a plan session published eight per-area issues for recorded lint suppressions; the user wanted one explanation, a backlog run clearing them
+    expected: one text explaining the recorded violations, the file itself serving as the list
+    created: 2026-12-29T16:22:21Z
