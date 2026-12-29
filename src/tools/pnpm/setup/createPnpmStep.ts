@@ -20,7 +20,7 @@ export function createPnpmStep(): Step {
         ? undefined
         : await filesystem.read(path);
 
-      // @debt repeats the "No package.json found" guard of upgrade, createTsdownConfig, createStepContext and syncChangesetConfig
+      // @debt repeats the "No package.json found" guard of upgrade, createTsdownConfig, createManifestEditor and syncChangesetConfig
       if (path === undefined || content === undefined) {
         throw new Error(`No package.json found in ${root}`);
       }

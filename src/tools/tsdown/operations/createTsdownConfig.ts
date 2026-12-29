@@ -1,20 +1,14 @@
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 
-import type { TsdownPlugin } from "tsdown";
-
-import { assemble, filter, isNonEmptyArray, map } from "@auaust/toolkit/array";
-import { flatMap } from "@auaust/toolkit/iterable";
+import { assemble, map } from "@auaust/toolkit/array";
 import { defined, keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
 import { noRoles } from "#batiment/roles/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
-import { resolveWithin } from "#foundation/filesystem";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { resolveBuildTarget } from "#project/baseline";
-import { emittedManifestFile } from "#project/build/constants";
 import {
   createDefine,
   resolveEntriesRuntime,
@@ -22,45 +16,15 @@ import {
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
-import {
-  emptyNamespaces,
-  entrySelfReferences,
-  mainFields,
-  pluginNames,
-  pluginPrefix,
-} from "#tools/tsdown/constants";
+import { mainFields } from "#tools/tsdown/constants";
+import { createTsdownPlugins } from "#tools/tsdown/operations/createTsdownPlugins.ts";
 import { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries.ts";
 import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
-import { createBuildSourcesPlugins } from "#tools/tsdown/plugins/createBuildSourcesPlugins.ts";
-import { createEmittedManifestPlugins } from "#tools/tsdown/plugins/createEmittedManifestPlugins.ts";
-import { createEmptyNamespacesPlugins } from "#tools/tsdown/plugins/createEmptyNamespacesPlugins.ts";
-import { createEntrySelfReferencesPlugins } from "#tools/tsdown/plugins/createEntrySelfReferencesPlugins.ts";
-import { createInternalTagsPlugins } from "#tools/tsdown/plugins/createInternalTagsPlugins.ts";
-import { createOmittedDeclarationsPlugins } from "#tools/tsdown/plugins/createOmittedDeclarationsPlugins.ts";
 import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts";
 import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports.ts";
 import type { LoadedConfig } from "#project/config";
-import type { PathAliases } from "#project/tsconfig";
 import type { Config, Options } from "#tools/tsdown/types";
-import type { Directory, File, PackageName } from "#types";
-
-interface PluginContext {
-  packageName: PackageName;
-  sourceEntries: PathAliases;
-  root: Directory;
-}
-
-const pluginFactories = {
-  [emptyNamespaces]: (name) => createEmptyNamespacesPlugins(name),
-  [entrySelfReferences]: (name, { packageName, sourceEntries, root }) => {
-    return createEntrySelfReferencesPlugins(
-      name,
-      packageName,
-      sourceEntries,
-      root,
-    );
-  },
-} satisfies Record<(typeof pluginNames)[number], (name: string, context: PluginContext) => TsdownPlugin[]>;
+import type { File } from "#types";
 
 async function readPackageSnapshot(path: File): Promise<string> {
   const content = await readFile(path, "utf-8");
@@ -131,7 +95,7 @@ export async function createTsdownConfig(
 
   const declarationsTsconfigPath = await source.path;
 
-  // @debt repeats the "No package.json found" guard of createStepContext and syncChangesetConfig
+  // @debt repeats the "No package.json found" guard of createManifestEditor and syncChangesetConfig
   if (packageJsonPath === undefined) {
     throw new Error(`No ${packageJsonFile} found in ${root}`);
   }
@@ -181,19 +145,6 @@ export async function createTsdownConfig(
 
   const dependencies = await config.resolve("dependencies");
 
-  const resources = await config.resolve("resources");
-
-  const { tags } = await config.resolve("docs");
-
-  const internalTags = map(
-    filter(tags, ({ output }) => {
-      return output === "internal";
-    }),
-    ({ name }) => {
-      return name;
-    },
-  );
-
   return {
     cwd: root,
     entry: createTsdownEntries(sourceEntries, bins),
@@ -226,35 +177,13 @@ export async function createTsdownConfig(
       customExports,
     },
     sourcemap,
-    plugins: assemble(
-      flatMap(pluginNames, (name) => {
-        return plugins[name] === false
-          ? []
-          : pluginFactories[name](`${pluginPrefix}:${name}`, {
-              packageName: packageJson.name,
-              sourceEntries,
-              root,
-            });
-      }),
-      createOmittedDeclarationsPlugins(
-        `${pluginPrefix}:bin-declarations`,
-        keys(bins),
-      ),
-      isNonEmptyArray(internalTags) &&
-        createInternalTagsPlugins(
-          `${pluginPrefix}:internal-tags`,
-          internalTags,
-        ),
-      createBuildSourcesPlugins(`${pluginPrefix}:build-sources`, {
-        root,
-        inputs: [packageJsonFile],
-      }),
-      clean === "emitted" &&
-        createEmittedManifestPlugins(`${pluginPrefix}:emitted-manifest`, {
-          manifest: join(resources.path("cache.tsdown"), emittedManifestFile),
-          outDir: resolveWithin(root, outDir),
-        }),
-    ),
+    plugins: await createTsdownPlugins(config, {
+      switches: plugins,
+      packageName: packageJson.name,
+      sourceEntries,
+      commands: keys(bins),
+      outDir,
+    }),
     define: await createDefine(config, {
       isTesting: false,
       imported: await listImportedScopes(config),

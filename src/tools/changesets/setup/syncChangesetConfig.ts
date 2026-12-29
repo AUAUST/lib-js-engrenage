@@ -89,7 +89,7 @@ export async function syncChangesetConfig(config: LoadedConfig) {
 
   const packageJsonPath = await config.resolve("packageJsonPath");
 
-  // @debt repeats the "No package.json found" guard of createStepContext and createTsdownConfig
+  // @debt repeats the "No package.json found" guard of createManifestEditor and createTsdownConfig
   if (packageJsonPath === undefined) {
     throw new Error(`No ${packageJsonFile} found in ${config.context.root}`);
   }

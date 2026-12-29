@@ -16,8 +16,8 @@ entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths
     sites:
-      - src/workflows/gate/operations/runGate.ts:244
-      - src/workflows/gate/operations/runGate.ts:291
+      - src/workflows/gate/operations/checkChanges.ts
+      - src/workflows/gate/operations/verifyChanges.ts
       - src/tools/prettier/extension.ts:72
       - src/tools/eslint/defaults/rules/noComplexConciseArrows.ts
       - src/tools/jscpd/extension.ts:28
@@ -57,7 +57,7 @@ entries:
   - id: BL-b1f577
     title: Message checks are listed in the gate
     sites:
-      - src/workflows/gate/operations/runMessageGate.ts:81
+      - src/workflows/gate/utils/listMessageFailures.ts:57
     why: gate steps are contributed by their domains; message checks are not.
     want: domains owning commit conventions contribute their message checks.
     created: 2026-11-22T00:00:00Z

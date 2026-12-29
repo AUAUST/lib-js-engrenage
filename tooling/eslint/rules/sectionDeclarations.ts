@@ -1,11 +1,15 @@
 import type { Rule, Scope } from "eslint";
 
+import { map } from "@auaust/toolkit/array";
+
 import { defineRoleRule } from "#tools/eslint";
 
 type Initializer = Extract<
   Scope.DefinitionType,
   { type: "Variable" }
 >["node"]["init"];
+
+type ExportStatement = Extract<Rule.Node, { type: "ExportNamedDeclaration" }>;
 
 const declarerName = "declareSection";
 
@@ -21,6 +25,39 @@ function initializerOf(variable: Scope.Variable | undefined): Initializer {
   const definition = variable?.defs[0];
 
   return definition?.type === "Variable" ? definition.node.init : undefined;
+}
+
+/**
+ * The names an export statement gives, each with the initializer of the variable
+ * it exports, when that variable is the module's own.
+ */
+function listNamedExports(
+  { declaration, specifiers, source }: ExportStatement,
+  scope: Scope.Scope,
+): { name: string; init: Initializer }[] {
+  if (declaration?.type === "VariableDeclaration") {
+    return map(declaration.declarations, ({ id, init }) => {
+      return { name: id.type === "Identifier" ? id.name : "binding", init };
+    });
+  }
+
+  if (
+    declaration?.type === "FunctionDeclaration" ||
+    declaration?.type === "ClassDeclaration"
+  ) {
+    return [{ name: declaration.id.name, init: undefined }];
+  }
+
+  return map(specifiers, ({ local, exported }) => {
+    return {
+      name: exported.type === "Identifier"
+        ? exported.name
+        : String(exported.value),
+      init: source == null && local.type === "Identifier"
+        ? initializerOf(scope.set.get(local.name))
+        : undefined,
+    };
+  });
 }
 
 export const sectionDeclarations = defineRoleRule({
@@ -42,39 +79,14 @@ export const sectionDeclarations = defineRoleRule({
         report(node, "default");
       },
       ExportNamedDeclaration(node) {
-        const { declaration, specifiers, source } = node;
+        const exports = listNamedExports(
+          node,
+          context.sourceCode.getScope(node),
+        );
 
-        if (declaration?.type === "VariableDeclaration") {
-          for (const { id, init } of declaration.declarations) {
-            if (!isDeclaration(init)) {
-              report(node, id.type === "Identifier" ? id.name : "binding");
-            }
-          }
-
-          return;
-        }
-
-        if (
-          declaration?.type === "FunctionDeclaration" ||
-          declaration?.type === "ClassDeclaration"
-        ) {
-          return void report(node, declaration.id.name);
-        }
-
-        const scope = context.sourceCode.getScope(node);
-
-        for (const { local, exported } of specifiers) {
-          const init = source == null && local.type === "Identifier"
-            ? initializerOf(scope.set.get(local.name))
-            : undefined;
-
+        for (const { name, init } of exports) {
           if (!isDeclaration(init)) {
-            report(
-              node,
-              exported.type === "Identifier"
-                ? exported.name
-                : String(exported.value),
-            );
+            report(node, name);
           }
         }
       },

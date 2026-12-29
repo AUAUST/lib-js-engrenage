@@ -1,30 +1,12 @@
-import { posix } from "node:path";
-
-import {
-  assemble,
-  filter,
-  flatMap,
-  join,
-  map,
-  some,
-  toArray,
-} from "@auaust/toolkit/array";
+import { assemble, flatMap, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import { concat, unique } from "@auaust/toolkit/iterable";
 import { max } from "@auaust/toolkit/math";
-import { entries, getOwn, keys } from "@auaust/toolkit/object";
-import { startsWith } from "@auaust/toolkit/string";
+import { getOwn } from "@auaust/toolkit/object";
 
-import { noRoles } from "#batiment/roles/constants";
 import { rootScope } from "#batiment/scopes/constants";
 import { packageJsonFile } from "#constants";
-import { findDirectories } from "#foundation/filesystem";
 import { readJsonValue, writeJsonValue } from "#foundation/json";
-import {
-  listNamespaceEnvironments,
-  resolveBinExecutables,
-  type BinExecutable,
-} from "#project/environments";
+import { listNamespaceEnvironments } from "#project/environments";
 import { jsonIndentation } from "#project/format/constants";
 import {
   createPackageJson,
@@ -34,11 +16,9 @@ import {
 } from "#project/package";
 import { resolveScopeExports } from "#project/structure";
 import { syncFiles } from "#project/sync";
-import { changelogFile } from "#tools/changesets/constants";
 import { listPnpmWarnings } from "#tools/pnpm";
 import { selfLinkSpecifier } from "#tools/pnpm/constants";
-import { resolveCommandFile } from "#tools/tsdown";
-import { listTsconfigTargets } from "#tools/typescript";
+import { createPublishedFields } from "#workflows/sync/operations/createPublishedFields.ts";
 import type { Runtime } from "#project/baseline";
 import type { LoadedConfig } from "#project/config";
 import type { ResolvedTraits } from "#project/presets";
@@ -74,59 +54,6 @@ async function createEnginesFields(
       ];
 }
 
-/**
- * Each bin command pointing at its source executable, and its built file in
- * `publishConfig.bin`.
- */
-function createBinFields(
-  executables: Readonly<Record<string, BinExecutable>>,
-  outDir: string,
-): PackageField[] {
-  return flatMap(
-    entries(executables),
-    ([command, executable]): PackageField[] => {
-      return [
-        {
-          location: ["bin", command],
-          value: `./${posix.normalize(executable.file)}`,
-        },
-        {
-          location: ["publishConfig", "bin", command],
-          value: resolveCommandFile(executable, outDir),
-        },
-      ];
-    },
-  );
-}
-
-/**
- * The self-link through which the package's repository runs its `commands`
- * from source.
- *
- * @throws {Error} The package has commands but no name.
- */
-function createSelfLinkFields(
-  name: PackageName | undefined,
-  commands: readonly string[],
-): PackageField[] {
-  if (commands.length === 0) {
-    return [];
-  }
-
-  if (name === undefined) {
-    throw new Error(
-      `The bin commands ${join(
-        map(commands, (command) => {
-          return `'${command}'`;
-        }),
-        ", ",
-      )} need a package name for the package to link itself`,
-    );
-  }
-
-  return [{ location: ["devDependencies", name], value: selfLinkSpecifier }];
-}
-
 function removeSelfLink(
   content: string,
   path: File,
@@ -137,63 +64,6 @@ function removeSelfLink(
   return readJsonValue(content, path, location) === selfLinkSpecifier
     ? writeJsonValue(content, path, location, undefined, jsonIndentation)
     : content;
-}
-
-async function createPublishedFields(
-  config: LoadedConfig,
-  name: PackageName | undefined,
-): Promise<PackageField[]> {
-  const { resolve, context } = config;
-
-  const { sourcemap } = await resolve("build");
-
-  const directory = await resolve("build.outDir");
-
-  if (directory === undefined) {
-    return [];
-  }
-
-  const [data, source, bin, roles, filesystem] = await awaitAll([
-    resolve("data"),
-    resolve("src"),
-    resolve("bin"),
-    resolve("environmentRoles"),
-    context.filesystem,
-  ]);
-
-  const shipped = await findDirectories(
-    filesystem,
-    assemble(data.dirs, sourcemap ? source.dirs : []),
-  );
-
-  const included = toArray(
-    unique(concat([directory], shipped, [changelogFile])),
-  );
-
-  const targets = await listTsconfigTargets(config);
-
-  const unshipped = map(
-    filter(targets, ({ key, file }) => {
-      return (
-        key !== "base" && some(included, (dir) => startsWith(file, `${dir}/`))
-      );
-    }),
-    ({ file }) => `!${file}`,
-  );
-
-  const files = [...included, ...unshipped];
-
-  const executables = await resolveBinExecutables({
-    bin,
-    roles: roles.bin ?? noRoles,
-    filesystem,
-  });
-
-  return [
-    { location: ["files"], value: files },
-    ...createBinFields(executables, directory),
-    ...(bin.selfLink ? createSelfLinkFields(name, keys(executables)) : []),
-  ];
 }
 
 async function createFields(

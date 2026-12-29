@@ -5,9 +5,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { looseObject, string } from "valibot";
 
-import { createReporter } from "@auaust/extendo/reports";
-import { detectPrinter } from "@auaust/extendo/scenarios";
-import { entries } from "@auaust/toolkit/object";
 import { isString } from "@auaust/toolkit/string";
 
 import { pathExists } from "#foundation/filesystem";
@@ -16,50 +13,17 @@ import { validate } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { checkBuildSources } from "#project/build";
 // @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
-import {
-  filter,
-  find,
-  includes,
-  map,
-  join as toolkitJoin,
-} from "@auaust/toolkit/array";
+import { filter, find, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
-import {
-  describeLinkedBuild,
-  readLinks,
-  restoreLinks,
-  type Link,
-} from "#tools/pnpm";
+import { describeLinkedBuild, type Link } from "#tools/pnpm";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants";
+import { restorePresentLinks } from "#workflows/cli/operations/restorePresentLinks.ts";
 import type { Directory } from "#types";
 import type { LinkedRun } from "#workflows/cli/types";
 
 const manifestSchema = looseObject({ name: string() });
-
-async function warnRestored(
-  restored: readonly string[],
-  missing: readonly string[],
-) {
-  if (restored.length === 0 && missing.length === 0) {
-    return;
-  }
-
-  const reporter = createReporter(await detectPrinter());
-
-  if (restored.length > 0) {
-    reporter.warn(
-      `Restored the linked checkouts an install replaced: ${toolkitJoin(restored, ", ")}.`,
-    );
-  }
-
-  for (const short of missing) {
-    reporter.warn(
-      `The checkout linked to ${short} is missing, so the installed package runs: run \`${unlinkCommand} ${short}\``,
-    );
-  }
-}
 
 function describeFixes(short: string) {
   return `run \`${rebuildCommand}\` in it, or \`${unlinkCommand} ${short}\` to run the installed package`;
@@ -132,13 +96,7 @@ export async function resolveLinkedRun(
   executableUrl: string,
   consumer: Directory,
 ): Promise<LinkedRun> {
-  const { restored, missing } = await restoreLinks(consumer);
-
-  await warnRestored(restored, missing);
-
-  const present = filter(entries(await readLinks(consumer)), ([short]) => {
-    return !includes(missing, short);
-  });
+  const present = await restorePresentLinks(consumer);
 
   const manifest = findPackageJSON(executableUrl);
 

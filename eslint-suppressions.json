@@ -170,48 +170,5 @@
     "engrenage/max-lines-per-function": {
       "count": 1
     }
-  },
-  "src/tools/vitest/operations/createVitestConfig.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/vscode/setup/syncVscodeFiles.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/workflows/cli/operations/resolveLinkedRun.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/workflows/gate/operations/runGate.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    },
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/workflows/gate/operations/runMessageGate.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/workflows/init/adapters/createStepContext.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/workflows/sync/setup/syncPackageJson.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "tooling/eslint/rules/sectionDeclarations.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
   }
 }

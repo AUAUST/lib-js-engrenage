@@ -8,6 +8,7 @@ export { defineTsdownConfig } from "#tools/tsdown/config/defineTsdownConfig";
 
 // @barrel operations
 export { createTsdownConfig } from "#tools/tsdown/operations/createTsdownConfig.ts";
+export { createTsdownPlugins } from "#tools/tsdown/operations/createTsdownPlugins.ts";
 export { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries.ts";
 export { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
 export { resolveTsdownArguments } from "#tools/tsdown/operations/resolveTsdownArguments.ts";

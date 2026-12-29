@@ -1,30 +1,16 @@
 import { dirname, relative, resolve } from "node:path";
-import { isDeepStrictEqual } from "node:util";
 
-import { array, is, looseObject, optional, string } from "valibot";
+import { array, optional, string } from "valibot";
 
-import { isArray, isString, iterable, toArray } from "@auaust/toolkit";
-import {
-  assemble,
-  filter,
-  flatMap,
-  includes,
-  map,
-  toReversed,
-} from "@auaust/toolkit/array";
+import { iterable, toArray } from "@auaust/toolkit";
+import { includes } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { engrenage } from "#constants";
 import { resolveDataFile } from "#foundation/data";
 import { toPosixPath, type Filesystem } from "#foundation/filesystem";
-import {
-  applyJsonEdits,
-  flattenJsonObject,
-  readJsonValue,
-  writeJsonValue,
-} from "#foundation/json";
+import { readJsonValue, writeJsonValue } from "#foundation/json";
 import { emptyObjectFile } from "#foundation/json/constants";
-import { loadLazy } from "#foundation/modules";
 import { validate } from "#foundation/options";
 import { jsonIndentation } from "#project/format/constants";
 import {
@@ -32,161 +18,12 @@ import {
   metadataSchemas,
   settingsFile,
 } from "#tools/vscode/constants";
+import { createSettingsEdits } from "#tools/vscode/operations/createSettingsEdits.ts";
 import { listIntegrations } from "#tools/vscode/operations/listIntegrations.ts";
+import { mergeSchemas } from "#tools/vscode/utils/mergeSchemas.ts";
 import { mergeSetting } from "#tools/vscode/utils/mergeSetting.ts";
 import type { LoadedConfig } from "#project/config";
-import type { IntegrationEntry } from "#tools/vscode/ports";
-import type { SettingEdit, Settings } from "#tools/vscode/types";
 import type { Directory, File, Glob } from "#types";
-
-const schemasLocation = ["json.schemas"];
-
-const schemaAssociation = looseObject({
-  fileMatch: array(string()),
-  url: optional(string()),
-});
-
-function groupByUrl(
-  schemas: ReadonlyMap<Glob, string>,
-  matchers: Iterable<Glob>,
-): Map<string, Glob[]> {
-  const groups = new Map<string, Glob[]>();
-
-  for (const matcher of matchers) {
-    const url = schemas.get(matcher);
-
-    if (url !== undefined) {
-      groups.set(url, assemble(groups.get(url), [matcher]));
-    }
-  }
-
-  return groups;
-}
-
-function mergeSchemas(
-  content: string,
-  path: File,
-  schemas: ReadonlyMap<Glob, string>,
-): string {
-  const existing = readJsonValue(content, path, schemasLocation);
-
-  if (!isArray(existing)) {
-    return applyJsonEdits(
-      content,
-      path,
-      [
-        {
-          path: schemasLocation,
-          value: map(
-            groupByUrl(schemas, schemas.keys()),
-            ([url, fileMatch]) => {
-              return {
-                fileMatch,
-                url,
-              };
-            },
-          ),
-        },
-      ],
-      jsonIndentation,
-    );
-  }
-
-  const placed = new Set<Glob>();
-
-  const kept = map(existing, (entry) => {
-    if (!is(schemaAssociation, entry)) {
-      return;
-    }
-
-    return filter(entry.fileMatch, (matcher) => {
-      const url = schemas.get(matcher);
-
-      if (url === undefined) {
-        return true;
-      }
-
-      if (url !== entry.url || placed.has(matcher)) {
-        return false;
-      }
-
-      placed.add(matcher);
-
-      return true;
-    });
-  });
-
-  const missing = groupByUrl(
-    schemas,
-    filter(schemas.keys(), (matcher) => {
-      return !placed.has(matcher);
-    }),
-  );
-
-  let synced = content;
-
-  const emptied: number[] = [];
-
-  for (const [index, entry] of existing.entries()) {
-    const fileMatch = kept[index];
-
-    if (fileMatch === undefined || !is(schemaAssociation, entry)) {
-      continue;
-    }
-
-    const joined = entry.url === undefined ? undefined : missing.get(entry.url);
-
-    if (
-      entry.url !== undefined &&
-      joined !== undefined &&
-      fileMatch.length > 0
-    ) {
-      fileMatch.push(...joined);
-
-      missing.delete(entry.url);
-    }
-
-    if (fileMatch.length === 0 && entry.fileMatch.length > 0) {
-      emptied.push(index);
-    } else if (!isDeepStrictEqual(fileMatch, entry.fileMatch)) {
-      synced = writeJsonValue(
-        synced,
-        path,
-        [...schemasLocation, index, "fileMatch"],
-        fileMatch,
-        jsonIndentation,
-      );
-    }
-  }
-
-  for (const [url, fileMatch] of missing) {
-    synced = writeJsonValue(
-      synced,
-      path,
-      [...schemasLocation, -1],
-      {
-        fileMatch,
-        url,
-      },
-      jsonIndentation,
-      {
-        isArrayInsertion: true,
-      },
-    );
-  }
-
-  for (const index of toReversed(emptied)) {
-    synced = writeJsonValue(
-      synced,
-      path,
-      [...schemasLocation, index],
-      undefined,
-      jsonIndentation,
-    );
-  }
-
-  return synced;
-}
 
 // @debt addRecommendations repeats mergeSetting's array insertion; one array merge could serve both files.
 function addRecommendations(
@@ -246,43 +83,6 @@ function createSchemas(root: Directory): Map<Glob, string> {
       ];
     }),
   );
-}
-
-function identifySettings(
-  settings: Settings,
-  identifiers: IntegrationEntry["identifiers"],
-): SettingEdit[] {
-  return map(flattenJsonObject(settings), (edit): SettingEdit => {
-    const [key, ...rest] = edit.path;
-
-    const identifier = rest.length === 0 && isString(key)
-      ? identifiers?.[key]
-      : undefined;
-
-    return identifier === undefined ? edit : { ...edit, identifier };
-  });
-}
-
-async function createSettingsEdits(
-  config: LoadedConfig,
-  applicable: readonly IntegrationEntry[],
-): Promise<SettingEdit[]> {
-  const edits = await awaitAll(
-    map(applicable, async ({ settings = {}, derived, identifiers }) => {
-      const derivedSettings = derived === undefined
-        ? {}
-        : await (
-            await loadLazy(derived)
-          )(config);
-
-      return [
-        ...identifySettings(settings, identifiers),
-        ...identifySettings(derivedSettings, identifiers),
-      ];
-    }),
-  );
-
-  return flatMap(edits, (integrationEdits) => integrationEdits);
 }
 
 /**

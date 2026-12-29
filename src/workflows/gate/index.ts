@@ -1,5 +1,6 @@
 // @barrel operations
 export { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
+export { checkChanges } from "#workflows/gate/operations/checkChanges.ts";
 export { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 export { checkProject } from "#workflows/gate/operations/checkProject.ts";
 export { checkRunFiles } from "#workflows/gate/operations/checkRunFiles.ts";
@@ -22,6 +23,8 @@ export { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts
 export { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 export { runPhase } from "#workflows/gate/operations/runPhase.ts";
 export { runSteps } from "#workflows/gate/operations/runSteps.ts";
+export { verifyChanges } from "#workflows/gate/operations/verifyChanges.ts";
+export { writeGateStamp } from "#workflows/gate/operations/writeGateStamp.ts";
 // @end
 
 // @barrel apis
@@ -38,6 +41,7 @@ export { formatGateEntry } from "#workflows/gate/utils/formatGateEntry.ts";
 export { formatGateSummary } from "#workflows/gate/utils/formatGateSummary.ts";
 export { formatGateTimings } from "#workflows/gate/utils/formatGateTimings.ts";
 export { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
+export { listMessageFailures } from "#workflows/gate/utils/listMessageFailures.ts";
 export { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
 export { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
 export { omitRepeatedFailures } from "#workflows/gate/utils/omitRepeatedFailures.ts";
