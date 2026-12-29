@@ -123,11 +123,12 @@ describe("forbidden-members", () => {
       await lint(
         constantsFile,
         forbiddenRule,
-        "export const read = () => 1;\nclass Store {}\nexport const one = 1;\ntype One = 1;\n",
+        "export const read = () => 1;\nclass Store {}\nconst Cache = class {};\nexport const one = 1;\ntype One = 1;\n",
       ),
     ).toEqual([
       "This module declares the function `read`, not allowed in the `constants` role. Move it out of this file.",
       "This module declares the class `Store`, not allowed in the `constants` role. Move it out of this file.",
+      "This module declares the class `Cache`, not allowed in the `constants` role. Move it out of this file.",
     ]);
   });
 

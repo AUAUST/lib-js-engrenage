@@ -15,13 +15,19 @@ function unwrapAssertion(node: TSESTree.Node): TSESTree.Node {
     : node;
 }
 
-function isFunctionExpression(node: TSESTree.Node): boolean {
-  const { type } = unwrapAssertion(node);
+function kindOfExpression(node: TSESTree.Node): MemberKind | undefined {
+  switch (unwrapAssertion(node).type) {
+    case AST_NODE_TYPES.ArrowFunctionExpression:
+    case AST_NODE_TYPES.FunctionExpression: {
+      return "functions";
+    }
 
-  return (
-    type === AST_NODE_TYPES.ArrowFunctionExpression ||
-    type === AST_NODE_TYPES.FunctionExpression
-  );
+    case AST_NODE_TYPES.ClassExpression: {
+      return "classes";
+    }
+
+    default:
+  }
 }
 
 function declareNamed(
@@ -46,10 +52,13 @@ function listVariables(
     if (
       kind === "const" &&
       declarator.id.type === AST_NODE_TYPES.Identifier &&
-      declarator.init !== null &&
-      isFunctionExpression(declarator.init)
+      declarator.init !== null
     ) {
-      return declareNamed("functions", declarator, declarator.id);
+      const expressionKind = kindOfExpression(declarator.init);
+
+      if (expressionKind !== undefined) {
+        return declareNamed(expressionKind, declarator, declarator.id);
+      }
     }
 
     // @debt ESLint types its AST as ESTree, without the TypeScript nodes the parser produces
@@ -90,9 +99,11 @@ function listDeclared(sourceCode: SourceCode, node: TSESTree.Node): Declared[] {
     }
 
     default: {
-      return isFunctionExpression(node)
-        ? declareNamed("functions", node, null)
-        : [];
+      const expressionKind = kindOfExpression(node);
+
+      return expressionKind === undefined
+        ? []
+        : declareNamed(expressionKind, node, null);
     }
   }
 }

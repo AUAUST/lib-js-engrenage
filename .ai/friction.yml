@@ -422,6 +422,7 @@ taps:
   - {id: FR-98ed18, at: 2026-12-29T13:35:06Z, note: zsh refuses unquoted `--include=*`}
   - {id: FR-559487, at: 2026-12-29T13:45:37Z, note: "metalbrain 0.6.4 commit at load 36 to 48: listedPackages took 30 s for its 25 s limit, 9 s alone at load 25"}
   - {id: FR-62f388, at: 2026-12-29T15:43:02Z}
+  - {id: FR-98ed18, at: 2026-12-29T15:58:45Z, note: zsh refuses an unquoted --include glob}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
