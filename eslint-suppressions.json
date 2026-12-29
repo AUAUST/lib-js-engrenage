@@ -166,46 +166,6 @@
       "count": 1
     }
   },
-  "src/project/config/services/loadConfig.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/project/package/operations/writePackageJsonValue.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/project/package/utils/createPackageJson.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/project/structure/adapters/createResolverContext.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/project/structure/operations/listFixedRoleFiles.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/project/structure/operations/resolveAliases.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/project/structure/utils/createImportResolver.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/project/tsconfig/operations/resolvePathAliases.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
   "src/tools/changesets/changelog/utils/checkChangesetSummary.ts": {
     "engrenage/max-private-members": {
       "count": 1

@@ -1,13 +1,4 @@
-import { sortPackageJson } from "sort-package-json";
-
-import { isPlainObject } from "@auaust/toolkit";
-import {
-  findIndex,
-  findLastIndex,
-  includes,
-  indexOf,
-} from "@auaust/toolkit/array";
-import { keys } from "@auaust/toolkit/object";
+import { findIndex, findLastIndex } from "@auaust/toolkit/array";
 
 import {
   readJsonValue,
@@ -16,6 +7,7 @@ import {
   type JsonValue,
 } from "#foundation/json";
 import { packageJsonPropertyOrder } from "#project/package/constants";
+import { findScriptIndex } from "#project/package/utils/findScriptIndex.ts";
 import type { PackageFieldLocation } from "#project/package/types";
 import type { File } from "#types";
 
@@ -46,46 +38,6 @@ function collectionInsertionIndex(key: string, properties: string[]): number {
   const following = findIndex(properties, (existing) => existing > key);
 
   return following === -1 ? properties.length : following;
-}
-
-/**
- * Where `script` goes among the existing `properties` of `scripts`: before the
- * first one following it in the order `sort-package-json` gives the manifest
- * with it added, the order `package-json/sort-collections` lints scripts by.
- */
-function scriptInsertionIndex(
-  content: string,
-  path: File,
-  script: string,
-  value: JsonValue,
-  properties: string[],
-): number {
-  const manifest = readJsonValue(content, path, []);
-
-  const scripts = readJsonValue(content, path, ["scripts"]);
-
-  if (!isPlainObject(manifest) || !isPlainObject(scripts)) {
-    throw new Error(`${path} scripts is no object`);
-  }
-
-  const sorted = sortPackageJson({
-    ...manifest,
-    scripts: { ...scripts, [script]: value },
-  });
-
-  if (!isPlainObject(sorted.scripts)) {
-    throw new Error(`${path} scripts is no object once sorted`);
-  }
-
-  const order = keys(sorted.scripts);
-
-  const following = order.slice(indexOf(order, script) + 1);
-
-  const index = findIndex(properties, (existing) => {
-    return includes(following, existing);
-  });
-
-  return index === -1 ? properties.length : index;
 }
 
 function nest(keys: readonly string[], value: JsonValue): JsonValue {
@@ -140,7 +92,7 @@ export function writePackageJsonValue(
         }
 
         return depth === 2 && location.length === 2 && location[0] === "scripts"
-          ? scriptInsertionIndex(content, path, key, value, properties)
+          ? findScriptIndex(content, path, key, value, properties)
           : collectionInsertionIndex(key, properties);
       },
     },

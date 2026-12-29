@@ -258,3 +258,8 @@ entries:
     need: catch blocks telling one Node error code from others, in five domains
     instead: src/foundation/thrown/utils/hasErrorCode.ts
     created: 2026-12-29T16:46:23Z
+  - id: MI-938a2d
+    subject: matching a pattern of one * and capturing its part
+    need: resolving imports and exports keys, five hand-written copies
+    instead: matchSubpathPattern in foundation/modules
+    created: 2026-12-29T17:47:52Z

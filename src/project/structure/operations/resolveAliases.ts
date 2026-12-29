@@ -16,14 +16,13 @@ import { endsWith, startsWith } from "@auaust/toolkit/string";
 import { findFileExtension } from "#batiment/languages";
 import {
   listAddressCollisions,
-  listNamespaceDirectories,
   renderStructureDiagnostic,
   type Alias,
   type ResolvedStructure,
 } from "#batiment/structure";
-import { createExactAliases } from "#project/structure/operations/createExactAliases.ts";
+import { createRootAliases } from "#project/structure/operations/createRootAliases.ts";
 import { createSourceAliases } from "#project/structure/operations/createSourceAliases.ts";
-import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
+import { createDirectoryAlias } from "#project/structure/utils/createDirectoryAlias.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LanguageExtensions } from "#project/environments";
 import type { AliasesOption, ResolvedAliases } from "#project/structure/types";
@@ -140,74 +139,38 @@ export async function resolveAliases({
     );
   }
 
-  async function createRootAliases(
-    name: string,
-    dir: Directory,
-  ): Promise<Alias[]> {
-    if (
-      dir === scope ||
-      dir === outDir ||
-      !(await filesystem.isDirectory(dir))
-    ) {
-      return [];
-    }
-
-    const label = `${name} environment`;
-    const structure = getOwn(structures, name);
-
-    const indexes = structure === undefined
-      ? []
-      : await awaitAll(
-          map(
-            filter(listNamespaceDirectories(structure), ({ directory }) => {
-              return directory === dir;
-            }),
-            (directory) => {
-              return createExactAliases(filesystem, {
-                scope,
-                structure,
-                isModule,
-                extensionsOf,
-                directory,
-                keyOf: (path) => posix.relative(scope, path),
-                label,
-              });
-            },
-          ),
-        );
-
-    return [
-      {
-        key: `#${posix.relative(scope, dir)}/*`,
-        target: `${getAliasTarget(scope, dir)}/*`,
-        source: label,
-        path: dir,
-      },
-      ...flat(indexes),
-    ];
-  }
-
   const roots = flat(
     await awaitAll(
       flatMap(entries(namespaces), ([name, dirs]) => {
-        return name === generatedSource
+        const aliased = name === generatedSource
           ? []
-          : map(dirs, (dir) => createRootAliases(name, dir));
+          : filter(dirs, (dir) => {
+              return dir !== scope && dir !== outDir;
+            });
+
+        return map(aliased, (dir) => {
+          return createRootAliases(filesystem, {
+            scope,
+            name,
+            dir,
+            structure: getOwn(structures, name),
+            isModule,
+            extensionsOf,
+          });
+        });
       }),
     ),
   );
 
   const dataAliases = flat(
     await awaitAll(
-      map(data, async (dir): Promise<Alias[]> => {
+      map(data, async (dir) => {
         return (await filesystem.isDirectory(dir))
           ? [
-              {
-                key: `#${posix.relative(scope, dir)}/*`,
-                target: `${getAliasTarget(scope, dir)}/*`,
+              createDirectoryAlias(scope, dir, {
+                key: posix.relative(scope, dir),
                 source: "data environment",
-                path: dir,
-              },
+              }),
             ]
           : [];
       }),

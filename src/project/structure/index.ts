@@ -16,6 +16,7 @@ export { structureSchema } from "#project/structure/config/schemas/structureSche
 // @end
 
 // @barrel utils
+export { createDirectoryAlias } from "#project/structure/utils/createDirectoryAlias.ts";
 export { createFileAlias } from "#project/structure/utils/createFileAlias.ts";
 export { createImportResolver } from "#project/structure/utils/createImportResolver.ts";
 export { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";

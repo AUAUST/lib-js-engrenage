@@ -2,6 +2,10 @@
 export { createPackageStep } from "#project/package/setup/createPackageStep.ts";
 // @end
 
+// @barrel factories
+export { createPackageJson } from "#project/package/factories/createPackageJson.ts";
+// @end
+
 // @barrel operations
 export { createDependencyCommand } from "#project/package/operations/createDependencyCommand.ts";
 export { createScriptCall } from "#project/package/operations/createScriptCall.ts";
@@ -20,8 +24,8 @@ export { visibilitySchema } from "#project/package/config/schemas/visibilitySche
 
 // @barrel utils
 export { compareVersions } from "#project/package/utils/compareVersions.ts";
-export { createPackageJson } from "#project/package/utils/createPackageJson.ts";
 export { createScopeFields } from "#project/package/utils/createScopeFields.ts";
+export { findScriptIndex } from "#project/package/utils/findScriptIndex.ts";
 export { isScopedName } from "#project/package/utils/isScopedName.ts";
 export { joinPackageScripts } from "#project/package/utils/joinPackageScripts.ts";
 export { parseVersion } from "#project/package/utils/parseVersion.ts";

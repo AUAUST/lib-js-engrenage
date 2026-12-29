@@ -2,7 +2,7 @@ import { glob as globFiles, stat } from "node:fs/promises";
 import { relative } from "node:path";
 
 import { iterable } from "@auaust/toolkit";
-import { filter, map, sort } from "@auaust/toolkit/array";
+import { filter, flat, map, sort } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { entries } from "@auaust/toolkit/object";
 import { endsWith, includes, split } from "@auaust/toolkit/string";
@@ -39,6 +39,89 @@ function assertWildcards(alias: string, targets: readonly string[]) {
 }
 
 /**
+ * The files `pattern` matches below `root`, sorted, each with the part of its
+ * path the pattern's `*` stands for, empty without one.
+ */
+async function listMatches(
+  pattern: string,
+  root: Directory,
+): Promise<{ path: string; captured: string }[]> {
+  const matches = await Array.fromAsync(globFiles(pattern, { cwd: root }));
+
+  const isFile = await awaitAll(
+    map(matches, async (match) => {
+      const stats = await stat(resolve(root, match));
+
+      return stats.isFile();
+    }),
+  );
+
+  const files = sort(filter(matches, (_, index) => isFile[index]));
+
+  const [prefix = "", suffix] = split(pattern, "*");
+
+  return map(files, (file) => {
+    const path = toPosixPath(file);
+
+    return {
+      path,
+      captured: suffix === undefined
+        ? ""
+        : path.slice(prefix.length, path.length - suffix.length),
+    };
+  });
+}
+
+/**
+ * The alias each file matching `targets` gets from the `paths` key `key`, with
+ * the entry it stands for.
+ */
+async function expandAlias(
+  packageName: PackageName,
+  key: string,
+  targets: readonly string[],
+  root: Directory,
+): Promise<{ alias: string; entry: PathAlias }[]> {
+  if (targets.length === 0) {
+    throw new Error(`Alias '${key}' has no configured paths`);
+  }
+
+  const isPattern = includes(key, "*");
+
+  if (isPattern) {
+    assertWildcards(key, targets);
+  }
+
+  const expanded = await awaitAll(
+    map(targets, async (target) => {
+      const pattern = toPosixPath(relative(root, resolve(root, target)));
+
+      const isDirectoryEntry = isPattern && endsWith(pattern, "*/index.ts");
+
+      return map(await listMatches(pattern, root), ({ path, captured }) => {
+        const alias = isPattern ? key.replace("*", () => captured) : key;
+
+        return {
+          alias,
+          entry: {
+            name: toEntryName(packageName, alias, isDirectoryEntry),
+            path,
+          },
+        };
+      });
+    }),
+  );
+
+  const aliases = flat(expanded);
+
+  if (!isPattern && aliases.length === 0) {
+    throw new Error(`Alias '${key}' does not resolve to a file`);
+  }
+
+  return aliases;
+}
+
+/**
  * Expands each `paths` entry naming `packageName` or one of its subpaths
  * into one alias per file its targets match on disk, from `root`, ignoring
  * the other entries.
@@ -57,90 +140,35 @@ export async function resolvePathAliases(
   const aliases = new Map<string, PathAlias>();
   const entryPaths = new Map<string, string>();
 
-  for (const [aliasPattern, targets] of entries(paths)) {
-    if (!isPackageAlias(packageName, aliasPattern)) {
+  for (const [key, targets] of entries(paths)) {
+    if (!isPackageAlias(packageName, key)) {
       continue;
     }
 
-    const hasPattern = includes(aliasPattern, "*");
+    const expanded = await expandAlias(packageName, key, targets, rootPath);
 
-    if (targets.length === 0) {
-      throw new Error(`Alias '${aliasPattern}' has no configured paths`);
-    }
+    for (const { alias, entry } of expanded) {
+      const { name, path } = entry;
 
-    let matched = false;
+      const previousAlias = aliases.get(alias);
 
-    if (hasPattern) {
-      assertWildcards(aliasPattern, targets);
-    }
-
-    for (const target of targets) {
-      const pattern = toPosixPath(
-        relative(rootPath, resolve(rootPath, target)),
-      );
-
-      const wildcard = pattern.indexOf("*");
-      const prefix = pattern.slice(0, wildcard);
-      const suffix = pattern.slice(wildcard + 1);
-
-      const isDirectoryEntry = hasPattern && endsWith(pattern, "*/index.ts");
-
-      const matches = await Array.fromAsync(
-        globFiles(pattern, {
-          cwd: rootPath,
-        }),
-      );
-
-      const isFile = await awaitAll(
-        map(matches, async (match) => {
-          const stats = await stat(resolve(rootPath, match));
-
-          return stats.isFile();
-        }),
-      );
-
-      const files = sort(filter(matches, (_, index) => isFile[index]));
-
-      for (const file of files) {
-        const path = toPosixPath(file);
-
-        const capture = path.slice(prefix.length, path.length - suffix.length);
-
-        const alias = hasPattern
-          ? aliasPattern.replace("*", () => capture)
-          : aliasPattern;
-
-        const previousAlias = aliases.get(alias);
-
-        if (previousAlias) {
-          throw new Error(
-            `Alias conflict for '${alias}': '${previousAlias.path}' and '${path}'`,
-          );
-        }
-
-        const name = toEntryName(packageName, alias, isDirectoryEntry);
-
-        const previousEntryPath = entryPaths.get(name);
-
-        if (previousEntryPath) {
-          throw new Error(
-            `Entrypoint conflict for '${name}': '${previousEntryPath}' and '${path}'`,
-          );
-        }
-
-        entryPaths.set(name, path);
-
-        aliases.set(alias, {
-          name,
-          path,
-        });
-
-        matched = true;
+      if (previousAlias) {
+        throw new Error(
+          `Alias conflict for '${alias}': '${previousAlias.path}' and '${path}'`,
+        );
       }
-    }
 
-    if (!hasPattern && !matched) {
-      throw new Error(`Alias '${aliasPattern}' does not resolve to a file`);
+      const previousEntryPath = entryPaths.get(name);
+
+      if (previousEntryPath) {
+        throw new Error(
+          `Entrypoint conflict for '${name}': '${previousEntryPath}' and '${path}'`,
+        );
+      }
+
+      entryPaths.set(name, path);
+
+      aliases.set(alias, entry);
     }
   }
 

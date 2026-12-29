@@ -11,10 +11,14 @@ import {
 } from "@auaust/toolkit/array";
 import { memoize } from "@auaust/toolkit/function";
 import { entries, getOwn, keys } from "@auaust/toolkit/object";
-import { endsWith, includes, split, startsWith } from "@auaust/toolkit/string";
+import { includes, split, startsWith } from "@auaust/toolkit/string";
 
 import { createScopeFinder } from "#batiment/scopes";
 import { resolve, toPosixPath } from "#foundation/filesystem";
+import {
+  compareSubpathPatterns,
+  matchSubpathPattern,
+} from "#foundation/modules";
 import type { Alias, ResolvedSpecifier } from "#batiment/structure";
 import type { ScopeImports } from "#project/structure/types";
 import type { Directory, File } from "#types";
@@ -22,23 +26,6 @@ import type { Directory, File } from "#types";
 const aliasPrefix = "#";
 const scopePrefix = "@";
 const selfSubpath = ".";
-
-function matchPattern(key: string, specifier: string): string | undefined {
-  const star = key.indexOf("*");
-
-  if (star === -1) {
-    return specifier === key ? "" : undefined;
-  }
-
-  const prefix = key.slice(0, star);
-  const suffix = key.slice(star + 1);
-
-  return startsWith(specifier, prefix) &&
-    endsWith(specifier, suffix) &&
-    specifier.length >= prefix.length + suffix.length
-    ? specifier.slice(prefix.length, specifier.length - suffix.length)
-    : undefined;
-}
 
 function listModuleCandidates(
   path: string,
@@ -62,18 +49,12 @@ function listModuleCandidates(
   );
 }
 
-function comparePatternKeys(first: string, second: string): number {
-  return (
-    second.indexOf("*") - first.indexOf("*") || second.length - first.length
-  );
-}
-
 function orderAliases(aliases: readonly Alias[]): readonly Alias[] {
   const exact = filter(aliases, ({ key }) => !includes(key, "*"));
 
   const patterns = toSorted(
     filter(aliases, ({ key }) => includes(key, "*")),
-    (first, second) => comparePatternKeys(first.key, second.key),
+    (first, second) => compareSubpathPatterns(first.key, second.key),
   );
 
   return [...exact, ...patterns];
@@ -97,10 +78,10 @@ function isExported(
     filter(keys(exports), (candidate) => {
       return (
         includes(candidate, "*") &&
-        matchPattern(candidate, subpath) !== undefined
+        matchSubpathPattern(candidate, subpath) !== undefined
       );
     }),
-    comparePatternKeys,
+    compareSubpathPatterns,
   );
 
   return key !== undefined && getOwn(exports, key) === true;
@@ -154,7 +135,7 @@ export function createImportResolver({
       const aliases = ordered.get(scope) ?? [];
 
       for (const { key } of aliases) {
-        const captured = matchPattern(key, specifier);
+        const captured = matchSubpathPattern(key, specifier);
 
         if (captured !== undefined) {
           return map(

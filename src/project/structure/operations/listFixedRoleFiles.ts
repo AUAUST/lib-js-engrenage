@@ -37,29 +37,25 @@ function listAssignedFiles(
   });
 }
 
-function listRoleNames(
-  { roles }: NamespaceStructure,
-  owned: readonly string[],
-  fileNames: StructureNode["fileNames"],
-): string[] {
-  return flatMap(
-    listNamedFileRoles(
-      owned,
-      (name) => {
-        return getOwn(roles, name)?.contract;
-      },
-      fileNames,
-    ),
-    ({ globs }) => globs,
-  );
-}
-
 async function listNamedFiles(
   filesystem: Filesystem,
   structure: NamespaceStructure,
   node: StructureNode,
-  names: readonly string[],
+  {
+    roles,
+    fileNames,
+  }: { roles: readonly string[]; fileNames?: StructureNode["fileNames"] },
 ): Promise<File[]> {
+  const named = listNamedFileRoles(
+    roles,
+    (name) => {
+      return getOwn(structure.roles, name)?.contract;
+    },
+    fileNames,
+  );
+
+  const names = flatMap(named, ({ globs }) => globs);
+
   if (names.length === 0) {
     return [];
   }
@@ -86,22 +82,17 @@ async function listOwnFixedFiles(
       ? undefined
       : getOwn(structure.roles, node.role)?.contract;
 
-    return listNamedFiles(
-      filesystem,
-      structure,
-      node,
-      listRoleNames(structure, contract?.roles ?? [], node.fileNames),
-    );
+    return listNamedFiles(filesystem, structure, node, {
+      roles: contract?.roles ?? [],
+      fileNames: node.fileNames,
+    });
   }
 
   // @debt the walk assigns no role files to a command group, so its fixed files are matched here again against the namespace's file roles
   return node.group === true
-    ? listNamedFiles(
-        filesystem,
-        structure,
-        node,
-        listRoleNames(structure, keys(structure.roles), undefined),
-      )
+    ? listNamedFiles(filesystem, structure, node, {
+        roles: keys(structure.roles),
+      })
     : listAssignedFiles(structure, node);
 }
 

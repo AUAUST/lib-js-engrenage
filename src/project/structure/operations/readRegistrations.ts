@@ -6,6 +6,7 @@ import {
   readEnvironmentOptions,
   type ContributedEnvironmentEntry,
 } from "#project/environments";
+import { readOptionSource } from "#project/structure/operations/readOptionSource.ts";
 import type { EnvironmentRegistration } from "#batiment/environments";
 import type { OptionSource } from "#batiment/report";
 import type { ConfigResolver } from "#project/config";
@@ -33,13 +34,7 @@ async function readDirsSource(
 
   const { key } = await readEnvironmentOptions(config, name);
 
-  const option = [name, "dirs"];
-
-  return freeze({
-    key,
-    path: option,
-    origin: await config.origin(key, option),
-  });
+  return readOptionSource(config, key, [name, "dirs"]);
 }
 
 /**

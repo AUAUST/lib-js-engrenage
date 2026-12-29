@@ -13,26 +13,13 @@ import {
   type NamespaceStructure,
 } from "#batiment/structure";
 import { createExactAliases } from "#project/structure/operations/createExactAliases.ts";
+import { createDirectoryAlias } from "#project/structure/utils/createDirectoryAlias.ts";
 import { createFileAlias } from "#project/structure/utils/createFileAlias.ts";
-import { getAliasTarget } from "#project/structure/utils/getAliasTarget.ts";
 import type { Filesystem } from "#foundation/filesystem";
 import type { LanguageExtensions, ModuleMatcher } from "#project/environments";
 import type { Directory } from "#types";
 
 const sourceLabel = "src entry";
-
-function createPatternAlias(
-  scope: Directory,
-  name: string,
-  path: Directory,
-): Alias {
-  return {
-    key: `#${name}/*`,
-    target: `${getAliasTarget(scope, path)}/*`,
-    source: `${sourceLabel} ${path}`,
-    path,
-  };
-}
 
 function assertUniqueRootFiles(namespace: string, files: readonly Alias[]) {
   for (const [key, shared] of groupByToMap(files, (alias) => alias.key)) {
@@ -92,7 +79,10 @@ export async function createSourceAliases(
 
       const held = [
         ...map(directory.node.children, (child) => {
-          return createPatternAlias(scope, keyOf(child.path), child.path);
+          return createDirectoryAlias(scope, child.path, {
+            key: keyOf(child.path),
+            source: `${sourceLabel} ${child.path}`,
+          });
         }),
         ...(await createExactAliases(filesystem, {
           scope,

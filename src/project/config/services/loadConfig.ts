@@ -1,22 +1,16 @@
 import { findRunContext } from "@auaust/extendo";
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
-import { isPlainObject, isString } from "@auaust/toolkit";
-import { filter, flatMap } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { assign } from "@auaust/toolkit/object";
 import type { FoundConfig } from "@auaust/nexus/config";
 
 import { resolve } from "#foundation/filesystem";
-import { createProjectConfig } from "#project/config/factories/createProjectConfig.ts";
 import { createRawConfigLoader } from "#project/config/factories/createRawConfigLoader.ts";
 import { createReadFiles } from "#project/config/factories/createReadFiles.ts";
-import { checkCompatibility } from "#project/config/operations/checkCompatibility.ts";
-import { loadBuiltinExtensions } from "#project/config/operations/loadBuiltinExtensions.ts";
-import { loadPackageExtension } from "#project/config/operations/loadPackageExtension.ts";
-import { readExtensions } from "#project/config/utils/readExtensions.ts";
+import { composeConfig } from "#project/config/operations/composeConfig.ts";
 import type { ReadFiles } from "#project/config/apis";
-import type { Extension, LoadedConfig, RawConfig } from "#project/config/types";
-import type { Directory, PackageName } from "#types";
+import type { LoadedConfig, RawConfig } from "#project/config/types";
+import type { Directory } from "#types";
 
 const defaultReporter = createConsoleReporter();
 
@@ -45,71 +39,6 @@ function warnMissingConfig(root: Directory, reporter: Reporter): void {
   reporter.warn(`No engrenage config found in ${root}, using defaults`);
 }
 
-async function createConfig(
-  { root, file, input }: FoundConfig<RawConfig>,
-  {
-    reporter,
-    readFiles,
-    since,
-  }: { reporter: Reporter; readFiles: ReadFiles; since: number },
-): Promise<LoadedConfig> {
-  if (file !== undefined) {
-    await readFiles.record(file, since);
-  }
-
-  if (!isPlainObject(input)) {
-    throw new TypeError(
-      `${file ?? root} must export a config object or a function returning one`,
-    );
-  }
-
-  if (file === undefined) {
-    warnMissingConfig(root, reporter);
-  }
-
-  const source = file ?? root;
-
-  const { builtins, missing } = await loadBuiltinExtensions(root);
-
-  const { extensions: listed, choices } = readExtensions(input, {
-    source,
-    builtins,
-  });
-
-  const extensions = flatMap(listed, (option) => {
-    return isString(option) ? [] : [option];
-  });
-
-  await checkCompatibility(extensions);
-
-  const registered = [...builtins, ...extensions];
-
-  const packages = new Map<PackageName, Extension>();
-
-  for (const name of filter(listed, (option) => isString(option))) {
-    packages.set(
-      name,
-      await loadPackageExtension(name, {
-        root,
-        source,
-        extensions: registered,
-        missing,
-        statement: choices.get(name)?.statement,
-      }),
-    );
-  }
-
-  return createProjectConfig({
-    root,
-    raw: input,
-    configFile: file,
-    builtins,
-    packages,
-    readFiles,
-    reporter,
-  });
-}
-
 async function createOnce(
   found: FoundConfig<RawConfig>,
   { reporter, since }: { reporter: Reporter; since: number },
@@ -127,7 +56,11 @@ async function createOnce(
     return existing;
   }
 
-  const creating = createConfig(found, {
+  if (found.file === undefined) {
+    warnMissingConfig(found.root, reporter);
+  }
+
+  const creating = composeConfig(found, {
     reporter,
     readFiles,
     since,

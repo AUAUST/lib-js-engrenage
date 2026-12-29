@@ -37,7 +37,7 @@ entries:
   - id: BL-008270
     title: No derivation of package.json sideEffects from structure roles
     sites:
-      - src/project/package/utils/createPackageJson.ts
+      - src/project/package/factories/createPackageJson.ts
       - src/batiment/effects/constants.ts
     why: "Suggestion only: four hand-written lines today, not worth an effect-model change alone"
     want: Sync writes sideEffects from the files of roles whose evaluation is effectful, plus side-effectful asset roles such as stylesheets

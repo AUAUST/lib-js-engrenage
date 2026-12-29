@@ -1,7 +1,9 @@
 import { filter, toSorted } from "@auaust/toolkit/array";
 import { entries, getOwn } from "@auaust/toolkit/object";
-import { endsWith, includes, split, startsWith } from "@auaust/toolkit/string";
+import { includes } from "@auaust/toolkit/string";
 
+import { compareSubpathPatterns } from "#foundation/modules/utils/compareSubpathPatterns.ts";
+import { matchSubpathPattern } from "#foundation/modules/utils/matchSubpathPattern.ts";
 import { resolveImportTarget } from "#foundation/modules/utils/resolveImportTarget.ts";
 
 // @debt resolves `#` specifiers by hand, `default` conditions only, as Node resolves a specifier from another module only behind `--experimental-import-meta-resolve`
@@ -21,11 +23,7 @@ export function resolveSubpathImport(
 
   const patterns = toSorted(
     filter(entries(imports), ([pattern]) => includes(pattern, "*")),
-    ([first], [second]) => {
-      return (
-        second.indexOf("*") - first.indexOf("*") || second.length - first.length
-      );
-    },
+    ([first], [second]) => compareSubpathPatterns(first, second),
   );
 
   for (const [pattern, conditions] of patterns) {
@@ -35,19 +33,9 @@ export function resolveSubpathImport(
       continue;
     }
 
-    const [prefix = "", suffix = "", ...rest] = split(pattern, "*");
+    const captured = matchSubpathPattern(pattern, specifier);
 
-    if (
-      rest.length === 0 &&
-      specifier.length >= prefix.length + suffix.length &&
-      startsWith(specifier, prefix) &&
-      endsWith(specifier, suffix)
-    ) {
-      const captured = specifier.slice(
-        prefix.length,
-        specifier.length - suffix.length,
-      );
-
+    if (captured !== undefined) {
       return target.replace("*", () => captured);
     }
   }
