@@ -7,6 +7,7 @@ import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, record } from "@auaust/toolkit/object";
 
 import { rootScope } from "#batiment/scopes/constants";
+import { typescript } from "#constants";
 import { filesIn, withExtensions } from "#foundation/filesystem";
 import { readSelectedLanguage } from "#project/environments";
 import {
@@ -22,7 +23,6 @@ import { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSource
 import { createImportPresets } from "#tools/eslint/utils/createImportPresets.ts";
 import { createRoleRules } from "#tools/eslint/utils/createRoleRules.ts";
 import { createStructureRules } from "#tools/eslint/utils/createStructureRules.ts";
-import { typescript } from "#tools/typescript/constants";
 import type { ConfigContext, LoadedConfig } from "#project/config";
 import type { Config, Plugin, RoleRuleLoaders } from "#tools/eslint/types";
 import type { Directories, Directory, Glob } from "#types";

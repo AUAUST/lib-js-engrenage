@@ -136,5 +136,3 @@ export const changesetInstructions = freeze({
   readonly version: string;
   readonly entries: readonly InstructionDefinition[];
 });
-
-export { changesetsCli } from "#constants";

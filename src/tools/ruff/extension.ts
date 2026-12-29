@@ -1,6 +1,6 @@
+import { pythonLanguage } from "#project/languages/constants";
 import {
   perFileIgnoreEntry,
-  pythonLanguage,
   ruff,
   ruffIntegration,
   ruffToolchains,

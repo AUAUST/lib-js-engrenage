@@ -83,5 +83,3 @@ export const pytestToolchain = freeze({
   command: pytest,
   need: "test",
 } as const) satisfies ToolchainEntry;
-
-export { pythonLanguage } from "#project/languages/constants";

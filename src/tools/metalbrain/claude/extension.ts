@@ -1,8 +1,8 @@
+import { metalbrain } from "#constants";
 import {
   claudeFile,
   claudeSettingsFile,
   claudeTarget,
-  metalbrain,
 } from "#tools/metalbrain/claude/constants";
 import type { Extension, FileLocation } from "#project/config";
 

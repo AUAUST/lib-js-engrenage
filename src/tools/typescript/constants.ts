@@ -84,8 +84,6 @@ export const typescriptComments = freeze({
   padding: "\n",
 } as const) satisfies CommentSyntaxEntry;
 
-export { typescript } from "#constants";
-
 /**
  * VS Code setup for TypeScript: the project's compiler and non-relative
  * import paths.

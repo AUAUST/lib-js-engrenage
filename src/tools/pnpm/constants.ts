@@ -106,8 +106,6 @@ export const restoreLinksCommand = `engrenage ${linkCommand} --restore`;
  */
 export const unlinkCommand = `engrenage ${linkCommand} --remove`;
 
-export { pnpmWorkspaceFile } from "#constants";
-
 /**
  * Install lifecycle scripts, which pnpm runs when the package is installed.
  */

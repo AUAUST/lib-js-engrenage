@@ -2,13 +2,14 @@ import { filter, find, join, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { typescriptOptionsSchema } from "#batiment/typescript";
+import { typescript } from "#constants";
 import { validate } from "#foundation/options";
 import { readEnvironmentLanguages } from "#project/environments";
 import {
   listImportableEnvironments,
   type ImportableEnvironment,
 } from "#project/structure";
-import { jsxFlavourOptions, typescript } from "#tools/typescript/constants";
+import { jsxFlavourOptions } from "#tools/typescript/constants";
 import { toTsconfigEnvironment } from "#tools/typescript/utils/toTsconfigEnvironment.ts";
 import type { JsonEdit } from "#foundation/json";
 import type { ConfigResolver, LoadedConfig } from "#project/config";

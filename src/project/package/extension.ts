@@ -1,7 +1,5 @@
-import {
-  packageJsonFile,
-  scriptCommandEntry,
-} from "#project/package/constants";
+import { packageJsonFile } from "#constants";
+import { scriptCommandEntry } from "#project/package/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

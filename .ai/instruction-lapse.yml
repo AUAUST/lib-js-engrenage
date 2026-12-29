@@ -127,6 +127,7 @@ taps:
   - {id: IL-f6c729, at: 2026-12-28T17:54:03Z, note: npm run instead of pnpm}
   - {id: IL-b7ed25, at: 2026-12-28T23:17:37Z, note: reading issues with raw gh}
   - {id: IL-cd368b, at: 2026-12-28T23:17:39Z, note: unbounded command output}
+  - {id: IL-321ef6, at: 2026-12-29T01:33:29Z, note: published constants removed without a breaking change stated}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

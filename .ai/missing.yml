@@ -242,3 +242,8 @@ entries:
     need: state which file names an ESLint config lints (#1465)
     instead: regex over brace-expanded patterns, src/tools/eslint/utils/listFileEndings.ts
     created: 2026-12-29T00:37:32Z
+  - id: MI-927f8c
+    subject: comparing public exports between two builds
+    need: which names a change removes from published entries
+    instead: a scratch script over the .d.mts files of two dist copies
+    created: 2026-12-29T01:33:14Z

@@ -1,9 +1,5 @@
-import {
-  pythonLanguage,
-  ty,
-  tyIntegration,
-  tyToolchain,
-} from "#tools/ty/constants";
+import { pythonLanguage } from "#project/languages/constants";
+import { ty, tyIntegration, tyToolchain } from "#tools/ty/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

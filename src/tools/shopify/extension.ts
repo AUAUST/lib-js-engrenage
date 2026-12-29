@@ -1,12 +1,11 @@
+import { shopifyCli, typescript } from "#constants";
+import { directoryPlaceholder } from "#project/workspaces/constants";
 import {
   appConfigGlob,
-  directoryPlaceholder,
   extensionsEnvironment,
   extensionsGlob,
   extensionTypesFile,
   extensionTypesGlob,
-  shopifyCli,
-  typescript,
 } from "#tools/shopify/constants";
 import type { Extension, FileLocation } from "#project/config";
 

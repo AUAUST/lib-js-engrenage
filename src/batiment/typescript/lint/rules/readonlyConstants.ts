@@ -1,5 +1,6 @@
 import type { Rule } from "eslint";
 
+import { constantsRoleName } from "#batiment/roles/constants";
 import { isDeeplyReadonly } from "#batiment/typescript/lint/utils/isDeeplyReadonly.ts";
 import { defineStructureRule } from "#batiment/typescript/utils/defineStructureRule.ts";
 import type { LintHost } from "#batiment/typescript/lint/ports";
@@ -16,7 +17,7 @@ export function readonlyConstants({ entities }: LintHost): Rule.RuleModule {
 
       // @debt the constants role is found by its preset name, so a project that renames it loses the check
       if (
-        fileRole !== "constants" ||
+        fileRole !== constantsRoleName ||
         services?.program == null ||
         services.esTreeNodeToTSNodeMap == null
       ) {

@@ -7,6 +7,7 @@ import type { Rule } from "eslint";
 import { isObject } from "@auaust/toolkit";
 import { startsWith } from "@auaust/toolkit/string";
 
+import { constantsRoleName } from "#batiment/roles/constants";
 import { isTypeOnlyNode, visitImportSources } from "#batiment/typescript";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 import type { File } from "#types";
@@ -28,17 +29,28 @@ function resolveSpecifier(from: File, specifier: string): File | undefined {
 }
 
 export const extensionImports = defineRoleRule({
-  description: "An extension imports statically only types and its domain's constants, and loads only its own domain's modules.",
+  description: "An extension imports statically only types, its domain's constants and public constants, and loads only its own domain's modules.",
   messages: {
-    staticImport: "An extension imports statically only types and its domain's `constants.ts`; load `{{specifier}}` behind `import()`.",
+    staticImport: "An extension imports statically only types, its domain's `constants.ts` and the public constants of other domains or the namespace root; load `{{specifier}}` behind `import()`.",
     foreignImport: "An extension loads only modules of its own domain; `{{specifier}}` is outside it.",
     dynamicSource: "An extension loads only literal specifiers.",
   },
-  create(context) {
+  create(context, _entity, _files, { importOf }) {
     const directory = realpathSync(dirname(context.filename));
 
-    function isStaticallyAllowed(file: File | undefined): boolean {
-      return file === join(directory, "constants.ts");
+    // @debt the constants role is found by its preset name, so a project that renames it may import no other domain's constants
+    function isStaticallyAllowed(
+      node: Rule.Node,
+      specifier: string,
+      file: File | undefined,
+    ): boolean {
+      if (isTypeOnlyNode(node) || file === join(directory, "constants.ts")) {
+        return true;
+      }
+
+      const { target } = importOf(node, specifier);
+
+      return target?.role === constantsRoleName && target.public;
     }
 
     function isInside(file: File | undefined): boolean {
@@ -60,7 +72,7 @@ export const extensionImports = defineRoleRule({
         return;
       }
 
-      if (!isTypeOnlyNode(node) && !isStaticallyAllowed(file)) {
+      if (!isStaticallyAllowed(node, specifier, file)) {
         context.report({
           node,
           messageId: "staticImport",

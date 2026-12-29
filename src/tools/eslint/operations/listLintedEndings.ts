@@ -1,4 +1,4 @@
-import { eslint } from "#tools/eslint/constants";
+import { eslint } from "#constants";
 import { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
 import { listFileEndings } from "#tools/eslint/utils/listFileEndings.ts";
 import type { LoadedConfig } from "#project/config";

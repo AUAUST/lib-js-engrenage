@@ -1,4 +1,4 @@
-import { typescript as name } from "#tools/typescript/constants";
+import { typescript as name } from "#constants";
 import type { LanguageSelection } from "#batiment/environments";
 import type { TypescriptOptions } from "#batiment/typescript";
 

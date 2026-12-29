@@ -77,8 +77,6 @@ export const prettierPluginEntry: StandardSchemaV1<
   load: custom<PrettierPlugin["load"]>(isFunction, "Expected a load function"),
 });
 
-export { prettier } from "#constants";
-
 /**
  * VS Code setup for Prettier: formatting on save with the project's config only.
  */

@@ -1,8 +1,8 @@
+import { changesetsCli } from "#constants";
 import {
   changelogGlob,
   changesetDirectory,
   changesetInstructions,
-  changesetsCli,
 } from "#tools/changesets/constants";
 import type { Extension, FileLocation } from "#project/config";
 

@@ -1,6 +1,6 @@
+import { eslint } from "#constants";
 import {
   defaultSuppressionsFile,
-  eslint,
   eslintIntegration,
   packEntry,
   packRulesFile,

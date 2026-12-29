@@ -44,4 +44,4 @@ export const vitestModes: Readonly<
  */
 export const vitestTestExtension = ".?(c|m)[jt]s?(x)" satisfies Glob;
 
-export { project as pluginPrefix, vitest } from "#constants";
+export { project as pluginPrefix } from "#constants";

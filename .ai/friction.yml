@@ -153,14 +153,10 @@ taps:
   - {id: FR-b551a3, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
   - {id: FR-b551a3, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
   - {id: FR-b551a3, at: 2026-12-22T01:58:12Z, note: zsh equals-word expansion}
-  - {id: FR-da01ad, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
   - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
   - {id: FR-589ee2, at: 2026-12-22T03:04:05Z, note: working directory kept between shell calls}
   - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
-  - {id: FR-da01ad, at: 2026-12-22T14:45:32Z, note: gh issue view}
-  - {id: FR-da01ad, at: 2026-12-22T14:52:17Z, note: met again reading an issue before the first dispatch}
   - {id: FR-06f3f9, at: 2026-12-22T15:13:26Z, note: build fails on publishConfig exports of a removed package entry}
-  - {id: FR-da01ad, at: 2026-12-22T18:13:18Z, note: reading GitHub issues with gh}
   - {id: FR-98ed18, at: 2026-12-22T18:13:43Z, note: unquoted glob in a grep option}
   - {id: FR-98ed18, at: 2026-12-22T18:48:14Z, note: zsh glob and equals expansion}
   - {id: FR-98ed18, at: 2026-12-22T18:49:47Z, note: zsh word splitting and unmatched globs in ad hoc scans}
@@ -174,17 +170,14 @@ taps:
   - {id: FR-fdcc37, at: 2026-12-22T20:30:20Z, note: zsh expands words starting with =}
   - {id: FR-98ed18, at: 2026-12-22T20:31:45Z, note: zsh glob in grep include option}
   - {id: FR-0a8012, at: 2026-12-22T20:37:51Z, note: cd persisting between Bash calls}
-  - {id: FR-da01ad, at: 2026-12-22T20:48:29Z, note: gh issue view refused by hook}
   - {id: FR-f9f656, at: 2026-12-22T20:57:58Z, note: "planning issue close through a shell function passing positional parameters: refused too; wrote each call out"}
   - {id: FR-7db798, at: 2026-12-22T21:47:48Z, note: engrenage sync cannot regenerate barrels it loads}
   - {id: FR-98ed18, at: 2026-12-22T22:05:40Z, note: "unquoted --include glob in grep, batiment import search"}
   - {id: FR-10397a, at: 2026-12-22T22:21:34Z, note: "metalbrain/files: sync wrote the aliases but no domain index.ts and said nothing; a second sync filled one holding empty barrel blocks"}
   - {id: FR-98ed18, at: 2026-12-22T22:30:26Z, note: merger search over extendo call sites}
-  - {id: FR-da01ad, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
   - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
   - {id: FR-7db798, at: 2026-12-22T23:14:25Z}
   - {id: FR-261b1c, at: 2026-12-23T00:26:10Z, note: sync after adding a sub-domain}
-  - {id: FR-da01ad, at: 2026-12-23T00:28:02Z, note: reading an issue with gh issue view}
   - {id: FR-98ed18, at: 2026-12-23T00:28:05Z, note: unquoted glob in zsh}
   - {id: FR-2ff10d, at: 2026-12-23T00:39:52Z, note: engrenage sync cannot load after a module move}
   - {id: FR-98ed18, at: 2026-12-23T00:39:55Z, note: unquoted --include glob under zsh}
@@ -248,7 +241,6 @@ taps:
   - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
   - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
   - {id: FR-98ed18, at: 2026-12-23T22:27:31Z, note: zsh expands unquoted --include globs}
-  - {id: FR-da01ad, at: 2026-12-23T22:39:31Z, note: gh issue view refused}
   - {id: FR-b551a3, at: 2026-12-23T22:47:06Z, note: zsh expands an unquoted word starting with an equals sign}
   - {id: FR-98ed18, at: 2026-12-23T23:04:33Z, note: "git and plain grep, twice in one call"}
   - {id: FR-3723a9, at: 2026-12-23T23:04:36Z, note: a consent quoting its full question takes 32 of the 40 words}
@@ -268,8 +260,6 @@ taps:
   - {id: FR-816674, at: 2026-12-24T07:14:25Z, note: "ESLint class in a script at 810e7c04a: crash in declareObject.ts:102; the unstable_native_nodejs_ts_config flag got past"}
   - {id: FR-7db798, at: 2026-12-24T07:21:38Z, note: deleting a module a generated barrel lists}
   - {id: FR-fdcc37, at: 2026-12-24T07:33:16Z}
-  - {id: FR-da01ad, at: 2026-12-24T07:33:18Z}
-  - {id: FR-da01ad, at: 2026-12-24T12:17:23Z, note: reading GitHub issues with gh}
   - {id: FR-97dfcb, at: 2026-12-24T12:42:37Z, note: BSD sed without word boundaries}
   - {id: FR-98ed18, at: 2026-12-24T12:51:44Z, note: zsh expands unquoted grep --include globs}
   - {id: FR-4f3361, at: 2026-12-24T13:05:20Z, note: "2026-12-24, 184efa096: crashes reading 'schema' in declareObject, from loadStructureContract"}
@@ -386,12 +376,10 @@ taps:
   - {id: FR-dffcf9, at: 2026-12-27T12:35:56Z, note: issue draft for another repository refusing Decisions}
   - {id: FR-3723a9, at: 2026-12-27T13:28:02Z, note: issue draft word caps on Decisions}
   - {id: FR-dffcf9, at: 2026-12-27T14:15:33Z, note: draft check on issues of another repository}
-  - {id: FR-da01ad, at: 2026-12-27T15:39:50Z, note: shell habits refused by hooks}
   - {id: FR-98ed18, at: 2026-12-27T15:42:57Z, note: unquoted glob in a grep option}
   - {id: FR-2af10d, at: 2026-12-27T19:46:29Z, note: gh issue view refused}
   - {id: FR-8bd0ad, at: 2026-12-27T19:46:30Z, note: unquoted = word in zsh}
   - {id: FR-eb4aa9, at: 2026-12-27T21:40:07Z, note: zsh-only expansion in a shell command}
-  - {id: FR-da01ad, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
   - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
   - {id: FR-4c68c6, at: 2026-12-28T00:21:39Z, note: "gh issue list in a compound command, same refusal"}
   - {id: FR-3637ac, at: 2026-12-28T02:02:50Z, note: pnpm refusing scripts on outdated install}
@@ -406,12 +394,26 @@ taps:
   - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
   - {id: FR-9bc30a, at: 2026-12-28T20:58:09Z, note: commit gate timing out under load}
   - {id: FR-7c4198, at: 2026-12-28T22:50:45Z, note: metalbrain Bash hook on shell variables}
-  - {id: FR-da01ad, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
   - {id: FR-84532a, at: 2026-12-29T00:01:31Z, note: "2026-12-29: $B:src/… in git show lost its path the same way"}
   - {id: FR-89af87, at: 2026-12-29T00:01:36Z, note: "2026-12-29: ==N separators; also shell variables as metalbrain arguments, refused four times"}
   - {id: FR-84532a, at: 2026-12-29T00:31:11Z, note: 'git show "$B:src/…" read `:s` too, printing the commit instead of the file'}
   - {id: FR-7db798, at: 2026-12-29T00:37:41Z, note: full sync fails on a new barrel member}
   - {id: FR-ea1474, at: 2026-12-29T00:56:10Z, note: tsdown --out-dir rewrites package.json exports}
+  - {id: FR-1e716d, at: 2026-12-29T01:16:31Z, note: plain eslint binary crashing on the repository config}
+  - {id: FR-00144e, at: 2026-12-22T01:58:15Z, note: reading an issue with gh}
+  - {id: FR-00144e, at: 2026-12-22T14:45:32Z, note: gh issue view}
+  - {id: FR-00144e, at: 2026-12-22T14:52:17Z, note: met again reading an issue before the first dispatch}
+  - {id: FR-00144e, at: 2026-12-22T18:13:18Z, note: reading GitHub issues with gh}
+  - {id: FR-00144e, at: 2026-12-22T20:48:29Z, note: gh issue view refused by hook}
+  - {id: FR-00144e, at: 2026-12-22T22:32:45Z, note: merger reading plan issues}
+  - {id: FR-00144e, at: 2026-12-23T00:28:02Z, note: reading an issue with gh issue view}
+  - {id: FR-00144e, at: 2026-12-23T22:39:31Z, note: gh issue view refused}
+  - {id: FR-00144e, at: 2026-12-24T07:33:18Z}
+  - {id: FR-00144e, at: 2026-12-24T12:17:23Z, note: reading GitHub issues with gh}
+  - {id: FR-00144e, at: 2026-12-27T15:39:50Z, note: shell habits refused by hooks}
+  - {id: FR-00144e, at: 2026-12-27T23:14:13Z, note: gh issue view refused by the shell hook}
+  - {id: FR-00144e, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
+  - {id: FR-00144e, at: 2026-12-29T01:33:10Z, note: gh issue view refused by hook}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -2128,11 +2130,6 @@ entries:
     tried: running a base build from this checkout to compare its --help output
     stopped: the base loaded the uncommitted project scripts, whose commands lack its fields, and crashed; read as an artifact
     created: 2026-12-22T00:24:29Z
-  - id: FR-da01ad
-    subject: gh issue view refused by hook
-    tried: gh issue view for issue states in a compound command
-    stopped: hook refused the whole command; reran without it
-    created: 2026-12-22T00:30:47Z
   - id: FR-04dbb1
     subject: docs MCP get_doc argument
     tried: get_doc with url
@@ -3303,3 +3300,23 @@ entries:
     tried: worktree gate on an operation the domain index newly exported without a return type
     stopped: gate passed while tsdown failed with TS2883; seen building a scratch copy with linked node_modules; stated the return type
     created: 2026-12-29T00:20:21Z
+  - id: FR-559487
+    subject: commit gate tests timing out under machine load
+    tried: "committing #1465 through the gate"
+    stopped: listedPackages passed its 25 s limit at load 30; the same commit passed on a retry
+    created: 2026-12-29T01:07:30Z
+  - id: FR-91e2d6
+    subject: layer lint skipping domains without an index
+    tried: a test project whose domains held only constants.ts and extension.ts
+    stopped: import-surfaces reported nothing for a higher-layer import; adding index.ts to both domains made it report
+    created: 2026-12-29T01:16:24Z
+  - id: FR-00144e
+    subject: issue read through gh refused by hook
+    tried: gh issue view on four issues
+    stopped: the hook asks for pnpm metalbrain planning issue read
+    created: 2026-12-29T01:33:02Z
+  - id: FR-20634e
+    subject: friction merge arguments swapped
+    tried: merging a new entry into the one it repeats
+    stopped: kept the new entry and removed the old one; its taps moved, its ID and wording went
+    created: 2026-12-29T01:33:31Z

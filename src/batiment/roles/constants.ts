@@ -11,6 +11,8 @@ export const entryRoleName = "entrypoint";
 
 export const executableRoleName = "executable";
 
+export const constantsRoleName = "constants";
+
 export const programRoleName = "program";
 
 export const roleSurfaces = freeze(["barrel", "modules"] as const);

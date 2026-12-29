@@ -1,8 +1,8 @@
+import { typescript } from "#constants";
 import {
   barrelDirective,
   barrelExportsEntry,
   barrelsTarget,
-  typescript,
   typescriptComments,
   typescriptIntegration,
 } from "#tools/typescript/constants";

@@ -150,8 +150,6 @@ export const publishAccess = freeze(values(accessByVisibility));
  */
 export const packageTypes = freeze(["module", "commonjs"] as const);
 
-export { packageJsonFile } from "#constants";
-
 /**
  * Validates the entries of the `package.scripts` slot: script commands
  * and script sets.

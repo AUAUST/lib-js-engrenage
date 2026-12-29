@@ -1,7 +1,7 @@
+import { metalbrain } from "#constants";
 import {
   agentChecksTarget,
   agentsTarget,
-  metalbrain,
 } from "#tools/metalbrain/integration/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { PackPluginFactory } from "#tools/eslint";

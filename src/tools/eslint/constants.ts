@@ -432,8 +432,6 @@ export const packEntry: StandardSchemaV1<unknown, PackEntry> = object({
  */
 export const defaultSuppressionsFile = "eslint-suppressions.json" satisfies File;
 
-export { eslint } from "#constants";
-
 // @debt the key of the index role repeats the one in `batiment/roles`, which a utility cannot import at runtime
 /**
  * Role of a domain's `index` module.

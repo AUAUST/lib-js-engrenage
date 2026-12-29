@@ -20,5 +20,3 @@ export const cloneDetection = {
     args: ["--similarity"],
   },
 } as const;
-
-export { jscpd } from "#constants";

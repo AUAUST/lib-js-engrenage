@@ -44,5 +44,3 @@ export const tyIntegration = freeze({
   }),
   extensions: freeze(["astral-sh.ty"] as const),
 } as const) satisfies IntegrationEntry;
-
-export { pythonLanguage } from "#project/languages/constants";

@@ -1,4 +1,4 @@
-import { typescript } from "#tools/typescript/tsc/constants";
+import { typescript } from "#constants";
 import type { Extension } from "#project/config";
 
 /**

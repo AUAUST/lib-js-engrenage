@@ -2,12 +2,12 @@ import { awaitAll } from "@auaust/toolkit/async";
 import { endsWith } from "@auaust/toolkit/string";
 
 import { declarationExtension } from "#batiment/typescript/constants";
+import { typescript } from "#constants";
 import {
   createLanguageFileMatcher,
   type ModuleMatcher,
 } from "#project/environments";
 import { createTestFileMatcher } from "#project/structure";
-import { typescript } from "#tools/typescript/constants";
 import type { ConfigResolver } from "#project/config";
 import type { File } from "#types";
 

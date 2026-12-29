@@ -1,5 +1,5 @@
+import { prettier } from "#constants";
 import {
-  prettier,
   prettierIntegration,
   prettierPluginEntry,
 } from "#tools/prettier/constants";

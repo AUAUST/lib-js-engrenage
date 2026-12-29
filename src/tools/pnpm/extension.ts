@@ -1,9 +1,5 @@
-import {
-  linksFile,
-  lockfile,
-  lockfileResource,
-  pnpmWorkspaceFile,
-} from "#tools/pnpm/constants";
+import { pnpmWorkspaceFile } from "#constants";
+import { linksFile, lockfile, lockfileResource } from "#tools/pnpm/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**

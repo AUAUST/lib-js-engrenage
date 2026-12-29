@@ -1,8 +1,8 @@
+import { pythonLanguage } from "#project/languages/constants";
 import {
   pytest,
   pytestRuffRules,
   pytestToolchain,
-  pythonLanguage,
 } from "#tools/pytest/constants";
 import type { Extension, FileLocation } from "#project/config";
 

@@ -83,5 +83,3 @@ export const perFileIgnoreEntry: StandardSchemaV1<
     "Expected a load function",
   ),
 });
-
-export { pythonLanguage } from "#project/languages/constants";

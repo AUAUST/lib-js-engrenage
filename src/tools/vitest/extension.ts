@@ -1,4 +1,4 @@
-import { vitest } from "#tools/vitest/constants";
+import { vitest } from "#constants";
 import type { Extension } from "#project/config";
 
 // @debt the extension owns no config key, so its options come only from definer arguments
