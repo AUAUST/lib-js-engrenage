@@ -420,6 +420,7 @@ taps:
   - {id: FR-559487, at: 2026-12-29T13:22:28Z, note: "second commit of #1471 and #1472, started at load 15: listedPackages alone passed its 15.5 s limit"}
   - {id: FR-00144e, at: 2026-12-29T13:34:57Z, note: "gh issue view refused by hook, reviewing issues 1469 to 1476"}
   - {id: FR-98ed18, at: 2026-12-29T13:35:06Z, note: zsh refuses unquoted `--include=*`}
+  - {id: FR-559487, at: 2026-12-29T13:45:37Z, note: "metalbrain 0.6.4 commit at load 36 to 48: listedPackages took 30 s for its 25 s limit, 9 s alone at load 25"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
