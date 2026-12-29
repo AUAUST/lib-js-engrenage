@@ -49,6 +49,11 @@ export function createHostFunctions(
 
       return lintEditedFile(await load(), file);
     },
+    async listLintedEndings() {
+      const { listLintedEndings } = await import("#tools/eslint");
+
+      return listLintedEndings(await load());
+    },
     async listLinkedCheckouts(directory) {
       const { readLinkedCheckouts } = await import("#tools/pnpm");
 

@@ -55,7 +55,7 @@ describe("syncClaudeSettings", () => {
           {
             type: "command",
             command: expect.stringContaining(
-              "exec node_modules/.bin/metalbrain hook claude PreToolUse guardToolUse;",
+              "exec node_modules/.bin/metalbrain hook claude PreToolUse guardToolUse --when ",
             ),
           },
         ],

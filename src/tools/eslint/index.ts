@@ -21,6 +21,7 @@ export { createUpstreamPlugins } from "#tools/eslint/operations/createUpstreamPl
 export { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
+export { listLintedEndings } from "#tools/eslint/operations/listLintedEndings.ts";
 export { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 export { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 export { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";

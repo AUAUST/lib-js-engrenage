@@ -473,7 +473,7 @@
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@auaust/engrenage": "link:.",
-    "@auaust/metalbrain": "^0.6.1",
+    "@auaust/metalbrain": "^0.6.2",
     "@auaust/toolkit": "^0.11.2",
     "@changesets/cli": "^3.0.3",
     "@clack/prompts": "^1.8.1",
@@ -502,7 +502,7 @@
     "web-features": "^3.45.0"
   },
   "peerDependencies": {
-    "@auaust/metalbrain": ">=0.6.1",
+    "@auaust/metalbrain": ">=0.6.2",
     "@changesets/cli": "^3.0.0",
     "@shopify/cli": "^5.0.0",
     "@shopify/prettier-plugin-liquid": "^1.0.0",

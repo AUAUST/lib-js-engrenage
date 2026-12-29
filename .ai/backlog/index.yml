@@ -197,6 +197,7 @@ gate:
     - BL-187ca2
     - BL-a30e33
     - BL-c20b66
+    - BL-10b790
 git:
   purpose: "The Git tool domain: repository layout, commit reading and Git-owned ignore globs."
   entries:

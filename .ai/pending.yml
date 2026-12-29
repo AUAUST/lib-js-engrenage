@@ -56,9 +56,9 @@ entries:
     why: "unreleased; main waits for metalbrain #51, publishing runs from main only, store takes ^0.3.0"
     owner: "#666"
     created: 2026-12-27T21:36:06Z
-  - id: PD-08b45f
-    subject: persistent ESLint process
-    what: "Deepen #554 from the timings #1463 leaves: edits only first, the gate apart"
-    why: "Decided to wait until #1463 lands, as its measures replace the outdated ones"
-    owner: "#554"
-    created: 2026-12-28T23:20:15Z
+  - id: PD-b2255a
+    subject: "premise of metalbrain #78, Decision 14"
+    what: "hand to metalbrain: the decision rests on an error the agent just caused, but the edit lint of engrenage reports only warn and info messages; it can stand on those"
+    why: "found while weighing #554; metalbrain owns the decision"
+    owner: metalbrain
+    created: 2026-12-29T00:33:40Z

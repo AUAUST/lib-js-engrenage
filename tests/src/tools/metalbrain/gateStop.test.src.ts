@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
-import { literal, object, parse, string } from "valibot";
+import { literal, object, optional, parse, string } from "valibot";
 import { describe, expect, test } from "vitest";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
@@ -10,7 +10,10 @@ import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { renderHostedConfig } from "#tests/helpers/renderHostedConfig.ts";
 import { runExecutable } from "#tests/helpers/runExecutable.ts";
 
-const blockSchema = object({ decision: literal("block"), reason: string() });
+const outputSchema = object({
+  decision: optional(literal("block")),
+  reason: optional(string()),
+});
 
 async function createRepository() {
   const repository = await createSyncedRepository(
@@ -37,9 +40,11 @@ async function createRepository() {
   };
 }
 
+/**
+ * The reason a stop is blocked for, whatever notice the hook adds.
+ */
 function runStop(payload: { cwd: string; agent_type?: string }): {
-  block?: string;
-  output: string;
+  block?: string | undefined;
 } {
   const { status, stdout, stderr } = runExecutable(
     payload.cwd,
@@ -49,14 +54,12 @@ function runStop(payload: { cwd: string; agent_type?: string }): {
 
   expect(status, stderr).toBe(0);
 
-  if (stdout === "") {
-    return { output: stdout };
-  }
+  const {
+    decision,
+    reason,
+  } = parse(outputSchema, JSON.parse(stdout === "" ? "{}" : stdout));
 
-  return {
-    block: parse(blockSchema, JSON.parse(stdout)).reason,
-    output: stdout,
-  };
+  return { block: decision === undefined ? undefined : reason };
 }
 
 function editFile(
@@ -153,7 +156,7 @@ describe(
 
       editFile(repository, "passing", "content\n");
 
-      expect(runStop(payload)).toEqual({ output: "" });
+      expect(runStop(payload).block).toBeUndefined();
       expect(await hasMarker(project.root)).toBe(false);
     });
   },

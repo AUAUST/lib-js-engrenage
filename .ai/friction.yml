@@ -409,6 +409,9 @@ taps:
   - {id: FR-da01ad, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
   - {id: FR-84532a, at: 2026-12-29T00:01:31Z, note: "2026-12-29: $B:src/… in git show lost its path the same way"}
   - {id: FR-89af87, at: 2026-12-29T00:01:36Z, note: "2026-12-29: ==N separators; also shell variables as metalbrain arguments, refused four times"}
+  - {id: FR-84532a, at: 2026-12-29T00:31:11Z, note: 'git show "$B:src/…" read `:s` too, printing the commit instead of the file'}
+  - {id: FR-7db798, at: 2026-12-29T00:37:41Z, note: full sync fails on a new barrel member}
+  - {id: FR-ea1474, at: 2026-12-29T00:56:10Z, note: tsdown --out-dir rewrites package.json exports}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

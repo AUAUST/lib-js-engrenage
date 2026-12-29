@@ -10,6 +10,7 @@ taps:
   - {id: MI-77256c, at: 2026-12-26T22:17:56Z, note: recreated nexus by moving its entries out and back}
   - {id: MI-0fcf64, at: 2026-12-27T14:47:31Z, note: "met again judging #1447: scripts comparing exported names and accepted configs of installed 0.35.0 with the build"}
   - {id: MI-0fcf64, at: 2026-12-27T15:06:58Z, note: "whole member types compared for the nexus release, and about 70 odd configs run on both"}
+  - {id: MI-997c41, at: 2026-12-29T00:31:14Z, note: "also needed for #554: edits, waits and gaps between calls by tool, from ad-hoc scripts over .ai/stats"}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining
@@ -236,3 +237,8 @@ entries:
     need: run at most n lint processes at once, results in order
     instead: runInSlots in src/foundation/processes, for lack of one in toolkit/async
     created: 2026-12-28T18:47:08Z
+  - id: MI-5920ad
+    subject: literal ending of the names a glob matches
+    need: state which file names an ESLint config lints (#1465)
+    instead: regex over brace-expanded patterns, src/tools/eslint/utils/listFileEndings.ts
+    created: 2026-12-29T00:37:32Z

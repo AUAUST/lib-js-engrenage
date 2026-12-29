@@ -1330,7 +1330,16 @@ entries:
   - id: DS-00b263
     subject: whole-tsconfig program instead of the project service in the edit lint
     need: faster typed lint of one edited file (#1463)
-    reason: "a second typed path to keep equal to the gate's, useless to a kept-alive process, for about 170 ms; reopen if #554 is rejected"
+    reason: a second typed path to keep equal to the gate, for about 170 ms an edit, minutes over a month of edits
     facts:
       - "2026-12-29 trial on extendo: 1965 to 1802 ms wall, 3410 to 3120 ms CPU, same messages on 63 files"
     created: 2026-12-28T23:41:12Z
+  - id: DS-35099f
+    subject: persistent ESLint process
+    need: faster edit lint and gate lint step (#554)
+    reason: edit lint waits would take 0.5 h of 271 h; a warm typed lint misses files changed on disk, and delivery lints the whole project
+    facts:
+      - ".ai/stats of engrenage, 2026-11-23 to 2026-12-29: 886 edits of lintable files through hooked tools, in 271 active hours"
+    leads:
+      - Gate and eslint:fix runs number thousands; ESLint share of their time never logged, seen 2026-12-29 in .ai/stats
+    created: 2026-12-29T00:31:16Z

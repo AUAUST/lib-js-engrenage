@@ -146,6 +146,16 @@ export const eslintDefaultIgnores = freeze([
   ".git/**",
 ] as const);
 
+// @debt mirrors the files of ESLint 10.13.0 `lib/config/default-config.js`, which ESLint does not export
+/**
+ * Files ESLint lints without a config naming them, as globs.
+ */
+export const defaultLintedFiles = freeze([
+  "**/*.js",
+  "**/*.mjs",
+  "**/*.cjs",
+] as const);
+
 /**
  * Settings key listing the rules set to `info`, which ESLint runs as warnings.
  */
