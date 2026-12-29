@@ -4,12 +4,18 @@ import { describe, expect, test } from "vitest";
 
 import { flatMap, toSorted } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
-import { split } from "@auaust/toolkit/string";
+import { split, trim } from "@auaust/toolkit/string";
 
 import { pnpmBuiltins } from "#tools/pnpm/constants";
 
+function runPnpm(...args: readonly string[]): string {
+  return execFileSync("pnpm", args, { encoding: "utf-8" });
+}
+
 function readCommandTable(): readonly string[] {
-  const help = execFileSync("pnpm", ["help", "--all"], { encoding: "utf-8" });
+  const projectVersion = trim(runPnpm("--version"));
+
+  const help = runPnpm("with", projectVersion, "help", "--all");
 
   const [, table = ""] = /^Commands:\n(.*?)\n\n/msu.exec(help) ?? [];
 
@@ -27,7 +33,7 @@ function readCommandTable(): readonly string[] {
 }
 
 describe("pnpmBuiltins", () => {
-  test("pins each command and alias of the installed pnpm's command table", () => {
+  test("pins each command and alias of the command table of the project's pnpm", () => {
     const pinned = flatMap(entries(pnpmBuiltins), ([name, aliases]) => {
       return [name, ...aliases];
     });

@@ -3369,3 +3369,8 @@ entries:
     tried: pnpm exec eslint --format json on listed files, to read suppressed messages
     stopped: the config failed to resolve while discovering the context; measured lengths with a TypeScript script instead
     created: 2026-12-29T16:07:44Z
+  - id: FR-bd19b6
+    subject: pnpm refused by the Claude Code sandbox
+    tried: pnpm commands with global pnpm 12.31.0, project pinning 12.16.1, global storeDir set
+    stopped: store operation lock not writable (EPERM); ran them outside the sandbox
+    created: 2026-12-29T18:08:56Z
