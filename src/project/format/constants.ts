@@ -20,16 +20,6 @@ export const conventions: Readonly<Conventions> = freeze({
 });
 
 /**
- * Default caps on function complexity and function and module length, which the
- * `format` section overrides.
- */
-export const complexityLimits = freeze({
-  cognitiveComplexity: 20, // @debt target is 15 max
-  functionLines: 125, // @debt target is 100
-  fileLines: 350,
-} as const);
-
-/**
  * Groups splitting a generated barrel's exports, in the order they appear.
  */
 export const exportGroups = freeze([

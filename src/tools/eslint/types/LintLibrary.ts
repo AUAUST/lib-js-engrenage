@@ -25,4 +25,8 @@ export interface LintLibrary {
    * The entries its rules take beside another pack's rule, by that rule's name.
    */
   readonly rulesBeside: Readonly<Record<string, Rules>>;
+  /**
+   * The entries its rules take in a role's files, by role name.
+   */
+  readonly rulesByRole: Readonly<Record<string, Rules>>;
 }

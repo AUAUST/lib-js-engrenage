@@ -3,7 +3,7 @@ import { constantsRoleName } from "#batiment/roles/constants";
 
 /**
  * Preset of the `constants` role: a public `constants.ts` file at the `pure`
- * level, also a package subpath, of any length.
+ * level, also a package subpath.
  */
 export const constants = createRolePreset({
   name: constantsRoleName,
@@ -12,5 +12,4 @@ export const constants = createRolePreset({
   effects: "pure",
   public: true,
   subpath: true,
-  rules: { "engrenage/max-lines": "off" },
 });

@@ -13,6 +13,7 @@ export type BuiltinExtensionName =
   | "project/format"
   | "project/generators"
   | "project/languages"
+  | "project/limits"
   | "project/package"
   | "project/presets"
   | "project/roles"

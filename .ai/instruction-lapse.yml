@@ -792,3 +792,8 @@ entries:
     happened: a session left seven project copies with node_modules in its scratch directory over an hour after the last was made
     expected: each copy removed by its creator once done with it
     created: 2026-12-28T17:17:23Z
+  - id: IL-de82bd
+    subject: segment briefed to a worker
+    happened: shape session briefed a segment to a worker after its sub-issues, as drafting states; the dispatch hook refused it
+    expected: the dispatching session verifies a segment's Done when and closes it itself
+    created: 2026-12-29T12:45:33Z

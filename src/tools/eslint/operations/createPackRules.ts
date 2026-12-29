@@ -4,7 +4,14 @@ import { isModuleEntry } from "@auaust/nexus/extensions";
 import { isArray, isFunction, isNonEmptyArray } from "@auaust/toolkit";
 import { filter, flatMap, includes, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import { entries, getOwn, hasOwn, keys, record } from "@auaust/toolkit/object";
+import {
+  entries,
+  getOwn,
+  hasOwn,
+  keys,
+  record,
+  values,
+} from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
 import {
@@ -16,7 +23,7 @@ import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import { readLintLibrary } from "#tools/eslint/utils/readLintLibrary.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
-import type { LoadedConfig } from "#project/config";
+import type { ConfigSections, LoadedConfig } from "#project/config";
 import type { PackEntry } from "#tools/eslint/ports";
 import type {
   Config,
@@ -37,7 +44,7 @@ async function loadLibrary(
   entry: PackEntry,
   config: LoadedConfig,
 ): Promise<LintLibrary> {
-  const { ruleFiles, rulesBeside } = entry;
+  const { ruleFiles, rulesBeside, rulesByRole } = entry;
 
   const loaded = await loadLazy(entry);
 
@@ -53,6 +60,7 @@ async function loadLibrary(
     built,
     ruleFiles,
     rulesBeside,
+    rulesByRole,
   });
 }
 
@@ -156,6 +164,52 @@ function createPackConfigs({
   ];
 }
 
+// @debt `deriveInfoRules` reads a rule's `info` severity from the last config setting it, so a role's entry on an `info` rule settles that severity for the whole project
+/**
+ * Narrows each of `configs` to the files of each role `rulesByRole` names, with
+ * the entries it states for the rules the config sets.
+ */
+function createRoleConfigs(
+  configs: readonly ConfigObject[],
+  rulesByRole: LintLibrary["rulesByRole"],
+  structure: ConfigSections["structure"],
+): ConfigObject[] {
+  return flatMap(entries(rulesByRole), ([role, stated]) => {
+    const placements = filter(
+      map(values(structure), (environment) => {
+        return getOwn(environment?.roles ?? {}, role);
+      }),
+      (placement) => placement !== undefined,
+    );
+
+    return flatMap(configs, (config) => {
+      const own = filter(entries<Rules>(stated), ([rule]) => {
+        return hasOwn(config.rules ?? {}, rule);
+      });
+
+      if (!isNonEmptyArray(own)) {
+        return [];
+      }
+
+      return map(placements, ({ files, ignores }) => {
+        return {
+          ...config,
+          name: `${config.name}/roles/${role}`,
+          files: flatMap(config.files ?? [], (pattern) => {
+            const patterns = isArray(pattern) ? pattern : [pattern];
+
+            return map(files, (file) => {
+              return [...patterns, file];
+            });
+          }),
+          ignores: [...(config.ignores ?? []), ...ignores],
+          rules: record(own),
+        };
+      });
+    });
+  });
+}
+
 function registerPlugins(
   libraries: readonly LintLibrary[],
   registered: Readonly<Record<string, Plugin>>,
@@ -184,13 +238,13 @@ function registerPlugins(
 }
 
 /**
- * Builds the config objects running, in the scope of `config`, the packs its
- * active extensions contribute and the project takes: each rule on the files its
- * entry states, by default code files, or for type-aware rules, which run only
- * under `typeAware`, those linted with types.
+ * Builds the config objects running, in the scope of `config`, the packs the
+ * project takes: each rule on the files its entry states, by default code files,
+ * type-aware ones, under `typeAware` alone, on those linted with types; then the
+ * entries stated for each role.
  *
- * @throws {Error} A plugin breaks the pack convention or claims a prefix another
- * holds, `registered` ones included, an entry states files for a rule its
+ * @throws {Error} A plugin breaks the pack convention or claims a prefix
+ * another holds, `registered` ones included, an entry names a rule its
  * plugin lacks, a listed package exports a function, or the project's choice
  * names an unknown pack.
  */
@@ -198,12 +252,14 @@ export async function createPackRules({
   config,
   root,
   scopes,
+  structure,
   typeAware,
   registered,
 }: {
   config: LoadedConfig;
   root: Directory;
   scopes: ScopeSources;
+  structure: ConfigSections["structure"];
   typeAware: boolean;
   registered: Readonly<Record<string, Plugin>>;
 }): Promise<Config[]> {
@@ -244,9 +300,9 @@ export async function createPackRules({
   );
 
   const configs = flatMap(libraries, (library, index) => {
-    const { prefix, packs, ruleFiles, rulesBeside } = library;
+    const { prefix, packs, ruleFiles, rulesBeside, rulesByRole } = library;
 
-    return flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
+    const own = flatMap(entries(packs), ([name, { rules, typeChecked }]) => {
       if (!includes(taken[index], name)) {
         return [];
       }
@@ -273,6 +329,8 @@ export async function createPackRules({
           : []),
       ];
     });
+
+    return [...own, ...createRoleConfigs(own, rulesByRole, structure)];
   });
 
   return defineConfig(

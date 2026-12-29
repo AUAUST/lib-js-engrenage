@@ -169,6 +169,7 @@ export async function createScopeRules({
     config,
     root: context.root,
     scopes,
+    structure,
     typeAware,
     registered,
   });

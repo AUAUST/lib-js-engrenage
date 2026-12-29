@@ -34,6 +34,12 @@ export interface PackEntry
    * the same code; naming a rule the plugin lacks fails.
    */
   readonly rulesBeside?: Readonly<Record<string, Rules>> | undefined;
+  /**
+   * The entries its rules take instead of their packs' in a role's files, by role
+   * name, wherever a taken pack runs the rule; the role's own `rules` override
+   * them, and naming a rule the plugin lacks fails.
+   */
+  readonly rulesByRole?: Readonly<Record<string, Rules>> | undefined;
 }
 
 declare global {

@@ -83,8 +83,8 @@ function checkRules(
  * Reads the plugin `extension` contributes by the pack convention, `built` from
  * a scope's config or loaded as is.
  *
- * @throws {Error} The plugin breaks the convention, or `ruleFiles` or
- * `rulesBeside` names a rule it lacks.
+ * @throws {Error} The plugin breaks the convention, or `ruleFiles`, `rulesBeside`
+ * or `rulesByRole` names a rule it lacks.
  */
 export function readLintLibrary(
   extension: string,
@@ -93,10 +93,12 @@ export function readLintLibrary(
     built,
     ruleFiles = {},
     rulesBeside = {},
+    rulesByRole = {},
   }: {
     built: boolean;
     ruleFiles?: Readonly<Record<string, RuleFiles>> | undefined;
     rulesBeside?: Readonly<Record<string, Rules>> | undefined;
+    rulesByRole?: Readonly<Record<string, Rules>> | undefined;
   },
 ): LintLibrary {
   const findings: string[] = [];
@@ -188,6 +190,22 @@ export function readLintLibrary(
     }
   }
 
+  for (const [role, rules] of entries(rulesByRole)) {
+    for (const [id, entry] of entries<Rules>(rules)) {
+      if (findRule(plugin, prefix, id) === undefined) {
+        findings.push(
+          `its entry sets "${id}" for the role "${role}", which is no rule of it`,
+        );
+      }
+
+      if (!built && isInfoRule(entry)) {
+        findings.push(
+          `its entry sets "${id}" to "info" for the role "${role}", which only a plugin an extension object builds from the config can`,
+        );
+      }
+    }
+  }
+
   if (isNonEmptyArray(findings)) {
     throw new Error(
       `Invalid lint plugin of "${extension}":\n${join(findings, "\n")}`,
@@ -201,5 +219,6 @@ export function readLintLibrary(
     packs,
     ruleFiles,
     rulesBeside,
+    rulesByRole,
   };
 }

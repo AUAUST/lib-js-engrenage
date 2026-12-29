@@ -11,10 +11,11 @@ import {
   sort,
   toDeduplicated,
 } from "@auaust/toolkit/array";
-import { keys } from "@auaust/toolkit/object";
+import { entries, keys, record } from "@auaust/toolkit/object";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config";
+import { constants, index, utils } from "#project/roles";
 import { runSync, settleChanges } from "#project/sync";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
@@ -55,20 +56,28 @@ function plugin(configs = packs, namespace = "subject"): string {
 function createProject({
   extensions = JSON.stringify([name]),
   module = plugin(),
-}: { extensions?: string; module?: string } = {}) {
+  src: source = "undefined",
+  files = {},
+}: {
+  extensions?: string;
+  module?: string;
+  src?: string;
+  files?: Readonly<Record<string, string>>;
+} = {}) {
   return createTemporaryProject({
     "package.json": '{"name":"sample","type":"module","devDependencies":{"eslint":"*"}}',
     "packages/inner/.workspace.json": "{}",
     "packages/inner/package.json": '{"name":"inner","type":"module"}',
     "packages/inner/src/index.ts": "export const foo = 1;\n",
     "src/index.ts": "export const foo = 1;\n",
-    ".config/engrenage.ts": `export default { extensions: ${extensions} };`,
+    ".config/engrenage.ts": `export default { extensions: ${extensions}, src: ${source} };`,
     [`node_modules/${name}/package.json`]: JSON.stringify({
       name,
       type: "module",
       exports: { "./eslint": "./eslint.js" },
     }),
     [`node_modules/${name}/eslint.js`]: `export default ${module};`,
+    ...files,
   });
 }
 
@@ -280,6 +289,97 @@ describe("a plugin an extension object builds from the config", () => {
       ),
     ).rejects.toThrow(
       /"local":\nits entry states files for "subject\/missing"/,
+    );
+  });
+});
+
+describe("entries stated for a role", () => {
+  const entry = contributed(`
+    load: () => (${plugin()}),
+    ruleFiles: { "subject/no-bar": { ignores: ["files.src"] } },
+    rulesByRole: {
+      constants: {
+        "subject/no-foo": "off",
+        "subject/typed": "warn",
+        "subject/no-bar": "error",
+        "subject/no-baz": "error",
+      },
+    },
+  `);
+
+  async function listSeverities(
+    file: string,
+    {
+      rules: own = {},
+      extensions = `[${entry}]`,
+    }: { rules?: Linter.RulesRecord; extensions?: string } = {},
+  ): Promise<Record<string, unknown>> {
+    const project = createProject({
+      extensions,
+      src: JSON.stringify({
+        roles: [index(), constants({ rules: own }), utils()],
+        structure: { layers: ["project"] },
+      }),
+      files: {
+        "src/project/feature/index.ts": "export {};\n",
+        "src/project/feature/constants.ts": "export {};\n",
+        "src/project/feature/utils/one.ts": "export {};\n",
+      },
+    });
+
+    const eslint = await createLinter(project.root, { typeAware: true });
+
+    await eslint.lintText("export const foo = 1;\n", { filePath: file });
+
+    const { rules: applied } = await eslint.calculateConfigForFile(file);
+
+    return record(
+      flatMap(entries<Record<string, unknown[]>>(applied), ([rule, value]) => {
+        return startsWith(rule, "subject/") ? [[rule, value[0]] as const] : [];
+      }),
+    );
+  }
+
+  test("replace its packs' in that role's files only, where a taken pack runs the rule", async () => {
+    expect(await listSeverities("src/project/feature/constants.ts")).toEqual({
+      "subject/no-foo": 0,
+      "subject/typed": 1,
+    });
+
+    expect(await listSeverities("src/project/feature/utils/one.ts")).toEqual({
+      "subject/no-foo": 2,
+      "subject/typed": 2,
+    });
+  });
+
+  test("yield to the project's `rules` on the role, rule by rule", async () => {
+    expect(
+      await listSeverities("src/project/feature/constants.ts", {
+        rules: { "subject/typed": "error" },
+      }),
+    ).toEqual({
+      "subject/no-foo": 0,
+      "subject/typed": 2,
+    });
+  });
+
+  test("leave with the pack", async () => {
+    expect(
+      await listSeverities("src/project/feature/constants.ts", {
+        extensions: `[${entry}, { local: { "eslint.packs": false } }]`,
+      }),
+    ).toEqual({});
+  });
+
+  test("fail on a rule the plugin lacks", async () => {
+    await expect(
+      listRules(
+        contribute(
+          `load: () => (${plugin()}), rulesByRole: { utils: { "subject/missing": "off" } }`,
+        ),
+      ),
+    ).rejects.toThrow(
+      'its entry sets "subject/missing" for the role "utils", which is no rule of it',
     );
   });
 });

@@ -424,6 +424,12 @@ export const packEntry: StandardSchemaV1<unknown, PackEntry> = object({
       custom<Rules>(isPlainObject, "Expected an object of rule entries"),
     ),
   ),
+  rulesByRole: optional(
+    record(
+      string(),
+      custom<Rules>(isPlainObject, "Expected an object of rule entries"),
+    ),
+  ),
   load: custom<PackEntry["load"]>(isFunction, "Expected a load function"),
 });
 

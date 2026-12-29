@@ -415,6 +415,9 @@ taps:
   - {id: FR-00144e, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
   - {id: FR-00144e, at: 2026-12-29T01:33:10Z, note: gh issue view refused by hook}
   - {id: FR-9bc30a, at: 2026-12-29T02:13:54Z, note: listedPackages tests timing out in the full gate}
+  - {id: FR-8bd0ad, at: 2026-12-29T12:46:18Z, note: unquoted = separator in zsh echo}
+  - {id: FR-559487, at: 2026-12-29T13:11:36Z, note: "committing #1471 and #1472 at load 135: 29 tests failed, two of them on assertions beside timed-out ones; all passed rerun alone"}
+  - {id: FR-559487, at: 2026-12-29T13:22:28Z, note: "second commit of #1471 and #1472, started at load 15: listedPackages alone passed its 15.5 s limit"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3341,3 +3344,8 @@ entries:
     tried: pnpm exec eslint --print-config on a src file
     stopped: TypeError formerNames in nexus declareObject, from loadStructureContract; used a scratch lint test
     created: 2026-12-29T12:09:51Z
+  - id: FR-a410b1
+    subject: new config key needs hand-wiring before sync and codegen run
+    tried: engrenage sync and run codegen config after adding a domain with a config key
+    stopped: neither loads until builtins entry and package imports exist; added both by hand
+    created: 2026-12-29T12:57:15Z

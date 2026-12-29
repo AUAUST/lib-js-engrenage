@@ -8,6 +8,7 @@ export interface RuleFacts {
   readonly docs: ConfigSections["docs"];
   readonly entities: ConfigSections["entities"];
   readonly format: ConfigSections["format"];
+  readonly limits: ConfigSections["limits"];
   readonly traits: ConfigSections["traits"];
   /**
    * The tsconfig resolving the scope's imports, if any.

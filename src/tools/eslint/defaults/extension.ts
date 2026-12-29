@@ -1,3 +1,4 @@
+import { constantsRoleName } from "#batiment/roles/constants";
 import type { Extension } from "#project/config";
 
 const shippedFiles = ["files.code.published", "files.scripts"] as const;
@@ -64,6 +65,11 @@ export default {
               },
             ],
             "engrenage/no-typeof-undefined": "off",
+          },
+        },
+        rulesByRole: {
+          [constantsRoleName]: {
+            "engrenage/max-lines": "off",
           },
         },
         async load() {

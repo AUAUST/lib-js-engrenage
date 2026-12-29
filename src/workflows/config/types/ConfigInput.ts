@@ -8,6 +8,7 @@ import type { ExtensionsOption } from "#project/config";
 import type { DocsInput } from "#project/docs";
 import type { AliasesInput, BinInput, DataInput, DefineInput, EnvironmentRegistrationInput, ReferenceInput, RuntimeInput, ScriptsInput, SourceInput, StaticInput, TestsInput, ToolingInput } from "#project/environments";
 import type { FormatInput } from "#project/format";
+import type { LimitsInput } from "#project/limits";
 import type { TraitsInput } from "#project/presets";
 import type { StructureInput } from "#project/structure";
 import type { TypescriptInput } from "#project/tsconfig";
@@ -118,7 +119,7 @@ export interface BuiltinConfigInput {
   define?: (DefineInput | undefined)
   runtime?: (RuntimeInput | undefined)
   /**
-   * Formatting conventions and complexity limits of the project, mapped by each formatter or linter at its boundary (Prettier options, ESLint rules, and conventions no tool covers).
+   * Formatting conventions of the project, mapped by each formatter or linter at its boundary (Prettier options, ESLint rules, and conventions no tool covers).
    */
   format?: (FormatInput | undefined)
   /**
@@ -152,6 +153,10 @@ export interface BuiltinConfigInput {
       outputs: Glob | Globs
     }
   } | undefined)
+  /**
+   * Limits on the size and complexity of the project's code, which its lint rules follow.
+   */
+  limits?: (LimitsInput | undefined)
   /**
    * Who may install the published package from npm: `public` for anyone, `private` for members of its scope (`restricted` access).
    * Applies only under the `published` trait; an unpublished package has no visibility.

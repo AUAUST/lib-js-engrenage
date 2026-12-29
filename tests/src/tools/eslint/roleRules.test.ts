@@ -4,8 +4,8 @@ import { describe, expect, test } from "vitest";
 
 import { createEslintConfig, defineRoleRule } from "@auaust/engrenage/eslint";
 import { loadConfig } from "@auaust/engrenage/extensions";
-import { entry } from "@auaust/engrenage/roles";
-import { map, sort } from "@auaust/toolkit/array";
+import { constants, entry, index, utils } from "@auaust/engrenage/roles";
+import { includes, map, sort } from "@auaust/toolkit/array";
 import { toPromise } from "@auaust/toolkit/async";
 import { startsWith } from "@auaust/toolkit/string";
 
@@ -159,9 +159,17 @@ describe("role rules", () => {
     ]);
   });
 
-  test("leave the length of a constants file unlimited, other roles keeping the limit", async () => {
+  test("leave the length of a constants file unlimited beside a project's own rules for the role, other roles keeping the limit", async () => {
+    const roles = JSON.stringify([
+      index(),
+      constants({
+        rules: { "no-console": "error" },
+      }),
+      utils(),
+    ]);
+
     const { lint } = await createProjectLinter(
-      `export default { preset: "library", format: { maxFileLines: 1 }, src: { structure: { layers: ["project"] } } };\n`,
+      `export default { preset: "library", limits: { fileLines: 1 }, src: { roles: ${roles}, structure: { layers: ["project"] } } };\n`,
       {
         "src/project/feature/index.ts": "export {};\n",
         "src/project/feature/constants.ts": "export {};\n",
@@ -169,18 +177,23 @@ describe("role rules", () => {
       },
     );
 
-    async function reportsLength(filePath: string) {
+    async function listReported(filePath: string) {
       const messages = await lint(
         filePath,
-        (ruleId) => ruleId === "engrenage/max-lines",
-        "export const one = 1;\nexport const two = 2;\n",
+        (ruleId) => includes(["engrenage/max-lines", "no-console"], ruleId),
+        "export const one = 1;\nconsole.log(one);\n",
       );
 
-      return messages.length > 0;
+      return map(messages, ({ ruleId }) => ruleId);
     }
 
-    expect(await reportsLength("src/project/feature/constants.ts")).toBe(false);
-    expect(await reportsLength("src/project/feature/utils/one.ts")).toBe(true);
+    expect(await listReported("src/project/feature/constants.ts")).toEqual([
+      "no-console",
+    ]);
+
+    expect(await listReported("src/project/feature/utils/one.ts")).toEqual([
+      "engrenage/max-lines",
+    ]);
   });
 
   test("pass a defineRoleRule module the file's entity and its environment's file names, on its role's files only", async () => {

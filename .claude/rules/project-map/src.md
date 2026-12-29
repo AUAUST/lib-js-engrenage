@@ -38,7 +38,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
 │  ├─ thrown  Report thrown values of any type as readable text.
 │  └─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
-├─ project/  #project/…  config < commands < languages < docs < baseline < format < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
+├─ project/  #project/…  config < commands < languages < docs < baseline < format < limits < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.
 │  ├─ baseline*{editions}  Resolve browser support targets from Baseline editions.
 │  │  └─ editions  Browser targets for each Baseline edition.
 │  ├─ build  Resolve build outputs and the emitted package manifest.
@@ -51,6 +51,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ gate  Contract of the steps the gate runs.
 │  ├─ generators  Declare each scope's code generators, with the input globs triggering them and the output globs they write, and run them before the gate's steps read their output.
 │  ├─ languages  Engrenage's facts about each registered language, keyed by its batiment name: its comment syntax and the engrenage commands running its toolchain, and the generic languages no tool registers.
+│  ├─ limits  Limits on the size and complexity of code, read by the tools checking them.
 │  ├─ package*  Read and synchronize the project package manifest.
 │  ├─ presets  Project presets and their resolved traits.
 │  ├─ roles*  Contribute the generic role presets and own the `roles` slot.

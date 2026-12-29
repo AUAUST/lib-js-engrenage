@@ -8,7 +8,7 @@ import type { RuleModule } from "#tools/eslint/types";
  * Creates the rules replacing an upstream one with other default options
  * alone, by name.
  */
-export function createUpstreamRules({ format }: RuleFacts) {
+export function createUpstreamRules({ limits }: RuleFacts) {
   return {
     "adjacent-overload-signatures": replaceRule(
       "@typescript-eslint/adjacent-overload-signatures",
@@ -19,7 +19,7 @@ export function createUpstreamRules({ format }: RuleFacts) {
       { typeAware: true },
     ),
     "cognitive-complexity": replaceRule("sonarjs/cognitive-complexity", [
-      format.maxCognitiveComplexity,
+      limits.cognitiveComplexity,
     ]),
     "consistent-generic-constructors": replaceRule(
       "@typescript-eslint/consistent-generic-constructors",
@@ -46,14 +46,14 @@ export function createUpstreamRules({ format }: RuleFacts) {
     ),
     "max-lines": replaceRule("max-lines", [
       {
-        max: format.maxFileLines,
+        max: limits.fileLines,
         skipBlankLines: true,
         skipComments: true,
       },
     ]),
     "max-lines-per-function": replaceRule("max-lines-per-function", [
       {
-        max: format.maxFunctionLines,
+        max: limits.functionLines,
         skipBlankLines: true,
         skipComments: true,
       },

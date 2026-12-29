@@ -35,6 +35,7 @@
 /src/project/environments/types/TestsInput.ts linguist-generated
 /src/project/environments/types/ToolingInput.ts linguist-generated
 /src/project/format/types/FormatInput.ts linguist-generated
+/src/project/limits/types/LimitsInput.ts linguist-generated
 /src/project/presets/types/TraitsInput.ts linguist-generated
 /src/project/config/types/BuiltinExtensionName.ts linguist-generated
 /src/project/structure/types/StructureInput.ts linguist-generated

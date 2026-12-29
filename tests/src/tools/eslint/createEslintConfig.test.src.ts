@@ -1793,9 +1793,9 @@ describe("complexity limits", () => {
     }
   });
 
-  test("apply the limits of the format section", async () => {
+  test("apply the figures of the limits section", async () => {
     const reported = await lintedProjectRules(source, {
-      engrenageConfig: "export default { format: { maxCognitiveComplexity: 0, maxFunctionLines: 2, maxFileLines: 2 } };\n",
+      engrenageConfig: "export default { limits: { cognitiveComplexity: 0, functionLines: 2, fileLines: 2 } };\n",
     });
 
     expect(reported).toEqual(expect.arrayContaining(rules));
