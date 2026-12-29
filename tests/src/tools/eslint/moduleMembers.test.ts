@@ -9,22 +9,31 @@ import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 const file = "src/project/feature/utils/one.ts";
 const testFile = "src/project/feature/utils/one.test.ts";
 
+const constantsFile = "src/project/feature/constants.ts";
+
+const forbiddenRule = "engrenage/forbidden-members";
 const privateRule = "engrenage/max-private-members";
 
 async function createLinter({
   limits = {},
+  constantsRules = {},
   rules = {},
 }: {
   limits?: Record<string, number>;
+  constantsRules?: Linter.RulesRecord;
   rules?: Linter.RulesRecord;
 } = {}) {
-  const roles = JSON.stringify([index(), constants(), utils({ rules })]);
+  const roles = JSON.stringify([
+    index(),
+    constants({ rules: constantsRules }),
+    utils({ rules }),
+  ]);
 
   const { lint } = await createProjectLinter(
     `export default { preset: "library", limits: ${JSON.stringify(limits)}, src: { roles: ${roles}, structure: { layers: ["project"] } } };\n`,
     {
       "src/project/feature/index.ts": "export {};\n",
-      "src/project/feature/constants.ts": "export {};\n",
+      [constantsFile]: "export {};\n",
       [file]: "export {};\n",
       [testFile]: "export {};\n",
     },
@@ -103,5 +112,53 @@ describe("max-private-members", () => {
         declareFunctions(6),
       ),
     ).toHaveLength(1);
+  });
+});
+
+describe("forbidden-members", () => {
+  test("reports each function and class of a constants module, exported or not, naming the role", async () => {
+    const lint = await createLinter();
+
+    expect(
+      await lint(
+        constantsFile,
+        forbiddenRule,
+        "export const read = () => 1;\nclass Store {}\nexport const one = 1;\ntype One = 1;\n",
+      ),
+    ).toEqual([
+      "This module declares the function `read`, not allowed in the `constants` role. Move it out of this file.",
+      "This module declares the class `Store`, not allowed in the `constants` role. Move it out of this file.",
+    ]);
+  });
+
+  test("allows a constant composed with a callback or holding a function in its data", async () => {
+    const lint = await createLinter();
+
+    expect(
+      await lint(
+        constantsFile,
+        forbiddenRule,
+        "export const names = map(entries(verbs), ([verb]) => verb);\nexport const slot = { upgrade: () => 1 };\n",
+      ),
+    ).toEqual([]);
+  });
+
+  test("forbids in each role the kinds the project names, none by default", async () => {
+    const source = "export const read = () => 1;\nexport type One = 1;\n";
+
+    const lint = await createLinter({
+      constantsRules: { [forbiddenRule]: "off" },
+      rules: { [forbiddenRule]: ["error", { kinds: ["types"] }] },
+    });
+
+    expect(await lint(constantsFile, forbiddenRule, source)).toEqual([]);
+
+    expect(await lint(file, forbiddenRule, source)).toEqual([
+      "This module declares the type `One`, not allowed in the `utils` role. Move it out of this file.",
+    ]);
+
+    expect(
+      await lint("src/project/feature/index.ts", forbiddenRule, source),
+    ).toEqual([]);
   });
 });

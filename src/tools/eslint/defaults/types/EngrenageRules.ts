@@ -78,6 +78,11 @@ export interface EngrenageRules {
    */
   "engrenage/documented"?: Linter.RuleEntry<[]>;
   /**
+   * A module declares at its top level, exported or not, no member of the
+   * kinds its role forbids.
+   */
+  "engrenage/forbidden-members"?: Linter.RuleEntry<EngrenageForbiddenMembers>;
+  /**
    * Require or disallow logical assignment operator shorthand
    *
    * @see https://eslint.org/docs/latest/rules/logical-assignment-operators
@@ -574,6 +579,15 @@ type EngrenageCurly =
   | []
   | ["multi" | "multi-line" | "multi-or-nest"]
   | ["multi" | "multi-line" | "multi-or-nest", "consistent"];
+
+// ----- engrenage/forbidden-members -----
+type EngrenageForbiddenMembers =
+  | []
+  | [
+      {
+        kinds?: ("functions" | "classes" | "values" | "types")[];
+      },
+    ];
 
 // ----- engrenage/logical-assignment-operators -----
 type EngrenageLogicalAssignmentOperators = (

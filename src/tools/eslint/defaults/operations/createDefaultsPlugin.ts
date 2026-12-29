@@ -7,6 +7,7 @@ import { docOverrun } from "#tools/eslint/defaults/rules/docOverrun.ts";
 import { docRequired } from "#tools/eslint/defaults/rules/docRequired.ts";
 import { docTags } from "#tools/eslint/defaults/rules/docTags.ts";
 import { documented } from "#tools/eslint/defaults/rules/documented.ts";
+import { forbiddenMembers } from "#tools/eslint/defaults/rules/forbiddenMembers.ts";
 import { maxPrivateMembers } from "#tools/eslint/defaults/rules/maxPrivateMembers.ts";
 import { namingConvention } from "#tools/eslint/defaults/rules/namingConvention.ts";
 import { noComplexConciseArrows } from "#tools/eslint/defaults/rules/noComplexConciseArrows.ts";
@@ -86,6 +87,7 @@ export async function createDefaultsPlugin(
       "doc-required": docRequired(facts),
       "doc-tags": docTags(facts),
       "documented": documented(facts),
+      "forbidden-members": forbiddenMembers(facts),
       "max-private-members": maxPrivateMembers(facts),
       "naming-convention": namingConvention,
       "no-complex-concise-arrows": noComplexConciseArrows(facts),
@@ -149,6 +151,7 @@ export async function createDefaultsPlugin(
           "engrenage/curly": "error",
           "engrenage/doc-length": "info",
           "engrenage/doc-overrun": "warn",
+          "engrenage/forbidden-members": "error",
           "engrenage/logical-assignment-operators": "error",
           "engrenage/max-lines": "error",
           "engrenage/max-lines-per-function": "error",

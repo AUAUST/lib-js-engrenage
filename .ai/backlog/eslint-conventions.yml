@@ -263,3 +263,14 @@ entries:
     related:
       - BL-70bb98
     created: 2026-12-27T19:31:05Z
+  - id: BL-9cf630
+    title: A project's rule on a role reports in the role's colocated tests, which the pack ignores for that rule
+    sites:
+      - src/tools/eslint/utils/createRoleRules.ts
+      - src/tools/eslint/operations/createPackRules.ts
+    why: Tuning engrenage/max-private-members or engrenage/forbidden-members for a role turns it on in tests its ruleFiles ignore
+    facts:
+      - createRoleRules gives a role's contract rules the placement's files, without the ignores a pack states in ruleFiles
+    leads:
+      - engrenage/forbidden-members set on utils reported in src/project/feature/utils/one.test.ts, not under tests/, tried on 2026-12-29
+    created: 2026-12-29T15:52:21Z

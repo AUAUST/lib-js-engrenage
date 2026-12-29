@@ -18,6 +18,9 @@ export default {
           "engrenage/documented": {
             files: ["files.src"],
           },
+          "engrenage/forbidden-members": {
+            ignores: ["files.test"],
+          },
           "engrenage/max-lines": {
             ignores: ["files.test", "files.generated"],
           },
@@ -72,6 +75,12 @@ export default {
         },
         rulesByRole: {
           [constantsRoleName]: {
+            "engrenage/forbidden-members": [
+              "error",
+              {
+                kinds: ["functions", "classes"],
+              },
+            ],
             "engrenage/max-lines": "off",
           },
         },
