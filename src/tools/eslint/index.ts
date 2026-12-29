@@ -17,6 +17,7 @@ export { createPackageJsonRules } from "#tools/eslint/operations/createPackageJs
 export { createPackRules } from "#tools/eslint/operations/createPackRules.ts";
 export { createRecommendedRules } from "#tools/eslint/operations/createRecommendedRules.ts";
 export { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
+export { createUpstreamPlugins } from "#tools/eslint/operations/createUpstreamPlugins.ts";
 export { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";

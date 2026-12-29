@@ -406,6 +406,9 @@ taps:
   - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
   - {id: FR-9bc30a, at: 2026-12-28T20:58:09Z, note: commit gate timing out under load}
   - {id: FR-7c4198, at: 2026-12-28T22:50:45Z, note: metalbrain Bash hook on shell variables}
+  - {id: FR-da01ad, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
+  - {id: FR-84532a, at: 2026-12-29T00:01:31Z, note: "2026-12-29: $B:src/… in git show lost its path the same way"}
+  - {id: FR-89af87, at: 2026-12-29T00:01:36Z, note: "2026-12-29: ==N separators; also shell variables as metalbrain arguments, refused four times"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3282,3 +3285,18 @@ entries:
     tried: an optional config object with a required member
     stopped: absent, it resolves to {} and the member is reported required; used a computed default
     created: 2026-12-28T23:33:15Z
+  - id: FR-d0a9ce
+    subject: zsh modifier in git show of a base commit
+    tried: git show $B:src/file unquoted
+    stopped: zsh read :s as a modifier, bad substitution; quoted "$B"
+    created: 2026-12-28T23:54:35Z
+  - id: FR-92b503
+    subject: eslint:fix silent on an unsplit zsh file list
+    tried: pnpm engrenage eslint:fix $F with a newline-joined list
+    stopped: it linted nothing and printed nothing, so the gate found the errors later; piped the list through xargs
+    created: 2026-12-29T00:20:19Z
+  - id: FR-68e396
+    subject: declaration error only the build finds
+    tried: worktree gate on an operation the domain index newly exported without a return type
+    stopped: gate passed while tsdown failed with TS2883; seen building a scratch copy with linked node_modules; stated the return type
+    created: 2026-12-29T00:20:21Z

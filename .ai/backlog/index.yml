@@ -149,7 +149,6 @@ eslint:
 extensions:
   purpose: The extension registry and extension declarations.
   entries:
-    - BL-e60bb8
     - BL-9ac5d6
     - BL-910442
     - BL-e81759
@@ -326,7 +325,6 @@ spec-migration:
     - BL-b9d256
     - BL-04b05f
     - BL-cb9451
-    - BL-d5ce38
     - BL-563ab9
     - BL-5bf535
     - BL-9300ba
@@ -361,7 +359,6 @@ structure:
     - BL-86932d
     - BL-185690
     - BL-6d0e91
-    - BL-5687d8
     - BL-6937f5
     - BL-3000a5
     - BL-3c7795
@@ -497,7 +494,6 @@ typescript:
     - BL-f2ab97
     - BL-1de1b3
     - BL-25ae59
-    - BL-98277f
     - BL-be47ef
     - BL-f4b706
 utils:

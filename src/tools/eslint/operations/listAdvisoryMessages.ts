@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import type { ESLint } from "eslint";
 
 import { isPlainObject } from "@auaust/toolkit";
@@ -8,9 +10,13 @@ import { appliedConfigsSetting } from "#tools/eslint/constants";
 import { deriveInfoRules } from "#tools/eslint/operations/deriveInfoRules.ts";
 import { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 import { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
+import { keepReportableRules } from "#tools/eslint/utils/keepReportableRules.ts";
 import type { LoadedConfig } from "#project/config";
 import type { AdvisoryMessage, Config } from "#tools/eslint/types";
 import type { File } from "#types";
+
+// @debt matches any comment opening with `eslint`, in every language a config may add, so a comment that only mentions it lints the file with every rule
+const inlineConfig = /(?:\/\*|\/\/|<!--|#)\s*eslint\s/u;
 
 /**
  * Marks each config object setting rules with its index, so that the settings
@@ -49,6 +55,19 @@ async function listFileInfoRules(
 }
 
 /**
+ * Leaves out of `configs` the rules no report can come from, unless the file
+ * sets rules inline, since ESLint gives those the options the config holds.
+ */
+async function selectConfigs(
+  configs: readonly Config[],
+  file: File,
+): Promise<readonly Config[]> {
+  return inlineConfig.test(await readFile(file, "utf-8"))
+    ? configs
+    : keepReportableRules(configs);
+}
+
+/**
  * Lists the reports of a file's `warn` and `info` rules that carry no fix, since
  * fixes are applied by the gate.
  */
@@ -62,7 +81,7 @@ export async function listAdvisoryMessages(
 
   const linter = createLinter({
     overrideConfigFile: true,
-    overrideConfig: markConfigs(configs),
+    overrideConfig: markConfigs(await selectConfigs(configs, file)),
     warnIgnored: false,
     ruleFilter: ({ severity }) => severity === 1,
   });

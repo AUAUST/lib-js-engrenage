@@ -1,10 +1,7 @@
 import packageJson from "eslint-plugin-package-json";
-import perfectionist from "eslint-plugin-perfectionist";
-import sonarjs from "eslint-plugin-sonarjs";
-import unicorn from "eslint-plugin-unicorn";
-import unusedImports from "eslint-plugin-unused-imports";
 import { defineConfig } from "eslint/config";
 
+import { once } from "@auaust/toolkit";
 import { filter, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn, record, values } from "@auaust/toolkit/object";
@@ -17,19 +14,19 @@ import { optionsSchema } from "#tools/eslint/config/schemas/optionsSchema.ts";
 import { pluginName } from "#tools/eslint/constants";
 import { createPackageJsonRules } from "#tools/eslint/operations/createPackageJsonRules.ts";
 import { createScopeRules } from "#tools/eslint/operations/createScopeRules.ts";
+import { createUpstreamPlugins } from "#tools/eslint/operations/createUpstreamPlugins.ts";
 import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
 import { roleRuleLoaders } from "#tools/eslint/roles";
 import { createIgnoreRules } from "#tools/eslint/utils/createIgnoreRules.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Config, Options, Plugin } from "#tools/eslint/types";
 
-const plugins: Readonly<Record<string, Plugin>> = {
-  "package-json": packageJson,
-  perfectionist,
-  sonarjs,
-  unicorn,
-  "unused-imports": unusedImports,
-};
+const readPlugins = once((): Readonly<Record<string, Plugin>> => {
+  return {
+    "package-json": packageJson,
+    ...createUpstreamPlugins(),
+  };
+});
 
 /**
  * Builds engrenage's ESLint config objects for a loaded config: ignores and
@@ -46,6 +43,8 @@ export async function createEslintConfig(
   options?: Maybe<Options>,
 ): Promise<Config[]> {
   const { context } = config;
+
+  const plugins = readPlugins();
 
   const {
     ignore,

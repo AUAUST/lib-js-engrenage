@@ -13,9 +13,11 @@ export function createUpstreamRules({ format }: RuleFacts) {
     "adjacent-overload-signatures": replaceRule(
       "@typescript-eslint/adjacent-overload-signatures",
     ),
-    "await-thenable": replaceRule("@typescript-eslint/await-thenable", [
-      { allowMixedPromiseArrays: true },
-    ]),
+    "await-thenable": replaceRule(
+      "@typescript-eslint/await-thenable",
+      [{ allowMixedPromiseArrays: true }],
+      { typeAware: true },
+    ),
     "cognitive-complexity": replaceRule("sonarjs/cognitive-complexity", [
       format.maxCognitiveComplexity,
     ]),
@@ -102,6 +104,7 @@ export function createUpstreamRules({ format }: RuleFacts) {
     "no-confusing-void-expression": replaceRule(
       "@typescript-eslint/no-confusing-void-expression",
       [{ ignoreVoidOperator: true }],
+      { typeAware: true },
     ),
     "no-duplicates": replaceRule("import-x/no-duplicates", [
       { "prefer-inline": true },
@@ -115,6 +118,8 @@ export function createUpstreamRules({ format }: RuleFacts) {
     ]),
     "no-floating-promises": replaceRule(
       "@typescript-eslint/no-floating-promises",
+      [],
+      { typeAware: true },
     ),
     "no-identical-functions": replaceRule("sonarjs/no-identical-functions"),
     "no-import-type-side-effects": replaceRule(
@@ -136,6 +141,7 @@ export function createUpstreamRules({ format }: RuleFacts) {
     "no-misused-promises": replaceRule(
       "@typescript-eslint/no-misused-promises",
       [{ checksVoidReturn: false }],
+      { typeAware: true },
     ),
     "no-multiple-promise-resolver-calls": replaceRule(
       "unicorn/no-multiple-promise-resolver-calls",
@@ -200,17 +206,21 @@ export function createUpstreamRules({ format }: RuleFacts) {
     "prefer-object-spread": replaceRule("prefer-object-spread"),
     "prefer-optional-chain": replaceRule(
       "@typescript-eslint/prefer-optional-chain",
+      [],
+      { typeAware: true },
     ),
     "prefer-promise-static-methods": replaceRule(
       "unicorn/prefer-promise-static-methods",
     ),
-    "prefer-readonly": replaceRule("@typescript-eslint/prefer-readonly"),
+    "prefer-readonly": replaceRule("@typescript-eslint/prefer-readonly", [], {
+      typeAware: true,
+    }),
     "prefer-top-level-await": replaceRule("unicorn/prefer-top-level-await"),
     "prefer-type-literal-last": replaceRule("unicorn/prefer-type-literal-last"),
     "return-await": replaceRule(
       "@typescript-eslint/return-await",
       ["error-handling-correctness-only"],
-      { ignoredMessages: ["nonPromiseAwait"] },
+      { typeAware: true, ignoredMessages: ["nonPromiseAwait"] },
     ),
     "sort-named-exports": replaceRule("perfectionist/sort-named-exports", [
       { type: "natural", groups: ["value-export", "type-export"] },
@@ -229,6 +239,9 @@ export function createUpstreamRules({ format }: RuleFacts) {
           defaultCaseCommentPattern: raw`[Ff]alls?\s?[Tt]hrough`,
         },
       ],
+      {
+        typeAware: true,
+      },
     ),
     "text-encoding-identifier-case": replaceRule(
       "unicorn/text-encoding-identifier-case",

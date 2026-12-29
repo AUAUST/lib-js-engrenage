@@ -143,5 +143,5 @@ function isUsedInReturnType(
 export const noUnnecessaryTypeParameters = replaceRule(
   "@typescript-eslint/no-unnecessary-type-parameters",
   [],
-  { ignoreReport: isUsedInReturnType },
+  { typeAware: true, ignoreReport: isUsedInReturnType },
 );

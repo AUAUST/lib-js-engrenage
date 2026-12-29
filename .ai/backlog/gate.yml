@@ -58,7 +58,7 @@ entries:
     title: Message checks are listed in the gate
     sites:
       - src/workflows/gate/operations/runMessageGate.ts:81
-    why: "gate steps are contributed by their domains; message checks are not. Related: #375."
+    why: gate steps are contributed by their domains; message checks are not.
     want: domains owning commit conventions contribute their message checks.
     created: 2026-11-22T00:00:00Z
   - id: BL-467bf7

@@ -1,6 +1,6 @@
 import type { Rule } from "eslint";
 
-import { isPlainObject } from "@auaust/toolkit";
+import { isPlainObject, once } from "@auaust/toolkit";
 import { from, includes } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { create, entries } from "@auaust/toolkit/object";
@@ -30,6 +30,15 @@ function mergeOption(defaults: unknown, override: unknown): unknown {
   }
 
   return merged;
+}
+
+function mergeOptions(
+  upstream: readonly unknown[] = [],
+  options: readonly unknown[] = [],
+): unknown[] {
+  return from({ length: max(upstream.length, options.length) }, (_, index) => {
+    return mergeOption(upstream[index], options[index]);
+  });
 }
 
 function wrapReports(
@@ -91,17 +100,22 @@ function wrapReports(
  * merged over its defaults, become its default options, and its reports and
  * fixes may be filtered.
  *
- * @throws {Error} No installed plugin holds `upstream`, or it declares no
- * message an ignored id names.
+ * @throws {Error} On first use, no installed plugin holds `upstream`, or it
+ * declares no message an ignored id names.
  */
 export function replaceRule<Id extends keyof Rules & string>(
   upstream: Id,
   options?: RuleOptions<Id>,
   {
+    typeAware = false,
     ignoredMessages = [],
     ignoreReport,
     fix,
   }: {
+    /**
+     * Whether the rule reads types under `options`.
+     */
+    typeAware?: boolean;
     /**
      * Message ids whose reports are dropped.
      */
@@ -122,32 +136,53 @@ export function replaceRule<Id extends keyof Rules & string>(
     ): Rule.ReportFixer | null;
   } = {},
 ): RuleModule {
-  const rule = findUpstreamRule(upstream);
+  const read = once(() => {
+    const rule = findUpstreamRule(upstream);
 
-  const upstreamDefaults: readonly unknown[] = rule.meta?.defaultOptions ?? [];
+    return {
+      meta: rule.meta ?? {},
+      create: wrapReports(rule, ignoredMessages, ignoreReport, fix),
+    };
+  });
 
-  const defaults: readonly unknown[] = options ?? [];
-
-  const defaultOptions = from(
-    {
-      length: max(upstreamDefaults.length, defaults.length),
+  // @debt ESLint types a rule's `docs` without the `requiresTypeChecking` field typescript-eslint established
+  const docs: object = {
+    requiresTypeChecking: typeAware,
+    get description() {
+      return read().meta.docs?.description;
     },
-    (_, index) => {
-      return mergeOption(upstreamDefaults[index], defaults[index]);
+    get url() {
+      return read().meta.docs?.url;
     },
-  );
+  };
 
   return {
-    ...rule,
     meta: {
-      ...rule.meta,
-      defaultOptions,
-      ...(fix === undefined
-        ? {}
-        : {
-            fixable: "code",
-          }),
+      docs,
+      get type() {
+        return read().meta.type;
+      },
+      get schema() {
+        return read().meta.schema;
+      },
+      get messages() {
+        return read().meta.messages ?? {};
+      },
+      get defaultOptions() {
+        return mergeOptions(read().meta.defaultOptions, options);
+      },
+      get fixable() {
+        return fix === undefined ? read().meta.fixable : "code";
+      },
+      get hasSuggestions() {
+        return read().meta.hasSuggestions;
+      },
+      get deprecated() {
+        return read().meta.deprecated;
+      },
     },
-    create: wrapReports(rule, ignoredMessages, ignoreReport, fix),
+    create(context) {
+      return read().create(context);
+    },
   };
 }

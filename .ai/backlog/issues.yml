@@ -11,6 +11,6 @@ entries:
     title: Open issues name absent paths, closed blockers or carry a stale Outdated blocker
     want: Each listed issue refreshed against HEAD, or closed when obsolete
     leads:
-      - "Outdated text, survey 2026-12-28 at 513fe4c5e: #616 #382 #387 #1161 #612"
-      - "Partly landed, survey 2026-12-28 at 513fe4c5e, text to reduce to what is left: #338 #375 #385 #716"
+      - "Outdated text, survey 2026-12-28 at 513fe4c5e: #1161 #612"
+      - "Partly landed, survey 2026-12-28 at 513fe4c5e, text to reduce to what is left: #716"
     created: 2026-12-10T22:16:34Z

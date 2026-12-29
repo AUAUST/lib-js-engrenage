@@ -8,7 +8,6 @@ import { split, startsWith, toLowerCase } from "@auaust/toolkit/string";
 
 import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
-import { stateTypeAwareness } from "#tools/eslint/defaults/utils/stateTypeAwareness.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
 
 const formatMessages = ["doesNotMatchFormat", "doesNotMatchFormatTrimmed"];
@@ -221,38 +220,35 @@ function fixFormat(
   };
 }
 
-export const namingConvention = stateTypeAwareness(
-  replaceRule(
-    "@typescript-eslint/naming-convention",
-    [
-      {
-        selector: ["variable", "function"],
-        format: ["camelCase", "PascalCase"],
-        leadingUnderscore: "allow",
-      },
-      {
-        selector: "variable",
-        filter: {
-          regex: "^__.+__$",
-          match: true,
-        },
-        format: ["UPPER_CASE"],
-        leadingUnderscore: "requireDouble",
-        trailingUnderscore: "requireDouble",
-      },
-      {
-        selector: "variable",
-        modifiers: ["destructured"],
-        format: null,
-      },
-      {
-        selector: "typeLike",
-        format: ["PascalCase"],
-      },
-    ],
+export const namingConvention = replaceRule(
+  "@typescript-eslint/naming-convention",
+  [
     {
-      fix: fixFormat,
+      selector: ["variable", "function"],
+      format: ["camelCase", "PascalCase"],
+      leadingUnderscore: "allow",
     },
-  ),
-  false,
+    {
+      selector: "variable",
+      filter: {
+        regex: "^__.+__$",
+        match: true,
+      },
+      format: ["UPPER_CASE"],
+      leadingUnderscore: "requireDouble",
+      trailingUnderscore: "requireDouble",
+    },
+    {
+      selector: "variable",
+      modifiers: ["destructured"],
+      format: null,
+    },
+    {
+      selector: "typeLike",
+      format: ["PascalCase"],
+    },
+  ],
+  {
+    fix: fixFormat,
+  },
 );

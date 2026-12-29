@@ -3,13 +3,6 @@ taps:
   - {id: BL-e81759, at: 2026-12-22T03:13:55Z}
   - {id: BL-e799bf, at: 2026-12-27T09:30:32Z, note: "Weighed for #1429: kept out, being absence rather than versions; engrenage already dropped such instructions silently before #1442"}
 entries:
-  - id: BL-e60bb8
-    title: The tsc constant is re-exported only for its extension
-    sites:
-      - src/tools/typescript/tsc/constants.ts:1
-    why: "`roles/extension/extension-imports` keeps the extension from importing `typescript` from `#constants`, so the domain re-exports it."
-    want: the extension imports the constant from its owner.
-    created: 2026-11-22T00:00:00Z
   - id: BL-9ac5d6
     title: Doc tag values cannot reference globals checked against the baseline
     why: "toolkit's `@native Array.prototype.map` targets must exist in the configured baseline's lib declarations (AUAUST/lib-js-toolkit#183, #221); tag value schemas (#439) are static and see no config."
@@ -35,8 +28,8 @@ entries:
     title: The lint rule loader in `engrenage.config.ts` is lazy only to skip ESLint tools
     sites:
       - .config/engrenage.ts:36
-    why: "a config load would otherwise import `tools/eslint`. Related: #616."
-    done: "#331 injects the tools a run needs; then drop the loader."
+    why: a config load would otherwise import `tools/eslint`.
+    done: loading the config imports no lint tool without the lazy loader; then drop the loader.
     created: 2026-11-22T00:00:00Z
   - id: BL-0bf1db
     title: Slot entry types reach programs other than src only through incidental imports of the port augmenting Engrenage.Slots

@@ -20,5 +20,5 @@ function isLiteralFromReference(descriptor: ReportDescriptor): boolean {
 export const noRedundantTypes = replaceRule(
   "@typescript-eslint/no-redundant-type-constituents",
   [],
-  { ignoreReport: isLiteralFromReference },
+  { typeAware: true, ignoreReport: isLiteralFromReference },
 );

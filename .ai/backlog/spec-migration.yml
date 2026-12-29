@@ -2,7 +2,7 @@ purpose: "Breakage the #809 spec-leaf migration knowingly causes (S.18): what is
 entries:
   - id: BL-e2bb8f
     title: Every existing plan holding Steps is refused at dispatch
-    why: "the dispatch hook refuses any issue with **Steps** (P.3.3); 57 open issues hold them (engrenage 48, toolkit 2, interscript 7), under #675, #732, #338, #308 and 11 standalone."
+    why: "the dispatch hook refuses any issue with **Steps** (P.3.3); open issues hold them in engrenage, toolkit and interscript, under #675, #732 and standalone."
     want: the walker sends each such issue to the consultant, which converts it by the `planning issue check` message; the user migrates toolkit and interscript (S.23).
     done: no open engrenage issue holds **Steps**.
     created: 2026-11-22T00:00:00Z
@@ -20,11 +20,6 @@ entries:
     title: Consumers lack the consultant agent and reject `freshness`
     why: sync installs no new skill, so a consumer walker briefs a `consultant` that does not exist; agent blocks still setting `freshness` fail schema validation.
     want: toolkit and interscript run `pnpm metalbrain agents skills add consultant` and drop `freshness` when the user migrates them (S.23).
-    created: 2026-11-22T00:00:00Z
-  - id: BL-d5ce38
-    title: "Sweeping #338 and #308 before #778 and #684 rewrites them twice"
-    why: "#778 and #684 set who owns most of their remains (agent commands, init's agent steps, the issue-write hook); #382 and #765 also overlap on workspace entries in `createTsdownConfig`."
-    want: "decide #778 and #684 before those sweeps."
     created: 2026-11-22T00:00:00Z
   - id: BL-563ab9
     title: Rolling-wave planning changes how planned items reach their planners

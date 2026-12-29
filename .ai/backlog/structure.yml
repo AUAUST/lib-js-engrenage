@@ -234,13 +234,6 @@ entries:
     why: "#675 › Decisions puts a workspace's `imports` in `.workspace.json` (#729, read by #714); #739 and #802 put per-environment opt-ins in `.environment.json`."
     want: "one owner; recommended: #802's opt-ins, #729 deriving from them, #675 and #714 updated."
     created: 2026-11-22T00:00:00Z
-  - id: BL-5687d8
-    title: Extensions reach other domains' constants only through re-exports
-    sites:
-      - src/tools/eslint/rules/extensionImports.ts:1
-    why: roles/extension/extension-imports lets an extension.ts statically import only its own domain's constants, so tools/metalbrain, tools/typescript/tsc and tools/shopify/theme re-export foreign constants under @debt markers (#832 kept 4 in tools/metalbrain/constants.ts).
-    want: "a user decision: the rule allowing another domain's public constants role, which drops every such re-export, or the pattern kept."
-    created: 2026-11-22T00:00:00Z
   - id: BL-6937f5
     title: batiment/context's operations mix discovery with the structure walk in one flat role
     sites:
