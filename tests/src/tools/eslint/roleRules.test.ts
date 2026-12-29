@@ -159,6 +159,30 @@ describe("role rules", () => {
     ]);
   });
 
+  test("leave the length of a constants file unlimited, other roles keeping the limit", async () => {
+    const { lint } = await createProjectLinter(
+      `export default { preset: "library", format: { maxFileLines: 1 }, src: { structure: { layers: ["project"] } } };\n`,
+      {
+        "src/project/feature/index.ts": "export {};\n",
+        "src/project/feature/constants.ts": "export {};\n",
+        "src/project/feature/utils/one.ts": "export {};\n",
+      },
+    );
+
+    async function reportsLength(filePath: string) {
+      const messages = await lint(
+        filePath,
+        (ruleId) => ruleId === "engrenage/max-lines",
+        "export const one = 1;\nexport const two = 2;\n",
+      );
+
+      return messages.length > 0;
+    }
+
+    expect(await reportsLength("src/project/feature/constants.ts")).toBe(false);
+    expect(await reportsLength("src/project/feature/utils/one.ts")).toBe(true);
+  });
+
   test("pass a defineRoleRule module the file's entity and its environment's file names, on its role's files only", async () => {
     const lint = await createLinter();
 

@@ -128,6 +128,9 @@ taps:
   - {id: IL-b7ed25, at: 2026-12-28T23:17:37Z, note: reading issues with raw gh}
   - {id: IL-cd368b, at: 2026-12-28T23:17:39Z, note: unbounded command output}
   - {id: IL-321ef6, at: 2026-12-29T01:33:29Z, note: published constants removed without a breaking change stated}
+  - {id: IL-374800, at: 2026-12-29T02:16:03Z, note: commit gate skipped in a scratch copy}
+  - {id: IL-b7ed25, at: 2026-12-29T12:13:04Z, note: "gh issue view tried, refused by the hook"}
+  - {id: IL-cd368b, at: 2026-12-29T12:13:06Z, note: backlog help and .ai grep printed 19k characters}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository
@@ -789,8 +792,3 @@ entries:
     happened: a session left seven project copies with node_modules in its scratch directory over an hour after the last was made
     expected: each copy removed by its creator once done with it
     created: 2026-12-28T17:17:23Z
-  - id: IL-e28d4f
-    subject: commit gate skipped in a scratch copy
-    happened: tried a commit with hooks disabled in a scratchpad copy
-    expected: no commit bypassing the gate, whatever the checkout
-    created: 2026-12-29T02:14:02Z

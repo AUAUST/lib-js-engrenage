@@ -3336,3 +3336,8 @@ entries:
     tried: git commit without hooks in the scratchpad
     stopped: guard refuses skipped hooks; worked without a commit
     created: 2026-12-29T02:11:32Z
+  - id: FR-7898bb
+    subject: eslint --print-config crash on repository config
+    tried: pnpm exec eslint --print-config on a src file
+    stopped: TypeError formerNames in nexus declareObject, from loadStructureContract; used a scratch lint test
+    created: 2026-12-29T12:09:51Z
