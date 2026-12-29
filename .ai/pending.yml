@@ -62,3 +62,9 @@ entries:
     why: "found while weighing #554; metalbrain owns the decision"
     owner: metalbrain
     created: 2026-12-29T00:33:40Z
+  - id: PD-dd0aa6
+    subject: metalbrain 0.6.4 upgrade
+    what: "after the #1470 boundary commit: upgrade to 0.6.4, apply its migration notes, sync, commit, then stop on a resume prompt for #1469"
+    why: the reviewer is in flight and 0.6.4 is unreleased; its instructions load only in a new session
+    owner: "#1469"
+    created: 2026-12-29T13:34:51Z

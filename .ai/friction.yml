@@ -418,6 +418,8 @@ taps:
   - {id: FR-8bd0ad, at: 2026-12-29T12:46:18Z, note: unquoted = separator in zsh echo}
   - {id: FR-559487, at: 2026-12-29T13:11:36Z, note: "committing #1471 and #1472 at load 135: 29 tests failed, two of them on assertions beside timed-out ones; all passed rerun alone"}
   - {id: FR-559487, at: 2026-12-29T13:22:28Z, note: "second commit of #1471 and #1472, started at load 15: listedPackages alone passed its 15.5 s limit"}
+  - {id: FR-00144e, at: 2026-12-29T13:34:57Z, note: "gh issue view refused by hook, reviewing issues 1469 to 1476"}
+  - {id: FR-98ed18, at: 2026-12-29T13:35:06Z, note: zsh refuses unquoted `--include=*`}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

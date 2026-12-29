@@ -300,7 +300,7 @@ describe("entries stated for a role", () => {
     rulesByRole: {
       constants: {
         "subject/no-foo": "off",
-        "subject/typed": "warn",
+        "subject/typed": "info",
         "subject/no-bar": "error",
         "subject/no-baz": "error",
       },

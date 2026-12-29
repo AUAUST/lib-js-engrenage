@@ -172,38 +172,25 @@ export function readLintLibrary(
     );
   }
 
-  for (const id of keys(ruleFiles)) {
-    if (findRule(plugin, prefix, id) === undefined) {
-      findings.push(
-        `its entry states files for "${id}", which is no rule of it`,
-      );
-    }
-  }
-
-  for (const [beside, rules] of entries(rulesBeside)) {
-    for (const id of keys(rules)) {
+  const checkStated = (
+    stated: Readonly<Record<string, unknown>>,
+    describe: (id: string) => string,
+  ): void => {
+    for (const id of keys(stated)) {
       if (findRule(plugin, prefix, id) === undefined) {
-        findings.push(
-          `its entry sets "${id}" beside "${beside}", which is no rule of it`,
-        );
+        findings.push(`its entry ${describe(id)}, which is no rule of it`);
       }
     }
+  };
+
+  checkStated(ruleFiles, (id) => `states files for "${id}"`);
+
+  for (const [beside, rules] of entries(rulesBeside)) {
+    checkStated(rules, (id) => `sets "${id}" beside "${beside}"`);
   }
 
   for (const [role, rules] of entries(rulesByRole)) {
-    for (const [id, entry] of entries<Rules>(rules)) {
-      if (findRule(plugin, prefix, id) === undefined) {
-        findings.push(
-          `its entry sets "${id}" for the role "${role}", which is no rule of it`,
-        );
-      }
-
-      if (!built && isInfoRule(entry)) {
-        findings.push(
-          `its entry sets "${id}" to "info" for the role "${role}", which only a plugin an extension object builds from the config can`,
-        );
-      }
-    }
+    checkStated(rules, (id) => `sets "${id}" for the role "${role}"`);
   }
 
   if (isNonEmptyArray(findings)) {

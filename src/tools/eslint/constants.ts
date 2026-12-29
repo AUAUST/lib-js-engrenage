@@ -400,6 +400,11 @@ export const packFields: readonly string[] = freeze([
  */
 export const packRulesFile = ".config/eslint.d.ts" satisfies File;
 
+const rulesByName = record(
+  string(),
+  custom<Rules>(isPlainObject, "Expected an object of rule entries"),
+);
+
 /**
  * Validates an entry an extension contributes to the `eslint.packs` slot.
  */
@@ -418,18 +423,8 @@ export const packEntry: StandardSchemaV1<unknown, PackEntry> = object({
       }),
     ),
   ),
-  rulesBeside: optional(
-    record(
-      string(),
-      custom<Rules>(isPlainObject, "Expected an object of rule entries"),
-    ),
-  ),
-  rulesByRole: optional(
-    record(
-      string(),
-      custom<Rules>(isPlainObject, "Expected an object of rule entries"),
-    ),
-  ),
+  rulesBeside: optional(rulesByName),
+  rulesByRole: optional(rulesByName),
   load: custom<PackEntry["load"]>(isFunction, "Expected a load function"),
 });
 
