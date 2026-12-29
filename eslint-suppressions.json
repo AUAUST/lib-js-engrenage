@@ -1,2 +1,449 @@
 {
+  "scripts/codegen/operations/collectConfigInputs.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "scripts/codegen/operations/generateApiDeclarations.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "scripts/codegen/operations/generateEditions.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "scripts/codegen/operations/generateRuleTypes.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "scripts/codegen/operations/parseEditionLibrary.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "scripts/codegen/operations/renderConfigType.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/factories/createStructureDomainResolver.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/factories/createStructureRoleResolver.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/operations/createStructureWalker.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/batiment/context/operations/discoverContext.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/operations/discoverEnvironments.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/operations/resolveNamespaceStructure.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/context/operations/resolveStructure.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/scopes/utils/createScopeTree.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/scopes/utils/findGraphCycles.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/structure/utils/checkBoundary.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/batiment/structure/utils/createEntityIndex.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/structure/utils/mergeStructureMetadata.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/structure/utils/renderProjectMap.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/operations/collectEffectCharges.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/accessOf.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/createEffectRanker.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/createGlobalCharger.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/createImportCharger.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/createStateCharger.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/runnerOf.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/effects/utils/stateOfReceiver.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/lint/rules/indexDeclarations.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/batiment/typescript/lint/rules/roleExports.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/batiment/typescript/lint/rules/typeOnlyRoles.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/foundation/blocks/utils/syncBlocks.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/foundation/comments/utils/readComments.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/foundation/filesystem/factories/createFilesystem.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/foundation/json/utils/writeJsonValue.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/foundation/options/utils/createResolver.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/foundation/processes/operations/withProcessLock.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/foundation/shell/operations/parseShell.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/foundation/shell/utils/readLiteral.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/project/config/factories/createProjectConfig.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/project/config/services/loadConfig.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/project/package/operations/writePackageJsonValue.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/project/package/utils/createPackageJson.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/project/structure/adapters/createResolverContext.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/project/structure/operations/listFixedRoleFiles.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/project/structure/operations/resolveAliases.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/project/structure/utils/createImportResolver.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/project/tsconfig/operations/resolvePathAliases.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/changesets/changelog/utils/checkChangesetSummary.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/changesets/changelog/utils/parseChangeLines.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/operations/createDefaultsPlugin.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/operations/createUpstreamRules.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/rules/docTags.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/rules/namingConvention.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/utils/defineDocRequirementRule.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 2
+    }
+  },
+  "src/tools/eslint/defaults/utils/listModuleMembers.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/defaults/utils/readDocumentedSignature.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/operations/createPackRules.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/eslint/rules/apiInterface.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/extendo/operations/explainStaleBarrel.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/git/utils/canonicalizeCommitReferences.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/github/operations/renderWorkflow.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/lefthook/setup/syncLefthookConfig.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/metalbrain/operations/findHookBypass.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/prettier/conventions/layout/canonicalJsdoc.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/prettier/plugins/createLayoutPlugin.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/prettier/utils/printAssignment.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/tsdown/operations/createTsdownConfig.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/tools/typescript/config/sections/declarationsSection.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/typescript/operations/produceTsconfigExclude.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/typescript/operations/produceTsconfigInclude.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/typescript/operations/renderBarrel.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/typescript/setup/syncTsconfigFiles.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/uv/operations/checkPyprojectTable.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  },
+  "src/tools/vitest/operations/createVitestConfig.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/tools/vscode/setup/syncVscodeFiles.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/workflows/cli/operations/resolveLinkedRun.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/workflows/gate/operations/runGate.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    },
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/workflows/gate/operations/runMessageGate.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "src/workflows/init/adapters/createStepContext.ts": {
+    "engrenage/max-lines-per-function": {
+      "count": 1
+    }
+  },
+  "src/workflows/sync/setup/syncPackageJson.ts": {
+    "engrenage/max-private-members": {
+      "count": 1
+    }
+  },
+  "tooling/eslint/rules/sectionDeclarations.ts": {
+    "engrenage/cognitive-complexity": {
+      "count": 1
+    }
+  }
 }
