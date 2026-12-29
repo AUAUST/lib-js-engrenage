@@ -57,7 +57,6 @@ coding-style:
   purpose: Local coding conventions and linting.
   entries:
     - BL-dccf11
-    - BL-a86f38
     - BL-0804d2
     - BL-4f1e5d
     - BL-68c559

@@ -9,16 +9,6 @@ entries:
     why: "`as Record<string, string | undefined>` in `generateEditions`, `as unknown as Accessors<Fields>` in `createAccessors`; ESLint rule casts: `BL-577bde`."
     want: each site typed without the cast or marked with `@debt` stating its invariant.
     created: 2026-11-22T00:00:00Z
-  - id: BL-a86f38
-    title: Complexity limits sit above their targets
-    sites:
-      - eslint.config.ts:5
-      - eslint.config.ts:6
-      - src/project/format/constants.ts:19
-      - src/project/format/constants.ts:20
-    why: "`functionLines` and `cognitiveComplexity` are disabled for the stylistic rules; the format limits are 20 and 125 against targets of 15 and 100."
-    want: functions refactored under the targets, then limits lowered (planning for the refactor scope).
-    created: 2026-11-22T00:00:00Z
   - id: BL-0804d2
     title: Repeated types and converters
     sites:

@@ -3,6 +3,7 @@ taps:
   - {id: BL-38bbb2, at: 2026-12-04T21:10:46Z, note: The drop suggestion at importEffects.ts:41 is unreachable under the default scale}
   - {id: BL-9702f1, at: 2026-12-09T16:10:29Z, note: "BL-618962: nexus convention toolkit would give every library one way to ship lint rules"}
   - {id: BL-70bb98, at: 2026-12-27T19:05:11Z, note: "engrenage itself, toolkit 0.11.2: autofix changes 737 files, 936 suggestions remain; all but those of 26 files keep types and tests passing"}
+  - {id: BL-9702f1, at: 2026-12-29T12:30:46Z, note: "#1472 lets a pack set rule entries by role; custom rule modules stay out of it"}
 entries:
   - id: BL-577bde
     title: Lint rules type their nodes by cast
