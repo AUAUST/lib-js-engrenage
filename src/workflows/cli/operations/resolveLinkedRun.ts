@@ -5,6 +5,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { looseObject, string } from "valibot";
 
+import { filter, find, map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 import { isString } from "@auaust/toolkit/string";
 
 import { pathExists } from "#foundation/filesystem";
@@ -12,10 +14,6 @@ import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { describeThrown } from "#foundation/thrown";
 import { checkBuildSources } from "#project/build";
-// @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
-import { filter, find, map } from "@auaust/toolkit/array";
-import { awaitAll } from "@auaust/toolkit/async";
-
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
 import { describeLinkedBuild, type Link } from "#tools/pnpm";
 import { rebuildCommand, unlinkCommand } from "#tools/pnpm/constants";

@@ -3,6 +3,7 @@ import { detectPrinter } from "@auaust/extendo/scenarios";
 import { filter, includes, join } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
+// @debt reading the record through the pnpm surface loads its modules, and GitHub's and Git's, on every run of a project recording links
 import { readLinks, restoreLinks, type Link } from "#tools/pnpm";
 import { unlinkCommand } from "#tools/pnpm/constants";
 import type { Directory } from "#types";

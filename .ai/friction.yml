@@ -436,6 +436,8 @@ taps:
   - {id: FR-8f4ebb, at: 2026-12-29T20:37:05Z, note: tests signing commits with the developer key}
   - {id: FR-8f4ebb, at: 2026-12-29T20:50:13Z, note: GIT_CONFIG_* variables are stripped by tests/setup.ts; only a git wrapper on PATH turns signing off}
   - {id: FR-612371, at: 2026-12-29T21:05:16Z, note: engrenage sync cannot load once src uses a new domain}
+  - {id: FR-8f4ebb, at: 2026-12-29T21:46:24Z, note: GIT_CONFIG_GLOBAL is stripped too; two whole gate runs lost before the PATH shim}
+  - {id: FR-4b6842, at: 2026-12-29T21:46:24Z, note: GIT_CONFIG_GLOBAL is stripped too; two whole gate runs lost before the PATH shim}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
