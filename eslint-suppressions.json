@@ -165,10 +165,5 @@
     "engrenage/cognitive-complexity": {
       "count": 1
     }
-  },
-  "src/tools/tsdown/operations/createTsdownConfig.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
   }
 }

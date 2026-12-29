@@ -3387,3 +3387,8 @@ entries:
     tried: git commit --dry-run -uno in a scratch repository
     stopped: the guard read the n of the untracked-files value as --no-verify
     created: 2026-12-29T20:50:10Z
+  - id: FR-4b6842
+    subject: planning issue read fails in the sandbox
+    tried: planning issue read in the command sandbox
+    stopped: getaddrinfo ENOTFOUND api.github.com; passed with NODE_USE_ENV_PROXY=1 and the host allowed
+    created: 2026-12-29T21:30:39Z

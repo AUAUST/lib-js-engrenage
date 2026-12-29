@@ -1,27 +1,23 @@
 import { readFile } from "node:fs/promises";
 
-import { assemble, map } from "@auaust/toolkit/array";
+import { assemble } from "@auaust/toolkit/array";
 import { defined, keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { noRoles } from "#batiment/roles/constants";
 import { arethetypeswrongCore, packageJsonFile, publint } from "#constants";
 import { parseJson } from "#foundation/json";
 import { validate } from "#foundation/options";
 import { resolveBuildTarget } from "#project/baseline";
 import {
   createDefine,
-  resolveEntriesRuntime,
   resolveEnvironmentTsconfig,
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
 import { optionsSchema } from "#tools/tsdown/config/schemas/optionsSchema.ts";
 import { mainFields } from "#tools/tsdown/constants";
 import { createTsdownPlugins } from "#tools/tsdown/operations/createTsdownPlugins.ts";
-import { resolveCommandEntries } from "#tools/tsdown/operations/resolveCommandEntries.ts";
-import { resolveSourceEntries } from "#tools/tsdown/operations/resolveSourceEntries.ts";
+import { resolveBuildEntries } from "#tools/tsdown/operations/resolveBuildEntries.ts";
 import { createTsdownEntries } from "#tools/tsdown/utils/createTsdownEntries.ts";
-import { resolveDataExports } from "#tools/tsdown/utils/resolveDataExports.ts";
 import type { LoadedConfig } from "#project/config";
 import type { Config, Options } from "#tools/tsdown/types";
 import type { File } from "#types";
@@ -116,30 +112,12 @@ export async function createTsdownConfig(
     );
   }
 
-  const sourceEntries = await resolveSourceEntries({
-    packageJson,
-    root,
-    exposed: await config.resolve("src.exports"),
-    tsconfig: await config.resolve("tsconfig"),
-  });
-
-  const runtime = await resolveEntriesRuntime(
-    config,
-    map(sourceEntries, ({ path }) => path),
-  );
-
-  const roles = await config.resolve("environmentRoles");
-
-  const bins = await resolveCommandEntries({
-    bin: await config.resolve("bin"),
-    roles: roles.bin ?? noRoles,
-    filesystem: config.context.filesystem,
-  });
-
-  const customExports = resolveDataExports(
-    { data: await config.resolve("data") },
+  const {
     sourceEntries,
-  );
+    bins,
+    runtime,
+    customExports,
+  } = await resolveBuildEntries(config);
 
   const packageSnapshot = await readPackageSnapshot(packageJsonPath);
 
