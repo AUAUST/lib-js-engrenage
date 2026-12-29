@@ -47,7 +47,7 @@ export default {
   },
   contributes: {
     "package.scripts": [
-      // @debt repeats the `format` command alias of `engrenage prettier` until scripts derive from command contributions (#385)
+      // @debt repeats the `format` command alias of `engrenage prettier`
       {
         script: "format",
         stage: "main",

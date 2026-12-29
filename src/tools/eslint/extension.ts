@@ -93,7 +93,7 @@ export default {
   },
   contributes: {
     "package.scripts": [
-      // @debt repeats the `lint` command alias of `engrenage eslint` until scripts derive from command contributions (#385)
+      // @debt repeats the `lint` command alias of `engrenage eslint`
       {
         script: "lint",
         stage: "main",
@@ -101,7 +101,7 @@ export default {
           return () => Promise.resolve("engrenage eslint");
         },
       },
-      // @debt repeats the `lint:fix` command alias of `engrenage eslint:fix` until scripts derive from command contributions (#385)
+      // @debt repeats the `lint:fix` command alias of `engrenage eslint:fix`
       {
         script: "lint:fix",
         stage: "main",
@@ -109,7 +109,7 @@ export default {
           return () => Promise.resolve("engrenage eslint:fix");
         },
       },
-      // @debt repeats the `lint:suppress` command alias of `engrenage eslint:suppress` until scripts derive from command contributions (#385)
+      // @debt repeats the `lint:suppress` command alias of `engrenage eslint:suppress`
       {
         script: "lint:suppress",
         stage: "main",

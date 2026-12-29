@@ -22,7 +22,7 @@ export default {
           return resolveDistTypecheckCommand;
         },
       },
-      // @debt repeats the `typecheck` command alias of `engrenage typecheck` until scripts derive from command contributions (#385)
+      // @debt repeats the `typecheck` command alias of `engrenage typecheck`
       {
         script: "typecheck",
         stage: "verify",
