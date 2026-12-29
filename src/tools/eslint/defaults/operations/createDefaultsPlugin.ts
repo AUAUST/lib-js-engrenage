@@ -7,6 +7,7 @@ import { docOverrun } from "#tools/eslint/defaults/rules/docOverrun.ts";
 import { docRequired } from "#tools/eslint/defaults/rules/docRequired.ts";
 import { docTags } from "#tools/eslint/defaults/rules/docTags.ts";
 import { documented } from "#tools/eslint/defaults/rules/documented.ts";
+import { maxPrivateMembers } from "#tools/eslint/defaults/rules/maxPrivateMembers.ts";
 import { namingConvention } from "#tools/eslint/defaults/rules/namingConvention.ts";
 import { noComplexConciseArrows } from "#tools/eslint/defaults/rules/noComplexConciseArrows.ts";
 import { noExternalNamespace } from "#tools/eslint/defaults/rules/noExternalNamespace.ts";
@@ -85,6 +86,7 @@ export async function createDefaultsPlugin(
       "doc-required": docRequired(facts),
       "doc-tags": docTags(facts),
       "documented": documented(facts),
+      "max-private-members": maxPrivateMembers(facts),
       "naming-convention": namingConvention,
       "no-complex-concise-arrows": noComplexConciseArrows(facts),
       "no-external-namespace": noExternalNamespace,
@@ -150,6 +152,7 @@ export async function createDefaultsPlugin(
           "engrenage/logical-assignment-operators": "error",
           "engrenage/max-lines": "error",
           "engrenage/max-lines-per-function": "error",
+          "engrenage/max-private-members": "error",
           "engrenage/method-signature-style": "error",
           "engrenage/name-replacements": "error",
           "engrenage/naming-convention": "info",

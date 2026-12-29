@@ -96,6 +96,11 @@ export interface EngrenageRules {
    */
   "engrenage/max-lines-per-function"?: Linter.RuleEntry<EngrenageMaxLinesPerFunction>;
   /**
+   * A module declares at its top level no more members it does not export than
+   * the limit of their kind; a kind without one has no limit.
+   */
+  "engrenage/max-private-members"?: Linter.RuleEntry<EngrenageMaxPrivateMembers>;
+  /**
    * Enforce using a particular method signature syntax
    *
    * @see https://typescript-eslint.io/rules/method-signature-style
@@ -607,6 +612,18 @@ type EngrenageMaxLinesPerFunction =
           IIFEs?: boolean;
         }
       | number,
+    ];
+
+// ----- engrenage/max-private-members -----
+type EngrenageMaxPrivateMembers =
+  | []
+  | [
+      {
+        functions?: number;
+        classes?: number;
+        values?: number;
+        types?: number;
+      },
     ];
 
 // ----- engrenage/method-signature-style -----

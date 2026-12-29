@@ -18,6 +18,10 @@ export const limitsSchema = declareObject(
       description: "Most lines a module may span, blank lines and comments excluded.",
       optional: { value: defaultLimits.fileLines },
     }),
+    privateFunctions: declare(pipe(number(), integer(), minValue(0)), {
+      description: "Most functions a module may declare at its top level without exporting them.",
+      optional: { value: defaultLimits.privateFunctions },
+    }),
   },
   {
     description: "Limits on the size and complexity of the project's code, which its lint rules follow.",

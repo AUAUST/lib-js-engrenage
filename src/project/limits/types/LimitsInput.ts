@@ -20,4 +20,9 @@ export interface LimitsInput {
    * @default 350
    */
   fileLines?: (number | undefined)
+  /**
+   * Most functions a module may declare at its top level without exporting them.
+   * @default 5
+   */
+  privateFunctions?: (number | undefined)
 }

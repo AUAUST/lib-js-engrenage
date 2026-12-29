@@ -24,6 +24,9 @@ export default {
           "engrenage/max-lines-per-function": {
             ignores: ["files.test"],
           },
+          "engrenage/max-private-members": {
+            ignores: ["files.test"],
+          },
           "engrenage/no-await-expression-member": {
             ignores: ["files.test"],
           },

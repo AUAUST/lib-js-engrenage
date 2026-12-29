@@ -253,6 +253,7 @@
     "#tools/eslint/constants": "./src/tools/eslint/constants.ts",
     "#tools/eslint/defaults": "./src/tools/eslint/defaults/index.ts",
     "#tools/eslint/defaults/apis": "./src/tools/eslint/defaults/apis/index.ts",
+    "#tools/eslint/defaults/constants": "./src/tools/eslint/defaults/constants.ts",
     "#tools/eslint/defaults/extension": "./src/tools/eslint/defaults/extension.ts",
     "#tools/eslint/defaults/types": "./src/tools/eslint/defaults/types/index.ts",
     "#tools/eslint/extension": "./src/tools/eslint/extension.ts",

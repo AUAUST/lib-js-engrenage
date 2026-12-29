@@ -211,6 +211,7 @@
     "#tools/eslint/constants",
     "#tools/eslint/defaults",
     "#tools/eslint/defaults/apis",
+    "#tools/eslint/defaults/constants",
     "#tools/eslint/defaults/extension",
     "#tools/eslint/defaults/types",
     "#tools/eslint/extension",

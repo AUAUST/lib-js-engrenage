@@ -39,6 +39,7 @@ export default defineEslintConfig.at(import.meta.url)(
     rules: {
       "engrenage/cognitive-complexity": "off", // @debt refactor required to cleanup
       "engrenage/max-lines-per-function": "off", // @debt refactor required to cleanup
+      "engrenage/max-private-members": "off", // @debt refactor required to cleanup
       "toolkit/no-native-structured-clone": "off", // @debt toolkit's `clone` is shallow, so it replaces no deep copy
     },
   },
