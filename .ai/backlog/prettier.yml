@@ -17,15 +17,15 @@ entries:
   - id: BL-284047
     title: Assignment layout measures candidates from the wrong column when a statement does not start its line
     sites:
-      - src/tools/prettier/utils/printAssignment.ts:103
+      - src/tools/prettier/utils/measureAssignmentPrefix.ts:17
     why: the text before the left side is read from the syntax tree, so `for (const … =` or a leading comment shifts candidates 2 and 4.
     want: the column taken from the printed line.
     created: 2026-11-22T00:00:00Z
   - id: BL-5b7c4e
     title: Layout plugin approximates comment attachment and range offsets
     sites:
-      - src/tools/prettier/plugins/createLayoutPlugin.ts:50
-      - src/tools/prettier/plugins/createLayoutPlugin.ts:203
+      - src/tools/prettier/utils/applyLayoutEdits.ts:18
+      - src/tools/prettier/plugins/createLayoutPlugin.ts:53
     why: the ignored node is the outermost one starting after the comment; the whole text is reformatted before `rangeStart`, `rangeEnd` and `cursorOffset` are read, so they point into the unformatted text.
     want: Prettier's own attachment; offsets mapped through the reformat.
     created: 2026-11-22T00:00:00Z

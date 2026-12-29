@@ -103,7 +103,7 @@ entries:
   - id: BL-5b3268
     title: Default-exported expressions are declared as `const`
     sites:
-      - src/tools/typescript/config/sections/declarationsSection.ts:248
+      - src/tools/typescript/utils/listExportedLocals.ts:66
     why: "`SourceDeclaration.kind` has no member for them."
     want: a kind for default-exported expressions.
     created: 2026-11-22T00:00:00Z

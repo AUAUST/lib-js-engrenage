@@ -4,6 +4,7 @@ import { dirname, join, sep } from "node:path";
 
 import type { Rule } from "eslint";
 
+import { some } from "@auaust/toolkit/array";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { constantsRoleName } from "#batiment/roles/constants";
@@ -12,11 +13,17 @@ import { hasErrorCode } from "#foundation/thrown";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 import type { File } from "#types";
 
+const unresolvedCodes = [
+  "MODULE_NOT_FOUND",
+  "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+];
+
 function resolveSpecifier(from: File, specifier: string): File | undefined {
   try {
     return createRequire(from).resolve(specifier);
   } catch (error) {
-    if (hasErrorCode(error, "MODULE_NOT_FOUND")) {
+    if (some(unresolvedCodes, (code) => hasErrorCode(error, code))) {
       return;
     }
 

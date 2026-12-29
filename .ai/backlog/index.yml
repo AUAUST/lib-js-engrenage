@@ -90,6 +90,7 @@ configuration:
     - BL-d37f55
     - BL-8d39de
     - BL-432fda
+    - BL-cd4524
 docs:
   purpose: "`project/docs`: doc tag declarations and the readers of tagged source."
   entries:

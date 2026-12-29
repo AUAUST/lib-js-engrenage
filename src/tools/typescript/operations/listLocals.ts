@@ -128,9 +128,11 @@ export function listLocals(
       continue;
     }
 
-    for (const local of createLocals(statement)) {
-      byStatement.set(statement, assemble(byStatement.get(statement), [local]));
+    const locals = createLocals(statement);
 
+    byStatement.set(statement, locals);
+
+    for (const local of locals) {
       for (const name of local.names) {
         byName.set(name, assemble(byName.get(name), [local]));
       }

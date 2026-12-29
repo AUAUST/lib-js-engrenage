@@ -67,6 +67,7 @@ describe("extension-imports", () => {
       'import { name } from "#base/owner/utils/name.ts";',
       'import { name } from "./utils/name.ts";',
       'import { name } from "eslint/constants";',
+      'import { name } from "#missing";',
     ]) {
       expect(await lint(statement), statement).toEqual(["staticImport"]);
     }

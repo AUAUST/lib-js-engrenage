@@ -187,3 +187,9 @@ entries:
     facts:
       - "The definers of ESLint, Vite and Vitest refresh only on a change to a file the loaded config read; source: loadConfig.current"
     created: 2026-12-28T20:21:50Z
+  - id: BL-cd4524
+    title: A YAML syntax error in pnpm-workspace.yaml found while locating the config does not name the file
+    sites:
+      - src/project/config/factories/createRawConfigLoader.ts:25
+    want: the error names the file, as `parseYamlMapping` of `foundation/yaml` does
+    created: 2026-12-29T21:17:16Z
