@@ -48,8 +48,8 @@ export { createLanguageExtensions } from "#project/environments/operations/creat
 export { createLanguageFileMatcher } from "#project/environments/operations/createLanguageFileMatcher.ts";
 export { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 export { discoverEnvironment } from "#project/environments/operations/discoverEnvironment.ts";
-export { listEntriesRuntimes } from "#project/environments/operations/listEntriesRuntimes.ts";
 export { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+export { listEnvironmentRuntimes } from "#project/environments/operations/listEnvironmentRuntimes.ts";
 export { listForeignNamespaces } from "#project/environments/operations/listForeignNamespaces.ts";
 export { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
 export { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
@@ -70,6 +70,7 @@ export { resolveDirectoryEnvironment } from "#project/environments/operations/re
 export { resolveEntriesRuntime } from "#project/environments/operations/resolveEntriesRuntime.ts";
 export { resolveEnvironment } from "#project/environments/operations/resolveEnvironment.ts";
 export { resolveEnvironmentTsconfig } from "#project/environments/operations/resolveEnvironmentTsconfig.ts";
+export { resolveSharedEntriesRuntime } from "#project/environments/operations/resolveSharedEntriesRuntime.ts";
 export { selectLanguages } from "#project/environments/operations/selectLanguages.ts";
 // @end
 

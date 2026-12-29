@@ -40,7 +40,7 @@ export const executionSchema = declareObject(
     syntax: declare(fields.syntax.wrapped, {
       description: [
         "Syntax level the code may use: for an `isomorphic` or `browser` host, a Baseline snapshot as `YYYY-MM` (at most the current month), selecting its tsconfig ES libs (the newest edition entirely widely available at the snapshot, plus each newer ES lib widely available on its own); for a `node` host, the Node major, `runtime.node` when unset.",
-        "The environments on the package entries give the build `target`, and those on published namespaces the `engines.node` floor of `package.json`.",
+        "The environments holding package entries give the build `target`, and those on published namespaces the `engines.node` floor of `package.json`.",
       ],
       optional: { value: undefined },
     }),

@@ -1,7 +1,6 @@
 import { join, posix } from "node:path";
-import { isDeepStrictEqual } from "node:util";
 
-import { every, isNonEmptyArray } from "@auaust/toolkit/array";
+import { isNonEmptyArray } from "@auaust/toolkit/array";
 import { defined } from "@auaust/toolkit/object";
 
 import { structureFiles } from "#batiment/structure/constants";
@@ -14,8 +13,8 @@ import {
 import { emittedManifestFile } from "#project/build/constants";
 import {
   createDefine,
-  listEntriesRuntimes,
   resolveDirectoryEnvironment,
+  resolveSharedEntriesRuntime,
 } from "#project/environments";
 import { listImportedScopes } from "#project/structure";
 import { createConfigRestartPlugin } from "#tools/vite/plugins/createConfigRestartPlugin.ts";
@@ -24,7 +23,6 @@ import { createEnvironmentRuntimesPlugin } from "#tools/vite/plugins/createEnvir
 import { createStructureFilesPlugin } from "#tools/vite/plugins/createStructureFilesPlugin.ts";
 import { resolveScopeDirectory } from "#tools/vite/utils/resolveScopeDirectory.ts";
 import { resolveViteRoot } from "#tools/vite/utils/resolveViteRoot.ts";
-import type { Runtime } from "#project/baseline";
 import type { LoadedConfig } from "#project/config";
 import type { Config } from "#tools/vite/types";
 import type { Directories, Directory } from "#types";
@@ -61,22 +59,6 @@ async function resolveViteDirectoryEnvironment(
         config,
         posix.join(context.scopeDir, relativeWithin(context.root, directory)),
       )
-    : undefined;
-}
-
-/**
- * The runtime every environment on the package entries shares; `undefined` when
- * they differ or none resolves one.
- */
-async function resolveSharedEntriesRuntime(
-  config: LoadedConfig,
-): Promise<Runtime | undefined> {
-  const [first, ...others] = await listEntriesRuntimes(config);
-
-  return every(others, ({ runtime }) => {
-    return isDeepStrictEqual(runtime, first?.runtime);
-  })
-    ? first?.runtime
     : undefined;
 }
 

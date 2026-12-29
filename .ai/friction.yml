@@ -3320,3 +3320,13 @@ entries:
     tried: merging a new entry into the one it repeats
     stopped: kept the new entry and removed the old one; its taps moved, its ID and wording went
     created: 2026-12-29T01:33:31Z
+  - id: FR-25354d
+    subject: loadConfig on a workspace directory gives the root scope
+    tried: a test loading the config from packages/kit
+    stopped: the root scope came back silently; config.context.scope enters the workspace
+    created: 2026-12-29T01:49:59Z
+  - id: FR-69545f
+    subject: toolkit export guessed
+    tried: importing compact from toolkit/array
+    stopped: no such export, so sync, lint and typecheck all failed to load
+    created: 2026-12-29T01:50:01Z

@@ -122,7 +122,7 @@ export interface EnvironmentRegistrationInput extends NamespaceFieldInputs {
          * its tsconfig ES libs (the newest edition entirely widely available at
          * the snapshot, plus each newer ES lib widely available on its own);
          * for a `node` host, the Node major, `runtime.node` when unset. The
-         * environments on the package entries give the build `target`, and those
+         * environments holding package entries give the build `target`, and those
          * on published namespaces the `engines.node` floor of `package.json`.
          *
          * @default none

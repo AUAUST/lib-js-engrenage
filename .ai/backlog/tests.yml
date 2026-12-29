@@ -207,3 +207,14 @@ entries:
       - "metalbrain promises hosting/v1 only grows, so a newer metalbrain never stops an installed engrenage; source: metalbrain 0.6.1 README, Promised"
       - "AUAUST/lib-js-metalbrain#34 checks the other direction, each metalbrain beside the engrenage releases projects hold; source: that issue"
     created: 2026-12-28T20:14:46Z
+  - id: BL-808fa6
+    title: Test commits are GPG-signed with the developer key
+    sites:
+      - tests/helpers/runGit.ts
+      - tests/bin/engrenage/migrations.test.src.ts:115
+    want: Test Git commands ignore the user Git configuration, signing included
+    facts:
+      - "Five signed commits take 0.83 s, five with commit.gpgsign=false 0.10 s: timed in a scratch repository on 2026-12-29"
+    related:
+      - BL-518105
+    created: 2026-12-29T01:41:08Z

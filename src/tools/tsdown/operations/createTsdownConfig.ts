@@ -125,8 +125,6 @@ export async function createTsdownConfig(
 
   const packageJsonPath = await config.resolve("packageJsonPath");
 
-  const runtime = await resolveEntriesRuntime(config);
-
   const tsconfigPath = await config.resolve("tsconfigPath");
 
   const source = await resolveEnvironmentTsconfig(config, "src");
@@ -160,6 +158,11 @@ export async function createTsdownConfig(
     exposed: await config.resolve("src.exports"),
     tsconfig: await config.resolve("tsconfig"),
   });
+
+  const runtime = await resolveEntriesRuntime(
+    config,
+    map(sourceEntries, ({ path }) => path),
+  );
 
   const roles = await config.resolve("environmentRoles");
 
