@@ -138,6 +138,7 @@ export const pnpmBuiltins = freeze({
   "list": ["ls"],
   "ll": ["la"],
   "licenses": ["licences"],
+  "fund": [],
   "why": [],
   "view": ["info", "show", "v"],
   "sbom": [],
@@ -191,6 +192,7 @@ export const pnpmBuiltins = freeze({
   "pack-app": [],
   "store": [],
   "cache": [],
+  "catalog": [],
   "cat-file": [],
   "cat-index": [],
   "ignored-builds": [],
@@ -216,7 +218,6 @@ export const pnpmBuiltins = freeze({
   "edit": [],
   "profile": [],
   "token": [],
-  "xmas": [],
   "help": [],
 } as const);
 

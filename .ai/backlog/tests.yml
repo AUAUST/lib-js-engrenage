@@ -33,6 +33,7 @@ taps:
   - {id: BL-e92583, at: 2026-12-28T02:48:01Z, note: "with #666's change, stops run no test, so only gates started in such a session still meet it"}
   - {id: BL-c2ca61, at: 2026-12-28T23:22:29Z, note: "2026-12-29: shippedDataImports timed out at 10 s in one worktree gate at load 32, 3 s of test alone; now on measuredTimeout"}
   - {id: BL-adfd1d, at: 2026-12-29T18:10:07Z, note: "2026-12-29 load 50: 9 tests of gate --all timed out at 10 to 26.5 s; all pass in a 7-file rerun"}
+  - {id: BL-adfd1d, at: 2026-12-29T18:23:00Z, note: "2026-12-29: update commit refused twice on timeouts; gate --worktree with VITEST_MAX_WORKERS=5 passed in the same time. listedPackages tests take 6.4 and 9 s alone at load 24, recorded 3.1 and 5; cause unknown, metalbrain 0.6.5 or load"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
@@ -219,3 +220,8 @@ entries:
     related:
       - BL-518105
     created: 2026-12-29T01:41:08Z
+  - id: BL-1f36e9
+    title: Tests fail inside Claude Code's sandbox
+    why: "Agents must leave the sandbox to run them: fixture commits inherit the user's GPG signing, and pnpmBuiltins locks the pnpm store"
+    want: Targeted tests pass inside the sandbox
+    created: 2026-12-29T18:28:36Z
