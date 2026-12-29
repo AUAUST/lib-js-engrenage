@@ -2,6 +2,7 @@
 
 export type * from "#tools/github/types/EntriesCheck.ts";
 export type * from "#tools/github/types/GithubInput.ts";
+export type * from "#tools/github/types/JobSplit.ts";
 export type * from "#tools/github/types/ResolvedGithub.ts";
 export type * from "#tools/github/types/WorkflowSet.ts";
 export type * from "#tools/github/types/WorkflowSetName.ts";

@@ -137,6 +137,7 @@
     "#foundation/thrown": "./src/foundation/thrown/index.ts",
     "#foundation/toml": "./src/foundation/toml/index.ts",
     "#foundation/toml/types": "./src/foundation/toml/types/index.ts",
+    "#foundation/yaml": "./src/foundation/yaml/index.ts",
     "#package.json": "./package.json",
     "#project/*": "./src/project/*",
     "#project/baseline": "./src/project/baseline/index.ts",

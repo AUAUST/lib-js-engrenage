@@ -97,3 +97,8 @@ export const typescriptIntegration = freeze({
     "typescript.tsdk": undefined,
   }),
 } as const) satisfies IntegrationEntry;
+
+/**
+ * The name a module's default export is bound by.
+ */
+export const defaultBinding = "default";

@@ -1,17 +1,15 @@
 import { isDeepStrictEqual } from "node:util";
 
-import {
-  isMap,
-  isNode,
-  parseDocument,
-  visit,
-  type Document,
-  type Node,
-} from "yaml";
+import { isNode, type Document } from "yaml";
 
 import { flatMap } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 
+import {
+  inlineAliases,
+  listAnchoredNodes,
+  parseYamlMapping,
+} from "#foundation/yaml";
 import {
   everyoneCommandName,
   gateCommandName,
@@ -23,52 +21,46 @@ import { renderGateCommand } from "#tools/lefthook/utils/renderGateCommand.ts";
 import { loadAgentRuntimes } from "#tools/metalbrain";
 import type { LoadedConfig } from "#project/config";
 
-function listAnchored(node: unknown): Set<Node> {
-  const anchored = new Set<Node>();
+/**
+ * Sets the command at `path` to `command`, or deletes it without one.
+ *
+ * @returns Whether `document` changed.
+ */
+function writeCommand(
+  document: Document,
+  path: readonly [hook: string, list: string, name: string],
+  command: unknown,
+): boolean {
+  const current: unknown = document.getIn(path, true);
 
-  if (isNode(node)) {
-    visit(node, (_key, child) => {
-      if (isNode(child) && child.anchor != null) {
-        anchored.add(child);
-      }
-    });
+  const anchored = listAnchoredNodes(current);
+
+  const value: unknown = isNode(current) ? current.toJSON() : current;
+
+  if (isDeepStrictEqual(value, command) && anchored.size === 0) {
+    return false;
   }
 
-  return anchored;
-}
+  inlineAliases(document, anchored);
 
-function dropAnchors(node: Node): Node {
-  visit(node, (_key, child) => {
-    if (isNode(child)) {
-      delete child.anchor;
+  if (command === undefined) {
+    document.deleteIn(path);
+
+    return true;
+  }
+
+  for (const length of [1, 2]) {
+    if (document.getIn(path.slice(0, length)) == null) {
+      document.setIn(path.slice(0, length), document.createNode({}));
     }
-  });
+  }
 
-  return node;
-}
+  document.setIn(
+    path,
+    document.createNode(command, { aliasDuplicateObjects: false }),
+  );
 
-/**
- * Replaces each alias of an anchored node with an anchorless copy of it, so
- * rewriting or deleting that node leaves no alias unresolved.
- */
-function inlineAliases(document: Document, sources: ReadonlySet<Node>): void {
-  visit(document, {
-    Alias(_key, alias) {
-      const source = alias.resolve(document);
-
-      if (source === undefined || !sources.has(source)) {
-        return;
-      }
-
-      const copy = source.clone();
-
-      if (!isNode(copy)) {
-        throw new Error(`Cannot copy the anchored node of ${alias.source}`);
-      }
-
-      return dropAnchors(copy);
-    },
-  });
+  return true;
 }
 
 export async function syncLefthookConfig(config: LoadedConfig) {
@@ -91,17 +83,7 @@ export async function syncLefthookConfig(config: LoadedConfig) {
     await loadAgentRuntimes(config),
   );
 
-  const document = parseDocument(content);
-
-  if (document.errors.length > 0) {
-    throw new Error(`Cannot read ${file}`, {
-      cause: document.errors[0],
-    });
-  }
-
-  if (document.contents !== null && !isMap(document.contents)) {
-    throw new Error(`${file} must contain a YAML mapping`);
-  }
+  const document = parseYamlMapping(content, file);
 
   const targets = flatMap(entries(gateHooks), ([hook, run]) => {
     const commands = renderGateCommand(variables, run);
@@ -115,41 +97,9 @@ export async function syncLefthookConfig(config: LoadedConfig) {
   let changed = false;
 
   for (const [hook, name, command] of targets) {
-    const path = [hook, "commands", name];
-    const current: unknown = document.getIn(path, true);
-
-    const anchored = listAnchored(current);
-
-    if (
-      isDeepStrictEqual(
-        isNode(current) ? current.toJSON() : current,
-        command,
-      ) &&
-      anchored.size === 0
-    ) {
-      continue;
-    }
-
-    inlineAliases(document, anchored);
-
-    if (command === undefined) {
-      document.deleteIn(path);
-    } else {
-      for (const length of [1, 2]) {
-        if (document.getIn(path.slice(0, length)) == null) {
-          document.setIn(path.slice(0, length), document.createNode({}));
-        }
-      }
-
-      document.setIn(
-        path,
-        document.createNode(command, {
-          aliasDuplicateObjects: false,
-        }),
-      );
-    }
-
-    changed = true;
+    changed = (
+      writeCommand(document, [hook, "commands", name], command) || changed
+    );
   }
 
   if (changed) {

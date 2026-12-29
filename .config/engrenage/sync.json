@@ -95,6 +95,7 @@
     "#foundation/thrown",
     "#foundation/toml",
     "#foundation/toml/types",
+    "#foundation/yaml",
     "#package.json",
     "#project/*",
     "#project/baseline",

@@ -5,4 +5,6 @@ export type * from "#tools/typescript/types/BarrelModule.ts";
 export type * from "#tools/typescript/types/BarrelPlan.ts";
 export type * from "#tools/typescript/types/DefineDeclarations.ts";
 export type * from "#tools/typescript/types/ImportTarget.ts";
+export type * from "#tools/typescript/types/LocalDeclaration.ts";
+export type * from "#tools/typescript/types/LocalDeclarations.ts";
 export type * from "#tools/typescript/types/SkippedInstance.ts";

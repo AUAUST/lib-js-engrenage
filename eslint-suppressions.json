@@ -166,74 +166,8 @@
       "count": 1
     }
   },
-  "src/tools/eslint/operations/createPackRules.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/git/utils/canonicalizeCommitReferences.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/github/operations/renderWorkflow.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/lefthook/setup/syncLefthookConfig.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/tools/prettier/conventions/layout/canonicalJsdoc.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    },
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/prettier/plugins/createLayoutPlugin.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/prettier/utils/printAssignment.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
   "src/tools/tsdown/operations/createTsdownConfig.ts": {
     "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/tools/typescript/config/sections/declarationsSection.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    },
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/typescript/operations/produceTsconfigExclude.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/typescript/operations/produceTsconfigInclude.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/typescript/operations/renderBarrel.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/typescript/setup/syncTsconfigFiles.ts": {
-    "engrenage/max-private-members": {
       "count": 1
     }
   },

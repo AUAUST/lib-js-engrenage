@@ -4,8 +4,10 @@ export { createIgnoreMatcher } from "#tools/git/utils/createIgnoreMatcher.ts";
 export { isCanonicalReferenceLine } from "#tools/git/utils/isCanonicalReferenceLine.ts";
 export { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
 export { parseCommitReferenceLine } from "#tools/git/utils/parseCommitReferenceLine.ts";
+export { readBodyLine } from "#tools/git/utils/readBodyLine.ts";
 export { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 export { renderCommitReference } from "#tools/git/utils/renderCommitReference.ts";
+export { replaceCommitBody } from "#tools/git/utils/replaceCommitBody.ts";
 // @end
 
 // @barrel setup

@@ -7,7 +7,6 @@ export { findLockedVersion } from "#tools/pnpm/utils/findLockedVersion.ts";
 export { listExecutableLinks } from "#tools/pnpm/utils/listExecutableLinks.ts";
 export { listExecutables } from "#tools/pnpm/utils/listExecutables.ts";
 export { listPnpmWarnings } from "#tools/pnpm/utils/listPnpmWarnings.ts";
-export { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
 export { readInstalledTarget } from "#tools/pnpm/utils/readInstalledTarget.ts";
 export { resolveInvocationDirectory } from "#tools/pnpm/utils/resolveInvocationDirectory.ts";
 export { resolvePnpmRangeStatus } from "#tools/pnpm/utils/resolvePnpmRangeStatus.ts";

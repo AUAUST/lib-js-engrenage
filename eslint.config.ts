@@ -50,7 +50,7 @@ export default defineEslintConfig.at(import.meta.url)(
   },
   {
     files: ["src/**/*.ts"],
-    ignores: ["src/tools/prettier/conventions/layout/canonicalJsdoc.ts"],
+    ignores: ["src/tools/prettier/utils/wrapDescription.ts"],
     rules: {
       "no-restricted-syntax": [
         "error",

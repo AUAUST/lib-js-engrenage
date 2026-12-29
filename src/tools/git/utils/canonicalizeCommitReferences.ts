@@ -1,96 +1,23 @@
 import {
-  assemble,
   every,
   filter,
-  findIndex,
   findLastIndex,
   flatMap,
-  indexOf,
-  join,
   map,
   some,
   toDeduplicated,
   last as toolkitLast,
 } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import {
-  split,
-  startsWith,
-  toLowerCase,
-  trimEnd,
-} from "@auaust/toolkit/string";
 
-import {
-  parseRepository,
-  type CommitReference,
-  type ReferenceContext,
-} from "#foundation/references";
-import { commitScissors } from "#tools/git/constants";
-import { parseCommitReferenceLine } from "#tools/git/utils/parseCommitReferenceLine.ts";
+import { readBodyLine } from "#tools/git/utils/readBodyLine.ts";
 import { readCommitMessage } from "#tools/git/utils/readCommitMessage.ts";
 import { renderCommitReference } from "#tools/git/utils/renderCommitReference.ts";
+import { replaceCommitBody } from "#tools/git/utils/replaceCommitBody.ts";
+import type { ReferenceContext } from "#foundation/references";
+import type { BodyLine } from "#tools/git/types";
 
 const trailerPattern = /^[\w-]+:\s/u;
-
-interface BodyLine {
-  readonly text: string;
-  readonly references: readonly CommitReference[];
-}
-
-function isComment(line: string) {
-  return startsWith(line, "#");
-}
-
-async function resolveReference(
-  { relation, issue }: CommitReference,
-  context: ReferenceContext,
-): Promise<CommitReference | undefined> {
-  if (issue.repository === undefined) {
-    return { relation, issue };
-  }
-
-  let repository = parseRepository(issue.repository);
-
-  if (repository === undefined) {
-    const registry = await context.registry();
-
-    repository = registry.get(issue.repository);
-  }
-
-  if (repository === undefined) {
-    return;
-  }
-
-  const current = await context.repository();
-
-  return {
-    relation,
-    issue: {
-      ...issue,
-      repository: toLowerCase(repository) === toLowerCase(current)
-        ? undefined
-        : repository,
-    },
-  };
-}
-
-async function readLine(
-  text: string,
-  context: ReferenceContext,
-): Promise<BodyLine> {
-  const references = await awaitAll(
-    map(parseCommitReferenceLine(text) ?? [], (reference) => {
-      return resolveReference(reference, context);
-    }),
-  );
-
-  const resolved = filter(references, (reference) => reference !== undefined);
-
-  return {
-    text,
-    references: resolved.length === references.length ? resolved : [],
-  };
-}
 
 function isReference({ references }: BodyLine) {
   return references.length > 0;
@@ -189,7 +116,7 @@ export async function canonicalizeCommitReferences(
   context: ReferenceContext,
 ): Promise<string | undefined> {
   const body = await awaitAll(
-    map(readCommitMessage(message).body, (line) => readLine(line, context)),
+    map(readCommitMessage(message).body, (line) => readBodyLine(line, context)),
   );
 
   const { rest, trailers, mixed } = splitTrailers(body);
@@ -207,35 +134,5 @@ export async function canonicalizeCommitReferences(
     ),
   );
 
-  const all = split(message, "\n");
-
-  const scissors = indexOf(all, commitScissors);
-
-  const head = scissors === -1 ? all : all.slice(0, scissors);
-
-  const subject = findIndex(head, (line) => {
-    return !isComment(line) && trimEnd(line) !== "";
-  });
-
-  const comments = filter(head.slice(subject + 1), isComment);
-
-  const rewritten = join(
-    assemble(
-      head.slice(0, subject + 1),
-      flatMap(
-        filter([prose, references, trailers], (paragraphs) => {
-          return paragraphs.length > 0;
-        }),
-        (paragraphs) => {
-          return ["", ...paragraphs];
-        },
-      ),
-      comments.length !== 0 && ["", ...comments],
-    ),
-    "\n",
-  );
-
-  return scissors === -1
-    ? `${rewritten}\n`
-    : `${rewritten}\n${join(all.slice(scissors), "\n")}`;
+  return replaceCommitBody(message, [prose, references, trailers]);
 }

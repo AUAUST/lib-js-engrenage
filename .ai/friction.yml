@@ -435,6 +435,7 @@ taps:
   - {id: FR-9bc30a, at: 2026-12-29T17:49:51Z}
   - {id: FR-8f4ebb, at: 2026-12-29T20:37:05Z, note: tests signing commits with the developer key}
   - {id: FR-8f4ebb, at: 2026-12-29T20:50:13Z, note: GIT_CONFIG_* variables are stripped by tests/setup.ts; only a git wrapper on PATH turns signing off}
+  - {id: FR-612371, at: 2026-12-29T21:05:16Z, note: engrenage sync cannot load once src uses a new domain}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

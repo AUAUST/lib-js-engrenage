@@ -4,8 +4,8 @@ import { map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 
 import { pnpmWorkspaceFile } from "#constants";
+import { parseYamlMapping } from "#foundation/yaml";
 import { addWorkspaceSettings } from "#tools/pnpm/utils/addWorkspaceSettings.ts";
-import { parseWorkspaceDocument } from "#tools/pnpm/utils/parseWorkspaceDocument.ts";
 import type { LoadedConfig } from "#project/config";
 
 export async function syncWorkspaceFile({ resolve, context }: LoadedConfig) {
@@ -22,7 +22,7 @@ export async function syncWorkspaceFile({ resolve, context }: LoadedConfig) {
 
   const document = content === undefined
     ? new Document()
-    : parseWorkspaceDocument(content);
+    : parseYamlMapping(content, pnpmWorkspaceFile);
 
   if (workspaces.length > 0) {
     const packages = map(workspaces, ({ glob }) => glob);

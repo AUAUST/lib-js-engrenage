@@ -1,0 +1,3 @@
+{
+  "purpose": "Parse YAML files holding a mapping, and edit their documents while preserving formatting and comments."
+}

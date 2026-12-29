@@ -1,17 +1,10 @@
 import { defineConfig } from "eslint/config";
 
 import { isModuleEntry } from "@auaust/nexus/extensions";
-import { isArray, isFunction, isNonEmptyArray } from "@auaust/toolkit";
+import { isArray, isFunction } from "@auaust/toolkit";
 import { filter, flatMap, includes, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import {
-  entries,
-  getOwn,
-  hasOwn,
-  keys,
-  record,
-  values,
-} from "@auaust/toolkit/object";
+import { entries, getOwn, keys, record } from "@auaust/toolkit/object";
 
 import { loadLazy } from "#foundation/modules";
 import {
@@ -19,7 +12,8 @@ import {
   pluginName,
   typeAwareFiles,
 } from "#tools/eslint/constants";
-import { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
+import { createPackConfigs } from "#tools/eslint/operations/createPackConfigs.ts";
+import { createRoleConfigs } from "#tools/eslint/utils/createRoleConfigs.ts";
 import { createTypeAwareLanguageOptions } from "#tools/eslint/utils/createTypeAwareLanguageOptions.ts";
 import { readLintLibrary } from "#tools/eslint/utils/readLintLibrary.ts";
 import { resolveInfoRules } from "#tools/eslint/utils/resolveInfoRules.ts";
@@ -27,12 +21,9 @@ import type { ConfigSections, LoadedConfig } from "#project/config";
 import type { PackEntry } from "#tools/eslint/ports";
 import type {
   Config,
-  ConfigObject,
   LintLibrary,
   Plugin,
-  RuleFiles,
   Rules,
-  ScopeReferences,
   ScopeSources,
 } from "#tools/eslint/types";
 import type { Directory } from "#types";
@@ -109,105 +100,6 @@ function settleBeside(
       return [rule, getOwn(stated, rule) ?? entry] as const;
     }),
   );
-}
-
-function createPackConfigs({
-  name,
-  rules,
-  files,
-  ruleFiles,
-  scopes,
-  languageOptions,
-}: {
-  name: string;
-  rules: Rules;
-  /**
-   * The files of the rules `ruleFiles` states none for.
-   */
-  files: ScopeReferences;
-  ruleFiles: Readonly<Record<string, RuleFiles>>;
-  scopes: ScopeSources;
-  languageOptions?: ConfigObject["languageOptions"];
-}): ConfigObject[] {
-  const shared = filter(entries<Rules>(rules), ([rule]) => {
-    return !hasOwn(ruleFiles, rule);
-  });
-
-  const base = languageOptions === undefined ? {} : { languageOptions };
-
-  return [
-    ...(isNonEmptyArray(shared)
-      ? [
-          {
-            ...base,
-            name,
-            files: resolveScope(scopes, files),
-            rules: record(shared),
-          },
-        ]
-      : []),
-    ...flatMap(entries<Rules>(rules), ([rule, entry]) => {
-      const stated = getOwn(ruleFiles, rule);
-
-      return stated === undefined
-        ? []
-        : [
-            {
-              ...base,
-              name: `${name}/${rule}`,
-              files: resolveScope(scopes, stated.files ?? files),
-              ignores: resolveScope(scopes, stated.ignores ?? []),
-              rules: { [rule]: entry },
-            },
-          ];
-    }),
-  ];
-}
-
-// @debt `deriveInfoRules` reads a rule's `info` severity from the last config setting it, so a role's entry on an `info` rule settles that severity for the whole project
-/**
- * Narrows each of `configs` to the files of each role `rulesByRole` names, with
- * the entries it states for the rules the config sets.
- */
-function createRoleConfigs(
-  configs: readonly ConfigObject[],
-  rulesByRole: LintLibrary["rulesByRole"],
-  structure: ConfigSections["structure"],
-): ConfigObject[] {
-  return flatMap(entries(rulesByRole), ([role, stated]) => {
-    const placements = filter(
-      map(values(structure), (environment) => {
-        return getOwn(environment?.roles ?? {}, role);
-      }),
-      (placement) => placement !== undefined,
-    );
-
-    return flatMap(configs, (config) => {
-      const own = filter(entries<Rules>(stated), ([rule]) => {
-        return hasOwn(config.rules ?? {}, rule);
-      });
-
-      if (!isNonEmptyArray(own)) {
-        return [];
-      }
-
-      return map(placements, ({ files, ignores }) => {
-        return {
-          ...config,
-          name: `${config.name}/roles/${role}`,
-          files: flatMap(config.files ?? [], (pattern) => {
-            const patterns = isArray(pattern) ? pattern : [pattern];
-
-            return map(files, (file) => {
-              return [...patterns, file];
-            });
-          }),
-          ignores: [...(config.ignores ?? []), ...ignores],
-          rules: record(own),
-        };
-      });
-    });
-  });
 }
 
 function registerPlugins(
