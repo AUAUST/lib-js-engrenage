@@ -1,5 +1,24 @@
 # @auaust/engrenage
 
+## 0.39.0
+
+### Minor Changes
+
+- Add! `engrenage/forbidden-members`, an error on each top-level member of the `kinds` its options name, which reports the functions and classes a module of the `constants` role declares, tests aside (da32c85f1)
+  - Migrate: move them out of the constants module, or set the rule's `kinds`, which replace these two, in the role's `rules`.
+- Change! `maxCognitiveComplexity`, `maxFunctionLines` and `maxFileLines` of `format` into `cognitiveComplexity`, `functionLines` and `fileLines` of a new `limits` section (208cffddd)
+  - Migrate: move each key set under `format` to its new name under `limits`.
+- Change! the default cognitive complexity limit from 20 to 15 (208cffddd)
+  - Migrate: simplify the functions `engrenage/cognitive-complexity` newly reports, or set `limits.cognitiveComplexity` to `20`.
+- Remove! `complexityLimits` from `@auaust/engrenage/format/constants` (208cffddd)
+- Add! `engrenage/max-private-members`, an error on a module, tests aside, declaring over 5 functions it does not export; its options limit `classes`, `values` and `types` too (c6137e7db)
+  - Migrate: move concrete helpers to `utils`, or set `limits.privateFunctions`, or the rule in a role's `rules`, to another figure.
+
+### Patch Changes
+
+- Change `engrenage/max-lines` to leave files of the `constants` role without a length limit (aa8647c85)
+- Add `rulesByRole` to `eslint.packs` entries: the entries a pack's rules take in the files of a role, which the role's own `rules` override (208cffddd)
+
 ## 0.38.0
 
 ### Minor Changes
