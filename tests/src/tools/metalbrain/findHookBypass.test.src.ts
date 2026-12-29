@@ -7,6 +7,8 @@ describe("findHookBypass", () => {
   test.each([
     'git commit -nm "x"',
     "git -C . commit --no-verify",
+    "git commit --no-veri",
+    "git commit -anuno",
     "LEFTHOOK=0 git commit -m x",
     "npm test && git -c core.hooksPath=/dev/null commit -m x",
     "echo $(git commit -n)",
@@ -18,6 +20,8 @@ describe("findHookBypass", () => {
   test.each([
     'git commit -m "-n flag"',
     "git commit -m -n",
+    "git commit -uno -m x",
+    "git commit -aSkeyn -m x",
     "git log -n 3",
     "git config --get core.hooksPath",
   ])("passes %s", (command) => {

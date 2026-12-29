@@ -12,7 +12,11 @@ const assignmentPattern = /^[A-Za-z_]\w*=/;
 
 const hooksPathPattern = /^core\.hookspath(?:=|$)/i;
 
+const noVerifyPattern = /^--no-veri(?:fy?)?$/;
+
 const shortValueFlags = new Set(["m", "F", "C", "c", "t"]);
+
+const attachedValueFlags = new Set(["u", "S"]);
 
 const longValueFlags = new Set([
   "--message",
@@ -57,7 +61,7 @@ function findEnvironmentBypass(assignment: string) {
 function readCommitOption(arg: string) {
   if (startsWith(arg, "--")) {
     return {
-      skipsHooks: arg === "--no-verify",
+      skipsHooks: noVerifyPattern.test(arg),
       takesNext: longValueFlags.has(arg),
     };
   }
@@ -67,6 +71,10 @@ function readCommitOption(arg: string) {
   for (const [position, flag] of [...flags].entries()) {
     if (flag === "n") {
       return { skipsHooks: true, takesNext: false };
+    }
+
+    if (attachedValueFlags.has(flag)) {
+      break;
     }
 
     if (shortValueFlags.has(flag)) {
