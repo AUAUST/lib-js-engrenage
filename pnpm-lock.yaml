@@ -264,8 +264,8 @@ importers:
         specifier: link:.
         version: 'link:'
       '@auaust/metalbrain':
-        specifier: ^0.6.4
-        version: 0.6.4(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^0.6.5
+        version: 0.6.5(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)
       '@auaust/toolkit':
         specifier: ^0.11.2
         version: 0.11.2(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -434,8 +434,8 @@ packages:
       eslint:
         optional: true
 
-  '@auaust/metalbrain@0.6.4':
-    resolution: {integrity: sha512-LTJDCa9BZvEA5E/EBxjeCo13pK6Dyz5Ke9vUp/7E/CWtsKH9/Q5g+WjKX3XnrTQTYLJHwAbUeruG0SmVDGbXqg==}
+  '@auaust/metalbrain@0.6.5':
+    resolution: {integrity: sha512-A+3nTCjy71hWSQXRgSBfR8bwNkpbTjfcSYAX/9ImXVthJ4nDV1++jadFrPUDCR+qjnK3NkUilTYoU7iwrfNhcg==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -3242,7 +3242,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.13.0(jiti@2.7.0)(supports-color@7.2.0)
 
-  '@auaust/metalbrain@0.6.4(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
+  '@auaust/metalbrain@0.6.5(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))(jiti@2.7.0)(magicast@0.5.5)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@auaust/extendo': 0.3.0(eslint@10.13.0(jiti@2.7.0)(supports-color@7.2.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))

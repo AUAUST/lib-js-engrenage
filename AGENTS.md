@@ -32,7 +32,7 @@ Engrenage orchestrates projects from around their code: it centralises each proj
 
 Agent instructions: `AGENTS.md`, rules, skills, agent files and their sources. Change them only toward an end state of agents' behavior the user consented to: that consent covers all it needs, cleanup included. Regenerating them needs no consent.
 
-- **A change your work needs.** State it as Writing sets: dispatched, in your report; otherwise log it `pending` without asking.
+- **A change your work needs.** State it as Writing sets: dispatched, in your report; otherwise log it without asking with `pnpm metalbrain pending add`, `--subject`, `--what`, `--why` and `--owner`.
 - **Your work's end, the plan's when you run one, as a main session.** Ask for missing consent once, then dispatch one `writer` with every consented change, the requests as they came, never naming what it may touch; review its diff, refusing growth its report does not justify, before committing. With no `writer`, follow the instruction-writing skill yourself.
 
 <!-- @reference @auaust/metalbrain/sections/writing.md -->
@@ -165,9 +165,15 @@ Before placing code or judging, planning or changing structure, read `.claude/ru
 
 ## Shell
 
-Commands run in zsh on macOS: write POSIX sh; single-quote every literal argument, double-quoting only a variable's expansion; pass text to an interpreter (`sed`, `perl`, `awk`) as an argument or file, never inside its program, which expands sigils such as `@` and `$`; pass lists as arrays or through `xargs`.
+Write POSIX sh for macOS's BSD tools: single-quote every literal argument, double-quote every expansion, pass text to an interpreter (`sed`, `perl`, `awk`) as an argument or file, never inside its program.
 
-- **Claude Code auto mode.** Unless the user's message names the action, its classifier denies, scratchpad included, installing a package the lockfile lacks, running downloaded code, and deleting a file that existed before the session with changes no commit holds. Read the code's source instead of running it, and move a replaced file to its successor's path instead of deleting it; otherwise ask the user to name the action, or, as a subagent, report it.
+- **Forms.** Run a form your context gives without asking help; for any other, never guessed, read `--help` whole at the narrowest command path you know, filtering only a program root's.
+- **Output.** Print only the files, lines or fields you need, sending long logs to a file.
+- **Directory.** Never `cd` outside a subshell.
+- **Calls.** Chain only steps useless without each other: one refused part cancels the whole call. Run each command that deletes, commits, syncs, dispatches an agent or reaches GitHub alone in its call, unpiped.
+- **Deletion.** Delete only what is yours or committed, by literal absolute paths: no variable, glob or brace.
+- **Load.** Never run anything for the load it creates: show a timing-dependent failure by a test controlling what is late or interrupted.
+- **Claude Code auto mode.** Unless the user's message names the action, its classifier denies, scratchpad included, installing a package the lockfile lacks, running downloaded code, and losing uncommitted work older than the session. Read downloaded code instead, and move a replaced file to its successor's path; otherwise ask the user to name the action, or, as a subagent, report it.
 
 <!-- @reference @auaust/metalbrain/sections/implementation.md -->
 
@@ -180,8 +186,8 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 - **A missing invariant.** Fail clearly; fall back only where the contract says so.
 - **Tool configuration in the way.** Never weaken it to satisfy another source or hide a failure. Try an alternative in the code you own first; report a configuration change with its premise, apart from code changes.
 - **A generated or compiled file.** Change its source and regenerate it. Delete obsolete and commented-out code.
-- **Running a tool.** Bound its output to the relevant files and excerpts, keeping verbose logs on disk.
-- **A scratch copy**: a project's copy, clone, packed build or worktree you make for a trial, only when neither reading, Git included, nor an existing copy answers. Make it in a directory from `pnpm metalbrain scratch create`, outside your scratchpad only for a reason `--outside` states; install dependencies only when the trial runs them. Once done, delete it, only through `scratch remove`, passing `--discard-unsaved` only when the preview, which omits files Git ignores or no checkout holds, names only trial changes you made and no longer need. Keep its ID until then. Report each copy left, by path, ID and reason: whoever receives the report in your session then owns it.
+- **Where performance matters.** Measure one normal run, optimise only the project's own code, and raise a time limit only for the test or hook measured to need it.
+- **A scratch copy**: a project's copy, clone, packed build or worktree you make for a trial, only when neither reading, Git included, nor an existing copy answers. Make it with `pnpm metalbrain scratch create '<scratchpad>' --from '<project>'`, which leaves out Git history and ignored files, outside your scratchpad only for a reason `--outside` states; install dependencies only when the trial runs them. Once done, delete it only through `scratch remove`, keeping its ID until then, passing `--discard-unsaved` only when the preview, which omits files Git ignores or no checkout holds, names only trial changes you made and no longer need. Report each copy left, by path, ID and reason: whoever receives the report in your session then owns it.
 - **A secret.** In `.env`, documented by `.env.example`; never in source, logs or runtime code.
 - **A missing or outdated skill, MCP server or script.** Propose the change, made only with the user's approval.
 
@@ -189,13 +195,13 @@ Commands run in zsh on macOS: write POSIX sh; single-quote every literal argumen
 
 ## Backlog
 
-Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog`, naming it in your report.
+Record user-deferred work, and at once each finding outside your task no agent record holds, with `pnpm metalbrain backlog add '<category>' '<title>'`, naming it in your report.
 
 - **Category.** The one owning the dependency family or project subsystem that must change, one per tool, never per vendor or integration, local conventions and linting under `coding-style`; when none does, create one naming the product or behavior it owns.
 - **Entry.** Title: the problem or need, exactly; at most three values across `--why`, `--want` and `--done`, none restating the title. For an instruction change, only what Writing sets, as an issue when it needs more.
 - **Setting aside.** State on the entry the questions the user must answer, or what else it waits on and why, with the commit you read its code at, if you did. Relate entries to weigh together.
 - **Closing.** Once resolved, obsolete or fully tracked by a GitHub issue; reduce one tracked in part to what the issue leaves, linking it.
-- Cite an entry by its ID, only within this repository.
+- Read an entry with `backlog show <id>`; cite it by its ID, only within this repository.
 
 <!-- @reference @auaust/engrenage/metalbrain/sections/auaust-libraries.md -->
 
