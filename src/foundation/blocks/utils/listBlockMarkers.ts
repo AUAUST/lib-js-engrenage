@@ -16,9 +16,10 @@ export function listBlockMarkers(
   );
 
   return map([...content.matchAll(marker)], (match) => {
-    const [, directive = "", argumentList = ""] = match;
+    const [text, directive = "", argumentList = ""] = match;
 
     return {
+      text,
       directive,
       args: split(argumentList, " ").slice(1),
       line: split(content.slice(0, match.index), "\n").length,

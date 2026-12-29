@@ -11,6 +11,7 @@ taps:
   - {id: MI-0fcf64, at: 2026-12-27T14:47:31Z, note: "met again judging #1447: scripts comparing exported names and accepted configs of installed 0.35.0 with the build"}
   - {id: MI-0fcf64, at: 2026-12-27T15:06:58Z, note: "whole member types compared for the nexus release, and about 70 odd configs run on both"}
   - {id: MI-997c41, at: 2026-12-29T00:31:14Z, note: "also needed for #554: edits, waits and gaps between calls by tool, from ad-hoc scripts over .ai/stats"}
+  - {id: MI-64ddd4, at: 2026-12-29T16:59:34Z, note: "spawnUv, extensionImports and explainStaleBarrel still test codes by hand"}
 entries:
   - id: MI-3ab438
     subject: commander invocation chaining

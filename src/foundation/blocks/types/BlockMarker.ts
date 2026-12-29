@@ -2,6 +2,10 @@
  * A marker line of a content.
  */
 export interface BlockMarker {
+  /**
+   * The whole line, up to its line feed.
+   */
+  text: string;
   directive: string;
   args: readonly string[];
   /**

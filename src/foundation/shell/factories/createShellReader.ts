@@ -359,5 +359,13 @@ export function createShellReader(
     walk(statement.redirs, sink);
   }
 
-  return { readStatements };
+  return {
+    readCommands() {
+      const commands: ShellCommand[] = [];
+
+      readStatements(file.stmts, commands, []);
+
+      return commands;
+    },
+  };
 }

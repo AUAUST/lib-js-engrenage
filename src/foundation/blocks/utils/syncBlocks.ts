@@ -12,15 +12,8 @@ import type {
 
 type MarkerMode = "keep" | "drop";
 
-function readLine(content: string, index: number): string {
-  const end = content.indexOf("\n", index);
-
-  return content.slice(index, end === -1 ? undefined : end);
-}
-
 function findFiller(
-  { directive, line }: BlockMarker,
-  text: string,
+  { text, directive, line }: BlockMarker,
   fillers: BlockFillers,
   known: ReadonlySet<string>,
 ): BlockFillers[string] | undefined {
@@ -37,8 +30,7 @@ function findFiller(
 
 async function readFilled(
   fill: BlockFillers[string],
-  { args, line }: BlockMarker,
-  text: string,
+  { text, args, line }: BlockMarker,
   syntax: BlockSyntax,
 ): Promise<string | undefined> {
   let returned: string | undefined;
@@ -110,11 +102,11 @@ export async function syncBlocks(
   let open = false;
 
   for (const [index, marker] of markers.entries()) {
-    const line = readLine(content, marker.index);
-
     if (marker.directive === "end") {
       if (!open) {
-        throw new Error(`line ${marker.line}: "${line}" closes no block`);
+        throw new Error(
+          `line ${marker.line}: "${marker.text}" closes no block`,
+        );
       }
 
       open = false;
@@ -123,7 +115,7 @@ export async function syncBlocks(
     }
 
     const next = markers[index + 1];
-    const fill = findFiller(marker, line, fillers, known);
+    const fill = findFiller(marker, fillers, known);
 
     if (fill === undefined) {
       // @debt a stray `@end` right after a line marker passes as closing it, as `known` does not say which names open a block
@@ -134,19 +126,20 @@ export async function syncBlocks(
 
     if (next === undefined || (mode === "drop" && next.directive !== "end")) {
       throw new Error(
-        `line ${marker.line}: Missing "@end" marker after "${line}"`,
+        `line ${marker.line}: Missing "@end" marker after "${marker.text}"`,
       );
     }
 
-    const filled = await readFilled(fill, marker, line, syntax);
+    const filled = await readFilled(fill, marker, syntax);
 
-    const original = content.slice(marker.index + line.length, next.index);
+    const original = content.slice(
+      marker.index + marker.text.length,
+      next.index,
+    );
 
-    result += `${content.slice(cursor, marker.index)}${renderBlock(line, original, filled, mode, syntax)}`;
+    result += `${content.slice(cursor, marker.index)}${renderBlock(marker.text, original, filled, mode, syntax)}`;
 
-    cursor = mode === "drop"
-      ? next.index + readLine(content, next.index).length
-      : next.index;
+    cursor = mode === "drop" ? next.index + next.text.length : next.index;
 
     open = true;
   }

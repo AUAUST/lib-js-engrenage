@@ -42,13 +42,5 @@ export function parseShell(source: string): readonly ShellCommand[] {
     throw error;
   }
 
-  const commands: ShellCommand[] = [];
-
-  createShellReader(source, file, loaded).readStatements(
-    file.stmts,
-    commands,
-    [],
-  );
-
-  return commands;
+  return createShellReader(source, file, loaded).readCommands();
 }

@@ -1,5 +1,3 @@
-import type { Stmt } from "sh-syntax";
-
 import type { ShellCommand } from "#foundation/shell/types";
 
 /**
@@ -7,12 +5,8 @@ import type { ShellCommand } from "#foundation/shell/types";
  */
 export interface ShellReader {
   /**
-   * Adds every simple command `statements` run to `sink`, nested ones included,
-   * and to `top` those no other command holds.
+   * Lists every simple command the script runs, in source order, each command
+   * nested in a substitution following the command holding it.
    */
-  readStatements(
-    statements: readonly Stmt[],
-    sink: ShellCommand[],
-    top: ShellCommand[],
-  ): void;
+  readCommands(): ShellCommand[];
 }

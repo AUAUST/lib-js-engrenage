@@ -54,23 +54,18 @@ export function removeArrayItem(
     content: "",
   };
 
-  const following = findComma(content, item);
-
-  if (following !== undefined) {
-    return applyEdits(content, [removal, following]);
-  }
-
   const previous = items?.[index - 1];
 
-  if (previous === undefined) {
-    return applyEdits(content, [removal]);
-  }
+  const comma = (
+    findComma(content, item) ?? (previous && findComma(content, previous))
+  );
 
-  const preceding = findComma(content, previous);
-
-  if (preceding === undefined) {
+  if (comma === undefined && previous !== undefined) {
     throw new Error("Missing array separator");
   }
 
-  return applyEdits(content, [removal, preceding]);
+  return applyEdits(
+    content,
+    comma === undefined ? [removal] : [removal, comma],
+  );
 }

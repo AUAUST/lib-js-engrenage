@@ -427,6 +427,7 @@ taps:
   - {id: FR-00144e, at: 2026-12-29T16:10:28Z, note: reading issues 1469 to 1476 for review}
   - {id: FR-98ed18, at: 2026-12-29T16:10:30Z, note: zsh refuses an unmatched glob operand}
   - {id: FR-34468d, at: 2026-12-29T16:48:17Z, note: plain eslint fails outside engrenage}
+  - {id: FR-9bc30a, at: 2026-12-29T16:59:32Z, note: listedPackages hit its 25 s limit under gate --all beside another gate; passed alone}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

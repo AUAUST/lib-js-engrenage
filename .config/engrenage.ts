@@ -84,9 +84,12 @@ const strictUtils = utils({
   exports: { values: "named-match", types: "none" },
 });
 
+/**
+ * @provisional Probes whether factories need a function length of their own,
+ * which clearing batiment's factories decides (#1469).
+ */
 const longFactories = factories({
   rules: {
-    // @debt provisional: whether a factory needs a length of its own is decided once batiment's factories meet the limits (#1469)
     "engrenage/max-lines-per-function": ["error", { max: 300 }],
   },
 });
