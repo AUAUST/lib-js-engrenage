@@ -1,9 +1,9 @@
 import { filter, map, only } from "@auaust/toolkit/array";
 import { max } from "@auaust/toolkit/math";
 import { entries } from "@auaust/toolkit/object";
-import { endsWith, split, startsWith } from "@auaust/toolkit/string";
+import { startsWith } from "@auaust/toolkit/string";
 
-import { resolveImportTarget } from "#foundation/modules";
+import { matchSubpathPattern, resolveImportTarget } from "#foundation/modules";
 import type { SubpathImports } from "#project/package";
 import type { File } from "#types";
 
@@ -17,37 +17,26 @@ function matchSpecifier(
   target: string,
   file: File,
 ): Match | null {
-  const [targetPrefix = "", targetSuffix, ...rest] = split(target, "*");
+  const wildcard = target.indexOf("*");
 
-  if (targetSuffix === undefined) {
-    return target === file ? { specifier, specificity: Infinity } : null;
-  }
-
-  if (rest.length > 0) {
+  if (wildcard !== target.lastIndexOf("*")) {
     throw new Error(
       `Subpath import "${specifier}" has several "*" in its target "${target}"`,
     );
   }
 
-  const fits = (
-    file.length >= targetPrefix.length + targetSuffix.length &&
-    startsWith(file, targetPrefix) &&
-    endsWith(file, targetSuffix)
-  );
+  const captured = matchSubpathPattern(target, file);
 
-  if (!fits) {
+  if (captured === undefined) {
     return null;
   }
 
-  const captured = file.slice(
-    targetPrefix.length,
-    file.length - targetSuffix.length,
-  );
-
-  return {
-    specifier: specifier.replace("*", () => captured),
-    specificity: targetPrefix.length,
-  };
+  return wildcard === -1
+    ? { specifier, specificity: Infinity }
+    : {
+        specifier: specifier.replace("*", () => captured),
+        specificity: wildcard,
+      };
 }
 
 /**

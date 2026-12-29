@@ -1,20 +1,19 @@
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire, findPackageJSON } from "node:module";
-import { dirname, relative, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
+import { relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import { isError, isPlainObject, isString } from "@auaust/toolkit";
+import { isError, isString } from "@auaust/toolkit";
 import { find, some } from "@auaust/toolkit/array";
-import { get } from "@auaust/toolkit/object";
 import { split, startsWith } from "@auaust/toolkit/string";
 
-import { resolveSubpathImport } from "#foundation/modules";
+import { hasErrorCode } from "#foundation/thrown";
+import { resolveImportedFile } from "#tools/extendo/operations/resolveImportedFile.ts";
 import {
   barrelDirective,
   barrelHeader,
   typescriptComments,
 } from "#tools/typescript/constants";
-import type { SubpathImports } from "#project/package";
 
 const missingModuleCode = "ERR_MODULE_NOT_FOUND";
 
@@ -50,35 +49,6 @@ function readBarrel(file: string): string | undefined {
   return isBarrel ? content : undefined;
 }
 
-function readImports(manifest: string): SubpathImports {
-  const imports: unknown = get(
-    JSON.parse(readFileSync(manifest, "utf-8")),
-    "imports",
-  );
-
-  return isPlainObject(imports) ? imports : {};
-}
-
-function resolveListed(importer: string, specifier: string) {
-  if (startsWith(specifier, ".")) {
-    return resolve(dirname(importer), specifier);
-  }
-
-  if (!startsWith(specifier, "#")) {
-    return;
-  }
-
-  const manifest = findPackageJSON(pathToFileURL(importer));
-
-  if (manifest === undefined) {
-    return;
-  }
-
-  const target = resolveSubpathImport(readImports(manifest), specifier);
-
-  return target === undefined ? undefined : resolve(dirname(manifest), target);
-}
-
 function findListingLine(
   content: string,
   importer: string,
@@ -88,7 +58,8 @@ function findListingLine(
     const specifier = specifierPattern.exec(line)?.groups?.specifier;
 
     return (
-      specifier !== undefined && resolveListed(importer, specifier) === missing
+      specifier !== undefined &&
+      resolveImportedFile(importer, specifier) === missing
     );
   });
 }
@@ -97,7 +68,7 @@ function explainMissingModule(error: Error): string | undefined {
   const importer = importedFromPattern.exec(error.message)?.groups?.importer;
 
   if (
-    !("code" in error && error.code === missingModuleCode) ||
+    !hasErrorCode(error, missingModuleCode) ||
     !("url" in error && isString(error.url)) ||
     importer === undefined
   ) {

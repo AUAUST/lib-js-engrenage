@@ -1,5 +1,6 @@
 // @barrel utils
 export { checkChangesetSummary } from "#tools/changesets/changelog/utils/checkChangesetSummary.ts";
+export { checkMigrationNote } from "#tools/changesets/changelog/utils/checkMigrationNote.ts";
 export { formatChangeLine } from "#tools/changesets/changelog/utils/formatChangeLine.ts";
 export { getDependencyReleaseLine } from "#tools/changesets/changelog/utils/getDependencyReleaseLine.ts";
 export { getReleaseLine } from "#tools/changesets/changelog/utils/getReleaseLine.ts";

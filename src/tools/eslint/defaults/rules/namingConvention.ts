@@ -1,18 +1,17 @@
 import { compileFunction } from "node:vm";
 
-import type { Rule, Scope, SourceCode } from "eslint";
+import type { Rule } from "eslint";
 
 import { camel, isNotString, iterable, pascal } from "@auaust/toolkit";
-import { at, includes, join, last, map, some } from "@auaust/toolkit/array";
-import { split, startsWith, toLowerCase } from "@auaust/toolkit/string";
+import { includes, join } from "@auaust/toolkit/array";
+import { split, toLowerCase } from "@auaust/toolkit/string";
 
 import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
+import { renameVariable } from "#tools/eslint/defaults/utils/renameVariable.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
 import type { ReportDescriptor } from "#tools/eslint/defaults/types";
 
 const formatMessages = ["doesNotMatchFormat", "doesNotMatchFormatTrimmed"];
-
-const unsafeScopeTypes = new Set(["global", "tsModule"]);
 
 function convertName(name: string, formats: readonly string[]) {
   if (!/^[A-Za-z\d_]+$/.test(name)) {
@@ -54,104 +53,6 @@ function isBindingName(name: string) {
   }
 }
 
-function findVariables(
-  sourceCode: SourceCode,
-  node: Scope.Variable["identifiers"][number],
-) {
-  const variables: Scope.Variable[] = [];
-
-  for (
-    let scope: Scope.Scope | null = sourceCode.getScope(node);
-    scope !== null;
-    scope = scope.upper
-  ) {
-    const variable = scope.set.get(node.name);
-
-    if (variable !== undefined && includes(variable.identifiers, node)) {
-      variables.push(variable);
-    }
-  }
-
-  return variables;
-}
-
-function isExportedDeclaration(
-  sourceCode: SourceCode,
-  definition: Scope.Definition,
-) {
-  const declaration = definition.parent ?? definition.node;
-
-  return startsWith(last(sourceCode.getAncestors(declaration))?.type, "Export");
-}
-
-function declaresName(scope: Scope.Scope, name: string): boolean {
-  return (
-    scope.set.has(name) ||
-    some(scope.childScopes, (child) => {
-      return declaresName(child, name);
-    })
-  );
-}
-
-function isRenameSafe(
-  sourceCode: SourceCode,
-  variables: readonly Scope.Variable[],
-  name: string,
-) {
-  return (
-    variables.length > 0 &&
-    !some(variables, ({ scope, defs }) => {
-      return (
-        unsafeScopeTypes.has(scope.type) ||
-        some(defs, (definition) => {
-          return isExportedDeclaration(sourceCode, definition);
-        }) ||
-        declaresName(scope, name) ||
-        some(scope.through, (reference) => {
-          return reference.identifier.name === name;
-        })
-      );
-    })
-  );
-}
-
-function renamedText(
-  sourceCode: SourceCode,
-  identifier: Scope.Variable["identifiers"][number],
-  from: string,
-  to: string,
-) {
-  const ancestors = sourceCode.getAncestors(identifier);
-
-  const parent = last(ancestors);
-
-  const property = (
-    parent?.type === "AssignmentPattern" && parent.left === identifier
-  )
-    ? at(ancestors, -2)
-    : parent;
-
-  if (property?.type === "Property" && property.shorthand) {
-    return `${from}: ${to}`;
-  }
-
-  if (
-    parent?.type === "ImportSpecifier" &&
-    sourceCode.getText(parent) === from
-  ) {
-    return `${from} as ${to}`;
-  }
-
-  if (
-    parent?.type === "ExportSpecifier" &&
-    sourceCode.getText(parent) === from
-  ) {
-    return `${to} as ${from}`;
-  }
-
-  return to;
-}
-
 function fixFormat(
   descriptor: ReportDescriptor,
   context: Rule.RuleContext,
@@ -187,37 +88,9 @@ function fixFormat(
 
   const newName = join(parts, converted);
 
-  const variables = findVariables(sourceCode, node);
-
-  if (
-    !isBindingName(newName) ||
-    !isRenameSafe(sourceCode, variables, newName)
-  ) {
-    return null;
-  }
-
-  const identifiers = new Set<Scope.Reference["identifier"]>();
-
-  for (const variable of variables) {
-    for (const identifier of variable.identifiers) {
-      identifiers.add(identifier);
-    }
-
-    for (const reference of variable.references) {
-      identifiers.add(reference.identifier);
-    }
-  }
-
-  return (fixer) => {
-    return map(identifiers, (identifier) => {
-      return identifier.type === "JSXIdentifier"
-        ? fixer.replaceText(identifier, newName)
-        : fixer.replaceText(
-            identifier,
-            renamedText(sourceCode, identifier, name, newName),
-          );
-    });
-  };
+  return isBindingName(newName)
+    ? renameVariable(sourceCode, node, newName)
+    : null;
 }
 
 export const namingConvention = replaceRule(

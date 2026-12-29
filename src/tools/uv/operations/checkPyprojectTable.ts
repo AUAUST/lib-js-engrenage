@@ -8,6 +8,45 @@ import type { LoadedConfig } from "#project/config";
 import type { File } from "#types";
 
 /**
+ * Returns the table `value` writes at `table`: `table` itself, or its only
+ * subtable down to one holding settings; `undefined` when it holds none.
+ */
+function findWrittenTable(
+  value: unknown,
+  table: readonly string[],
+): string[] | undefined {
+  let current = value;
+
+  for (const segment of table) {
+    current = isPlainObject(current) ? current[segment] : undefined;
+  }
+
+  if (current === undefined) {
+    return;
+  }
+
+  const written = [...table];
+
+  while (isPlainObject(current)) {
+    const [segment, ...others] = keys(current);
+
+    if (
+      segment === undefined ||
+      others.length > 0 ||
+      !isPlainObject(current[segment])
+    ) {
+      break;
+    }
+
+    written.push(segment);
+
+    current = current[segment];
+  }
+
+  return written;
+}
+
+/**
  * Fails when a Python directory's `pyproject.toml` holds `table`, the tool table
  * the synced `file` shadows, naming `key`, the engrenage config key its settings
  * belong under, and the table each file writes: `table`, or its only subtable
@@ -38,35 +77,11 @@ export async function checkPyprojectTable(
       continue;
     }
 
-    let value: unknown = parseToml(text);
+    const written = findWrittenTable(parseToml(text), table);
 
-    for (const segment of table) {
-      value = isPlainObject(value) ? value[segment] : undefined;
+    if (written !== undefined) {
+      shadowed.push(`- ${path}: [${join(written, ".")}]`);
     }
-
-    if (value === undefined) {
-      continue;
-    }
-
-    const written = [...table];
-
-    let only = isPlainObject(value) ? keys(value) : [];
-
-    while (
-      isPlainObject(value) &&
-      only.length === 1 &&
-      isPlainObject(value[only[0] ?? ""])
-    ) {
-      const [segment = ""] = only;
-
-      written.push(segment);
-
-      value = value[segment];
-
-      only = isPlainObject(value) ? keys(value) : [];
-    }
-
-    shadowed.push(`- ${path}: [${join(written, ".")}]`);
   }
 
   if (shadowed.length > 0) {

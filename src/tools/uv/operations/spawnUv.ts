@@ -1,6 +1,6 @@
 import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
-import { get } from "@auaust/toolkit/object";
 
+import { hasErrorCode } from "#foundation/thrown";
 import { uv } from "#tools/uv/constants";
 import type { Directory } from "#types";
 
@@ -30,7 +30,7 @@ export async function spawnUv(
       return error;
     }
 
-    if (get(error.cause, "code") === "ENOENT") {
+    if (hasErrorCode(error.cause, "ENOENT")) {
       throw new Error(
         "uv is not installed: install it (https://docs.astral.sh/uv/getting-started/installation/) to run Python projects",
         { cause: error },

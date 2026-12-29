@@ -67,6 +67,31 @@ function continueNote(note: NoteDraft, content: string) {
   }
 }
 
+function openNote(
+  change: ChangeDraft | undefined,
+  text: string,
+  line: number,
+): ChangeDraft {
+  if (change == null) {
+    throw new ChangelogFormatError(
+      "A Migrate: note stands under no change line",
+      line,
+    );
+  }
+
+  if (change.note != null) {
+    throw new ChangelogFormatError(
+      "A change line holds a second Migrate: note",
+      line,
+    );
+  }
+
+  return {
+    ...change,
+    note: { text, steps: [] },
+  };
+}
+
 function toChangeLine({
   verb,
   breaking,
@@ -119,27 +144,11 @@ export function parseChangeLines(
     const migration = migrationPattern.exec(content)?.groups;
 
     if (migration != null) {
-      if (current == null) {
-        throw new ChangelogFormatError(
-          "A Migrate: note stands under no change line",
-          firstLine + index,
-        );
-      }
-
-      if (current.note != null) {
-        throw new ChangelogFormatError(
-          "A change line holds a second Migrate: note",
-          firstLine + index,
-        );
-      }
-
-      current = {
-        ...current,
-        note: {
-          text: trim(migration.text ?? ""),
-          steps: [],
-        },
-      };
+      current = openNote(
+        current,
+        trim(migration.text ?? ""),
+        firstLine + index,
+      );
 
       changes[changes.length - 1] = current;
 

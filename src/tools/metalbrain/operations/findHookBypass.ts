@@ -50,6 +50,33 @@ function findEnvironmentBypass(assignment: string) {
     : undefined;
 }
 
+/**
+ * Reads the option of `git commit` or the short ones grouped in `arg`: whether
+ * they skip the hooks, and whether the next argument is their value.
+ */
+function readCommitOption(arg: string) {
+  if (startsWith(arg, "--")) {
+    return {
+      skipsHooks: arg === "--no-verify",
+      takesNext: longValueFlags.has(arg),
+    };
+  }
+
+  const flags = /^-(?<flags>[A-Za-z]+)$/.exec(arg)?.groups?.flags ?? "";
+
+  for (const [position, flag] of [...flags].entries()) {
+    if (flag === "n") {
+      return { skipsHooks: true, takesNext: false };
+    }
+
+    if (shortValueFlags.has(flag)) {
+      return { skipsHooks: false, takesNext: position === flags.length - 1 };
+    }
+  }
+
+  return { skipsHooks: false, takesNext: false };
+}
+
 function findCommitBypass(args: readonly string[]) {
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
@@ -58,36 +85,14 @@ function findCommitBypass(args: readonly string[]) {
       return;
     }
 
-    if (arg === "--no-verify") {
-      return "git commit --no-verify";
+    const { skipsHooks, takesNext } = readCommitOption(arg);
+
+    if (skipsHooks) {
+      return `git commit ${arg}`;
     }
 
-    if (startsWith(arg, "--")) {
-      if (longValueFlags.has(arg)) {
-        index++;
-      }
-
-      continue;
-    }
-
-    if (!/^-[A-Za-z]+$/.test(arg)) {
-      continue;
-    }
-
-    for (let position = 1; position < arg.length; position++) {
-      const flag = arg[position];
-
-      if (flag === "n") {
-        return `git commit ${arg}`;
-      }
-
-      if (shortValueFlags.has(flag)) {
-        if (position === arg.length - 1) {
-          index++;
-        }
-
-        break;
-      }
+    if (takesNext) {
+      index++;
     }
   }
 }

@@ -1,5 +1,5 @@
 import { AST_NODE_TYPES, type TSESTree } from "@typescript-eslint/types";
-import type { Rule } from "eslint";
+import type { Rule, SourceCode } from "eslint";
 
 import { filter, find, includes, join, map } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
@@ -56,31 +56,14 @@ const messages = {
   implementation: "Document the overload signatures instead: consumers never see the block on the implementation of an overloaded function.",
 };
 
-function createChecker(
-  context: Rule.RuleContext,
-  declarations: readonly TagDeclaration[],
-) {
-  const { sourceCode } = context;
-
-  const byName = new Map(map(declarations, (tag) => [tag.name, tag] as const));
+/**
+ * Collects, from each declaration visited, what its block documents and the
+ * overloads it belongs to.
+ */
+function createCollector(sourceCode: SourceCode) {
   const documented = new Map<SourceComment, Documented>();
   const groups = new Map<string, OverloadGroup>();
   const blocks = new Map<TSESTree.Node, SourceComment>();
-
-  function report(
-    range: Range,
-    messageId: keyof typeof messages,
-    data: Record<string, string> = {},
-  ) {
-    context.report({
-      loc: {
-        start: sourceCode.getLocFromIndex(range[0]),
-        end: sourceCode.getLocFromIndex(range[1]),
-      },
-      messageId,
-      data,
-    });
-  }
 
   function document(
     block: SourceComment,
@@ -143,6 +126,38 @@ function createChecker(
     }
 
     group(holder);
+  }
+
+  return {
+    visit,
+    documented,
+    groups,
+    blocks,
+  };
+}
+
+function createChecker(
+  context: Rule.RuleContext,
+  declarations: readonly TagDeclaration[],
+) {
+  const { sourceCode } = context;
+
+  const byName = new Map(map(declarations, (tag) => [tag.name, tag] as const));
+  const { visit, documented, groups, blocks } = createCollector(sourceCode);
+
+  function report(
+    range: Range,
+    messageId: keyof typeof messages,
+    data: Record<string, string> = {},
+  ) {
+    context.report({
+      loc: {
+        start: sourceCode.getLocFromIndex(range[0]),
+        end: sourceCode.getLocFromIndex(range[1]),
+      },
+      messageId,
+      data,
+    });
   }
 
   function checkSubject(

@@ -4,11 +4,11 @@ import { dirname, join, sep } from "node:path";
 
 import type { Rule } from "eslint";
 
-import { isObject } from "@auaust/toolkit";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { constantsRoleName } from "#batiment/roles/constants";
 import { isTypeOnlyNode, visitImportSources } from "#batiment/typescript";
+import { hasErrorCode } from "#foundation/thrown";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 import type { File } from "#types";
 
@@ -16,11 +16,7 @@ function resolveSpecifier(from: File, specifier: string): File | undefined {
   try {
     return createRequire(from).resolve(specifier);
   } catch (error) {
-    if (
-      isObject(error) &&
-      "code" in error &&
-      error.code === "MODULE_NOT_FOUND"
-    ) {
+    if (hasErrorCode(error, "MODULE_NOT_FOUND")) {
       return;
     }
 

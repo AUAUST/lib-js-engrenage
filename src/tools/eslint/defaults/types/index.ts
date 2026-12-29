@@ -9,3 +9,4 @@ export type * from "#tools/eslint/defaults/types/RuleFacts.ts";
 export type * from "#tools/eslint/defaults/types/RuleOptions.ts";
 export type * from "#tools/eslint/defaults/types/SourceComment.ts";
 export type * from "#tools/eslint/defaults/types/SurfaceReach.ts";
+export type * from "#tools/eslint/defaults/types/TypeServices.ts";

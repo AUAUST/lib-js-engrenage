@@ -37,6 +37,30 @@ describe("resolveImportSpecifier", () => {
     ).toBe("#types/File");
   });
 
+  test("prefers an exact target, keeping its import as written", () => {
+    expect(
+      resolveImportSpecifier(
+        { "#src/*": "./src/*.ts", "#any/*": "./src/index.ts" },
+        "src/index.ts",
+      ),
+    ).toBe("#any/*");
+  });
+
+  test("lets the wildcard of a target stand for nothing", () => {
+    expect(resolveImportSpecifier({ "#src/*": "./src/*.ts" }, "src/.ts")).toBe(
+      "#src/",
+    );
+  });
+
+  test("rejects a target holding several wildcards", () => {
+    expect(() => {
+      return resolveImportSpecifier(
+        { "#src/*": "./src/*/*.ts" },
+        "bin/index.ts",
+      );
+    }).toThrow('has several "*"');
+  });
+
   test("rejects a file no subpath import covers", () => {
     expect(() => {
       return resolveImportSpecifier(imports, "bin/engrenage/index.ts");

@@ -1,17 +1,14 @@
-import { filter, join, last } from "@auaust/toolkit/array";
+import { join, last } from "@auaust/toolkit/array";
 import { hasOwn, keys } from "@auaust/toolkit/object";
 import { split, trim, trimStart } from "@auaust/toolkit/string";
 
-import {
-  changeVerbs,
-  migrationCaps,
-} from "#tools/changesets/changelog/constants";
+import { changeVerbs } from "#tools/changesets/changelog/constants";
 import { ChangelogFormatError } from "#tools/changesets/changelog/errors/ChangelogFormatError.ts";
+import { checkMigrationNote } from "#tools/changesets/changelog/utils/checkMigrationNote.ts";
 import { parseChangeLines } from "#tools/changesets/changelog/utils/parseChangeLines.ts";
 import type {
   ChangeLine,
   CheckedSummary,
-  MigrationNote,
 } from "#tools/changesets/changelog/types";
 
 interface Block {
@@ -54,40 +51,8 @@ function listBlocks(lines: readonly string[]): Block[] {
   return blocks;
 }
 
-function countWords({ text, steps }: MigrationNote) {
-  return filter(split(join([text, ...steps], " "), /\s+/u), (word) => {
-    return word !== "";
-  }).length;
-}
-
 function readChange(source: string, firstLine: number): ChangeLine | undefined {
   return parseChangeLines(source, { hashes: false, firstLine })[0];
-}
-
-function checkMigration(migration: MigrationNote, line: number) {
-  const words = countWords(migration);
-  const steps = migration.steps.length;
-  const problems: ChangelogFormatError[] = [];
-
-  if (words > migrationCaps.words) {
-    problems.push(
-      new ChangelogFormatError(
-        `A Migrate: note holds ${words} words, over the ${migrationCaps.words}-word cap`,
-        line,
-      ),
-    );
-  }
-
-  if (steps > migrationCaps.steps) {
-    problems.push(
-      new ChangelogFormatError(
-        `A Migrate: note holds ${steps} steps, over the ${migrationCaps.steps}-step cap`,
-        line,
-      ),
-    );
-  }
-
-  return problems;
 }
 
 function checkBlock(
@@ -144,7 +109,7 @@ function checkBlock(
   if (change.migration == null || !opensNote) {
     problems.push(new ChangelogFormatError(outsideFormat, noteLine));
   } else {
-    problems.push(...checkMigration(change.migration, noteLine));
+    problems.push(...checkMigrationNote(change.migration, noteLine));
   }
 
   return { change, problems };

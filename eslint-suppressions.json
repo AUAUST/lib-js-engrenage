@@ -166,57 +166,7 @@
       "count": 1
     }
   },
-  "src/tools/changesets/changelog/utils/checkChangesetSummary.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/changesets/changelog/utils/parseChangeLines.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/defaults/operations/createDefaultsPlugin.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/defaults/operations/createUpstreamRules.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/defaults/rules/docTags.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/defaults/rules/namingConvention.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/defaults/utils/defineDocRequirementRule.ts": {
-    "engrenage/max-lines-per-function": {
-      "count": 2
-    }
-  },
-  "src/tools/eslint/defaults/utils/readDocumentedSignature.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
   "src/tools/eslint/operations/createPackRules.ts": {
-    "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/eslint/rules/apiInterface.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/tools/extendo/operations/explainStaleBarrel.ts": {
     "engrenage/max-private-members": {
       "count": 1
     }
@@ -232,11 +182,6 @@
     }
   },
   "src/tools/lefthook/setup/syncLefthookConfig.ts": {
-    "engrenage/cognitive-complexity": {
-      "count": 1
-    }
-  },
-  "src/tools/metalbrain/operations/findHookBypass.ts": {
     "engrenage/cognitive-complexity": {
       "count": 1
     }
@@ -289,11 +234,6 @@
   },
   "src/tools/typescript/setup/syncTsconfigFiles.ts": {
     "engrenage/max-private-members": {
-      "count": 1
-    }
-  },
-  "src/tools/uv/operations/checkPyprojectTable.ts": {
-    "engrenage/cognitive-complexity": {
       "count": 1
     }
   },

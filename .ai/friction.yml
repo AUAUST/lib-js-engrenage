@@ -433,6 +433,7 @@ taps:
   - {id: FR-cbbaf3, at: 2026-12-29T17:47:45Z}
   - {id: FR-fe78d8, at: 2026-12-29T17:48:36Z, note: zsh-only syntax refused in a long command}
   - {id: FR-9bc30a, at: 2026-12-29T17:49:51Z}
+  - {id: FR-8f4ebb, at: 2026-12-29T20:37:05Z, note: tests signing commits with the developer key}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
