@@ -4,12 +4,11 @@ import { dirname, join, sep } from "node:path";
 
 import type { Rule } from "eslint";
 
-import { some } from "@auaust/toolkit/array";
+import { hasErrorCode } from "@auaust/toolkit/error";
 import { startsWith } from "@auaust/toolkit/string";
 
 import { constantsRoleName } from "#batiment/roles/constants";
 import { isTypeOnlyNode, visitImportSources } from "#batiment/typescript";
-import { hasErrorCode } from "#foundation/thrown";
 import { defineRoleRule } from "#tools/eslint/utils/defineRoleRule.ts";
 import type { File } from "#types";
 
@@ -23,7 +22,7 @@ function resolveSpecifier(from: File, specifier: string): File | undefined {
   try {
     return createRequire(from).resolve(specifier);
   } catch (error) {
-    if (some(unresolvedCodes, (code) => hasErrorCode(error, code))) {
+    if (hasErrorCode(error, ...unresolvedCodes)) {
       return;
     }
 

@@ -34,56 +34,32 @@ taps:
   - {id: FR-7db798, at: 2026-11-29T15:17:07Z, note: also on adding a barrelled util}
   - {id: FR-990e2d, at: 2026-11-29T22:17:48Z, note: barrel export before sync}
   - {id: FR-a5d46d, at: 2026-11-30T14:25:21Z, note: indented skill-file marker}
-  - {id: FR-84532a, at: 2026-11-30T14:27:15Z, note: met again in a for loop over commits}
-  - {id: FR-98ed18, at: 2026-11-30T15:31:01Z, note: "recurred in #1110 review"}
   - {id: FR-457bf2, at: 2026-11-30T18:23:39Z, note: no sync option raises caps on a user decision; edited word-caps.json to the reported counts}
-  - {id: FR-fdcc37, at: 2026-12-02T16:58:11Z, note: zsh = expansion in echo separator}
   - {id: FR-990e2d, at: 2026-12-02T17:13:02Z, note: sync fails on a new domain index}
   - {id: FR-990e2d, at: 2026-12-02T17:16:54Z, note: "again for renderIssueSearch in #1119"}
-  - {id: FR-fdcc37, at: 2026-12-02T17:20:16Z, note: zsh = word in echo separator}
-  - {id: FR-fdcc37, at: 2026-12-02T17:23:25Z, note: echo separator starting with =}
-  - {id: FR-98ed18, at: 2026-12-02T17:33:08Z, note: zsh unquoted grep --include glob}
   - {id: FR-990e2d, at: 2026-12-02T17:41:25Z, note: "Moving findShortName from drafts to reads, and adding reads exports, needed two hand edits of barrels before sync ran"}
-  - {id: FR-98ed18, at: 2026-12-02T17:46:37Z, note: unquoted grep --include glob in zsh}
-  - {id: FR-fdcc37, at: 2026-12-02T18:04:59Z, note: echo separator starting with =}
   - {id: FR-4f1bf0, at: 2026-12-02T18:13:09Z, note: "grep is ugrep, bounded repeats fail"}
   - {id: FR-990e2d, at: 2026-12-02T18:26:31Z, note: "also after renaming modules: stale barrel lines removed by hand"}
-  - {id: FR-fdcc37, at: 2026-12-02T18:28:50Z, note: zsh = word expansion}
-  - {id: FR-fdcc37, at: 2026-12-02T18:50:13Z, note: zsh equals-word expansion}
   - {id: FR-a95e52, at: 2026-12-03T14:28:27Z, note: recurred on metalbrain stats at session start}
-  - {id: FR-fdcc37, at: 2026-12-03T17:54:12Z, note: zsh expands a word starting with =}
   - {id: FR-37dbe0, at: 2026-12-03T18:45:57Z, note: cat -A on macOS}
   - {id: FR-c72c82, at: 2026-12-03T20:28:39Z, note: "help layout capture: stubbed isTTY again ignored NO_COLOR; stripped ANSI with perl"}
-  - {id: FR-fdcc37, at: 2026-12-04T09:56:45Z, note: zsh = word expansion}
   - {id: FR-f8b6a2, at: 2026-12-04T10:40:40Z, note: "cross-repo parent interscript#146 Planning blocks engrenage #1142"}
-  - {id: FR-98ed18, at: 2026-12-04T10:40:54Z, note: unquoted grep include glob}
   - {id: FR-f8b6a2, at: 2026-12-04T10:48:36Z, note: "the earlier merge note about interscript#146 and #1142 was a mistaken merge; disregard it"}
   - {id: FR-22ab8e, at: 2026-12-04T12:00:29Z, note: macOS lacks timeout command}
-  - {id: FR-98ed18, at: 2026-12-04T12:44:38Z, note: zsh unquoted grep --include glob}
-  - {id: FR-98ed18, at: 2026-12-04T17:01:06Z, note: zsh unquoted --include glob}
-  - {id: FR-98ed18, at: 2026-12-04T17:10:24Z, note: zsh glob in grep --include}
   - {id: FR-7db798, at: 2026-12-04T17:40:58Z, note: barrel export of a new util before sync}
   - {id: FR-cbbaf3, at: 2026-12-04T19:35:20Z, note: main checkout after a merge moved HEAD; pnpm engrenage vitest}
   - {id: FR-fe8a70, at: 2026-12-04T20:42:31Z, note: ugrep regex complexity limit}
-  - {id: FR-fdcc37, at: 2026-12-04T21:08:02Z, note: unquoted = word in echo separator}
-  - {id: FR-98ed18, at: 2026-12-04T21:08:18Z, note: again with --include=*.ts in an analyser run}
   - {id: FR-2388d0, at: 2026-12-04T21:10:59Z, note: metalbrain chain output filtered}
   - {id: FR-7db798, at: 2026-12-04T21:32:27Z, note: barrel export for new util before sync}
   - {id: FR-a95e52, at: 2026-12-04T21:32:33Z, note: pnpm deps verify before run}
-  - {id: FR-98ed18, at: 2026-12-04T21:38:25Z, note: "grep --include=*.ts unquoted under zsh, again"}
   - {id: FR-b27eb4, at: 2026-12-05T21:06:37Z, note: auto mode denies issue publish}
   - {id: FR-ba7d58, at: 2026-12-05T21:11:27Z, note: planning issue publish}
-  - {id: FR-98ed18, at: 2026-12-05T22:20:14Z, note: grep --include glob under zsh}
   - {id: FR-0ca5a2, at: 2026-12-05T22:26:17Z, note: issue publish under auto mode}
   - {id: FR-990e2d, at: 2026-12-06T00:19:39Z, note: moving formatMarkdownTable into foundation/markdown}
   - {id: FR-59a747, at: 2026-12-06T00:34:42Z, note: createTemporaryProject too}
-  - {id: FR-fdcc37, at: 2026-12-06T01:17:26Z, note: zsh = word expansion}
   - {id: FR-b63156, at: 2026-12-06T01:38:55Z, note: also \b word boundary ignored; perl -pi works}
-  - {id: FR-fdcc37, at: 2026-12-06T01:50:46Z, note: zsh equals-word expansion in echo separator}
-  - {id: FR-98ed18, at: 2026-12-06T11:23:10Z, note: Hit again in a grep over src with --include=*.ts; quoted the pattern}
   - {id: FR-3637ac, at: 2026-12-06T11:27:51Z, note: pnpm install required before metalbrain}
   - {id: FR-9faa0a, at: 2026-12-06T12:09:21Z, note: a python heredoc editing a test under tools/github; used the edit tool}
-  - {id: FR-98ed18, at: 2026-12-06T12:12:19Z, note: grep --include glob under zsh}
   - {id: FR-287d9a, at: 2026-12-06T12:13:59Z, note: "Answered: CLAUDE_PROJECT_DIR names the session start root in worktree sessions (hooks docs)"}
   - {id: FR-9faa0a, at: 2026-12-06T13:06:28Z, note: cd && git log chained with git merge-base; ran git -C alone}
   - {id: FR-75bb19, at: 2026-12-06T13:27:58Z, note: backlog facts word cap}
@@ -91,26 +67,20 @@ taps:
   - {id: FR-b92d98, at: 2026-12-06T17:34:31Z, note: chained commits after failed gate}
   - {id: FR-990e2d, at: 2026-12-06T17:34:31Z, note: barrel loaded before sync regenerates}
   - {id: FR-cbbaf3, at: 2026-12-07T14:38:57Z, note: pnpm deps check after sibling install}
-  - {id: FR-fdcc37, at: 2026-12-08T21:44:15Z, note: zsh '=' word expansion}
-  - {id: FR-98ed18, at: 2026-12-08T21:57:23Z, note: grep --include unquoted glob in zsh}
   - {id: FR-e8854b, at: 2026-12-08T22:29:08Z, note: web-fetch brief missing Thoroughness line}
   - {id: FR-e392f7, at: 2026-12-08T23:06:38Z, note: importEffects test timeout under concurrent gate}
   - {id: FR-990e2d, at: 2026-12-09T09:15:58Z, note: barrel export missing before sync}
   - {id: FR-6fe7ad, at: 2026-12-09T09:23:47Z, note: header line on closed issue draft}
-  - {id: FR-fdcc37, at: 2026-12-09T09:40:54Z, note: zsh equals-word expansion}
   - {id: FR-ebc3e0, at: 2026-12-09T12:23:43Z, note: planning issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-09T12:36:01Z, note: "met again by the #1225 worker"}
   - {id: FR-5a66c1, at: 2026-12-09T12:52:11Z, note: jscpd step silent until scratch project declared jscpd; reran after symlinking it}
-  - {id: FR-fdcc37, at: 2026-12-09T16:10:43Z, note: zsh equals-word expansion}
   - {id: FR-10397a, at: 2026-12-10T15:31:08Z, note: sync loads a missing import alias}
-  - {id: FR-98ed18, at: 2026-12-10T15:31:09Z, note: unquoted zsh glob in grep --include}
   - {id: FR-ebc3e0, at: 2026-12-10T16:18:11Z, note: issue check rejects owner/repo#n refs}
   - {id: FR-ebc3e0, at: 2026-12-09T09:59:51Z, note: issue check reference form}
   - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check ref form}
   - {id: FR-ebc3e0, at: 2026-12-10T16:18:12Z, note: issue check rejects owner/repo#n}
   - {id: FR-b6be75, at: 2026-12-10T18:25:38Z, note: eslint unix formatter missing}
   - {id: FR-69f56d, at: 2026-12-10T18:39:20Z, note: instruction table cell cap}
-  - {id: FR-e53ef2, at: 2026-12-10T18:42:32Z, note: for loop over a space-separated name list in git grep search; listed the words inline}
   - {id: FR-75bb19, at: 2026-12-10T22:21:26Z, note: backlog fact word cap}
   - {id: FR-1da0ed, at: 2026-12-10T22:44:24Z, note: backlog relocate refuses entries naming two moved files}
   - {id: FR-3637ac, at: 2026-12-11T09:07:45Z, note: pnpm deps check before metalbrain}
@@ -118,183 +88,89 @@ taps:
   - {id: FR-ebc3e0, at: 2026-12-14T11:55:47Z, note: issue check refuses owner/repo#n refs}
   - {id: FR-ebc3e0, at: 2026-12-14T12:16:20Z, note: issue check reference form}
   - {id: FR-990e2d, at: 2026-12-14T12:40:26Z, note: sync refuses new barrel export}
-  - {id: FR-98ed18, at: 2026-12-14T13:54:14Z, note: unquoted grep --include glob in zsh}
   - {id: FR-bd655b, at: 2026-12-16T15:24:36Z, note: stale install blocks metalbrain}
-  - {id: FR-fdcc37, at: 2026-12-16T15:24:37Z, note: zsh expands =-prefixed separator word}
   - {id: FR-2bbbbc, at: 2026-12-19T16:45:08Z, note: worktree isolation refuses main-checkout report path}
   - {id: FR-10397a, at: 2026-12-19T19:43:46Z, note: src/foundation/references}
-  - {id: FR-98ed18, at: 2026-12-19T20:45:20Z, note: same abort on a data/*.md argument and an --include glob}
-  - {id: FR-98ed18, at: 2026-12-20T12:26:59Z, note: zsh glob in grep --include}
   - {id: FR-589ee2, at: 2026-12-20T13:45:29Z, note: shell working directory after cd}
-  - {id: FR-98ed18, at: 2026-12-20T14:13:10Z, note: unquoted --include glob}
   - {id: FR-589ee2, at: 2026-12-20T14:13:12Z, note: cd in a read call moved later relative paths}
   - {id: FR-7ef002, at: 2026-12-20T14:48:44Z, note: agents stats former file formats}
-  - {id: FR-98ed18, at: 2026-12-20T14:48:47Z, note: unquoted glob in zsh}
   - {id: FR-7ef002, at: 2026-12-20T15:40:45Z, note: agents stats aborts on one invalid run file}
   - {id: FR-2bbbbc, at: 2026-12-20T15:44:17Z, note: worktree gate on a shared checkout}
-  - {id: FR-98ed18, at: 2026-12-20T16:07:54Z, note: unquoted grep include glob in zsh}
-  - {id: FR-fdcc37, at: 2026-12-20T16:24:50Z, note: zsh equals expansion in echo separator}
-  - {id: FR-98ed18, at: 2026-12-20T18:46:05Z}
-  - {id: FR-98ed18, at: 2026-12-20T18:50:40Z, note: audit grep over data}
   - {id: FR-af1b0a, at: 2026-12-20T20:16:27Z, note: ugrep regex complexity limit}
   - {id: FR-b6be75, at: 2026-12-20T20:33:05Z, note: eslint unix formatter removed}
   - {id: FR-4fb676, at: 2026-12-21T21:08:33Z, note: pnpm verifyDepsBeforeRun refusing metalbrain}
   - {id: FR-760dde, at: 2026-12-21T21:23:02Z, note: "cd src/nexus in one of several parallel calls moved the cwd; the next four calls failed, 2026-12-21"}
   - {id: FR-589ee2, at: 2026-12-21T22:05:08Z, note: shell working directory persisting between calls}
-  - {id: FR-fdcc37, at: 2026-12-21T22:33:38Z, note: zsh expands a word starting with =}
   - {id: FR-bf2694, at: 2026-12-21T22:38:50Z, note: log entry word cap found only on refusal}
   - {id: FR-10397a, at: 2026-12-21T23:38:49Z, note: engrenage sync after adding a domain its own CLI loads}
-  - {id: FR-89af87, at: 2026-12-22T01:30:45Z, note: grep --include=*.ts unquoted again}
   - {id: FR-7db798, at: 2026-12-22T01:55:45Z, note: renaming a barrelled module}
-  - {id: FR-b551a3, at: 2026-12-04T20:42:39Z, note: zsh hook on bare = word}
-  - {id: FR-b551a3, at: 2026-12-16T15:41:20Z, note: zsh word starting with =}
-  - {id: FR-b551a3, at: 2026-12-19T17:16:14Z, note: zsh equals-word hook}
-  - {id: FR-b551a3, at: 2026-12-19T17:30:20Z}
-  - {id: FR-b551a3, at: 2026-12-19T17:51:32Z, note: zsh = expansion in echo separator}
-  - {id: FR-b551a3, at: 2026-12-19T20:16:31Z, note: zsh expands words starting with =}
-  - {id: FR-b551a3, at: 2026-12-22T01:58:12Z, note: zsh equals-word expansion}
-  - {id: FR-fdcc37, at: 2026-12-22T02:32:43Z, note: "extendo prep agent, twice"}
   - {id: FR-589ee2, at: 2026-12-22T03:04:05Z, note: working directory kept between shell calls}
-  - {id: FR-98ed18, at: 2026-12-22T03:11:50Z, note: zsh unmatched globs in grep options}
   - {id: FR-06f3f9, at: 2026-12-22T15:13:26Z, note: build fails on publishConfig exports of a removed package entry}
-  - {id: FR-98ed18, at: 2026-12-22T18:13:43Z, note: unquoted glob in a grep option}
-  - {id: FR-98ed18, at: 2026-12-22T18:48:14Z, note: zsh glob and equals expansion}
-  - {id: FR-98ed18, at: 2026-12-22T18:49:47Z, note: zsh word splitting and unmatched globs in ad hoc scans}
   - {id: FR-4c68c6, at: 2026-12-22T18:50:17Z, note: analyser reading three issues in a loop}
-  - {id: FR-98ed18, at: 2026-12-22T19:12:27Z, note: unquoted glob in zsh}
   - {id: FR-9494ec, at: 2026-12-22T19:15:27Z, note: commands absent or different on macOS}
   - {id: FR-4c68c6, at: 2026-12-22T19:15:30Z, note: gh issue list refused by a hook}
   - {id: FR-4c68c6, at: 2026-12-22T20:14:08Z}
-  - {id: FR-fdcc37, at: 2026-12-22T20:14:08Z}
   - {id: FR-f9f656, at: 2026-12-22T20:30:08Z, note: "metalbrain agents dispatch --brief with a variable path: refused with the whole command; literal path"}
-  - {id: FR-fdcc37, at: 2026-12-22T20:30:20Z, note: zsh expands words starting with =}
-  - {id: FR-98ed18, at: 2026-12-22T20:31:45Z, note: zsh glob in grep include option}
   - {id: FR-0a8012, at: 2026-12-22T20:37:51Z, note: cd persisting between Bash calls}
   - {id: FR-f9f656, at: 2026-12-22T20:57:58Z, note: "planning issue close through a shell function passing positional parameters: refused too; wrote each call out"}
   - {id: FR-7db798, at: 2026-12-22T21:47:48Z, note: engrenage sync cannot regenerate barrels it loads}
-  - {id: FR-98ed18, at: 2026-12-22T22:05:40Z, note: "unquoted --include glob in grep, batiment import search"}
   - {id: FR-10397a, at: 2026-12-22T22:21:34Z, note: "metalbrain/files: sync wrote the aliases but no domain index.ts and said nothing; a second sync filled one holding empty barrel blocks"}
-  - {id: FR-98ed18, at: 2026-12-22T22:30:26Z, note: merger search over extendo call sites}
-  - {id: FR-98ed18, at: 2026-12-22T22:42:03Z, note: zsh unmatched glob}
   - {id: FR-7db798, at: 2026-12-22T23:14:25Z}
   - {id: FR-261b1c, at: 2026-12-23T00:26:10Z, note: sync after adding a sub-domain}
-  - {id: FR-98ed18, at: 2026-12-23T00:28:05Z, note: unquoted glob in zsh}
   - {id: FR-2ff10d, at: 2026-12-23T00:39:52Z, note: engrenage sync cannot load after a module move}
-  - {id: FR-98ed18, at: 2026-12-23T00:39:55Z, note: unquoted --include glob under zsh}
   - {id: FR-4c68c6, at: 2026-12-23T01:02:00Z}
-  - {id: FR-98ed18, at: 2026-12-23T01:03:30Z, note: zsh expands an unquoted glob in an option value}
-  - {id: FR-b551a3, at: 2026-12-23T02:06:07Z, note: separator lines in zsh}
   - {id: FR-76cacf, at: 2026-12-23T02:18:42Z, note: eslint:fix leaves files unformatted}
   - {id: FR-7db798, at: 2026-12-23T02:56:42Z, note: sync cannot regenerate a barrel its own load needs}
   - {id: FR-2ad617, at: 2026-12-23T03:06:02Z, note: "metalbrain backlog has show, not read"}
   - {id: FR-62f388, at: 2026-12-23T03:19:01Z, note: new domain constants alias before sync}
-  - {id: FR-98ed18, at: 2026-12-23T03:50:57Z, note: zsh expansion in shell commands}
-  - {id: FR-b4501d, at: 2026-12-23T04:30:02Z, note: unmatched glob in zsh}
-  - {id: FR-b4501d, at: 2026-12-23T04:40:40Z, note: "unquoted globs aborted two inspection commands, checks included"}
   - {id: FR-9d2135, at: 2026-12-23T05:11:43Z}
   - {id: FR-b8db5e, at: 2026-12-23T05:11:45Z}
-  - {id: FR-b551a3, at: 2026-12-23T05:47:23Z, note: zsh expands unquoted = separators}
   - {id: FR-990e2d, at: 2026-12-23T07:50:15Z, note: again for tools/git and project/package}
-  - {id: FR-b4501d, at: 2026-12-23T07:50:17Z, note: unquoted --include glob aborted a grep}
   - {id: FR-4c68c6, at: 2026-12-23T08:01:37Z}
-  - {id: FR-98ed18, at: 2026-12-23T08:01:39Z}
   - {id: FR-3723a9, at: 2026-12-23T09:23:26Z, note: issue contract word cap per Decisions entry}
-  - {id: FR-fdcc37, at: 2026-12-23T09:39:09Z}
   - {id: FR-fd816b, at: 2026-12-23T09:56:17Z, note: engrenage sync cannot repair a barrel listing a deleted module}
   - {id: FR-990e2d, at: 2026-12-23T10:05:12Z}
-  - {id: FR-98ed18, at: 2026-12-23T10:18:31Z, note: zsh fails grep --include=*.ts unquoted}
   - {id: FR-990e2d, at: 2026-12-23T10:26:01Z, note: new batiment util imported by project/structure}
-  - {id: FR-fdcc37, at: 2026-12-23T10:27:19Z, note: also a quoted shell variable refused in a metalbrain command}
-  - {id: FR-b4501d, at: 2026-12-23T10:43:28Z, note: unquoted glob in a shell argument}
-  - {id: FR-98ed18, at: 2026-12-23T10:58:51Z, note: zsh glob in grep --include}
   - {id: FR-4c68c6, at: 2026-12-23T11:31:16Z, note: shell commands refused by hooks}
-  - {id: FR-8bd0ad, at: 2026-12-23T11:38:27Z, note: "worker on #743: bare ====== separator"}
   - {id: FR-fd816b, at: 2026-12-23T11:52:49Z, note: sync cannot load a barrel lacking a new util}
-  - {id: FR-8bd0ad, at: 2026-12-23T12:21:18Z, note: "merger on #1334: bare ======= separator"}
   - {id: FR-3723a9, at: 2026-12-23T13:09:12Z, note: word cap per Decisions entry only known at check}
-  - {id: FR-8bd0ad, at: 2026-12-23T13:09:15Z, note: shell separator word starting with = refused in zsh}
   - {id: FR-7db798, at: 2026-12-23T13:20:55Z, note: new util imported through a barrel}
-  - {id: FR-8bd0ad, at: 2026-12-23T13:20:58Z, note: echo of a separator starting with = refused again (#807)}
-  - {id: FR-98ed18, at: 2026-12-23T13:45:10Z, note: unmatched zsh globs abort the command}
-  - {id: FR-fdcc37, at: 2026-12-23T13:53:55Z, note: zsh expands a word starting with =}
-  - {id: FR-98ed18, at: 2026-12-23T14:11:47Z, note: "unquoted --include=*.ts again, thrice in one session"}
-  - {id: FR-b551a3, at: 2026-12-23T14:14:44Z, note: zsh expands an unquoted word starting with =}
   - {id: FR-7db798, at: 2026-12-23T14:27:41Z, note: sync blocked by a stale barrel}
-  - {id: FR-98ed18, at: 2026-12-23T14:57:25Z, note: unquoted glob in zsh}
-  - {id: FR-98ed18, at: 2026-12-23T15:28:30Z, note: unquoted --include=*.ts and a glob matching no suppressions file}
-  - {id: FR-84532a, at: 2026-12-23T15:29:38Z, note: zsh read :s in "$C:src/..." as a substitution modifier}
-  - {id: FR-20928b, at: 2026-12-23T15:29:42Z, note: "node command held in a variable, then a hook refused the = split flag"}
   - {id: FR-7db798, at: 2026-12-23T16:03:37Z, note: metalbrain commands while a worker edits src}
   - {id: FR-7db798, at: 2026-12-23T16:07:23Z, note: three barrels after moving and removing modules}
-  - {id: FR-98ed18, at: 2026-12-23T16:26:25Z, note: unquoted glob in a grep option}
-  - {id: FR-fdcc37, at: 2026-12-23T16:33:56Z, note: unquoted = separators in zsh}
   - {id: FR-7db798, at: 2026-12-23T16:46:03Z, note: moving a barrelled module}
   - {id: FR-990e2d, at: 2026-12-23T17:04:28Z, note: engrenage sync bootstrapping a barrel}
-  - {id: FR-4489d1, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
-  - {id: FR-fdc8ce, at: 2026-12-23T17:13:23Z, note: echo ===== separator refused again (2026-12-23)}
-  - {id: FR-202547, at: 2026-12-23T17:43:21Z, note: "extendo 0.2.0 update: same two traps, both retried quoted"}
   - {id: FR-fd816b, at: 2026-12-23T19:00:30Z, note: sync loads barrels of a moved domain}
-  - {id: FR-98ed18, at: 2026-12-23T19:31:50Z, note: unquoted glob in zsh}
-  - {id: FR-b551a3, at: 2026-12-23T19:38:38Z, note: zsh equals expansion}
   - {id: FR-76cacf, at: 2026-12-23T20:58:21Z, note: gate --all before gate --worktree}
   - {id: FR-10397a, at: 2026-12-23T21:11:00Z, note: sync fails when the lint config imports a new domain}
   - {id: FR-1da0ed, at: 2026-12-23T21:41:03Z, note: backlog relocate with two stale sites}
-  - {id: FR-98ed18, at: 2026-12-23T21:54:31Z, note: zsh expands unquoted = and glob arguments}
-  - {id: FR-98ed18, at: 2026-12-23T22:27:31Z, note: zsh expands unquoted --include globs}
-  - {id: FR-b551a3, at: 2026-12-23T22:47:06Z, note: zsh expands an unquoted word starting with an equals sign}
-  - {id: FR-98ed18, at: 2026-12-23T23:04:33Z, note: "git and plain grep, twice in one call"}
   - {id: FR-3723a9, at: 2026-12-23T23:04:36Z, note: a consent quoting its full question takes 32 of the 40 words}
-  - {id: FR-98ed18, at: 2026-12-23T23:32:32Z, note: unquoted glob in a grep option refused by zsh}
-  - {id: FR-fdcc37, at: 2026-12-24T01:05:36Z}
   - {id: FR-6f1205, at: 2026-12-24T01:28:23Z, note: bare pnpm exec eslint crash}
   - {id: FR-7db798, at: 2026-12-24T02:10:02Z}
   - {id: FR-990e2d, at: 2026-12-24T02:10:05Z}
   - {id: FR-3723a9, at: 2026-12-24T02:46:56Z, note: Word caps on issue draft entries}
-  - {id: FR-fdcc37, at: 2026-12-24T04:18:18Z, note: zsh equals expansion in echo}
-  - {id: FR-98ed18, at: 2026-12-24T05:02:08Z, note: "consultant on #1311: twice, plus a separator starting with an equals sign"}
-  - {id: FR-fe78d8, at: 2026-12-24T05:23:07Z, note: zsh-only parameter expansion refused by the shell guard}
-  - {id: FR-98ed18, at: 2026-12-24T06:04:36Z, note: unquoted --include glob in zsh}
   - {id: FR-1da0ed, at: 2026-12-24T06:23:01Z, note: backlog relocate refuses an entry with several moved sites}
   - {id: FR-3723a9, at: 2026-12-24T06:29:47Z, note: issue draft entry word cap}
-  - {id: FR-98ed18, at: 2026-12-24T06:59:29Z, note: "unquoted --include glob in zsh, unmatched, dropped the command"}
   - {id: FR-816674, at: 2026-12-24T07:14:25Z, note: "ESLint class in a script at 810e7c04a: crash in declareObject.ts:102; the unstable_native_nodejs_ts_config flag got past"}
   - {id: FR-7db798, at: 2026-12-24T07:21:38Z, note: deleting a module a generated barrel lists}
-  - {id: FR-fdcc37, at: 2026-12-24T07:33:16Z}
   - {id: FR-97dfcb, at: 2026-12-24T12:42:37Z, note: BSD sed without word boundaries}
-  - {id: FR-98ed18, at: 2026-12-24T12:51:44Z, note: zsh expands unquoted grep --include globs}
   - {id: FR-4f3361, at: 2026-12-24T13:05:20Z, note: "2026-12-24, 184efa096: crashes reading 'schema' in declareObject, from loadStructureContract"}
   - {id: FR-884402, at: 2026-12-24T15:21:23Z, note: same agents load loop refused again; agents load on 16 roles took over 120 s in one command}
-  - {id: FR-fdcc37, at: 2026-12-24T15:38:57Z, note: "2026-12-24 writer session, three calls refused at once"}
-  - {id: FR-98ed18, at: 2026-12-24T15:38:58Z, note: 2026-12-24 grep --include unquoted}
-  - {id: FR-34cbae, at: 2026-12-24T15:53:12Z, note: "same rejection for set -- ${=w}"}
   - {id: FR-760dde, at: 2026-12-24T15:53:15Z, note: cd into data/metalbrain/skills kept as cwd broke a parallel call reading by relative path}
-  - {id: FR-98ed18, at: 2026-12-24T15:56:55Z, note: unquoted packages/*/src pathspec aborted a git diff}
   - {id: FR-0a8012, at: 2026-12-24T16:19:18Z, note: relative cd persisting between shell calls}
   - {id: FR-434fc2, at: 2026-12-24T16:52:27Z, note: "run 51620047698, exit 0 with empty output"}
-  - {id: FR-610558, at: 2026-12-24T18:07:37Z, note: unquoted glob or = argument in zsh}
-  - {id: FR-fdc8ce, at: 2026-12-24T18:46:10Z, note: zsh = expansion}
-  - {id: FR-610558, at: 2026-12-24T19:20:45Z, note: zsh globs}
   - {id: FR-db4b55, at: 2026-12-24T19:20:48Z, note: variables in metalbrain arguments}
   - {id: FR-10397a, at: 2026-12-24T19:57:06Z, note: engrenage sync loading moved modules}
   - {id: FR-10397a, at: 2026-12-24T20:07:47Z, note: "also when deleting a module: the old barrel line fails sync at load"}
-  - {id: FR-98ed18, at: 2026-12-24T20:19:32Z, note: unquoted glob or = argument in zsh}
-  - {id: FR-98ed18, at: 2026-12-24T20:27:15Z, note: "unquoted ===== as an echo separator, and --include=*.ts"}
-  - {id: FR-98ed18, at: 2026-12-24T20:31:51Z, note: zsh unquoted glob in grep options}
-  - {id: FR-fdcc37, at: 2026-12-24T21:14:02Z}
-  - {id: FR-98ed18, at: 2026-12-24T21:20:54Z, note: unquoted ===== separator and unquoted --include glob}
   - {id: FR-10397a, at: 2026-12-24T21:56:05Z, note: moving formatSyncResult and filterAgents broke sync and the hooks until barrels were edited by hand}
   - {id: FR-9bc30a, at: 2026-12-24T22:39:40Z, note: "No other gate running: syncWorkspaceFile and runTool each timed out on their first test, passed alone"}
   - {id: FR-9bc30a, at: 2026-12-24T23:09:52Z, note: "hashTrees.test.src.ts failed the commit gate at load 19-24 once, then passed alone and on retry"}
   - {id: FR-9bc30a, at: 2026-12-24T23:15:26Z, note: "batiment structure.test.src timed out the commit gate at load 25, passed alone in 3.5 s"}
-  - {id: FR-610558, at: 2026-12-24T23:42:39Z, note: unquoted --include glob in zsh}
   - {id: FR-4c68c6, at: 2026-12-24T23:48:41Z, note: gh issue view refused by hook}
   - {id: FR-117305, at: 2026-12-24T23:48:42Z, note: cd in a Bash call moves the session directory}
-  - {id: FR-fdc8ce, at: 2026-12-25T00:32:48Z, note: zsh expansion of unquoted words}
-  - {id: FR-b4501d, at: 2026-12-25T00:50:49Z, note: zsh expands an unquoted glob in a command}
   - {id: FR-990e2d, at: 2026-12-25T00:50:57Z, note: barrel loaded by the config lacks a new export}
   - {id: FR-9bc30a, at: 2026-12-25T01:10:27Z, note: "two refusals at load 30-45, passed on retry"}
   - {id: FR-9bc30a, at: 2026-12-25T01:28:39Z, note: "worktree gate: 4 tests timed out at a load of 33 to 35"}
-  - {id: FR-98ed18, at: 2026-12-25T01:31:44Z, note: unquoted glob options in zsh}
   - {id: FR-9bc30a, at: 2026-12-25T02:04:55Z, note: "stop gate and worktree gate run at once, load 61"}
   - {id: FR-9bc30a, at: 2026-12-25T02:40:45Z, note: "worktree gate in a fresh worktree, load about 40: three timeouts, passing alone"}
   - {id: FR-990e2d, at: 2026-12-25T03:06:47Z, note: "again for #1398: two new names in metalbrain barrels"}
@@ -302,49 +178,23 @@ taps:
   - {id: FR-fd816b, at: 2026-12-25T03:23:40Z, note: operations moved into a new sub-domain; restored the barrel by hand}
   - {id: FR-9bc30a, at: 2026-12-25T03:29:08Z, note: "gate and commit refused on two other tests, load near 40"}
   - {id: FR-fd816b, at: 2026-12-25T04:02:55Z, note: hand-edited barrel after a new module}
-  - {id: FR-14b095, at: 2026-12-25T04:17:35Z, note: zsh expanding unquoted words}
   - {id: FR-9bc30a, at: 2026-12-25T04:27:45Z, note: "full gate at a load near 38, its own work included: shippedDataImports and hashTrees timed out at 5 s"}
-  - {id: FR-e53ef2, at: 2026-12-25T04:57:17Z, note: zsh word splitting in commands}
   - {id: FR-9bc30a, at: 2026-12-25T05:24:43Z, note: "listChangedLines timed out at 5s, load 15, in a run of 121 files"}
   - {id: FR-9bc30a, at: 2026-12-25T05:44:34Z, note: listChangedLines spawned a child loading the whole engrenage config through createGitRepository; it no longer does}
   - {id: FR-884402, at: 2026-12-25T05:46:41Z, note: metalbrain commands in a shell loop}
   - {id: FR-4c68c6, at: 2026-12-25T05:58:46Z, note: gh issue view}
   - {id: FR-9bc30a, at: 2026-12-25T06:03:18Z, note: "six 5 s timeouts at load 54, a build run beside the full gate; none alone at 46"}
-  - {id: FR-5847b4, at: 2026-12-22T02:19:17Z, note: zsh = expansion}
-  - {id: FR-5847b4, at: 2026-12-22T18:48:56Z, note: zsh expands echo separators starting with =}
-  - {id: FR-5847b4, at: 2026-12-22T18:50:00Z, note: zsh expanding a separator word starting with =}
-  - {id: FR-5847b4, at: 2026-12-22T18:50:14Z, note: quoted-less separator in an analyser run}
-  - {id: FR-5847b4, at: 2026-12-22T19:11:08Z, note: zsh expands a separator word starting with =}
-  - {id: FR-5847b4, at: 2026-12-22T20:09:35Z, note: zsh = expansion}
-  - {id: FR-5847b4, at: 2026-12-22T22:53:54Z, note: zsh expands a leading =}
-  - {id: FR-5847b4, at: 2026-12-22T23:05:30Z, note: zsh `=` separator in echo}
-  - {id: FR-5847b4, at: 2026-12-23T16:07:25Z, note: "whole call refused, rerun"}
-  - {id: FR-5847b4, at: 2026-12-23T22:13:50Z, note: zsh expands words starting with =}
-  - {id: FR-5847b4, at: 2026-12-23T22:22:12Z, note: zsh expands unquoted ==== separators}
-  - {id: FR-5847b4, at: 2026-12-24T15:21:21Z, note: "analyser on funnelling: two calls refused on 2026-12-24"}
-  - {id: FR-5847b4, at: 2026-12-25T06:13:30Z, note: echo separator starting with = in zsh}
-  - {id: FR-5847b4, at: 2026-12-25T06:19:50Z, note: separator word refused twice in a shape session}
   - {id: FR-990e2d, at: 2026-12-25T06:33:18Z, note: engrenage sync with a barrel missing a new export}
   - {id: FR-261b1c, at: 2026-12-25T08:20:54Z, note: new domain constants imported by engrenage builtins}
-  - {id: FR-5847b4, at: 2026-12-25T08:49:58Z, note: "also an unquoted list variable not split into words, in two commands"}
-  - {id: FR-5847b4, at: 2026-12-25T08:56:06Z, note: a separator word opening with = after echo}
-  - {id: FR-5847b4, at: 2026-12-25T09:00:41Z, note: unquoted --include glob of grep}
   - {id: FR-3723a9, at: 2026-12-25T19:42:43Z, note: issue draft entry over its word cap}
   - {id: FR-f751e2, at: 2026-12-25T21:27:44Z, note: pnpm refusing scripts until an install}
   - {id: FR-bdddad, at: 2026-12-25T21:34:41Z, note: "help.test.src.ts of bin/metalbrain at load 14, 1.7s alone; retried"}
-  - {id: FR-eb4aa9, at: 2026-12-25T23:45:30Z, note: shell hook on zsh split flag}
-  - {id: FR-98ed18, at: 2026-12-25T23:45:30Z, note: unquoted grep --include glob}
   - {id: FR-117305, at: 2026-12-25T23:45:30Z, note: cd kept across calls}
   - {id: FR-589ee2, at: 2026-12-26T00:24:17Z, note: shell directory persisting between calls}
   - {id: FR-ba6cf1, at: 2026-12-26T00:37:10Z, note: metalbrain arguments in shell variables}
-  - {id: FR-fdc8ce, at: 2026-12-26T00:46:28Z, note: zsh expanding a bare ===== separator}
-  - {id: FR-5847b4, at: 2026-12-26T01:01:30Z, note: zsh = expansion in separators}
   - {id: FR-b8db5e, at: 2026-12-26T02:05:19Z, note: gate tests timing out at 5 s under load}
-  - {id: FR-b4501d, at: 2026-12-26T02:13:32Z, note: zsh glob in grep --include}
   - {id: FR-10397a, at: 2026-12-26T02:29:31Z, note: adding a domain with an extension.ts}
-  - {id: FR-98ed18, at: 2026-12-26T02:58:41Z, note: unquoted glob in a grep option under zsh}
   - {id: FR-71e24f, at: 2026-12-26T03:21:56Z, note: "deleting a module a barrel lists, and an extension the builtins barrel lists, blocked codegen and sync until both were edited by hand"}
-  - {id: FR-fdcc37, at: 2026-12-26T06:37:15Z, note: dash separators used after the refusal}
   - {id: FR-612371, at: 2026-12-26T06:49:09Z, note: removing a module its barrel lists}
   - {id: FR-4c68c6, at: 2026-12-26T17:17:32Z}
   - {id: FR-35e21a, at: 2026-12-26T21:03:51Z, note: unquoted grep --include glob in zsh}
@@ -359,34 +209,22 @@ taps:
   - {id: FR-9494ec, at: 2026-12-27T01:59:32Z, note: git grep \b on macOS}
   - {id: FR-117305, at: 2026-12-27T01:59:36Z, note: cd persisting between shell calls}
   - {id: FR-21129d, at: 2026-12-27T01:59:54Z, note: draft emptied by its own script}
-  - {id: FR-fdcc37, at: 2026-12-27T02:01:17Z, note: zsh expands a word starting with =}
   - {id: FR-a80aff, at: 2026-12-27T02:01:19Z, note: dispatch guard on a parent issue}
   - {id: FR-3d32cd, at: 2026-12-27T02:25:04Z, note: extension files refusing slot schemas outside constants}
-  - {id: FR-610558, at: 2026-12-27T02:25:06Z, note: grep --include glob unquoted under zsh}
-  - {id: FR-06e68e, at: 2026-12-27T02:40:12Z, note: zsh-only syntax in a shell command}
   - {id: FR-8331d6, at: 2026-12-27T03:14:40Z, note: agent hooks load source mid-edit}
   - {id: FR-e77544, at: 2026-12-27T04:16:02Z, note: removed module still named by a barrel}
-  - {id: FR-610558, at: 2026-12-27T04:23:26Z, note: unquoted glob in zsh}
-  - {id: FR-98ed18, at: 2026-12-27T04:36:43Z, note: unquoted glob in zsh command}
   - {id: FR-7db798, at: 2026-12-27T04:50:46Z, note: Barrel naming deleted modules breaks engrenage}
-  - {id: FR-eb4aa9, at: 2026-12-27T05:52:37Z, note: zsh-only syntax in a command}
-  - {id: FR-2a44f6, at: 2026-12-27T08:09:09Z, note: zsh expanding a separator of equals signs}
-  - {id: FR-b551a3, at: 2026-12-27T09:31:00Z, note: unquoted zsh word starting with =}
   - {id: FR-dffcf9, at: 2026-12-27T10:20:59Z, note: foreign issue draft sections}
   - {id: FR-dffcf9, at: 2026-12-27T12:35:56Z, note: issue draft for another repository refusing Decisions}
   - {id: FR-3723a9, at: 2026-12-27T13:28:02Z, note: issue draft word caps on Decisions}
   - {id: FR-dffcf9, at: 2026-12-27T14:15:33Z, note: draft check on issues of another repository}
-  - {id: FR-98ed18, at: 2026-12-27T15:42:57Z, note: unquoted glob in a grep option}
   - {id: FR-2af10d, at: 2026-12-27T19:46:29Z, note: gh issue view refused}
-  - {id: FR-8bd0ad, at: 2026-12-27T19:46:30Z, note: unquoted = word in zsh}
-  - {id: FR-eb4aa9, at: 2026-12-27T21:40:07Z, note: zsh-only expansion in a shell command}
   - {id: FR-e3e1a3, at: 2026-12-27T23:21:56Z, note: package registry lookups through npm}
   - {id: FR-4c68c6, at: 2026-12-28T00:21:39Z, note: "gh issue list in a compound command, same refusal"}
   - {id: FR-3637ac, at: 2026-12-28T02:02:50Z, note: pnpm refusing scripts on outdated install}
   - {id: FR-886019, at: 2026-12-28T15:16:34Z, note: NODE_PATH inherited from a metalbrain session}
   - {id: FR-b10ca8, at: 2026-12-28T15:16:36Z, note: init test timing out under the whole suite}
   - {id: FR-9bc30a, at: 2026-12-28T16:49:36Z, note: "shippedDataImports then init timed out at 10000ms in two commit gates, 2026-12-28; the first passed alone in 4s"}
-  - {id: FR-98ed18, at: 2026-12-28T18:04:52Z, note: zsh glob in unquoted grep options}
   - {id: FR-fd816b, at: 2026-12-28T18:29:39Z, note: barrel naming a renamed module}
   - {id: FR-7db798, at: 2026-12-28T18:50:13Z, note: new barrel export needed before sync can run}
   - {id: FR-4c68c6, at: 2026-12-28T19:25:36Z, note: gh issue view refused by hook}
@@ -394,9 +232,6 @@ taps:
   - {id: FR-4f1d8a, at: 2026-12-28T19:47:04Z, note: commit subject over 72 characters}
   - {id: FR-9bc30a, at: 2026-12-28T20:58:09Z, note: commit gate timing out under load}
   - {id: FR-7c4198, at: 2026-12-28T22:50:45Z, note: metalbrain Bash hook on shell variables}
-  - {id: FR-84532a, at: 2026-12-29T00:01:31Z, note: "2026-12-29: $B:src/… in git show lost its path the same way"}
-  - {id: FR-89af87, at: 2026-12-29T00:01:36Z, note: "2026-12-29: ==N separators; also shell variables as metalbrain arguments, refused four times"}
-  - {id: FR-84532a, at: 2026-12-29T00:31:11Z, note: 'git show "$B:src/…" read `:s` too, printing the commit instead of the file'}
   - {id: FR-7db798, at: 2026-12-29T00:37:41Z, note: full sync fails on a new barrel member}
   - {id: FR-ea1474, at: 2026-12-29T00:56:10Z, note: tsdown --out-dir rewrites package.json exports}
   - {id: FR-1e716d, at: 2026-12-29T01:16:31Z, note: plain eslint binary crashing on the repository config}
@@ -415,29 +250,26 @@ taps:
   - {id: FR-00144e, at: 2026-12-28T23:55:03Z, note: gh issue view refused by hook}
   - {id: FR-00144e, at: 2026-12-29T01:33:10Z, note: gh issue view refused by hook}
   - {id: FR-9bc30a, at: 2026-12-29T02:13:54Z, note: listedPackages tests timing out in the full gate}
-  - {id: FR-8bd0ad, at: 2026-12-29T12:46:18Z, note: unquoted = separator in zsh echo}
   - {id: FR-559487, at: 2026-12-29T13:11:36Z, note: "committing #1471 and #1472 at load 135: 29 tests failed, two of them on assertions beside timed-out ones; all passed rerun alone"}
   - {id: FR-559487, at: 2026-12-29T13:22:28Z, note: "second commit of #1471 and #1472, started at load 15: listedPackages alone passed its 15.5 s limit"}
   - {id: FR-00144e, at: 2026-12-29T13:34:57Z, note: "gh issue view refused by hook, reviewing issues 1469 to 1476"}
-  - {id: FR-98ed18, at: 2026-12-29T13:35:06Z, note: zsh refuses unquoted `--include=*`}
   - {id: FR-559487, at: 2026-12-29T13:45:37Z, note: "metalbrain 0.6.4 commit at load 36 to 48: listedPackages took 30 s for its 25 s limit, 9 s alone at load 25"}
   - {id: FR-62f388, at: 2026-12-29T15:43:02Z}
-  - {id: FR-98ed18, at: 2026-12-29T15:58:45Z, note: zsh refuses an unquoted --include glob}
   - {id: FR-559487, at: 2026-12-29T16:10:23Z, note: "gate --all in the #1474 review at load 50: two listedPackages tests timed out at 25 s; the file passed alone"}
   - {id: FR-00144e, at: 2026-12-29T16:10:28Z, note: reading issues 1469 to 1476 for review}
-  - {id: FR-98ed18, at: 2026-12-29T16:10:30Z, note: zsh refuses an unmatched glob operand}
   - {id: FR-34468d, at: 2026-12-29T16:48:17Z, note: plain eslint fails outside engrenage}
   - {id: FR-9bc30a, at: 2026-12-29T16:59:32Z, note: listedPackages hit its 25 s limit under gate --all beside another gate; passed alone}
   - {id: FR-7db798, at: 2026-12-29T17:47:31Z}
   - {id: FR-990e2d, at: 2026-12-29T17:47:37Z}
   - {id: FR-cbbaf3, at: 2026-12-29T17:47:45Z}
-  - {id: FR-fe78d8, at: 2026-12-29T17:48:36Z, note: zsh-only syntax refused in a long command}
   - {id: FR-9bc30a, at: 2026-12-29T17:49:51Z}
   - {id: FR-8f4ebb, at: 2026-12-29T20:37:05Z, note: tests signing commits with the developer key}
   - {id: FR-8f4ebb, at: 2026-12-29T20:50:13Z, note: GIT_CONFIG_* variables are stripped by tests/setup.ts; only a git wrapper on PATH turns signing off}
   - {id: FR-612371, at: 2026-12-29T21:05:16Z, note: engrenage sync cannot load once src uses a new domain}
   - {id: FR-8f4ebb, at: 2026-12-29T21:46:24Z, note: GIT_CONFIG_GLOBAL is stripped too; two whole gate runs lost before the PATH shim}
   - {id: FR-4b6842, at: 2026-12-29T21:46:24Z, note: GIT_CONFIG_GLOBAL is stripped too; two whole gate runs lost before the PATH shim}
+  - {id: FR-fe2b31, at: 2026-12-30T12:45:36Z, note: ID list read from a file by command substitution}
+  - {id: FR-8f4ebb, at: 2026-12-30T14:44:42Z, note: "HOME set to a scratch directory whose .gitconfig turns signing off also works, without a shim"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -573,11 +405,6 @@ entries:
     subject: gh issue edit hook
     tried: "`--body-file $S/…` with a variable path in a compound command"
     stopped: hook rejects variable paths and the whole command; edited the file in one call, published with a literal path in another
-    created: 2026-11-23T00:00:00Z
-  - id: FR-34cbae
-    subject: PreToolUse Bash hook
-    tried: zsh `${=files}` word splitting in a lint command
-    stopped: the hook's shell parser rejects it as an invalid parameter name; wrote the list to a file and passed it through `xargs`
     created: 2026-11-23T00:00:00Z
   - id: FR-6ea522
     subject: unicorn/no-incorrect-template-string-interpolation
@@ -854,11 +681,6 @@ entries:
     tried: '"Files changed while the gate verified them" on `.ai/friction.md`'
     stopped: re-staged and retried, passed
     created: 2026-11-23T00:00:00Z
-  - id: FR-84532a
-    subject: zsh `"$c:AGENTS.md"`
-    tried: git show of a revision held in a variable
-    stopped: zsh read `:A` as its absolute-path modifier and mangled the revision; wrote `"${c}:AGENTS.md"`
-    created: 2026-11-23T00:00:00Z
   - id: FR-e986f2
     subject: "`.ai/stats` transcripts"
     tried: matching run records to Claude transcripts
@@ -938,11 +760,6 @@ entries:
     subject: engrenage sync, skill frontmatter
     tried: description with a colon
     stopped: YAML parse failure; rephrased without colon
-    created: 2026-11-23T00:00:00Z
-  - id: FR-34cbb7
-    subject: Bash safety check
-    tried: zsh `${(f)…}` loop with `cat` only, no removal
-    stopped: refused as unresolvable removal; reran as plain listing commands
     created: 2026-11-23T00:00:00Z
   - id: FR-0dd55e
     subject: commit gate verification
@@ -1419,31 +1236,16 @@ entries:
     tried: rm of two untracked .ai/reports files a handoff marks consumed
     stopped: classifier denial; left for the user
     created: 2026-11-30T15:23:27Z
-  - id: FR-98ed18
-    subject: zsh unquoted grep include glob
-    tried: grep --include=*.md
-    stopped: zsh no-match abort; quoted the glob
-    created: 2026-11-30T15:26:36Z
   - id: FR-fc63cc
     subject: agents hints temporal since
     tried: mapping rationale hints to sources
     stopped: hints flag temporal since and quoted terms; read each line by hand
     created: 2026-11-30T15:42:30Z
-  - id: FR-fdcc37
-    subject: zsh equals-word hook
-    tried: echo ==== as a separator
-    stopped: hook refused; quoted the separator
-    created: 2026-11-30T15:42:31Z
   - id: FR-d1e9b9
     subject: issue complexity lookup
     tried: gh project fields via graphql
     stopped: token lacks read:project; claimed issues to read draft frontmatter
     created: 2026-11-30T15:53:42Z
-  - id: FR-2f2de1
-    subject: unquoted variable as git add list
-    tried: git add $files in zsh
-    stopped: zsh never splits; reran through xargs
-    created: 2026-11-30T15:59:47Z
   - id: FR-795247
     subject: cut -c splits multibyte characters
     tried: cut -c1-400 on grep output of instructions
@@ -1589,11 +1391,6 @@ entries:
     tried: claim '#1144' '#1146'
     stopped: silent exit 1; bare numbers worked
     created: 2026-12-04T13:43:12Z
-  - id: FR-b541d5
-    subject: zsh hook rejects word starting with =
-    tried: shell word starting with =
-    stopped: hook refused; reworded (analyser)
-    created: 2026-12-04T13:43:13Z
   - id: FR-add939
     subject: codegen rule types removes sync barrel
     tried: enabling type-role barrels; gate ran codegen
@@ -1779,11 +1576,6 @@ entries:
     tried: echo =====, cat -A, git rm on a file to delete uncommitted
     stopped: hook refused =word, BSD cat lacks -A, git rm staged; quoted, used sed, unstaged
     created: 2026-12-06T13:01:32Z
-  - id: FR-e53ef2
-    subject: zsh unsplit loop variable
-    tried: for-loop passing a multi-word command path as $p to pnpm metalbrain
-    stopped: zsh passed it as one word; wrapped in sh -c
-    created: 2026-12-06T13:10:04Z
   - id: FR-6d87b6
     subject: engrenage build after pulling a release
     tried: pnpm build
@@ -1869,11 +1661,6 @@ entries:
     tried: pnpm metalbrain friction add piped to head -0 to silence it
     stopped: head errored and the add ran, leaving a stray entry; closed it
     created: 2026-12-09T13:07:45Z
-  - id: FR-7a63d3
-    subject: zsh unsplit command variable
-    tried: chained metalbrain commands through an unquoted $m variable
-    stopped: zsh passed it as one word; reran with literal words
-    created: 2026-12-09T16:10:38Z
   - id: FR-0eb465
     subject: offline install missing metadata
     tried: pnpm install --offline after workspace change
@@ -1989,11 +1776,6 @@ entries:
     tried: pnpm metalbrain search
     stopped: ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; ran pnpm install --offline
     created: 2026-12-15T17:10:35Z
-  - id: FR-a8968e
-    subject: metalbrain friction add fields
-    tried: --details on friction add
-    stopped: unknown option; read --help for subject, tried, stopped
-    created: 2026-12-16T15:41:15Z
   - id: FR-f69cb1
     subject: eslint binary run directly
     tried: ran the eslint binary in a project with a TypeScript config
@@ -2024,11 +1806,6 @@ entries:
     tried: dispatched an analyser after syncing its new tools
     stopped: the session kept the old definition; only a new session loads it
     created: 2026-12-19T18:12:22Z
-  - id: FR-8bd0ad
-    subject: zsh `=` words in echo separators
-    tried: echo =====X between command parts
-    stopped: hook refused the call; quoted it
-    created: 2026-12-19T18:36:20Z
   - id: FR-589ee2
     subject: shell directory persisting across calls
     tried: read repo-relative paths after a cd in an earlier call
@@ -2049,11 +1826,6 @@ entries:
     tried: renaming a util and replacing its name across the domain, index included
     stopped: duplicate export lines in the index made sync and lint refuse to run; removed them by hand
     created: 2026-12-19T19:53:09Z
-  - id: FR-fe78d8
-    subject: shell hook refusing zsh expansion flags
-    tried: splitting a file list with a zsh parameter flag at the end of a long edit command
-    stopped: the hook refused the whole command; resent it through xargs
-    created: 2026-12-19T20:26:11Z
   - id: FR-af1b0a
     subject: grep regex complexity limit
     tried: grep -E with bounded .{0,200} context around an alternation on JSONL
@@ -2094,11 +1866,6 @@ entries:
     tried: gh issue list with a jq regex on bodies
     stopped: hook refuses it and planning issue search takes no regex; count left out
     created: 2026-12-20T20:16:22Z
-  - id: FR-89af87
-    subject: zsh traps in shell commands
-    tried: separator of equals signs, unquoted glob in a git pathspec and in grep --include, unsplit variable as a command path
-    stopped: hook refusal, no matches found, unknown command; quoted or rewritten as a function
-    created: 2026-12-20T20:20:06Z
   - id: FR-80a4e1
     subject: plain eslint run fails in engrenage
     tried: pnpm exec eslint on bin, scripts, tooling, tests
@@ -2194,11 +1961,6 @@ entries:
     tried: Copied the new dist beside the baseline one in the same package to compare the modules loaded
     stopped: The build imports @auaust/engrenage by name, so the new build loaded part of the old one; gave each build its own package copy
     created: 2026-12-22T01:30:33Z
-  - id: FR-b551a3
-    subject: shell refuses a bare word of equals signs
-    tried: printing a separator of equals signs between outputs
-    stopped: a hook refused it; quoted the word
-    created: 2026-12-22T01:57:03Z
   - id: FR-e3e1a3
     subject: reading a published package version
     tried: "`npm view`"
@@ -2254,11 +2016,6 @@ entries:
     tried: suppressing lint violations of moved code
     stopped: gate --all passed, gate --worktree then refused the new suppressions; removed them
     created: 2026-12-22T02:46:48Z
-  - id: FR-b12d1d
-    subject: zsh passes an unquoted variable as one argument
-    tried: grep options held in one variable
-    stopped: The search matched nothing and read as no use; reran through `git grep` with literal arguments
-    created: 2026-12-22T03:13:58Z
   - id: FR-c2defa
     subject: gate output piped to tail
     tried: full gate through a pipe to tail
@@ -2289,11 +2046,6 @@ entries:
     tried: name .engrenage/migrations.json, a file of the consumer checkout, in a shared fragment
     stopped: the check resolves every cited path in the current project; reworded without the path
     created: 2026-12-22T17:45:59Z
-  - id: FR-fdc8ce
-    subject: zsh expansion in shell commands
-    tried: echo of a bare ===== separator; grep with unquoted --include=*.md inside a function
-    stopped: zsh expanded both; quoted the separator, counted with a Python script instead
-    created: 2026-12-22T18:13:12Z
   - id: FR-4c68c6
     subject: gh issue view refused by hook
     tried: reading issues with gh issue view
@@ -2304,11 +2056,6 @@ entries:
     tried: reading whole resource and plan issues in one call
     stopped: sections past the output limit were left out; read again by section name
     created: 2026-12-22T18:14:06Z
-  - id: FR-20928b
-    subject: zsh word splitting
-    tried: Ran a command held in a shell variable, then the same with a function
-    stopped: zsh does not split an unquoted variable; a function worked
-    created: 2026-12-22T19:15:54Z
   - id: FR-22db33
     subject: Claude Code loads no instructions from a scratchpad
     tried: probe project with CLAUDE.md and rules under the session scratchpad
@@ -2329,11 +2076,6 @@ entries:
     tried: polling for a line starting with `gate <n>`
     stopped: output without a final newline glued the line to another, so the loop ran 30 minutes after the gate ended; stopped the task
     created: 2026-12-22T23:22:10Z
-  - id: FR-b4501d
-    subject: unquoted glob in a grep option under zsh
-    tried: grep with an unquoted --include pattern
-    stopped: zsh found no match; toolkit pick signature left unread, so pick was called wrongly
-    created: 2026-12-22T23:33:23Z
   - id: FR-37b6a3
     subject: fixture package exporting an absent instruction directory
     tried: export ./metalbrain/agents/*.md without the directory
@@ -2349,11 +2091,6 @@ entries:
     tried: gh issue view to read a planning issue
     stopped: hook refuses it; used planning issue read
     created: 2026-12-23T00:41:17Z
-  - id: FR-4489d1
-    subject: zsh expands a word starting with =
-    tried: echo ===== as an output separator
-    stopped: hook refused the command; dropped the separator
-    created: 2026-12-23T00:41:20Z
   - id: FR-57d24c
     subject: new repository ESLint rule breaks sync until its barrel lists it
     tried: engrenage sync to regenerate the tooling/eslint barrel after eslint.config.ts imports the rule
@@ -2374,16 +2111,6 @@ entries:
     tried: adding a `reads` record to instruction entries as issue 1317 states
     stopped: "`EntryShape.reads` already names sync resources in `nexus/extensions`; named the field `readings`"
     created: 2026-12-23T01:17:32Z
-  - id: FR-6d907a
-    subject: zsh word splitting
-    tried: passed ${r:+--agent "$r"} to agents load in a loop
-    stopped: zsh kept it one argument, unknown option; used --agent=<name>
-    created: 2026-12-23T01:48:47Z
-  - id: FR-610558
-    subject: zsh aborts on unquoted globs and signs
-    tried: chained reads with an unquoted = separator, --include=*.ts and a wildcard path
-    stopped: hook refusal or no matches found; quoted each argument
-    created: 2026-12-23T03:05:54Z
   - id: FR-0825ad
     subject: worktree gate rerun
     tried: editing a test while the gate ran in the background
@@ -2394,11 +2121,6 @@ entries:
     tried: a Decisions entry holding its premise and dropped alternative
     stopped: refused over 40 words, a cap the issue-drafts rule does not list; split it into two entries
     created: 2026-12-23T04:00:10Z
-  - id: FR-a62913
-    subject: zsh ${=VAR} word splitting in agent commands
-    tried: pass a file list held in a variable to eslint:fix
-    stopped: command hook parser refuses the expansion as invalid shell; listed the files literally
-    created: 2026-12-23T04:09:05Z
   - id: FR-810673
     subject: metalbrain planning issue read section names
     tried: "`read 1295 decisions`"
@@ -2414,11 +2136,6 @@ entries:
     tried: engrenage link listing extendo build state
     stopped: extendo, built by an older engrenage, records in `.engrenage/`, so its build shows as unrecorded; compared commits by hand
     created: 2026-12-23T05:03:54Z
-  - id: FR-202547
-    subject: zsh traps in search commands
-    tried: an unquoted `--include=*.ts` in grep and `echo =======`
-    stopped: zsh globbing dropped the search and the hook refused the echo; quoted both
-    created: 2026-12-23T08:35:39Z
   - id: FR-eaa85c
     subject: backlog relocate after a directory split
     tried: relocating a moved directory whose one file went elsewhere
@@ -2439,11 +2156,6 @@ entries:
     tried: telling an unexported path from a missing file by the error code of resolveModulePath
     stopped: both give ERR_MODULE_NOT_FOUND; one message covers both cases
     created: 2026-12-23T10:37:27Z
-  - id: FR-65d3f3
-    subject: zsh unmatched glob
-    tried: cat over a directory glob that did not exist
-    stopped: zsh dropped the whole command; listed the domain instead
-    created: 2026-12-23T12:29:58Z
   - id: FR-dd5ecc
     subject: "workspace #src/* alias"
     tried: "test fixture importing through #src/b in a workspace, as the issue's case states"
@@ -2524,11 +2236,6 @@ entries:
     tried: engrenage sync barrels after deleting the only module of a role directory
     stopped: sync kept the empty section markers in the index; deleted them by hand
     created: 2026-12-23T16:07:15Z
-  - id: FR-b5d015
-    subject: zsh expands a tilde in a parameter pattern
-    tried: stripping a git revision suffix with ${c%~1}
-    stopped: zsh read it as a directory stack entry; ran the script with sh
-    created: 2026-12-23T16:13:22Z
   - id: FR-f1d0f0
     subject: worktree install repoints shared git hooks
     tried: pnpm install in an agent worktree
@@ -2569,11 +2276,6 @@ entries:
     tried: mapValues over defined() of optional metadata fields and a contributed record
     stopped: type check still saw undefined, twice; restored the former code
     created: 2026-12-23T20:41:45Z
-  - id: FR-f7ad42
-    subject: backlog relocate on an entry with two stale sites
-    tried: relocating each moved file in turn
-    stopped: each call refuses the entry for its other stale site; not passed, reported
-    created: 2026-12-23T21:10:51Z
   - id: FR-34468d
     subject: pnpm exec eslint on eslint.config.ts
     tried: lint the repository with plain ESLint for a JSON report
@@ -2609,21 +2311,6 @@ entries:
     tried: bounded quantifiers around a match, case-insensitive
     stopped: search crashed with a regex complexity error
     created: 2026-12-24T00:49:02Z
-  - id: FR-db431f
-    subject: zsh hook refusing an unquoted separator
-    tried: echo of equals signs between outputs in a long command
-    stopped: whole command refused; split and rewritten
-    created: 2026-12-24T01:05:08Z
-  - id: FR-14b095
-    subject: zsh separators and globs in read commands
-    tried: echo ====== between files, unquoted --include=*.ts
-    stopped: a hook refused the first, zsh found no match for the second; reran quoted
-    created: 2026-12-24T01:06:18Z
-  - id: FR-6b6961
-    subject: backlog relocate refuses an entry with two moved sites
-    tried: relocating each moved site of one entry
-    stopped: each was refused for the other stale site; got past with a placeholder file at one old path
-    created: 2026-12-24T01:15:43Z
   - id: FR-119ad2
     subject: extension loading another domain's adapters
     tried: import() of the domain index, then of its own index
@@ -2634,11 +2321,6 @@ entries:
     tried: running init in a scratch project against a copy of the source
     stopped: the new config imports dist; got past by building, packing and unpacking it with linked dependencies and a stand-in pnpm
     created: 2026-12-24T02:35:30Z
-  - id: FR-eb4aa9
-    subject: shell guard on zsh word splitting
-    tried: "`${=c}` to split a variable in an inline loop"
-    stopped: 'hook parses commands as POSIX: "invalid parameter name"; moved the loop to a script run by bash'
-    created: 2026-12-24T03:39:34Z
   - id: FR-2f4dd5
     subject: shared session scratchpad between agents
     tried: unpacked a HEAD archive into scratchpad base
@@ -2694,26 +2376,11 @@ entries:
     tried: pnpm metalbrain backlog show with a PD- ID
     stopped: it accepts BL- IDs only without naming the pending log; used pending show
     created: 2026-12-24T13:40:11Z
-  - id: FR-2a44f6
-    subject: zsh expands words starting with =
-    tried: Printed a separator made of equal signs with echo
-    stopped: The shell guard refused two calls; used dashes
-    created: 2026-12-24T16:19:10Z
-  - id: FR-06e68e
-    subject: zsh expansion of unquoted words
-    tried: echo with a bare == separator, and grep --include=*.ts
-    stopped: hook refusal and a no-match error; quoted or removed the words and reran
-    created: 2026-12-24T16:23:33Z
   - id: FR-3f367c
     subject: planning issue check section order
     tried: a plan's Model section placed after Decisions
     stopped: the finding lists the order without saying where Model sections go; before Decisions passed
     created: 2026-12-24T17:56:44Z
-  - id: FR-ceb73f
-    subject: zsh subscript in git revision path
-    tried: '"$B[^:]*" in a sed program'
-    stopped: zsh read [ as a subscript; dropped the sed
-    created: 2026-12-24T18:00:31Z
   - id: FR-6c4db5
     subject: backlog commands named otherwise than planning issue ones
     tried: pnpm metalbrain backlog read <id>, as planning issue read
@@ -2799,16 +2466,6 @@ entries:
     tried: ran a script named fix.py right after the call writing it was refused
     stopped: another agent had left a fix.py there; it overwrote tests/helpers/checkOwnProject.ts, restored from HEAD; now a directory of my own
     created: 2026-12-25T06:13:20Z
-  - id: FR-5847b4
-    subject: zsh expands an echoed word starting with =
-    tried: printed `==` as a separator between commands
-    stopped: hook refused the whole command; reran it
-    created: 2026-12-25T06:13:22Z
-  - id: FR-236388
-    subject: zsh glob and = expansion
-    tried: one command reading many files with a glob and a separator of = signs
-    stopped: zsh refused the unmatched glob and a hook refused the = word; reran with neither
-    created: 2026-12-25T08:35:38Z
   - id: FR-a98097
     subject: engrenage vitest given test directories
     tried: running the metalbrain suites by directory
@@ -2994,11 +2651,6 @@ entries:
     tried: ran the build output tests with metalbrain linked
     stopped: Vite ran its config imports, so the source guard failed 23 tests; vitest.config.ts now lists it external
     created: 2026-12-27T08:49:28Z
-  - id: FR-25a9b2
-    subject: zsh = word as separator
-    tried: echo of a row of equals signs between two files
-    stopped: hook refused it as a command path; read the files apart
-    created: 2026-12-27T09:01:48Z
   - id: FR-b1b746
     subject: linked checkout brings a second yaml, unnameable in declarations
     tried: pnpm build on linked metalbrain
@@ -3114,11 +2766,6 @@ entries:
     tried: pnpm engrenage link protomatic in an interscript clone
     stopped: the config refuses the package the link would repair; symlinked it by hand
     created: 2026-12-28T00:30:50Z
-  - id: FR-05b171
-    subject: zsh function named like a shell alias
-    tried: defining function p in a Bash call
-    stopped: parse error on an alias; ran the script through sh
-    created: 2026-12-28T00:40:59Z
   - id: FR-9e71b7
     subject: waiting on a process with pgrep -f
     tried: polling until a test run ended
@@ -3164,11 +2811,6 @@ entries:
     tried: closing comments citing the consumer issue that confirmed the fix
     stopped: the write guard; restated without the reference
     created: 2026-12-28T02:23:53Z
-  - id: FR-8fe1ff
-    subject: zsh-only syntax in a shell command
-    tried: split a file list with the (f) expansion flag
-    stopped: the hook refused it; rewrote as a POSIX script
-    created: 2026-12-28T02:48:03Z
   - id: FR-886019
     subject: NODE_PATH inherited by agent shells
     tried: run the suite through pnpm
@@ -3209,11 +2851,6 @@ entries:
     tried: gh api on npm/cli#10301, then metalbrain planning issue read
     stopped: hook refuses gh, metalbrain knows registered repositories only; read npm's source instead
     created: 2026-12-28T17:52:44Z
-  - id: FR-9529e0
-    subject: zsh expands words starting with =
-    tried: echo ===== as a separator between issue reads
-    stopped: the shell hook refused it; reworded with dashes
-    created: 2026-12-28T18:18:30Z
   - id: FR-786177
     subject: minimatch escape in Node globs
     tried: escape() from minimatch on a directory passed to node:fs globSync and matchesGlob
@@ -3224,11 +2861,6 @@ entries:
     tried: codegen config then sync for tools/shopify
     stopped: ConfigInput imported a surface index sync does not create; wrote it by hand
     created: 2026-12-28T18:47:12Z
-  - id: FR-179191
-    subject: vitest dist grep matches name every chunk
-    tried: grep on a glob held in a variable under zsh
-    stopped: zsh passes it unsplit, file name too long; find | xargs
-    created: 2026-12-28T19:25:27Z
   - id: FR-06e89c
     subject: workspace without .workspace.json skipped silently
     tried: sync a sample app whose theme matched a workspace glob
@@ -3299,21 +2931,11 @@ entries:
     tried: stubbing eslint-plugin-sonarjs beside a packed engrenage
     stopped: the hook process still resolved the checkout copy, cause untraced; timed imports in isolation instead
     created: 2026-12-28T23:07:35Z
-  - id: FR-995cf7
-    subject: zsh glob refusing unquoted patterns
-    tried: unquoted `--include=*.ts` and `data/*.json` in searches
-    stopped: zsh fails the command on no match; searched the paths otherwise
-    created: 2026-12-28T23:17:25Z
   - id: FR-02f9ac
     subject: "nexus declareObject optional: true"
     tried: an optional config object with a required member
     stopped: absent, it resolves to {} and the member is reported required; used a computed default
     created: 2026-12-28T23:33:15Z
-  - id: FR-d0a9ce
-    subject: zsh modifier in git show of a base commit
-    tried: git show $B:src/file unquoted
-    stopped: zsh read :s as a modifier, bad substitution; quoted "$B"
-    created: 2026-12-28T23:54:35Z
   - id: FR-92b503
     subject: eslint:fix silent on an unsplit zsh file list
     tried: pnpm engrenage eslint:fix $F with a newline-joined list
@@ -3374,23 +2996,38 @@ entries:
     tried: pnpm exec eslint --format json on listed files, to read suppressed messages
     stopped: the config failed to resolve while discovering the context; measured lengths with a TypeScript script instead
     created: 2026-12-29T16:07:44Z
-  - id: FR-bd19b6
-    subject: pnpm refused by the Claude Code sandbox
-    tried: pnpm commands with global pnpm 12.31.0, project pinning 12.16.1, global storeDir set
-    stopped: store operation lock not writable (EPERM); ran them outside the sandbox
-    created: 2026-12-29T18:08:56Z
   - id: FR-8f4ebb
     subject: "full gate in the Claude Code sandbox: test commits signed with a hidden GPG key"
     tried: gate --all, then GIT_CONFIG_* variables, which the test setup deletes
     stopped: over 130 tests failed to commit; ran it with a git shim turning signing off
     created: 2026-12-29T20:14:06Z
-  - id: FR-194d62
-    subject: commit hook guard refuses a harmless command
-    tried: git commit --dry-run -uno in a scratch repository
-    stopped: the guard read the n of the untracked-files value as --no-verify
-    created: 2026-12-29T20:50:10Z
   - id: FR-4b6842
     subject: planning issue read fails in the sandbox
     tried: planning issue read in the command sandbox
     stopped: getaddrinfo ENOTFOUND api.github.com; passed with NODE_USE_ENV_PROXY=1 and the host allowed
     created: 2026-12-29T21:30:39Z
+  - id: FR-9435e8
+    subject: shell call hung on cat reading stdin
+    tried: a trial command holding a stray cat with no input
+    stopped: moved to background after 120 s; killed by pid outside the sandbox, then reran with stdin closed
+    created: 2026-12-30T11:46:45Z
+  - id: FR-fc7115
+    subject: allowed_domains refused on a pnpm metalbrain call
+    tried: planning issue read with api.github.com allowed
+    stopped: the command runs outside the sandbox, so the option is refused
+    created: 2026-12-30T14:23:52Z
+  - id: FR-bc3615
+    subject: verifyDepsBeforeRun during another agent's dependency update
+    tried: pnpm engrenage link --help while package.json awaited its install
+    stopped: every pnpm script refused; read the source, reran later
+    created: 2026-12-30T14:27:33Z
+  - id: FR-841ea7
+    subject: shared TMPDIR across Claude Code sessions
+    tried: gate --all logged to $TMPDIR/gate.log
+    stopped: another session overwrote the log with its own gate; reran the gate logging to the session scratchpad
+    created: 2026-12-30T14:44:45Z
+  - id: FR-2fcb99
+    subject: pnpm install in the Claude Code sandbox
+    tried: pnpm install with registry.npmjs.org allowed
+    stopped: store operation lock lies outside the writable paths; reran outside the sandbox
+    created: 2026-12-30T14:44:47Z

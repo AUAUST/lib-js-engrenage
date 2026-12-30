@@ -479,7 +479,7 @@
     "@arethetypeswrong/core": "^0.18.5",
     "@auaust/engrenage": "link:.",
     "@auaust/metalbrain": "^0.6.5",
-    "@auaust/toolkit": "^0.11.2",
+    "@auaust/toolkit": "^0.12.0",
     "@changesets/cli": "^3.0.3",
     "@clack/prompts": "^1.8.1",
     "@shopify/cli": "^5.0.1",
@@ -563,7 +563,7 @@
     }
   },
   "inlinedDependencies": {
-    "@auaust/toolkit": "0.11.2",
+    "@auaust/toolkit": "0.12.0",
     "@clack/core": "1.5.1",
     "@clack/prompts": "1.8.1",
     "fast-string-truncated-width": "3.0.3",

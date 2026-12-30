@@ -4,11 +4,12 @@ import { link, mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { setTimeout } from "node:timers/promises";
 
+import { hasErrorCode } from "@auaust/toolkit/error";
+
 import { isMissingError, readTextFile } from "#foundation/filesystem";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
 import { isProcessAlive } from "#foundation/processes/operations/isProcessAlive.ts";
 import { parseLockHolder } from "#foundation/processes/utils/parseLockHolder.ts";
-import { hasErrorCode } from "#foundation/thrown";
 import type { LockHolder } from "#foundation/processes/types";
 import type { File } from "#types";
 

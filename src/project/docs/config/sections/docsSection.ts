@@ -16,6 +16,7 @@ import {
 } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { entries, getOwn } from "@auaust/toolkit/object";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import { loadLazy } from "#foundation/modules";
 import { declareSection } from "#foundation/options";
@@ -73,13 +74,11 @@ function assertUniqueNames(
   const seen = new Set<string>();
 
   for (const { name } of declarations) {
-    if (seen.has(name)) {
+    if (!addIfAbsent(seen, name)) {
       throw new Error(
         `${option} declares the doc tag "@${name}" more than once`,
       );
     }
-
-    seen.add(name);
   }
 }
 

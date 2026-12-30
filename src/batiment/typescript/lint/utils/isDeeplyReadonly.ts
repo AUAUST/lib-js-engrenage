@@ -11,6 +11,7 @@ import {
 } from "typescript";
 
 import { every } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 const mutableCollections = new Set([
   "Array",
@@ -50,11 +51,9 @@ export function isDeeplyReadonly(
   checker: TypeChecker,
   seen = new Set<Type>(),
 ): boolean {
-  if (seen.has(type)) {
+  if (!addIfAbsent(seen, type)) {
     return true;
   }
-
-  seen.add(type);
 
   if (type.isUnionOrIntersection()) {
     return every(type.types, (member) => {

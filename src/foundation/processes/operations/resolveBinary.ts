@@ -5,11 +5,11 @@ import { dirname } from "node:path";
 import { parse, record, string, union } from "valibot";
 
 import { isString } from "@auaust/toolkit";
+import { hasErrorCode } from "@auaust/toolkit/error";
 
 import { packageJsonFile } from "#constants";
 import { resolve } from "#foundation/filesystem";
 import { readJsonValue } from "#foundation/json";
-import { hasErrorCode } from "#foundation/thrown";
 import type { Directory, File, KnownPackageName } from "#types";
 
 const binSchema = union([string(), record(string(), string())]);

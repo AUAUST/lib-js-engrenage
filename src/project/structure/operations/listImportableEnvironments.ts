@@ -12,6 +12,7 @@ import {
 import { awaitAll } from "@auaust/toolkit/async";
 import { uniqueBy } from "@auaust/toolkit/iterable";
 import { getOwn, keys, values } from "@auaust/toolkit/object";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import {
   getFileEnvironment,
@@ -253,11 +254,9 @@ export async function listImportableEnvironments(
     const { scopeDir } = scoped.context;
     const key = `${scopeDir}\0${name}`;
 
-    if (walked.has(key)) {
+    if (!addIfAbsent(walked, key)) {
       return [];
     }
-
-    walked.add(key);
 
     const own = await listScopeEnvironments(scoped, name);
 

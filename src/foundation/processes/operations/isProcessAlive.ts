@@ -1,4 +1,4 @@
-import { hasErrorCode } from "#foundation/thrown";
+import { hasErrorCode } from "@auaust/toolkit/error";
 
 /**
  * Whether a process runs under `pid`, one this user may not signal included.

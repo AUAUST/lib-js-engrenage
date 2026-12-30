@@ -22,6 +22,7 @@ agents:
     - BL-e2ac03
     - BL-a62742
     - BL-9eb91f
+    - BL-438421
 c12:
   purpose: Upstream c12 configuration loader issues.
   entries:
@@ -51,7 +52,6 @@ cli:
     - BL-f9b533
     - BL-97905e
     - BL-7578a5
-    - BL-988c9a
     - BL-00014b
 coding-style:
   purpose: Local coding conventions and linting.
@@ -443,8 +443,6 @@ toolkit:
     - BL-102287
     - BL-d98d8b
     - BL-8ba8a9
-    - BL-f91446
-    - BL-719310
     - BL-535832
     - BL-72ebe8
     - BL-747462
@@ -453,7 +451,6 @@ toolkit:
     - BL-a132ac
     - BL-cda57a
     - BL-d82d62
-    - BL-ef15c5
     - BL-d47c1b
 tsdown:
   purpose: "Generated tsdown build configuration: entries, outputs and declaration files."

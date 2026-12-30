@@ -3,6 +3,7 @@ import type { Rule, SourceCode } from "eslint";
 
 import { filter, find, includes, join, map } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import { split } from "@auaust/toolkit/string";
 
 import { readDocTag, type TagDeclaration } from "#project/docs";
@@ -221,11 +222,9 @@ function createChecker(
         continue;
       }
 
-      if (seen.has(tag.name) && read.declaration.multiple !== true) {
+      if (!addIfAbsent(seen, tag.name) && read.declaration.multiple !== true) {
         report(tag.range, "duplicate", { name: tag.name });
       }
-
-      seen.add(tag.name);
 
       const excluded = findExcluded(
         tags.slice(0, index),

@@ -1,7 +1,8 @@
 import { readlink } from "node:fs/promises";
 
+import { hasErrorCode } from "@auaust/toolkit/error";
+
 import { isMissingError } from "#foundation/filesystem";
-import { hasErrorCode } from "#foundation/thrown";
 
 /**
  * The raw target of the symlink at `path`, `undefined` when the path

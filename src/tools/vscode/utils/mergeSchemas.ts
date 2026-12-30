@@ -4,6 +4,7 @@ import { array, is, looseObject, optional, string } from "valibot";
 
 import { isArray } from "@auaust/toolkit";
 import { assemble, filter, map, toReversed } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import {
   applyJsonEdits,
@@ -85,13 +86,7 @@ export function mergeSchemas(
         return true;
       }
 
-      if (url !== entry.url || placed.has(matcher)) {
-        return false;
-      }
-
-      placed.add(matcher);
-
-      return true;
+      return url === entry.url && addIfAbsent(placed, matcher);
     });
   });
 

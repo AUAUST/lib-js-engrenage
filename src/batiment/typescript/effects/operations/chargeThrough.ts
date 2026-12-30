@@ -1,3 +1,5 @@
+import { addIfAbsent } from "@auaust/toolkit/setlike";
+
 import type {
   EffectCharge,
   LocalCall,
@@ -28,11 +30,9 @@ export function chargeThrough({
     runner !== undefined;
     runner = pending.pop()
   ) {
-    if (visited.has(runner)) {
+    if (!addIfAbsent(visited, runner)) {
       continue;
     }
-
-    visited.add(runner);
 
     for (const ran of runs.get(runner) ?? []) {
       charge({

@@ -2,6 +2,7 @@ import { findRunContext } from "@auaust/extendo";
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { assign } from "@auaust/toolkit/object";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import type { FoundConfig } from "@auaust/nexus/config";
 
 import { resolve } from "#foundation/filesystem";
@@ -29,11 +30,10 @@ const warnedRoots = new WeakMap<Reporter, Set<Directory>>();
 function warnMissingConfig(root: Directory, reporter: Reporter): void {
   const warned = warnedRoots.get(reporter) ?? new Set<Directory>();
 
-  if (warned.has(root)) {
+  if (!addIfAbsent(warned, root)) {
     return;
   }
 
-  warned.add(root);
   warnedRoots.set(reporter, warned);
 
   reporter.warn(`No engrenage config found in ${root}, using defaults`);

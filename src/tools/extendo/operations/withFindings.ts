@@ -1,4 +1,5 @@
 import { getRunContext, type RunSlot } from "@auaust/extendo";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import type { LoadedConfig } from "#project/config";
 
@@ -14,11 +15,9 @@ function printFindings(config: LoadedConfig): void {
   const printed = run.read(printedFindings);
 
   for (const { key, severity, message } of config.context.findings()) {
-    if (printed.has(key)) {
+    if (!addIfAbsent(printed, key)) {
       continue;
     }
-
-    printed.add(key);
 
     if (severity === "notice") {
       reporter.log(message);

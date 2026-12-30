@@ -6,6 +6,7 @@ import {
   some,
 } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import { endsWith, split, startsWith } from "@auaust/toolkit/string";
 
 import { anchorGlobs } from "#project/config/utils/anchorGlobs.ts";
@@ -60,13 +61,9 @@ export function createResourceIgnores(
     const group = getOrSet(groups, title, () => []);
 
     for (const line of lines) {
-      if (emitted.has(line)) {
-        continue;
+      if (addIfAbsent(emitted, line)) {
+        group.push(line);
       }
-
-      emitted.add(line);
-
-      group.push(line);
     }
   }
 

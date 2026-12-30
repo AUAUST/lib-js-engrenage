@@ -36,7 +36,7 @@ src/  foundation < batiment < project < tools < workflows  The published library
 │  ├─ processes  Prepare external processes: their binary, their arguments, how many run at once and the lock keeping two apart.
 │  ├─ references  Parse and render references to GitHub repositories and issues, in every form they are written in.
 │  ├─ shell  Parse shell commands into the simple commands they run, and quote words for them.
-│  ├─ thrown  Read thrown values of any type: as readable text, or by the code Node gives its errors.
+│  ├─ thrown  Read thrown values of any type as readable text.
 │  ├─ toml  Read and write TOML files as plain values, through confbox's parser and serializer.
 │  └─ yaml  Parse YAML files holding a mapping, and edit their documents while preserving formatting and comments.
 ├─ project/  #project/…  config < commands < languages < docs < baseline < format < limits < presets < roles < steps < sync < gate < cache < tsconfig < package < environments < build < workspaces < generators < structure  Tool-agnostic project models and contract domains.

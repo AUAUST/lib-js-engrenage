@@ -1,6 +1,5 @@
 purpose: Upstream @auaust/toolkit decisions that may affect engrenage.
 taps:
-  - {id: BL-f91446, at: 2026-12-05T21:39:33Z, note: "Missing log MI-c9c378: inline error-to-text conversion at 20 sites, e.g. src/metalbrain/records/operations/locateRecords.ts"}
   - {id: BL-747462, at: 2026-12-05T21:39:33Z, note: Semver toolkit requested again 2026-12-05; machinery was named as a possible home}
   - {id: BL-2fdd18, at: 2026-12-05T21:39:46Z, note: Debt marker at src/project/config/utils/flattenExtensions.ts:6 restates the guard locally}
 entries:
@@ -22,28 +21,16 @@ entries:
     want: toolkit adds `disposable` and `float16` to its `src.apis` in its own migration, once the release is out.
     done: toolkit's `engrenage.config.ts` enables both groups.
     created: 2026-11-22T00:00:00Z
-  - id: BL-f91446
-    title: Toolkit has no `error` domain for handling thrown values.
-    why: the `errors` module exports only `PipelineError`, `ReadonlyError` and `StateError`. Engrenage code that handles `unknown` thrown values works around the gap with `instanceof Error`, hand-rolled `String(value)` descriptions and try/catch blocks (`src/workflows/cli/operations/formatCommandError.ts`, `src/workflows/cli/operations/runProgram.ts`).
-    want: "an `error` domain hosting error-handling helpers; it would be the home of `BL-719310` and `BL-535832` and could absorb the existing error classes. Open: whether it replaces or sits beside `errors`."
-    done: toolkit decides whether the domain exists, and engrenage's workarounds move to what it exports or are kept with a stated reason.
-    created: 2026-11-22T00:00:00Z
-  - id: BL-719310
-    title: Toolkit has no `isError` instance check.
-    why: engrenage uses `instanceof Error` on `unknown` caught values (`src/workflows/cli/operations/formatCommandError.ts`, `src/workflows/cli/operations/runProgram.ts`).
-    want: "an `isError` guard (`value is Error`), probably in the `error` domain of `BL-f91446`. Open: whether it only checks `instanceof Error` or also covers cross-realm errors and error-like objects."
-    done: toolkit exports it and engrenage's `instanceof Error` checks use it.
-    created: 2026-11-22T00:00:00Z
   - id: BL-535832
     title: Toolkit could offer `successful()` to run a callback and wrap the thrown value.
     why: catching in JavaScript is awkward because the caught value is `unknown`.
-    want: "`successful(callback, onError?)`: the callback's value, or else the second argument, called with the error when a function. Options for that error: (A) the thrown value when an `Error`, else a wrapper holding it as source; (B) always the wrapper, telling whether it was an `Error`. Open: the wrapper's name and shape; whether it belongs to the `error` domain of `BL-f91446`."
+    want: "`successful(callback, onError?)`: the callback's value, or else the second argument, called with the error when a function. Options for that error: (A) the thrown value when an `Error`, else a wrapper holding it as source; (B) always the wrapper, telling whether it was an `Error`. Open: the wrapper's name and shape; whether it belongs to toolkit's `error` module."
     done: toolkit decides between the options and exports the helper, and engrenage's try/catch blocks around `unknown` errors use it.
     created: 2026-11-22T00:00:00Z
   - id: BL-72ebe8
     title: Toolkit could offer `describe()` and a debug-representation protocol.
     why: engrenage hand-rolls `String(value)` descriptions of thrown values (`src/workflows/cli/operations/formatCommandError.ts`); the existing hooks (`toJSON`, `valueOf`, `toString`, Node's custom symbols) may fall short, and toolkit's `protocol` module (`ProtocolRegistry`) is a possible home.
-    want: "(1) `describe()`, turning any value into a useful debug-log representation; (2) a debug-representation protocol, alongside those hooks, letting any value customize how it represents itself, which `describe()` consumes. Open: whether the protocol builds on the existing hooks, a toolkit symbol, or both; whether `describe()` lives in the `error` domain of `BL-f91446` or a general one."
+    want: "(1) `describe()`, turning any value into a useful debug-log representation; (2) a debug-representation protocol, alongside those hooks, letting any value customize how it represents itself, which `describe()` consumes. Open: whether the protocol builds on the existing hooks, a toolkit symbol, or both; whether `describe()` lives in the `error` module or a general one."
     done: toolkit decides on both requests and engrenage's hand-rolled descriptions use `describe()`.
     created: 2026-11-22T00:00:00Z
   - id: BL-747462
@@ -91,14 +78,6 @@ entries:
       - "defined({ kind: \"line\" }) returned for a { kind: \"line\" } type fails TS2375 under engrenage's tsconfig, kind widened to string (tsc, 2026-12-07)"
       - A const type parameter keeps literals but turns array properties into readonly tuples (tsc trial, 2026-12-07)
     created: 2026-12-07T14:25:55Z
-  - id: BL-ef15c5
-    title: Toolkit's error module has no readable text for a thrown value
-    sites:
-      - src/foundation/thrown/utils/describeThrown.ts
-    want: the error module renders any thrown value readably, an error by its message, so engrenage drops foundation/thrown
-    facts:
-      - toolkit 0.10.1 toError renders a plain object's message as [object Object] via toStringOrTag (toolkit src/modules/error/utils/toError.ts)
-    created: 2026-12-10T15:31:02Z
   - id: BL-d47c1b
     title: Toolkit's entries slow the start of every program importing them unbundled
     why: Its root loads 148 modules

@@ -1,7 +1,8 @@
 import { findPackageJSON } from "node:module";
 
+import { hasErrorCode } from "@auaust/toolkit/error";
+
 import { createResolutionBase } from "#foundation/data/utils/createResolutionBase.ts";
-import { hasErrorCode } from "#foundation/thrown";
 import type { Directory, File, PackageName } from "#types";
 
 /**

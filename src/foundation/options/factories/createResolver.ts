@@ -3,6 +3,7 @@ import { filter, indexOf, join, map } from "@auaust/toolkit/array";
 import { cacheAsync } from "@auaust/toolkit/function";
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { keys } from "@auaust/toolkit/object";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import type {
   Declaration,
   OptionOrigin,
@@ -184,11 +185,9 @@ export function createResolver<
         return path;
       }
 
-      if (visited.has(key)) {
+      if (!addIfAbsent(visited, key)) {
         return;
       }
-
-      visited.add(key);
 
       for (const next of waits.get(key) ?? []) {
         const found = walk(next, [...path, next]);

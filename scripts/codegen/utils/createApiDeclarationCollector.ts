@@ -17,6 +17,7 @@ import {
 } from "typescript";
 
 import { assemble, flatMap, forEach } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 function declaredNames(statement: Statement): string[] {
   if (
@@ -109,11 +110,9 @@ export function createApiDeclarationCollector(source: SourceFile) {
     while (queue.length > 0) {
       const name = queue.pop();
 
-      if (name === undefined || visited.has(name)) {
+      if (name === undefined || !addIfAbsent(visited, name)) {
         continue;
       }
-
-      visited.add(name);
 
       for (const position of index.get(name) ?? []) {
         picked.add(position);

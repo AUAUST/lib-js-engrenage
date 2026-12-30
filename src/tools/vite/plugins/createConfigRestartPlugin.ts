@@ -2,9 +2,9 @@ import { resolve } from "node:path";
 
 import type { ViteDevServer } from "vite";
 
-import { toError } from "@auaust/toolkit/error";
 import { getOrSet } from "@auaust/toolkit/maplike";
 
+import { describeThrown } from "#foundation/thrown";
 import type { ReadFiles } from "#project/config/apis";
 import type { Plugin } from "#tools/vite/types";
 import type { File } from "#types";
@@ -43,7 +43,7 @@ function createRestart(
         await server.restart();
       } catch (error) {
         server.config.logger.error(
-          `Restarting after a config change failed: ${toError(error).message}`,
+          `Restarting after a config change failed: ${describeThrown(error)}`,
         );
       }
     }
@@ -84,7 +84,7 @@ export function createConfigRestartPlugin(
         }
       } catch (error) {
         server.config.logger.error(
-          `Checking the files the config read failed: ${toError(error).message}`,
+          `Checking the files the config read failed: ${describeThrown(error)}`,
         );
       }
     }

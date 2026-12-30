@@ -1,6 +1,7 @@
 import { isArray, isObject, pascal } from "@auaust/toolkit";
 import { filter, flatMap, map } from "@auaust/toolkit/array";
 import { entries, values } from "@auaust/toolkit/object";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import { getCoreConfigSchema } from "#scripts/codegen/utils/getCoreConfigSchema.ts";
 import { getLazyConfigSchema } from "#scripts/codegen/utils/getLazyConfigSchema.ts";
@@ -80,11 +81,9 @@ function countObjects(root: ConfigSchema): Map<ConfigSchema, number> {
       }
     }
 
-    if (ancestors.has(schema)) {
+    if (!addIfAbsent(ancestors, schema)) {
       return;
     }
-
-    ancestors.add(schema);
 
     for (const child of [...childrenOf(schema), ...members]) {
       visit(child);

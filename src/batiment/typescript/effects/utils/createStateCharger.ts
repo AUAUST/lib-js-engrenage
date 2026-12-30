@@ -1,6 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 
 import { every, last, some } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import {
   freshTypes,
@@ -212,9 +213,7 @@ export function createStateCharger({
 
     let root: Scope.Variable | null = variable;
 
-    while (root !== null && !seen.has(root)) {
-      seen.add(root);
-
+    while (root !== null && addIfAbsent(seen, root)) {
       const aliased = aliasedOf(root);
 
       if (aliased === undefined) {

@@ -5,9 +5,9 @@ import { fileURLToPath } from "node:url";
 
 import { isError, isString } from "@auaust/toolkit";
 import { find, some } from "@auaust/toolkit/array";
+import { hasErrorCode } from "@auaust/toolkit/error";
 import { split, startsWith } from "@auaust/toolkit/string";
 
-import { hasErrorCode } from "#foundation/thrown";
 import { resolveImportedFile } from "#tools/extendo/operations/resolveImportedFile.ts";
 import {
   barrelDirective,

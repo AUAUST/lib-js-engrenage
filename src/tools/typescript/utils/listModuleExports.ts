@@ -2,6 +2,7 @@ import { basename, extname } from "node:path";
 
 import { camel } from "@auaust/toolkit";
 import { filter, flatMap } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import { defaultBinding } from "#tools/typescript/constants";
 import type { BarrelExport, BarrelModule } from "#tools/typescript/types";
@@ -22,11 +23,9 @@ function listCollidingDefaults(modules: readonly BarrelModule[]): Set<string> {
   for (const module of filter(modules, isDefaultExport)) {
     const name = getModuleName(module.file);
 
-    if (seen.has(name)) {
+    if (!addIfAbsent(seen, name)) {
       colliding.add(name);
     }
-
-    seen.add(name);
   }
 
   return colliding;

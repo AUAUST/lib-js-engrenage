@@ -18,6 +18,7 @@ import {
 import type { Rule, SourceCode } from "eslint";
 
 import { last, some } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import { findReportedNode } from "#tools/eslint/defaults/utils/findReportedNode.ts";
 import { replaceRule } from "#tools/eslint/defaults/utils/replaceRule.ts";
@@ -47,11 +48,9 @@ function containsType(
   target: Type,
   visited = new Set<Type>(),
 ): boolean {
-  if (type === undefined || visited.has(type)) {
+  if (type === undefined || !addIfAbsent(visited, type)) {
     return false;
   }
-
-  visited.add(type);
 
   function contains(member: Type | undefined): boolean {
     return containsType(checker, member, target, visited);

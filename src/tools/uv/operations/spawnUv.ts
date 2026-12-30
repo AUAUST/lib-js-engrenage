@@ -1,6 +1,6 @@
 import { createExecutable, ExecutableError } from "@auaust/extendo/executables";
+import { hasErrorCode } from "@auaust/toolkit/error";
 
-import { hasErrorCode } from "#foundation/thrown";
 import { uv } from "#tools/uv/constants";
 import type { Directory } from "#types";
 

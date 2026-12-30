@@ -1,6 +1,7 @@
 import type { Scope, SourceCode } from "eslint";
 
 import { every, filter, some } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 
 import { accessOf } from "#batiment/typescript/effects/utils/accessOf.ts";
 import type { SyntaxNode } from "#batiment/typescript/effects/types";
@@ -56,11 +57,9 @@ export function runsWithin({
     return false;
   }
 
-  if (runner === owner || visiting.has(runner)) {
+  if (runner === owner || !addIfAbsent(visiting, runner)) {
     return true;
   }
-
-  visiting.add(runner);
 
   // @debt a function passed to a callee that only calls it synchronously, such as an `Array.prototype.forEach` callback, counts as escaping its owner, so its reads of the owner's `let` still charge `observing`
   const bindings = bindingsOf(sourceCode, runner);

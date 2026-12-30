@@ -14,6 +14,7 @@ import {
 
 import { iterable } from "@auaust/toolkit";
 import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import { startsWith } from "@auaust/toolkit/string";
 
 import type { LibraryCompiler } from "#tools/typescript/apis";
@@ -88,11 +89,9 @@ export function createLibraryCompiler(libraries?: Directory): LibraryCompiler {
 
       const fileName = posix.join(location, `lib.${name}.d.ts`);
 
-      if (found.has(fileName)) {
+      if (!addIfAbsent(found, fileName)) {
         continue;
       }
-
-      found.add(fileName);
 
       const source = host.getSourceFile(fileName, ScriptTarget.ESNext);
 

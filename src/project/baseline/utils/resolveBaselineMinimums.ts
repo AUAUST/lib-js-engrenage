@@ -3,6 +3,7 @@ import nodeReleases from "node-releases/data/processed/envs.json" with { type: "
 
 import { freeze, toNumber } from "@auaust/toolkit";
 import { map } from "@auaust/toolkit/array";
+import { addIfAbsent } from "@auaust/toolkit/setlike";
 import { split } from "@auaust/toolkit/string";
 
 import { assertBaselineSnapshot } from "#project/baseline/utils/assertBaselineSnapshot.ts";
@@ -28,11 +29,9 @@ function findNodeMajor(chrome: number): number {
   for (const release of nodeReleases) {
     const major = Number.parseInt(release.version, 10);
 
-    if (release.name !== "nodejs" || seen.has(major)) {
+    if (release.name !== "nodejs" || !addIfAbsent(seen, major)) {
       continue;
     }
-
-    seen.add(major);
 
     if (reachesV8(release.v8, target)) {
       return major;
