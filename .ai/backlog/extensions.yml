@@ -100,7 +100,7 @@ entries:
   - id: BL-84dd57
     title: A listed package stating only generated agent rules never reaches metalbrain
     sites:
-      - src/tools/metalbrain/operations/listInstructionPackages.ts
+      - src/tools/metalbrain/operations/listContributingPackages.ts
     want: Its `./agents/rules` generators run without an instruction beside them
     leads:
       - "Reported by the worker of #1455 from reading the code, 2026-12-28"

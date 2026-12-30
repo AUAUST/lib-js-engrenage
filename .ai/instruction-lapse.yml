@@ -818,3 +818,13 @@ entries:
     happened: proposed engrenage <script> staying on another runner than engrenage run <script>, listed as a minor limit
     expected: two spellings of one command keep one behavior, or the break is raised as a defect
     created: 2026-12-30T11:56:27Z
+  - id: IL-29b08e
+    subject: cd outside a subshell moves the session
+    happened: a review command ran cd ../metalbrain, leaving the session in that repository until the next call
+    expected: git -C, or cd inside a subshell
+    created: 2026-12-30T14:57:38Z
+  - id: IL-8efeb4
+    subject: cd outside a subshell
+    happened: two reads of source files began with a bare cd
+    expected: cd only in a subshell
+    created: 2026-12-30T15:14:28Z

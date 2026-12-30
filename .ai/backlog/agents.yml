@@ -53,11 +53,3 @@ entries:
     facts:
       - Metalbrain lists `claude-settings` as missing only beside AGENTS.md, in `createClaudeSettingsPart.ts` at its 21b4fe6
     created: 2026-12-28T04:26:21Z
-  - id: BL-438421
-    title: A project cannot decline metalbrain's planning contributor through engrenage's extensions
-    sites:
-      - src/tools/metalbrain/operations/listInstructionPackages.ts
-      - AUAUST/lib-js-engrenage#1489
-    why: metalbrain registers @auaust/metalbrain/planning itself; engrenage knows no such extension, so naming it fails the load
-    want: "engrenage offers the contributors metalbrain registers itself as choices, as #1489 needs for @auaust/metalbrain/github"
-    created: 2026-12-30T14:27:37Z

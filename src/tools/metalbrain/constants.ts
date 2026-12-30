@@ -5,10 +5,11 @@ import { freeze, isFunction, isPlainObject } from "@auaust/toolkit";
 import type {
   InstructionDefinition,
   InstructionEntry,
+  SiteContribution,
 } from "@auaust/metalbrain/instructions";
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
-import { instructionVersion } from "#constants";
+import { instructionVersion, siteVersion } from "#constants";
 import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";
 
@@ -60,6 +61,15 @@ export const unreadInstructionSlot = freeze({
     },
   ],
 } as const) satisfies SlotDeclaration<InstructionSlotEntry>;
+
+/**
+ * The `agents.sites` slot of a project whose metalbrain declares none or is
+ * absent, which holds engrenage's own sites and reads none.
+ */
+export const unreadSiteSlot = freeze({
+  nameScope: "package",
+  version: siteVersion,
+} as const) satisfies SlotDeclaration<SiteContribution>;
 
 /**
  * Shape of each entry contributed to the `agents.stopChecks` slot.

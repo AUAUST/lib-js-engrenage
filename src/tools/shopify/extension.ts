@@ -2,6 +2,7 @@ import { shopifyCli, typescript } from "#constants";
 import { directoryPlaceholder } from "#project/workspaces/constants";
 import {
   appConfigGlob,
+  appDocsSites,
   extensionsEnvironment,
   extensionsGlob,
   extensionTypesFile,
@@ -12,8 +13,8 @@ import type { Extension, FileLocation } from "#project/config";
 /**
  * Active when `@shopify/cli` is installed; owns the `shopify` config key and,
  * where an app config exists, the app's TOML and extension locale files and its
- * `build` script; contributes the `shopify-app` preset, whose extension workspaces
- * take the `shopify-extensions` environment in place of the built-in `src` one.
+ * `build` script; contributes the site of its docs and the `shopify-app` preset,
+ * whose extension workspaces take the `shopify-extensions` environment, not `src`.
  */
 export default {
   name: "tools/shopify",
@@ -61,6 +62,7 @@ export default {
     },
   },
   contributes: {
+    "agents.sites": appDocsSites,
     "package.scripts": [
       {
         script: "build",

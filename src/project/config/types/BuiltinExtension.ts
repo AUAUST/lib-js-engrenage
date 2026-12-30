@@ -7,8 +7,8 @@ import type { Directory } from "#types";
  */
 export interface BuiltinExtension extends Extension {
   /**
-   * The slots of the package installed at `root`, each replacing that
-   * of `owns.slots`.
+   * The slots of the package installed at `root`, each replacing that of
+   * `owns.slots`, and its own extensions.
    */
   loadPackageSlots?(root: Directory): Promise<PackageSlots>;
 }

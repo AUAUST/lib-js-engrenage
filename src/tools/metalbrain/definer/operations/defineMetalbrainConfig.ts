@@ -69,10 +69,10 @@ function defineMetalbrainConfigAt(
     },
     async extensions() {
       const {
-        listInstructionPackages,
-      } = await import("#tools/metalbrain/operations/listInstructionPackages.ts");
+        listContributingPackages,
+      } = await import("#tools/metalbrain/operations/listContributingPackages.ts");
 
-      return listInstructionPackages(await load());
+      return listContributingPackages(await load());
     },
     async localFiles() {
       const {

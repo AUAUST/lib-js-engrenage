@@ -1,23 +1,27 @@
+import type { SiteContribution } from "@auaust/metalbrain/instructions";
+
 import {
   engrenageInstructions,
   stopCheckEntry,
   unreadInstructionSlot,
+  unreadSiteSlot,
 } from "#tools/metalbrain/constants";
 import type { BuiltinExtension, FileLocation } from "#project/config";
 import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
 /**
- * Owns the `agents` config key and slots, `agents.instructions` as metalbrain's
- * package declares it, the `debt` line marker, the instruction files and the
- * `reference` directive, refused where that package is missing. Contributes
- * engrenage's own instructions.
+ * Owns the `agents` config key and slots, `agents.instructions` and `agents.sites`
+ * as metalbrain's package declares them, the `debt` line marker, the instruction
+ * files and the `reference` directive, refused where that package is missing.
+ * Contributes engrenage's own instructions.
  */
 export default {
   name: "@auaust/metalbrain",
   owns: {
     slots: {
       "agents.instructions": unreadInstructionSlot,
+      "agents.sites": unreadSiteSlot,
       "agents.stopChecks": {
         entry: stopCheckEntry,
       },
@@ -70,9 +74,9 @@ export default {
     "agents.instructions": engrenageInstructions,
   },
   async loadPackageSlots(root) {
-    const { loadInstructionSlot } = await import("#tools/metalbrain/package");
+    const { loadContributionSlots } = await import("#tools/metalbrain/package");
 
-    return loadInstructionSlot(root);
+    return loadContributionSlots(root);
   },
 } satisfies BuiltinExtension;
 
@@ -80,6 +84,7 @@ declare global {
   namespace Engrenage {
     interface Slots {
       "agents.instructions": InstructionSlotEntry;
+      "agents.sites": SiteContribution;
       "agents.stopChecks": StopCheck;
     }
   }

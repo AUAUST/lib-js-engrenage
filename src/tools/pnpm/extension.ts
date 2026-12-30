@@ -1,12 +1,18 @@
 import { pnpmWorkspaceFile } from "#constants";
-import { linksFile, lockfile, lockfileResource } from "#tools/pnpm/constants";
+import {
+  linksFile,
+  lockfile,
+  lockfileResource,
+  registrySites,
+} from "#tools/pnpm/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
  * Owns the lockfile, `pnpm-workspace.yaml` and the uncommitted record of linked
- * checkouts, contributes the lockfile to `generators.dependencies`, syncs the
- * workspace settings and the `prepare` script restoring the links, checks the
- * linked symlinks, and adds the workspaces' builds to `ci:build`.
+ * checkouts, contributes the lockfile to `generators.dependencies` and npm's
+ * registry to the sites sandboxed agent commands may reach, syncs the workspace
+ * settings and the `prepare` script restoring the links, checks the linked
+ * symlinks, and adds the workspaces' builds to `ci:build`.
  */
 export default {
   name: "tools/pnpm",
@@ -37,6 +43,7 @@ export default {
     },
   },
   contributes: {
+    "agents.sites": registrySites,
     "generators.dependencies": [
       {
         name: lockfileResource,

@@ -62,3 +62,9 @@ entries:
     why: It takes only an installed dependency, so a new library cannot be tried in its consumers before its first release
     want: A supported way to run a consumer on it
     created: 2026-12-27T00:50:18Z
+  - id: BL-1fed26
+    title: A linked package loads twice in tests, once inlined by Vitest and once natively
+    why: Vitest inlines what resolves outside node_modules, so the test "prints no agent finding" of loadRunConfig.test.src.ts fails while metalbrain is linked, and so does each gate running it
+    want: Tests load a linked package once, as an installed one
+    done: That test passes with metalbrain linked; it does with its dist in server.deps.external (trial of 2026-12-30)
+    created: 2026-12-30T15:16:52Z

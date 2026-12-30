@@ -75,6 +75,11 @@ export const metalbrain = `${organization}/metalbrain` as const;
 export const instructionVersion = "2.1";
 
 /**
+ * Version of metalbrain's site contract engrenage's own sites are written in.
+ */
+export const siteVersion = "1.0";
+
+/**
  * npm package listing Node.js releases and their support dates.
  */
 export const nodeReleases = "node-releases";

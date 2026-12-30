@@ -61,7 +61,7 @@ test("leaving out one built-in extension's instructions leaves out only them", a
 
   const listed = await extensions();
 
-  expect(listed).toEqual({
+  expect(listed).toMatchObject({
     "@auaust/engrenage": {
       "agents.instructions": expect.objectContaining({
         "section/environment": false,

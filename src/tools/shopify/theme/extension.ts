@@ -1,10 +1,11 @@
 import { shopifyPrettierPluginLiquid } from "#constants";
+import { themeDocsSites } from "#tools/shopify/constants";
 import type { Extension } from "#project/config";
 
 /**
- * Active when `@shopify/prettier-plugin-liquid` is installed; formats
- * `.liquid` files and contributes the `shopify-theme` preset, whose structure
- * `tools/shopify/theme/preset` applies in each scope selecting it.
+ * Active when `@shopify/prettier-plugin-liquid` is installed; formats `.liquid`
+ * files and contributes the site of Shopify's docs and the `shopify-theme` preset,
+ * whose structure `tools/shopify/theme/preset` applies in each scope selecting it.
  */
 export default {
   name: "tools/shopify/theme",
@@ -12,6 +13,7 @@ export default {
     installed: shopifyPrettierPluginLiquid,
   },
   contributes: {
+    "agents.sites": themeDocsSites,
     "prettier.plugins": [
       {
         name: shopifyPrettierPluginLiquid,

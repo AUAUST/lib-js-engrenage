@@ -1,6 +1,7 @@
 import { freeze } from "@auaust/toolkit/object";
+import type { SiteContribution } from "@auaust/metalbrain/instructions";
 
-import { lefthook, organization } from "#constants";
+import { engrenage, lefthook, organization, siteVersion } from "#constants";
 import { stateDirectory } from "#project/config/constants";
 import type { WorkspaceSettings } from "#tools/pnpm/types";
 import type { Directory, File } from "#types";
@@ -235,3 +236,20 @@ export const yieldingBuiltins = freeze([
   "purge",
   "tasks",
 ] as const);
+
+/**
+ * The site agents' sandboxed commands install packages from.
+ */
+export const registrySites = freeze({
+  version: siteVersion,
+  entries: [
+    {
+      package: engrenage,
+      name: "npm-registry",
+      hosts: ["registry.npmjs.org"],
+    },
+  ],
+} as const satisfies {
+  readonly version: string;
+  readonly entries: readonly SiteContribution[];
+});

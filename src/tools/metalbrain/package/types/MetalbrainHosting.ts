@@ -6,6 +6,7 @@ import type {
   getContributionSlots,
   installSetup,
   listAgents,
+  listContributors,
   listFiles,
   listGeneratedRules,
   listMissingSetup,
@@ -27,6 +28,7 @@ export interface MetalbrainHosting {
   readonly getContributionSlots: typeof getContributionSlots;
   readonly installSetup: typeof installSetup;
   readonly listAgents: typeof listAgents;
+  readonly listContributors: typeof listContributors;
   readonly listFiles: typeof listFiles;
   readonly listGeneratedRules: typeof listGeneratedRules;
   readonly listMissingSetup: typeof listMissingSetup;

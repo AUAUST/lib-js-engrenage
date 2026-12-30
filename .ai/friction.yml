@@ -270,6 +270,7 @@ taps:
   - {id: FR-4b6842, at: 2026-12-29T21:46:24Z, note: GIT_CONFIG_GLOBAL is stripped too; two whole gate runs lost before the PATH shim}
   - {id: FR-fe2b31, at: 2026-12-30T12:45:36Z, note: ID list read from a file by command substitution}
   - {id: FR-8f4ebb, at: 2026-12-30T14:44:42Z, note: "HOME set to a scratch directory whose .gitconfig turns signing off also works, without a shim"}
+  - {id: FR-8f4ebb, at: 2026-12-30T15:11:57Z, note: gpg signing refused in the Bash sandbox}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3031,3 +3032,13 @@ entries:
     tried: pnpm install with registry.npmjs.org allowed
     stopped: store operation lock lies outside the writable paths; reran outside the sandbox
     created: 2026-12-30T14:44:47Z
+  - id: FR-bd1da7
+    subject: listedPackages test times out under gate load
+    tried: the commit gate while another repository ran its own gate
+    stopped: 17.8 s against a 15.5 s limit; the file passes alone, and the next commit passed
+    created: 2026-12-30T14:57:42Z
+  - id: FR-bcf524
+    subject: vitest module cache serving a former linked package
+    tried: tests on the linked metalbrain 0.6.6
+    stopped: cached package.json said 0.6.5; passes with --experimental.fsModuleCache=false
+    created: 2026-12-30T15:07:12Z
