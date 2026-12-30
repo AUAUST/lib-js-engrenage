@@ -1,5 +1,16 @@
 # @auaust/engrenage
 
+## 0.39.1
+
+### Patch Changes
+
+- Fix the `extension-imports` lint rule crashing on an import its package does not export or no subpath import defines (b31e8ae9e)
+- Fix the commit hook guard refusing `-uno` and `-S` key IDs holding an `n`, and passing abbreviations of `--no-verify` (723c8613f)
+- Change the script names `engrenage sync` refuses in `packageScripts` as pnpm's own to those of pnpm 12.31: `catalog` and `fund` added, `xmas` removed (8ad30dc07)
+- Add the `agents.sites` slot, where a listed package contributes the sites sandboxed agent commands may reach, with a metalbrain declaring it (20bb29041)
+- Change `engrenage sync` to allow sandboxed agent commands `registry.npmjs.org`, and `shopify.dev` in projects using Shopify, each declined through `extensions`, as in `{ "tools/pnpm": { "agents.sites": false } }` (20bb29041)
+- Add metalbrain's own contributors to those `extensions` chooses among, such as `@auaust/metalbrain/github` (20bb29041)
+
 ## 0.39.0
 
 ### Minor Changes
