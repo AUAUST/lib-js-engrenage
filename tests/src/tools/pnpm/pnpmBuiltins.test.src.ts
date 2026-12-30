@@ -6,10 +6,14 @@ import { flatMap, toSorted } from "@auaust/toolkit/array";
 import { entries } from "@auaust/toolkit/object";
 import { split, trim } from "@auaust/toolkit/string";
 
+import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { pnpmBuiltins } from "#tools/pnpm/constants";
 
 function runPnpm(...args: readonly string[]): string {
-  return execFileSync("pnpm", args, { encoding: "utf-8" });
+  return execFileSync("pnpm", args, {
+    encoding: "utf-8",
+    stdio: ["ignore", "pipe", "pipe"],
+  });
 }
 
 function readCommandTable(): readonly string[] {
@@ -33,11 +37,15 @@ function readCommandTable(): readonly string[] {
 }
 
 describe("pnpmBuiltins", () => {
-  test("pins each command and alias of the command table of the project's pnpm", () => {
-    const pinned = flatMap(entries(pnpmBuiltins), ([name, aliases]) => {
-      return [name, ...aliases];
-    });
+  test(
+    "pins each command and alias of the command table of the project's pnpm",
+    { timeout: measuredTimeout({ secondsAlone: 10 }) },
+    () => {
+      const pinned = flatMap(entries(pnpmBuiltins), ([name, aliases]) => {
+        return [name, ...aliases];
+      });
 
-    expect(toSorted(readCommandTable())).toEqual(toSorted(pinned));
-  });
+      expect(toSorted(readCommandTable())).toEqual(toSorted(pinned));
+    },
+  );
 });
