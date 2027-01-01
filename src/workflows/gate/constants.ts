@@ -53,4 +53,12 @@ export const gateStepEntry: StandardSchemaV1<unknown, GateStepEntry> = object({
       ),
     }),
   ),
+  selects: optional(
+    object({
+      load: custom<NonNullable<GateStepEntry["selects"]>["load"]>(
+        isFunction,
+        "Expected a load function",
+      ),
+    }),
+  ),
 });

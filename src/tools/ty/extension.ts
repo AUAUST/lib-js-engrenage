@@ -101,6 +101,15 @@ export default {
             return checkWithTy;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectTyFiles,
+            } = await import("#tools/ty/operations/selectTyFiles.ts");
+
+            return selectTyFiles;
+          },
+        },
       },
     ],
   },

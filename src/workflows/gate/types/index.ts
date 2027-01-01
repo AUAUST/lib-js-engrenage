@@ -15,5 +15,7 @@ export type * from "#workflows/gate/types/MessageGateReport.ts";
 export type * from "#workflows/gate/types/PendingChanges.ts";
 export type * from "#workflows/gate/types/PhaseGroup.ts";
 export type * from "#workflows/gate/types/PhaseOutcome.ts";
+export type * from "#workflows/gate/types/ReadStatement.ts";
 export type * from "#workflows/gate/types/StepsOutcome.ts";
 export type * from "#workflows/gate/types/TreeIdentity.ts";
+export type * from "#workflows/gate/types/UnstatedRead.ts";

@@ -123,6 +123,15 @@ export default {
             return checkWithRuff;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectRuffFiles,
+            } = await import("#tools/ruff/operations/selectRuffFiles.ts");
+
+            return selectRuffFiles;
+          },
+        },
       },
       {
         name: `${ruff} imports`,
@@ -142,6 +151,15 @@ export default {
             } = await import("#tools/ruff/operations/checkPythonImports.ts");
 
             return checkPythonImports;
+          },
+        },
+        selects: {
+          async load() {
+            const {
+              selectRuffFiles,
+            } = await import("#tools/ruff/operations/selectRuffFiles.ts");
+
+            return selectRuffFiles;
           },
         },
       },

@@ -199,6 +199,15 @@ export default {
             return checkFilesWithEslint;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectLintedFiles,
+            } = await import("#tools/eslint/operations/selectLintedFiles.ts");
+
+            return selectLintedFiles;
+          },
+        },
       },
       {
         name: "eslint suppressions",

@@ -257,6 +257,15 @@ export default {
             return runStructureCheck;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectEnvironmentFiles,
+            } = await import("#project/structure/operations/selectEnvironmentFiles.ts");
+
+            return selectEnvironmentFiles;
+          },
+        },
       },
     ],
   },

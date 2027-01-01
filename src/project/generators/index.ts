@@ -10,4 +10,5 @@ export { regenerateAll } from "#project/generators/operations/regenerateAll.ts";
 export { regenerateChanged } from "#project/generators/operations/regenerateChanged.ts";
 export { runGenerator } from "#project/generators/operations/runGenerator.ts";
 export { runGenerators } from "#project/generators/operations/runGenerators.ts";
+export { selectGeneratorFiles } from "#project/generators/operations/selectGeneratorFiles.ts";
 // @end

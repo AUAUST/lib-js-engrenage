@@ -35,7 +35,7 @@ export default {
       name: "gate-fixture",
       owns: {
         files: {
-          reference: { readBy: ["recorder"], locate: () => ({ directory: "reference" }) },
+          reference: { formatted: false, linted: false, readBy: ["recorder"], locate: () => ({ directory: "reference" }) },
         },
       },
       contributes: {

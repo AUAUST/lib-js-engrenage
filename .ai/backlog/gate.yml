@@ -185,3 +185,14 @@ entries:
     leads:
       - "2026-12-22 to 28: one TypeScript edit reached the hook, against about 1,500 shell commands that look like writes to such files"
     created: 2026-12-29T00:33:40Z
+  - id: BL-53f316
+    title: A gate command staging files can fail on the index lock a concurrent check takes
+    sites:
+      - src/tools/git/operations/listIgnoredGlobs.ts
+      - src/tools/git/operations/listNestedIgnoreFiles.ts
+      - tests/src/workflows/gate/runGateLocalFiles.test.src.ts
+    want: the git reads of the gate never hold the index lock of the project
+    leads:
+      - "runGateLocalFiles test failed once on index.lock in the commit gate at load 26, seen 2027-01-01 on bf45a45c2 with #1494 staged"
+      - git status refreshes the index under a lock unless GIT_OPTIONAL_LOCKS=0; no source sets it, read at bf45a45c2
+    created: 2027-01-01T20:21:22Z

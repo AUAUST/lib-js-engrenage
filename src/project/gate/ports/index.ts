@@ -4,5 +4,7 @@ export type * from "#project/gate/ports/GateChanges.ts";
 export type * from "#project/gate/ports/GateCheck.ts";
 export type * from "#project/gate/ports/GateResult.ts";
 export type * from "#project/gate/ports/GateRun.ts";
+export type * from "#project/gate/ports/GateSelection.ts";
+export type * from "#project/gate/ports/GateSelector.ts";
 export type * from "#project/gate/ports/GateStage.ts";
 export type * from "#project/gate/ports/GateStepEntry.ts";

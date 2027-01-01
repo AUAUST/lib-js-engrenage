@@ -68,6 +68,15 @@ export default {
             return checkFileTypes;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectTypedFiles,
+            } = await import("#tools/typescript/tsc/operations/selectTypedFiles.ts");
+
+            return selectTypedFiles;
+          },
+        },
       },
     ],
   },

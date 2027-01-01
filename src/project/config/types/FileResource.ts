@@ -57,7 +57,8 @@ export interface FileResource {
   readonly diffed?: boolean;
   /**
    * The only gate steps reading or rewriting the resource, as `gate --all --skip`
-   * names them; left out, every step.
+   * names them; left out, every step. Files neither formatted nor linted also
+   * need `formatted` and `linted` false.
    *
    * @experimental
    */

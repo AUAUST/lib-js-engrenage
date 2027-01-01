@@ -24,6 +24,7 @@ export { fixWithEslint } from "#tools/eslint/operations/fixWithEslint.ts";
 export { listAdvisoryMessages } from "#tools/eslint/operations/listAdvisoryMessages.ts";
 export { listLintedEndings } from "#tools/eslint/operations/listLintedEndings.ts";
 export { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
+export { listLintSkippedGlobs } from "#tools/eslint/operations/listLintSkippedGlobs.ts";
 export { loadEslint } from "#tools/eslint/operations/loadEslint.ts";
 export { loadEslintConfigs } from "#tools/eslint/operations/loadEslintConfigs.ts";
 export { loadInfoRules } from "#tools/eslint/operations/loadInfoRules.ts";
@@ -36,6 +37,7 @@ export { resolveLintJobCommand } from "#tools/eslint/operations/resolveLintJobCo
 export { resolveScope } from "#tools/eslint/operations/resolveScope.ts";
 export { resolveScopeSources } from "#tools/eslint/operations/resolveScopeSources.ts";
 export { runEslintInParts } from "#tools/eslint/operations/runEslintInParts.ts";
+export { selectLintedFiles } from "#tools/eslint/operations/selectLintedFiles.ts";
 // @end
 
 // @barrel ports

@@ -3,6 +3,7 @@ export { checkAgentStop } from "#workflows/gate/operations/checkAgentStop.ts";
 export { checkChanges } from "#workflows/gate/operations/checkChanges.ts";
 export { checkHandover } from "#workflows/gate/operations/checkHandover.ts";
 export { checkProject } from "#workflows/gate/operations/checkProject.ts";
+export { checkReadStatements } from "#workflows/gate/operations/checkReadStatements.ts";
 export { checkRunFiles } from "#workflows/gate/operations/checkRunFiles.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
@@ -17,6 +18,7 @@ export { listProjectChecks } from "#workflows/gate/operations/listProjectChecks.
 export { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 export { listRewritableFiles } from "#workflows/gate/operations/listRewritableFiles.ts";
 export { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
+export { listUnstatedReads } from "#workflows/gate/operations/listUnstatedReads.ts";
 export { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
 export { readGateStamps } from "#workflows/gate/operations/readGateStamps.ts";
 export { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
@@ -48,6 +50,7 @@ export { formatGateTimings } from "#workflows/gate/utils/formatGateTimings.ts";
 export { isReusableStamp } from "#workflows/gate/utils/isReusableStamp.ts";
 export { listMessageFailures } from "#workflows/gate/utils/listMessageFailures.ts";
 export { listStageGroups } from "#workflows/gate/utils/listStageGroups.ts";
+export { listStatedReaders } from "#workflows/gate/utils/listStatedReaders.ts";
 export { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
 export { omitRepeatedFailures } from "#workflows/gate/utils/omitRepeatedFailures.ts";
 // @end

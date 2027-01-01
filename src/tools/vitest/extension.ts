@@ -77,6 +77,15 @@ export default {
             return checkWithVitest;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectTestFiles,
+            } = await import("#tools/vitest/operations/selectTestFiles.ts");
+
+            return selectTestFiles;
+          },
+        },
       },
     ],
   },

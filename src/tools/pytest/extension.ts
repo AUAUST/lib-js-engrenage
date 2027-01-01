@@ -131,6 +131,15 @@ export default {
             return checkWithPytest;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectPytestFiles,
+            } = await import("#tools/pytest/operations/selectPytestFiles.ts");
+
+            return selectPytestFiles;
+          },
+        },
       },
     ],
   },

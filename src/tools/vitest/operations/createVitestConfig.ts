@@ -1,6 +1,6 @@
 import { coverageConfigDefaults } from "vitest/config";
 
-import { filter, flat, flatMap, map } from "@auaust/toolkit/array";
+import { filter, flat, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import type { Maybe } from "@auaust/toolkit/types";
 
@@ -10,40 +10,12 @@ import { optionsSchema } from "#tools/vitest/config/schemas/optionsSchema.ts";
 import { buildMode, defaultCoverageProvider } from "#tools/vitest/constants";
 import { createScopeConfig } from "#tools/vitest/operations/createScopeConfig.ts";
 import { createWorkspaceProject } from "#tools/vitest/operations/createWorkspaceProject.ts";
+import { listTestedWorkspaces } from "#tools/vitest/operations/listTestedWorkspaces.ts";
 import { resolveProjectName } from "#tools/vitest/operations/resolveProjectName.ts";
 import type { LoadedConfig } from "#project/config";
 import type { ConfigEnv } from "#tools/vite";
 import type { Config, Options } from "#tools/vitest/types";
-import type { Directory, Globs } from "#types";
-
-interface TestedWorkspace {
-  readonly dir: Directory;
-  readonly config: LoadedConfig;
-  readonly active: boolean;
-}
-
-async function listTestedWorkspaces(
-  config: LoadedConfig,
-): Promise<TestedWorkspace[]> {
-  const groups = await config.resolve("workspaces");
-
-  return awaitAll(
-    map(
-      flatMap(groups, ({ dirs }) => dirs),
-      async (dir) => {
-        const scoped = await config.context.scope(dir);
-
-        const { active } = await scoped.resolve("tests");
-
-        return {
-          dir,
-          config: scoped,
-          active,
-        };
-      },
-    ),
-  );
-}
+import type { Globs } from "#types";
 
 /**
  * Builds the Vitest config of a loaded config, testing sources, or the build

@@ -46,6 +46,15 @@ export default {
             return regenerateAll;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectGeneratorFiles,
+            } = await import("#project/generators/operations/selectGeneratorFiles.ts");
+
+            return selectGeneratorFiles;
+          },
+        },
       },
     ],
   },

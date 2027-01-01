@@ -92,6 +92,15 @@ export default {
             return checkWithPrettier;
           },
         },
+        selects: {
+          async load() {
+            const {
+              selectFormattedFiles,
+            } = await import("#tools/prettier/operations/selectFormattedFiles.ts");
+
+            return selectFormattedFiles;
+          },
+        },
       },
     ],
     "ignore.files": [

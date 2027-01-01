@@ -6,16 +6,7 @@ import {
   type LoadedConfig,
   type LocatedResource,
 } from "#project/config";
-import type { File } from "#types";
-
-interface ReadStatement {
-  /**
-   * The active steps reading the files; `undefined` when the statement names
-   * steps and none is active, so that every step reads them.
-   */
-  readonly readers: readonly string[] | undefined;
-  matches(file: File): boolean;
-}
+import type { ReadStatement } from "#workflows/gate/types";
 
 function describeUnknown(
   { name, owner, location }: LocatedResource,
@@ -79,12 +70,15 @@ export async function resolveReadStatements(
     );
   }
 
-  return map(stating, ({ location, readBy = [] }) => {
+  return map(stating, (resource) => {
+    const { location, readBy = [] } = resource;
+
     const named = map(readBy, resolveName);
 
     const readers = filter(active, (name) => includes(named, name));
 
     return {
+      resource,
       readers: named.length > 0 && readers.length === 0 ? undefined : readers,
       matches: createLocationMatcher(location),
     };

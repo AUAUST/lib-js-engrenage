@@ -3,6 +3,7 @@ import { withProcessLock } from "#foundation/processes";
 import { LockTimeoutError } from "#foundation/processes/errors/LockTimeoutError.ts";
 import { checkChanges } from "#workflows/gate/operations/checkChanges.ts";
 import { checkProject } from "#workflows/gate/operations/checkProject.ts";
+import { checkReadStatements } from "#workflows/gate/operations/checkReadStatements.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
 import type { LoadedConfig } from "#project/config";
 import type {
@@ -22,6 +23,13 @@ const lockLabels = {
   all: "whole-project gate",
 } as const satisfies Record<GateMode, string>;
 
+/**
+ * Runs the gate on what `mode` selects, one gate at a time in the project. A file
+ * a step takes against its resource's `readBy` warns, or fails in `all` mode.
+ *
+ * @throws {Error} `skip` names no check or is given in another mode than `all`,
+ * or a resource names an unknown step.
+ */
 export async function runGate(
   config: LoadedConfig,
   { mode, audience = "agents", skip = [] }: GateRunOptions,
@@ -52,10 +60,24 @@ export async function runGate(
       async () => {
         const groups: GateGroupTiming[] = [];
 
-        const { result, duration } = await measureGateTask([], () => {
-          return mode === "all"
-            ? checkProject(config, groups, skip)
-            : checkChanges(config, mode, audience, groups);
+        const { result, duration } = await measureGateTask([], async () => {
+          const conflicts = await checkReadStatements(config);
+
+          if (mode === "all") {
+            const report = await checkProject(config, groups, skip);
+
+            return {
+              ...report,
+              failures: [...conflicts, ...report.failures],
+            };
+          }
+
+          const report = await checkChanges(config, mode, audience, groups);
+
+          return {
+            ...report,
+            warnings: [...conflicts, ...report.warnings],
+          };
         });
 
         return {

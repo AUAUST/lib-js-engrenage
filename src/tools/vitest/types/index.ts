@@ -3,3 +3,4 @@
 export type * from "#tools/vitest/types/Config.ts";
 export type * from "#tools/vitest/types/ConfigFn.ts";
 export type * from "#tools/vitest/types/Options.ts";
+export type * from "#tools/vitest/types/TestedWorkspace.ts";

@@ -1,7 +1,7 @@
 import { filter, map, some } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { getOrSet } from "@auaust/toolkit/maplike";
-import { endsWith, startsWith } from "@auaust/toolkit/string";
+import { startsWith } from "@auaust/toolkit/string";
 
 import {
   createGlobMatcher,
@@ -11,15 +11,12 @@ import {
 import { ensureAnyOf, getOptionsEnd, hasOption } from "#foundation/processes";
 import { createEnvironmentTsconfigFinder } from "#project/environments";
 import {
-  eslintDefaultIgnores,
   eslintRunWideOptions,
   eslintValueOptions,
 } from "#tools/eslint/constants";
-import { listLintIgnoredGlobs } from "#tools/eslint/operations/listLintIgnoredGlobs.ts";
+import { listLintSkippedGlobs } from "#tools/eslint/operations/listLintSkippedGlobs.ts";
 import type { LoadedConfig } from "#project/config";
 import type { File, Files, Globs } from "#types";
-
-const treeSuffix = "/**";
 
 function splitOperands(args: readonly string[]): {
   options: string[];
@@ -147,27 +144,7 @@ export async function planEslintRuns(
     "--no-warn-ignored",
   );
 
-  const git = await config.resolve("git");
-
-  // @debt mirrors the paths ESLint's traversal skips, from engrenage's ignores, which hold no ignore the project's own config adds or a disabled `ignore` option drops
-  const trees = [
-    ...eslintDefaultIgnores,
-    ...(await git.ignored),
-    ...(await listLintIgnoredGlobs(config)),
-  ];
-
-  // @debt `<directory>/**` misses the directory's dot entries under glob matching, so each tree's directory is skipped whole as well
-  const ignored = [
-    ...trees,
-    ...map(
-      filter(trees, (glob) => {
-        return endsWith(glob, treeSuffix);
-      }),
-      (glob) => {
-        return glob.slice(0, -treeSuffix.length);
-      },
-    ),
-  ];
+  const ignored = await listLintSkippedGlobs(config);
 
   const [{ files, unmatched }, findTsconfig] = await awaitAll([
     expandOperands(config, operands.length === 0 ? ["."] : operands, ignored),

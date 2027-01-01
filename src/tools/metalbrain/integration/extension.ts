@@ -53,6 +53,7 @@ export default {
         title: "Agent records",
         appendOnly: true,
         formatted: false,
+        linted: false,
         readBy: ["sync --check"],
         async locate(config): Promise<FileLocation> {
           const {

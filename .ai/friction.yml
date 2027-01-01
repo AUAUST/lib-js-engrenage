@@ -3050,3 +3050,8 @@ entries:
     tried: new ESLint() with calculateConfigForFile in a root .mjs
     stopped: declareObject reads undefined formerNames in loadStructureContract
     created: 2027-01-01T19:02:42Z
+  - id: FR-b0fe26
+    subject: File presence read from the cached filesystem after a file is deleted
+    tried: filesystem.exists in a gate selection to leave out deleted files
+    stopped: the file deleted since the last run still counts as present, so its selection was wrong
+    created: 2027-01-01T20:05:47Z

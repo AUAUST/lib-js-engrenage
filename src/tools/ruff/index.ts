@@ -10,4 +10,5 @@ export { fixWithRuff } from "#tools/ruff/operations/fixWithRuff.ts";
 export { listPerFileIgnores } from "#tools/ruff/operations/listPerFileIgnores.ts";
 export { listRuffCacheGlobs } from "#tools/ruff/operations/listRuffCacheGlobs.ts";
 export { listRuffConfigFiles } from "#tools/ruff/operations/listRuffConfigFiles.ts";
+export { selectRuffFiles } from "#tools/ruff/operations/selectRuffFiles.ts";
 // @end

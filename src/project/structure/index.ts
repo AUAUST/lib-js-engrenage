@@ -6,6 +6,7 @@ export { listImportedScopes } from "#project/structure/operations/listImportedSc
 export { reportStructure } from "#project/structure/operations/reportStructure.ts";
 export { resolveAliases } from "#project/structure/operations/resolveAliases.ts";
 export { resolveScopeExports } from "#project/structure/operations/resolveScopeExports.ts";
+export { selectEnvironmentFiles } from "#project/structure/operations/selectEnvironmentFiles.ts";
 
 // @barrel types
 export type * from "#project/structure/types";

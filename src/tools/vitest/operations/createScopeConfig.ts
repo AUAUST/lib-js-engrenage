@@ -8,20 +8,17 @@ import { unique } from "@auaust/toolkit/iterable";
 import { defined } from "@auaust/toolkit/object";
 
 import { noRoles } from "#batiment/roles/constants";
-import { filesIn, resolve } from "#foundation/filesystem";
+import { resolve } from "#foundation/filesystem";
 import { relativeToScope, type LoadedConfig } from "#project/config";
-import {
-  composeTestsPatterns,
-  resolveEnvironmentTsconfig,
-} from "#project/environments";
+import { resolveEnvironmentTsconfig } from "#project/environments";
 import { resolveDistTsconfig } from "#tools/typescript";
 import {
   outDirGuard,
   pluginPrefix,
   sourceGuard,
-  vitestTestExtension,
 } from "#tools/vitest/constants";
 import { findSetupFiles } from "#tools/vitest/operations/findSetupFiles.ts";
+import { listScopeTestGlobs } from "#tools/vitest/operations/listScopeTestGlobs.ts";
 import { createOutDirGuard } from "#tools/vitest/plugins/createOutDirGuard.ts";
 import { createSourceGuard } from "#tools/vitest/plugins/createSourceGuard.ts";
 import type { Plugin } from "#tools/vite";
@@ -80,26 +77,6 @@ async function createDistPlugins(
   ];
 }
 
-async function listScopeTestPatterns(
-  config: LoadedConfig,
-  testsBuild: boolean,
-): Promise<string[]> {
-  const tests = await config.resolve("tests");
-
-  const option = await config.resolve("tests.options");
-
-  const vitestPatterns = composeTestsPatterns(option, vitestTestExtension);
-
-  return [
-    ...unique([
-      ...tests.patterns.plain,
-      ...(testsBuild ? tests.patterns.dist : tests.patterns.source),
-      ...vitestPatterns.plain,
-      ...(testsBuild ? vitestPatterns.dist : vitestPatterns.source),
-    ]),
-  ];
-}
-
 async function listScopeTestDirs(config: LoadedConfig): Promise<Directory[]> {
   const { dirs } = await config.resolve("tests");
 
@@ -149,16 +126,11 @@ export async function createScopeConfig(
 
   const typecheckTsconfig = await checked.path;
 
-  const include = await listScopeTestPatterns(config, testsBuild);
+  const globs = await listScopeTestGlobs(config, testsBuild, excludedDirs);
 
-  const git = await config.resolve("git");
+  const include = [...globs.include];
 
-  const exclude = [
-    ...configDefaults.exclude,
-    ...(await git.ignored),
-    ...filesIn(testDirs, tests.fixtures),
-    ...filesIn(excludedDirs, "**"),
-  ];
+  const exclude = [...configDefaults.exclude, ...globs.exclude];
 
   return {
     ...defined({ tsconfig }),

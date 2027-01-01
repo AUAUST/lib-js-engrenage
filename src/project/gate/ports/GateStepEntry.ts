@@ -3,6 +3,7 @@ import type { EntryShape } from "@auaust/nexus/extensions";
 import type { Lazy } from "#foundation/modules";
 import type { GateCheck } from "#project/gate/ports/GateCheck.ts";
 import type { GateRun } from "#project/gate/ports/GateRun.ts";
+import type { GateSelector } from "#project/gate/ports/GateSelector.ts";
 import type { GateStage } from "#project/gate/ports/GateStage.ts";
 
 /**
@@ -51,6 +52,11 @@ export interface GateStepEntry extends EntryShape, Lazy<GateRun> {
    * without one does not run there.
    */
   readonly stop?: Lazy<GateRun> | undefined;
+  /**
+   * Tells which files the step takes, so that the gate reports one whose `readBy`
+   * leaves the step out; a step without one is never reported.
+   */
+  readonly selects?: Lazy<GateSelector> | undefined;
 }
 
 declare global {
