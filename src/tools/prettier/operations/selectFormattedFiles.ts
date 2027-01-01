@@ -28,7 +28,9 @@ export async function selectFormattedFiles(
     ? []
     : await readIgnorePatterns(config.context.filesystem, ignoreFile);
 
-  const isIgnored = createIgnoreMatcher([...unformatted, ...patterns]);
+  const isIgnored = createIgnoreMatcher([...unformatted, ...patterns], {
+    filesOnly: true,
+  });
 
   return map(
     filter(files, (file) => !isIgnored(file)),

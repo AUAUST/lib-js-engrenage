@@ -12,9 +12,10 @@ function describeUnknown(
   { name, owner, location }: LocatedResource,
   unknown: readonly string[],
 ): string {
-  return `File resource "${name}" of ${owner}, located at ${join(listLocationGlobs(location), ", ")}, is stated as read by no gate step: ${join(unknown, ", ")}`;
+  return `File resource "${name}" of ${owner}, located at ${join(listLocationGlobs(location), ", ")}, states in its \`readBy\` what names no gate step: ${join(unknown, ", ")}`;
 }
 
+// @debt files stated as read by agents' steps alone get no check in the hook's `--everyone` run, as every step reading them could let a fix rewrite them
 /**
  * What each file resource stating the steps reading it says, a step's former
  * name read as its current one.

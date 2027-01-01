@@ -6,13 +6,13 @@ import { normalizeInnerPath } from "#tools/git/utils/normalizeInnerPath.ts";
 import type { Globs } from "#types";
 
 /**
- * Matches a path relative to the directory `patterns` apply in as Git would
- * by .gitignore lines reading `patterns`, never one outside that directory.
- * A path without a trailing slash matches as a file or a directory, since it
- * may name neither yet.
+ * Matches the paths relative to their directory that .gitignore lines reading
+ * `patterns` ignore; one without a trailing slash may name a file or a directory,
+ * unless `filesOnly`.
  */
 export function createIgnoreMatcher(
   patterns: Globs,
+  { filesOnly = false }: { filesOnly?: boolean } = {},
 ): (path: string) => boolean {
   const matcher = ignore({ ignorecase: false }).add(patterns);
 
@@ -25,7 +25,7 @@ export function createIgnoreMatcher(
 
     return (
       matcher.ignores(normal) ||
-      (!endsWith(normal, "/") && matcher.ignores(`${normal}/`))
+      (!filesOnly && !endsWith(normal, "/") && matcher.ignores(`${normal}/`))
     );
   };
 }

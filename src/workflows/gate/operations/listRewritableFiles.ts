@@ -8,7 +8,7 @@ import type { Files } from "#types";
  * Those of `files` a `generate` or `fixes` step reads, so may rewrite,
  * for any audience.
  *
- * @throws {Error} When git fails, or a resource names an unknown step.
+ * @throws {Error} A resource names an unknown step.
  */
 export async function listRewritableFiles(
   config: LoadedConfig,

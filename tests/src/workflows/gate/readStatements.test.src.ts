@@ -27,7 +27,7 @@ async function loadStatements(
   project.write(
     "engrenage.config.ts",
     `export default {
-  git: { local: { files: ["local.md", "generated.txt"] } },
+  git: { local: { files: ["local.md", "generated.txt", "build/"] } },
   agents: { gate: { commands: ["echo run"] } },
   generators: { text: { command: "true", inputs: ["input.txt"], outputs: ["generated.txt"] } },
   extensions: [{ name: "fixture", owns: { files: { ${join(files, ", ")} } } }],
@@ -42,7 +42,7 @@ async function loadStatements(
 
 describe("readBy", { timeout: measuredTimeout({ secondsAlone: 4 }) }, () => {
   test("adds statements up, leaving every step to unstated files and inactive readers", async () => {
-    const { project, config } = await loadStatements({
+    const { config } = await loadStatements({
       docs: {
         glob: "docs/**",
         readBy: ["prettier"],
@@ -62,8 +62,6 @@ describe("readBy", { timeout: measuredTimeout({ secondsAlone: 4 }) }, () => {
       },
     });
 
-    project.write("local.md", "# Local\n");
-
     const readers = await listFileReaders(config, [
       "docs/a.md",
       "docs/guides/a.md",
@@ -71,6 +69,7 @@ describe("readBy", { timeout: measuredTimeout({ secondsAlone: 4 }) }, () => {
       "python/a.md",
       "src/index.ts",
       "local.md",
+      "scripts/build",
     ]);
 
     expect(readers).toEqual(
@@ -100,7 +99,7 @@ describe("readBy", { timeout: measuredTimeout({ secondsAlone: 4 }) }, () => {
       });
 
       await expect(runGate(config, { mode })).rejects.toThrow(
-        'File resource "docs" of fixture, located at docs/**, is stated as read by no gate step: pretier',
+        'File resource "docs" of fixture, located at docs/**, states in its `readBy` what names no gate step: pretier',
       );
     },
   );

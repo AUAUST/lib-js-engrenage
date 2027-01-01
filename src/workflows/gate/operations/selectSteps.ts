@@ -11,7 +11,7 @@ import type { GateStep } from "#workflows/gate/apis";
  * Of each stage's steps, those reading any of the `changes`, each bound to the
  * ones it reads, whatever changes it is then run on.
  *
- * @throws {Error} When git fails, or a resource names an unknown step.
+ * @throws {Error} A resource names an unknown step.
  */
 export async function selectSteps<Stage extends string>(
   config: LoadedConfig,

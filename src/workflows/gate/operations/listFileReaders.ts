@@ -1,7 +1,8 @@
-import { difference, filter, map, some } from "@auaust/toolkit/array";
+import { filter, flatMap, map, some } from "@auaust/toolkit/array";
 
-import { listIgnoredOutputs } from "#project/generators";
-import { listLocalFiles } from "#tools/git";
+import { createGlobMatcher } from "#foundation/filesystem";
+import { listGenerators } from "#project/generators";
+import { createIgnoreMatcher } from "#tools/git";
 import { listLocalFilePatterns } from "#tools/metalbrain";
 import { listUnstatedReads } from "#workflows/gate/operations/listUnstatedReads.ts";
 import { resolveReadStatements } from "#workflows/gate/operations/resolveReadStatements.ts";
@@ -11,11 +12,11 @@ import type { File, Files } from "#types";
 
 /**
  * Names of the only steps reading each of `files` whose resources state them,
- * and none for each one present or tracked that `git.local.files` keeps local,
- * but the generated ones Git ignores, which the checks read; every step reads a
- * file this leaves out, one an unstated step takes included.
+ * and none for each one, existing or not, that `git.local.files` keeps local,
+ * but the generated ones, which the checks read; every step reads a file this
+ * leaves out, one an unstated step takes included.
  *
- * @throws {Error} When git fails, or a resource names an unknown step.
+ * @throws {Error} A resource names an unknown step.
  */
 export async function listFileReaders(
   config: LoadedConfig,
@@ -33,19 +34,20 @@ export async function listFileReaders(
 
   const conflicting = new Set(map(unstated, ({ file }) => file));
 
-  const matched = await listLocalFiles(
-    await config.resolve("git"),
-    config.context.root,
-    await listLocalFilePatterns(config),
-    files,
+  const isLocal = createIgnoreMatcher(await listLocalFilePatterns(config), {
+    filesOnly: true,
+  });
+
+  const isGenerated = createGlobMatcher(
+    flatMap(await listGenerators(config), ({ outputs }) => outputs),
   );
 
-  const local = matched.length === 0
-    ? []
-    : difference(matched, await listIgnoredOutputs(config));
-
-  const unread = filter(local, (file) => {
-    return !some(statements, ({ matches }) => matches(file));
+  const unread = filter(files, (file) => {
+    return (
+      isLocal(file) &&
+      !isGenerated(file) &&
+      !some(statements, ({ matches }) => matches(file))
+    );
   });
 
   return new Map([
