@@ -1,5 +1,6 @@
 import type {
   checkProject,
+  checkRecords,
   fillReference,
   findDisclosure,
   findRelatedRecords,
@@ -22,6 +23,7 @@ import type {
  */
 export interface MetalbrainHosting {
   readonly checkProject: typeof checkProject;
+  readonly checkRecords: typeof checkRecords;
   readonly fillReference: typeof fillReference;
   readonly findDisclosure: typeof findDisclosure;
   readonly findRelatedRecords: typeof findRelatedRecords;

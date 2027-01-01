@@ -283,8 +283,8 @@ importers:
         specifier: link:.
         version: 'link:'
       '@auaust/metalbrain':
-        specifier: ^0.6.7
-        version: 0.6.7(eslint@10.13.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
+        specifier: ^0.7.0
+        version: 0.7.0(eslint@10.13.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)
       '@auaust/toolkit':
         specifier: ^0.12.0
         version: 0.12.0(eslint@10.13.0(jiti@2.7.0))
@@ -462,8 +462,8 @@ packages:
       eslint:
         optional: true
 
-  '@auaust/metalbrain@0.6.7':
-    resolution: {integrity: sha512-mUo79t+byrafazWk6uPSfX6LImzgWnTM/Jux69SqAjF/Qj1JvPrg5KmZ0sITjlrk8MUIhwsBem+5AdIA321Kfg==}
+  '@auaust/metalbrain@0.7.0':
+    resolution: {integrity: sha512-G2OorP9QTlTnEpyttwjwVNdYrsh8YIldVWejZqS4IvswjnkhGvjSrkIkt143PEASHAmQxB91wpPDLYojuem3rw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -3235,7 +3235,7 @@ snapshots:
     optionalDependencies:
       eslint: 10.13.0(jiti@2.7.0)
 
-  '@auaust/metalbrain@0.6.7(eslint@10.13.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
+  '@auaust/metalbrain@0.7.0(eslint@10.13.0(jiti@2.7.0))(jiti@2.7.0)(magicast@0.5.5)(typescript@6.0.3)':
     dependencies:
       '@auaust/extendo': 0.3.1(eslint@10.13.0(jiti@2.7.0))
       '@auaust/nexus': 0.0.3(jiti@2.7.0)(magicast@0.5.5)(valibot@1.6.0(typescript@6.0.3))

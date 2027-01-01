@@ -2,13 +2,14 @@ import { metalbrain } from "#constants";
 import {
   agentChecksTarget,
   agentsTarget,
+  recordsStep,
 } from "#tools/metalbrain/integration/constants";
 import type { Extension, FileLocation } from "#project/config";
 import type { PackPluginFactory } from "#tools/eslint";
 
 /**
  * Owns the files metalbrain's package writes, syncs and checks agent files with
- * it, and contributes its lint plugin.
+ * it, and contributes its lint plugin and the gate step checking agent records.
  */
 export default {
   name: "@auaust/metalbrain/package",
@@ -54,13 +55,13 @@ export default {
         appendOnly: true,
         formatted: false,
         linted: false,
-        readBy: ["sync --check"],
+        readBy: [recordsStep],
         async locate(config): Promise<FileLocation> {
           const {
-            locateMetalbrainFile,
-          } = await import("#tools/metalbrain/integration/operations/locateMetalbrainFile.ts");
+            locateRecords,
+          } = await import("#tools/metalbrain/integration/operations/locateRecords.ts");
 
-          return locateMetalbrainFile(config.context.root, "records");
+          return locateRecords(config.context.root);
         },
       },
       "agents.generatedRules": {
@@ -85,6 +86,20 @@ export default {
           } = await import("#tools/metalbrain/integration/adapters/createLintPlugin.ts");
 
           return createLintPlugin;
+        },
+      },
+    ],
+    "gate.steps": [
+      {
+        name: recordsStep,
+        stage: "checks",
+        audience: "agents",
+        async load() {
+          const {
+            runRecordsCheck,
+          } = await import("#tools/metalbrain/integration/operations/runRecordsCheck.ts");
+
+          return runRecordsCheck;
         },
       },
     ],

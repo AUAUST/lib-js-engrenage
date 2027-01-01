@@ -257,3 +257,13 @@ entries:
     need: resolving imports and exports keys, five hand-written copies
     instead: matchSubpathPattern in foundation/modules
     created: 2026-12-29T17:47:52Z
+  - id: MI-dc5955
+    subject: engrenage sync writing .claude/skills in the sandbox
+    need: sync agent instructions after a metalbrain upgrade
+    instead: ran pnpm engrenage sync outside the sandbox
+    created: 2027-01-01T22:45:56Z
+  - id: MI-a10819
+    subject: tests opening a local port in the sandbox
+    need: run gate --all whole, Vitest included
+    instead: ran it outside the sandbox
+    created: 2027-01-01T22:45:58Z

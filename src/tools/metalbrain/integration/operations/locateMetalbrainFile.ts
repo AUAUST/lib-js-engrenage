@@ -1,6 +1,6 @@
-import { find, map } from "@auaust/toolkit/array";
-import { endsWith } from "@auaust/toolkit/string";
+import { find } from "@auaust/toolkit/array";
 
+import { toFileLocation } from "#tools/metalbrain/integration/utils/toFileLocation.ts";
 import { loadMetalbrain } from "#tools/metalbrain/package";
 import type { FileLocation } from "#project/config";
 import type { Directory } from "#types";
@@ -24,15 +24,5 @@ export async function locateMetalbrainFile(
     );
   }
 
-  const [path, ...others] = listed.globs;
-
-  if (path !== undefined && others.length === 0 && endsWith(path, "/")) {
-    return { directory: path.slice(0, -1) };
-  }
-
-  return {
-    globs: map(listed.globs, (glob) => {
-      return endsWith(glob, "/") ? `${glob}**` : glob;
-    }),
-  };
+  return toFileLocation(listed.globs);
 }

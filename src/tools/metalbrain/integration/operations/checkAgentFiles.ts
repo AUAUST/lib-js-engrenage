@@ -1,7 +1,5 @@
-import { join, map } from "@auaust/toolkit/array";
-
-import { describeThrown } from "#foundation/thrown";
 import { loadHostedProject } from "#tools/metalbrain/adapters/loadHostedProject.ts";
+import { formatCheckFailures } from "#tools/metalbrain/integration/utils/formatCheckFailures.ts";
 import { loadProjectFunctions } from "#tools/metalbrain/package";
 import type { LoadedConfig } from "#project/config";
 
@@ -16,14 +14,8 @@ export async function checkAgentFiles(config: LoadedConfig): Promise<void> {
   const failures = await checkProject(await loadHostedProject(config));
 
   if (failures.length > 0) {
-    throw new Error(
-      join(
-        map(failures, ({ check, error }) => {
-          return `${check}: ${describeThrown(error)}`;
-        }),
-        "\n",
-      ),
-      { cause: failures.length === 1 ? failures[0]?.error : undefined },
-    );
+    throw new Error(formatCheckFailures(failures), {
+      cause: failures.length === 1 ? failures[0]?.error : undefined,
+    });
   }
 }

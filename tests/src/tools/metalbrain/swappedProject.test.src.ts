@@ -43,7 +43,7 @@ const manifest = JSON.stringify({
   devDependencies: { "@auaust/metalbrain": "*" },
 });
 
-const rule = ".claude/rules/debt.md";
+const rule = ".claude/rules/agent-records.md";
 const settings = ".claude/settings.json";
 
 const preferring = 'export default { agents: { preferred: ["claude"] } };\n';
@@ -73,13 +73,13 @@ test(
   { timeout: measuredTimeout({ secondsAlone: 5.4 }) },
   () => {
     const project = createProject({
-      [rule]: "<!-- @reference @auaust/metalbrain/rules/debt.md -->\n<!-- @end -->\n",
+      [rule]: "<!-- @reference @auaust/metalbrain/rules/agent-records.md -->\n<!-- @end -->\n",
       "CLAUDE.md": "@AGENTS.md\n",
     });
 
     const text = join(
       installMetalbrain(project.root),
-      "data/metalbrain/rules/debt.md",
+      "data/metalbrain/rules/agent-records.md",
     );
 
     appendFileSync(text, "\nOnly the package's.\n");

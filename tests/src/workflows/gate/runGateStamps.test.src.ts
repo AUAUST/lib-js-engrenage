@@ -152,7 +152,8 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
 
     const ran = listRanSteps(report);
 
-    expect(ran).toContain("sync --check");
+    expect(ran).toContain("agent records");
+    expect(ran).not.toContain("sync --check");
     expect(ran).not.toContain("prettier");
     expect(ran).not.toContain("recorder");
 
@@ -209,7 +210,8 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
 
     const ran = listRanSteps(report);
 
-    expect(ran).toContain("sync --check");
+    expect(ran).toContain("agent records");
+    expect(ran).not.toContain("sync --check");
     expect(ran).not.toContain("typecheck");
     expect(ran).not.toContain("batiment map --check");
     expect(ran).not.toContain("recorder");
@@ -288,7 +290,7 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
     const ran = listRanSteps(await runGate(config, { mode: "worktree" }));
 
     expect(ran).toContain("typecheck");
-    expect(ran).toContain("sync --check");
+    expect(ran).toContain("agent records");
     expect(project.read(".runs")).toBe("run\nrun\n");
   });
 });

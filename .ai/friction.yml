@@ -275,6 +275,10 @@ taps:
   - {id: FR-8f4ebb, at: 2027-01-01T18:53:48Z, note: "gate tests again, #1491"}
   - {id: FR-8f4ebb, at: 2027-01-01T19:40:53Z, note: "gate --worktree in the Claude Code sandbox: test commits signed with a hidden GPG key"}
   - {id: FR-559487, at: 2027-01-01T20:55:18Z, note: Gate tests time out under machine load}
+  - {id: FR-bcf524, at: 2027-01-01T21:58:49Z, note: "linked 0.6.7 checkout: 4 false failures; passes with the cache off"}
+  - {id: FR-bcf524, at: 2027-01-01T22:25:08Z, note: "gate --all on the linked 0.7.0: 7 false failures"}
+  - {id: FR-8f4ebb, at: 2027-01-01T22:25:10Z, note: test repositories sign commits with the user GPG key}
+  - {id: FR-9bc30a, at: 2027-01-01T22:46:01Z, note: 'listedPackages "commands go on without" took 9 s alone, its limit stated 5: corrected with #1495'}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3056,3 +3060,13 @@ entries:
     tried: filesystem.exists in a gate selection to leave out deleted files
     stopped: the file deleted since the last run still counts as present, so its selection was wrong
     created: 2027-01-01T20:05:47Z
+  - id: FR-68ef6a
+    subject: engrenage sync on a linked metalbrain
+    tried: sync barrels for a new module
+    stopped: every sync target also rewrites the agent files from the unreleased instructions, so the barrel and blocks were edited by hand
+    created: 2027-01-01T21:26:16Z
+  - id: FR-77f930
+    subject: pnpm install fails in the sandbox on the prepare script
+    tried: pnpm install to move from the linked metalbrain to 0.7.0
+    stopped: lefthook install may not write .git/hooks; reran with --ignore-scripts, then engrenage link --remove
+    created: 2027-01-01T22:45:54Z

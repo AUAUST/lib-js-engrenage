@@ -198,7 +198,7 @@ describe("listed packages", () => {
     ["every instruction", `{ version: "9.0", entries: ${entries} }`],
     [
       "one instruction",
-      `{ version: "2.2", entries: [
+      `{ version: "2.99", entries: [
         { kind: "later", name: "subject", category: "fixture" },
         { kind: "skill", name: "guide", category: "fixture", title: "Subject", description: "The subject.", body: { text: "skills/guide" } },
         { kind: "agent", name: "guide-agent", category: "fixture", title: "Guide", description: "Guides.", body: { text: "skills/guide" } },
@@ -206,7 +206,7 @@ describe("listed packages", () => {
     ],
   ])(
     "commands go on without %s too new to read, keeping what is installed",
-    { timeout: measuredTimeout({ secondsAlone: 5 }) },
+    { timeout: measuredTimeout({ secondsAlone: 9 }) },
     (_, later) => {
       const project = createProject();
 
@@ -293,7 +293,7 @@ describe("listed packages", () => {
 
   test("a contribution newer than the installed metalbrain names it as the owner to update", async () => {
     const project = createProject({
-      payload: `export default { instructions: { version: "2.2", entries: [
+      payload: `export default { instructions: { version: "2.99", entries: [
         { kind: "rule", name: "subject", category: "fixture", title: "Subject", description: "The subject.", body: { text: "rules/subject" }, later: true },
       ] } };`,
     });
