@@ -8,6 +8,10 @@ export interface ResolvedResources {
     readonly linted?: boolean;
     readonly appendOnly?: boolean;
     readonly diffed?: boolean;
+    /**
+     * Whether the resource states the gate steps reading it.
+     */
+    readonly readBy?: boolean;
   }): readonly LocatedResource[];
   get(name: string): LocatedResource | undefined;
   path(name: string): string;

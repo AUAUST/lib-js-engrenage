@@ -1,7 +1,8 @@
 import type { Files } from "#types";
 
 /**
- * The changes a gate step runs on.
+ * The changes a gate step runs on: those to the files it reads, never none,
+ * though either list may be empty.
  *
  * @experimental
  */

@@ -12,6 +12,10 @@ export async function fixWithPrettier(
   config: LoadedConfig,
   { files }: GateChanges,
 ): Promise<GateResult> {
+  if (files.length === 0) {
+    return { ok: true, output: "" };
+  }
+
   return runGateBinary(config.context.root, packages.prettier, [
     "--write",
     "--ignore-unknown",

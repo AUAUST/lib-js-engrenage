@@ -22,6 +22,7 @@ function resource(
     linted: true,
     appendOnly: false,
     diffed: true,
+    readBy: undefined,
     parts: false,
   };
 }

@@ -53,13 +53,8 @@ export default {
         title: "Agent records",
         appendOnly: true,
         formatted: false,
-        async locate(config): Promise<FileLocation | undefined> {
-          const { preferred } = await config.resolve("agents");
-
-          if ((preferred?.length ?? 0) === 0) {
-            return;
-          }
-
+        readBy: ["sync --check"],
+        async locate(config): Promise<FileLocation> {
           const {
             locateMetalbrainFile,
           } = await import("#tools/metalbrain/integration/operations/locateMetalbrainFile.ts");

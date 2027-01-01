@@ -32,7 +32,7 @@ import {
   reportSyncedAgentFiles,
   syncAgents,
 } from "#tools/metalbrain/integration";
-import { listAgentFiles } from "#workflows/gate/operations/listAgentFiles.ts";
+import { listFileReaders } from "#workflows/gate/operations/listFileReaders.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
@@ -239,7 +239,7 @@ test(
 
     await listRelatedRecords(config, { subject: "feat: entry", body: [] });
 
-    await listAgentFiles(config, ["AGENTS.md"]);
+    await listFileReaders(config, ["AGENTS.md"]);
 
     const context = await createInitContext(project.root);
 

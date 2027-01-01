@@ -46,5 +46,7 @@ export async function findPassedRun(
     return {};
   }
 
-  return pending.files.length === 0 ? { reusable: pending } : { pending };
+  return pending.files.length + pending.removed.length === 0
+    ? { reusable: pending }
+    : { pending };
 }

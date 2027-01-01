@@ -2,6 +2,7 @@ import { filter, flatMap, includes, join, map } from "@auaust/toolkit/array";
 
 import { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
 import { listProjectChecks } from "#workflows/gate/operations/listProjectChecks.ts";
+import { resolveReadStatements } from "#workflows/gate/operations/resolveReadStatements.ts";
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { LoadedConfig } from "#project/config";
@@ -32,7 +33,8 @@ function assertSkippable(
  * concurrently, beside the agents' commands, as `runPhase` runs them, recording
  * each group's timing into `groups`.
  *
- * @throws {Error} `skip` names no step with a check nor configured command.
+ * @throws {Error} `skip` names no step with a check nor configured command, or
+ * a resource names an unknown step.
  */
 export async function checkProject(
   config: LoadedConfig,
@@ -48,6 +50,8 @@ export async function checkProject(
   });
 
   const configured = await listCommandSteps(config);
+
+  await resolveReadStatements(config);
 
   assertSkippable(skip, [...generators, ...steps, ...configured]);
 

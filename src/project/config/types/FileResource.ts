@@ -56,6 +56,13 @@ export interface FileResource {
    */
   readonly diffed?: boolean;
   /**
+   * The only gate steps reading or rewriting the resource, as `gate --all --skip`
+   * names them; left out, every step.
+   *
+   * @experimental
+   */
+  readonly readBy?: readonly string[];
+  /**
    * Whether other extensions may own parts of the resource, as `<resource>#<part>`
    * under `owns.parts`. Defaults to `false`.
    */

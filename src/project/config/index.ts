@@ -38,6 +38,7 @@ export { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.t
 export { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 export { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
 export { checkScopeInputs } from "#project/config/utils/checkScopeInputs.ts";
+export { createLocationMatcher } from "#project/config/utils/createLocationMatcher.ts";
 export { createResourceIgnores } from "#project/config/utils/createResourceIgnores.ts";
 export { explainInactive } from "#project/config/utils/explainInactive.ts";
 export { isDeclaration } from "#project/config/utils/isDeclaration.ts";

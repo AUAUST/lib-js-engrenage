@@ -273,6 +273,7 @@ taps:
   - {id: FR-8f4ebb, at: 2026-12-30T15:11:57Z, note: gpg signing refused in the Bash sandbox}
   - {id: FR-4b6842, at: 2027-01-01T18:47:16Z, note: metalbrain GitHub reads inside the Claude Code sandbox}
   - {id: FR-8f4ebb, at: 2027-01-01T18:53:48Z, note: "gate tests again, #1491"}
+  - {id: FR-8f4ebb, at: 2027-01-01T19:40:53Z, note: "gate --worktree in the Claude Code sandbox: test commits signed with a hidden GPG key"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`

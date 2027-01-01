@@ -5,11 +5,12 @@ import { runGit, type ChangeMode } from "#tools/git";
 import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 import { listDeliveryChecks } from "#workflows/gate/operations/listDeliveryChecks.ts";
+import { listRewritableFiles } from "#workflows/gate/operations/listRewritableFiles.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
-import { omitAgentFiles } from "#workflows/gate/operations/omitAgentFiles.ts";
 import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
+import { selectSteps } from "#workflows/gate/operations/selectSteps.ts";
 import { writeGateStamp } from "#workflows/gate/operations/writeGateStamp.ts";
 import { mergeWarnings } from "#workflows/gate/utils/mergeWarnings.ts";
 import { omitRepeatedFailures } from "#workflows/gate/utils/omitRepeatedFailures.ts";
@@ -47,17 +48,17 @@ interface Verification {
 }
 
 /**
- * Fixes `changes`, restaging in `staged` mode all but the files `listAgentFiles`
- * lists, whose staged content the commit keeps, then runs every check on them,
- * refusing a tree that changed meanwhile, and stamps the tree a run for agents
- * passed. Records each group's timing into `groups`.
+ * Fixes `changes`, restaging in `staged` mode those `listRewritableFiles` lists,
+ * the commit keeping the others as staged, then runs each check on those it
+ * reads, refusing a tree that changed meanwhile, and stamps the tree a run for
+ * agents passed. Records each group's timing into `groups`.
  */
 export async function verifyChanges(
   config: LoadedConfig,
   {
     mode,
     audience,
-    steps: { fixes, checks, commands, warnings },
+    steps,
     changes,
     pending,
     earlier,
@@ -67,6 +68,14 @@ export async function verifyChanges(
   groups: GateGroupTiming[],
 ): Promise<GateReport> {
   const { root } = config.context;
+
+  const delivery = await listDeliveryChecks(config, mode, audience);
+
+  const { fixes, checks, commands, warnings } = await selectSteps(
+    config,
+    { ...steps, checks: [...steps.checks, ...delivery] },
+    changes,
+  );
 
   const fixOutcome = await runSteps(fixes, changes, {
     group: "fixes",
@@ -93,7 +102,7 @@ export async function verifyChanges(
 
   if (mode === "staged") {
     await timeTree("staging", async () => {
-      const fixed = await omitAgentFiles(config, changes.files);
+      const fixed = await listRewritableFiles(config, changes.files);
 
       if (fixed.length > 0) {
         await runGit(root, ["add", "--", ...fixed]);
@@ -105,10 +114,6 @@ export async function verifyChanges(
     return readTreeIdentity(config, mode);
   });
 
-  const delivery = pending === undefined
-    ? await listDeliveryChecks(config, mode, audience)
-    : [];
-
   const {
     reports: [checkOutcome, commandOutcome, warningOutcome],
     timings,
@@ -116,7 +121,7 @@ export async function verifyChanges(
     [
       {
         group: "checks",
-        steps: [...checks, ...delivery],
+        steps: checks,
         concurrent: true,
       },
       {

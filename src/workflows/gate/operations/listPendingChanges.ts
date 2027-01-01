@@ -1,4 +1,13 @@
-import { filter, flatMap, some, toReversed } from "@auaust/toolkit/array";
+import {
+  filter,
+  flatMap,
+  includes,
+  map,
+  partition,
+  toReversed,
+} from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
+import { unique } from "@auaust/toolkit/iterable";
 
 import { sortTreeChanges } from "#workflows/gate/operations/sortTreeChanges.ts";
 import type { LoadedConfig } from "#project/config";
@@ -22,34 +31,45 @@ function listComparedTrees(
   return stamped === "worktree" ? ["committable"] : ["committable", "checked"];
 }
 
-async function listAgentChanges(
+async function listStatedChanges(
   config: LoadedConfig,
   mode: ChangeMode,
-  { mode: stamped, identity: passed }: GateStamp,
+  { mode: passedMode, identity: passed }: GateStamp,
   identity: TreeIdentity,
 ): Promise<Files | undefined> {
-  const agent: Files[] = [];
+  const stated: Files[] = [];
 
-  for (const tree of listComparedTrees(mode, stamped)) {
+  for (const tree of listComparedTrees(mode, passedMode)) {
     const changes = await sortTreeChanges(config, passed[tree], identity[tree]);
 
     if (changes === undefined || changes.others.length > 0) {
       return;
     }
 
-    agent.push(changes.agent);
+    stated.push(changes.stated);
   }
 
-  return flatMap(agent, (files) => files);
+  return flatMap(stated, (files) => files);
+}
+
+async function listAbsentFiles(
+  config: LoadedConfig,
+  files: Files,
+): Promise<Files> {
+  const { filesystem } = config.context;
+
+  const present = await awaitAll(map(files, (file) => filesystem.exists(file)));
+
+  return filter(files, (_file, index) => !present[index]);
 }
 
 /**
  * The part of `changes` left to check in `mode` on the tree `identity` names,
- * maybe none, when only files `listAgentFiles` lists changed since a run passed
- * on the same commit; `undefined` when every change needs checking, as when one
- * of those files was removed.
+ * maybe none, when only files stated as read by given steps changed since a run
+ * passed on the same commit, those since back to their committed state included;
+ * `undefined` when every change needs checking.
  *
- * @throws {Error} When git fails.
+ * @throws {Error} When git fails, or a resource names an unknown step.
  */
 export async function listPendingChanges(
   config: LoadedConfig,
@@ -66,21 +86,26 @@ export async function listPendingChanges(
   });
 
   for (const stamp of toReversed(comparable)) {
-    const changed = await listAgentChanges(config, mode, stamp, identity);
+    const changed = await listStatedChanges(config, mode, stamp, identity);
 
     if (changed === undefined) {
       continue;
     }
 
-    const pending = new Set(changed);
+    const [listed, restored] = partition([...unique(changed)], (file) => {
+      return includes(files, file) || includes(removed, file);
+    });
 
-    if (some(removed, (file) => pending.has(file))) {
-      return;
-    }
+    const absent = await listAbsentFiles(config, restored);
 
     return {
-      files: filter(files, (file) => pending.has(file)),
-      removed: [],
+      files: [
+        ...filter(listed, (file) => includes(files, file)),
+        ...(mode === "worktree"
+          ? filter(restored, (file) => !includes(absent, file))
+          : []),
+      ],
+      removed: [...filter(listed, (file) => !includes(files, file)), ...absent],
       warnings: stamp.warnings,
     };
   }

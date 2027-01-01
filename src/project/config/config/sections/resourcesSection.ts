@@ -22,8 +22,16 @@ import type { Directory, Glob } from "#types";
 
 type ResourceFlags = Pick<
   LocatedResource,
-  "committed" | "generated" | "formatted" | "linted" | "appendOnly" | "diffed"
+  | "committed"
+  | "generated"
+  | "formatted"
+  | "linted"
+  | "appendOnly"
+  | "diffed"
+  | "readBy"
 >;
+
+type ResourceFilter = NonNullable<Parameters<ResolvedResources["list"]>[0]>;
 
 interface ResourceFailure {
   readonly name: string;
@@ -86,9 +94,7 @@ export const resourcesSection = declareSection({
 
     const rootResources = find(scoped, ({ dir }) => dir === rootScope);
 
-    function list(
-      flags: Partial<ResourceFlags> = {},
-    ): readonly LocatedResource[] {
+    function list(flags: ResourceFilter = {}): readonly LocatedResource[] {
       for (const failure of failures) {
         if (matches(failure.flags, flags)) {
           throw failure.error;
@@ -176,6 +182,7 @@ async function locateScope(
       linted: declaration.linted ?? true,
       appendOnly: declaration.appendOnly ?? false,
       diffed: declaration.diffed ?? true,
+      readBy: declaration.readBy,
     };
 
     if (isError(location)) {
@@ -209,11 +216,14 @@ async function locateScope(
 
 function matches(
   subject: ResourceFlags,
-  flags: Partial<ResourceFlags>,
+  { readBy, ...flags }: ResourceFilter,
 ): boolean {
-  return every(entries(flags), ([flag, value]) => {
-    return value === undefined || subject[flag] === value;
-  });
+  return (
+    (readBy === undefined || (subject.readBy !== undefined) === readBy) &&
+    every(entries(flags), ([flag, value]) => {
+      return value === undefined || subject[flag] === value;
+    })
+  );
 }
 
 async function locate(

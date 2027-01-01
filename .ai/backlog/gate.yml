@@ -22,7 +22,7 @@ entries:
       - src/tools/prettier/extension.ts:72
       - src/tools/eslint/defaults/rules/noComplexConciseArrows.ts
       - src/tools/jscpd/extension.ts:28
-    why: "staged mode reads the worktree, not the index; `eslint --fix` runs before `prettier --write`, so concise-arrow and line-budget checks miss Prettier's rewrites (adaff366 broke CI: `max-lines` 352/350 after Prettier wrapped a line); jscpd only warns; a stamped tree hides budget and step warnings; a change only deleting files returns before every check."
+    why: "staged mode reads the worktree, not the index; `eslint --fix` runs before `prettier --write`, so concise-arrow and line-budget checks miss Prettier's rewrites (adaff366 broke CI: `max-lines` 352/350 after Prettier wrapped a line); jscpd only warns; a stamped tree hides budget and step warnings."
     want: each gap checked by the gate, or recorded as an accepted limit (planning).
     created: 2026-11-22T00:00:00Z
   - id: BL-0dfc57

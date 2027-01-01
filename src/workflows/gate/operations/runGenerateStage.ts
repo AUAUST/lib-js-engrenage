@@ -1,7 +1,7 @@
 import { filter } from "@auaust/toolkit/array";
 
 import { listUnstagedFiles, runGit, type ChangeMode } from "#tools/git";
-import { omitAgentFiles } from "#workflows/gate/operations/omitAgentFiles.ts";
+import { listRewritableFiles } from "#workflows/gate/operations/listRewritableFiles.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
@@ -22,7 +22,8 @@ const noOutcome: StepsOutcome = {
 
 /**
  * Runs the `generate` stage's steps one after another and, in `staged` mode,
- * restages the tracked files they changed, but those `listAgentFiles` lists.
+ * restages the tracked files they changed, but those `listRewritableFiles`
+ * leaves out.
  */
 export async function runGenerateStage(
   config: LoadedConfig,
@@ -48,7 +49,7 @@ export async function runGenerateStage(
 
     const unstagedAfter = await listUnstagedFiles(root);
 
-    const regenerated = await omitAgentFiles(
+    const regenerated = await listRewritableFiles(
       config,
       filter(unstagedAfter, (file) => !before.has(file)),
     );

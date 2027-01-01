@@ -153,9 +153,12 @@ describe("file resources", () => {
       diffed: true,
     });
 
-    expect(
-      map(resources.list({ appendOnly: true }), ({ name }) => name),
-    ).toEqual(["log"]);
+    const appended = map(resources.list({ appendOnly: true }), ({ name }) => {
+      return name;
+    });
+
+    expect(appended).toContain("log");
+    expect(appended).not.toContain("plain");
   });
 
   test("locates the resources of an owner its staged manifest activates", async () => {

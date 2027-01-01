@@ -11,5 +11,9 @@ export interface LocatedResource {
   readonly linted: boolean;
   readonly appendOnly: boolean;
   readonly diffed: boolean;
+  /**
+   * `undefined` when every gate step reads the resource.
+   */
+  readonly readBy: readonly string[] | undefined;
   readonly parts: boolean;
 }

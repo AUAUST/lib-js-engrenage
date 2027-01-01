@@ -8,8 +8,9 @@ import type { GateEntry, TreeIdentity } from "#workflows/gate/types";
 
 /**
  * Fails the run when the tree changed between the identity the checks verified
- * and the current one, naming the files that changed. Files `listAgentFiles`
- * lists may change, but for their staged content in `staged` mode.
+ * and the current one, naming the files that changed. Files stated as read by
+ * given steps only may change, since the next run checks them again, but for
+ * their staged content in `staged` mode.
  *
  * @throws {Error} When git fails.
  */
