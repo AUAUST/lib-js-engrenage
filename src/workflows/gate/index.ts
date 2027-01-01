@@ -7,6 +7,7 @@ export { checkRunFiles } from "#workflows/gate/operations/checkRunFiles.ts";
 export { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 export { deferGateFailures } from "#workflows/gate/operations/deferGateFailures.ts";
 export { findPassedRun } from "#workflows/gate/operations/findPassedRun.ts";
+export { listAgentFiles } from "#workflows/gate/operations/listAgentFiles.ts";
 export { listCommandSteps } from "#workflows/gate/operations/listCommandSteps.ts";
 export { listDeliveryChecks } from "#workflows/gate/operations/listDeliveryChecks.ts";
 export { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
@@ -16,6 +17,7 @@ export { listProjectChecks } from "#workflows/gate/operations/listProjectChecks.
 export { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 export { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 export { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
+export { omitAgentFiles } from "#workflows/gate/operations/omitAgentFiles.ts";
 export { readGateStamps } from "#workflows/gate/operations/readGateStamps.ts";
 export { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
 export { runGate } from "#workflows/gate/operations/runGate.ts";
@@ -23,6 +25,7 @@ export { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts
 export { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 export { runPhase } from "#workflows/gate/operations/runPhase.ts";
 export { runSteps } from "#workflows/gate/operations/runSteps.ts";
+export { sortTreeChanges } from "#workflows/gate/operations/sortTreeChanges.ts";
 export { verifyChanges } from "#workflows/gate/operations/verifyChanges.ts";
 export { writeGateStamp } from "#workflows/gate/operations/writeGateStamp.ts";
 // @end

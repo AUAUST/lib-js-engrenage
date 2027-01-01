@@ -1,47 +1,45 @@
-import { iterable, toArray } from "@auaust/toolkit";
-import { filter, join } from "@auaust/toolkit/array";
-import { awaitAll } from "@auaust/toolkit/async";
-import { split } from "@auaust/toolkit/string";
+import { join } from "@auaust/toolkit/array";
+import { concat, unique } from "@auaust/toolkit/iterable";
 
-import { runGit, type ChangeMode } from "#tools/git";
-import type { Directory } from "#types";
+import { listTreeChanges, type ChangeMode } from "#tools/git";
+import { sortTreeChanges } from "#workflows/gate/operations/sortTreeChanges.ts";
+import type { LoadedConfig } from "#project/config";
 import type { GateEntry, TreeIdentity } from "#workflows/gate/types";
 
 /**
  * Fails the run when the tree changed between the identity the checks verified
- * and the current one, naming the files that changed.
+ * and the current one, naming the files that changed. Files `listAgentFiles`
+ * lists may change, but for their staged content in `staged` mode.
+ *
+ * @throws {Error} When git fails.
  */
 export async function checkVerifiedTree(
-  root: Directory,
+  config: LoadedConfig,
   mode: ChangeMode,
   verified: TreeIdentity,
   current: TreeIdentity,
 ): Promise<GateEntry | undefined> {
-  const changed: (readonly [string, string])[] = [];
+  const edited = await sortTreeChanges(
+    config,
+    verified.committable,
+    current.committable,
+  );
 
-  if (verified.committable !== current.committable) {
-    changed.push([verified.committable, current.committable]);
+  const { root } = await config.resolve("git");
+
+  const staged = mode === "staged"
+    ? await listTreeChanges(root, verified.checked, current.checked)
+    : [];
+
+  if (edited === undefined || staged === undefined) {
+    throw new Error("Git lost a tree the gate wrote during this run");
   }
 
-  if (mode === "staged" && verified.checked !== current.checked) {
-    changed.push([verified.checked, current.checked]);
-  }
+  const paths = [...unique(concat(edited.others, staged))];
 
-  if (changed.length === 0) {
+  if (paths.length === 0) {
     return;
   }
-
-  const outputs = await awaitAll(
-    iterable.map(changed, ([before, after]) => {
-      return runGit(root, ["diff-tree", "-r", "--name-only", before, after]);
-    }),
-  );
-
-  const paths = toArray(
-    iterable.unique(
-      filter(split(join(outputs, "\n"), "\n"), (path) => path !== ""),
-    ),
-  );
 
   return {
     step: "verification",

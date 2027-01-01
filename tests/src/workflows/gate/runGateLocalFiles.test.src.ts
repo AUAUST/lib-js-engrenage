@@ -227,4 +227,49 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 2.8 }) }, () => {
 
     expect(project.read(".runs")).toBe("run\nrun\n");
   });
+
+  test("commits the staged record while it changes during every stage, but fails once it is staged again", async () => {
+    const { project, git } = await createGateRepository(
+      [
+        "echo 'entries: [] # command' > .ai/friction.yml && mkdir -p .ai/reports && echo draft > .ai/reports/1.md && echo 'entries: []' > .ai/missing.yml",
+        "test ! -f .runs-stage || git add .ai/friction.yml",
+      ],
+      ["prettier", "typescript", "@auaust/metalbrain"],
+    );
+
+    project.write("src/index.ts", "export const value: number = 2\n");
+    project.write(".ai/friction.yml", "entries: [] # staged\n");
+
+    git("add", "src/index.ts", ".ai/friction.yml");
+
+    project.write(".ai/friction.yml", "entries: [] # waiting\n");
+
+    const config = await loadConfig(project.root);
+
+    expect(await runGate(config, { mode: "staged" })).toMatchObject({
+      failures: [],
+    });
+
+    expect(git("show", ":.ai/friction.yml")).toBe("entries: [] # staged\n");
+
+    expect(git("show", ":src/index.ts")).toBe(
+      "export const value: number = 2;\n",
+    );
+
+    expect(git("diff", "--cached", "--name-only")).toBe(
+      ".ai/friction.yml\nsrc/index.ts\n",
+    );
+
+    project.write(".runs-stage", "");
+    project.write("src/index.ts", "export const value: number = 3;\n");
+
+    git("add", "src/index.ts");
+
+    expect((await runGate(config, { mode: "staged" })).failures).toEqual([
+      {
+        step: "verification",
+        output: expect.stringContaining(".ai/friction.yml"),
+      },
+    ]);
+  });
 });

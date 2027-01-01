@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { map } from "@auaust/toolkit/array";
+import { flatMap, map } from "@auaust/toolkit/array";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { createGateRepository } from "#tests/helpers/createGateRepository.ts";
@@ -8,7 +8,7 @@ import { measuredTimeout } from "#tests/helpers/measuredTimeout.ts";
 import { runGate } from "#workflows/gate/operations/runGate.ts";
 
 async function createPassedRepository() {
-  const { project } = await createGateRepository(undefined, [
+  const { project, git } = await createGateRepository(undefined, [
     "prettier",
     "typescript",
     "@auaust/metalbrain",
@@ -22,7 +22,7 @@ export default {
   environments: { src: { execution: { syntax: "2026-10" } } },
   src: { structure: { purpose: "The code." } },
   tooling: { structure: { purpose: "The config." } },
-  agents: { gate: { commands: [] } },
+  agents: { gate: { commands: ["echo run >> .runs"] } },
   extensions: [
     {
       name: "gate-fixture",
@@ -60,7 +60,11 @@ export default {
 
   project.write(".runs-files", "");
 
-  return { project, config };
+  return {
+    project,
+    git,
+    config,
+  };
 }
 
 describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
@@ -163,5 +167,62 @@ describe("runGate", { timeout: measuredTimeout({ secondsAlone: 8.5 }) }, () => {
     expect(project.read(".runs-files")).toBe(
       ".ai/reports/task.md engrenage.config.ts src/index.ts\n",
     );
+  });
+
+  test("commits what the worktree passed without its code checks, checking the records written since", async () => {
+    const { project, git, config } = await createPassedRepository();
+
+    project.write(".ai/friction.yml", "entries: []\n");
+
+    git("add", "engrenage.config.ts", "src/index.ts", ".ai/friction.yml");
+
+    const { failures, warnings, checked, timings } = await runGate(config, {
+      mode: "staged",
+    });
+
+    expect({
+      failures,
+      warnings,
+      checked,
+    }).toMatchObject({
+      failures: [],
+      warnings: [{ step: "recorder", output: "noted" }],
+      checked: { reused: false },
+    });
+
+    const ran = flatMap(timings.groups, ({ steps }) => {
+      return map(steps, ({ name }) => name);
+    });
+
+    expect(ran).toContain("sync --check");
+    expect(ran).not.toContain("typecheck");
+    expect(ran).not.toContain("batiment map --check");
+    expect(project.read(".runs-files")).toBe(".ai/friction.yml\n");
+    expect(project.read(".runs")).toBe("run\n");
+
+    project.write(".ai/missing.yml", "entries: []\n");
+
+    expect(await runGate(config, { mode: "staged" })).toMatchObject({
+      failures: [],
+      checked: { reused: true },
+    });
+  });
+
+  test("checks a whole commit once another file changed since the worktree passed", async () => {
+    const { project, git, config } = await createPassedRepository();
+
+    project.write(".ai/friction.yml", "entries: []\n");
+    project.write("notes.md", "# Notes\n");
+
+    git("add", "src/index.ts", ".ai/friction.yml");
+
+    expect(await runGate(config, { mode: "staged" })).toMatchObject({
+      failures: [],
+      checked: { reused: false },
+    });
+
+    expect(project.read(".runs-files")).toBe(".ai/friction.yml src/index.ts\n");
+
+    expect(project.read(".runs")).toBe("run\nrun\n");
   });
 });

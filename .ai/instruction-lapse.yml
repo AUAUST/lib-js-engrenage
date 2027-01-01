@@ -132,6 +132,7 @@ taps:
   - {id: IL-b7ed25, at: 2026-12-29T12:13:04Z, note: "gh issue view tried, refused by the hook"}
   - {id: IL-cd368b, at: 2026-12-29T12:13:06Z, note: backlog help and .ai grep printed 19k characters}
   - {id: IL-0cf59e, at: 2026-12-29T17:53:36Z, note: formatting files by hand before a commit}
+  - {id: IL-69b331, at: 2027-01-01T18:47:20Z, note: brief dispatched without its Thoroughness line}
 entries:
   - id: IL-f6c729
     subject: npm run in the repository

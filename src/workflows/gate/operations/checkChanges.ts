@@ -13,6 +13,7 @@ import { listGateChanges } from "#workflows/gate/operations/listGateChanges.ts";
 import { listLocalSteps } from "#workflows/gate/operations/listLocalSteps.ts";
 import { listStageSteps } from "#workflows/gate/operations/listStageSteps.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
+import { omitAgentFiles } from "#workflows/gate/operations/omitAgentFiles.ts";
 import { readGateStamps } from "#workflows/gate/operations/readGateStamps.ts";
 import { runGenerateStage } from "#workflows/gate/operations/runGenerateStage.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
@@ -56,13 +57,17 @@ async function warnUnstagedChanges(
   ];
 }
 
+// @debt a record changed since it was staged is checked as the worktree holds it, so the commit may hold a staged version nothing checked
 async function refusePartialStaging(
-  root: Directory,
+  config: LoadedConfig,
   mode: ChangeMode,
   edited: GateChanges["files"],
 ): Promise<readonly GateEntry[]> {
   const partial = mode === "staged"
-    ? await listPartiallyStagedFiles(root, edited)
+    ? await omitAgentFiles(
+        config,
+        await listPartiallyStagedFiles(config.context.root, edited),
+      )
     : [];
 
   if (partial.length === 0) {
@@ -141,7 +146,7 @@ export async function checkChanges(
     };
   }
 
-  const refused = await refusePartialStaging(root, mode, edited);
+  const refused = await refusePartialStaging(config, mode, edited);
 
   if (refused.length > 0) {
     return {
@@ -186,9 +191,9 @@ export async function checkChanges(
 
   let files = pending?.files ?? edited;
 
-  const { generate, ...steps } = await listStageSteps(config, audience);
+  const { generate } = await listStageSteps(config, audience);
 
-  const generated = await runGenerateStage(root, mode, generate, {
+  const generated = await runGenerateStage(config, mode, generate, {
     files,
     removed: pending?.removed ?? removed,
   });
@@ -218,6 +223,10 @@ export async function checkChanges(
   if (files.length === 0) {
     return { ...generated, checked };
   }
+
+  const steps = await listStageSteps(config, audience, {
+    agentFilesOnly: pending !== undefined,
+  });
 
   const report = await verifyChanges(
     config,

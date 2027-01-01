@@ -9,8 +9,9 @@ import type { ChangeMode } from "#tools/git";
 import type { GateStamp, PendingChanges } from "#workflows/gate/types";
 
 /**
- * What the passing runs in `stamps` spare a run in `mode` on the current tree: all
- * of it through a `reusable` stamp, or all but the `pending` part of `changes`.
+ * What the passing runs in `stamps` spare a run in `mode` on the current tree:
+ * all of it, `reusable` holding the warnings to report again, or all but the
+ * `pending` part of `changes`.
  *
  * @throws {Error} When git fails.
  */
@@ -19,7 +20,10 @@ export async function findPassedRun(
   mode: ChangeMode,
   stamps: readonly GateStamp[],
   changes: GateChanges,
-): Promise<{ reusable?: GateStamp; pending?: PendingChanges }> {
+): Promise<{
+  reusable?: Pick<GateStamp, "warnings">;
+  pending?: PendingChanges;
+}> {
   const identity = await readTreeIdentity(config, mode);
 
   const reusable = findLast(stamps, (stamp) => {
@@ -30,11 +34,17 @@ export async function findPassedRun(
     return { reusable };
   }
 
-  if (mode === "staged") {
+  const pending = await listPendingChanges(
+    config,
+    mode,
+    stamps,
+    identity,
+    changes,
+  );
+
+  if (pending === undefined) {
     return {};
   }
 
-  const pending = await listPendingChanges(config, stamps, identity, changes);
-
-  return pending === undefined ? {} : { pending };
+  return pending.files.length === 0 ? { reusable: pending } : { pending };
 }

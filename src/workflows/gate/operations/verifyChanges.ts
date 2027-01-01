@@ -6,6 +6,7 @@ import { gateBookkeepingGroups } from "#workflows/gate/constants";
 import { checkVerifiedTree } from "#workflows/gate/operations/checkVerifiedTree.ts";
 import { listDeliveryChecks } from "#workflows/gate/operations/listDeliveryChecks.ts";
 import { measureGateTask } from "#workflows/gate/operations/measureGateTask.ts";
+import { omitAgentFiles } from "#workflows/gate/operations/omitAgentFiles.ts";
 import { readTreeIdentity } from "#workflows/gate/operations/readTreeIdentity.ts";
 import { runPhase } from "#workflows/gate/operations/runPhase.ts";
 import { runSteps } from "#workflows/gate/operations/runSteps.ts";
@@ -46,9 +47,10 @@ interface Verification {
 }
 
 /**
- * Fixes `changes`, then runs every check on them, refusing a tree that changed
- * meanwhile, and stamps the tree a run for agents passed. Records each group's
- * timing into `groups`.
+ * Fixes `changes`, restaging in `staged` mode all but the files `listAgentFiles`
+ * lists, whose staged content the commit keeps, then runs every check on them,
+ * refusing a tree that changed meanwhile, and stamps the tree a run for agents
+ * passed. Records each group's timing into `groups`.
  */
 export async function verifyChanges(
   config: LoadedConfig,
@@ -90,8 +92,12 @@ export async function verifyChanges(
   }
 
   if (mode === "staged") {
-    await timeTree("staging", () => {
-      return runGit(root, ["add", "--", ...changes.files]);
+    await timeTree("staging", async () => {
+      const fixed = await omitAgentFiles(config, changes.files);
+
+      if (fixed.length > 0) {
+        await runGit(root, ["add", "--", ...fixed]);
+      }
     });
   }
 
@@ -132,7 +138,7 @@ export async function verifyChanges(
   const changed = await timeTree("verification", async () => {
     const current = await readTreeIdentity(config, mode);
 
-    return checkVerifiedTree(root, mode, verified, current);
+    return checkVerifiedTree(config, mode, verified, current);
   });
 
   const failures = [

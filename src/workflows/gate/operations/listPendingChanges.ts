@@ -1,85 +1,87 @@
-import { filter, findLast, flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap, some, toReversed } from "@auaust/toolkit/array";
 
-import { listLocalFiles, listTreeChanges } from "#tools/git";
-import { declaresMetalbrain, loadMetalbrain } from "#tools/metalbrain";
+import { sortTreeChanges } from "#workflows/gate/operations/sortTreeChanges.ts";
 import type { LoadedConfig } from "#project/config";
 import type { GateChanges } from "#project/gate";
-import type { Directory, Globs } from "#types";
+import type { ChangeMode } from "#tools/git";
+import type { Files } from "#types";
 import type {
   GateStamp,
   PendingChanges,
   TreeIdentity,
 } from "#workflows/gate/types";
 
-async function listAgentFiles(root: Directory): Promise<Globs> {
-  if (!(await declaresMetalbrain(root))) {
-    return [];
+function listComparedTrees(
+  mode: ChangeMode,
+  stamped: ChangeMode,
+): readonly (keyof TreeIdentity)[] {
+  if (mode === "worktree") {
+    return ["checked"];
   }
 
-  const { listFiles } = await loadMetalbrain(root, ["listFiles"]);
+  return stamped === "worktree" ? ["committable"] : ["committable", "checked"];
+}
 
-  return flatMap(
-    filter(await listFiles(), ({ name, local }) => {
-      return local || name === "records";
-    }),
-    ({ globs }) => globs,
-  );
+async function listAgentChanges(
+  config: LoadedConfig,
+  mode: ChangeMode,
+  { mode: stamped, identity: passed }: GateStamp,
+  identity: TreeIdentity,
+): Promise<Files | undefined> {
+  const agent: Files[] = [];
+
+  for (const tree of listComparedTrees(mode, stamped)) {
+    const changes = await sortTreeChanges(config, passed[tree], identity[tree]);
+
+    if (changes === undefined || changes.others.length > 0) {
+      return;
+    }
+
+    agent.push(changes.agent);
+  }
+
+  return flatMap(agent, (files) => files);
 }
 
 /**
- * The part of `changes` left to check on the worktree `identity` names, when
- * only metalbrain's records and working files, which no code reads, changed
- * since the last worktree run that passed on the same commit; `undefined` when
- * every change needs checking.
+ * The part of `changes` left to check in `mode` on the tree `identity` names,
+ * maybe none, when only files `listAgentFiles` lists changed since a run passed
+ * on the same commit; `undefined` when every change needs checking, as when one
+ * of those files was removed.
  *
  * @throws {Error} When git fails.
  */
 export async function listPendingChanges(
   config: LoadedConfig,
+  mode: ChangeMode,
   stamps: readonly GateStamp[],
   identity: TreeIdentity,
   { files, removed }: GateChanges,
 ): Promise<PendingChanges | undefined> {
-  const { root } = config.context;
-
-  const passed = findLast(stamps, (stamp) => {
-    return stamp.mode === "worktree" && stamp.identity.head === identity.head;
+  const comparable = filter(stamps, (stamp) => {
+    return (
+      stamp.identity.head === identity.head &&
+      (mode === "staged" || stamp.mode === "worktree")
+    );
   });
 
-  if (passed === undefined) {
-    return;
+  for (const stamp of toReversed(comparable)) {
+    const changed = await listAgentChanges(config, mode, stamp, identity);
+
+    if (changed === undefined) {
+      continue;
+    }
+
+    const pending = new Set(changed);
+
+    if (some(removed, (file) => pending.has(file))) {
+      return;
+    }
+
+    return {
+      files: filter(files, (file) => pending.has(file)),
+      removed: [],
+      warnings: stamp.warnings,
+    };
   }
-
-  const changed = await listTreeChanges(
-    root,
-    passed.identity.checked,
-    identity.checked,
-  );
-
-  if (changed === undefined) {
-    return;
-  }
-
-  const git = await config.resolve("git");
-
-  const written = await listLocalFiles(
-    git,
-    root,
-    await listAgentFiles(root),
-    changed,
-  );
-
-  const pending = new Set(changed);
-
-  const pendingFiles = filter(files, (file) => pending.has(file));
-
-  if (written.length !== changed.length || pendingFiles.length === 0) {
-    return;
-  }
-
-  return {
-    files: pendingFiles,
-    removed: filter(removed, (file) => pending.has(file)),
-    warnings: passed.warnings,
-  };
 }

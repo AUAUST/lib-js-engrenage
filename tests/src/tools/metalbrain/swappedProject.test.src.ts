@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { expect, test } from "vitest";
 
 import { filter, map } from "@auaust/toolkit/array";
-import { startsWith, trim } from "@auaust/toolkit/string";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
 import { runSync } from "#project/sync";
@@ -32,7 +32,7 @@ import {
   reportSyncedAgentFiles,
   syncAgents,
 } from "#tools/metalbrain/integration";
-import { listPendingChanges } from "#workflows/gate/operations/listPendingChanges.ts";
+import { listAgentFiles } from "#workflows/gate/operations/listAgentFiles.ts";
 import { listRelatedRecords } from "#workflows/gate/operations/listRelatedRecords.ts";
 import { runMessageGate } from "#workflows/gate/operations/runMessageGate.ts";
 
@@ -239,29 +239,7 @@ test(
 
     await listRelatedRecords(config, { subject: "feat: entry", body: [] });
 
-    const tree = trim(runGit(project.root, "write-tree"));
-
-    const identity = {
-      head: tree,
-      committable: tree,
-      checked: tree,
-    };
-
-    await listPendingChanges(
-      config,
-      [
-        {
-          mode: "worktree",
-          identity,
-          warnings: [],
-        },
-      ],
-      identity,
-      {
-        files: [],
-        removed: [],
-      },
-    );
+    await listAgentFiles(config, ["AGENTS.md"]);
 
     const context = await createInitContext(project.root);
 
