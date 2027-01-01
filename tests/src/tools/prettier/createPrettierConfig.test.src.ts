@@ -96,6 +96,12 @@ describe("definePrettierConfig", () => {
           estree: expect.any(Object),
         },
       }),
+      expect.objectContaining({
+        parsers: expect.any(Object),
+        printers: {
+          postcss: expect.any(Object),
+        },
+      }),
     ]);
 
     expect(await format("abc", { ...config, parser: "text" })).toBe("ABC");

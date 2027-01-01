@@ -279,6 +279,7 @@ taps:
   - {id: FR-bcf524, at: 2027-01-01T22:25:08Z, note: "gate --all on the linked 0.7.0: 7 false failures"}
   - {id: FR-8f4ebb, at: 2027-01-01T22:25:10Z, note: test repositories sign commits with the user GPG key}
   - {id: FR-9bc30a, at: 2027-01-01T22:46:01Z, note: 'listedPackages "commands go on without" took 9 s alone, its limit stated 5: corrected with #1495'}
+  - {id: FR-8f4ebb, at: 2027-01-01T23:11:02Z, note: Sandbox blocks GPG signing in tests creating commits}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3070,3 +3071,8 @@ entries:
     tried: pnpm install to move from the linked metalbrain to 0.7.0
     stopped: lefthook install may not write .git/hooks; reran with --ignore-scripts, then engrenage link --remove
     created: 2027-01-01T22:45:54Z
+  - id: FR-305ac2
+    subject: Prettier takes the printer of the plugin owning the parser before later plugins
+    tried: a plugin overriding only the `postcss` printer
+    stopped: printer never called; the plugin must provide the `css`, `scss` and `less` parsers too
+    created: 2027-01-01T23:10:40Z

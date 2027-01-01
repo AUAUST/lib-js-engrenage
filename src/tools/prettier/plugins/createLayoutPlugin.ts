@@ -6,14 +6,13 @@ import { parsers as meriyahParsers } from "prettier/plugins/meriyah";
 import { parsers as typescriptParsers } from "prettier/plugins/typescript";
 
 import { isObject } from "@auaust/toolkit";
-import { filter, findLast, flatMap } from "@auaust/toolkit/array";
+import { filter, flatMap } from "@auaust/toolkit/array";
 import { mapValues, values } from "@auaust/toolkit/object";
 
 import { applyLayoutEdits } from "#tools/prettier/utils/applyLayoutEdits.ts";
+import { findParser } from "#tools/prettier/utils/findParser.ts";
 import type { TagDeclaration } from "#project/docs";
-import type { LayoutConvention, Plugin } from "#tools/prettier/types";
-
-type Parser = NonNullable<Plugin["parsers"]>[string];
+import type { LayoutConvention, Parser, Plugin } from "#tools/prettier/types";
 
 const stockParsers = {
   "typescript": typescriptParsers.typescript,
@@ -28,15 +27,6 @@ function isProgram(value: unknown): value is TSESTree.Program {
   return (
     isObject(value) && "type" in value && value.type === AST_NODE_TYPES.Program
   );
-}
-
-function findParser(
-  plugins: readonly Plugin[],
-  name: string,
-): Parser | undefined {
-  return findLast(plugins, (plugin) => {
-    return plugin.parsers?.[name] !== undefined;
-  })?.parsers?.[name];
 }
 
 export function createLayoutPlugin(
