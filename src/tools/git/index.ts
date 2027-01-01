@@ -20,6 +20,7 @@ export { gitSection } from "#tools/git/config/sections/gitSection.ts";
 // @end
 
 // @barrel operations
+export { createGitEnvironment } from "#tools/git/operations/createGitEnvironment.ts";
 export { createGitignorePresets } from "#tools/git/operations/createGitignorePresets.ts";
 export { fillAttributesBlock } from "#tools/git/operations/fillAttributesBlock.ts";
 export { fillIgnoreBlock } from "#tools/git/operations/fillIgnoreBlock.ts";

@@ -161,6 +161,27 @@ export const attributesBlock = "# @attributes\n\n# @end\n";
 export const gitDirectory = ".git";
 
 /**
+ * Variables naming the repository git works in, over the one holding the directory
+ * it runs from; git sets them for the hooks of a worktree's commit.
+ */
+export const repositoryVariables = freeze([
+  "GIT_DIR",
+  "GIT_WORK_TREE",
+  "GIT_COMMON_DIR",
+  "GIT_PREFIX",
+] as const);
+
+/**
+ * Variables naming the index and objects git reads in the repository it works
+ * in, meaningless in any other; git sets them for hooks.
+ */
+export const contentVariables = freeze([
+  "GIT_INDEX_FILE",
+  "GIT_OBJECT_DIRECTORY",
+  "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+] as const);
+
+/**
  * Longest commit subject, in characters, the message gate accepts, since GitHub
  * cuts a longer first line.
  */

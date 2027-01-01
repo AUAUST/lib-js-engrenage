@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 
 import { createBuildSources } from "#project/build/factories/createBuildSources.ts";
 import { checkBuildSources } from "#project/build/operations/checkBuildSources.ts";
+import { stubCommitHook } from "#tests/doubles/stubCommitHook.ts";
 import { createBuiltCheckout } from "#tests/helpers/createBuiltCheckout.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { gitSourceHistory } from "#tools/git/adapters/gitSourceHistory.ts";
@@ -49,6 +50,20 @@ describe("build sources", () => {
     checkout.write("notes.md", "more notes\n");
 
     commit();
+
+    expect(await check()).toEqual({ kind: "fresh" });
+  });
+
+  test("stay fresh in the hook of another repository's commit", async () => {
+    const { check } = await createBuild();
+
+    const { checkout: committing, commit } = await createBuild();
+
+    committing.write("src/a.ts", "export const a = 2;\n");
+
+    commit();
+
+    stubCommitHook(committing.root);
 
     expect(await check()).toEqual({ kind: "fresh" });
   });

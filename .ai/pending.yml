@@ -1,9 +1,6 @@
 taps:
   - {id: PD-422c0d, at: 2026-12-27T23:38:58Z, note: "cause proven: async PostToolUse hooks in claudeHooks; .ai/reports/analyser-metalbrain-freeze.md, point 1; handed over 2026-12-28 for 0.5.1"}
   - {id: PD-5e30b4, at: 2026-12-27T23:39:03Z, note: "not intended; reproduction in .ai/reports/analyser-metalbrain-freeze.md, point 3; handed over 2026-12-28 for 0.5.1"}
-  - {id: PD-2b1117, at: 2027-01-01T21:58:46Z, note: "stale index fixed in 84a6943; release now waits on metalbrain sync failing without code files: agent-records cites the removed debt rule (4b02f85); then swappedProject test, tests with fsModuleCache=false"}
-  - {id: PD-2b1117, at: 2027-01-01T22:10:27Z, note: "metalbrain abe8e10 proven on the link, release go-ahead given; waits only on the release; build engrenage before committing, as its build fails on the link (TS2883, nexus types of the linked checkout)"}
-  - {id: PD-2b1117, at: 2027-01-01T22:20:28Z, note: "metalbrain 0.7.0 published, same code as abe8e10; brief for the install ready, dispatched once the debugger on the Git hook environment is done"}
 entries:
   - id: PD-8cd347
     subject: split interscript#749 before its dispatch
@@ -65,9 +62,3 @@ entries:
     why: "found while weighing #554; metalbrain owns the decision"
     owner: metalbrain
     created: 2026-12-29T00:33:40Z
-  - id: PD-2b1117
-    subject: "commit of #1495 after the metalbrain release"
-    what: retest on the link once metalbrain reports a stale backlog index, install its release, set it as oldest accepted version, sync, commit, delete .ai/reports/gate-records; steps in its worker-1495.md
-    why: "waits on the metalbrain release holding #103 and that fix"
-    owner: AUAUST/lib-js-engrenage#1495
-    created: 2027-01-01T21:33:06Z

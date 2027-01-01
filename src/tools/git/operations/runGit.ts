@@ -1,11 +1,13 @@
 import { createExecutable } from "@auaust/extendo/executables";
 
+import { createGitEnvironment } from "#tools/git/operations/createGitEnvironment.ts";
 import type { Directory } from "#types";
 
 const git = createExecutable("git");
 
 /**
- * What git prints for `args`, run from `root` with `env` added to the process's
+ * What git prints for `args`, run from `root` in the repository holding it,
+ * whichever one a hook's environment names, with `env` added to the process's
  * environment and `input` on its stdin.
  *
  * @throws {ExecutableError} When git does not start, is killed, or exits with a
@@ -26,7 +28,7 @@ export async function runGit(
 ): Promise<string> {
   const { stdout } = await git(args, {
     cwd: root,
-    env: env === undefined ? undefined : { ...process.env, ...env },
+    env: { ...(await createGitEnvironment(root)), ...env },
     input,
     passing,
   });
