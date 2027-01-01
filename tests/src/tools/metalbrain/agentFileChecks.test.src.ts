@@ -17,6 +17,10 @@ const words = join(
   " ",
 );
 
+function renderPayload(fields: string) {
+  return `export default { instructions: { version: "2.0", entries: [{ ${fields}, name: "guide", category: "fixture", title: "Guide", description: "Guides.", body: { text: "skills/guide" } }] } };`;
+}
+
 test.each([
   ["citations", rule, "# X\n\nBy §Gone.\n", `${rule}:3: "`],
   [
@@ -27,9 +31,9 @@ test.each([
   ],
   [
     "readings",
-    "shared/metalbrain/skills/guide.md",
-    "---\ntitle: Guide\ndescription: Guides.\n---\n\n<!-- @skill-file steps.md -->\n<!-- @end -->\n",
-    "skills/guide/steps: linked",
+    "shared/agents.js",
+    renderPayload('kind: "rule", readers: { "skills/gone": "always" }'),
+    "skills/gone: a reader",
   ],
   [
     "records",
@@ -65,9 +69,8 @@ test.each([
             "./metalbrain/skills/*.md": "./metalbrain/skills/*.md",
           },
         }),
-        "shared/agents.js": 'export default { instructions: [{ kind: "skill", name: "guide", category: "fixture" }] };',
-        "shared/metalbrain/skills/guide.md": "---\ntitle: Guide\ndescription: Guides.\n---\n\nGuide.\n",
-        "shared/metalbrain/skills/guide/steps.md": "Steps.\n",
+        "shared/agents.js": renderPayload('kind: "skill"'),
+        "shared/metalbrain/skills/guide.md": "Guide.\n",
         [file]: content,
       }),
     );

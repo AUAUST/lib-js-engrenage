@@ -1,16 +1,16 @@
 import { custom, object, string } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
-import { freeze, isFunction, isPlainObject } from "@auaust/toolkit";
+import { freeze, isFunction } from "@auaust/toolkit";
 import type {
+  InstructionContribution,
   InstructionDefinition,
-  InstructionEntry,
   SiteContribution,
 } from "@auaust/metalbrain/instructions";
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
 import { instructionVersion, siteVersion } from "#constants";
-import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
+import type { StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";
 
 /**
@@ -47,20 +47,12 @@ export const defaultInstructionFiles = freeze([
 
 /**
  * The `agents.instructions` slot of a project without metalbrain's package, which
- * holds instructions of either form and reads none.
+ * holds instructions and reads none.
  */
 export const unreadInstructionSlot = freeze({
   nameScope: "kind",
   version: instructionVersion,
-  former: [
-    {
-      entry: custom<InstructionEntry>(isPlainObject, "Expected an entry"),
-      upgrade: (value: InstructionEntry) => {
-        return { value };
-      },
-    },
-  ],
-} as const) satisfies SlotDeclaration<InstructionSlotEntry>;
+} as const) satisfies SlotDeclaration<InstructionContribution>;
 
 /**
  * The `agents.sites` slot of a project whose metalbrain declares none or is

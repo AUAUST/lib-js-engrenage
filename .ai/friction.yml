@@ -3044,3 +3044,8 @@ entries:
     tried: grep -rnE with ("|)
     stopped: Abort trap 6, empty subexpression; used ? and git grep
     created: 2027-01-01T18:54:10Z
+  - id: FR-9f6fa2
+    subject: ESLint class from a script at the repository root fails to load the engrenage config
+    tried: new ESLint() with calculateConfigForFile in a root .mjs
+    stopped: declareObject reads undefined formerNames in loadStructureContract
+    created: 2027-01-01T19:02:42Z

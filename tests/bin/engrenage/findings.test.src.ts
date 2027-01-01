@@ -161,25 +161,32 @@ describe(
       expect(await runCounting("prettier:check", "package.json")).toEqual(none);
     });
 
-    test("print another package's instructions read through upgrades, never engrenage's own", async () => {
-      const project = createProject(
-        'export default { extensions: ["@fixtures/subject"] };',
-      );
+    test("print an extension's contribution read through upgrades, never engrenage's own", async () => {
+      createProject(`const entry = {
+  "~standard": { version: 1, vendor: "fixture", validate: (value) => ({ value }) },
+};
 
-      project.write(
-        "node_modules/@fixtures/subject/package.json",
-        JSON.stringify({
-          name: "@fixtures/subject",
-          version: "1.0.0",
-          type: "module",
-          exports: { "./agents": "./agents.js" },
-        }),
-      );
-
-      project.write(
-        "node_modules/@fixtures/subject/agents.js",
-        'export default { instructions: [{ kind: "rule", name: "subject", category: "fixture" }] };',
-      );
+export default {
+  extensions: [
+    {
+      name: "owner",
+      owns: {
+        slots: {
+          "fixture.versioned": {
+            version: "2.0",
+            entry,
+            former: [{ entry, upgrade: (value) => ({ value }) }],
+          },
+        },
+      },
+    },
+    {
+      name: "subject",
+      contributes: { "fixture.versioned": [{ name: "entry" }] },
+    },
+  ],
+};
+`);
 
       const { messages } = await runDefinition(engrenage, "sync");
 
@@ -188,9 +195,7 @@ describe(
         (text) => includes(text, "read through upgrades"),
       );
 
-      expect(notices).toEqual([
-        expect.stringMatching(/Update @fixtures\/subject\.$/v),
-      ]);
+      expect(notices).toEqual([expect.stringMatching(/Update subject\.$/v)]);
     });
 
     test("a refused contribution or option stops a command and a hook reading it, neither printing findings", async () => {

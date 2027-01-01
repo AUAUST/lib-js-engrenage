@@ -1343,3 +1343,13 @@ entries:
     leads:
       - Gate and eslint:fix runs number thousands; ESLint share of their time never logged, seen 2026-12-29 in .ai/stats
     created: 2026-12-29T00:31:16Z
+  - id: DS-1c2cf8
+    subject: a gate.files slot naming resources and the steps reading them
+    need: an extension states which gate steps read its files
+    reason: lets an extension state readers of files it does not own; a field on the owned file resource says it once
+    created: 2027-01-01T19:02:46Z
+  - id: DS-07f0bd
+    subject: input globs on each gate step, as Turborepo and Nx declare them
+    need: the gate runs only the steps reading a changed file
+    reason: a file no step lists would be checked by none, where an unstated file must get every check
+    created: 2027-01-01T19:02:51Z

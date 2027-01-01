@@ -18,13 +18,15 @@ const name = "@fixtures/subject";
 
 const directory = `node_modules/${name}`;
 
-const instructions = `[
-  { kind: "rule", name: "subject", category: "fixture", paths: ["subject/**"] },
-  { kind: "skill", name: "guide", category: "fixture" },
-  { kind: "agent", name: "guide-agent", category: "fixture", description: "Guides.", body: "skills/guide" },
+const entries = `[
+  { kind: "rule", name: "subject", category: "fixture", title: "Subject", description: "The subject.", paths: ["subject/**"], body: { text: "rules/subject" } },
+  { kind: "skill", name: "guide", category: "fixture", title: "Subject", description: "The subject.", body: { text: "skills/guide" } },
+  { kind: "agent", name: "guide-agent", category: "fixture", title: "Guide", description: "Guides.", body: { text: "skills/guide" } },
 ]`;
 
-const body = "---\ntitle: Subject\ndescription: The subject.\n---\n\nKnow the subject.\n";
+const instructions = `{ version: "2.0", entries: ${entries} }`;
+
+const body = "Know the subject.\n";
 
 function config(extensions: string): string {
   return `export default { agents: { preferred: ["claude"] }, extensions: [${extensions}] };`;
@@ -193,7 +195,7 @@ describe("listed packages", () => {
   );
 
   test.each([
-    ["every instruction", `{ version: "9.0", entries: ${instructions} }`],
+    ["every instruction", `{ version: "9.0", entries: ${entries} }`],
     [
       "one instruction",
       `{ version: "2.2", entries: [
@@ -233,11 +235,6 @@ describe("listed packages", () => {
       project.write(
         `${directory}/agents.js`,
         `export default { instructions: ${later} };`,
-      );
-
-      project.write(
-        `${directory}/metalbrain/skills/guide.md`,
-        "Know the subject.\n",
       );
 
       const output = run("engrenage", "sync", "agents");
@@ -342,18 +339,29 @@ describe("listed packages", () => {
     await expect(loadConfig(read.root)).resolves.toBeDefined();
   });
 
+  test("without metalbrain, refuses instructions an extension states as a bare list, naming it as the one to update", async () => {
+    const project = createTemporaryProject({
+      "package.json": '{"type":"module"}',
+      ".config/engrenage.ts": `export default { extensions: [{ name: "own", contributes: { "agents.instructions": ${entries} } }] };`,
+    });
+
+    await expect(loadConfig(project.root)).rejects.toThrow(
+      /own contributes to `agents\.instructions`[\s\S]*refused[\s\S]*Update own\./,
+    );
+  });
+
   test.each([
     [
       "an entry holding a function",
       {
-        payload: `export default { instructions: [{ kind: "rule", name: "subject", category: "fixture", when: () => true }] };`,
+        payload: `export default { instructions: { version: "2.0", entries: [{ kind: "rule", name: "subject", category: "fixture", title: "Subject", description: "The subject.", body: { text: "rules/subject" }, when: () => true }] } };`,
       },
-      /"@fixtures\/subject"[\s\S]*holds "0\.when", which is not plain data/,
+      /"@fixtures\/subject"[\s\S]*holds "entries\.0\.when", which is not plain data/,
     ],
     [
       "an entry its slot refuses",
       {
-        payload: `export default { instructions: [{ kind: "rules", name: "subject", category: "fixture" }] };`,
+        payload: `export default { instructions: { version: "2.0", entries: [{ kind: "rules", name: "subject", category: "fixture", title: "Subject", description: "The subject.", body: { text: "rules/subject" } }] } };`,
       },
       /@fixtures\/subject \S+ contributes to `agents\.instructions` [\s\S]*entry 1 is refused, `kind`/,
     ],

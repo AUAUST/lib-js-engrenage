@@ -29,10 +29,13 @@ test("the config, every built-in extension and the metalbrain entry load without
     {
       name: "own",
       contributes: {
-        "agents.instructions": [
-          { kind: "rule", name: "guide", category: "fixture" },
-          { kind: "skill", name: "guide", category: "fixture" },
-        ],
+        "agents.instructions": {
+          version: "2.0",
+          entries: [
+            { kind: "rule", name: "guide", category: "fixture", title: "Guide", description: "Guides.", body: { text: "rules/guide" } },
+            { kind: "skill", name: "guide", category: "fixture", title: "Guide", description: "Guides.", body: { text: "skills/guide" } },
+          ],
+        },
       },
     },
     { own: { "agents.instructions": { "skill/guide": false } } },

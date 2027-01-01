@@ -1,4 +1,7 @@
-import type { SiteContribution } from "@auaust/metalbrain/instructions";
+import type {
+  InstructionContribution,
+  SiteContribution,
+} from "@auaust/metalbrain/instructions";
 
 import {
   engrenageInstructions,
@@ -7,7 +10,7 @@ import {
   unreadSiteSlot,
 } from "#tools/metalbrain/constants";
 import type { BuiltinExtension, FileLocation } from "#project/config";
-import type { InstructionSlotEntry, StopCheck } from "#tools/metalbrain/types";
+import type { StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
 /**
@@ -83,7 +86,8 @@ export default {
 declare global {
   namespace Engrenage {
     interface Slots {
-      "agents.instructions": InstructionSlotEntry;
+      // @debt a bare list of definitions type-checks here and is then refused, as nexus types a contribution as a bare list whatever the version its slot requires
+      "agents.instructions": InstructionContribution;
       "agents.sites": SiteContribution;
       "agents.stopChecks": StopCheck;
     }
