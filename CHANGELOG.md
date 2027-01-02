@@ -1,5 +1,16 @@
 # @auaust/engrenage
 
+## 0.41.1
+
+### Patch Changes
+
+- Add structure definitions supplied by any package listed in `extensions`, as plain data under the `namespaceKinds`, `environmentPresets`, `roles`, `layouts` and `namespaces` keys of its `./batiment` export, a field the slot does not take being left out with a warning (4f46dd05c)
+- Add roles such a package makes a default of the namespace kinds their `defaultIn` names, any other namespace enabling them by name (4f46dd05c)
+- Add top-level namespaces such a package places on `dirs` or `files` without config, in each scope holding them, the `environments` entry of the same name overriding its `preset`, `dirs` and `files` (4f46dd05c)
+- Fix top-level namespaces placed through `environments` by a preset of a structured kind, which ignored the kind's structure, roles and layout: their files are now checked, linted, formatted and mapped as the kind states, so new errors can appear, the root gives them the `#<name>` alias their kind allows, and their metafiles, `purpose`, `debt` and contributed fields apply (fe75cc34f)
+- Fix top-level namespaces placed through the `files` of an `environments` entry, which held none of those files (fe75cc34f)
+- Fix `environments` entries for the namespaces of the `shopify-theme` preset, whose `dirs` left the namespace in place and whose `purpose`, `debt` and contributed fields were refused (fe75cc34f)
+
 ## 0.41.0
 
 ### Minor Changes
