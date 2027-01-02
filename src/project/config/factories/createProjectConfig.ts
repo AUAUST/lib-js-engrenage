@@ -1,5 +1,8 @@
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
-import { collectExtensions } from "@auaust/nexus/extensions";
+import {
+  collectExtensions,
+  type Finding as ExtensionFinding,
+} from "@auaust/nexus/extensions";
 import { freeze, isNonEmptyArray, isNotString } from "@auaust/toolkit";
 import { assemble, flatMap, includes, join, map } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
@@ -36,6 +39,7 @@ import { listFindings } from "#project/config/utils/listFindings.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
+import { readPackageDefinitions } from "#project/config/utils/readPackageDefinitions.ts";
 import type { MatchedWorkspace } from "#batiment/context";
 import type { ReadFiles } from "#project/config/apis";
 import type {
@@ -84,6 +88,8 @@ export function createProjectConfig({
     builtins,
   });
 
+  const definitionFindings: ExtensionFinding[] = [];
+
   const listedExtensions = map(listedOptions, (listed): Extension => {
     if (isNotString(listed)) {
       return listed;
@@ -97,7 +103,11 @@ export function createProjectConfig({
       );
     }
 
-    return loaded;
+    const { extension, findings } = readPackageDefinitions(loaded);
+
+    definitionFindings.push(...findings);
+
+    return extension;
   });
 
   const extensions = [...builtins, ...listedExtensions];
@@ -268,7 +278,11 @@ export function createProjectConfig({
         registry,
         languages,
         findings: () => {
-          return listFindings(registry, languages, optionFindings, copies);
+          return listFindings(registry, languages, {
+            definitions: definitionFindings,
+            options: optionFindings,
+            copies,
+          });
         },
         report,
         path(...paths: string[]) {

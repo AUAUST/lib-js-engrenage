@@ -56,6 +56,7 @@ export { memoizeByContext } from "#project/config/utils/memoizeByContext.ts";
 export { readConfigPath } from "#project/config/utils/readConfigPath.ts";
 export { readExtensions } from "#project/config/utils/readExtensions.ts";
 export { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
+export { readPackageDefinitions } from "#project/config/utils/readPackageDefinitions.ts";
 export { relativeToScope } from "#project/config/utils/relativeToScope.ts";
 export { resolveGlobal } from "#project/config/utils/resolveGlobal.ts";
 export { serialize } from "#project/config/utils/serialize.ts";

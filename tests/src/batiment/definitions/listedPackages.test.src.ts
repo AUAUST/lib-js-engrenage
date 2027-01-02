@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 
-import { flat, map } from "@auaust/toolkit/array";
+import { find, flat, map } from "@auaust/toolkit/array";
 import { entries, isFrozen, record, values } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config";
@@ -113,6 +113,27 @@ export default definitions;`,
         severity: "warning",
         source: "@fixtures/theme",
         message: expect.stringContaining("later") as unknown,
+      }),
+    );
+  });
+
+  test("leaves out a field only engrenage's slot takes, naming it and the package", async () => {
+    const config = await loadProject({
+      "@fixtures/theme": `export default { namespaceKinds: [{ name: "theme-code", level: "described", variants: [] }] };`,
+    });
+
+    const kinds = await config.resolve("namespaceKinds");
+
+    const kind = find(kinds, ({ name }) => name === "theme-code");
+
+    expect(kind).toStrictEqual({ name: "theme-code", level: "described" });
+
+    expect(config.context.findings()).toContainEqual(
+      expect.objectContaining({
+        kind: "unknown",
+        severity: "warning",
+        source: "@fixtures/theme",
+        message: expect.stringContaining("variants") as unknown,
       }),
     );
   });
