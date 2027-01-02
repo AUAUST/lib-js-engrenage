@@ -1,5 +1,17 @@
 # @auaust/engrenage
 
+## 0.41.0
+
+### Minor Changes
+
+- Add! `engrenage/max-lines-per-test-file`, an error on a test file over 500 lines, blank lines and comments excluded; `limits.testFileLines` sets another figure (0b28d61a4)
+  - Migrate: split the test files it reports, moving the setup they share to `tests/helpers`, or set `limits.testFileLines` to another figure.
+
+### Patch Changes
+
+- Add to the files the gate treats as agent records the logs that metalbrain's config, or a package listed in `extensions`, declares, from `@auaust/metalbrain` 0.8.0 (6a70c1caa)
+- Fix a listed package declaring only logs failing the config's load (6a70c1caa)
+
 ## 0.40.0
 
 ### Minor Changes
