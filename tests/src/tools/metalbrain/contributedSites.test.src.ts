@@ -110,7 +110,7 @@ test("sites an extension stated inline contributes are refused", async () => {
       extensions: `[{ name: "own", contributes: { "agents.sites": [{ package: "own", name: "docs", hosts: ["docs.example.com"] }] } }]`,
     }),
   ).rejects.toThrow(
-    'states the extension "own" inline with agent instructions or sites',
+    'states the extension "own" inline with agent instructions, sites or logs',
   );
 });
 

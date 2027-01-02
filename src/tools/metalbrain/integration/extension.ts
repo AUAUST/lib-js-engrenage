@@ -61,7 +61,7 @@ export default {
             locateRecords,
           } = await import("#tools/metalbrain/integration/operations/locateRecords.ts");
 
-          return locateRecords(config.context.root);
+          return locateRecords(config);
         },
       },
       "agents.generatedRules": {

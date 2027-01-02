@@ -20,6 +20,7 @@ import {
   agentsFile,
   recognisedAgents,
   unreadInstructionSlot,
+  unreadLogSlot,
   unreadSiteSlot,
 } from "#tools/metalbrain/constants";
 
@@ -28,7 +29,11 @@ test("engrenage offers the slots metalbrain declares, as owned by it", async () 
 
   const slots = await getContributionSlots();
 
-  for (const name of ["agents.instructions", "agents.sites"] as const) {
+  for (const name of [
+    "agents.instructions",
+    "agents.sites",
+    "agents.logs",
+  ] as const) {
     expect(registry.get("slots", name)).toEqual(slots[name]);
 
     expect(slots[name]).toMatchObject({
@@ -37,7 +42,7 @@ test("engrenage offers the slots metalbrain declares, as owned by it", async () 
   }
 });
 
-test("engrenage states its instructions and sites in the version metalbrain reads", async () => {
+test("engrenage states its instructions, sites and logs in the version metalbrain reads", async () => {
   const slots = await getContributionSlots();
 
   expect(slots["agents.instructions"]).toMatchObject({
@@ -46,6 +51,8 @@ test("engrenage states its instructions and sites in the version metalbrain read
   });
 
   expect(slots["agents.sites"]).toMatchObject(unreadSiteSlot);
+
+  expect(slots["agents.logs"]).toMatchObject(unreadLogSlot);
 });
 
 test("metalbrain has a runtime for each agent engrenage recognises itself", async () => {

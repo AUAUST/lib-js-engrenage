@@ -23,7 +23,11 @@ import {
 } from "#project/structure/constants";
 import { listActiveExtensions } from "#tools/metalbrain/operations/listActiveExtensions.ts";
 
-const slots = freeze(["agents.instructions", "agents.sites"] as const);
+const slots = freeze([
+  "agents.instructions",
+  "agents.sites",
+  "agents.logs",
+] as const);
 
 type Slot = (typeof slots)[number];
 
@@ -67,6 +71,10 @@ function isRead(registry: Registry, slot: Slot): boolean {
  * The name metalbrain tells `entry` by, within its slot's name scope.
  */
 function nameEntry(entry: ConfigSlots[Slot]): string {
+  if ("prefix" in entry) {
+    return entry.name;
+  }
+
   return "hosts" in entry
     ? `${entry.package}/${entry.name}`
     : `${entry.kind}/${entry.name}`;
@@ -74,9 +82,9 @@ function nameEntry(entry: ConfigSlots[Slot]): string {
 
 /**
  * Metalbrain's `extensions` for the project of `config`: engrenage, metalbrain's
- * own contributors and the packages its own `extensions` lists for instructions
- * or sites, unread ones included so that what they installed stays, each with
- * the entries left out of it, inactive extensions' included, and the project
+ * own contributors and the packages its own `extensions` lists for instructions,
+ * sites or logs, unread ones included so that what they installed stays, each
+ * with the entries left out of it, inactive extensions' included, and the project
  * map where its extension is.
  *
  * @throws {Error} The config states inline an extension contributing to agents.
@@ -124,7 +132,7 @@ export async function listContributingPackages(
 
   if (inline !== undefined) {
     throw new Error(
-      `${config.context.configFile ?? config.context.root} states the extension "${inline}" inline with agent instructions or sites, which metalbrain takes from packages alone: move them to a package exporting \`./agents\`, and list it`,
+      `${config.context.configFile ?? config.context.root} states the extension "${inline}" inline with agent instructions, sites or logs, which metalbrain takes from packages alone: move them to a package exporting \`./agents\`, and list it`,
     );
   }
 

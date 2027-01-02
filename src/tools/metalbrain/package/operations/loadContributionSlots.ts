@@ -22,6 +22,7 @@ async function loadOwnContributors(
     const {
       "agents.instructions": instructions,
       "agents.sites": sites,
+      "agents.logs": logs,
     } = contributes;
 
     return {
@@ -29,15 +30,17 @@ async function loadOwnContributors(
       contributes: {
         ...(instructions && { "agents.instructions": instructions }),
         ...(sites && { "agents.sites": sites }),
+        ...(logs && { "agents.logs": logs }),
       },
     };
   });
 }
 
 /**
- * The `agents.instructions` slot, and the `agents.sites` one where it exists, as
- * the metalbrain package installed in the project at `root` declares them, naming
- * that package as their contract's owner, with its own contributors to them.
+ * The `agents.instructions` slot, and the `agents.sites` and `agents.logs`
+ * ones where they exist, as the metalbrain package installed in the project at
+ * `root` declares them, naming that package as their contract's owner, with its
+ * own contributors to them.
  *
  * @throws {Error} The installed package offers no slot engrenage reads.
  */
@@ -62,6 +65,7 @@ export async function loadContributionSlots(
   const {
     "agents.instructions": instructions,
     "agents.sites": sites,
+    "agents.logs": logs,
   }: Partial<
     Awaited<ReturnType<typeof functions.getContributionSlots>>
   > = await functions.getContributionSlots();
@@ -70,6 +74,7 @@ export async function loadContributionSlots(
     slots: {
       ...(instructions && { "agents.instructions": instructions }),
       ...(sites && { "agents.sites": sites }),
+      ...(logs && { "agents.logs": logs }),
     },
     extensions: await loadOwnContributors(root),
   };

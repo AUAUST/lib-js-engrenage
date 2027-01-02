@@ -4,6 +4,7 @@ export type * from "#tools/metalbrain/types/AgentsInput.ts";
 export type * from "#tools/metalbrain/types/BinaryTrap.ts";
 export type * from "#tools/metalbrain/types/Gate.ts";
 export type * from "#tools/metalbrain/types/HookGuards.ts";
+export type * from "#tools/metalbrain/types/LogContribution.ts";
 export type * from "#tools/metalbrain/types/MetalbrainDefinition.ts";
 export type * from "#tools/metalbrain/types/ProjectAgents.ts";
 export type * from "#tools/metalbrain/types/StopCheck.ts";

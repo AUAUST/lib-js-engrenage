@@ -7,17 +7,18 @@ import {
   engrenageInstructions,
   stopCheckEntry,
   unreadInstructionSlot,
+  unreadLogSlot,
   unreadSiteSlot,
 } from "#tools/metalbrain/constants";
 import type { BuiltinExtension, FileLocation } from "#project/config";
-import type { StopCheck } from "#tools/metalbrain/types";
+import type { LogContribution, StopCheck } from "#tools/metalbrain/types";
 import type { File } from "#types";
 
 /**
- * Owns the `agents` config key and slots, `agents.instructions` and `agents.sites`
- * as metalbrain's package declares them, the `debt` line marker, the instruction
- * files and the `reference` directive, refused where that package is missing.
- * Contributes engrenage's own instructions.
+ * Owns the `agents` config key and slots, `agents.instructions`, `agents.sites`
+ * and `agents.logs` as metalbrain's package declares them, the `debt` line
+ * marker, the instruction files and the `reference` directive, refused where
+ * that package is missing. Contributes engrenage's own instructions.
  */
 export default {
   name: "@auaust/metalbrain",
@@ -25,6 +26,7 @@ export default {
     slots: {
       "agents.instructions": unreadInstructionSlot,
       "agents.sites": unreadSiteSlot,
+      "agents.logs": unreadLogSlot,
       "agents.stopChecks": {
         entry: stopCheckEntry,
       },
@@ -89,6 +91,7 @@ declare global {
       // @debt a bare list of definitions type-checks here and is then refused, as nexus types a contribution as a bare list whatever the version its slot requires
       "agents.instructions": InstructionContribution;
       "agents.sites": SiteContribution;
+      "agents.logs": LogContribution;
       "agents.stopChecks": StopCheck;
     }
   }

@@ -10,7 +10,7 @@ import type {
 import type { SlotDeclaration } from "@auaust/nexus/extensions";
 
 import { instructionVersion, siteVersion } from "#constants";
-import type { StopCheck } from "#tools/metalbrain/types";
+import type { LogContribution, StopCheck } from "#tools/metalbrain/types";
 import type { File, Globs } from "#types";
 
 /**
@@ -62,6 +62,14 @@ export const unreadSiteSlot = freeze({
   nameScope: "package",
   version: siteVersion,
 } as const) satisfies SlotDeclaration<SiteContribution>;
+
+/**
+ * The `agents.logs` slot of a project whose metalbrain declares none or is
+ * absent, which reads none.
+ */
+export const unreadLogSlot = freeze({
+  version: "1.0",
+} as const) satisfies SlotDeclaration<LogContribution>;
 
 /**
  * Shape of each entry contributed to the `agents.stopChecks` slot.
