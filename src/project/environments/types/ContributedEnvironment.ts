@@ -1,8 +1,15 @@
 import type { NamespaceKind } from "#batiment/scopes";
-import type { ResolvedEnvironment } from "#project/environments/ports";
-import type { ContributedEnvironmentEntry } from "#project/environments/types/ContributedEnvironmentEntry.ts";
+import type {
+  EnvironmentEntry,
+  ResolvedEnvironment,
+} from "#project/environments/ports";
 
-export interface ContributedEnvironment extends ContributedEnvironmentEntry {
+/**
+ * An environment an extension contributes, or one an `environments` registration
+ * places on a structured top-level namespace.
+ */
+export interface ContributedEnvironment {
+  readonly entry: Pick<EnvironmentEntry, "name">;
   readonly environment: ResolvedEnvironment;
   /**
    * The namespace kind discovery resolves for the top-level namespace the

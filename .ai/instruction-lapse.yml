@@ -844,3 +844,8 @@ entries:
     happened: printed whole files and issue texts in batches past the output limit, leaving no room for the last briefed issue
     expected: searches and line ranges, only for what the next edit needs
     created: 2027-01-02T15:22:52Z
+  - id: IL-52cf73
+    subject: Implementer starts a third issue it has no room for
+    happened: "read most of the structure and environments code in bulk, so the thoroughness limit came before #1506"
+    expected: reads only what the next edit needs, by search and line range
+    created: 2027-01-02T15:45:01Z

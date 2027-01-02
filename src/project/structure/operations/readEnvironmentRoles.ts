@@ -32,7 +32,11 @@ async function createEnvironmentRoles(
   environments: readonly string[],
   scoped: boolean,
 ): Promise<NamespaceRoles | undefined> {
-  const { option, layout } = await readStructureOption(config, environment);
+  const {
+    key,
+    option,
+    layout,
+  } = await readStructureOption(config, environment);
 
   if (!option.enabled) {
     return;
@@ -58,7 +62,9 @@ async function createEnvironmentRoles(
     config.resolve("typescript.options"),
     config.resolve("traits"),
     config.resolve("roles.contract"),
-    locateSource(config, `${environment}.options`, [environment, "roles"]),
+    option.roles === undefined
+      ? undefined
+      : locateSource(config, key, [environment, "roles"]),
   ]);
 
   const omitRoles = scoped
@@ -87,7 +93,7 @@ async function createEnvironmentRoles(
     roles,
     available: filter(available, ({ name }) => !named.has(name)),
     locate(role) {
-      if (includes(option.roles, role) === true) {
+      if (source !== undefined && includes(option.roles, role) === true) {
         return source;
       }
 

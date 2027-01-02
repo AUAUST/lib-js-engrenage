@@ -3098,3 +3098,8 @@ entries:
     tried: pnpm engrenage sync after adding utils and ports to batiment/definitions, whose index project/config imports
     stopped: the config loads through that missing index; wrote the barrels, package.json imports and sync.json by hand
     created: 2027-01-02T15:22:50Z
+  - id: FR-a997ec
+    subject: Shape of `workspaces` in a test config found by retries
+    tried: an array, then a record of globs, as the option is often shown
+    stopped: 'each validation error named only its first fault; reached { globs: { "apps/*": { name: "{dir}" } } } after four runs'
+    created: 2027-01-02T15:43:46Z

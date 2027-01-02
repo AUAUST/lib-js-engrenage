@@ -72,3 +72,15 @@ entries:
     facts:
       - Engrenage ^0.36.0 beside metalbrain 0.3.0, 2026-12-28; the error does name the repair.
     created: 2026-12-28T00:31:22Z
+  - id: BL-732e1d
+    title: Agents write changesets as steps against unreleased work, not as the difference from the last release
+    sites:
+      - .claude/rules/changesets.md
+    why: Each commit adds its own changeset, so one release may list a feature beside later changes and fixes to it, which no user ever had
+    want: Together, the changesets of a release state only what differs for a user of the last release, without each agent reading every pending one whole
+    done: The instructions on writing and reviewing changesets make agents do so
+    leads:
+      - "Suggested when this was requested, 2027-01-02: one scan of the pending changesets when a boundary is reached, rather than at each commit"
+    related:
+      - BL-4d0247
+    created: 2027-01-02T15:51:49Z

@@ -36,9 +36,7 @@ export async function readNamespaceDeclarations(
   config: ConfigResolver,
   name: string,
 ): Promise<NamespaceDeclarations> {
-  const key = `${name}.options`;
-
-  const { option, layout } = await readStructureOption(config, name);
+  const { key, root, option, layout } = await readStructureOption(config, name);
 
   if (!option.enabled) {
     return {
@@ -52,8 +50,6 @@ export async function readNamespaceDeclarations(
       origins: new Map(),
     };
   }
-
-  const root = [name, "structure"];
 
   const kindOrigins = await readOrigins(
     config,

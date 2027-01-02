@@ -1,9 +1,17 @@
 import { custom, is } from "valibot";
 
-import { isArray, isBoolean, isObject } from "@auaust/toolkit";
+import { declareObject, type OptionPath } from "@auaust/nexus/options";
+import { freeze, isArray, isBoolean, isObject } from "@auaust/toolkit";
+import { find, some } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
+import { declareStructureOptions } from "#batiment/scopes";
 import { loadLazy } from "#foundation/modules";
-import { discoverDeclaredEnvironment } from "#project/environments";
+import {
+  discoverDeclaredEnvironment,
+  listEnvironmentEntries,
+  readStructureContext,
+} from "#project/environments";
 import type { Layout, NamespaceStructureOption } from "#batiment/structure";
 import type { Resolver } from "#foundation/options";
 import type { ConfigContext, ConfigResolver } from "#project/config";
@@ -79,17 +87,74 @@ async function resolveLayout(
   return layout;
 }
 
+interface StatedStructure {
+  /**
+   * The config key stating the option.
+   */
+  readonly key: string;
+  /**
+   * Where, under `key`, the config states the root namespace.
+   */
+  readonly root: OptionPath;
+  readonly option: NamespaceStructureOption;
+}
+
+const structureDefaults = declareObject(declareStructureOptions());
+
 /**
- * Reads an environment's structure option and the layout it selects, its own or
- * its namespace kind's; none for the namespace and domain walk.
+ * The structure option of a namespace an `environments` registration places:
+ * every default, its root described by the registration.
  */
-export async function readStructureOption(
+async function readRegisteredOption(
   config: ConfigResolver,
   name: string,
-): Promise<{
-  readonly option: NamespaceStructureOption;
-  readonly layout: Layout | undefined;
-}> {
+): Promise<StatedStructure> {
+  const key = "environments";
+
+  const [
+    registrations,
+    context,
+  ] = await awaitAll([config.resolve(key), readStructureContext(config)]);
+
+  const registration = find(registrations, (each) => each.name === name);
+
+  if (registration === undefined) {
+    throw new Error(
+      `The top-level namespace ${name} has neither a contributed environment nor an \`environments\` registration`,
+    );
+  }
+
+  const { purpose, debt, contributed = {} } = registration;
+
+  const root = [key, name];
+
+  const {
+    structure,
+    optOut,
+    strictness,
+  } = structureDefaults.resolve({}, { context, path: root });
+
+  return {
+    key,
+    root,
+    option: freeze({
+      enabled: true,
+      structure: freeze({
+        ...structure,
+        purpose,
+        debt,
+        contributed,
+      }),
+      optOut,
+      strictness,
+    }),
+  };
+}
+
+async function readContributedOption(
+  config: ConfigResolver,
+  name: string,
+): Promise<StatedStructure> {
   const key = `${name}.options`;
   const resolver: Resolver<ConfigContext> = config;
 
@@ -101,5 +166,30 @@ export async function readStructureOption(
     );
   }
 
-  return { option, layout: await resolveLayout(config, name, option) };
+  return {
+    key,
+    root: [name, "structure"],
+    option,
+  };
+}
+
+/**
+ * Reads the structure option of a top-level namespace, where the config states
+ * it, and the layout it selects, its own or its namespace kind's; none for the
+ * namespace and domain walk.
+ */
+export async function readStructureOption(
+  config: ConfigResolver,
+  name: string,
+): Promise<StatedStructure & { readonly layout: Layout | undefined }> {
+  const contributed = await listEnvironmentEntries(config);
+
+  const stated = some(contributed, ({ entry }) => entry.name === name)
+    ? await readContributedOption(config, name)
+    : await readRegisteredOption(config, name);
+
+  return {
+    ...stated,
+    layout: await resolveLayout(config, name, stated.option),
+  };
 }

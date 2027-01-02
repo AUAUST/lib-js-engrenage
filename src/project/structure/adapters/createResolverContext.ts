@@ -1,6 +1,6 @@
 import { filter, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
-import { defined, entries, freeze, getOwn } from "@auaust/toolkit/object";
+import { defined, entries, freeze } from "@auaust/toolkit/object";
 
 import { createPackageAddressResolver } from "#batiment/typescript";
 import {
@@ -91,7 +91,7 @@ async function readWorkspaceExpectations(
 async function readScopeRegistry(
   config: ConfigResolver,
 ): Promise<ScopeRegistry> {
-  const [entries, claims, kinds, presets] = await awaitAll([
+  const [contributed, claims, kinds, presets] = await awaitAll([
     listEnvironmentEntries(config),
     config.resolve("environments.claims"),
     config.resolve("namespaceKinds"),
@@ -103,11 +103,11 @@ async function readScopeRegistry(
     presets,
     namespaces: freeze([
       ...(await awaitAll(
-        map(entries, (contributed) => readPlacement(config, contributed)),
+        map(contributed, (environment) => readPlacement(config, environment)),
       )),
-      ...(await readRegisteredPlacements(config, entries, presets)),
+      ...(await readRegisteredPlacements(config, contributed, presets)),
     ]),
-    environments: await readRegistrations(config, entries),
+    environments: await readRegistrations(config, contributed),
     claims,
   });
 }
@@ -148,33 +148,26 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
   }
 
   /**
-   * Declares only the active top-level namespaces named after an
-   * environment entry.
+   * Declares only the active top-level namespaces of a structured kind.
    */
   async function scope(dir: Directory): Promise<ScopeDeclarations> {
     const scoped = await config.context.scope(dir);
 
-    const [entries, namespaces, { internals }] = await awaitAll([
-      listEnvironmentEntries(scoped),
+    const [namespaces, { internals }] = await awaitAll([
       readScopeNamespaces(scoped),
       scoped.resolve("structure.options"),
     ]);
 
-    // @debt a namespace an `environments` registration places has no options key, so the structure, roles and layout its kind names stay unread and its directories unchecked
-    const structured = filter(entries, ({ entry }) => {
-      const discovered = getOwn(namespaces, entry.name);
-
-      return (
-        discovered?.active === true && discovered.kind.structure !== undefined
-      );
+    const structured = filter(entries(namespaces), ([, { active, kind }]) => {
+      return active && kind.structure !== undefined;
     });
 
     return freeze({
       addresses: createPackageAddressResolver({ internals }),
       namespaces: freeze(
         await awaitAll(
-          map(structured, ({ entry }) => {
-            return readNamespaceDeclarations(scoped, entry.name);
+          map(structured, ([name]) => {
+            return readNamespaceDeclarations(scoped, name);
           }),
         ),
       ),

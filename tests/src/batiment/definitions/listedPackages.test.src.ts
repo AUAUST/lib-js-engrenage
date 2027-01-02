@@ -1,11 +1,12 @@
 import { describe, expect, test } from "vitest";
 
-import { filter, find, flat, map } from "@auaust/toolkit/array";
+import { filter, find, flat, map, sort } from "@auaust/toolkit/array";
 import { entries, isFrozen, record, values } from "@auaust/toolkit/object";
 
 import { loadConfig } from "#project/config";
-import { readScopeNamespaces } from "#project/environments";
+import { readEnvironments, readScopeNamespaces } from "#project/environments";
 import { reportStructure } from "#project/structure";
+import { listMappedNamespaces } from "#project/structure/operations/listMappedNamespaces.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
@@ -120,25 +121,87 @@ describe("structure definitions of listed packages", () => {
     expect(roles).not.toContainEqual(["src/feature/schemas", "schemas"]);
   });
 
-  test("checks the directories of a kind against the layout a package supplies for it", async () => {
+  test("checks each directory a preset places against the layout its kind names", async () => {
     const config = await loadProject(
       {
         "@fixtures/blocks": `export default ${blocks};`,
       },
-      placedBlocks,
+      'environments: { pages: { preset: "blocks", dirs: ["pages", "widgets"] } }',
       {
-        "src/header/settings.ts": "export const a = 1;",
-        "src/header/stray.ts": "export const a = 1;",
+        "pages/header/settings.ts": "export const a = 1;",
+        "pages/header/stray.ts": "export const a = 1;",
+        "widgets/menu/settings.ts": "export const a = 1;",
+        "widgets/menu/stray.ts": "export const a = 1;",
       },
     );
 
     const { diagnostics } = await reportStructure(config);
 
     expect(
-      filter(diagnostics, ({ severity }) => severity === "error"),
-    ).toMatchObject([
-      { code: "unclassified-file", files: ["src/header/stray.ts"] },
-    ]);
+      sort(
+        flat(
+          map(
+            filter(diagnostics, ({ code }) => code === "unclassified-file"),
+            ({ files }) => {
+              return files ?? [];
+            },
+          ),
+        ),
+      ),
+    ).toEqual(["pages/header/stray.ts", "widgets/menu/stray.ts"]);
+
+    const linted = find(
+      await readEnvironments(config),
+      ({ entry }) => entry.name === "pages",
+    );
+
+    expect(linted?.environment.globs).toContain("widgets/**/*.ts");
+  });
+
+  test("reads the metafiles and maps the files of a workspace's namespace a preset places", async () => {
+    const config = await loadProject(
+      {
+        "@fixtures/blocks": `export default ${blocks};`,
+      },
+      'workspaces: { globs: { "apps/*": { name: "{dir}" } } }',
+      {
+        "apps/shop/package.json": '{"name":"shop","type":"module"}',
+        "apps/shop/.workspace.json": '{ "environments": { "pages": { "preset": "blocks", "dirs": ["pages"], "purpose": "Pages." } } }',
+        "apps/shop/pages/.namespace.json": '{ "roles": { "enable": ["snippets"] } }',
+        "apps/shop/pages/snippets/a.ts": "export const a = 1;",
+        "apps/shop/pages/header/.domain.json": '{ "purpose": "Header." }',
+        "apps/shop/pages/header/settings.ts": "export const a = 1;",
+      },
+    );
+
+    const mapped = await listMappedNamespaces(config);
+
+    const pages = find(mapped, ({ id }) => id === "apps/shop/pages");
+
+    expect(pages?.roles?.roles).toHaveProperty("schemas");
+
+    expect(pages?.structure.root).toMatchObject({
+      purpose: "Pages.",
+      children: [
+        { path: "apps/shop/pages/header", purpose: "Header." },
+        { path: "apps/shop/pages/snippets", role: "snippets" },
+      ],
+    });
+  });
+
+  test("keeps the purpose of a registration whose metafile sets a structured kind", async () => {
+    const config = await loadProject(
+      {},
+      'environments: { vendor: { preset: "foreign", dirs: ["vendor"], purpose: "Vendored code." } }',
+      {
+        "vendor/.namespace.json": '{ "kind": "src" }',
+        "vendor/feature/index.ts": "export const a = 1;",
+      },
+    );
+
+    const { facts } = await reportStructure(config);
+
+    expect(facts.structure["vendor"]?.root.purpose).toBe("Vendored code.");
   });
 
   test("warns of an unknown field nested in a package's layout", async () => {

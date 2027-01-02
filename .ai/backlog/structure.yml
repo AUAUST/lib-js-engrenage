@@ -18,6 +18,8 @@ taps:
   - {id: BL-8fcd05, at: 2026-12-28T23:33:17Z, note: Domains and namespaces now share one names-only roles.enable (#1156); config still cannot set the roles of one directory of a namespace spanning several}
   - {id: BL-825eaa, at: 2027-01-02T14:38:34Z, note: "role half taken up by #1504"}
   - {id: BL-c638bd, at: 2027-01-02T14:38:37Z, note: "freezing half taken up by #1504"}
+  - {id: BL-825eaa, at: 2027-01-02T15:34:48Z, note: cefe19adb refuses one role name defined by two contributors; the sites stay as listed}
+  - {id: BL-c638bd, at: 2027-01-02T15:34:50Z, note: "cefe19adb copies a role a package supplies, never freezing it; the sites stay as listed"}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).
@@ -541,16 +543,6 @@ entries:
     facts:
       - "valibot reads object entries with `key in input`, so an unset `constructor` validates as a function. Source: `safeParse` run, 2026-12-23."
     created: 2026-12-23T16:26:13Z
-  - id: BL-251da4
-    title: Registered environment of a structured namespace kind drops its purpose, debt and contributed fields silently
-    sites:
-      - src/batiment/context/operations/discoverContext.ts
-      - src/project/structure/adapters/createResolverContext.ts
-    why: Only contributed environments get a structure, and discovery describes only unstructured kinds
-    want: The kind is refused there, or the namespace is described as an unstructured one
-    leads:
-      - "Read in code while fixing #1370 on 2026-12-24, never run: a foreign registration whose .namespace.json sets kind to src"
-    created: 2026-12-24T12:35:39Z
   - id: BL-d01828
     title: Batiment has no config file nor package of its own
     sites:

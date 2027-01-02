@@ -38,6 +38,7 @@ changesets:
     - BL-2f42e9
     - BL-268eaa
     - BL-a5cd24
+    - BL-732e1d
 cli:
   purpose: Command definitions, registration and program runs.
   entries:
@@ -399,7 +400,6 @@ structure:
     - BL-8bc52b
     - BL-558ab7
     - BL-2b457a
-    - BL-251da4
     - BL-d01828
     - BL-722bf3
     - BL-807ceb
