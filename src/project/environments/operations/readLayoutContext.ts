@@ -1,4 +1,5 @@
 import { map } from "@auaust/toolkit/array";
+import { awaitAll } from "@auaust/toolkit/async";
 
 import type { LayoutContext } from "#batiment/scopes";
 import type { ConfigResolver } from "#project/config";
@@ -10,10 +11,12 @@ import type { ConfigResolver } from "#project/config";
 export async function readLayoutContext(
   config: ConfigResolver,
 ): Promise<LayoutContext> {
-  const layouts = await config.context.registry.contributions(
-    "layouts",
-    config,
-  );
+  const { registry } = config.context;
 
-  return { layouts: map(layouts, ({ entry }) => entry.name) };
+  const [lazy, stated] = await awaitAll([
+    registry.contributions("layouts", config),
+    registry.contributions("layoutDefinitions", config),
+  ]);
+
+  return { layouts: map([...lazy, ...stated], ({ entry }) => entry.name) };
 }

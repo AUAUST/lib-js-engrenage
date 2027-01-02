@@ -1,17 +1,12 @@
 import { createConsoleReporter, type Reporter } from "@auaust/extendo/reports";
-import {
-  collectExtensions,
-  type Finding as ExtensionFinding,
-} from "@auaust/nexus/extensions";
-import { freeze, isNonEmptyArray, isNotString } from "@auaust/toolkit";
-import { assemble, flatMap, includes, join, map } from "@auaust/toolkit/array";
+import { collectExtensions } from "@auaust/nexus/extensions";
+import { freeze, isNonEmptyArray } from "@auaust/toolkit";
+import { assemble, includes, join, map } from "@auaust/toolkit/array";
 import { getOrSet } from "@auaust/toolkit/maplike";
 import { startsWith } from "@auaust/toolkit/string";
 import type { Finding, OptionSource } from "@auaust/nexus/options";
 
-import { collectLanguages } from "#batiment/languages";
 import { rootScope } from "#batiment/scopes/constants";
-import { typescriptExtension } from "#batiment/typescript/adapters/typescriptExtension.ts";
 import {
   createFilesystem,
   createFilesystemView,
@@ -29,6 +24,7 @@ import { unpresettable } from "#project/config/constants";
 import { createReadFiles } from "#project/config/factories/createReadFiles.ts";
 import { listBuiltinExtensions } from "#project/config/operations/listBuiltinExtensions.ts";
 import { loadPresetLayers } from "#project/config/operations/loadPresetLayers.ts";
+import { checkDefinitions } from "#project/config/utils/checkDefinitions.ts";
 import { checkDirectiveNames } from "#project/config/utils/checkDirectiveNames.ts";
 import { checkFileParts } from "#project/config/utils/checkFileParts.ts";
 import { checkPresetActivations } from "#project/config/utils/checkPresetActivations.ts";
@@ -39,7 +35,7 @@ import { listFindings } from "#project/config/utils/listFindings.ts";
 import { listInputScopes } from "#project/config/utils/listInputScopes.ts";
 import { readExtensions } from "#project/config/utils/readExtensions.ts";
 import { readGlobLayers } from "#project/config/utils/readGlobLayers.ts";
-import { readPackageDefinitions } from "#project/config/utils/readPackageDefinitions.ts";
+import { resolveListedExtensions } from "#project/config/utils/resolveListedExtensions.ts";
 import type { MatchedWorkspace } from "#batiment/context";
 import type { ReadFiles } from "#project/config/apis";
 import type {
@@ -88,29 +84,15 @@ export function createProjectConfig({
     builtins,
   });
 
-  const definitionFindings: ExtensionFinding[] = [];
-
-  const listedExtensions = map(listedOptions, (listed): Extension => {
-    if (isNotString(listed)) {
-      return listed;
-    }
-
-    const loaded = packages.get(listed);
-
-    if (loaded === undefined) {
-      throw new Error(
-        `Package "${listed}", listed in ${source}, was not loaded: load the config with loadConfig`,
-      );
-    }
-
-    const { extension, findings } = readPackageDefinitions(loaded);
-
-    definitionFindings.push(...findings);
-
-    return extension;
+  const {
+    extensions,
+    languages,
+    findings: definitionFindings,
+  } = resolveListedExtensions(listedOptions, {
+    source,
+    builtins,
+    packages,
   });
-
-  const extensions = [...builtins, ...listedExtensions];
 
   const registry = collectExtensions<Extension, ConfigResolver>(extensions, {
     choices,
@@ -124,12 +106,7 @@ export function createProjectConfig({
     },
   });
 
-  const languages = collectLanguages([
-    typescriptExtension,
-    ...flatMap(registry.extensions, ({ batiment }) => {
-      return batiment == null ? [] : [batiment];
-    }),
-  ]);
+  checkDefinitions(registry, definitionFindings);
 
   checkFileParts(registry);
 

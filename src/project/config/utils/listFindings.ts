@@ -1,12 +1,11 @@
-import { filter, flatMap, some, toDeduplicatedBy } from "@auaust/toolkit/array";
-import { keys } from "@auaust/toolkit/object";
+import { flatMap, toDeduplicatedBy } from "@auaust/toolkit/array";
 import type {
   Finding as ExtensionFinding,
   Registry,
 } from "@auaust/nexus/extensions";
 import type { Finding as OptionFinding } from "@auaust/nexus/options";
 
-import { definitionSlots } from "#batiment/definitions/constants";
+import { listTakenFindings } from "#project/config/utils/listTakenFindings.ts";
 import type { LanguageRegistry } from "#batiment/languages";
 import type {
   ConfigFinding,
@@ -38,17 +37,7 @@ export function listFindings(
   return toDeduplicatedBy<ConfigFinding>(
     [
       ...registry.findings,
-      ...filter(definitions, (finding) => {
-        return some(keys(definitionSlots), (slot) => {
-          return (
-            "place" in finding &&
-            finding.place === slot &&
-            some(registry.registered(slot), ({ extension }) => {
-              return extension.name === finding.source;
-            })
-          );
-        });
-      }),
+      ...listTakenFindings(registry, definitions),
       ...languages.findings,
       ...options,
       ...flatMap(copies, ({ context }) => context.findings()),

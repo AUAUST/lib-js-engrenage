@@ -6,7 +6,11 @@ import type { File } from "#types";
 export interface NamespaceRoles {
   readonly roles: readonly Role[];
   /**
-   * Names the source of one of `roles`.
+   * The roles a member enables by name, beside the opt-in ones of `roles`.
+   */
+  readonly available?: readonly Role[];
+  /**
+   * Names the source of one of `roles` or `available`.
    */
   locate?(role: Role): string;
   readonly contract: RoleContract;

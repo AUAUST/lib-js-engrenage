@@ -1,3 +1,4 @@
+import { definitionSlots } from "#batiment/definitions/constants";
 import {
   layoutEntry,
   structureInstructions,
@@ -5,19 +6,20 @@ import {
 import type { Extension } from "#project/config";
 
 /**
- * Owns the `layouts` slot and the `structure`, `structure.options`,
- * `structure.context`, `structure.contract`, `aliases`, `aliases.scopes`,
- * `effects`, `entities`, `entities.scopes`, `environmentRoles`, `files`,
- * `importGrants`, `importResolver` and `src.exports` config keys. Contributes
- * the structure section and rule, the agents-only `batiment map --check` gate
- * step, structure lint, the configured effect doc tags, and the `commands`,
- * `programs` and `mirror` layouts.
+ * Owns the `layouts` slot, batiment's `layoutDefinitions`, and the
+ * `structure`, `structure.options`, `structure.context`, `structure.contract`,
+ * `aliases`, `aliases.scopes`, `effects`, `entities`, `entities.scopes`,
+ * `environmentRoles`, `files`, `importGrants`, `importResolver` and `src.exports`
+ * config keys. Contributes the structure section and rule, the agents-only
+ * `batiment map --check` gate step, structure lint, the configured effect doc
+ * tags, and the `commands`, `programs` and `mirror` layouts.
  */
 export default {
   name: "@auaust/batiment",
   owns: {
     slots: {
       layouts: { entry: layoutEntry, kind: "bucket" },
+      layoutDefinitions: definitionSlots.layoutDefinitions,
     },
     keys: {
       "structure": {

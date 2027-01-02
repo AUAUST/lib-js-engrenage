@@ -834,3 +834,13 @@ entries:
     happened: the directory persisted into node_modules/@auaust/nexus, where pnpm then installed 342 packages; removed
     expected: paths from the root, or a subshell
     created: 2027-01-02T14:24:54Z
+  - id: IL-92f779
+    subject: read whole files in batches before designing
+    happened: five issues, most of nexus extensions and project/config read whole before the first edit, using over half the thoroughness budget
+    expected: search and line ranges for the next edit only
+    created: 2027-01-02T15:05:05Z
+  - id: IL-dde16f
+    subject: bulk file reading before the first edit
+    happened: printed whole files and issue texts in batches past the output limit, leaving no room for the last briefed issue
+    expected: searches and line ranges, only for what the next edit needs
+    created: 2027-01-02T15:22:52Z

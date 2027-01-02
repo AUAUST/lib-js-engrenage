@@ -42,7 +42,26 @@ async function resolveLayout(
     return;
   }
 
-  const { entry } = await config.context.registry.select(
+  const { registry } = config.context;
+
+  const stated = registry.resolve("layoutDefinitions", selected);
+
+  if (stated.status === "known") {
+    const { entry, extension } = stated.contribution;
+
+    if (
+      stated.isLeftOut ||
+      !(await registry.isActive(extension.name, config))
+    ) {
+      throw new Error(
+        `The layout "${selected}" of environment "${environment}" comes from ${extension.name}, which is inactive or whose layout the project leaves out`,
+      );
+    }
+
+    return entry;
+  }
+
+  const { entry } = await registry.select(
     "layouts",
     selected,
     config,

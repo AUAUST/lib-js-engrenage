@@ -160,6 +160,7 @@ export function createResolverContext(config: ConfigResolver): ContextPort {
       scoped.resolve("structure.options"),
     ]);
 
+    // @debt a namespace an `environments` registration places has no options key, so the structure, roles and layout its kind names stay unread and its directories unchecked
     const structured = filter(entries, ({ entry }) => {
       const discovered = getOwn(namespaces, entry.name);
 

@@ -19,7 +19,7 @@ import {
   listNamespaceEnvironments,
   readEnvironmentLanguages,
 } from "#project/environments";
-import { listDefaultRoles } from "#project/structure/operations/listDefaultRoles.ts";
+import { listContributedRoles } from "#project/structure/operations/listContributedRoles.ts";
 import { readStructureOption } from "#project/structure/operations/readStructureOption.ts";
 
 const readsFor = memoizeByContext(() => {
@@ -46,14 +46,14 @@ async function createEnvironmentRoles(
   const indexing = find(languages, ({ indexFile }) => indexFile !== undefined);
 
   const [
-    defaults,
+    { defaults, available, contributors },
     effects,
     { verbatimModuleSyntax: typeImports },
     { published },
     contract,
     source,
   ] = await awaitAll([
-    listDefaultRoles(config, environment, languages),
+    listContributedRoles(config, environment, languages),
     config.resolve("effects"),
     config.resolve("typescript.options"),
     config.resolve("traits"),
@@ -81,12 +81,21 @@ async function createEnvironmentRoles(
       : [...layoutRoles, modules],
   });
 
+  const named = new Set(map([...roles, ...defaults], ({ name }) => name));
+
   return {
     roles,
+    available: filter(available, ({ name }) => !named.has(name)),
     locate(role) {
-      return includes(option.roles, role) === true
-        ? source
-        : `the default roles of ${environment}`;
+      if (includes(option.roles, role) === true) {
+        return source;
+      }
+
+      const contributor = contributors.get(role.name);
+
+      return contributor === undefined
+        ? `the default roles of ${environment}`
+        : `the roles of ${contributor}`;
     },
     contract,
     languageIndexFile: indexing?.indexFile,

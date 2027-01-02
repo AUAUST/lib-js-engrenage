@@ -2213,11 +2213,6 @@ entries:
     tried: resolve a shared test fixture at module level
     stopped: its onTestFinished hook throws outside a test; used import.meta.dirname as the root
     created: 2026-12-23T14:48:03Z
-  - id: FR-f7a8bd
-    subject: lazy loader in batiment language extension
-    tried: placing a LanguageExtension with configure in adapters, then constants, of a batiment domain
-    stopped: "extension-imports and import-effects reject both: only an engrenage extension.ts may hold a lazy loader; left open"
-    created: 2026-12-23T15:08:24Z
   - id: FR-6f1205
     subject: ESLint run without engrenage crashes on its config
     tried: pnpm exec eslint on a source file, at d79411107 and with changes
@@ -3098,3 +3093,8 @@ entries:
     tried: GIT_CONFIG_* variables disabling commit.gpgsign for the test run
     stopped: three environments tests commit in fixtures through an environment dropping them; left unrun
     created: 2027-01-02T13:48:15Z
+  - id: FR-bd9564
+    subject: first domain index imported before sync generates it
+    tried: pnpm engrenage sync after adding utils and ports to batiment/definitions, whose index project/config imports
+    stopped: the config loads through that missing index; wrote the barrels, package.json imports and sync.json by hand
+    created: 2027-01-02T15:22:50Z

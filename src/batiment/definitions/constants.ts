@@ -1,16 +1,27 @@
-import { object } from "valibot";
+import {
+  array,
+  looseObject,
+  object,
+  optional,
+  picklist,
+  string,
+} from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze, omit } from "@auaust/toolkit/object";
 
 import { environmentPresetFields } from "#batiment/environments/constants";
 import { namespaceKindFields } from "#batiment/scopes/constants";
+import type {
+  LayoutDefinitionEntry,
+  RoleDefinitionEntry,
+} from "#batiment/definitions/ports";
 import type { EnvironmentPreset } from "#batiment/environments";
 import type { NamespaceKind } from "#batiment/scopes";
 
 /**
  * Subpath of a package, without `./`, whose default export states its structure
- * definitions, each slot's under the slot's name.
+ * definitions, each slot's under the slot's key.
  */
 export const definitionsPath = "batiment";
 
@@ -24,10 +35,31 @@ const environmentPresetDefinition: StandardSchemaV1<
   EnvironmentPreset
 > = object(environmentPresetFields);
 
+// @debt these two forms read only what tells an entry apart, as a constant loads no declared option: `createDefinitionForms` gives the whole ones a package is read by, and the role contract refuses an extension's wrong field once it takes the role
+const roleDefinition = looseObject({
+  name: string(),
+  defaultIn: optional(array(string())),
+}) as StandardSchemaV1<unknown, RoleDefinitionEntry>;
+
+const layoutDefinition = looseObject({
+  name: string(),
+  nature: picklist(freeze(["static", "recursive", "derived"] as const)),
+}) as StandardSchemaV1<unknown, LayoutDefinitionEntry>;
+
 /**
  * The slots structure definitions enter by, open to listed packages.
  */
 export const definitionSlots = freeze({
+  roleDefinitions: freeze({
+    version: "1.0",
+    packages: freeze({ path: definitionsPath, key: "roles" }),
+    entry: roleDefinition,
+  }),
+  layoutDefinitions: freeze({
+    version: "1.0",
+    packages: freeze({ path: definitionsPath, key: "layouts" }),
+    entry: layoutDefinition,
+  }),
   namespaceKinds: freeze({
     version: "1.0",
     packages: freeze({ path: definitionsPath, key: "namespaceKinds" }),

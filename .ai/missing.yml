@@ -267,3 +267,8 @@ entries:
     need: run gate --all whole, Vitest included
     instead: ran it outside the sandbox
     created: 2027-01-01T22:45:58Z
+  - id: MI-c81063
+    subject: read one contributor of a slot by a narrower form than the slot declares
+    need: listed packages read by batiment fields alone in a slot engrenage widens
+    instead: src/project/config/utils/readPackageDefinitions.ts collects each package in a second nexus registry
+    created: 2027-01-02T15:05:03Z

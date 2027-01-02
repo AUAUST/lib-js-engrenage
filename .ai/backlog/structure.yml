@@ -572,3 +572,10 @@ entries:
       - BL-d01828
       - BL-bd05f0
     created: 2027-01-02T13:33:09Z
+  - id: BL-807ceb
+    title: A package cannot limit a role it supplies to some languages
+    sites:
+      - AUAUST/lib-js-engrenage#1504
+    why: Engrenage filters its own default roles by language; a package role in `defaultIn` applies whatever the namespace selects.
+    want: "`languages` beside `defaultIn`, once a package needs it"
+    created: 2027-01-02T15:08:28Z

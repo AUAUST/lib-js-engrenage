@@ -1,3 +1,4 @@
+import { definitionSlots } from "#batiment/definitions/constants";
 import { rolePresetEntry } from "#project/roles/constants";
 import type { Extension } from "#project/config";
 
@@ -5,15 +6,16 @@ const codeEnvironments = ["src", "tests", "scripts", "tooling"];
 const typescript = ["typescript"];
 
 /**
- * Owns the `roles` slot and the role contract, and contributes the generic
- * role presets, each a default role of the environment kinds it lists, for
- * TypeScript except `documents`.
+ * Owns the `roles` slot, batiment's `roleDefinitions` slot it is adapted onto and
+ * the role contract, and contributes the generic role presets, each a default
+ * role of the environment kinds it lists, for TypeScript except `documents`.
  */
 export default {
   name: "project/roles",
   owns: {
     slots: {
       roles: { entry: rolePresetEntry },
+      roleDefinitions: definitionSlots.roleDefinitions,
     },
     keys: {
       "roles.contract": {

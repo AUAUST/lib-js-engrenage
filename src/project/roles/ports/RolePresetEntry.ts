@@ -1,5 +1,6 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
 
+import type { RoleDefinitionEntry } from "#batiment/definitions";
 import type { RolePreset } from "#batiment/roles";
 import type { Loadable } from "#foundation/modules";
 import type { Trait } from "#project/presets";
@@ -38,6 +39,7 @@ declare global {
   namespace Engrenage {
     interface Slots {
       roles: RolePresetEntry;
+      roleDefinitions: RoleDefinitionEntry;
     }
   }
 }

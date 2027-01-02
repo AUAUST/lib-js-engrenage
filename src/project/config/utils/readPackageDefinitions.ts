@@ -1,29 +1,59 @@
 import { collectExtensions, type Finding } from "@auaust/nexus/extensions";
-import { filter, map, some } from "@auaust/toolkit/array";
+import { filter, flatMap, map, some } from "@auaust/toolkit/array";
 import { keys, record } from "@auaust/toolkit/object";
 
+import { createDefinitionForms, createRoleForm } from "#batiment/definitions";
 import { definitionSlots } from "#batiment/definitions/constants";
 import { engrenage } from "#constants";
+import type { LanguageRegistry } from "#batiment/languages";
 import type { Extension } from "#project/config/types";
 
 import manifest from "#package.json" with { type: "json" };
 
-const host: Extension = {
-  name: "batiment/definitions",
-  package: { name: engrenage, version: manifest.version },
-  owns: { slots: definitionSlots },
-};
+function createHost(roleFields: readonly string[]): Extension {
+  const {
+    roleDefinitions,
+    layoutDefinitions,
+  } = createDefinitionForms(createRoleForm(roleFields));
+
+  return {
+    name: "batiment/definitions",
+    package: {
+      name: engrenage,
+      version: manifest.version,
+    },
+    owns: {
+      slots: {
+        ...definitionSlots,
+        roleDefinitions: {
+          ...definitionSlots.roleDefinitions,
+          entry: roleDefinitions,
+        },
+        layoutDefinitions: {
+          ...definitionSlots.layoutDefinitions,
+          entry: layoutDefinitions,
+        },
+      },
+    },
+  };
+}
 
 /**
- * A listed package with its structure definitions as batiment's own forms read
- * them, and their findings. A slot holding one they refuse stays as stated,
- * its owner refusing it.
+ * A listed package with its definitions as batiment's own forms read them, and
+ * their findings; a slot holding a refused one stays as stated.
  */
-export function readPackageDefinitions(extension: Extension): {
+export function readPackageDefinitions(
+  extension: Extension,
+  languages: LanguageRegistry,
+): {
   readonly extension: Extension;
   readonly findings: readonly Finding[];
 } {
   const { contributes = {} } = extension;
+
+  const roleFields = flatMap(languages.fields, ({ entry }) => {
+    return entry.member === "role" ? [entry.name] : [];
+  });
 
   const stated = filter(keys(definitionSlots), (slot) => {
     return contributes[slot] !== undefined;
@@ -31,7 +61,7 @@ export function readPackageDefinitions(extension: Extension): {
 
   const registry = collectExtensions<Extension>(
     [
-      host,
+      createHost(roleFields),
       {
         name: extension.name,
         ...(extension.package && { package: extension.package }),
@@ -72,8 +102,6 @@ export function readPackageDefinitions(extension: Extension): {
       ...extension,
       contributes: { ...contributes, ...definitions },
     },
-    findings: filter(registry.findings, ({ severity }) => {
-      return severity !== "refusal";
-    }),
+    findings: registry.findings,
   };
 }

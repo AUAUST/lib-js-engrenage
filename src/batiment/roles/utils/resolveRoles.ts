@@ -1,6 +1,7 @@
 import { freeze, object } from "@auaust/toolkit";
-import { filter, includes, join } from "@auaust/toolkit/array";
+import { filter, includes, join, map, some } from "@auaust/toolkit/array";
 import { entries, record } from "@auaust/toolkit/object";
+import { startsWith } from "@auaust/toolkit/string";
 
 import { registerRoles } from "#batiment/roles/utils/registerRoles.ts";
 import type {
@@ -14,6 +15,7 @@ import type {
 export function resolveRoles({
   namespace,
   roles,
+  available = [],
   locate,
   contract: roleContract,
   languageIndexFile,
@@ -31,11 +33,22 @@ export function resolveRoles({
     aliases: {},
   };
 
+  const enabled = filter(available, ({ name }) => {
+    return some(scopes, (scope) => {
+      return scope === name || startsWith(scope, `${name}/`);
+    });
+  });
+
   registerRoles({
     owner: undefined,
     path: `${namespace}.roles`,
     option: [namespace, "roles"],
-    roles,
+    roles: [
+      ...roles,
+      ...map(enabled, (role) => {
+        return { ...role, optIn: true };
+      }),
+    ],
     locate,
     registry,
     contract: roleContract,

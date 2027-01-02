@@ -1,5 +1,6 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
 
+import type { LayoutDefinitionEntry } from "#batiment/definitions";
 import type { Layout } from "#batiment/structure";
 import type { Loadable } from "#foundation/modules";
 
@@ -22,6 +23,7 @@ declare global {
   namespace Engrenage {
     interface Slots {
       layouts: LayoutEntry;
+      layoutDefinitions: LayoutDefinitionEntry;
     }
   }
 }
