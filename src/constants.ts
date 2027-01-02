@@ -72,7 +72,7 @@ export const metalbrain = `${organization}/metalbrain` as const;
  * Version of metalbrain's instruction contract engrenage's own instructions
  * are written in.
  */
-export const instructionVersion = "2.2";
+export const instructionVersion = "2.3";
 
 /**
  * Version of metalbrain's site contract engrenage's own sites are written in.

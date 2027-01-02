@@ -38,8 +38,8 @@ test.each([
   [
     "records",
     ".ai/backlog/tools.yml",
-    "purpose: Tools.\nentries:\n  - id: FR-3fa9c1\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n",
-    "expected an ID as BL-xxxxxx",
+    "purpose: Tools.\nentries:\n  - id: BL-3fa9\n    created: 2026-11-20T00:00:00Z\n    title: A claim\n",
+    "expected an ID as <prefix>-xxxxxx",
   ],
   ["table-cells", rule, `| A |\n| - |\n| ${words} |\n`, "holds 26 words"],
   [

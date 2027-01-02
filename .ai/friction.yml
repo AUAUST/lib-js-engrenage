@@ -3077,3 +3077,8 @@ entries:
     tried: a plugin overriding only the `postcss` printer
     stopped: printer never called; the plugin must provide the `css`, `scss` and `less` parsers too
     created: 2027-01-01T23:10:40Z
+  - id: FR-6b6a62
+    subject: sandbox write protection on pnpm install and engrenage sync
+    tried: pnpm install after a dependency upgrade, then engrenage sync
+    stopped: "Claude Code sandbox denies .git/hooks and .claude/skills: prepare failed, leaving every pnpm command refused until both reran unsandboxed"
+    created: 2027-01-02T11:36:40Z

@@ -83,10 +83,13 @@ describe(
 
       expect(await check()).toEqual({ failures: [], ran: ["agent records"] });
 
-      project.write(backlog, renderGroup("Tools.").replace("BL-", "FR-"));
+      project.write(
+        backlog,
+        renderGroup("Tools.").replace("BL-3fa9c1", "BL-3fa9"),
+      );
 
       expect(await check()).toEqual({
-        failures: [failure("expected an ID as BL-xxxxxx")],
+        failures: [failure("expected an ID as <prefix>-xxxxxx")],
         ran: ["agent records"],
       });
     });

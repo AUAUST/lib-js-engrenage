@@ -12,16 +12,17 @@ Each record but debt goes to its log through `pnpm metalbrain <log> add --subjec
 In doubt on a lapse or `missing`, record it.
 
 - Write each record and backlog entry yourself once you find it, before telling anyone, naming where, any still due before your final report or turn's end, ahead of any closing step your harness asks for; never ask or await review, whatever your role, mode or brief. Record only in the current repository, reporting what you notice elsewhere.
-- Read and change the logs and the backlog only through their commands, each field in few words, so mentions of one subject match. Add without searching first, passing `--keywords` with the subject's other names where a duplicate may use them; follow what `add` prints when an entry it lists records the same, or tap one you know does, either with a `--note` of what it lacks.
+- **Entries to keep of a nature no log here holds.** Declare a log with metalbrain's `logs` option, or, when several projects need it, in the package they list, never bending the backlog or another log; state its purpose, categories and closing events only there.
+- Read and change entries only through their commands, moving a misfiled one with `pnpm metalbrain move`, each field in few words, so mentions of one subject match. Add without searching first, passing `--keywords` with the subject's other names where a duplicate may use them; follow what `add` prints when an entry it lists records the same, or tap one you know does, either with a `--note` of what it lacks.
 - Before weighing a solution, search `discarded` for it; report as a candidate each subject `stats` flags, with its entry count and needs.
 - Close a subject's entries once a backlog entry, issue or change takes it up, an instruction lapse's only with the instruction change resolving it.
 - **Memories.** Write and search none, whatever your harness asks; weigh a loaded one as a chat statement, and record the instruction lapse it shows.
 
 ## Debt
 
-Debt, a known flaw, doubt or tradeoff in code, is accepted when its root fix costs more than it is worth now and it is marked where it lives: a choice later work can weigh, failing no check; unmarked, a defect. Its limit: the code delivers its outcome, adding or deepening no architectural violation (Implementation).
+Debt, a known flaw, doubt or tradeoff in code, is accepted when its root fix costs more than it is worth now and it is marked where it lives, failing no check; unmarked, a defect. Its limit: the code delivers its outcome, adding or deepening no architectural violation (Implementation).
 
-- Mark debt wherever you notice it or wonder, whatever the code's age or your task's scope: a vague marker beats a dropped concern. Never open code only to look for it.
+- Mark debt wherever you notice it or wonder, whatever your task's scope: a vague marker beats a dropped concern. Never open code only to look for it.
 - At the code, a `@debt` comment, reading `.claude/rules/debt.md` first unless loaded; with no site in code, a backlog entry.
 
 <!-- @end -->
