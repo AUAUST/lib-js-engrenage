@@ -16,6 +16,8 @@ taps:
   - {id: BL-130ddf, at: 2026-12-23T02:17:15Z, note: "since #1315 a pure util calling createExecutable of @auaust/extendo/executables passes lint, where importing spawnProcess from an operations module was ranked"}
   - {id: BL-ea3b49, at: 2026-12-23T17:13:26Z, note: '#1340 closes with role field `discovered` still in batiment: no lint convention reads it, so its description "may export defaults" is untrue; only `files.discovered` scope references use it (0c1510b0f)'}
   - {id: BL-8fcd05, at: 2026-12-28T23:33:17Z, note: Domains and namespaces now share one names-only roles.enable (#1156); config still cannot set the roles of one directory of a namespace spanning several}
+  - {id: BL-825eaa, at: 2027-01-02T14:38:34Z, note: "role half taken up by #1504"}
+  - {id: BL-c638bd, at: 2027-01-02T14:38:37Z, note: "freezing half taken up by #1504"}
 entries:
   - id: BL-8a4f63
     title: Naming rules of the roles are broken by many modules (#141 findings).
@@ -549,3 +551,24 @@ entries:
     leads:
       - "Read in code while fixing #1370 on 2026-12-24, never run: a foreign registration whose .namespace.json sets kind to src"
     created: 2026-12-24T12:35:39Z
+  - id: BL-d01828
+    title: Batiment has no config file nor package of its own
+    sites:
+      - AUAUST/lib-js-engrenage#1498
+    why: "#1498 settles the contract; both wait for it, as projects would otherwise migrate twice."
+    want: .config/batiment.ts takes the `environments` record unchanged, engrenage filling it; per-environment keys such as `src` split between both tools.
+    done: The package leaves once a consumer needs batiment alone, or its changes mostly land without engrenage ones.
+    wait:
+      on: design
+      why: the contract plan must land before the file
+    created: 2027-01-02T13:18:54Z
+  - id: BL-722bf3
+    title: No boundary states that code cannot use what its runtime lacks, such as node:fs in a browser
+    why: Effect ranks do not depend on the runtime, and tsconfig types only hide the globals and modules.
+    want:
+      - Runtimes provide capabilities, opaque names to the core; a file uses only those provided, and imports only files whose needs are provided. Language extensions supply runtimes and lists, Python included.
+      - On request first, as it can fail code passing today; tests running browser code on Node need a trial.
+    related:
+      - BL-d01828
+      - BL-bd05f0
+    created: 2027-01-02T13:33:09Z

@@ -25,6 +25,7 @@ export const environmentPresetFields = freeze({
       ),
     ),
   ),
+  namespace: optional(string()),
 });
 
 export const environmentMetadataFile = ".environment.json";

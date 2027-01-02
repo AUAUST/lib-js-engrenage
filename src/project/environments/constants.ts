@@ -13,6 +13,7 @@ import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 import { freeze } from "@auaust/toolkit/object";
 
+import { definitionSlots } from "#batiment/definitions/constants";
 import { environmentPresetFields } from "#batiment/environments/constants";
 import { namespaceKindFields } from "#batiment/scopes/constants";
 import { apiGroups, nodeMajorSchema } from "#project/baseline/constants";
@@ -262,27 +263,38 @@ export const javascriptComments = freeze({
   padding: "\n",
 } as const) satisfies CommentSyntaxEntry;
 
-export const environmentPresetEntry: StandardSchemaV1<
+const environmentPresetEntry: StandardSchemaV1<
   unknown,
   EnvironmentPresetEntry
 > = object({
   ...environmentPresetFields,
   ...environmentExecutionFields,
   tsconfig: optional(boolean()),
-  namespace: optional(string()),
 });
 
-export const namespaceKindEntry: StandardSchemaV1<
+const namespaceKindEntry: StandardSchemaV1<
   unknown,
   NamespaceKindEntry
 > = object(namespaceKindFields);
 
-export const environmentEntry: StandardSchemaV1<
-  unknown,
-  EnvironmentEntry
-> = object({
+const environmentEntry: StandardSchemaV1<unknown, EnvironmentEntry> = object({
   name: string(),
   title: string(),
   preset: optional(string()),
   owns: optional(array(string())),
+});
+
+/**
+ * The slots `project/environments` owns, batiment's taking engrenage's fields too.
+ */
+export const environmentSlots = freeze({
+  namespaceKinds: freeze({
+    ...definitionSlots.namespaceKinds,
+    entry: namespaceKindEntry,
+  }),
+  environmentPresets: freeze({
+    ...definitionSlots.environmentPresets,
+    entry: environmentPresetEntry,
+  }),
+  environments: freeze({ entry: environmentEntry }),
 });

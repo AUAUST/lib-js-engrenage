@@ -2,28 +2,23 @@ import {
   builtinEnvironmentPresets,
   builtinLanguageExtension,
   builtinNamespaceKinds,
-  environmentEntry,
-  environmentPresetEntry,
+  environmentSlots,
   javascriptComments,
-  namespaceKindEntry,
 } from "#project/environments/constants";
 import type { Extension, FileLocation } from "#project/config";
 
 /**
- * Owns the namespace kind, environment preset and environment slots, their config
- * keys, `define` and `runtime`, and the coverage, static and foreign files.
- * Contributes the built-in kinds, presets and environments, those of other
- * toolchains' projects, the `json` language and JavaScript's comment syntax.
+ * Hosts batiment's namespace kind and environment preset slots, and owns
+ * the environment slot, their config keys, `define` and `runtime`, and the
+ * coverage, static and foreign files. Contributes the built-in kinds, presets
+ * and environments, those of other toolchains' projects, the `json` language and
+ * JavaScript's comment syntax.
  */
 export default {
   name: "project/environments",
   batiment: builtinLanguageExtension,
   owns: {
-    slots: {
-      namespaceKinds: { entry: namespaceKindEntry },
-      environmentPresets: { entry: environmentPresetEntry },
-      environments: { entry: environmentEntry },
-    },
+    slots: environmentSlots,
     keys: {
       "namespaceKinds": {
         async load() {

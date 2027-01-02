@@ -829,3 +829,8 @@ entries:
     happened: two reads of source files began with a bare cd
     expected: cd only in a subshell
     created: 2026-12-30T15:14:28Z
+  - id: IL-2f4725
+    subject: cd outside a subshell before a later pnpm call
+    happened: the directory persisted into node_modules/@auaust/nexus, where pnpm then installed 342 packages; removed
+    expected: paths from the root, or a subshell
+    created: 2027-01-02T14:24:54Z

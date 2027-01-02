@@ -1,0 +1,3 @@
+{
+  "purpose": "The slots through which any package supplies structure definitions, with the path, version and form of the plain data each takes."
+}

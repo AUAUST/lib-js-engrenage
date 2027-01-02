@@ -1354,3 +1354,8 @@ entries:
     need: the gate runs only the steps reading a changed file
     reason: a file no step lists would be checked by none, where an unstated file must get every check
     created: 2027-01-01T19:02:51Z
+  - id: DS-7df3d9
+    subject: user-facing batiment config file before its config contract
+    need: batiment split from engrenage inside the repository
+    reason: moves every consumer option once to the file and again when the contract settles; engrenage can feed the contract first, breaking nothing
+    created: 2027-01-02T13:18:52Z

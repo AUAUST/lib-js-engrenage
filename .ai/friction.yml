@@ -281,6 +281,7 @@ taps:
   - {id: FR-9bc30a, at: 2027-01-01T22:46:01Z, note: 'listedPackages "commands go on without" took 9 s alone, its limit stated 5: corrected with #1495'}
   - {id: FR-8f4ebb, at: 2027-01-01T23:11:02Z, note: Sandbox blocks GPG signing in tests creating commits}
   - {id: FR-8f4ebb, at: 2027-01-02T02:39:21Z, note: "2027-01-02: one test of the split structure tests failed so; ran gate --all outside the sandbox, passed"}
+  - {id: FR-9bc30a, at: 2027-01-02T14:38:32Z, note: "#1499 commit refused twice: listedPackages and listAdvisoryMessages take as long without the change; recorded seconds alone were stale by 1.3 to 2.8 times, now corrected"}
 entries:
   - id: FR-a4be31
     subject: zsh `/usr/bin/time -p node …`
@@ -3092,3 +3093,8 @@ entries:
     tried: the full suite with metalbrain linked to its checkout, then with its packed tarball
     stopped: loadRunConfig.test.src.ts fails only when linked, probably as Vitest inlines the linked package into a second copy; then .vitest-cache kept the linked package.json until moved aside
     created: 2027-01-02T12:48:51Z
+  - id: FR-56f257
+    subject: fixture commits signed with gpg inside the sandbox
+    tried: GIT_CONFIG_* variables disabling commit.gpgsign for the test run
+    stopped: three environments tests commit in fixtures through an environment dropping them; left unrun
+    created: 2027-01-02T13:48:15Z

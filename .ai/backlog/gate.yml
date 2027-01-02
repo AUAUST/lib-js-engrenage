@@ -14,6 +14,7 @@ taps:
   - {id: BL-a5cebb, at: 2026-12-28T19:46:53Z, note: "a change only deleting files returns before every check, delivery lint included (runGate.ts, `files.length === 0`), read at 749a103ec; dependents of changed files now linted by --worktree, not by the commit gate"}
   - {id: BL-a5cebb, at: 2027-01-01T18:56:58Z, note: "since #1491 a record changed after staging is no longer refused: checked as the worktree holds it, its staged version unchecked (checkChanges.ts, refusePartialStaging)"}
   - {id: BL-53f316, at: 2027-01-01T21:33:02Z, note: "same test failed on index.lock at load 17 with #1495 uncommitted on 1d1e6f776; passed rerun alone"}
+  - {id: BL-53f316, at: 2027-01-02T14:49:49Z, note: "2027-01-02: same test failed on index.lock at load 27; the commit gate itself too, its git write-tree finding .git/index.lock 3 s into the pre-commit"}
 entries:
   - id: BL-a5cebb
     title: Gate checks leave unchecked paths

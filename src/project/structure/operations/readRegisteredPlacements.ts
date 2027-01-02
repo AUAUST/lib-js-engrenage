@@ -31,7 +31,7 @@ async function readContributedStatements(
   return freeze(defined(record(statements)));
 }
 
-// @debt placing a namespace per registration of a preset naming a namespace kind is a model rule batiment's discovery could own, with the preset's `namespace` field on batiment's `EnvironmentPreset`
+// @debt placing a namespace per registration of a preset naming a namespace kind is a model rule batiment's discovery could own
 /**
  * Places a top-level namespace for each `environments` registration that no
  * contributed environment names, of the namespace kind its preset names.
