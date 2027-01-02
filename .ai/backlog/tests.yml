@@ -36,6 +36,8 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-29T18:23:00Z, note: "2026-12-29: update commit refused twice on timeouts; gate --worktree with VITEST_MAX_WORKERS=5 passed in the same time. listedPackages tests take 6.4 and 9 s alone at load 24, recorded 3.1 and 5; cause unknown, metalbrain 0.6.5 or load"}
   - {id: BL-808fa6, at: 2026-12-29T20:14:02Z, note: in the Claude Code sandbox the hidden key fails over 130 tests of the full gate}
   - {id: BL-c2ca61, at: 2027-01-02T01:40:23Z, note: "2027-01-02: full run: 12 of 13 files with a test over 5 s are under 350 lines; 36 of 85 tests over 2 s are not first in file; warm NODE_COMPILE_CACHE cut CPU about 4% on two heavy files, within noise; --no-isolate about 6% on four, failing 6 more tests of 825"}
+  - {id: BL-17d19b, at: 2027-01-02T11:55:31Z, note: "Upgrade to metalbrain 0.8.0 (ea1e676ab) states instruction contract 2.3 and keeps the minimum 0.7.0: nexus 0.0.3 accepted a 2.3 contribution in a 2.2 slot, but engrenage was not run beside 0.7.0"}
+  - {id: BL-374b02, at: 2027-01-02T12:21:41Z, note: "Met again on ea1e676ab: listedPackages.test.src.ts passed every local gate with dist present and failed in CI run 53295419378, metalbrain 0.8.0 reading ./agents from the build"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps

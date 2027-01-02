@@ -3082,3 +3082,13 @@ entries:
     tried: pnpm install after a dependency upgrade, then engrenage sync
     stopped: "Claude Code sandbox denies .git/hooks and .claude/skills: prepare failed, leaving every pnpm command refused until both reran unsandboxed"
     created: 2027-01-02T11:36:40Z
+  - id: FR-a570a8
+    subject: gh certificate verification in the Claude Code sandbox
+    tried: gh pr view and gh api on public upstream repositories
+    stopped: "tls: failed to verify certificate (OSStatus -26276) under the sandbox proxy; read the public API through curl instead"
+    created: 2027-01-02T12:15:04Z
+  - id: FR-b8ce95
+    subject: engrenage tests beside a linked metalbrain
+    tried: the full suite with metalbrain linked to its checkout, then with its packed tarball
+    stopped: loadRunConfig.test.src.ts fails only when linked, probably as Vitest inlines the linked package into a second copy; then .vitest-cache kept the linked package.json until moved aside
+    created: 2027-01-02T12:48:51Z
