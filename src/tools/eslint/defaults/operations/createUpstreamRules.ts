@@ -248,5 +248,12 @@ export function createUpstreamRules({ limits }: RuleFacts) {
         skipComments: true,
       },
     ]),
+    "max-lines-per-test-file": replaceRule("max-lines", [
+      {
+        max: limits.testFileLines,
+        skipBlankLines: true,
+        skipComments: true,
+      },
+    ]),
   } satisfies Record<string, RuleModule>;
 }

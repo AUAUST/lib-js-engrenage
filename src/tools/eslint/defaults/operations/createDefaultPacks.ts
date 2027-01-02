@@ -59,6 +59,7 @@ export function createDefaultPacks({
         "engrenage/logical-assignment-operators": "error",
         "engrenage/max-lines": "error",
         "engrenage/max-lines-per-function": "error",
+        "engrenage/max-lines-per-test-file": "error",
         "engrenage/max-private-members": "error",
         "engrenage/method-signature-style": "error",
         "engrenage/name-replacements": "error",

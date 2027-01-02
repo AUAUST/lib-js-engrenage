@@ -2,30 +2,19 @@ import { execFileSync } from "node:child_process";
 import { relative } from "node:path";
 
 import { ESLint, type Linter } from "eslint";
-import { format } from "prettier";
 import { describe, expect, expectTypeOf, test } from "vitest";
 
-import {
-  filter,
-  find,
-  flatMap,
-  includes,
-  join,
-  map,
-} from "@auaust/toolkit/array";
+import { filter, find, includes, join, map } from "@auaust/toolkit/array";
 import { toPromise } from "@auaust/toolkit/async";
-import { memoize } from "@auaust/toolkit/function";
-import { keys } from "@auaust/toolkit/object";
 import type { Maybe } from "@auaust/toolkit/types";
 
-import { packageJsonFile } from "#constants";
 import { loadConfig } from "#project/config/services/loadConfig.ts";
+import { createFixtureConfig } from "#tests/helpers/createFixtureConfig.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { getFixture } from "#tests/helpers/getFixture.ts";
-import { runGit } from "#tests/helpers/runGit.ts";
+import { getFixtureLinter } from "#tests/helpers/getFixtureLinter.ts";
+import { lintedRules } from "#tests/helpers/lintedRules.ts";
 import { infoRulesSetting } from "#tools/eslint/constants";
-import { createEslintConfig as createConfig } from "#tools/eslint/operations/createEslintConfig.ts";
-import { createPrettierConfig } from "#tools/prettier/operations/createPrettierConfig.ts";
 import type {
   ConfigKey,
   ConfigSections,
@@ -36,17 +25,6 @@ import type { ResolvedTraits } from "#project/presets/types";
 import type { Config, Options } from "#tools/eslint/types";
 
 const root = getFixture("eslint");
-
-const contractsOff: Config = {
-  rules: {
-    "batiment/domain-content": "off",
-    "batiment/index-declarations": "off",
-    "batiment/role-contracts": "off",
-    "batiment/role-exports": "off",
-    "batiment/readonly-constants": "off",
-    "batiment/type-only-roles": "off",
-  },
-};
 
 function overrideSections(
   config: LoadedConfig,
@@ -63,35 +41,6 @@ function overrideSections(
 
   return { ...config, resolve };
 }
-
-async function createEslintConfig(
-  config: LoadedConfig,
-  options?: Maybe<Options>,
-) {
-  return [...(await createConfig(config, options)), contractsOff];
-}
-
-const prettierOptions = await createPrettierConfig(await loadConfig(root));
-
-const getLinter = memoize<
-  (options?: Options, fix?: boolean) => Promise<ESLint>,
-  string
->(
-  async function (options?: Options, fix = false) {
-    return new ESLint({
-      cwd: root,
-      fix,
-      overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(root), options),
-    });
-  },
-  (options, fix = false) => {
-    return JSON.stringify({
-      options,
-      fix,
-    });
-  },
-);
 
 const performanceSource = `import { string } from "zod";
 import z, { z as zod } from "zod/mini";
@@ -119,7 +68,7 @@ async function lintedPerformanceRules(
     cwd: root,
     overrideConfigFile: true,
     overrideConfig: [
-      ...(await createEslintConfig(
+      ...(await createFixtureConfig(
         overrideSections(
           config,
           new Map<ConfigKey, unknown>([
@@ -143,124 +92,13 @@ async function lintedPerformanceRules(
   return map(result?.messages ?? [], (message) => message.ruleId);
 }
 
-async function lintedRules(file: string, options?: Options) {
-  const eslint = await getLinter(options);
-
-  const [result] = await eslint.lintFiles([file]);
-
-  return map(result?.messages ?? [], (message) => message.ruleId);
-}
-
-const misorderedPackageJson = `{
-  "version": "1.0.0",
-  "name": "@fixture/misordered",
-  "private": true,
-  "description": "Misordered fixture.",
-  "type": "module",
-  "dependencies": {
-    "zod": "^4.0.0",
-    "valibot": "^1.0.0"
-  }
-}
-`;
-
-const secondaryFieldsFirstPackageJson = `{
-  "name": "@fixture/secondary",
-  "private": true,
-  "description": "Secondary fields fixture.",
-  "sideEffects": false,
-  "prettier": "@fixture/prettier",
-  "type": "module",
-  "scripts": {
-    "test": "vitest"
-  },
-  "dependencies": {
-    "valibot": "^1.0.0"
-  }
-}
-`;
-
-const secondaryFieldsLastPackageJson = `{
-  "name": "@fixture/secondary",
-  "private": true,
-  "description": "Secondary fields fixture.",
-  "type": "module",
-  "scripts": {
-    "test": "vitest"
-  },
-  "dependencies": {
-    "valibot": "^1.0.0"
-  },
-  "sideEffects": false,
-  "prettier": "@fixture/prettier"
-}
-`;
-
-async function lintedPackageJsonRules(
-  options?: Options,
-  content = misorderedPackageJson,
-) {
-  const eslint = await getLinter(options);
-
-  const [result] = await eslint.lintText(content, {
-    filePath: packageJsonFile,
-  });
-
-  return map(result?.messages ?? [], (message) => message.ruleId);
-}
-
-async function lintedProjectRules(
-  source: string,
-  { filePath = "src/index.ts", engrenageConfig = "export default {};\n" } = {},
-) {
-  const project = createTemporaryProject({
-    "package.json": JSON.stringify({
-      name: "project",
-      type: "module",
-      imports: {
-        "#*": "./src/*.ts",
-      },
-      dependencies: {
-        valibot: "*",
-      },
-    }),
-    "engrenage.config.ts": engrenageConfig,
-    "tsconfig.json": JSON.stringify({
-      compilerOptions: {
-        module: "nodenext",
-        allowImportingTsExtensions: true,
-        paths: {
-          "$lib/*": ["./src/lib/*"],
-        },
-      },
-    }),
-    "src/thing.ts": "export const thing = 1;\n",
-    "src/things.ts": "export const one = 1;\n",
-    "src/other.ts": "export const other = 1;\n",
-    "src/manifest.ts": "export default {};\n",
-    "src/lib/thing.ts": "export const thing = 1;\n",
-  });
-
-  const eslint = new ESLint({
-    cwd: project.root,
-    overrideConfigFile: true,
-    overrideConfig: await createEslintConfig(await loadConfig(project.root), {
-      typeAware: false,
-    }),
-  });
-
-  const [result] = await eslint.lintText(source, { filePath });
-
-  return map(result?.messages ?? [], (message) => message.ruleId);
-}
-
 describe("createEslintConfig", () => {
   test.each([
     [{ typeAware: true }, true],
     [{ typeAware: false }, false],
     [{ recommended: false }, false],
   ])("enables typed recommended rules with %j", async (options, enabled) => {
-    const eslint = await getLinter(options);
+    const eslint = await getFixtureLinter(options);
 
     const [result] = await eslint.lintText(
       "export const values = [1];\ndelete values[0];\n",
@@ -285,7 +123,7 @@ describe("createEslintConfig", () => {
     [".config/engrenage.ts", true],
     ["package.json", false],
   ])("scopes typed recommended rules in %s", async (filePath, enabled) => {
-    const eslint = await getLinter();
+    const eslint = await getFixtureLinter();
 
     const config = (await eslint.calculateConfigForFile(filePath)) as
       Config | undefined;
@@ -322,131 +160,6 @@ describe("createEslintConfig", () => {
     expect(
       filter(rules, (rule) => rule === "engrenage/no-loose-equal"),
     ).toHaveLength(1);
-  });
-
-  test("reports misordered and unused imports", async () => {
-    expect(
-      await lintedRules("src/imports.ts", {
-        typeAware: false,
-      }),
-    ).toEqual([
-      "engrenage/sort-named-imports",
-      "engrenage/sort-imports",
-      "engrenage/sort-imports",
-      "engrenage/no-unused-imports",
-    ]);
-  });
-
-  test("sorts the project's own tsconfig path aliases with the project imports", async () => {
-    const project = createTemporaryProject({
-      "package.json": '{ "name": "aliases", "type": "module" }',
-      "engrenage.config.ts": "export default {};\n",
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          module: "nodenext",
-          paths: {
-            "$lib/*": ["./src/lib/*"],
-          },
-        },
-      }),
-      "src/lib/thing.ts": "export const thing = 1;\n",
-    });
-
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root), {
-        typeAware: false,
-      }),
-    });
-
-    const [result] = await eslint.lintText(
-      'import { string } from "valibot";\n\nimport { thing } from "$lib/thing";\n\nexport const values = [string, thing];\n',
-      {
-        filePath: "src/index.ts",
-      },
-    );
-
-    expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual(
-      [],
-    );
-  });
-
-  test("groups project namespace and default imports and exports last, unless a comment splits them", async () => {
-    expect(
-      await lintedProjectRules(`import { string } from "valibot";
-
-import { thing } from "#thing";
-
-import * as things from "#things";
-
-import manifest from "#manifest";
-
-// Partition
-import { other } from "#other";
-
-export * as registry from "#things";
-export { thing as alias } from "#thing";
-
-export const values = [string, thing, things, manifest, other];
-`),
-    ).toEqual(["engrenage/sort-exports"]);
-
-    expect(
-      await lintedProjectRules(`import * as things from "#things";
-import manifest from "#manifest";
-import { thing } from "#thing";
-
-export const values = [things, manifest, thing];
-`),
-    ).toEqual(["engrenage/sort-imports", "engrenage/sort-imports"]);
-  });
-
-  test("leaves namespace members of TypeScript files to the type checker", async () => {
-    expect(
-      await lintedProjectRules(`import * as things from "#things";
-
-export const values = [things.two];
-`),
-    ).toEqual([]);
-  });
-
-  test("allows computed access on a namespace import in other code files, but not an unknown name", async () => {
-    expect(
-      await lintedProjectRules(
-        `import * as things from "#things";
-
-const key = "one";
-
-export const values = [things[key], things.two];
-`,
-        {
-          filePath: "src/index.js",
-          engrenageConfig: `export default { src: { languages: ["typescript", "javascript"] } };\n`,
-        },
-      ),
-    ).toEqual(["import-x/namespace"]);
-  });
-
-  test("reports namespace imports and exports of dependencies, but not of project modules", async () => {
-    expect(
-      await lintedProjectRules(`import * as path from "node:path";
-
-import * as v from "valibot";
-
-import * as things from "#things";
-import * as alias from "$lib/thing";
-
-export * as valibot from "valibot";
-export * from "valibot";
-
-export const values = [path, v, things, alias];
-`),
-    ).toEqual([
-      "engrenage/no-external-namespace",
-      "engrenage/no-external-namespace",
-      "engrenage/no-external-namespace",
-    ]);
   });
 
   test("reports each restriction under its own rule", async () => {
@@ -527,262 +240,12 @@ export const values = [path, v, things, alias];
     expect(await lintedRules("tests/placed.test.ts")).toEqual([]);
   });
 
-  test("reports misordered package.json properties and collections, unless disabled", async () => {
-    expect(await lintedPackageJsonRules()).toEqual([
-      "package-json/order-properties",
-      "package-json/sort-collections",
-    ]);
-
-    expect(
-      await lintedPackageJsonRules({
-        packageJson: false,
-      }),
-    ).not.toContain("package-json/order-properties");
-  });
-
-  test("requires a published package's repository only where the checkout has an origin", async () => {
-    const content = '{ "name": "@scope/library", "type": "module" }\n';
-
-    const project = createTemporaryProject({ "package.json": content });
-
-    async function lint() {
-      const eslint = new ESLint({
-        cwd: project.root,
-        overrideConfigFile: true,
-        overrideConfig: await createEslintConfig(
-          await loadConfig(project.root),
-        ),
-      });
-
-      const [result] = await eslint.lintText(content, {
-        filePath: packageJsonFile,
-      });
-
-      return map(result?.messages ?? [], ({ ruleId }) => ruleId);
-    }
-
-    runGit(project.root, "init");
-
-    expect(await lint()).not.toContain("package-json/require-repository");
-
-    runGit(
-      project.root,
-      "remote",
-      "add",
-      "origin",
-      "https://git.example.com/library.git",
-    );
-
-    expect(await lint()).toContain("package-json/require-repository");
-  });
-
-  test("orders secondary package.json fields after scripts and dependencies", async () => {
-    expect(
-      await lintedPackageJsonRules(undefined, secondaryFieldsFirstPackageJson),
-    ).toEqual(["package-json/order-properties"]);
-
-    expect(
-      await lintedPackageJsonRules(undefined, secondaryFieldsLastPackageJson),
-    ).toEqual([]);
-  });
-
-  test("folds a single statement into its bare return and drops useless returns", async () => {
-    const eslint = await getLinter(
-      {
-        typeAware: false,
-      },
-      true,
-    );
-
-    const shared = `
-  if (chance()) {
-    log("kept");
-    log("too");
-
-    return;
-  }
-
-  if (chance()) {
-    log("commented");
-    // keep this note
-
-    return;
-  }
-
-  await task();
-}
-`;
-
-    const source = `export const state = {
-  count: 0,
-};
-
-export async function run(task: () => Promise<void>, log: (text: string) => void, chance: () => boolean) {
-  if (chance()) {
-    await task();
-
-    return;
-  }
-
-  if (chance()) {
-    state.count = 1;
-
-    return;
-  }
-
-  if (chance()) {
-    return undefined;
-  }
-${shared}
-export function done(log: () => void) {
-  log();
-
-  return;
-}
-
-export function tail(ready: boolean, log: () => void) {
-  if (ready) {
-    log();
-    return;
-  }
-}
-`;
-
-    const fixed = `export const state = {
-  count: 0,
-};
-
-export async function run(task: () => Promise<void>, log: (text: string) => void, chance: () => boolean) {
-  if (chance()) {
-    return void (await task());
-  }
-
-  if (chance()) {
-    return void (state.count = 1);
-  }
-
-  if (chance()) {
-    return;
-  }
-${shared}
-export function done(log: () => void) {
-  log();
-}
-
-export function tail(ready: boolean, log: () => void) {
-  if (ready) {
-    log();
-  }
-}
-`;
-
-    const [result] = await eslint.lintText(source, {
-      filePath: "src/returns.ts",
-    });
-
-    expect(result?.output).toBeDefined();
-
-    const options = { ...prettierOptions, parser: "typescript" };
-
-    expect(await format(result?.output ?? source, options)).toBe(
-      await format(fixed, options),
-    );
-
-    expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual([
-      "engrenage/prefer-return-void",
-    ]);
-  });
-
-  test("keeps a catch's only return and every return await inside try", async () => {
-    const eslint = await getLinter({ typeAware: true }, true);
-
-    const [result] = await eslint.lintFiles(["src/catches.ts"]);
-
-    const output = result?.output ?? "";
-
-    expect(output).toContain("} catch {\n    return;\n  }");
-
-    expect(output).toContain("return await (read() as unknown as string);");
-
-    expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual([
-      "engrenage/await-thenable",
-    ]);
-  });
-
-  test("reports unbraced case statements", async () => {
-    const source = `export function pick(value: string): number {
-  switch (value) {
-    case "a":
-      return 1;
-    default: {
-      return 3;
-    }
-  }
-}
-`;
-
-    const eslint = await getLinter({ typeAware: false });
-
-    const [result] = await eslint.lintText(source, {
-      filePath: "src/layout.ts",
-    });
-
-    expect(map(result?.messages ?? [], ({ ruleId }) => ruleId)).toEqual([
-      "engrenage/switch-case-braces",
-    ]);
-  });
-
-  test("wraps case statements in a block, declarations included", async () => {
-    const eslint = await getLinter(
-      {
-        typeAware: false,
-      },
-      true,
-    );
-
-    const source = `export function pick(value: string): number {
-  switch (value) {
-    case "a":
-      return 1;
-
-    default:
-      const fallback = 2;
-
-      return fallback;
-  }
-}
-`;
-
-    const [result] = await eslint.lintText(source, {
-      filePath: "src/cases.ts",
-    });
-
-    expect(result?.output).toBe(`export function pick(value: string): number {
-  switch (value) {
-    case "a": {
-      return 1;
-    }
-
-    default: {
-      const fallback = 2;
-
-      return fallback;
-    }
-  }
-}
-`);
-
-    expect(map(result?.messages ?? [], (message) => message.ruleId)).toEqual(
-      [],
-    );
-  });
-
   test("exposes delegated rules whose options projects override key by key", async () => {
     const eslint = new ESLint({
       cwd: root,
       overrideConfigFile: true,
       overrideConfig: [
-        ...(await createEslintConfig(await loadConfig(root), {
+        ...(await createFixtureConfig(await loadConfig(root), {
           typeAware: false,
         })),
         {
@@ -814,369 +277,8 @@ export function tail(ready: boolean, log: () => void) {
     ).toEqual(["5:engrenage/name-replacements"]);
   });
 
-  test("allows standalone void statements and discarded returned actions", async () => {
-    const eslint = await getLinter({
-      recommended: false,
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `declare function call(): void;
-
-declare const value: number;
-
-export function discard() {
-  void call();
-}
-
-export function inert() {
-  return void value;
-}
-
-export function returned() {
-  return void call();
-}
-
-export const handlers = [() => void call()];
-
-declare function refresh(): Promise<void>;
-
-declare const pendingRefresh: Promise<void>;
-
-void refresh();
-
-void pendingRefresh;
-
-export const discarded = void call();
-`,
-      {
-        filePath: "src/voids.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["10:engrenage/void-placement", "27:engrenage/void-placement"]);
-  });
-
-  test("allows concise arrows returning simple arrays or const literals", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `declare function call(): number;
-
-export const literal = () => "computed" as const;
-export const wrapped = (value: number) => [value];
-export const asserted = (value: number) => [value, 1] as const;
-export const computed = (value: number) => [call(), value];
-export const widened = () => "computed" as string;
-`,
-      {
-        filePath: "src/arrows.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual([
-      "6:engrenage/no-complex-concise-arrows",
-      "7:engrenage/no-complex-concise-arrows",
-    ]);
-  });
-
-  test("fixes complex concise arrows into padded blocks, nested ones included", async () => {
-    const eslint = await getLinter(
-      {
-        typeAware: false,
-      },
-      true,
-    );
-
-    const source = `declare function pick(value: number): number;
-
-export const first = 1;
-export const choose = (value: number) => (value > 0 ? pick(value) : 0);
-export const last = 2;
-
-export const nested = (value: number) =>
-  // keeps comments
-  ({ pick: () => (value > 1 ? pick(value) : 0) });
-`;
-
-    const [result] = await eslint.lintText(source, {
-      filePath: "src/arrows.ts",
-    });
-
-    expect(result?.messages).toEqual([]);
-
-    const options = { ...prettierOptions, parser: "typescript" };
-
-    expect(await format(result?.output ?? source, options)).toBe(
-      `declare function pick(value: number): number;
-
-export const first = 1;
-
-export const choose = (value: number) => {
-  return value > 0 ? pick(value) : 0;
-};
-
-export const last = 2;
-
-export const nested = (value: number) => {
-  return (
-    // keeps comments
-    {
-      pick: () => {
-        return value > 1 ? pick(value) : 0;
-      },
-    }
-  );
-};
-`,
-    );
-  });
-
-  test("fixes concise arrows Prettier wraps into blocks, one-line ones kept", async () => {
-    const eslint = await getLinter(
-      {
-        typeAware: false,
-      },
-      true,
-    );
-
-    const source = `declare function describeEntry(name: string, value: number): string;
-
-export const short = (name: string) => describeEntry(name, 1);
-
-export const wrapped = (entries: [string, number][]) =>
-  entries.map(([name, value]) => describeEntry(\`\${name}:\`, value));
-
-export const spread = (first: string, second: string) => [
-  first,
-  second,
-  "a long enough literal to break the array across lines",
-];
-`;
-
-    const [result] = await eslint.lintText(source, {
-      filePath: "src/arrows.ts",
-    });
-
-    expect(result?.messages).toEqual([]);
-
-    const options = { ...prettierOptions, parser: "typescript" };
-
-    expect(await format(result?.output ?? source, options)).toBe(
-      `declare function describeEntry(name: string, value: number): string;
-
-export const short = (name: string) => describeEntry(name, 1);
-
-export const wrapped = (entries: [string, number][]) => {
-  return entries.map(([name, value]) => describeEntry(\`\${name}:\`, value));
-};
-
-export const spread = (first: string, second: string) => {
-  return [
-    first,
-    second,
-    "a long enough literal to break the array across lines",
-  ];
-};
-`,
-    );
-  });
-
-  test("allows object literal assertions while enforcing as syntax", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `export const empty = {} as { a: number; b: number };
-
-export const partial = {
-  a: 1,
-} as { a: number; b: number };
-
-export const complete = {
-  a: 1,
-  b: 2,
-} as { a: number; b: number };
-
-export const angled = <{ a: number; b: number }>{
-  a: 1,
-};
-`,
-      {
-        filePath: "src/assertions.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["12:engrenage/consistent-type-assertions"]);
-  });
-
-  test("allows constant conditions, void arguments and await members in test files", async () => {
-    const source = `declare const value: Promise<{ length: number }>;
-declare function nothing(): void;
-declare function check(input: unknown): void;
-
-export async function run(): Promise<number> {
-  if (true) {
-    check(nothing());
-  }
-
-  return (await value).length;
-}
-`;
-
-    const project = createTemporaryProject({
-      "package.json": '{ "name": "tests", "type": "module" }',
-      "engrenage.config.ts": "export default {};\n",
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          strict: true,
-          module: "nodenext",
-          target: "esnext",
-        },
-        include: ["src", "tests"],
-      }),
-      "src/run.ts": source,
-      "tests/run.test.ts": source,
-    });
-
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root)),
-    });
-
-    const results = await eslint.lintFiles(["src/run.ts", "tests/run.test.ts"]);
-
-    const relaxedRules = new Set<Maybe<string>>([
-      "no-constant-condition",
-      "engrenage/no-confusing-void-expression",
-      "engrenage/no-await-expression-member",
-    ]);
-
-    expect(
-      map(results, ({ messages }) => {
-        return map(
-          filter(messages, ({ ruleId }) => relaxedRules.has(ruleId)),
-          (message) => {
-            return `${message.line}:${message.ruleId}`;
-          },
-        );
-      }),
-    ).toEqual([
-      [
-        "6:no-constant-condition",
-        "7:engrenage/no-confusing-void-expression",
-        "10:engrenage/no-await-expression-member",
-      ],
-      [],
-    ]);
-  });
-
-  test("reports longform properties, leaving quoted keys, shorthand and methods alone", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `const also = true;
-
-export const quoted = {
-  "quo:ted": true,
-  "also": also,
-  method() {
-    return also;
-  },
-  "build:done"() {
-    return also;
-  },
-};
-
-export const mixed = {
-  "quo:ted": true,
-  plain: also,
-};
-
-export const needless = {
-  "plain": true,
-};
-
-export const longform = {
-  also: also,
-};
-`,
-      {
-        filePath: "src/objects.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["24:engrenage/object-shorthand"]);
-  });
-
-  test("leaves layout rules to Prettier", async () => {
-    const configs = await createEslintConfig(await loadConfig(root), {
-      typeAware: false,
-    });
-
-    const plugins = flatMap(configs, (config) => keys(config.plugins ?? {}));
-
-    const rules = flatMap(configs, (config) => keys(config.rules ?? {}));
-
-    expect(plugins).not.toContain("@stylistic");
-    expect(rules).not.toContain("engrenage/quote-props");
-  });
-
-  test("reports literals widened in the union itself, but not through a referenced type", async () => {
-    const eslint = await getLinter();
-
-    const [result] = await eslint.lintFiles(["src/unions.ts"]);
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["3:engrenage/no-redundant-types"]);
-  });
-
-  test("allows type parameters used only in the return type, but not elsewhere", async () => {
-    const eslint = await getLinter();
-
-    const [result] = await eslint.lintFiles(["src/typeParameters.ts"]);
-
-    const messages = filter(result?.messages ?? [], (message) => {
-      return message.ruleId === "engrenage/no-unnecessary-type-parameters";
-    });
-
-    expect(
-      map(messages, (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual([
-      "7:engrenage/no-unnecessary-type-parameters",
-      "11:engrenage/no-unnecessary-type-parameters",
-    ]);
-  });
-
   test("lints info rules as warnings and records them in the settings", async () => {
-    const configs = await createEslintConfig(await loadConfig(root), {
+    const configs = await createFixtureConfig(await loadConfig(root), {
       ignore: false,
     });
 
@@ -1189,232 +291,6 @@ export const longform = {
     expect(naming?.settings?.[infoRulesSetting]).toContain(
       "engrenage/naming-convention",
     );
-  });
-
-  test("allows unused parameters named to mark intent", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `export function handle(ignored: unknown, unusedEvent: unknown, _index: number) {
-  return 1;
-}
-
-export function report(value: unknown, unusual: unknown) {
-  return value;
-}
-
-export function parse(text: string): unknown {
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    return text;
-  }
-}
-`,
-      {
-        filePath: "src/unused.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual([
-      "5:engrenage/no-unused-vars",
-      "12:unicorn/prefer-optional-catch-binding",
-    ]);
-  });
-
-  test("reports builtin imports without node: and undashed text encodings", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `import { readFileSync } from "fs";
-
-export const content = readFileSync("file.txt", "utf-8");
-
-export const decoder = new TextDecoder("UTF8");
-`,
-      {
-        filePath: "src/encoding.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual([
-      "1:engrenage/prefer-node-protocol",
-      "5:engrenage/text-encoding-identifier-case",
-    ]);
-  });
-
-  test("allows __DUNDER__ variables but not lowercase ones", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `export const __APP_VERSION__ = "1.0.0";
-
-export const __dunder__ = true;
-`,
-      {
-        filePath: "src/dunder.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["3:engrenage/naming-convention"]);
-  });
-
-  test("renames names to the expected case with their references", async () => {
-    const eslint = await getLinter(
-      {
-        typeAware: false,
-      },
-      true,
-    );
-
-    const [result] = await eslint.lintText(
-      `type item_shape = Record<string, number>;
-
-const MAX_SIZE = 2;
-
-const user_count = MAX_SIZE;
-
-const userCount = 1;
-
-const local_total = MAX_SIZE * userCount;
-
-export const exported_total = local_total;
-
-export const shape: item_shape = {
-  MAX_SIZE,
-};
-
-export { local_total, user_count };
-`,
-      {
-        filePath: "src/renamed.ts",
-      },
-    );
-
-    expect(result?.output).toBe(`type ItemShape = Record<string, number>;
-
-const maxSize = 2;
-
-const user_count = maxSize;
-
-const userCount = 1;
-
-const localTotal = maxSize * userCount;
-
-export const exported_total = localTotal;
-
-export const shape: ItemShape = {
-  MAX_SIZE: maxSize,
-};
-
-export { localTotal as local_total, user_count };
-`);
-  });
-
-  test("prefers function declarations unless the variable is typed", async () => {
-    const eslint = await getLinter({
-      typeAware: false,
-    });
-
-    const [result] = await eslint.lintText(
-      `type Callback = () => number;
-
-export const untyped = function untyped(): number {
-  return 1;
-};
-
-export const annotated: Callback = function annotated(): number {
-  return 1;
-};
-
-export const asserted = function asserted(): number {
-  return 1;
-} as Callback;
-`,
-      {
-        filePath: "src/functions.ts",
-      },
-    );
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual(["3:engrenage/prefer-function-declaration"]);
-  });
-
-  test("awaits possible promises, voids async callbacks and reports misused promises", async () => {
-    const source = `declare const maybe: Promise<number> | number;
-declare const flag: Promise<boolean>;
-declare const listen: (callback: () => void) => void;
-
-export async function run(): Promise<unknown> {
-  listen(async () => {
-    await maybe;
-  });
-
-  const values = await Promise.all([maybe, 1]);
-
-  const plain = await values;
-
-  return flag
-    ? {
-        ...flag,
-        plain,
-      }
-    : undefined;
-}
-`;
-
-    const project = createTemporaryProject({
-      "package.json": '{ "name": "promises", "type": "module" }',
-      "engrenage.config.ts": "export default {};\n",
-      "tsconfig.json": JSON.stringify({
-        compilerOptions: {
-          strict: true,
-          module: "nodenext",
-          target: "esnext",
-        },
-        include: ["src"],
-      }),
-      "src/run.ts": source,
-    });
-
-    const eslint = new ESLint({
-      cwd: project.root,
-      overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root)),
-    });
-
-    const [result] = await eslint.lintFiles(["src/run.ts"]);
-
-    expect(
-      map(result?.messages ?? [], (message) => {
-        return `${message.line}:${message.ruleId}`;
-      }),
-    ).toEqual([
-      "12:engrenage/await-thenable",
-      "14:engrenage/no-misused-promises",
-      "16:engrenage/no-misused-promises",
-    ]);
   });
 
   test("lints Error subclasses clean in a baseline environment", async () => {
@@ -1453,7 +329,7 @@ export async function run(): Promise<unknown> {
     const eslint = new ESLint({
       cwd: project.root,
       overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root)),
+      overrideConfig: await createFixtureConfig(await loadConfig(project.root)),
     });
 
     const [result] = await eslint.lintFiles(["src/run.ts"]);
@@ -1475,7 +351,7 @@ export async function run(): Promise<unknown> {
       cwd: referencesRoot,
       overrideConfigFile: true,
       overrideConfig: [
-        ...(await createEslintConfig(await loadConfig(referencesRoot))),
+        ...(await createFixtureConfig(await loadConfig(referencesRoot))),
         {
           rules: {
             "@typescript-eslint/no-unsafe-member-access": "error",
@@ -1514,7 +390,7 @@ export async function run(): Promise<unknown> {
   });
 
   test("ignores gitignored and generated files", async () => {
-    const eslint = await getLinter();
+    const eslint = await getFixtureLinter();
 
     expect(await eslint.isPathIgnored("src/ignored.ts")).toBe(true);
 
@@ -1526,7 +402,7 @@ export async function run(): Promise<unknown> {
 
     expect(await eslint.isPathIgnored("src/violations.ts")).toBe(false);
 
-    const unignored = await getLinter({
+    const unignored = await getFixtureLinter({
       ignore: false,
     });
 
@@ -1549,7 +425,7 @@ export async function run(): Promise<unknown> {
     const eslint = new ESLint({
       cwd: project.root,
       overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root)),
+      overrideConfig: await createFixtureConfig(await loadConfig(project.root)),
     });
 
     expect(await eslint.isPathIgnored("src/nested/skipped.ts")).toBe(true);
@@ -1583,7 +459,7 @@ export async function run(): Promise<unknown> {
     const eslint = new ESLint({
       cwd: app,
       overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(app)),
+      overrideConfig: await createFixtureConfig(await loadConfig(app)),
     });
 
     expect(await eslint.isPathIgnored("src/scratch/a.ts")).toBe(true);
@@ -1597,7 +473,7 @@ export async function run(): Promise<unknown> {
     const eslint = new ESLint({
       cwd: root,
       overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(
+      overrideConfig: await createFixtureConfig(
         overrideSections(
           config,
           new Map<ConfigKey, unknown>([
@@ -1624,7 +500,7 @@ export async function run(): Promise<unknown> {
     const config = await loadConfig(root);
 
     await expect(async () => {
-      return await createEslintConfig(config, {
+      return await createFixtureConfig(config, {
         // @ts-expect-error: removed option
         stylistic: false,
       });
@@ -1632,112 +508,13 @@ export async function run(): Promise<unknown> {
   });
 
   test("exposes its contract through the local aliases", () => {
-    expectTypeOf(createEslintConfig).parameters.toEqualTypeOf<
+    expectTypeOf(createFixtureConfig).parameters.toEqualTypeOf<
       [LoadedConfig, Maybe<Options>?]
     >();
 
-    expectTypeOf(createEslintConfig).returns.toEqualTypeOf<Promise<Config[]>>();
-  });
-
-  describe("engrenage/no-return-undefined", () => {
-    test.each([
-      [
-        "fixes an annotated function",
-        'export function f(x: boolean): string | undefined {\n  if (x) {\n    return undefined;\n  }\n\n  return "a";\n}\n',
-        'export function f(x: boolean): string | undefined {\n  if (x) {\n    return;\n  }\n\n  return "a";\n}\n',
-        1,
-      ],
-      [
-        "leaves an unannotated function to unicorn",
-        "export function f() {\n  return undefined;\n}\n",
-        undefined,
-        0,
-      ],
-      [
-        "leaves a void function to unicorn",
-        "export function f(): void {\n  return undefined;\n}\n",
-        undefined,
-        0,
-      ],
-      [
-        "ignores a shadowed undefined",
-        "export function f(undefined: string): string | undefined {\n  return undefined;\n}\n",
-        undefined,
-        0,
-      ],
-    ])("%s", async (_name, source, output, count) => {
-      if (output !== undefined) {
-        const eslint = await getLinter({ typeAware: false }, true);
-
-        const [result] = await eslint.lintText(source, {
-          filePath: "src/returns.ts",
-        });
-
-        expect(result?.output).toBe(output);
-      }
-
-      const eslintReport = await getLinter({ typeAware: false });
-
-      const [reported] = await eslintReport.lintText(source, {
-        filePath: "src/returns.ts",
-      });
-
-      expect(
-        filter(reported?.messages, (message) => {
-          return message.ruleId === "engrenage/no-return-undefined";
-        }),
-      ).toHaveLength(count);
-    });
-  });
-
-  describe("engrenage/prefer-valued-return", () => {
-    test("warns on an empty undefined guard before a valued return, and nothing else", async () => {
-      const eslint = await getLinter();
-
-      const [result] = await eslint.lintFiles(["src/valuedReturns.ts"]);
-
-      expect(
-        map(
-          filter(result?.messages ?? [], (message) => {
-            return message.ruleId === "engrenage/prefer-valued-return";
-          }),
-          (message) => `${message.line}:${message.severity}`,
-        ),
-      ).toEqual(["2:1", "10:1"]);
-    });
-
-    test("wraps the valued return in the negated check without other rules reporting it", async () => {
-      const eslint = await getLinter({}, true);
-
-      const source = `export function guarded(value: string | undefined) {
-  if (value === undefined) {
-    return;
-  }
-
-  return value.length;
-}
-`;
-
-      const [result] = await eslint.lintText(source, {
-        filePath: "src/valuedReturns.ts",
-      });
-
-      expect(result?.output)
-        .toBe(`export function guarded(value: string | undefined) {
-  if (value !== undefined) {
-    return value.length;
-  }
-}
-`);
-
-      const [repeated] = await (
-        await getLinter()
-      ).lintText(result?.output ?? source, {
-        filePath: "src/valuedReturns.ts",
-      });
-
-      expect(repeated?.messages).toEqual([]);
-    });
+    expectTypeOf(createFixtureConfig).returns.toEqualTypeOf<
+      Promise<Config[]>
+    >();
   });
 });
 
@@ -1753,7 +530,7 @@ describe("scopes", () => {
     const eslint = new ESLint({
       cwd: project.root,
       overrideConfigFile: true,
-      overrideConfig: await createEslintConfig(await loadConfig(project.root)),
+      overrideConfig: await createFixtureConfig(await loadConfig(project.root)),
     });
 
     await expect(
@@ -1766,53 +543,5 @@ describe("scopes", () => {
 
     expect(outside?.rules ?? {}).toEqual({});
     expect(outside?.languageOptions?.parser).toBeUndefined();
-  });
-});
-
-describe("complexity limits", () => {
-  const source = `export function pick(value: number): number {
-  if (value > 0) {
-    return value;
-  }
-
-  return 0;
-}
-`;
-
-  const rules = [
-    "engrenage/cognitive-complexity",
-    "engrenage/max-lines-per-function",
-    "engrenage/max-lines",
-  ];
-
-  test("allow code within the default limits", async () => {
-    const reported = await lintedProjectRules(source);
-
-    for (const rule of rules) {
-      expect(reported).not.toContain(rule);
-    }
-  });
-
-  test("apply the figures of the limits section", async () => {
-    const reported = await lintedProjectRules(source, {
-      engrenageConfig: "export default { limits: { cognitiveComplexity: 0, functionLines: 2, fileLines: 2 } };\n",
-    });
-
-    expect(reported).toEqual(expect.arrayContaining(rules));
-  });
-
-  test("report identical functions", async () => {
-    const body = `{
-  const doubled = value * 2;
-  const shifted = doubled + 1;
-
-  return shifted;
-}`;
-
-    const reported = await lintedProjectRules(
-      `export function first(value: number): number ${body}\n\nexport function second(value: number): number ${body}\n`,
-    );
-
-    expect(reported).toContain("engrenage/no-identical-functions");
   });
 });

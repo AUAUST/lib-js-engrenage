@@ -2,6 +2,7 @@ taps:
   - {id: DS-833d22, at: 2026-11-28T21:05:56Z, note: "callback timing dimension proposed in #1049"}
   - {id: DS-2098bc, at: 2026-12-06T12:12:12Z, note: "reweighed 2026-12-06: SessionStart firing in subagents undocumented; hook fails open; AGENTS.md must keep main prose for other runtimes"}
   - {id: DS-95e034, at: 2026-12-26T23:29:15Z, note: "2026-12-27: whole lint 37 s at concurrency 1, 36 s at 4 for 2.5x the CPU"}
+  - {id: DS-02c80a, at: 2027-01-02T01:40:28Z, note: "2027-01-02: same for Vitest: warm cache about 4% CPU on two heavy test files, within noise"}
 entries:
   - id: DS-ced0b7
     subject: init step for `.ai/discarded.md`

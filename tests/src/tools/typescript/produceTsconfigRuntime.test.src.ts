@@ -13,35 +13,12 @@ import { createProjectConfig } from "#project/config/factories/createProjectConf
 import { validateConfig } from "#project/config/operations/validateConfig.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
+import { syncCompilerOptions } from "#tests/helpers/syncCompilerOptions.ts";
 import { withSourceRuntime } from "#tests/helpers/withSourceRuntime.ts";
 import { listTsconfigTargets } from "#tools/typescript/operations/listTsconfigTargets.ts";
 import { produceTsconfigLibrary } from "#tools/typescript/operations/produceTsconfigLibrary.ts";
 import { produceTsconfigTypes } from "#tools/typescript/operations/produceTsconfigTypes.ts";
 import { syncTsconfigFiles } from "#tools/typescript/setup/syncTsconfigFiles.ts";
-
-async function syncCompilerOptions(
-  input: Record<string, unknown>,
-  project = createTemporaryProject(),
-  reporter = createTestReporter(),
-) {
-  project.write("package.json", "{}");
-  project.write("src/index.ts", "");
-  project.write("bin/index.ts", "");
-  project.write("tsconfig.json", "{}");
-
-  const config = createProjectConfig({
-    root: project.root,
-    raw: withSourceRuntime(input),
-    configFile: undefined,
-    reporter,
-  });
-
-  await syncTsconfigFiles(config);
-
-  await config.context.filesystem.flush();
-
-  return (file: string) => JSON.parse(project.read(file)).compilerOptions;
-}
 
 async function syncWithoutBaseline(
   project: ReturnType<typeof createTemporaryProject>,
@@ -394,26 +371,6 @@ describe("runtime tsconfig fields", () => {
     expect(options).not.toHaveProperty("types");
   });
 
-  test("rejects API groups without a syntax level", async () => {
-    const config = await validateConfig(
-      createProjectConfig({
-        root: createTemporaryProject().root,
-        raw: {
-          environments: {
-            src: {
-              execution: { apis: ["timers"] },
-            },
-          },
-        },
-        configFile: undefined,
-      }),
-    );
-
-    await expect(config.resolve("environments.execution")).rejects.toThrow(
-      /execution\.apis only applies to a baseline runtime/,
-    );
-  });
-
   test("appends the DOM libs to the lib of a registration tuned to browser globals only", async () => {
     const browser = await syncCompilerOptions({
       environments: {
@@ -513,49 +470,6 @@ describe("runtime tsconfig fields", () => {
     });
   });
 
-  test("appends the selected API groups to the source types only", async () => {
-    const read = await syncCompilerOptions({
-      environments: {
-        src: {
-          execution: { syntax: "2026-10", apis: ["timers", "crypto"] },
-        },
-      },
-    });
-
-    expect(read("src/tsconfig.json").types).toEqual([
-      "@auaust/engrenage/apis/timers",
-      "@auaust/engrenage/apis/crypto",
-    ]);
-
-    expect(read("bin/tsconfig.json").types).toEqual(["node"]);
-  });
-
-  test("rejects unknown API groups and Node sources", async () => {
-    await expect(async () => {
-      await syncCompilerOptions({
-        environments: {
-          src: {
-            execution: { apis: ["dom"] },
-          },
-        },
-      });
-    }).rejects.toThrow(/"abort".*"url"/s);
-
-    await expect(async () => {
-      await syncCompilerOptions({
-        environments: {
-          src: {
-            execution: {
-              globals: "node",
-              syntax: 24,
-              apis: ["timers"],
-            },
-          },
-        },
-      });
-    }).rejects.toThrow(/isomorphic globals/);
-  });
-
   test.each(["browser", "node"] as const)(
     "accepts an empty API group list on %s globals",
     async (globals) => {
@@ -576,99 +490,4 @@ describe("runtime tsconfig fields", () => {
       );
     },
   );
-});
-
-describe("workspace environment tsconfig fields", () => {
-  function createWorkspaceProject(metafile: Record<string, unknown>) {
-    const project = createTemporaryProject();
-
-    project.write(
-      "theme/package.json",
-      JSON.stringify({ name: "theme", type: "module" }),
-    );
-
-    project.write("theme/.workspace.json", JSON.stringify(metafile));
-    project.write("theme/src/index.ts", "");
-
-    return project;
-  }
-
-  const workspaces = {
-    globs: {
-      theme: { name: "theme" },
-    },
-  };
-
-  test("leaves out the API groups of the root environment sharing its key", async () => {
-    const project = createWorkspaceProject({
-      environments: {
-        src: {
-          execution: { globals: "browser", syntax: "2026-10" },
-        },
-      },
-    });
-
-    const read = await syncCompilerOptions(
-      {
-        workspaces,
-        environments: {
-          src: {
-            execution: {
-              globals: "isomorphic",
-              syntax: "2026-10",
-              apis: ["timers"],
-            },
-          },
-        },
-      },
-      project,
-    );
-
-    expect(read("src/tsconfig.json").types).toEqual([
-      "@auaust/engrenage/apis/timers",
-    ]);
-
-    expect(read("theme/src/tsconfig.json").types ?? []).not.toContainEqual(
-      expect.stringContaining("@auaust/engrenage/apis/"),
-    );
-  });
-
-  test("appends the API groups of a root-declared preset the workspace environment selects", async () => {
-    const project = createWorkspaceProject({
-      environments: {
-        src: { preset: "shared" },
-      },
-    });
-
-    const read = await syncCompilerOptions(
-      {
-        workspaces,
-        extensions: [
-          {
-            name: "shared-preset-fixture",
-            contributes: {
-              environmentPresets: [
-                {
-                  name: "shared",
-                  tsconfig: true,
-                  languages: ["typescript"],
-                  execution: {
-                    globals: "isomorphic",
-                    module: "esm",
-                    syntax: "2026-10",
-                    apis: ["timers"],
-                  },
-                },
-              ],
-            },
-          },
-        ],
-      },
-      project,
-    );
-
-    expect(read("theme/src/tsconfig.json").types).toEqual([
-      "@auaust/engrenage/apis/timers",
-    ]);
-  });
 });

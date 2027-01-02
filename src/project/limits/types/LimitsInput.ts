@@ -16,10 +16,15 @@ export interface LimitsInput {
    */
   functionLines?: (number | undefined)
   /**
-   * Most lines a module may span, blank lines and comments excluded.
+   * Most lines a module may span, test files aside, blank lines and comments excluded.
    * @default 350
    */
   fileLines?: (number | undefined)
+  /**
+   * Most lines a test file may span, blank lines and comments excluded.
+   * @default 500
+   */
+  testFileLines?: (number | undefined)
   /**
    * Most functions a module may declare at its top level without exporting them.
    * @default 5

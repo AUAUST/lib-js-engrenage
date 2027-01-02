@@ -27,6 +27,10 @@ export default {
           "engrenage/max-lines-per-function": {
             ignores: ["files.test"],
           },
+          "engrenage/max-lines-per-test-file": {
+            files: ["files.test"],
+            ignores: ["files.generated"],
+          },
           "engrenage/max-private-members": {
             ignores: ["files.test"],
           },

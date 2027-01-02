@@ -101,6 +101,12 @@ export interface EngrenageRules {
    */
   "engrenage/max-lines-per-function"?: Linter.RuleEntry<EngrenageMaxLinesPerFunction>;
   /**
+   * Enforce a maximum number of lines per file
+   *
+   * @see https://eslint.org/docs/latest/rules/max-lines
+   */
+  "engrenage/max-lines-per-test-file"?: Linter.RuleEntry<EngrenageMaxLinesPerTestFile>;
+  /**
    * A module declares at its top level no more members it does not export than
    * the limit of their kind; a kind without one has no limit.
    */
@@ -626,6 +632,18 @@ type EngrenageMaxLinesPerFunction =
           IIFEs?: boolean;
         }
       | number,
+    ];
+
+// ----- engrenage/max-lines-per-test-file -----
+type EngrenageMaxLinesPerTestFile =
+  | []
+  | [
+      | number
+      | {
+          max?: number;
+          skipComments?: boolean;
+          skipBlankLines?: boolean;
+        },
     ];
 
 // ----- engrenage/max-private-members -----

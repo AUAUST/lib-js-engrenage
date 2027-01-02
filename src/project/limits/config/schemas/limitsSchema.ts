@@ -15,8 +15,12 @@ export const limitsSchema = declareObject(
       optional: { value: defaultLimits.functionLines },
     }),
     fileLines: declare(pipe(number(), integer(), minValue(1)), {
-      description: "Most lines a module may span, blank lines and comments excluded.",
+      description: "Most lines a module may span, test files aside, blank lines and comments excluded.",
       optional: { value: defaultLimits.fileLines },
+    }),
+    testFileLines: declare(pipe(number(), integer(), minValue(1)), {
+      description: "Most lines a test file may span, blank lines and comments excluded.",
+      optional: { value: defaultLimits.testFileLines },
     }),
     privateFunctions: declare(pipe(number(), integer(), minValue(0)), {
       description: "Most functions a module may declare at its top level without exporting them.",

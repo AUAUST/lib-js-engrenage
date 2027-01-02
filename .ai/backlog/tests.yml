@@ -35,6 +35,7 @@ taps:
   - {id: BL-adfd1d, at: 2026-12-29T18:10:07Z, note: "2026-12-29 load 50: 9 tests of gate --all timed out at 10 to 26.5 s; all pass in a 7-file rerun"}
   - {id: BL-adfd1d, at: 2026-12-29T18:23:00Z, note: "2026-12-29: update commit refused twice on timeouts; gate --worktree with VITEST_MAX_WORKERS=5 passed in the same time. listedPackages tests take 6.4 and 9 s alone at load 24, recorded 3.1 and 5; cause unknown, metalbrain 0.6.5 or load"}
   - {id: BL-808fa6, at: 2026-12-29T20:14:02Z, note: in the Claude Code sandbox the hidden key fails over 130 tests of the full gate}
+  - {id: BL-c2ca61, at: 2027-01-02T01:40:23Z, note: "2027-01-02: full run: 12 of 13 files with a test over 5 s are under 350 lines; 36 of 85 tests over 2 s are not first in file; warm NODE_COMPILE_CACHE cut CPU about 4% on two heavy files, within noise; --no-isolate about 6% on four, failing 6 more tests of 825"}
 entries:
   - id: BL-9a6dd1
     title: Test infrastructure gaps
