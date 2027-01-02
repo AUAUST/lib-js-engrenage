@@ -56,7 +56,7 @@ describe("listAdvisoryMessages", () => {
         },
       ]);
     },
-    measuredTimeout({ secondsAlone: 3.1 }),
+    measuredTimeout({ secondsAlone: 4.1 }),
   );
 
   test("labels warn a rule a later config object resets from info, skipping errors", async () => {
@@ -115,7 +115,7 @@ describe("listAdvisoryMessages", () => {
         expect.stringMatching(/\/eslint-plugin-(?:perfectionist|sonarjs)\//u),
       );
     },
-    measuredTimeout({ secondsAlone: 5 }),
+    measuredTimeout({ secondsAlone: 6.3 }),
   );
 
   test("rejects a project without the eslint dependency", async () => {

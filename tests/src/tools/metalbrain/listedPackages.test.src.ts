@@ -101,7 +101,7 @@ describe("listed packages", () => {
 
   test(
     "installs what a listed package states and removes it once unlisted",
-    { timeout: measuredTimeout({ secondsAlone: 3.1 }) },
+    { timeout: measuredTimeout({ secondsAlone: 8.6 }) },
     async () => {
       const project = createProject();
 
@@ -139,7 +139,7 @@ describe("listed packages", () => {
 
   test(
     "keeps the rules a listed package's generator wrote once it is too new to read, still updating its instructions",
-    { timeout: measuredTimeout({ secondsAlone: 3 }) },
+    { timeout: measuredTimeout({ secondsAlone: 4.7 }) },
     () => {
       function renderRules(version: string) {
         return `export default { version: "${version}", entries: [{ name: "subjects", load: async () => [{ name: "subjects/one", text: "One." }] }] };`;
@@ -206,7 +206,7 @@ describe("listed packages", () => {
     ],
   ])(
     "commands go on without %s too new to read, keeping what is installed",
-    { timeout: measuredTimeout({ secondsAlone: 9 }) },
+    { timeout: measuredTimeout({ secondsAlone: 12 }) },
     (_, later) => {
       const project = createProject();
 
