@@ -5,7 +5,10 @@ import { defined } from "@auaust/toolkit/object";
 import { endsWith } from "@auaust/toolkit/string";
 
 import { loadConfig } from "#project/config/services/loadConfig.ts";
-import { readEnvironmentLanguages } from "#project/environments";
+import {
+  readEnvironmentLanguages,
+  readEnvironments,
+} from "#project/environments";
 import { mockCwd } from "#tests/doubles/mockCwd.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { fillBlocks } from "#tests/helpers/fillBlocks.ts";
@@ -132,11 +135,42 @@ describe("shopify-theme preset", () => {
       "liquid-theme",
     ]);
 
+    expect(await theme.resolve("sections")).toMatchObject({
+      active: true,
+      dirs: ["theme/sections"],
+    });
+
+    expect(await theme.resolve("sections.options")).toEqual({
+      dirs: ["sections"],
+      kind: "liquid-theme",
+    });
+
     const files = await config.resolve("files");
 
     expect(filter(files.private, (glob) => endsWith(glob, ".liquid"))).toEqual(
       [],
     );
+  });
+
+  test("keeps the theme's directories among the environments of the scope selecting the preset", async () => {
+    const config = await loadConfig(
+      createThemeWorkspace({ root: "shopify-theme" }).root,
+    );
+
+    const environments = await readEnvironments(config);
+
+    expect(
+      map(
+        filter(environments, ({ entry }) => entry.name === "sections"),
+        ({ environment }) => environment,
+      ),
+    ).toEqual([
+      {
+        active: true,
+        dirs: ["sections"],
+        rootFiles: [],
+      },
+    ]);
   });
 
   test("gives a workspace without a preset none of the theme's structure the root selects", async () => {

@@ -1,9 +1,11 @@
 import {
   array,
+  check,
   looseObject,
   object,
   optional,
   picklist,
+  pipe,
   string,
 } from "valibot";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
@@ -14,6 +16,7 @@ import { environmentPresetFields } from "#batiment/environments/constants";
 import { namespaceKindFields } from "#batiment/scopes/constants";
 import type {
   LayoutDefinitionEntry,
+  NamespacePlacementEntry,
   RoleDefinitionEntry,
 } from "#batiment/definitions/ports";
 import type { EnvironmentPreset } from "#batiment/environments";
@@ -46,6 +49,23 @@ const layoutDefinition = looseObject({
   nature: picklist(freeze(["static", "recursive", "derived"] as const)),
 }) as StandardSchemaV1<unknown, LayoutDefinitionEntry>;
 
+const namespacePlacement: StandardSchemaV1<
+  unknown,
+  NamespacePlacementEntry
+> = pipe(
+  object({
+    name: string(),
+    title: string(),
+    preset: string(),
+    kind: optional(string()),
+    dirs: optional(array(string())),
+    files: optional(array(string())),
+  }),
+  check(({ dirs, files }) => {
+    return dirs !== undefined || files !== undefined;
+  }, "A namespace placement states neither `dirs` nor `files`"),
+);
+
 /**
  * The slots structure definitions enter by, open to listed packages.
  */
@@ -69,5 +89,10 @@ export const definitionSlots = freeze({
     version: "1.0",
     packages: freeze({ path: definitionsPath, key: "environmentPresets" }),
     entry: environmentPresetDefinition,
+  }),
+  namespacePlacements: freeze({
+    version: "1.0",
+    packages: freeze({ path: definitionsPath, key: "namespaces" }),
+    entry: namespacePlacement,
   }),
 });

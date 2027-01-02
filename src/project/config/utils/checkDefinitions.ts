@@ -5,8 +5,8 @@ import { listTakenFindings } from "#project/config/utils/listTakenFindings.ts";
 import type { ConfigResolver, Extension } from "#project/config/types";
 
 /**
- * @throws When a definition of one of batiment's slots and one of the lazy slot
- * engrenage adapts onto it share a name, or a package's is malformed per `read`.
+ * @throws When a definition of one of batiment's slots and one of the slot
+ * engrenage keeps beside it share a name, or a package's is malformed per `read`.
  */
 export function checkDefinitions(
   registry: Registry<Extension, ConfigResolver>,
@@ -15,11 +15,12 @@ export function checkDefinitions(
   const slots = [
     ["role", "roles", "roleDefinitions"],
     ["layout", "layouts", "layoutDefinitions"],
+    ["top-level namespace", "environments", "namespacePlacements"],
   ] as const;
 
-  const collisions = flatMap(slots, ([definition, lazy, stated]) => {
+  const collisions = flatMap(slots, ([definition, own, stated]) => {
     const owners = new Map(
-      map(registry.registered(lazy), ({ entry, extension }) => {
+      map(registry.registered(own), ({ entry, extension }) => {
         return [entry.name, extension.name] as const;
       }),
     );

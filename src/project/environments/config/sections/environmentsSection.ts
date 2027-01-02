@@ -8,6 +8,7 @@ import { rootScope } from "#batiment/scopes/constants";
 import { declareSection } from "#foundation/options";
 import { environmentsSchema } from "#project/environments/config/schemas/environmentsSchema.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+import { listNamespacePlacements } from "#project/environments/operations/listNamespacePlacements.ts";
 import { readEnvironmentOptions } from "#project/environments/operations/readEnvironmentOptions.ts";
 import { readStructureContext } from "#project/environments/operations/readStructureContext.ts";
 import { describeScopedOption } from "#project/environments/utils/describeScopedOption.ts";
@@ -22,12 +23,13 @@ import type { Directory } from "#types";
 async function listDefaultRegistrations(
   config: ConfigResolver,
 ): Promise<readonly EnvironmentRegistration[]> {
-  const [entries, claims] = await awaitAll([
+  const [entries, placements, claims] = await awaitAll([
     listEnvironmentEntries(config),
+    listNamespacePlacements(config),
     config.resolve("environments.claims"),
   ]);
 
-  return awaitAll(
+  const contributed = await awaitAll(
     map(entries, async ({ entry: { name, preset = name } }) => {
       const { option } = await readEnvironmentOptions(config, name);
 
@@ -49,6 +51,17 @@ async function listDefaultRegistrations(
       );
     }),
   );
+
+  const placed = map(placements, ({ name, preset, dirs = [], files = [] }) => {
+    return freeze({
+      name,
+      preset,
+      dirs: freeze([...reconcileEnvironmentDirs(name, dirs, claims)]),
+      files: freeze([...files]),
+    });
+  });
+
+  return [...contributed, ...placed];
 }
 
 function registerEnvironment(

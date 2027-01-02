@@ -8,6 +8,7 @@ import { readEnvironments, readScopeNamespaces } from "#project/environments";
 import { reportStructure } from "#project/structure";
 import { listMappedNamespaces } from "#project/structure/operations/listMappedNamespaces.ts";
 import { createTestReporter } from "#tests/doubles/createTestReporter.ts";
+import { createProjectLinter } from "#tests/helpers/createProjectLinter.ts";
 import { createTemporaryProject } from "#tests/helpers/createTemporaryProject.ts";
 import { hostMetalbrain } from "#tests/helpers/hostMetalbrain.ts";
 
@@ -16,26 +17,27 @@ const theme = `{
   environmentPresets: [{ name: "theme", languages: ["json"], namespace: "theme-code" }],
 }`;
 
+function installPackage(name: string, payload: string) {
+  const directory = `node_modules/${name}`;
+
+  return {
+    [`${directory}/package.json`]: JSON.stringify({
+      name,
+      version: "1.0.0",
+      type: "module",
+      exports: { "./batiment": "./batiment.js" },
+    }),
+    [`${directory}/batiment.js`]: payload,
+  };
+}
+
 function loadProject(
   packages: Readonly<Record<string, string>>,
   config = "",
   files: Readonly<Record<string, string>> = {},
 ) {
   const installed = map(entries(packages), ([name, payload]) => {
-    const directory = `node_modules/${name}`;
-
-    return [
-      [
-        `${directory}/package.json`,
-        JSON.stringify({
-          name,
-          version: "1.0.0",
-          type: "module",
-          exports: { "./batiment": "./batiment.js" },
-        }),
-      ],
-      [`${directory}/batiment.js`, payload],
-    ] as const;
+    return entries(installPackage(name, payload));
   });
 
   const { root } = hostMetalbrain(
@@ -68,6 +70,16 @@ const blocks = `{
   roles: [
     { name: "schemas", purpose: "Schemas.", defaultIn: ["blocks"], exports: { values: "named" } },
     { name: "snippets", purpose: "Snippets." },
+  ],
+}`;
+
+const pages = `{
+  ...${theme},
+  namespaces: [
+    { name: "pages", title: "the theme's pages", preset: "theme", dirs: ["pages"] },
+    { name: "partials", title: "the theme's partials", preset: "theme", dirs: ["partials"] },
+    { name: "translations", title: "the theme's translations", preset: "data", kind: "theme-code", dirs: ["translations"] },
+    { name: "manifest", title: "the theme's manifest", preset: "theme", files: ["theme.json"] },
   ],
 }`;
 
@@ -156,6 +168,25 @@ describe("structure definitions of listed packages", () => {
     );
 
     expect(linted?.environment.globs).toContain("widgets/**/*.ts");
+  });
+
+  test("lints a namespace a preset places by the roles its kind gives", async () => {
+    const { lint } = await createProjectLinter(
+      'export default { extensions: ["@fixtures/blocks"], environments: { pages: { preset: "blocks", dirs: ["pages"] } } };',
+      {
+        ...installPackage("@fixtures/blocks", `export default ${blocks};`),
+        "pages/schemas/a.ts": "export default 1;\n",
+        "stray/schemas/a.ts": "export default 1;\n",
+      },
+    );
+
+    expect(
+      await lint("pages/schemas/a.ts", "batiment/role-exports"),
+    ).toHaveLength(1);
+
+    expect(await lint("stray/schemas/a.ts", "batiment/role-exports")).toEqual(
+      [],
+    );
   });
 
   test("reads the metafiles and maps the files of a workspace's namespace a preset places", async () => {
@@ -267,9 +298,151 @@ describe("structure definitions of listed packages", () => {
     }
   });
 
+  test("places the namespaces a package states, without config from the project", async () => {
+    const config = await loadProject(
+      {
+        "@fixtures/theme": `export default ${pages};`,
+      },
+      "",
+      {
+        "pages/home.json": "{}",
+        "partials/menu.json": "{}",
+        "translations/en.json": "{}",
+        "theme.json": "{}",
+      },
+    );
+
+    const namespaces = await readScopeNamespaces(config);
+
+    const kind = {
+      name: "theme-code",
+      imports: { "theme-code": "whole" },
+    };
+
+    for (const name of ["pages", "partials", "translations"]) {
+      expect(namespaces[name]).toMatchObject({
+        active: true,
+        dirs: [name],
+        kind,
+      });
+    }
+
+    expect(namespaces["manifest"]).toMatchObject({
+      active: true,
+      dirs: [],
+      rootFiles: ["theme.json"],
+      kind,
+    });
+
+    const context = await config.resolve("structure.context");
+
+    const { tree } = await context.discover();
+
+    expect(
+      find(tree.scopes["."]?.namespaces ?? [], ({ id }) => {
+        return id === "pages";
+      })?.title,
+    ).toBe("the theme's pages");
+  });
+
+  test("lets the project's environments override a package's placement", async () => {
+    const config = await loadProject(
+      {
+        "@fixtures/theme": `export default ${pages};`,
+      },
+      'environments: { pages: { dirs: ["theme/pages"], purpose: "Pages." }, partials: { preset: "foreign" } }',
+      {
+        "theme/pages/home.json": "{}",
+        "partials/menu.json": "{}",
+      },
+    );
+
+    const namespaces = await readScopeNamespaces(config);
+
+    expect(namespaces["pages"]).toMatchObject({
+      active: true,
+      dirs: ["theme/pages"],
+      kind: { name: "theme-code" },
+    });
+
+    expect(namespaces["partials"]?.kind.name).toBe("foreign");
+  });
+
+  test("changes nothing in a scope lacking a placement's directories", async () => {
+    async function read(payload: string) {
+      const config = await loadProject({
+        "@fixtures/theme": `export default ${payload};`,
+      });
+
+      const { diagnostics } = await reportStructure(config);
+
+      const namespaces = filter(
+        entries(await readScopeNamespaces(config)),
+        ([, { active }]) => active,
+      );
+
+      return {
+        diagnostics,
+        namespaces: map(namespaces, ([name]) => name),
+        mapped: map(await listMappedNamespaces(config), ({ id }) => id),
+        files: await config.resolve("files"),
+        aliases: await config.resolve("aliases"),
+      };
+    }
+
+    expect(await read(pages)).toEqual(await read(theme));
+  });
+
+  test("refuses a namespace another contributor places, naming both", async () => {
+    const payload = `export default ${pages};`;
+
+    await expect(
+      loadProject({
+        "@fixtures/theme": payload,
+        "@fixtures/other": 'export default { namespaces: [{ name: "pages", title: "pages", preset: "data", kind: "data", dirs: ["other"] }] };',
+      }),
+    ).rejects.toThrow(/pages[\s\S]*@fixtures\/theme[\s\S]*@fixtures\/other/u);
+
+    await expect(
+      loadProject({
+        "@fixtures/theme": 'export default { namespaces: [{ name: "data", title: "data", preset: "data", kind: "data", dirs: ["pages"] }] };',
+      }),
+    ).rejects.toThrow(
+      /project\/environments and @fixtures\/theme both define the top-level namespace "data"/u,
+    );
+  });
+
+  test("lets a package place a name of the Shopify theme's once the project leaves that one out", async () => {
+    const config = await loadProject(
+      {},
+      'extensions: [{ "@fixtures/theme": true, "tools/shopify/theme/preset": { namespacePlacements: { sections: false } } }]',
+      installPackage(
+        "@fixtures/theme",
+        `export default { ...${theme}, namespaces: [{ name: "sections", title: "the theme's sections", preset: "theme", dirs: ["sections"] }] };`,
+      ),
+    );
+
+    const { sections } = await readScopeNamespaces(config);
+
+    expect(sections).toMatchObject({
+      active: true,
+      kind: { name: "theme-code" },
+    });
+  });
+
+  test("refuses a placement whose preset and itself name no kind", async () => {
+    const config = await loadProject({
+      "@fixtures/theme": 'export default { namespaces: [{ name: "pages", title: "pages", preset: "data", dirs: ["pages"] }] };',
+    });
+
+    await expect(readScopeNamespaces(config)).rejects.toThrow(
+      /"pages"[\s\S]*no namespace kind/u,
+    );
+  });
+
   test("leaves the package's data as it is", async () => {
     const config = await loadProject({
-      "@fixtures/theme": `const definitions = { ...${blocks}, ...${theme} };
+      "@fixtures/theme": `const definitions = { ...${blocks}, ...${pages} };
 globalThis.themeDefinitions = definitions;
 globalThis.statedDefinitions = structuredClone(definitions);
 export default definitions;`,
@@ -280,6 +453,8 @@ export default definitions;`,
     await config.resolve("environmentPresets");
 
     await config.resolve("environmentRoles");
+
+    await readScopeNamespaces(config);
 
     const { themeDefinitions, statedDefinitions } = (
       globalThis as unknown as {

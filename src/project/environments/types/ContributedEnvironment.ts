@@ -5,8 +5,9 @@ import type {
 } from "#project/environments/ports";
 
 /**
- * An environment an extension contributes, or one an `environments` registration
- * places on a structured top-level namespace.
+ * An environment an extension contributes, one of a top-level namespace an
+ * extension places, or one an `environments` registration places on a structured
+ * top-level namespace.
  */
 export interface ContributedEnvironment {
   readonly entry: Pick<EnvironmentEntry, "name">;

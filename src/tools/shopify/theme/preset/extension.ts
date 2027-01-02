@@ -33,7 +33,7 @@ function declareNamespaceOptionsKey(name: ThemeNamespace): KeyDeclaration {
 }
 
 /**
- * Active in each scope selecting the `shopify-theme` preset; declares the theme's
+ * Active in each scope selecting the `shopify-theme` preset; places the theme's
  * top-level namespaces, owning the config keys of each, with the `liquid-theme`
  * namespace kind and environment preset, and owns Vite's theme assets when the
  * scope holds a theme layout.
@@ -83,12 +83,6 @@ export default {
   contributes: {
     namespaceKinds: [liquidThemeKind],
     environmentPresets: [liquidEnvironmentPreset],
-    environments: themeNamespaces.map(({ name, title, preset }) => {
-      return {
-        name,
-        title,
-        preset,
-      };
-    }),
+    namespacePlacements: themeNamespaces,
   },
 } satisfies Extension;

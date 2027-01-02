@@ -1,10 +1,13 @@
-import { filter, map } from "@auaust/toolkit/array";
+import { filter, includes, map } from "@auaust/toolkit/array";
 import { awaitAll } from "@auaust/toolkit/async";
 import { defined, entries, freeze } from "@auaust/toolkit/object";
 
+import { reconcileEnvironmentDirs } from "#batiment/scopes";
+import { rootScope } from "#batiment/scopes/constants";
 import { createPackageAddressResolver } from "#batiment/typescript";
 import {
   listEnvironmentEntries,
+  listNamespacePlacements,
   readEnvironmentOptions,
   readIgnoredGlobs,
   readScopeNamespaces,
@@ -27,13 +30,23 @@ import type {
 import type { ConfigResolver } from "#project/config";
 import type { Directory } from "#types";
 
+/**
+ * Places a contributed environment's namespace, its `files` only when it
+ * covers its scope's root.
+ */
 async function readPlacement(
   config: ConfigResolver,
   { entry: { name, title } }: ContributedEnvironmentEntry,
+  claims: ScopeRegistry["claims"],
 ): Promise<NamespacePlacement> {
   const { key, option } = await readEnvironmentOptions(config, name);
 
   const path = [name, "kind"];
+
+  const coversRoot = includes(
+    reconcileEnvironmentDirs(name, option.dirs, claims),
+    rootScope,
+  );
 
   return freeze({
     name,
@@ -45,7 +58,7 @@ async function readPlacement(
         : await readOptionSource(config, key, path),
     }),
     dirs: option.dirs,
-    files: option.files ?? [],
+    files: coversRoot ? (option.files ?? []) : [],
   });
 }
 
@@ -91,8 +104,9 @@ async function readWorkspaceExpectations(
 async function readScopeRegistry(
   config: ConfigResolver,
 ): Promise<ScopeRegistry> {
-  const [contributed, claims, kinds, presets] = await awaitAll([
+  const [contributed, placements, claims, kinds, presets] = await awaitAll([
     listEnvironmentEntries(config),
+    listNamespacePlacements(config),
     config.resolve("environments.claims"),
     config.resolve("namespaceKinds"),
     config.resolve("environmentPresets"),
@@ -103,9 +117,15 @@ async function readScopeRegistry(
     presets,
     namespaces: freeze([
       ...(await awaitAll(
-        map(contributed, (environment) => readPlacement(config, environment)),
+        map(contributed, (environment) => {
+          return readPlacement(config, environment, claims);
+        }),
       )),
-      ...(await readRegisteredPlacements(config, contributed, presets)),
+      ...(await readRegisteredPlacements(config, {
+        contributed,
+        placements,
+        presets,
+      })),
     ]),
     environments: await readRegistrations(config, contributed),
     claims,

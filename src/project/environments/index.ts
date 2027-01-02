@@ -52,6 +52,7 @@ export { listEnvironmentEntries } from "#project/environments/operations/listEnv
 export { listEnvironmentRuntimes } from "#project/environments/operations/listEnvironmentRuntimes.ts";
 export { listForeignNamespaces } from "#project/environments/operations/listForeignNamespaces.ts";
 export { listNamespaceEnvironments } from "#project/environments/operations/listNamespaceEnvironments.ts";
+export { listNamespacePlacements } from "#project/environments/operations/listNamespacePlacements.ts";
 export { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 export { listTsconfigRegistrations } from "#project/environments/operations/listTsconfigRegistrations.ts";
 export { readEnvironment } from "#project/environments/operations/readEnvironment.ts";

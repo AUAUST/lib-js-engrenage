@@ -44,9 +44,7 @@ export async function discoverNamespace({
 
   const walked = map(kept, (directory) => posix.join(scope, directory));
 
-  const rootFiles = kept.length === reconciled.length
-    ? []
-    : map(files, (glob) => posix.join(scope, glob));
+  const rootFiles = map(files, (glob) => posix.join(scope, glob));
 
   const active = await hasUnignoredFile({
     filesystem,

@@ -571,3 +571,12 @@ entries:
     why: Engrenage filters its own default roles by language; a package role in `defaultIn` applies whatever the namespace selects.
     want: "`languages` beside `defaultIn`, once a package needs it"
     created: 2027-01-02T15:08:28Z
+  - id: BL-dd1fcd
+    title: Engrenage's dormant Shopify theme refuses a package's namespace of the same name
+    sites:
+      - src/tools/shopify/theme/preset/constants.ts
+    why: "Slot names are unique whatever extension is active: sections, blocks, assets, config or layout stay taken in projects without the shopify-theme preset, until the project leaves them out"
+    want: Only contributors active in one scope collide
+    leads:
+      - nexus checkNames ignores activation, read in its dist/extensions.mjs at fe75cc34f
+    created: 2027-01-02T16:01:50Z

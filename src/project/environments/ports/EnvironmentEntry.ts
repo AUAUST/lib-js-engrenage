@@ -1,5 +1,6 @@
 import type { EntryShape } from "@auaust/nexus/extensions";
 
+import type { NamespacePlacementEntry } from "#batiment/definitions";
 import type { Directories } from "#types";
 
 /**
@@ -36,6 +37,7 @@ declare global {
   namespace Engrenage {
     interface Slots {
       environments: EnvironmentEntry;
+      namespacePlacements: NamespacePlacementEntry;
     }
 
     interface Environments {}

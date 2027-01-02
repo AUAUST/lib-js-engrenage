@@ -3103,3 +3103,8 @@ entries:
     tried: an array, then a record of globs, as the option is often shown
     stopped: 'each validation error named only its first fault; reached { globs: { "apps/*": { name: "{dir}" } } } after four runs'
     created: 2027-01-02T15:43:46Z
+  - id: FR-3b70e2
+    subject: sync cannot load the config while a new module is missing from its barrel
+    tried: pnpm engrenage sync after importing a new operation through its domain's index
+    stopped: the config loads from source, so the missing export fails it; exported both by hand, then synced
+    created: 2027-01-02T16:02:00Z

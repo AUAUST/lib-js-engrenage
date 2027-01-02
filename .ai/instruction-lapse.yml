@@ -849,3 +849,8 @@ entries:
     happened: "read most of the structure and environments code in bulk, so the thoroughness limit came before #1506"
     expected: reads only what the next edit needs, by search and line range
     created: 2027-01-02T15:45:01Z
+  - id: IL-5a911a
+    subject: Read files in bulk instead of by search and range
+    happened: Printed whole source and test files in batches at the start, past the output limit eight times
+    expected: Only what the next edit needs
+    created: 2027-01-02T16:02:03Z

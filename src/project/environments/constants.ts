@@ -297,4 +297,5 @@ export const environmentSlots = freeze({
     entry: environmentPresetEntry,
   }),
   environments: freeze({ entry: environmentEntry }),
+  namespacePlacements: definitionSlots.namespacePlacements,
 });

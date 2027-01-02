@@ -4,6 +4,7 @@ import { entries, freeze } from "@auaust/toolkit/object";
 
 import { discoverDeclaredEnvironment } from "#project/environments/operations/discoverDeclaredEnvironment.ts";
 import { listEnvironmentEntries } from "#project/environments/operations/listEnvironmentEntries.ts";
+import { listNamespacePlacements } from "#project/environments/operations/listNamespacePlacements.ts";
 import { listPlacementGlobs } from "#project/environments/operations/listPlacementGlobs.ts";
 import { readEnvironment } from "#project/environments/operations/readEnvironment.ts";
 import { readScopeNamespaces } from "#project/environments/operations/readScopeNamespaces.ts";
@@ -27,8 +28,9 @@ async function readContributed(
 }
 
 /**
- * Reads the contributed environments, then those a registration places on a
- * structured top-level namespace.
+ * Reads the contributed environments, then those of the top-level namespaces
+ * extensions place, other toolchains' aside, and of the structured ones a
+ * registration places. Only a structured namespace's gives code files.
  */
 export async function readEnvironments(
   config: ConfigResolver,
@@ -44,12 +46,20 @@ export async function readEnvironments(
 
   const names = new Set(contributed);
 
-  const placed = filter(
-    entries(await readScopeNamespaces(config)),
-    ([name, { kind }]) => {
-      return !names.has(name) && kind.structure !== undefined;
-    },
-  );
+  const [namespaces, placements] = await awaitAll([
+    readScopeNamespaces(config),
+    listNamespacePlacements(config),
+  ]);
+
+  const placedNames = new Set(map(placements, ({ name }) => name));
+
+  const placed = filter(entries(namespaces), ([name, { kind }]) => {
+    return (
+      !names.has(name) &&
+      (kind.structure !== undefined ||
+        (placedNames.has(name) && kind.level !== "foreign"))
+    );
+  });
 
   const registered = await awaitAll(
     map(placed, async ([name, discovered]): Promise<ContributedEnvironment> => {
@@ -61,7 +71,9 @@ export async function readEnvironments(
           active,
           dirs,
           rootFiles,
-          globs: await listPlacementGlobs(config, dirs),
+          ...(kind.structure !== undefined && {
+            globs: await listPlacementGlobs(config, dirs),
+          }),
         }),
         namespace: kind,
       });
